@@ -3,6 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "author": "Deniz Çınar Güven",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bozkirai/bozkiredu-mtal"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

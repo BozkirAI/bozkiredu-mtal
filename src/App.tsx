@@ -753,6 +753,12 @@ export function App() {
           >
             BozkırEdu, MEB veya herhangi bir resmi kurumla bağlantılı değildir; öğrenciler tarafından hazırlanan bağımsız ve açık kaynaklı bir çalışmadır. Veriler yalnızca kendi tarayıcında saklanır.
           </p>
+          <p
+            className="mx-auto mt-1.5 max-w-6xl px-4 text-[11px] sm:px-6"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            Geliştirici: Deniz Çınar Güven • BozkırEdu/BozkırAI
+          </p>
         </footer>
         </div>
 

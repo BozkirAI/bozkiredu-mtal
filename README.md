@@ -9,6 +9,11 @@
 <h3 align="center">MTAL Bilişim Teknolojileri öğrencileri için ücretsiz, sınırsız ve açık kaynak çalışma kampüsü</h3>
 
 <p align="center">
+  <strong>Canlı Demo:</strong> <a href="https://bozkiredu-mtal.vercel.app">https://bozkiredu-mtal.vercel.app</a> ·
+  <strong>Geliştirici:</strong> Deniz Çınar Güven (BozkırAI/BozkırEdu)
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/S%C4%B1n%C4%B1flar-9--12.%20S%C4%B1n%C4%B1f-000000?style=flat-square" alt="9-12. Sınıf" />
   <img src="https://img.shields.io/badge/Ders-31%20Ders-000000?style=flat-square" alt="31 Ders" />
   <img src="https://img.shields.io/badge/%C3%9Cnite-184%20%C3%9Cnite-000000?style=flat-square" alt="184 Ünite" />
@@ -17,7 +22,9 @@
   <img src="https://img.shields.io/badge/Lisans-MIT-000000?style=flat-square" alt="MIT Lisansı" />
 </p>
 
-BozkırEdu, Türkiye'deki Mesleki ve Teknik Anadolu Lisesi (MTAL) 9, 10, 11 ve 12. sınıf Bilişim Teknolojileri öğrencilerinin okul yazılılarına ve atölye uygulamalarına hazırlanması için yazılmış açık kaynaklı bir web uygulamasıdır. 9. sınıf ortak dersi olan Mesleki Gelişim Atölyesi de kapsama dahildir.
+> **Amaç:** Türkiye'deki Mesleki ve Teknik Anadolu Lisesi (MTAL) 9, 10, 11 ve 12. sınıf Bilişim Teknolojileri öğrencilerinin okul yazılılarına ve atölye uygulamalarına ücretsiz, reklamsız ve internetsiz hazırlanabilmesini sağlamak.
+
+BozkırEdu, Türkiye'deki Mesleki ve Teknik Anadolu Lisesi (MTAL) 9, 10, 11 ve 12. sınıf Bilişim Teknolojileri öğrencilerinin okul yazılılarına ve atölye uygulamalarına hazırlanması için **Deniz Çınar Güven** tarafından geliştirilen açık kaynaklı bir web uygulamasıdır. 9. sınıf ortak dersi olan Mesleki Gelişim Atölyesi de kapsama dahildir.
 
 Öğrenciler için, öğrenciler tarafından hazırlandı. Hesap açma zorunluluğu, abonelik, reklam veya harici bir sunucu yok. Profilin, ders ilerlemen, aldığın notlar, yazılı takvimin, özel ünitelerin ve yüklediğin PDF dosyaları yalnızca kendi tarayıcında (`localStorage` ve `IndexedDB`) kalır. Başka bir bilgisayara ya da telefona geçmek istediğinde tüm verilerini tek bir `.json` dosyası olarak indirip içeri aktarabilirsin.
 
