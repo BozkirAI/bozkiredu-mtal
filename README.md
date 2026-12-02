@@ -9,7 +9,7 @@
 <h3 align="center">MTAL Bilişim Teknolojileri öğrencileri için ücretsiz, sınırsız ve açık kaynak çalışma kampüsü</h3>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/S%C4%B1n%C4%B1flar-9-12.%20S%C4%B1n%C4%B1f-000000?style=flat-square" alt="9-12. Sınıf" />
+  <img src="https://img.shields.io/badge/S%C4%B1n%C4%B1flar-9--12.%20S%C4%B1n%C4%B1f-000000?style=flat-square" alt="9-12. Sınıf" />
   <img src="https://img.shields.io/badge/Ders-31%20Ders-000000?style=flat-square" alt="31 Ders" />
   <img src="https://img.shields.io/badge/%C3%9Cnite-184%20%C3%9Cnite-000000?style=flat-square" alt="184 Ünite" />
   <img src="https://img.shields.io/badge/Soru-920%20Soru-000000?style=flat-square" alt="920 Soru" />
