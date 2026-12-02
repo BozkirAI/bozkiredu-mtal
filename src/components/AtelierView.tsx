@@ -83,6 +83,13 @@ function executeMiniSql(rawQuery: string): {
   rows: SqlRow[];
   error?: string;
 } {
+  if (rawQuery.length > 500) {
+    return {
+      columns: [],
+      rows: [],
+      error: "Sorgu çok uzun (maksimum 500 karakter).",
+    };
+  }
   const query = rawQuery.trim().replace(/;+$/, "").replace(/\s+/g, " ");
   if (!query) return { columns: [], rows: [], error: "Lütfen bir SQL sorgusu yaz." };
 
@@ -102,14 +109,14 @@ function executeMiniSql(rawQuery: string): {
   const [, selectPart, tableRaw, wherePart, orderCol, orderDir, limitRaw] =
     match;
   const tableName = tableRaw.toLowerCase();
-  const source = SQL_TABLES[tableName];
-  if (!source) {
+  if (!Object.hasOwn(SQL_TABLES, tableName)) {
     return {
       columns: [],
       rows: [],
       error: `Tablo bulunamadı: "${tableRaw}". Mevcut tablolar: ${Object.keys(SQL_TABLES).join(", ")}`,
     };
   }
+  const source = SQL_TABLES[tableName];
 
   let rows = [...source];
 
@@ -134,12 +141,15 @@ function executeMiniSql(rawQuery: string): {
       const isNum = cleanedVal !== "" && !Number.isNaN(numVal);
 
       rows = rows.filter((row) => {
+        if (!Object.hasOwn(row, col)) return false;
         const cell = row[col];
         if (cell === undefined) return false;
         if (op === "LIKE") {
+          // Collapse consecutive '%' wildcards to prevent catastrophic regex backtracking (ReDoS)
           const pattern = cleanedVal
+            .slice(0, 80)
             .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-            .replace(/%/g, ".*")
+            .replace(/%+/g, ".*")
             .replace(/_/g, ".");
           return new RegExp(`^${pattern}$`, "i").test(String(cell));
         }

@@ -431,16 +431,27 @@ export function useProgress() {
       if (
         !rawUnit ||
         typeof rawUnit.id !== "string" ||
+        !rawUnit.id.trim() ||
+        rawUnit.id === "__proto__" ||
+        rawUnit.id === "constructor" ||
         typeof rawUnit.title !== "string" ||
+        !rawUnit.title.trim() ||
         !Array.isArray(rawUnit.summaryCards) ||
         rawUnit.summaryCards.length === 0 ||
-        !Array.isArray(rawUnit.quickCheck) ||
-        rawUnit.quickCheck.length === 0
+        rawUnit.summaryCards.length > 50 ||
+        !rawUnit.summaryCards.every(
+          (c) =>
+            c &&
+            typeof c.heading === "string" &&
+            typeof c.coreIdea === "string" &&
+            typeof c.examTip === "string"
+        ) ||
+        !Array.isArray(rawUnit.quickCheck)
       ) {
         return {
           ok: false,
           error:
-            "Geçersiz ünite JSON formatı. id, title, summaryCards ve quickCheck alanları gerekli.",
+            "Geçersiz ünite JSON formatı. id, title ve summaryCards alanları zorunludur.",
         };
       }
 
