@@ -95,10 +95,12 @@ node scripts/build-glossary.mjs
 
 ## Gizlilik ve telif
 
-Uygulamada analitik, reklam ağı, çerez takibi veya arka uç veritabanı bulunmaz; tüm kullanıcı verisi tarayıcıda kalır. `public/data/` altındaki tüm ünite özetleri öğrenci diliyle özgün olarak yazılmıştır ve ham PDF dosyaları repoda yer almaz.
+BozkırEdu, Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurumla bağlantılı değildir; öğrenciler tarafından hazırlanan bağımsız bir açık kaynak projesidir. Uygulamada analitik, reklam ağı, çerez takibi veya arka uç veritabanı bulunmaz; tüm kullanıcı verisi yalnızca kendi tarayıcında kalır. `public/data/` altındaki tüm ünite özetleri öğrenci diliyle özgün olarak yazılmıştır ve ham PDF dosyaları repoda yer almaz.
+
+Hata, düzeltme veya içerik bildirimi için [GitHub Issues](https://github.com/BozkirAI/bozkiredu-mtal/issues) sayfasını kullanabilirsin.
 
 ## Katkı ve lisans
 
 Yeni ünite özetleri, düzeltmeler ve öneriler için pull request açabilirsin. Değişiklik göndermeden önce `npm run validate` ve `npm run build` komutlarının temiz geçtiğini kontrol etmen yeterli.
 
-Proje MIT Lisansı ile dağıtılır.
+Proje kaynak kodu MIT Lisansı ile dağıtılır; `package.json` içindeki üçüncü parti kütüphaneler (örneğin GSAP) kendi lisanslarına tabidir.

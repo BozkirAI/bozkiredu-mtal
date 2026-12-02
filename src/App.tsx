@@ -737,8 +737,22 @@ export function App() {
               >
                 Ayarlar & JSON Yedek
               </button>
+              <a
+                href="https://github.com/BozkirAI/bozkiredu-mtal/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 hover:underline"
+              >
+                Hata / İçerik Bildir
+              </a>
             </nav>
           </div>
+          <p
+            className="mx-auto mt-3 max-w-6xl px-4 text-[11px] sm:px-6"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            BozkırEdu, MEB veya herhangi bir resmi kurumla bağlantılı değildir; öğrenciler tarafından hazırlanan bağımsız ve açık kaynaklı bir çalışmadır. Veriler yalnızca kendi tarayıcında saklanır.
+          </p>
         </footer>
         </div>
 
