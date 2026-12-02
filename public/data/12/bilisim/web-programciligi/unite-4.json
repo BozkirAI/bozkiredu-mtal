@@ -1,0 +1,180 @@
+{
+  "id": "12-bilisim-wp-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 4,
+  "title": "Fonksiyonlar",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "PHP'de Fonksiyon Kavramı: Programcı Tanımlı ve Hazır Fonksiyonlar",
+      "coreIdea": "Yazılımlarda aynı işlemi yapan kod bloklarını her ihtiyaç duyulduğunda tekrar tekrar yazmak yerine tek bir ad altında toplayıp gerektiğinde adıyla çağırmak için fonksiyonlar kullanılır. Bir kez tanımlanan fonksiyon programın farklı noktalarından defalarca çağrılabilir; bu yaklaşım kod tekrarını önler, dosya boyutunu ve hata ayıklama süresini azaltır, derleme ve çalışma düzenini hızlandırır. PHP'de fonksiyonlar iki gruba ayrılır: geliştiricinin 'function' anahtar kelimesiyle kendi ihtiyacına göre yazdığı 'programcı (kullanıcı) tanımlı fonksiyonlar' ve PHP çekirdeğinde önceden tanımlı gelip değiştirilmeden kullanılan 'hazır (yerleşik) fonksiyonlar'.",
+      "bulletPoints": [
+        "Programcı tanımlı fonksiyonlar 'function fonksiyonAdi() { ... }' söz dizimiyle oluşturulur.",
+        "PHP'de fonksiyon isimleri büyük/küçük harf duyarlı değildir; ancak okunabilirlik için tanımlandığı biçimde çağrılmalıdır.",
+        "Hazır fonksiyonlar tarih/saat, metin (string), matematik ve veri tabanı gibi konularda doğrudan kullanıma hazır araçlar sunar.",
+        "Fonksiyon bir dosyada tanımlandıktan sonra çağrısı ister tanımlamanın üstünde ister altında yapılabilir (koşullu blok içinde tanımlanmamışsa)."
+      ],
+      "examTip": "Yazılılarda fonksiyon kullanmanın faydaları sorulduğunda kod tekrarını önlemesi, hata düzeltmeyi kolaylaştırması ve okunabilirliği artırmasını mutlaka yaz.",
+      "commonMistake": "Fonksiyonu tanımlamayı yeterli sanıp ana programda 'fonksiyonAdi();' şeklinde çağırmayı unutmak.",
+      "codeExample": "<?php\n// Programcı tanımlı fonksiyon tanımı\nfunction selamla() {\n  echo \"Web Programcılığı dersine hoş geldiniz!<br>\";\n}\n\n// Fonksiyonun çağrılması\nselamla();\n\n// Hazır (yerleşik) fonksiyon kullanımı\necho \"Metin uzunluğu: \" . strlen(\"PHP\");\n?>",
+      "textDiagram": "PHP Fonksiyon Sınıflandırması:\n\n                [ PHP Fonksiyonları ]\n                 /                 \\\n  [Programcı Tanımlı]         [Hazır (Yerleşik)]\n  - Parametresiz              - Tarih / Saat (date, time)\n  - Parametreli               - Metin (mb_strlen, explode)\n  - Değer Döndüren (return)   - Matematik (abs, pow, round)"
+    },
+    {
+      "heading": "Parametresiz ve Parametreli Fonksiyonlar ile Varsayılan Değerler",
+      "coreIdea": "Fonksiyonlar dışarıdan veri alıp almamasına göre parametresiz ve parametreli olarak ikiye ayrılır. Parametresiz fonksiyonlar ana programdan hiçbir değer beklemeden kendi içindeki sabit komutları çalıştırır ve her çağrıldığında aynı sonucu üretir. Parametreli fonksiyonlar ise parantez içinde belirtilen değişkenler aracılığıyla ana programdan gönderilen değerleri alır ve bu verilere göre dinamik sonuçlar üretir. Çağrı sırasında parametre gönderilmediğinde hata oluşmasını engellemek için fonksiyon tanımında parametrelere varsayılan (ön tanımlı) değer atanabilir.",
+      "bulletPoints": [
+        "Parametresiz fonksiyon örneği: ders_bilgileri() gibi her çağrıldığında aynı bilgi kartını yazdıran yapılar.",
+        "Parametreli fonksiyonlarda birden fazla parametre virgülle ayrılır: function tabloCiz($satir, $sutun).",
+        "Varsayılan parametre: function tabloCiz($sat = 2, $sut = 2) şeklinde yazıldığında parametresiz çağrılsa bile 2x2 tablo üretir.",
+        "Birden fazla parametre varsa varsayılan değer alan parametreler sağ tarafta yer almalıdır."
+      ],
+      "examTip": "Sınavda eksik argümanla çağrılan bir fonksiyonun varsayılan değer kullanması sorulursa, çağrıda gönderilen değerin varsayılanı ezdiğini, gönderilmeyen parametrenin ise varsayılan değerle çalıştığını unutma.",
+      "commonMistake": "Fonksiyonu 2 parametreli tanımlayıp varsayılan değer vermeden tek parametreyle çağırmak (ArgumentCountError hatasına yol açar).",
+      "codeExample": "<?php\n// Parametresiz fonksiyon\nfunction baslikYaz() {\n  echo \"<h3>Uygulama Çıktısı</h3>\";\n}\n\n// Varsayılan değerli parametreli fonksiyon\nfunction kutuOlustur($satir = 2, $sutun = 2) {\n  echo \"<table border='1' width='120' height='60'>\";\n  for ($i = 1; $i <= $satir; $i++) {\n    echo \"<tr>\";\n    for ($j = 1; $j <= $sutun; $j++) {\n      echo \"<td>*</td>\";\n    }\n    echo \"</tr>\";\n  }\n  echo \"</table>\";\n}\n\nbaslikYaz();\nkutuOlustur();     // Varsayılan 2x2 tablo çizer\nkutuOlustur(3, 4); // 3x4 tablo çizer\n?>",
+      "textDiagram": "Parametre Akışı:\n\n  Ana Program:  kutuOlustur( 3 , 4 );\n                             |   |\n                             v   v\n  Fonksiyon:    function kutuOlustur($satir, $sutun) { ... }"
+    },
+    {
+      "heading": "Değer Döndüren Fonksiyonlar: return ve Çoklu Değer Döndürme",
+      "coreIdea": "Bir fonksiyon sonucu doğrudan ekrana (echo) basmak yerine başka bir hesaplamada kullanılmak üzere ana programa geri gönderecekse 'return' deyimi kullanılır. return komutu çalıştığı anda fonksiyonun çalışması sonlanır ve belirtilen değer fonksiyonun çağrıldığı satıra iletilir. Bir fonksiyondan aynı anda birden fazla sonuç döndürülmek istendiğinde (örneğin bir tutarın Dolar, Euro ve Sterlin karşılıkları) tek bir return ile doğrudan birden çok ayrı değişken gönderilemez; bunun yerine sonuçlar bir dizi (array) içine konarak tek bir dizi hâlinde döndürülür. Ayrıca bir fonksiyon başka bir fonksiyonu kendi içinden çağırabilir.",
+      "bulletPoints": [
+        "echo değeri ekrana basar; return ise değeri ana programa geri iletir (bir değişkene atanabilir veya işlemde kullanılabilir).",
+        "return satırından sonra aynı blok içinde yazılan kodlar çalıştırılmaz.",
+        "Birden fazla değeri tek return ile taşımak için sonuçlar array içinde toplanıp 'return $sonuclar;' şeklinde gönderilir.",
+        "Vücut Kütle İndeksi (VKİ) örneğinde olduğu gibi bir hesaplama fonksiyonu, sonucunu biçimlendiren başka bir fonksiyona parametre olarak aktarabilir."
+      ],
+      "examTip": "Yazılılarda 'return ile birden fazla değer nasıl döndürülür?' sorusunun cevabı: sonuçları bir diziye (array) yerleştirip o diziyi return etmektir.",
+      "commonMistake": "Fonksiyon içinde return yerine echo kullanıp dönen sonucu dışarıda matematiksel işlemde ($x = topla(3, 5) * 2;) kullanmaya çalışmak.",
+      "codeExample": "<?php\n// Tek değer döndüren fonksiyon\nfunction kdvHesapla($tutar, $oran = 0.20) {\n  return $tutar * $oran;\n}\n$kdv = kdvHesapla(500); // 100\n\n// Dizi kullanarak çoklu değer döndürme\nfunction dovizCevir($tl) {\n  $sonuc = array(\n    \"dolar\" => round($tl / 34, 2),\n    \"euro\"  => round($tl / 37, 2)\n  );\n  return $sonuc;\n}\n$cevir = dovizCevir(3400);\necho \"KDV: $kdv TL | Dolar: \" . $cevir[\"dolar\"] . \" $\";\n?>",
+      "textDiagram": "return ve Dizi ile Çoklu Dönüş:\n\n  $cevir = dovizCevir(3400);\n     ^          |\n     |          v\n  [Dizi] <--- return [\"dolar\" => 100, \"euro\" => 91.89];"
+    },
+    {
+      "heading": "Tarih / Saat Fonksiyonları: Zaman Damgası, Saat Dilimi ve date()",
+      "coreIdea": "PHP zamanı 1 Ocak 1970 00:00:00 (Unix Epoch) başlangıcından itibaren geçen toplam saniye sayısı olarak tutar; bu değere 'Unix Timestamp (zaman damgası)' denir. time() fonksiyonu o anki zaman damgasını saniye cinsinden verir. Bu saniyeyi okunabilir tarih ve saate dönüştürmek için date($bicim, $zaman) fonksiyonu kullanılır. Türkiye yerel saatini doğru gösterebilmek için sayfanın başında mutlaka 'date_default_timezone_set(\"Europe/Istanbul\")' (veya 'Etc/GMT-3') tanımlanmalıdır. date() içinde Y (4 haneli yıl), m (ay), d (gün), H (24 saat), i (dakika) ve s (saniye) gibi biçim harfleri kullanılır.",
+      "bulletPoints": [
+        "date_default_timezone_set('Europe/Istanbul'): Sunucu saati farklı bir bölgedeyse Türkiye saatine göre ayarlama yapar.",
+        "time(): Geçerli anın Unix zaman damgasını (örneğin 1733160000) saniye olarak verir.",
+        "date('d.m.Y H:i:s'): 2. parametre verilmezse varsayılan olarak geçerli zamanı (time()) biçimlendirir.",
+        "Sık kullanılan date() harfleri: d (01-31 gün), j (başında 0 olmadan gün), D (Mon/Sun), l (Friday), m (01-12 ay), n (1-12 ay), M (Jan), F (July), Y (2025), y (25), H (00-23), h (01-12), i (dakika), s (saniye), z (yılın günü 0-365)."
+      ],
+      "examTip": "Yazılılarda date() harflerinde büyük/küçük harf çok önemlidir: 'm' ay numarasını, 'i' ise dakikayı verir (dakika için 'm' değil 'i' kullanılır!); 'D' 3 harfli gün, 'd' 2 haneli gün sayısıdır.",
+      "commonMistake": "date('H:m') yazarak dakika yerine ay numarasını bastırmak veya saat dilimini ayarlamadan Türkiye saatinden 3 saat geri çıktı almak.",
+      "codeExample": "<?php\ndate_default_timezone_set(\"Europe/Istanbul\");\n\necho \"Zaman Damgası: \" . time() . \"<br>\";\necho \"Tam Tarih: \" . date(\"d.m.Y H:i:s\") . \"<br>\";\necho \"Saat: \" . date(\"H:i\") . \"<br>\";\necho \"İngilizce Gün/Ay: \" . date(\"d F Y l\");\n?>",
+      "textDiagram": "Sık Karıştırılan date() Biçim Harfleri:\n  d vs D  -->  d: 05 (Gün sayısı)    |  D: Fri (3 harfli gün)\n  m vs M  -->  m: 12 (Ay sayısı)     |  M: Dec (3 harfli ay)\n  Y vs y  -->  Y: 2025 (4 haneli)    |  y: 25  (2 haneli)\n  i vs s  -->  i: Dakika             |  s: Saniye"
+    },
+    {
+      "heading": "mktime() ve getdate() ile Tarih Hesaplamaları",
+      "coreIdea": "Geçmişte veya gelecekte belirli bir tarihin Unix zaman damgasını elde etmek için mktime() fonksiyonu kullanılır. Parametre sırası 'mktime(saat, dakika, saniye, ay, gün, yıl)' şeklindedir; burada dikkat edilmesi gereken kritik kural, tek haneli ay veya günlerin başına 0 yazılmamasıdır (örneğin 08 yerine 8 yazılmalıdır, yoksa PHP sekizli sayı sistemi hatası verebilir). İki tarih arasındaki zaman damgaları çıkarılarak geçen toplam saniye bulunur ve 60, 3600, 86400 gibi değerlere bölünerek dakika, saat, gün veya yıl farkı hesaplanır. getdate() ise verilen zaman damgasını saniye, dakika, saat, gün, ay, yıl anahtarlı bir diziye dönüştürür.",
+      "bulletPoints": [
+        "mktime(saat, dakika, saniye, ay, gün, yıl): Belirtilen tarihin saniye karşılığını döndürür.",
+        "mktime() çağrısında tek haneli ay/gün değerleri başında sıfır olmadan (ör. 8, 5) yazılmalıdır.",
+        "İki tarih arası gün farkı yaklaşık olarak ($suan - $tarih) / (60 * 60 * 24) formülüyle hesaplanır.",
+        "getdate($zamanDamgasi): seconds, minutes, hours, mday, wday, mon, year, yday, weekday, month anahtarlarını içeren bir dizi üretir."
+      ],
+      "examTip": "mktime() parametre sırasını karıştırmamak için 'önce saat-dakika-saniye, sonra Amerikan sırasıyla ay-gün-yıl' geldiğini aklında tut.",
+      "commonMistake": "mktime(0, 0, 0, 5, 8, 2025) yazarken gün ile ayın yerini karıştırmak veya 08 şeklinde başına sıfır koymak.",
+      "codeExample": "<?php\ndate_default_timezone_set(\"Europe/Istanbul\");\n\n$dogum = mktime(0, 0, 0, 8, 5, 2008); // 5 Ağustos 2008\n$fark = time() - $dogum;\n$gecenGun = round($fark / (60 * 60 * 24));\necho \"Geçen gün sayısı: $gecenGun<br>\";\n\n$bilgi = getdate($dogum);\necho \"Gün adı: \" . $bilgi[\"weekday\"] . \" | Yıl: \" . $bilgi[\"year\"];\n?>",
+      "textDiagram": "mktime() Parametre Sırası:\n  mktime( saat , dakika , saniye , ay , gün , yıl )\n  Örnek: mktime(22, 4, 12, 8, 5, 1990) --> 05.08.1990 22:04:12"
+    },
+    {
+      "heading": "Metin Fonksiyonları: Uzunluk, Harf Dönüşümü ve Parçalama",
+      "coreIdea": "PHP'de metinsel (string) ifadeler üzerinde işlem yapan çok sayıda hazır fonksiyon bulunur. Türkçe metinlerde ç, ğ, ı, İ, ö, ş, ü gibi karakterler UTF-8 kodlamasında birden fazla bayt kapladığı için standart strlen/strtolower yerine çok baytlı (multibyte) 'mb_' ön ekli fonksiyonların kullanılması doğru sonuç verir. mb_strlen() karakter sayısını, mb_strtolower() tüm harfleri küçüğe, mb_strtoupper() tüm harfleri büyüğe dönüştürür. mb_substr() metnin belirli bir konumundan istenilen uzunlukta parça keser, mb_str_split() metni eşit karakter bloklarına böler; strrev() ise ASCII metni tersten yazar.",
+      "bulletPoints": [
+        "mb_strlen($metin): Türkçe karakterleri tek karakter sayarak gerçek karakter uzunluğunu döndürür (strlen() bayt sayar).",
+        "mb_strtolower($metin) ve mb_strtoupper($metin): Metni tamamen küçük veya büyük harfe çevirir.",
+        "mb_substr($metin, $baslangic, $uzunluk): 0 tabanlı başlangıç indisinden itibaren belirtilen karakter sayısı kadar alt metin alır.",
+        "mb_str_split($metin, $adet): Örneğin bir IBAN numarasını 4'er karakterlik gruplara bölüp diziye aktarır; strrev($metin) ise metni ters çevirir."
+      ],
+      "examTip": "Yazılılarda 'Türkçe karakter içeren bir metnin uzunluğunu veya alt parçasını doğru almak için hangi fonksiyonlar kullanılır?' sorusunda mb_strlen() ve mb_substr() cevabını ver.",
+      "commonMistake": "Türkçe karakterli bir metinde strrev() veya strlen() kullanıp bozuk karakter ya da fazla uzunluk sonucu elde etmek.",
+      "codeExample": "<?php\n$ders = \"Web Programcılığı\";\necho \"Karakter Sayısı: \" . mb_strlen($ders, \"UTF-8\") . \"<br>\";\necho \"Büyük Harf: \" . mb_strtoupper($ders, \"UTF-8\") . \"<br>\";\necho \"Parça: \" . mb_substr($ders, 0, 3, \"UTF-8\") . \"<br>\"; // Web\n\n$iban = \"TR11000110000011\";\n$parcalar = mb_str_split($iban, 4);\necho implode(\" \", $parcalar) . \"<br>\"; // TR11 0001 1000 0011\n\necho strrev(\"PHP 12\"); // 21 PHP\n?>",
+      "textDiagram": "Standart vs Çok Baytlı (mb_) Farkı ('Şişli'):\n  strlen(\"Şişli\")    --> 7 bayt (Ş ve ş 2'şer bayt)\n  mb_strlen(\"Şişli\") --> 5 karakter (Doğru karakter sayısı)"
+    },
+    {
+      "heading": "Metin Arama, Değiştirme ve Dizi–Metin Dönüşümleri",
+      "coreIdea": "Metin içinde belirli bir kelimenin yerini bulmak, değiştirmek veya metni parçalayıp diziye dönüştürmek web projelerinde sık ihtiyaç duyulan işlemlerdir. strpos($metin, $aranan) aranan kelimenin metinde ilk geçtiği indisi, strrpos() ise en son geçtiği indisi döndürür. str_replace($eski, $yeni, $metin) metindeki bir ifadeyi yenisiyle değiştirir. Veritabanından veya formdan gelen çok satırlı metinlerdeki satır sonlarını HTML'de görünür kılmak için nl2br() satır sonlarına '<br>' ekler. Ayrıca explode() metni belirli bir ayraçtan bölerek diziye çevirir; implode() ise bir diziyi ayraçla birleştirip tek metin hâline getirir.",
+      "bulletPoints": [
+        "strpos() ilk konum indisini, strrpos() son konum indisini verir; ifade bulunamazsa false döndürür.",
+        "str_replace($kaynak, $hedef, $ifade): Kaynak metnin geçtiği tüm yerleri hedef metinle değiştirir.",
+        "nl2br($metin): Satır sonu (\\n) karakterlerinin önüne <br> etiketi yerleştirerek tarayıcıda alt alta görünmesini sağlar.",
+        "explode($ayrac, $metin) string -> array dönüşümü yaparken, implode($ayrac, $dizi) array -> string dönüşümü yapar."
+      ],
+      "examTip": "explode() ile implode() görevlerini karıştırmamak için: explode (patlatmak) tek metni parçalayıp DİZİ yapar; implode ise diziyi birleştirip METİN yapar.",
+      "commonMistake": "str_replace() parametre sırasını ($metin, $aranan, $yeni) şeklinde yanlış yazmak; doğru sıra ($aranan, $yeni, $metin) şeklindedir.",
+      "codeExample": "<?php\n$cumle = \"Bugün hava çok güzel. Bugün kod yazalım.\";\necho \"İlk 'Bugün': \" . strpos($cumle, \"Bugün\") . \"<br>\";  // 0\necho \"Son 'Bugün': \" . strrpos($cumle, \"Bugün\") . \"<br>\"; // 23\n\necho str_replace(\"güzel\", \"harika\", $cumle) . \"<br>\";\n\n$kelimeler = explode(\" \", \"HTML CSS PHP MySQL\");\necho \"Kelime sayısı: \" . count($kelimeler) . \"<br>\";\necho implode(\" | \", $kelimeler);\n?>",
+      "textDiagram": "explode() ve implode() Çift Yönlü Dönüşüm:\n\n  \"HTML,CSS,PHP\"  --- explode(\",\", $metin) --->  [\"HTML\", \"CSS\", \"PHP\"]\n  \"HTML,CSS,PHP\"  <-- implode(\",\", $dizi)  ---   [\"HTML\", \"CSS\", \"PHP\"]"
+    },
+    {
+      "heading": "Matematik Fonksiyonları: Temel İşlemler, Yuvarlama ve Rastgele Sayı",
+      "coreIdea": "PHP, karmaşık matematiksel hesaplamaları kolaylaştırmak için zengin yerleşik matematik fonksiyonları sunar. abs() bir sayının mutlak değerini alır, pow($taban, $us) üs hesaplar, sqrt() ise karekök bulur. Ondalıklı sayıları tam sayıya veya belirli hassasiyete dönüştürmek için floor() (ondalık kısmı atıp aşağı tam sayıya indirir) ve round($sayi, $ondalik) (5 ve üzerini yukarı, 5 altını aşağı yuvarlar) kullanılır. Bir sayı grubu veya dizi içindeki en büyük ve en küçük değerleri bulmak için max() ve min() fonksiyonları, belirtilen aralıkta rastgele tam sayı üretmek içinse rand($min, $max) çağrılır.",
+      "bulletPoints": [
+        "abs(-15) -> 15; pow(2, 5) -> 32; sqrt(144) -> 12.",
+        "floor(5.89) -> 5 (her zaman aşağı/tam kısma indirir); round(5.89, 1) -> 5.9 (yakın basamağa yuvarlar).",
+        "max() ve min() fonksiyonlarına sayılar virgülle ayrılarak verilebileceği gibi doğrudan bir sayı dizisi de gönderilebilir.",
+        "rand($min, $max) verilen alt ve üst sınırlar dâhil olmak üzere rastgele tam sayı üretir (örneğin rand(-100, 100))."
+      ],
+      "examTip": "Yazılılarda floor(5.9) ile round(5.9) farkı sık sorulur: floor(5.9) kesinlikle 5 verirken, round(5.9) en yakın tam sayı olan 6'yı verir.",
+      "commonMistake": "floor() fonksiyonunun sayıyı normal yuvarlama yaptığını sanmak veya sqrt() fonksiyonuna negatif sayı gönderip NAN (sayı değil) sonucu almak.",
+      "codeExample": "<?php\necho \"Mutlak Değer: \" . abs(-24) . \"<br>\";       // 24\necho \"Üs (2^5): \" . pow(2, 5) . \"<br>\";           // 32\necho \"Karekök (81): \" . sqrt(81) . \"<br>\";       // 9\necho \"Floor (4.9): \" . floor(4.9) . \"<br>\";      // 4\necho \"Round (4.567, 2): \" . round(4.567, 2) . \"<br>\"; // 4.57\n\n$sayilar = array(12, -45, 98, 7);\necho \"En Büyük: \" . max($sayilar) . \" | En Küçük: \" . min($sayilar) . \"<br>\";\necho \"Rastgele (1-50): \" . rand(1, 50);\n?>",
+      "textDiagram": "Yuvarlama Karşılaştırması:\n  Sayı    |  floor() (Aşağı Tam)  |  round() (En Yakın)\n  --------|-----------------------|--------------------\n  3.2     |  3                    |  3\n  3.8     |  3                    |  4\n  2.536   |  2                    |  round(2.536, 2) => 2.54"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir fonksiyonda 'return' deyimi yerine 'echo' kullanıldığında ne tür bir kısıtlama ortaya çıkar?",
+      "options": [
+        "Fonksiyon hiçbir parametre alamaz.",
+        "Üretilen sonuç çağrıldığı satırdaki bir değişkene veya yeni bir hesaplamaya aktarılamaz, yalnızca ekrana basılır.",
+        "Fonksiyon program içinde yalnızca bir kez çağrılabilir.",
+        "Fonksiyon içinde döngü veya karar yapısı kullanılamaz."
+      ],
+      "correctIndex": 1,
+      "explanation": "echo yalnızca çıktıyı tarayıcıya gönderir; return ise sonucu fonksiyonun çağrıldığı noktaya değer olarak geri döndürür."
+    },
+    {
+      "question": "Türkiye saat dilimine göre geçerli tarih ve saati '29.10.2025 14:30' biçiminde yazdırmak için date() fonksiyonunda hangi biçim dizgisi kullanılmalıdır?",
+      "options": [
+        "date('D.M.Y H:m')",
+        "date('d.m.Y H:i')",
+        "date('d.m.y h:s')",
+        "date('j.n.Y i:H')"
+      ],
+      "correctIndex": 1,
+      "explanation": "date() içinde 'd' iki haneli günü, 'm' iki haneli ayı, 'Y' dört haneli yılı, 'H' 24 saatlik saati ve 'i' dakikayı temsil eder."
+    },
+    {
+      "question": "Bir metni belirlenen ayırıcı karaktere göre parçalayıp diziye dönüştüren ve ardından bir diziyi ayırıcıyla tekrar metne birleştiren fonksiyon çifti hangisidir?",
+      "options": [
+        "str_replace() ve nl2br()",
+        "strpos() ve strrpos()",
+        "explode() ve implode()",
+        "mb_substr() ve mb_str_split()"
+      ],
+      "correctIndex": 2,
+      "explanation": "explode() metni belirlenen ayraca göre bölerek dizi oluşturur; implode() ise dizi elemanlarını belirlenen ayraçla birleştirerek metin üretir."
+    },
+    {
+      "question": "Aşağıdaki PHP kodu çalıştırıldığında tarayıcı çıktısı ne olur?\n<?php\necho floor(7.9) + round(2.6);\n?>",
+      "options": [
+        "10",
+        "11",
+        "9",
+        "10.5"
+      ],
+      "correctIndex": 0,
+      "explanation": "floor(7.9) ondalık kısmı atarak 7 sonucunu verir; round(2.6) ise 3'e yuvarlanır. Toplamları 7 + 3 = 10 olur."
+    },
+    {
+      "question": "mktime() fonksiyonu kullanılarak bir tarihin Unix zaman damgasını hesaplarken parametrelerin doğru sırası aşağıdakilerden hangisidir?",
+      "options": [
+        "mktime(gün, ay, yıl, saat, dakika, saniye)",
+        "mktime(yıl, ay, gün, saat, dakika, saniye)",
+        "mktime(saat, dakika, saniye, ay, gün, yıl)",
+        "mktime(saat, dakika, saniye, gün, ay, yıl)"
+      ],
+      "correctIndex": 2,
+      "explanation": "mktime() fonksiyonunda parametreler sırasıyla (saat, dakika, saniye, ay, gün, yıl) biçiminde girilir ve tek haneli ay/günlerin önüne sıfır konmaz."
+    }
+  ]
+}

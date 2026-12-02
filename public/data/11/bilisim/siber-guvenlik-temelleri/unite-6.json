@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-sgt-u6",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 6,
+  "title": "Parola Atakları",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Parola, Şifre ve Hash Kavramları; Linux Shadow Yapısı",
+      "coreIdea": "Kimlik doğrulama sistemlerinde parola kullanıcının girdiği açık metin dizesi, şifreleme anahtarla geri çözülebilen koruma yöntemi, hash ise parolanın veri tabanında güvenle saklanması için üretilen tek yönlü özet değeridir.",
+      "bulletPoints": [
+        "Parolaların veri tabanında düz metin olarak tutulması büyük bir güvenlik zafiyetidir; bunun yerine kriptografik hash özetleri saklanır.",
+        "Linux işletim sistemlerinde kullanıcı hesap adları /etc/passwd dosyasında, parola özetleri ise yalnızca root yetkisiyle okunabilen /etc/shadow dosyasında tutulur.",
+        "/etc/shadow satırları ':' karakteriyle ayrılmış alanlardan oluşur; $1$ MD5, $5$ SHA-256 ve $6$ SHA-512 özet algoritmasını gösterir.",
+        "Shadow dosyasında ayrıca minimum/maksimum parola değişim günü, uyarı süresi ve hesabın geçersiz kalacağı tarih bilgileri de yer alır."
+      ],
+      "examTip": "Okul yazılılarında /etc/shadow içindeki özet önekleri ($1$ = MD5, $6$ = SHA-512) ve /etc/passwd ile /etc/shadow dosyalarının görev farkı sıkça sorulur.",
+      "commonMistake": "Linux'ta kullanıcı parolalarının herkes tarafından okunabilen /etc/passwd dosyasında açıkça saklandığını sanmak yanlıştır; parola özetleri /etc/shadow dosyasında tutulur.",
+      "codeExample": "# Linux /etc/shadow Satır Yapısı Örneği\n# kullanıcı : $algoritma$salt$hash : son_değişim : min : maks : uyarı : pasif : bitiş\nogrenci:$6$r8K9xP2m$7Qw...UzunOzet...:19850:0:90:7:::\n# $6$ -> SHA-512 kullanıldığını gösterir | 90 -> Maksimum parola geçerlilik günü"
+    },
+    {
+      "heading": "Çevrimiçi (On-Line) Parola Saldırıları ve Savunma",
+      "coreIdea": "Çevrimiçi parola saldırıları, aktif olarak çalışan SSH, FTP veya HTTP gibi ağ servislerinin giriş ekranlarına otomatik denemeler göndererek zayıf parolaları tespit etmeye çalışır; savunmada hesap kilitleme ve hız sınırı uygulanır.",
+      "bulletPoints": [
+        "Kaba kuvvet (Brute Force) saldırısı olası karakter kombinasyonlarını veya kelime listelerini deneme yanılma yoluyla canlı servise gönderir.",
+        "Hydra aracı (-l tek kullanıcı, -L kullanıcı dosyası, -P parola dosyası, -s özel port, -f/-F ilk eşleşmede durdur, -e nsr boş/aynı parola testi) birçok protokolü destekler.",
+        "Medusa aracı (-h hedef IP, -u/-U kullanıcı, -P parola listesi, -M servis modülü, -F eşleşmede durdur) paralel çalışan bir başka denetim aracıdır.",
+        "Çevrimiçi saldırıları önlemek için başarısız giriş sayısı sınırlandırılmalı, Fail2Ban gibi IP engelleme mekanizmaları kurulmalı ve SSH'ta parola yerine anahtar tabanlı giriş tercih edilmelidir."
+      ],
+      "examTip": "Hydra ve Medusa parametrelerinde küçük/büyük harf farkına dikkat et: Küçük '-l' tek bir kullanıcı adını, büyük '-L' ise kullanıcı adlarını içeren dosya yolunu belirtir.",
+      "commonMistake": "Çevrimiçi bir serviste kaba kuvvet denemelerinin hiçbir engele takılmadan sınırsız hızda sürebileceğini sanmak yanlıştır; modern sistemler birkaç hatalı denemede IP'yi veya hesabı kilitler.",
+      "codeExample": "# İzole Lab Ortamında Kendi SSH Servisinin Zayıf Parola Denetimi\nhydra -L kullanicilar.txt -P zayif_parolalar.txt -f 192.168.56.102 ssh\nmedusa -h 192.168.56.102 -u testuser -P zayif_parolalar.txt -M ssh -F\n# Savunma: /etc/ssh/sshd_config içinde PermitRootLogin no & Fail2Ban ile 5 hatada engelleme"
+    },
+    {
+      "heading": "Hedefe Özel Kelime ve Sözlük Listeleri (CeWL ve Crunch)",
+      "coreIdea": "Klasik rastgele denemeler yerine hedef kurumla veya kullanıcı alışkanlıklarıyla ilişkili özel kelime ve desen listeleri oluşturmak, parola dayanıklılık testlerinin süresini dramatik biçimde kısaltır.",
+      "bulletPoints": [
+        "Sözlük saldırıları tüm karakter uzayını taramak yerine anlamlı kelimeler, rakamlar ve yaygın kalıplardan oluşan listeleri kullanır.",
+        "CeWL (-d tarama derinliği, -m en az karakter uzunluğu, -e e-posta çıkarma, -w dosyaya kaydetme), bir web sitesindeki kelimeleri tarayarak kuruma özgü kelime listesi çıkarır.",
+        "Crunch aracı, charset.lst içindeki karakter kümelerini veya '-t' şablon kalıplarını kullanarak kurallı sözlük listeleri üretir.",
+        "Crunch '-t' kalıp sembolleri: '@' küçük harf, ',' büyük harf, '%' rakam ve '^' özel karakter yerleştirir."
+      ],
+      "examTip": "Yazılılarda Crunch'ın '-t' şablon karakterleri (@ = küçük harf, , = büyük harf, % = rakam, ^ = özel karakter) çok sık soru olarak gelir; her birinin görevini ezberle.",
+      "commonMistake": "CeWL aracının doğrudan uzak sunucunun parolasını kırdığını düşünmek yanlıştır; CeWL yalnızca web sayfası metinlerinden olası kelimeleri derleyip liste dosyası hazırlar.",
+      "codeExample": "# CeWL ve Crunch ile Parola Politikası Test Listesi Üretme (Lab)\ncewl -d 2 -m 8 -w kurum_kelimeler.txt https://test-lab.local\n\n# İlk 4 karakteri '2026', sonraki 3'ü büyük harf, son 2'si rakam (9 karakter) desen testi:\ncrunch 9 9 -t 2026,,,%% -o desen_test.txt"
+    },
+    {
+      "heading": "Çevrimdışı (Off-Line) Parola Analizi ve Rainbow Tabloları",
+      "coreIdea": "Çevrimdışı saldırılar, ele geçirilmiş veya yedeklenmiş hash dosyaları üzerinde ağ hız sınırına takılmadan yerel işlemci/ekran kartı gücüyle gerçekleştirilir; bu risklere karşı tuzlama (salt) mekanizması kritik koruma sağlar.",
+      "bulletPoints": [
+        "John the Ripper, /etc/shadow veya hash dosyalarındaki zayıf parolaları çevrimdışı analiz edip '--show' ile sonuçları raporlar.",
+        "Hashcat (-m algoritma kodu örn. 0=MD5, -a saldırı modu örn. 0=sözlük), GPU hızlandırması sayesinde yüksek hızda hash denetimi yapar.",
+        "Rainbow Table (Gökkuşağı Tablosu), parolaların ve önceden hesaplanmış hash değerlerinin zincirler hâlinde saklandığı hazır arama tablolarıdır (rtgen, rtsort, rcrack).",
+        "Salt (Tuzlama), özet alınmadan önce her parolanın başına/sonuna/ortasına benzersiz rastgele bir karakter dizisi ekleyerek aynı parolaya sahip iki kullanıcının bile farklı hash üretmesini sağlar ve Rainbow tablolarını etkisizleştirir."
+      ],
+      "examTip": "Sınavda 'Rainbow Table saldırılarını boşa çıkaran en temel yöntem nedir?' sorusunun cevabı kesinlikle 'Salt (Tuzlama)' eklemektir.",
+      "commonMistake": "Hydra ve Medusa'yı çevrimdışı hash kırma aracı sanmak ya da John the Ripper'ı ağ üzerinden canlı SSH girişine saldıran çevrimiçi araç sanmak yaygın bir kavram karışıklığıdır.",
+      "textDiagram": "[Salt Olmadan]  \"siber123\" --> Hash --> \"e10adc...\" (Rainbow Tablosunda anında bulunur!)\n\n[Salt Eklenince] \"siber123\" + Salt(\"k9#Qp\") --> Hash --> \"9f4b82...\" (Hazır tabloda YOK!)\n\nAraç Ayrımı:\n  Çevrimiçi (Canlı Servis) : Hydra, Medusa, Ncrack\n  Çevrimdışı (Hash Dosyası): John the Ripper, Hashcat, RainbowCrack (rcrack)"
+    },
+    {
+      "heading": "Teknik Olmayan Parola Atakları ve Parola Politikaları",
+      "coreIdea": "Saldırganlar teknik şifre çözme araçları kadar insan zafiyetlerini hedef alan teknik olmayan yöntemlerle de kimlik bilgilerini ele geçirebilir; bu yüzden teknik önlemler kullanıcı farkındalığıyla birleştirilmelidir.",
+      "bulletPoints": [
+        "Sosyal mühendislik (oltalama, sahte destek çağrıları) ve fiziksel takip/omuz sörfü hiçbir teknik araç gerektirmeden parola sızdırabilir.",
+        "Keylogger (tuş kaydedici) yazılımlar klavye vuruşlarını gizlice kaydederek kullanıcının girdiği parolaları doğrudan saldırgana iletir.",
+        "Pass-the-Hash gibi yöntemler düz metin parolayı çözmeden ele geçirilen kimlik özetinin kendisini ağ oturumlarında kullanmayı hedefler.",
+        "Güçlü savunma için uzun ve benzersiz parolalar, Çok Faktörlü Kimlik Doğrulama (MFA/2FA), güncel antivirüs/EDR yazılımları ve düzenli kullanıcı eğitimleri uygulanmalıdır."
+      ],
+      "examTip": "Yazılılarda Keylogger kullanımı ve sosyal mühendislik 'Teknik Olmayan Parola Atakları' başlığı altında sorulur; korunma yolu olarak MFA ve dijital okuryazarlık vurgulanır.",
+      "commonMistake": "Çok karmaşık bir parola belirlemenin keylogger bulaşmış bir bilgisayarda veya oltalama sitesine girildiğinde de hesabı koruyacağını sanmak tehlikeli bir yanılgıdır.",
+      "textDiagram": "[Parola Saldırı Türleri ve Savunma Katmanları]\n  1. Çevrimiçi Ataklar    ---> Savunma: Hesap kilitleme, Fail2Ban, MFA\n  2. Çevrimdışı Ataklar   ---> Savunma: Güçlü hash (bcrypt/SHA-512) + Rastgele Salt\n  3. Teknik Olmayan Atak ---> Savunma: Kullanıcı farkındalığı, Antivirüs/EDR, MFA"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Linux sistemlerde /etc/shadow dosyası incelendiğinde kullanıcı parola alanının '$6$' önekiyle başladığı görülüyor. Bu ifade parola özetlemesinde hangi algoritmanın kullanıldığını belirtir?",
+      "options": [
+        "MD5",
+        "DES",
+        "SHA-512",
+        "AES-256"
+      ],
+      "correctIndex": 2,
+      "explanation": "Linux /etc/shadow formatında '$1$' MD5'i, '$5$' SHA-256'yı, '$6$' ise SHA-512 özetleme algoritmasını ifade eder."
+    },
+    {
+      "question": "Aşağıdaki araçlardan hangisi ağdaki canlı bir servise paket göndermek yerine, sistemden elde edilmiş hash özet dosyasını GPU/CPU gücüyle çevrimdışı (off-line) olarak analiz etmek için kullanılır?",
+      "options": [
+        "Hydra",
+        "Medusa",
+        "Hashcat",
+        "CeWL"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hashcat (ve John the Ripper) ele geçirilmiş hash dosyaları üzerinde çevrimdışı parola analizi yapan araçlardır; Hydra ve Medusa ise çevrimiçi servislere deneme yapar."
+    },
+    {
+      "question": "Crunch aracıyla 8 karakterli, ilk 3 karakteri 'lab', sonraki 3 karakteri küçük harf, son 2 karakteri ise özel karakter olacak şekilde bir test listesi oluşturmak isteyen uzman hangi '-t' şablonunu yazmalıdır?",
+      "options": [
+        "-t lab@@@^^",
+        "-t lab,,,%%",
+        "-t lab%%%@@",
+        "-t lab^^^,,"
+      ],
+      "correctIndex": 0,
+      "explanation": "Crunch şablonlarında '@' küçük harfleri, ',' büyük harfleri, '%' rakamları ve '^' özel karakterleri temsil eder; bu nedenle 'lab@@@^^' doğrudur."
+    },
+    {
+      "question": "Önceden hesaplanmış düz metin-hash eşleşmelerini barındıran Rainbow Table (Gökkuşağı Tablosu) saldırılarını etkisiz hâle getirmek için hash işleminden önce parolaya rastgele veri eklenmesi yöntemine ne ad verilir?",
+      "options": [
+        "Sniffing",
+        "Salt (Tuzlama)",
+        "Flooding",
+        "Fuzzing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Salt (tuzlama), her parolaya özetlenmeden önce benzersiz rastgele bir karakter dizisi ekleyerek hazır Rainbow tablolarının kullanılmasını engeller."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi teknik olmayan parola ataklarına örnek olarak gösterilebilir?",
+      "options": [
+        "Hashcat ile MD5 özetlerini GPU üzerinde taramak",
+        "Crunch ile 10 haneli sayısal sözlük üretmek",
+        "Sosyal mühendislik ve tuş kaydedici (keylogger) ile parola elde etmek",
+        "Hydra aracına FTP portunu vererek kelime listesi denemek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sosyal mühendislik, fiziksel takip ve keylogger kullanımı teknik olmayan parola atakları sınıfında yer alır."
+    }
+  ]
+}

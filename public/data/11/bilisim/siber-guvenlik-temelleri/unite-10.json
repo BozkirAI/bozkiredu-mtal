@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-sgt-u10",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 10,
+  "title": "Web Güvenliği",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Web Uygulama Güvenliği ve Hatalı Güvenlik Yapılandırması",
+      "coreIdea": "Web uygulamaları tarayıcı üzerinden her yerden erişilebildiği için saldırganların birincil hedeflerindendir; OWASP Top 10 listesinde üst sıralarda yer alan Hatalı Güvenlik Yapılandırması küçük ihmallerle tam sistem ele geçirilmesine yol açabilir.",
+      "bulletPoints": [
+        "Varsayılan kullanıcı adı ve parolaların değiştirilmemesi, gereksiz servislerin açık bırakılması ve güncellenmeyen kütüphaneler başlıca yapılandırma zafiyetleridir.",
+        "Sunucuda unutulan test sayfaları, hata ayıklama (debug) çıktıları ve korumasız dizin listelemeleri saldırganlara önemli ipuçları verir.",
+        "OWASP önerilerine göre web platformları düzenli güncellenmeli, kullanılmayan servisler ve test hesapları silinmelidir.",
+        "Sunucu ile veri tabanı arasındaki iletişim şifrelenmeli ve üçüncü taraf bileşenlerin yalnızca güvenilir kaynaklardan gelmesi sağlanmalıdır."
+      ],
+      "examTip": "Yazılılarda OWASP Top 10 içindeki 'Hatalı Güvenlik Yapılandırması'na verilecek 3 somut örnek (varsayılan parola, gereksiz açık servis, güncel olmayan yazılım) ile çözüm önerilerini bilmek gerekir.",
+      "commonMistake": "Uygulamanın kaynak kodunda hiç hata olmamasının web sitesini güvenli kılmaya yeteceğini sanmak yanlıştır; sunucu ve veri tabanı ayarlarındaki yapılandırma hataları da aynı derecede risklidir.",
+      "textDiagram": "[Hatalı Güvenlik Yapılandırması Riskleri]       [OWASP Sertleştirme Adımları]\n  |-- Varsayılan admin/test hesapları      --->  Varsayılanları ve test hesaplarını sil\n  |-- Açık ama kullanılmayan servisler     --->  Gereksiz port/servisleri kapat\n  |-- Güncellenmemiş kütüphane/CMS         --->  Düzenli yama ve sürüm güncellemesi yap\n  |-- Şifresiz sunucu-VTYS trafiği         --->  Bağlantıyı TLS ile şifrele"
+    },
+    {
+      "heading": "Web Servisleri ve Keşif Yöntemleri (WSDL, WADL, Proxy, Fuzzing)",
+      "coreIdea": "Web servisleri HTTP üzerinden istemci ve sunucu arasında veri alışverişi sağlar; güvenlik denetimlerinde servis uç noktalarının ve bekledikleri parametrelerin belirlenmesi keşif aşamasının temelidir.",
+      "bulletPoints": [
+        "SOAP servisleri metot ve veri yapılarını XML tabanlı WSDL dosyasıyla, REST servisleri ise WADL dokümanlarıyla tanımlayabilir.",
+        "Web servisi keşfi üç ana yolla yapılır: Proxy yazılımıyla trafiği inceleme (Burp Suite, OWASP ZAP), arama motorlarıyla açık WSDL/dizin tarama ve Fuzzing.",
+        "Burp Suite içinde Repeater, Intruder, Decoder, Spider, Scanner, Comparer ve Sequencer gibi analiz modülleri bulunur; ücretsiz sürümü Kali Linux'ta yer alır.",
+        "Fuzzing (örneğin Kali'de wfuzz aracı), uç noktalara çok sayıda kelime ve parametre deneyerek gizli kalmış API yollarını ve hata veren girişleri saptar."
+      ],
+      "examTip": "Sınavda WSDL (SOAP) ve WADL (REST) açılımları ile Burp Suite'in modülleri (Repeater, Intruder, Decoder, Spider) ve wfuzz'un ne işe yaradığı sıkça sorulur.",
+      "commonMistake": "Fuzzing işleminin yalnızca web sayfalarını görsel olarak taradığını sanmak yanlıştır; wfuzz gibi araçlar kelime listeleriyle otomatik HTTP istekleri yollayıp yanıt kodlarına göre gizli servisleri bulur.",
+      "codeExample": "# Yerel Test Ortamında Web Servis Uç Noktası Denetimi (wfuzz)\nwfuzz -c --hc 404 -w ws_listesi.txt http://127.0.0.1:8080/FUZZ\n# --hc 404 : Bulunamayan (404) yanıtları gizleyerek aktif web servis uçlarını listeler\n# Proxy inceleme: Tarayıcı trafiğini 127.0.0.1:8080 üzerinden Burp Suite / OWASP ZAP'a yönlendir"
+    },
+    {
+      "heading": "Open Redirect, XSS ve HTML Injection Zafiyetleri",
+      "coreIdea": "Kullanıcı girdisinin doğrulanmadan yönlendirme başlıklarına veya HTML/JavaScript çıktısına yerleştirilmesi; kullanıcıları sahte sitelere çekmeye, oturum çerezlerini çalmaya ve sayfa içeriğini bozmaya olanak tanır.",
+      "bulletPoints": [
+        "URL Yönlendirme (Open Redirect): Parametreden gelen adresi kontrol etmeden 'header(\"Location: \" . $_GET[\"go\"])' ile yönlendirme yapılmasıdır; base64 kodlaması da koruma sağlamaz, güvenli URL beyaz listesi (whitelist) kullanılmalıdır.",
+        "XSS (Cross-Site Scripting): Kullanıcı tarayıcısında izinsiz JavaScript kodu çalıştırılmasıdır; Stored (veritabanında kalıcı), Reflected (link/parametre üzerinden anlık) ve DOM XSS (tarayıcı DOM nesneleri üzerinden) türleri vardır.",
+        "XSS ile oturum çerezleri çalınabilir, kullanıcı zararlı sayfalara yönlendirilebilir veya sayfa içeriği değiştirilebilir.",
+        "HTML Injection: Yorum veya arama kutusu gibi alanlara ham HTML etiketleri (örneğin sahte VIP/giriş bağlantısı) enjekte ederek kullanıcıları oltalama (phishing) tuzağına düşürür; savunmada HTML çıktı kodlaması (htmlspecialchars) şarttır."
+      ],
+      "examTip": "XSS türlerini sınavda şöyle ayır: Veri tabanına yazılıp her ziyaretçide çalışıyorsa Stored XSS, linke tıklanınca anlık yansıyorsa Reflected XSS, sunucu değil tarayıcı DOM yapısında işleniyorsa DOM XSS'tir.",
+      "commonMistake": "Yönlendirme parametresini Base64 ile kodlamanın Open Redirect açığını kapattığını düşünmek yanlıştır; sunucu decode ettiği için beyaz liste (allowlist) kontrolü yoksa açık devam eder.",
+      "codeExample": "// 1) Open Redirect Savunması (İzinli Alan Adı Beyaz Listesi)\n$izinli_adresler = ['https://okul.edu.tr', 'https://duyuru.okul.edu.tr'];\nif (in_array($_GET['go'], $izinli_adresler, true)) {\n    header('Location: ' . $_GET['go']);\n}\n\n// 2) XSS & HTML Injection Savunması (Çıktı Kodlama)\necho htmlspecialchars($kullanici_yorumu, ENT_QUOTES, 'UTF-8');"
+    },
+    {
+      "heading": "LFI / RFI Açıkları ve Otomatize Zafiyet Tarama (W3af, Wafw00f)",
+      "coreIdea": "Dosya dahil etme parametrelerinin kısıtlanmaması yerel veya uzaktaki zararlı dosyaların çalıştırılmasına yol açarken, W3af ve Wafw00f gibi araçlar bu web açıklarının ve güvenlik duvarlarının otomatik tespitini sağlar.",
+      "bulletPoints": [
+        "LFI (Local File Inclusion): Uygulamanın dışarıdan aldığı dosya adı parametresini kontrol etmeden sunucudaki yerel dosyaları (yapılandırma veya sistem dosyaları) dahil edip göstermesidir.",
+        "RFI (Remote File Inclusion): Aynı mantıkla sunucunun harici bir URL üzerinden uzaktaki zararlı bir kod dosyasını çekip çalıştırmasıdır; PHP ayarlarında uzaktan dosya dahil etme (allow_url_include) kapatılmalıdır.",
+        "Hem LFI hem RFI'ya karşı yalnızca izin verilen klasör ve dosya adlarından oluşan katı beyaz liste (whitelist) denetimi uygulanmalıdır.",
+        "Otomatize keşifte Wafw00f sitenin önündeki WAF türünü belirler, WPScan WordPress açıklarını tarar, W3af ise XSS, SQLi, LFI, RFI ve Buffer Overflow açıklarını otomatik tarayıp raporlar."
+      ],
+      "examTip": "LFI ile RFI farkı net sorulur: LFI (Local) sunucunun kendi içindeki yetkisiz dosyaları okur/dahil eder; RFI (Remote) ise başka bir sunucudaki zararlı dosyayı URL üzerinden çağırıp çalıştırır.",
+      "commonMistake": "LFI/RFI açığının yalnızca PHP diline özgü olduğunu sanmak yanlıştır; dosya yolunu kullanıcı girdisinden denetimsiz alan tüm web dilleri ve sunucular aynı riski taşır.",
+      "codeExample": "// GÜVENSİZ: Doğrudan $_GET ile dosya dahil etme (LFI/RFI Riski)\n// include('sayfalar/' . $_GET['kaynak']);\n\n// GÜVENLİ: Katı Beyaz Liste (Allow-list) Doğrulaması\n$izinli_sayfalar = ['hakkimizda' => 'hakkimizda.php', 'iletisim' => 'iletisim.php'];\n$secim = $_GET['kaynak'] ?? 'hakkimizda';\ninclude 'sayfalar/' . ($izinli_sayfalar[$secim] ?? 'hata.php');"
+    },
+    {
+      "heading": "WAF (Web Uygulama Güvenlik Duvarı) ve Filtre Atlatma Analizi",
+      "coreIdea": "WAF, geleneksel güvenlik duvarlarından farklı olarak 7. katmanda HTTP/HTTPS web isteklerini inceler; ancak yalnızca kara listeye (blacklist) dayalı veya eksik yapılandırılmış WAF kuralları çeşitli kodlama yöntemleriyle atlatılabilir.",
+      "bulletPoints": [
+        "Yanlış veya eksik SSL/TLS yapılandırması yapılan sistemlerde şifreli trafiğin içeriği WAF/IPS tarafından denetlenemediği için saldırılar filtreden geçebilir.",
+        "Yalnızca belirli kalıpları engelleyen kara liste kuralları; büyük-küçük harf karmaşıklaştırma (<ScriPt>), HTTP parametre değişikliği veya filtre ifadelerinin esnetilmesiyle aşılabilir.",
+        "Encoding (kodlama) teknikleri, özel karakterleri (örneğin tek tırnak yerine URL Encode %27, Hex veya Unicode) farklı biçimde sunarak basit imza kontrollerini atlatmayı hedefler.",
+        "Güçlü WAF savunması için SSL trafiği güvenli biçimde incelenmeli, sunucu tarafında girdi önce decode edilip (kanonikleştirilip) ardından beyaz liste kurallarıyla doğrulanmalıdır."
+      ],
+      "examTip": "Sınavda WAF'ın çalıştığı OSI katmanı (7. Katman / Uygulama) ve kara liste filtrelerinin neden zayıf kaldığı (encoding ve büyük/küçük harf karmaşıklaştırmasına takılmaması) önemli sorulardır.",
+      "commonMistake": "Ön tarafa bir WAF cihazı yerleştirmenin yazılımcının girdi doğrulaması ve parametreli sorgu yazma sorumluluğunu ortadan kaldırdığını düşünmek tehlikeli bir hatadır.",
+      "textDiagram": "[Zayıf Kara Liste WAF]  <ScriPt> veya %27 (Encoding) ---> Basit imza eşleşmez -> ATLATILIR!\n\n[Savunma Mimarisi]      1. SSL/TLS İnceleme + Güncel İmzalar\n                        2. Kanonikleştirme (Önce tüm encoding katmanlarını çöz)\n                        3. Beyaz Liste (Whitelist) + Uygulama İçi Güvenli Kodlama"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi OWASP'ın web uygulamalarında hatalı güvenlik yapılandırmasını önlemek için önerdiği tedbirlerden biri değildir?",
+      "options": [
+        "Kullanılmayan servisleri ve varsayılan test kullanıcılarını kaldırmak",
+        "Web platformunu ve üçüncü parti kütüphaneleri güncel tutmak",
+        "Sunucu ile veri tabanı arasındaki bağlantıyı şifrelemek",
+        "Hata ayıklama amacıyla tüm sistem ve veritabanı hatalarını ziyaretçilere açık göstermek"
+      ],
+      "correctIndex": 3,
+      "explanation": "Detaylı sistem hata mesajlarını ziyaretçilere göstermek saldırganlara bilgi sızdıran bir yapılandırma hatasıdır; OWASP güvenli varsayılan ayarları ve güncelliği önerir."
+    },
+    {
+      "question": "Bir web sitesinin yorum formuna yerleştirilen kötü amaçlı JavaScript kodunun veritabanına kaydedilerek sayfayı açan her kullanıcının tarayıcısında çalışmasına yol açan XSS türü hangisidir?",
+      "options": [
+        "Reflected XSS",
+        "Stored XSS",
+        "Open Redirect",
+        "RFI"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zararlı kodun sunucu/veritabanına kalıcı olarak kaydedilip sayfayı görüntüleyen tüm kullanıcılarda çalıştırılması Stored (Kalıcı) XSS'tir."
+    },
+    {
+      "question": "Bir PHP web uygulamasındaki 'include(\"sayfalar/\" . $_GET[\"kaynak\"]);' satırı üzerinden saldırganın başka bir web sunucusunda barındırdığı zararlı bir PHP dosyasını URL ile çağırıp çalıştırması hangi zafiyet türüdür?",
+      "options": [
+        "RFI (Remote File Inclusion)",
+        "HTML Injection",
+        "Open Redirect",
+        "Wafw00f"
+      ],
+      "correctIndex": 0,
+      "explanation": "Uzaktaki bir sunucuda yer alan dosyanın URL üzerinden uygulamaya dahil edilip çalıştırılması RFI (Remote File Inclusion) açığıdır."
+    },
+    {
+      "question": "Bir web sitesinin önünde hangi Web Uygulama Güvenlik Duvarının (WAF) konumlandığını tespit etmek için aşağıdaki araçlardan hangisi kullanılır?",
+      "options": [
+        "Wafw00f",
+        "WPScan",
+        "Sqlmap",
+        "Airmon-ng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wafw00f, hedef web uygulamasının önünde çalışan WAF veya yük dengeleyici güvenlik sisteminin türünü belirlemek için kullanılan keşif aracıdır."
+    },
+    {
+      "question": "Yalnızca kara liste (blacklist) mantığıyla yazılmış bir WAF filtresinin '<script>' etiketini engellediği hâlde '<ScriPt>' veya URL kodlanmış (%27) ifadeleri yakalayamaması durumunda savunma açısından ne yapılmalıdır?",
+      "options": [
+        "WAF cihazı tamamen devre dışı bırakılmalıdır.",
+        "HTTPS ve SSL sertifikaları kaldırılmalıdır.",
+        "Girdiler önce sunucuda/WAF'ta çözümlenip (kanonikleştirilip) ardından beyaz liste ve çıktı kodlamasıyla doğrulanmalıdır.",
+        "Yalnızca istemci tarayıcısında JavaScript uyarısı eklenmelidir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Encoding ve büyük-küçük harf atlatmalarını önlemek için gelen istekler çözümlenip standart biçime getirilmeli, kara liste yerine beyaz liste doğrulaması ve uygulama içi güvenli kodlama uygulanmalıdır."
+    }
+  ]
+}

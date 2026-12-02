@@ -1,0 +1,180 @@
+{
+  "id": "12-bilisim-wp-u5",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 5,
+  "title": "Form İşlemleri",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "<form> Etiketi ve Temel Nitelikleri (name, action, method)",
+      "coreIdea": "Kullanıcıyla etkileşimli web uygulamaları geliştirmek için verilerin toplanıp sunucuya gönderilmesini sağlayan yapı HTML formlarıdır. Tüm form bileşenleri <form>...</form> etiketleri arasında yer alır. Form etiketinde üç temel nitelik öne çıkar: 'name' forma bir ad verir, 'action' form gönderildiğinde verilerin hangi PHP dosyasına iletileceğini belirtir, 'method' ise verilerin taşınma yöntemini (GET veya POST) belirler. PHP tarafında bir form alanının değerini okuyabilmek için ilgili her elemana mutlaka benzersiz veya amacına uygun bir 'name' niteliği verilmelidir; görünümü iyileştirmek için de Bootstrap sınıflarından yararlanılır.",
+      "bulletPoints": [
+        "action niteliği boş bırakılırsa veya aynı dosya adı yazılırsa form verileri bulunduğumuz sayfaya gönderilir.",
+        "Form içindeki her input, textarea veya select elemanının 'name' niteliği PHP'de $_GET['ad'] / $_POST['ad'] anahtarına dönüşür.",
+        "Bootstrap kütüphanesinde 'form-control' ve 'btn btn-primary' gibi sınıflar formları hızlıca duyarlı ve düzenli gösterir.",
+        "Dosya yükleme yapılacaksa <form> etiketine ek olarak enctype=\"multipart/form-data\" niteliği eklenir."
+      ],
+      "examTip": "Yazılılarda bir formun verisi PHP sayfasında okunamıyorsa ilk kontrol edilecek iki şey: <form> içinde 'action'/'method' doğru mu ve input elemanında 'name' niteliği yazılmış mı?",
+      "commonMistake": "Form elemanına 'id' verip 'name' niteliğini yazmayı unutmak; PHP sunucu tarafında 'id' değerini değil yalnızca 'name' değerini alır.",
+      "codeExample": "<form name=\"iletisimFormu\" action=\"iletisim.php\" method=\"post\">\n  <label>Adınız:</label>\n  <input type=\"text\" name=\"adSoyad\" class=\"form-control\" required>\n  <button type=\"submit\" class=\"btn btn-primary mt-2\">Gönder</button>\n</form>",
+      "textDiagram": "<form> Etiketi Nitelik Görevleri:\n  name=\"...\"    --> Formun adı\n  action=\"...\"  --> Verilerin gönderileceği hedef PHP dosyası\n  method=\"...\"  --> Veri taşıma yöntemi (get / post)"
+    },
+    {
+      "heading": "<input> Etiketi ve Temel Türleri (text, password, radio, checkbox, submit, reset)",
+      "coreIdea": "Formlarda veri girişi denince akla gelen en temel etiket kapatma etiketi bulunmayan <input> etiketidir. 'type' niteliğine verilen değere göre farklı giriş alanlarına dönüşür: 'text' tek satırlık metin alır, 'password' yazılan karakterleri gizler. Çoklu seçeneklerden yalnızca birinin seçilmesi gerektiğinde kullanılan 'radio' butonlarda, aynı gruba ait tüm seçeneklerin 'name' değeri birebir aynı olmalıdır. Birden fazla seçime izin veren 'checkbox' onay kutularında ise seçilen her kutunun okunabilmesi için farklı 'name' (veya dizi adı) verilir. 'submit' formu action adresine yollar, 'reset' form alanlarını sıfırlar.",
+      "bulletPoints": [
+        "type=\"text\": Ad, soyad, kullanıcı adı gibi tek satırlık açık metin girişi sağlar.",
+        "type=\"password\": Parola alanlarında karakterleri nokta veya yıldız ile maskeleyerek gizler.",
+        "type=\"radio\": Tek seçim yaptırır; gruptaki butonların 'name' değerleri aynı tutulmalıdır. type=\"checkbox\" ise çoklu seçim sunar.",
+        "checked niteliği bir radio veya checkbox'ı sayfa açılışında seçili getirir; disabled niteliği ise elemana tıklanmasını engeller."
+      ],
+      "examTip": "Sınavda 'Radio butonlarda neden aynı name kullanılır?' sorusuna: aynı gruptan yalnızca tek bir seçeneğin işaretlenebilmesi için cevabını ver.",
+      "commonMistake": "Radio butonların hepsine farklı name (onay1, onay2) verip kullanıcının aynı anda birden fazla seçeneği seçebilmesine neden olmak.",
+      "codeExample": "<form action=\"kayit.php\" method=\"post\">\n  Kullanıcı Adı: <input type=\"text\" name=\"kAdi\"><br>\n  Şifre: <input type=\"password\" name=\"sifre\"><br>\n\n  <!-- Radio: Aynı name -->\n  <input type=\"radio\" name=\"cinsiyet\" value=\"K\" checked> Kadın\n  <input type=\"radio\" name=\"cinsiyet\" value=\"E\"> Erkek<br>\n\n  <!-- Checkbox: Farklı name -->\n  <input type=\"checkbox\" name=\"onay1\" value=\"HTML\" checked> HTML\n  <input type=\"checkbox\" name=\"onay2\" value=\"PHP\"> PHP\n  <input type=\"checkbox\" name=\"onay3\" disabled> Bakımda<br>\n\n  <input type=\"submit\" value=\"Gönder\">\n  <input type=\"reset\" value=\"Temizle\">\n</form>",
+      "textDiagram": "Radio vs Checkbox Karşılaştırması:\n  Radio    : (o) Seçenek A   ( ) Seçenek B   --> Tek seçim, AYNI name\n  Checkbox : [x] Seçenek 1   [x] Seçenek 2   --> Çoklu seçim, FARKLI name (veya name[])"
+    },
+    {
+      "heading": "HTML5 Input Türleri, <textarea> ve <select> Etiketleri",
+      "coreIdea": "Modern HTML formları yalnızca düz metin ve parola ile sınırlı değildir. <input> etiketinin 'color', 'date', 'month', 'week', 'time', 'datetime-local', 'email', 'url', 'number', 'range', 'search' ve 'file' gibi özel türleri tarayıcı düzeyinde kolay seçim ve doğrulama sunar. Çok satırlı uzun metinler (adres, yorum, mesaj) için kapatma etiketi bulunan <textarea cols='30' rows='5'></textarea> kullanılır. Açılır listeden seçim yaptırmak içinse <select> içinde <option> etiketleri tanımlanır; çoklu seçim için 'multiple', seçenekleri başlıklar altında gruplamak için <optgroup label='...'> etiketi eklenir.",
+      "bulletPoints": [
+        "Input type='email' e-posta formatını, 'url' web adresi formatını, 'number' min/max sınırlarıyla sayı girişini, 'range' kaydırma çubuğunu sağlar.",
+        "<textarea> boyutları cols (sütun) ve rows (satır) nitelikleriyle ayarlanır; placeholder içine ipucu metni yazılır.",
+        "<select> açılır listesinde her seçenek <option value='...'>Metin</option> içinde yer alır; varsayılan seçili öğeye 'selected' eklenir.",
+        "Listede birden fazla seçeneğin Ctrl ile seçilebilmesi için <select multiple>, kategorilere ayırmak için <optgroup label='...'> kullanılır."
+      ],
+      "examTip": "<input> etiketinde kapatma etiketi yokken <textarea></textarea> ve <select></select> etiketlerinin mutlaka kapatılması gerektiğini unutma.",
+      "commonMistake": "<textarea> içine varsayılan metni value=\"...\" niteliğiyle yazmaya çalışmak; oysa metin <textarea>buraya</textarea> arasına veya placeholder niteliğine yazılır.",
+      "codeExample": "<label>Doğum Tarihi:</label>\n<input type=\"date\" name=\"dogum\" class=\"form-control\">\n<label>Yaş (18-65):</label>\n<input type=\"number\" name=\"yas\" min=\"18\" max=\"65\" class=\"form-control\">\n\n<label>Adres:</label>\n<textarea name=\"adres\" cols=\"30\" rows=\"4\" placeholder=\"Açık adresinizi yazınız.\"></textarea>\n\n<label>Ders Seçimi:</label>\n<select name=\"ders\">\n  <optgroup label=\"Meslek Dersleri\">\n    <option value=\"wp\" selected>Web Programcılığı</option>\n    <option value=\"vt\">Veri Tabanı</option>\n  </optgroup>\n</select>",
+      "textDiagram": "Form Elemanı Seçim Rehberi:\n  - Tek satır veri / şifre / tarih / sayı --> <input type=\"...\">\n  - Uzun, çok satırlı yorum / adres      --> <textarea rows cols></textarea>\n  - Açılır liste / gruplanmış seçenekler  --> <select><optgroup><option>"
+    },
+    {
+      "heading": "GET ve POST Metotlarının Farkları ve PHP'de Veri Alma",
+      "coreIdea": "Kullanıcının forma girdiği verilerin işlenmek üzere sunucuya taşınmasında GET ve POST olmak üzere iki temel HTTP metodu kullanılır. GET metodunda form verileri URL adres çubuğunun sonuna '?anahtar=deger&...' biçiminde eklenerek gönderilir; bu nedenle adres çubuğunda görünür ve şifre gibi gizli bilgiler için uygun değildir, ancak arama veya filtreleme sayfalarında yer imi alınabilmesi avantajdır. POST metodunda ise veriler HTTP isteğinin gövdesinde (adres çubuğunda görünmeden) taşınır; kullanıcı girişi, kayıt ve dosya yükleme gibi işlemlerde mutlaka POST seçilmelidir. PHP tarafında bu verilere $_GET['ad'] ve $_POST['ad'] süper küresel dizileriyle erişilir.",
+      "bulletPoints": [
+        "GET metodu: Veriler adres çubuğunda açık görünür, karakter sınırı vardır ve yalnızca arama/sayfalama/resim çağırma gibi gizli olmayan işlemlerde kullanılır.",
+        "POST metodu: Veriler URL'de görünmez, büyük boyutlu veri ve dosya aktarabilir; parola ve kişisel bilgilerde zorunludur.",
+        "PHP'de metodun adına göre $_GET['alanAdi'] veya $_POST['alanAdi'] dizisinden değer okunur.",
+        "Formun action niteliğine sayfanın kendi adı yazıldığında veriler aynı sayfada PHP ile işlenebilir."
+      ],
+      "examTip": "Yazılılarda 'Kullanıcı giriş (login) formunda neden GET yerine POST kullanılır?' sorusunun yanıtı: GET verileri URL adres çubuğunda açık gösterdiği için şifre ve kişisel verilerin güvenliğini tehlikeye atar.",
+      "commonMistake": "Formda method=\"post\" tanımlayıp hedef PHP sayfasında veriyi $_GET[...] ile okumaya çalışmak (boş değer/uyarı üretir).",
+      "codeExample": "<?php\n// hesapla.php (method=\"get\" ile gelen veriyi okuma)\nif (isset($_GET[\"sayi1\"]) && isset($_GET[\"sayi2\"])) {\n  $s1 = (float)$_GET[\"sayi1\"];\n  $s2 = (float)$_GET[\"sayi2\"];\n  echo \"Toplam: \" . ($s1 + $s2);\n}\n\n// girisKontrol.php (method=\"post\" ile gelen veriyi okuma)\nif (isset($_POST[\"kAdi\"]) && isset($_POST[\"sifre\"])) {\n  $kAdi = $_POST[\"kAdi\"];\n  $sifre = $_POST[\"sifre\"];\n}\n?>",
+      "textDiagram": "GET vs POST Karşılaştırması:\n\n  Özellik          | GET (?ad=ali&yas=18)        | POST (HTTP Gövdesi)\n  -----------------|-----------------------------|-----------------------------\n  Adres Çubuğu     | Veriler URL'de GÖRÜNÜR      | Veriler URL'de GÖRÜNMEZ\n  Güvenlik         | Hassas veride güvensiz      | Giriş ve kayıtta tercih edilir\n  PHP Dizisi       | $_GET['anahtar']            | $_POST['anahtar']\n  Dosya Yükleme    | Desteklemez                 | multipart/form-data ile destekler"
+    },
+    {
+      "heading": "Form Verisi Kontrolü ve Yönlendirme: isset(), empty(), header()",
+      "coreIdea": "Form verilerini işleyen bir PHP sayfası doğrudan adres çubuğundan açıldığında veya kullanıcı bazı alanları boş bıraktığında hata almamak için önce değişken kontrolü yapılmalıdır. isset($degisken) fonksiyonu değişkenin tanımlı ve null dışında bir değere sahip olup olmadığını true/false olarak denetler. empty($degisken) ise değişkenin boş ('', 0, null, tanımsız) olup olmadığını kontrol eder. Doğrulama başarısız olduğunda veya işlem tamamlandığında kullanıcıyı otomatik olarak başka bir sayfaya aktarmak için header() fonksiyonu kullanılır; örneğin header('Refresh: 5;url=login.php') komutu 5 saniye sonra giriş sayfasına yönlendirme yapar.",
+      "bulletPoints": [
+        "isset($_POST['gonder']): Form gönderilmeden veya ilgili alan tanımlanmadan veri okunmasını engeller.",
+        "empty($kullanici): Zorunlu alanların boş geçilip geçilmediğini tek adımda kontrol eder.",
+        "header('Refresh: 5;url=login.php'): Belirtilen saniye bekledikten sonra kullanıcıyı hedef sayfaya yönlendirir.",
+        "header('Location: anasayfa.php'): Beklemeden anında yönlendirme yapar; header() çağrısından önce ekrana çıktı (echo/HTML) basılmamış olmasına dikkat edilmelidir."
+      ],
+      "examTip": "isset() 'tanımlı mı?' sorusunu, empty() ise 'içi boş mu?' sorusunu yanıtlar; form boşluk kontrolünde genelde 'if (empty($ad) || empty($sifre))' kalıbı kullanılır.",
+      "commonMistake": "isset() ile empty() anlamını karıştırıp !isset($x) yazarak içi boş string gönderilen alanı dolu sanmak (boş gönderilen form alanı tanımlıdır ama empty() ile true döner).",
+      "codeExample": "<?php\nif (isset($_POST[\"kAdi\"], $_POST[\"sifre\"])) {\n  $kAdi = $_POST[\"kAdi\"];\n  $sifre = $_POST[\"sifre\"];\n\n  if (empty($kAdi) || empty($sifre)) {\n    echo \"Bilgileriniz eksiktir. Giriş sayfasına yönlendiriliyorsunuz...\";\n    header(\"Refresh: 5;url=login.php\");\n  } else {\n    echo \"Hoş geldiniz, \" . htmlspecialchars($kAdi);\n  }\n}\n?>",
+      "textDiagram": "Giriş Doğrulama Akışı:\n\n  [Form Gönderildi mi? (isset)]\n        |-- Hayır --> İşlem yapma / Formu göster\n        |-- Evet  --> [Alanlar Boş mu? (empty)]\n                            |-- Evet  --> Hata yaz + header(\"Refresh: 5;url=...\")\n                            |-- Hayır --> Kimlik doğrulamaya geç"
+    },
+    {
+      "heading": "Güvenli Form Oluşturma: Zararlı Girdileri Filtreleme",
+      "coreIdea": "Web sitelerinin güvenliğini tehdit eden en büyük açık noktalarından biri filtrelenmemiş formlardır. Kötü niyetli kullanıcılar metin kutularına HTML/JavaScript kodları (<script>...</script>) ya da tek/çift tırnak içeren SQL ifadeleri yazarak sayfayı bozabilir veya verileri çalabilir. Bu tehlikeleri önlemek için PHP'nin hazır temizleme fonksiyonları kullanılır: addslashes() metindeki tırnak işaretlerinin başına ters eğik çizgi (\\) ekleyerek kaçırır; htmlspecialchars() ve htmlentities() HTML etiketlerini çalıştırmadan düz metin karakter kodlarına çevirir; strip_tags() ise metindeki tüm HTML ve PHP etiketlerini tamamen siler.",
+      "bulletPoints": [
+        "addslashes($metin): Tek (') ve çift (\") tırnak ile ters eğik çizgi karakterlerinin önüne \\ koyarak tırnak kaynaklı bozulmaları engeller.",
+        "htmlspecialchars($metin) ve htmlentities($metin): '<', '>' gibi karakterleri '&lt;', '&gt;' kodlarına çevirerek HTML/script etiketlerinin tarayıcıda çalışmasını durdurur.",
+        "strip_tags($metin): İçerikteki <b>, <script>, <u> gibi tüm HTML etiketlerini tamamen temizleyip yalnızca düz yazıyı bırakır.",
+        "Örnek çıktı: strip_tags('<b>Merhaba</b>') -> 'Merhaba'; htmlspecialchars('<b>Merhaba</b>') -> ekranda '<b>Merhaba</b>' metni görünür."
+      ],
+      "examTip": "Yazılılarda htmlspecialchars()/htmlentities() ile strip_tags() arasındaki fark sorulur: htmlspecialchars etiketi zararsız metin olarak ekranda gösterir, strip_tags ise etiketi tamamen SİLER.",
+      "commonMistake": "Formdan $_POST ile gelen veriyi hiçbir kontrolden geçirmeden doğrudan echo ile ekrana basmak (XSS açığına yol açar).",
+      "codeExample": "<?php\n$gelenAd = $_POST[\"adisoyadi\"] ?? \"<b>Ayşe'nin Talebi</b>\";\n$gelenMesaj = $_POST[\"mesaj\"] ?? \"<u>Merhaba</u> 'test'\";\n\n// Etiketleri çalıştırmadan güvenli gösterim\nfunction htmlEngelle($veri) {\n  return htmlspecialchars($veri, ENT_QUOTES, \"UTF-8\");\n}\n\n// Etiketleri tamamen silme ve tırnakları kaçırma\nfunction guvenliIcerik($veri) {\n  $temiz = strip_tags($veri);\n  return addslashes($temiz);\n}\n\necho \"Ekranda Güvenli: \" . htmlEngelle($gelenAd) . \"<br>\";\necho \"Temizlenmiş Metin: \" . guvenliIcerik($gelenMesaj);\n?>",
+      "textDiagram": "Girdi: \"<b>Ali'nin</b> notu\"\n\n  - Filtresiz         -->  Ali'nin notu  (Kalın HTML çalışır - RİSKLİ!)\n  - htmlspecialchars  -->  <b>Ali&#039;nin</b> notu  (Etiket metin olarak kalır)\n  - strip_tags        -->  Ali'nin notu  (Etiket tamamen silinir)\n  - addslashes        -->  <b>Ali\\'nin</b> notu  (Tırnak kaçırılır)"
+    },
+    {
+      "heading": "Formda Dosya Bileşeni ve $_FILES Küresel Dizisi",
+      "coreIdea": "Kullanıcıların profil fotoğrafı veya belge yüklemesi (upload) için HTML formunda <input type=\"file\" name=\"dosya\"> bileşeni kullanılır. Ancak dosya aktarımının gerçekleşebilmesi için <form> etiketinin metodunun mutlaka 'post' olması ve 'enctype=\"multipart/form-data\"' niteliğinin eklenmesi şarttır; aksi hâlde sunucuya dosyanın kendisi değil yalnızca adı gider. Yüklenen dosyanın bilgileri PHP'de $_GET veya $_POST'a değil, $_FILES süper küresel dizisine düşer. $_FILES['dosya'] içinde name (dosya adı), type (MIME türü), tmp_name (sunucudaki geçici yol), error (hata kodu, 0 ise hatasız) ve size (bayt boyutu) anahtarları bulunur.",
+      "bulletPoints": [
+        "Zorunlu form başlığı: <form action=\"yukle.php\" method=\"post\" enctype=\"multipart/form-data\">.",
+        "$_FILES['dosya']['tmp_name']: Dosyanın sunucuda geçici olarak tutulduğu yerdir (ör. C:\\xampp\\tmp\\php957.tmp).",
+        "$_FILES['dosya']['name'] orijinal dosya adını, ['size'] bayt cinsinden boyutunu, ['type'] dosya türünü, ['error'] hata kodunu verir.",
+        "Geçici klasördeki dosyayı kalıcı hedef klasöre taşımak için move_uploaded_file($geciciYol, $hedefYol) fonksiyonu kullanılır."
+      ],
+      "examTip": "Dosya yükleme sorularında enctype=\"multipart/form-data\" ve method=\"post\" ikilisi ile $_FILES['dosya']['tmp_name'] + move_uploaded_file() kullanımı her zaman kilit puandır.",
+      "commonMistake": "Formda enctype=\"multipart/form-data\" yazmayı unutmak veya $_FILES yerine $_POST['dosya'] üzerinden dosyayı taşımaya çalışmak.",
+      "codeExample": "<!-- yukleForm.html -->\n<form action=\"dosyayukle.php\" method=\"post\" enctype=\"multipart/form-data\">\n  Dosya Seçin: <input type=\"file\" name=\"dosya\">\n  <input type=\"submit\" value=\"Yükle\">\n</form>\n\n<?php\n// dosyayukle.php\nif (isset($_FILES[\"dosya\"]) && $_FILES[\"dosya\"][\"error\"] === 0) {\n  $gecici = $_FILES[\"dosya\"][\"tmp_name\"];\n  $hedef = \"yuklenenler/\" . basename($_FILES[\"dosya\"][\"name\"]);\n  if (move_uploaded_file($gecici, $hedef)) {\n    echo \"Dosya başarıyla yüklendi.\";\n  }\n}\n?>",
+      "textDiagram": "$_FILES[\"dosya\"] Anahtarları ve Yükleme Akışı:\n\n  [Tarayıcı] --(POST + multipart/form-data)--> [Geçici Klasör: tmp_name]\n                                                        |\n  $_FILES[\"dosya\"]:                                     | move_uploaded_file()\n   - name     (ornek.jpg)                               v\n   - type     (image/jpeg)                      [Kalıcı Hedef Klasör]\n   - tmp_name (C:\\xampp\\tmp\\...)                (YüklenenBelgeler/ornek.jpg)\n   - error    (0 = Hata yok)\n   - size     (Bayt cinsinden boyut)"
+    },
+    {
+      "heading": "Dosya Yüklemede Güvenlik Kontrolleri: Dizin, Çakışma, Boyut ve Uzantı",
+      "coreIdea": "Sunucuya gelen her dosyayı denetimsiz biçimde kaydetmek hem disk alanının dolmasına hem de zararlı betik dosyalarının (örneğin .php) sunucuya yüklenip çalıştırılmasına yol açabilir. Güvenli bir yükleme sürecinde sırasıyla şu kontroller uygulanmalıdır: __DIR__ ve DIRECTORY_SEPARATOR ile işletim sisteminden bağımsız güvenli hedef klasör yolu oluşturulmalı, file_exists() ile aynı isimde dosyanın üzerine yazılması engellenmeli, $_FILES['dosya']['size'] ile maksimum boyut (örneğin 1 MB = 1.000.000 bayt) sınırlandırılmalı ve pathinfo($dosyaAdi, PATHINFO_EXTENSION) ile yalnızca izin verilen uzantıların (jpg, png gibi) yüklenmesine izin verilmelidir.",
+      "bulletPoints": [
+        "__DIR__ . DIRECTORY_SEPARATOR . 'YuklenenBelgeler' . DIRECTORY_SEPARATOR . $ad: Windows ve Linux yol ayraçlarına uyumlu hedef yol üretir.",
+        "file_exists($dosyaYeri): Aynı adlı bir dosya klasörde zaten varsa yeni yüklemeyi durdurarak eski dosyanın silinmesini önler.",
+        "Boyut kontrolü: if ($_FILES['dosya']['size'] > 1000000) koşuluyla 1 MB üzerindeki dosyalar reddedilir.",
+        "Uzantı kontrolü: strtolower(pathinfo($_FILES['dosya']['name'], PATHINFO_EXTENSION)) ile yalnızca 'jpg' veya 'png' uzantılarına onay verilir."
+      ],
+      "examTip": "Yazılılarda güvenli dosya yükleme adımları sorulursa dört aşamayı sırayla yaz: 1) Klasör/yol belirleme, 2) Aynı dosya var mı (file_exists), 3) Boyut sınırı (size), 4) Uzantı kontrolü (pathinfo).",
+      "commonMistake": "Yalnızca istemci tarafında kısıtlama olduğunu sanıp sunucu tarafında pathinfo() ile dosya uzantısını ve size ile boyutunu kontrol etmeden move_uploaded_file() çalıştırmak.",
+      "codeExample": "<?php\nif (isset($_FILES[\"dosya\"]) && $_FILES[\"dosya\"][\"error\"] === 0) {\n  $klasor = \"YuklenenBelgeler\";\n  $ad = basename($_FILES[\"dosya\"][\"name\"]);\n  $hedefYol = __DIR__ . DIRECTORY_SEPARATOR . $klasor . DIRECTORY_SEPARATOR . $ad;\n  $uzanti = strtolower(pathinfo($ad, PATHINFO_EXTENSION));\n\n  if (file_exists($hedefYol)) {\n    echo \"Bu dosya daha önceden yüklenmiş.\";\n  } elseif ($_FILES[\"dosya\"][\"size\"] > 1000000) {\n    echo \"Dosya boyutu 1 MB sınırını aşıyor.\";\n  } elseif ($uzanti != \"jpg\" && $uzanti != \"png\") {\n    echo \"Yalnızca jpg ve png uzantılı dosyalar yüklenebilir.\";\n  } else {\n    echo move_uploaded_file($_FILES[\"dosya\"][\"tmp_name\"], $hedefYol)\n      ? \"Dosya başarıyla yüklendi.\"\n      : \"Taşıma sırasında hata oluştu.\";\n  }\n}\n?>",
+      "textDiagram": "Güvenli Dosya Yükleme Kontrol Zinciri:\n\n  [Dosya Geldi] --> [1. file_exists?]--> Evet: Reddet\n                          | Hayır\n                    [2. size > 1MB?] --> Evet: Reddet\n                          | Hayır\n                    [3. jpg/png mi?] --> Hayır: Reddet\n                          | Evet\n                    [4. move_uploaded_file()] --> Başarılı!"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir HTML formunda kullanıcının yalnızca tek bir cinsiyet veya askerlik durumu seçebilmesi için radio butonları nasıl yapılandırılmalıdır?",
+      "options": [
+        "Her radio butonuna farklı bir name değeri verilmelidir.",
+        "Aynı gruptaki tüm radio butonlarının name niteliği aynı olmalıdır.",
+        "Radio butonlarının type değeri checkbox olarak değiştirilmelidir.",
+        "Her radio butonuna disabled niteliği eklenmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Radio butonların birbirini dışlayarak tek seçime izin vermesi için aynı gruptaki seçeneklerin name niteliği birebir aynı olmalıdır."
+    },
+    {
+      "question": "Kullanıcı adı ve şifre bilgilerinin sunucuya gönderildiği bir giriş formunda neden GET yerine POST metodu tercih edilir?",
+      "options": [
+        "GET metodu yalnızca sayısal verileri taşıyabildiği için",
+        "POST metodu verileri URL adres çubuğunda göstermeden HTTP gövdesinde taşıdığı için",
+        "GET metodunda formdaki action niteliği çalışmadığı için",
+        "POST metodu HTML doğrulaması gerektirmediği için"
+      ],
+      "correctIndex": 1,
+      "explanation": "GET metodunda form verileri tarayıcı adres çubuğuna eklenir ve açıkça görünür. POST metodunda ise veriler URL'de görünmez."
+    },
+    {
+      "question": "Formdan gelen bir metnin içindeki '<b>', '<script>' gibi tüm HTML etiketlerini tamamen silerek yalnızca düz metni bırakan PHP fonksiyonu hangisidir?",
+      "options": [
+        "htmlspecialchars()",
+        "addslashes()",
+        "strip_tags()",
+        "mb_strlen()"
+      ],
+      "correctIndex": 2,
+      "explanation": "strip_tags() metindeki HTML ve PHP etiketlerini tamamen temizler; htmlspecialchars() ve htmlentities() ise etiketleri silmez, zararsız karakter kodlarına çevirir."
+    },
+    {
+      "question": "Bir form aracılığıyla sunucuya dosya yüklemesi (upload) yapabilmek için <form> etiketinde hangi iki niteliğin birlikte bulunması zorunludur?",
+      "options": [
+        "method=\"get\" ve enctype=\"text/plain\"",
+        "method=\"post\" ve enctype=\"multipart/form-data\"",
+        "method=\"post\" ve target=\"_blank\"",
+        "method=\"put\" ve name=\"dosya\""
+      ],
+      "correctIndex": 1,
+      "explanation": "PHP ile dosya yükleme işlemlerinde form verilerinin ikili parçalara bölünerek aktarılması için method=\"post\" ve enctype=\"multipart/form-data\" kullanılmalıdır."
+    },
+    {
+      "question": "Sunucuya yüklenen bir dosyanın geçici olarak tutulduğu yolu veren $_FILES anahtarı ile bu dosyayı kalıcı klasöre taşıyan PHP fonksiyonu aşağıdakilerden hangisidir?",
+      "options": [
+        "$_FILES['dosya']['name'] ve file_exists()",
+        "$_FILES['dosya']['tmp_name'] ve move_uploaded_file()",
+        "$_FILES['dosya']['size'] ve pathinfo()",
+        "$_FILES['dosya']['type'] ve header()"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yüklenen dosya ilk olarak sunucudaki $_FILES['dosya']['tmp_name'] geçici yoluna alınır ve move_uploaded_file() ile kalıcı hedef klasöre taşınır."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "12-bilisim-eu-u6",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 6,
+  "title": "Güç Kaynağı",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Güç Kaynağı Kavramı ve Tasarlanan Devrenin Özellikleri",
+      "coreIdea": "Elektronik sistemlerin ve cihazların sorunsuz çalışabilmesi için ihtiyaç duydukları elektriksel enerjiyi uygun gerilim ve akım değerlerinde sağlayan donanımlara güç kaynağı denir. Günlük yaşamda bilgisayar pili, el feneri pili, cep telefonu bataryası ve bu pilleri şarj eden adaptörler birer güç kaynağı örneğidir. Atölye projesinde üretilen güç kaynağı devresi şebekeden aldığı 220 V AC gerilimi düşürüp doğrultarak aynı anda üç farklı doğru akım çıkışı sunacak şekilde tasarlanmıştır: sabit +12 V DC (7812 regülatörlü), sabit -12 V DC (7912 regülatörlü) ve potansiyometreyle kontrol edilen 0-12 V / 1,25-16 V ayarlı DC çıkış (LM317 regülatörlü).",
+      "bulletPoints": [
+        "Güç kaynağı sistemin gereksinim duyduğu gerilim türünü (AC/DC) ve seviyesini kararlı biçimde sağlar.",
+        "Tasarlanan atölye güç kaynağı sabit +12 V DC, sabit -12 V DC ve ayarlı DC çıkış kanallarına sahiptir.",
+        "Devrede 2x12 V 6 W transformatör, 1N4001 köprü diyot grubu, filtre kondansatörleri ve 7812/7912/LM317 regüle entegreleri yer alır.",
+        "Aşırı ısınmayı önlemek için regüle entegrelerinde soğutucu ve kutu içinde hava akımı boşlukları planlanır."
+      ],
+      "examTip": "Yazılı sınavlarda kurulan güç kaynağı devresinin üç temel çıkış gerilimini (+12 V, -12 V ve ayarlı 0-12 V / 1,25-16 V) ve bunları sağlayan entegreleri (7812, 7912, LM317) eşleştirmen istenir.",
+      "commonMistake": "Pozitif regülatör 7812 ile negatif regülatör 7912'nin çıkış polaritelerini veya ayarlı LM317 entegresinin görevini birbiriyle karıştırmak.",
+      "textDiagram": "ATÖLYE GÜÇ KAYNAĞI ÇIKIŞ YAPISI\n\n  [220V AC] -> [2x12V Trafo] -> [4x 1N4001] -> [1000μF/25V] -> REGÜLATÖRLER\n                                                                 |\n                      +------------------------------------------+-------------------+\n                      v                                          v                   v\n               [ 7812 + 470μF ]                          [ 7912 + 470μF ]    [ LM317 + 5kΩ Pot ]\n               (+12V Sabit DC)                           (-12V Sabit DC)     (1,25V - 16V Ayarlı)"
+    },
+    {
+      "heading": "Güç Kaynağı PCB Çıkarımı ve Bakır Yol Kalınlığı Hesabı",
+      "coreIdea": "Güç kaynağı baskı devre plaketi çıkarılırken öncelikle devrede kullanılacak malzemelerin gerçek boyutları cetvelle ölçülerek 10x7 cm ölçüsündeki bakır plakete birebir sığacak yerleşim planlanır. Plakete aktarılacak olan görüntü devrenin alttan görünüşüdür; üstten görünüş ise daha sonra elemanların doğru konumlandırılması için kullanılır. Devre giriş ve çıkış bağlantılarının kablolama kolaylığı açısından baskı devrenin kenarlarına yerleştirilmesi esastır. Ayrıca yüksek akım taşıyacak bakır yolların aşırı ısınıp yanmaması için Tablo 6.1'deki yol genişliği standartları dikkate alınır; lazer yazıcıdan kuşe kâğıda alınan alt görünüş çıktısı buharsız orta sıcaklıktaki ütüyle yaklaşık 5 dakika ütülenip soğuduktan sonra suda temizlenir.",
+      "bulletPoints": [
+        "Bakır yol genişliği arttıkça taşıyabileceği maksimum akım artar: 0,2 mm -> 0,1 A; 0,3 mm -> 0,3 A; 1,0 mm -> 2,5 A.",
+        "Yüksek akım hatları: 2,0 mm -> 5 A; 3,0 mm -> 6 A; 4,0 mm -> 7 A; 5,0 mm -> 9 A akım taşıma kapasitesine sahiptir.",
+        "Plaket testereyle 10x7 cm kesilir, kenarları düz eğeyle düzeltilir, yüzeyi toz vim ve bulaşık teliyle temizlenir.",
+        "Ütüleme sonrası suda kâğıt ayrıldıktan sonra çıkmayan veya kopuk görünen yollar baskı devre kalemiyle tamamlanır."
+      ],
+      "examTip": "Yazılı testlerde '5 Amper akım için bakır yol kalınlığı kaç mm olmalıdır?' (2,0 mm) gibi tablo soruları ile 'Plakete aktarılacak görünüş alttan mı üstten mi?' sorusu kesinlikle sorulur.",
+      "commonMistake": "Yüksek akım geçen güç hatlarını 0,2-0,3 mm gibi ince çizerek akım çekildiğinde bakır yolların sigorta gibi yanıp kopmasına yol açmak.",
+      "textDiagram": "BAKIR YOL KALINLIĞI - MAKSİMUM AKIM TABLOSU\n+-------------------------+-------------------------------+\n| Bakır Yol Genişliği(mm) | Maksimum Akım Kapasitesi (A)  |\n+-------------------------+-------------------------------+\n| 0,2 mm                  | 0,1 A                         |\n| 0,3 mm                  | 0,3 A                         |\n| 1,0 mm                  | 2,5 A                         |\n| 2,0 mm                  | 5,0 A   <-- Sınavda sık çıkar |\n| 3,0 mm                  | 6,0 A                         |\n| 4,0 mm                  | 7,0 A                         |\n| 5,0 mm                  | 9,0 A                         |\n+-------------------------+-------------------------------+"
+    },
+    {
+      "heading": "Güç Kaynağı Plaketinin Eritilmesi ve Delinmesi",
+      "coreIdea": "Ütüleme ve kalem rötuşuyla bakır yolları koruma altına alınan 10x7 cm güç kaynağı plaketi, gereksiz bakır yüzeylerin temizlenmesi için asit eritme aşamasına alınır. Atölye öğretmeni eşliğinde plastik bir leğene 100 ml tuz ruhu ve 20 ml perhidrol dökülür; koruyucu gözlük ve maske takılıp havalandırmanın yanında plastik leğen yavaşça sallanarak gereksiz bakır eritilir. Eritme bitince plaket plastik veya tahta maşayla çıkarılıp derhal çeşmede yıkanır, ardından kurallara uygun şekilde kalan asit imha edilir. Bir sonraki aşamada ise el matkabı veya masa tipi matkap kullanılarak genellikle 1,0 mm çapında metal matkap ucuyla eleman bacak delikleri dik açıyla delinir.",
+      "bulletPoints": [
+        "Eritme çözeltisi oranı 100 ml tuz ruhu ve 20 ml perhidroldür; çalışma mutlaka havalandırma yanında yapılır.",
+        "Eritme sonrası bakır yollardaki toner/boya artıkları toz vim veya bulaşık teli ile temizlenerek parlak bakır ortaya çıkarılır.",
+        "Delme işleminde genel olarak 1,0 mm matkap ucu tercih edilir; kalın bacaklı elemanlar için bacak çapına uygun uç seçilir.",
+        "Delme esnasında iş gözlüğü takılır ve sadece belirlenmiş bağlantı pedlerinin ortası delinir."
+      ],
+      "examTip": "Yazılı sınavlarda güç kaynağı bakır plaketinde delme işlemi için genel olarak tercih edilen matkap ucu kalınlığının `1,0 mm` olduğu ve asit çözeltisindeki perhidrol miktarının `20 ml` olduğu sorulur.",
+      "commonMistake": "Eritmeden çıkan plaketi yıkamadan ellemek veya delme işleminde 1,0 mm yerine çok kalın uç kullanarak bakır pedlerin etrafını tamamen koparmak.",
+      "textDiagram": "GÜÇ KAYNAĞI PLAKET ERİTME VE DELME AKIŞI\n\n  [1] 100 ml Tuz Ruhu + 20 ml Perhidrol (Plastik Leğen, Havalandırma)\n             |\n             v (Gereksiz bakır erir)\n  [2] Plastik/Tahta Maşayla Al -> Çeşmede Yıka -> Artıkları Temizle\n             |\n             v\n  [3] İş Gözlüğü Tak -> Tezgâh/Hobi Matkap + 1,0 mm Uç -> Dik Delme"
+    },
+    {
+      "heading": "Eleman İsimlerini Yazma, Yerleştirme ve Lehimleme",
+      "coreIdea": "Delinen güç kaynağı plaketine dizgi yapmadan önce olası kopuk yol veya küçük çizik kaynaklı arızaları önlemek için tüm bakır yollar avometreyle kontrol edilir. Ardından montaj hatalarını sıfırlamak amacıyla devrenin üstten görünüşüne bakılarak plaketin yalıtkan ön yüzeyine devre elemanlarının isimleri ve yönleri yazılır. Eleman yerleşiminde 4 adet 1N4001 diyotun anot-katot yönüne, 1000 μF/25 V giriş ve 470 μF/25 V çıkış elektrolitik kondansatörlerinin polaritelerine, 220 Ω dirence ve 7812/7912/LM317 regüle entegrelerinin giriş-çıkış bacaklarına özen gösterilir. Lehimlemeye boyu alçak olan diyot ve dirençlerle başlanır, ısınan elemanlar plaketten 0,5 cm yukarıda bırakılır, devre elemanlarını lehimlerken lehim pastası kullanılmaz ve lehimleme sonrası bakır yüzey izopropil alkol veya selülozik tinerle temizlenir.",
+      "bulletPoints": [
+        "Isınan elemanların (örneğin regüle entegreleri veya güç dirençleri) plaketi yakmaması için plaketle arasında 0,5 cm boşluk bırakılır.",
+        "Elektrolitik kondansatörlerin bacakları hassas olduğu için plakete takıldıktan sonra fazla oynatılmaz.",
+        "Lehimlemeye boyu yüksek elemanlardan değil, direnç ve diyot gibi alçak elemanlardan başlanır.",
+        "Her iki yüzey (bakır ped + eleman bacağı) iyi ısıtılır, lehim soğurken eleman hareket ettirilmez ve fazlalık bacaklar kesilir."
+      ],
+      "examTip": "Yazılı testlerde güç kaynağı montajıyla ilgili 'Lehimlemeye boyu alçak elemanlardan başlanır', 'Isınan malzemeler 0,5 cm yukarıda bırakılır' ve 'Bakır yollar avometreyle kontrol edilir' kuralları sıkça sorulur.",
+      "commonMistake": "Lehimlemeye büyük kondansatör ve entegrelerden başlayıp alttaki küçük direnç ve diyotları yerleştirirken zorlanmak ya da lehim pastasını PCB eleman lehimlemesinde kullanmak.",
+      "textDiagram": "GÜÇ KAYNAĞI MALZEME LİSTESİ & MONTAJ SIRASI\n\n  Avometre Yol Kontrolü -> Ön Yüze İsim Yazma -> Alçaktan Yükseğe Dizgi:\n  1) 4x 1N4001 Diyot (A-K yönüne dikkat)\n  2) 1x 220 Ω Direnç\n  3) 2x 1000 μF/25V Giriş + 3x 470 μF/25V Çıkış Kondansatörü (Polariteye dikkat)\n  4) 7812, 7912, LM317 Entegreler (Isınan elemanlar 0,5 cm yukarıda)\n  -> Lehimle (Pasta YOK) -> Bacak fazlalıklarını kes -> İzopropil alkolle sil"
+    },
+    {
+      "heading": "Devre Elemanlarının Güç Kaynağı Kutusuna Yerleştirilmesi",
+      "coreIdea": "Lehimlenmesi tamamlanan güç kaynağı kartı ve harici ön/arka panel elemanları plastik veya metal bir güç kaynağı kutusunun içine güvenli ve düzenli biçimde monte edilir. 2x12 V 6 W gücündeki transformatör, çalışırken oluşan ısının dağılabilmesi için kutu yüzeyiyle arasında hava akımı boşluğu kalacak şekilde ve 220 V AC şebeke girişine yakın bir konuma somunlu vidalarla sabitlenir. Ön panele 5 kΩ potansiyometre (başlığıyla birlikte), çift konumlu aç-kapa anahtar, 500 mA cam sigorta yuvası ve çıkış gerilimlerini almak için kırmızı (2 adet) ile siyah (2 adet) born vidalar yerleştirilir. Kablo bağlantıları yapılırken karmaşa önlenir, yüksek akım hatlarında kalın kablo kullanılır, çıplak iletken bırakılmaz ve olası arızalarda kartı sökmeden müdahale edilebilecek şekilde PCB kutuya vidalanır.",
+      "bulletPoints": [
+        "Transformatör 220 V AC girişine yakın ve çevresinde soğutma amaçlı hava boşluğu bırakılarak vidalanır.",
+        "500 mA sigorta yuvası ve çift konumlu aç-kapa anahtar devre güvenliği ve açma-kapama kontrolü sağlar.",
+        "Born vidalar (kırmızı ve siyah) +12 V, -12 V, ayarlı çıkış ve ortak şase uçlarını dışarı almak için ön panele takılır.",
+        "Montaj ve kablolama yapılırken devreye kesinlikle şebeke enerjisi verilmemelidir."
+      ],
+      "examTip": "Yazılılarda 'Transformatör etrafında neden boşluk bırakılır?' (hava akımı/soğutma), 'Devreyi açıp kapatan eleman' (anahtar) ve 'Çıkış gerilimlerinin alındığı terminaller' (born vidalar) soruları çıkar.",
+      "commonMistake": "Güç kaynağı kartını metal kutu tabanına yalıtım yükseltici (spacer) koymadan vidalayıp tüm bakır yolları metal kasaya kısa devre yapmak.",
+      "textDiagram": "GÜÇ KAYNAĞI KUTU İÇİ YERLEŞİM ŞEMASI\n+------------------------------------------------------------------+\n| [220V Giriş] -> [500mA Sigorta] -> [Aç/Kapa Anahtar]             |\n|      |                                                           |\n|      v                                                           |\n| [ 2x12V 6W Trafo ]  (Etrafında hava boşluğu!)                    |\n|      |                                                           |\n|      v                                                           |\n| [ Dörtlü Soket ] ---> [ Güç Kaynağı PCB ] (Arıza erişimine açık) |\n|                              |                                   |\n|  Ön Panel: [5kΩ Pot]  (O Kırmızı) (O Kırmızı) (O Siyah) (O Siyah)|\n+------------------------------------------------------------------+"
+    },
+    {
+      "heading": "Güç Kaynağını Test Etme: Statik ve Dinamik Ölçüm",
+      "coreIdea": "Montajı ve kutulaması tamamlanan bir güç kaynağının güvenli biçimde devreye alınması için iki farklı ölçüm yöntemi uygulanır: statik ölçüm ve dinamik ölçüm. Zamanla hiç değişmeyen veya çok yavaş değişen elektriksel büyüklüklerin sabit bir yük altında (ya da yüksüz sabit durumda) ölçülmesine statik ölçüm adı verilir; örneğin sabit bir direnç yüküne bağlı güç kaynağının çıkış gerilimini multimetreyle okumak bir statik ölçümdür. Ölçüm esnasında değerin zamanla değiştiği koşullarda yapılan teste ise dinamik ölçüm denir; gücü veya akım çekişi sürekli değişen dinamik bir yük bağlandığında güç kaynağının çıkış gerilimini ve akım kararlılığını gözlemlemek dinamik ölçüme örnektir.",
+      "bulletPoints": [
+        "Statik ölçüm: Sabit yük altında veya yüksüz kararlı durumda değişmeyen/çok yavaş değişen çıkış gerilim ve akımının ölçülmesidir.",
+        "Dinamik ölçüm: Değeri zamanla değişen değişken bir yük bağlıyken güç kaynağının tepkisinin ve gerilim kararlılığının ölçülmesidir.",
+        "Test sırasında 220 V AC şebeke girişi bulunduğu için ölçüm güvenliği ve yalıtım kurallarına azami dikkat edilir.",
+        "Hem sabit hem de dinamik yük altında regüle çıkışlarının değerini koruması güç kaynağının kaliteli çalıştığını gösterir."
+      ],
+      "examTip": "Yazılı sınavlarda 'Zamanla hiç değişmeyen veya çok yavaş değişen fiziksel büyüklüklerin ölçülmesine ne denir?' (Statik ölçüm) ve dinamik ölçümle farkı neredeyse her sınavda sorulur.",
+      "commonMistake": "Statik ölçümü yalnızca 'devre kapalıyken yapılan direnç ölçümü' sanmak; statik ölçüm enerji altında sabit yükteki kararlı gerilim/akım ölçümüdür.",
+      "textDiagram": "STATİK ÖLÇÜM vs DİNAMİK ÖLÇÜM\n\n  [ STATİK ÖLÇÜM ]  ---> Sabit Yük / Kararlı Durum ---> Değişmeyen V & I okuma\n  [ DİNAMİK ÖLÇÜM ] ---> Değişken Yük (Zamanla f(t)) -> Çıkış kararlılığını izleme"
+    },
+    {
+      "heading": "Statik Ölçüm Arıza Tespit Tablosu ve Katmanlı Doğrulama",
+      "coreIdea": "Güç kaynağının statik ölçüm testi rastgele noktalardan değil, enerjinin girişinden çıkışına doğru katmanlı bir sırayla gerçekleştirilir; böylece olası bir hata anında izole edilir. İlk adımda transformatör girişinde 220 V AC gerilim olup olmadığı kontrol edilir, yoksa sigorta ve 220 V şebeke kablosu incelenir. İkinci adımda trafo sekonder çıkışlarında 2x12 V AC ve 24 V AC görülmezse çıkışta kısa devre veya trafo arızası aranır. Üçüncü adımda C1 ve C2 filtre kondansatörleri uçlarında sırasıyla +16 V DC ve -16 V DC okunmuyorsa doğrultma diyotları (1N4001) ile kondansatörler kontrol edilir; son adımda ise +12 V (7812), -12 V (7912) ve 1,25-16 V ayarlı (LM317 + potansiyometre) çıkışlar doğrulanır.",
+      "bulletPoints": [
+        "Trafo girişinde 220 V AC yoksa: Önce 500 mA cam sigorta, anahtar ve 220 V güç kablosu kontrol edilir.",
+        "Trafo çıkışında 2x12 V / 24 V AC yoksa: Kartta kısa devre ihtimali elenir; kısa devre yoksa trafo bozuktur.",
+        "C1 (+16 V DC) ve C2 (-16 V DC) uçlarında gerilim yoksa: Doğrultucu 1N4001 diyotları ve giriş filtre kondansatörleri test edilir.",
+        "+12 V, -12 V veya 1,25-16 V çıkış hatalarında: Sırasıyla 7812, 7912 veya LM317 regüle entegresi, potansiyometre ve çıkış kondansatörleri kontrol edilir."
+      ],
+      "examTip": "Uygulama sınavında güç kaynağından +12 V veya ayarlı çıkış alınamıyorsa arızayı adım adım girişten (220 V -> Trafo sekonder -> C1/C2 ±16 V -> Regülatör çıkışı) takip ederek söylemen beklenir.",
+      "commonMistake": "Çıkışta gerilim yokken doğrudan regüle entegresini (7812/LM317) söküp değiştirmeye çalışmak, oysa girişteki sigorta veya doğrultma katını ölçmemek.",
+      "textDiagram": "STATİK ÖLÇÜM ARIZA TAKİP TABLOSU\n+----------------------------------+-------------------------------------------+\n| Kontrol Noktası & Beklenen Değer | Değer Yoksa Kontrol Edilecek Birim        |\n+----------------------------------+-------------------------------------------+\n| 1) Trafo Girişi : 220V AC        | 500mA Sigorta, Anahtar, 220V Kablo        |\n| 2) Trafo Çıkışı : 2x12V / 24V AC | Kısa devre kontrolü -> Yoksa Trafo bozuk  |\n| 3) C1 / C2 Ucu  : +16V / -16V DC | 1N4001 Diyotlar ve Filtre Kondansatörleri |\n| 4) Sabit Çıkış  : +12V / -12V DC | 7812 / 7912 Entegre & Çıkış Kondansatörü  |\n| 5) Ayarlı Çıkış : 1,25V - 16V DC | LM317 Entegre, 5kΩ Pot & Çıkış Kondansat. |\n+----------------------------------+-------------------------------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Güç kaynağı baskı devre plaketi tasarımında 5 Amperlik bir akımın güvenli şekilde taşınabilmesi için bakır bağlantı yolunun genişliği kaç mm olmalıdır?",
+      "options": [
+        "0,3 mm",
+        "1,0 mm",
+        "2,0 mm",
+        "5,0 mm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Baskı devre yol kalınlığı tablosuna göre 1,0 mm yol 2,5 A, 2,0 mm yol 5 A, 3,0 mm yol 6 A ve 5,0 mm yol 9 A akım taşır."
+    },
+    {
+      "question": "Güç kaynağı devresinin baskı devre plaketi montajı yapılırken uyulması gereken kurallarla ilgili aşağıdakilerden hangisi yanlıştır?",
+      "options": [
+        "Lehimlemeye boyu yüksek olan devre elemanlarından başlanmalıdır",
+        "Bakır yollar dizgi öncesinde avometre ile kontrol edilmelidir",
+        "Isınan devre elemanları plakete zarar vermemesi için 0,5 cm yukarıda bırakılmalıdır",
+        "Transformatör kutu içine etrafında hava akımı boşluğu kalacak şekilde yerleştirilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Baskı devre montajında lehimlemeye boyu yüksek elemanlardan değil; direnç ve diyot gibi boyu alçak olan elemanlardan başlanır."
+    },
+    {
+      "question": "Güç kaynağı baskı devre plaketinde eleman bacak deliklerini açmak için genel olarak tercih edilen metal matkap ucu çapı kaç mm'dir?",
+      "options": [
+        "0,2 mm",
+        "1,0 mm",
+        "3,0 mm",
+        "5,0 mm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Eleman bacak kalınlıklarına göre uç değişebilse de standart baskı devre delme işlemlerinde genel olarak 1,0 mm çapında metal matkap ucu kullanılır."
+    },
+    {
+      "question": "Sabit bir yüke bağlı güç kaynağının çıkışında zamanla hiç değişmeyen veya çok yavaş değişen gerilim ve akım değerlerinin ölçülmesine ne ad verilir?",
+      "options": [
+        "Dinamik ölçüm",
+        "Statik ölçüm",
+        "İndüktif ölçüm",
+        "Reaktans ölçümü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zamanla hiç değişmeyen ya da çok yavaş değişen fiziksel büyüklüklerin sabit yük altında ölçülmesine statik ölçüm denir."
+    },
+    {
+      "question": "Atölyede kurulan güç kaynağının statik ölçüm testinde C1 ve C2 filtre kondansatörlerinin uçlarında +16 V ve -16 V DC ölçüldüğü hâlde çıkışta 1,25 V - 16 V ayarlı DC gerilim elde edilemiyorsa öncelikle hangi birimler kontrol edilmelidir?",
+      "options": [
+        "220 V AC şebeke kablosu ve 500 mA sigorta",
+        "2x12 V transformatör sargıları",
+        "LM317 regüle entegresi, 5 kΩ potansiyometre ve çıkış filtre kondansatörü",
+        "7912 negatif regüle entegresi"
+      ],
+      "correctIndex": 2,
+      "explanation": "C1 ve C2 kondansatörlerinde ±16 V DC varsa giriş, trafo ve doğrultma katı sağlam demektir; ayarlı çıkış alınamıyorsa kısa devre yoksa LM317 entegresi, potansiyometre ve çıkış kondansatörü kontrol edilir."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-asy-u1",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Yönlendirme",
+  "unitNumber": 1,
+  "title": "Ağ Simülasyonu",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Ağ Simülasyonu ve Packet Tracer Temelleri",
+      "coreIdea": "Ağ simülasyonu, fiziksel yönlendirici veya anahtar satın almadan bilgisayar ortamında gerçekçi ağ topolojileri tasarlayıp test etmeyi sağlayan modelleme sürecidir.",
+      "bulletPoints": [
+        "Cisco Packet Tracer, masaüstü ve mobil platformlarda ağ kurulumu ve hata ayıklama pratiği sunan ücretsiz bir görselleştirme aracıdır.",
+        "Kurulum dosyaları NetAcad üzerindeki kaynaklar bölümünden işletim sistemine uygun sürüm seçilerek indirilir ve sihirbaz adımlarıyla kurulur.",
+        "Üst menüdeki dosya yönetimi araçlarıyla yeni topoloji oluşturulabilir, mevcut projeler açılabilir ve kullanıcı tercihleri düzenlenebilir.",
+        "Fiziksel ekipman maliyeti olmadan router, switch, sunucu ve güvenlik duvarı gibi cihazların davranışı sanal ortamda gözlemlenir."
+      ],
+      "examTip": "Okul yazılılarında simülasyon programının laboratuvar maliyetini ortadan kaldırması ve gerçek cihaz komutlarını desteklemesi temel avantaj olarak sorulur.",
+      "commonMistake": "Packet Tracer'ın yalnızca çizim yaptığını sanmak; aslında paket iletimini ve cihaz CLI komutlarını gerçekçi biçimde çalıştırır.",
+      "textDiagram": "+--------------------------------------------------+\n|         PACKET TRACER ÇALIŞMA ALANLARI           |\n+------------------------+-------------------------+\n|   Mantıksal (Logical)  |    Fiziksel (Physical)  |\n| - Topoloji & kablolama | - Bina, raf, oda düzeni |\n| - IP & protokol testi  | - Kablo mesafe yerleşimi|\n+------------------------+-------------------------+\n|  Alt Araç Çubuğu: Cihaz Seçim Kutusu (Kategoriler)|\n+--------------------------------------------------+"
+    },
+    {
+      "heading": "Arayüz, Cihaz Yerleşimi ve Yapılandırma Yöntemleri",
+      "coreIdea": "Çalışma alanına eklenen ağ ve uç cihazların türüne göre grafik arayüz (GUI) veya komut satırı (CLI) üzerinden yapılandırma yapılır.",
+      "bulletPoints": [
+        "Cihaz Tipi Seçim Kutusu; Ağ Cihazları, Uç Cihazlar, Bileşenler, Bağlantılar, Çeşitli ve Çok Kullanıcılı Bağlantı kategorilerinden oluşur.",
+        "PC ve dizüstü gibi uç cihazlarda IP Configuration, Command Prompt, Web Browser ve Wireless araçları Desktop sekmesinde yer alır.",
+        "Switch ve router gibi ağ cihazları Config sekmesindeki grafik arayüzden ya da doğrudan CLI sekmesinden yönetilebilir.",
+        "Mesleki uygulamalarda cihazların üzerine tıklanarak açılan pencerelerden etiketleme, silme ve modül ekleme işlemleri yapılır."
+      ],
+      "examTip": "Sınavlarda uç cihazlardaki Desktop sekmesi araçları ile yönlendirici/anahtardaki GUI ve CLI farkını net örneklerle belirt.",
+      "commonMistake": "Yönlendirici veya anahtar ayarlarını yalnızca GUI'den yapılabileceğini düşünmek; kurumsal pratikte asıl yönetim CLI üzerinden yapılır.",
+      "codeExample": "! Yönlendirici CLI modunda arayüz açma ve IP atama örneği\nRouter> enable\nRouter# configure terminal\nRouter(config)# interface GigabitEthernet0/0/0\nRouter(config-if)# ip address 192.168.1.1 255.255.255.0\nRouter(config-if)# no shutdown\nRouter(config-if)# exit"
+    },
+    {
+      "heading": "Simülasyon Modu ve Packet Tracer Dosya Türleri",
+      "coreIdea": "Simülasyon modu veri paketlerinin (PDU) ağdaki yolculuğunu adım adım izlemeyi sağlarken, projeler farklı amaçlara yönelik üç uzantıyla kaydedilir.",
+      "bulletPoints": [
+        "Varsayılan Gerçek Zamanlı (Realtime) modda ağ kesintisiz işler; Simülasyon modunda ise trafik durdurulup paket bazında incelenebilir.",
+        "Simülasyon modu; temel bağlantı kontrolü, erişim listelerinin doğrulanması ile DNS, HTTP ve FTP servis testlerinde kullanılır.",
+        ".pkt dosyaları tasarlanan ağ topolojisini ve gömülü arka planları saklayan standart Packet Tracer kayıt biçimidir.",
+        ".pka aktivite dosyaları yönerge penceresi, tamamlanma yüzdesi ve Check Results geri bildirim mekanizması içerir; .pkz ise ek dosyaları sıkıştırır."
+      ],
+      "examTip": "Yazılılarda .pkt, .pkz ve .pka uzantılarının farkları ile Gerçek Zamanlı / Simülasyon modu karşılaştırması sıkça sorulur.",
+      "commonMistake": ".pka ile .pkt uzantılarını karıştırmak; .pka yalnızca topoloji değil aynı zamanda değerlendirme yönergesi ve puanlama yüzdesi içerir.",
+      "textDiagram": "Dosya Türü | İçerik ve Kullanım Amacı\n-----------+---------------------------------------------\n.pkt       | Standart ağ topolojisi + arka plan görselleri\n.pkz       | Ağ dosyası + PDF gibi harici ekler (sıkıştırılmış)\n.pka       | Aktivite dosyası + Talimat Penceresi + Check Results\n\nModlar: [Realtime (Varsayılan)] <---> [Simulation (PDU Adım İzleme)]"
+    },
+    {
+      "heading": "LAN ve WAN Topolojilerinin Simüle Edilmesi",
+      "coreIdea": "Yerel alan ağlarında (LAN) aynı alt ağdaki cihazlar anahtar üzerinden doğrudan haberleşirken, farklı ağları birbirine bağlayan WAN senaryolarında yönlendirici arayüzleri yapılandırılır.",
+      "bulletPoints": [
+        "LAN uygulamasında PC ve sunuculara aynı ağ kimliğine sahip benzersiz IP adresi ile uyumlu alt ağ maskesi tanımlanır.",
+        "Uç cihazlardaki Komut İstemi üzerinden çalıştırılan ping komutu ile yerel ağdaki diğer düğümlere erişim doğrulanır.",
+        "WAN topolojisinde iki yönlendirici seri kablo ile birbirine bağlanır ve hem Gigabit Ethernet hem Serial arayüzlerine IP verilip portlar açılır.",
+        "Yönlendirme kuralı tanımlanmadığı sürece LAN1 ve LAN2 cihazları kendi ağlarında ping atabilir ancak karşı LAN'a ulaşamaz."
+      ],
+      "examTip": "Uygulama sınavlarında iki farklı LAN arasında ping başarısız olduğunda sorunun kablo değil eksik yönlendirme tablosu olduğunu vurgula.",
+      "commonMistake": "Router arayüzüne IP adresi yazdıktan sonra Port Status kutucuğunu On (no shutdown) yapmayı unutmak arayüzün kapalı kalmasına yol açar.",
+      "codeExample": "! LAN ve WAN simülasyonu için doğrulama komutları (PC Komut İstemi)\nC:\\> ipconfig\nC:\\> ping 192.168.1.10   ! Aynı LAN içindeki sunucuya erişim testi\nC:\\> ping 192.168.2.10   ! Yönlendirme yoksa farklı LAN'da başarısız olur\n\n! Yönlendirici arayüzü aktif etme\nR0(config)# interface Serial0/0/0\nR0(config-if)# ip address 10.0.0.1 255.255.255.252\nR0(config-if)# no shutdown"
+    },
+    {
+      "heading": "Kablosuz Ağ Simülasyonu ve DHCP Yapılandırması",
+      "coreIdea": "Kablosuz ağ simülasyonunda istemciler erişim noktasına veya kablosuz yönlendiriciye bağlanarak DHCP üzerinden otomatik IP yapılandırması alır.",
+      "bulletPoints": [
+        "Kablosuz yönlendiricinin yönetim paneline PC tarayıcısından ağ geçidi IP adresi (ör. 192.168.0.1) girilerek ve admin bilgileriyle oturum açılır.",
+        "Yönetim arayüzünden DHCP sunucusu etkinleştirilerek istemcilere dağıtılacak başlangıç adresi ve maksimum kullanıcı sayısı belirlenir.",
+        "Bilgisayarların IP Configuration ekranında Static yerine DHCP seçilerek yönlendiriciden otomatik IP, alt ağ maskesi ve ağ geçidi alınır.",
+        "Wireless sekmesinde ağ adı (SSID) ve güvenlik ayarları eşleştirilerek kablosuz istemcilerin aynı ağa katılımı tamamlanır."
+      ],
+      "examTip": "Yazılılarda DHCP sunucusunun başlangıç IP adresi ile dağıtacağı adres aralığının ağ geçidi adresiyle çakışmaması gerektiği sorulabilir.",
+      "commonMistake": "Kablosuz yönlendiricide DHCP'yi açıp istemci PC'lerde IP yapılandırmasını Static modda bırakmak cihazların otomatik adres almasını engeller.",
+      "textDiagram": "[PC0 (Wireless + DHCP)] ~~~(Wi-Fi SSID)~~~> [Wireless Router0: 192.168.0.1]\n[PC1 (Wireless + DHCP)] ~~~(Wi-Fi SSID)~~~>   |-- DHCP Sunucusu: Enabled\n[PC2 (Wireless + DHCP)] ~~~(Wi-Fi SSID)~~~>   |-- Adres Havuzu: 192.168.0.100 - 149\n                                              +-- Tarayıcı Yönetimi: http://192.168.0.1"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir bilişim öğretmeni, öğrencilerine yönerge penceresi ve yaptıkları yapılandırmanın yüzde kaçının doğru olduğunu gösteren bir değerlendirme ödevi dağıtmak istiyor. Packet Tracer'da hangi dosya türünü kullanmalıdır?",
+      "options": [
+        ".pkt",
+        ".pka",
+        ".pkz",
+        ".cfg"
+      ],
+      "correctIndex": 1,
+      "explanation": ".pka (Packet Tracer Activity) dosyaları içerisinde görev yönergesi (instruction window), tamamlanma yüzdesi ve Check Results denetim özelliği barındırır."
+    },
+    {
+      "question": "Packet Tracer üzerinde bir DNS veya HTTP isteğinin ağ cihazları arasındaki adım adım ilerleyişini durdurup incelemek isteyen öğrenci hangi çalışma modunu seçmelidir?",
+      "options": [
+        "Realtime (Gerçek Zamanlı) Mod",
+        "Physical (Fiziksel) Mod",
+        "Simulation (Simülasyon) Modu",
+        "Multiuser (Çok Kullanıcılı) Mod"
+      ],
+      "correctIndex": 2,
+      "explanation": "Simülasyon modu, ağ trafiğini PDU paketleri halinde yakalayıp adım adım ilerletmeye, durdurmaya ve protokol davranışlarını gözlemlemeye imkan tanır."
+    },
+    {
+      "question": "İki yönlendiriciye bağlı iki farklı yerel alan ağı (LAN1 ve LAN2) kurulduğunda, her iki ağdaki bilgisayarlar kendi içlerinde ping atabiliyor ancak karşı ağa ulaşamıyor. Bunun temel nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Yönlendiriciler arasında seri kablo yerine düz kablo kullanılmıştır.",
+        "Anahtarlar (switch) IP adresi almadığı için paketleri iletememiştir.",
+        "Yönlendiricilerde diğer ağa ulaşımı sağlayacak yönlendirme ayarı yapılmamıştır.",
+        "Bilgisayarlarda HTTP servisi kapalı olduğu için ICMP paketi düşmüştür."
+      ],
+      "correctIndex": 2,
+      "explanation": "Farklı alt ağlar arasında haberleşme kurulabilmesi için yönlendiricilerin birbirlerinin uzak ağlarını tanıması (statik veya dinamik yönlendirme yapılandırması) gerekir."
+    },
+    {
+      "question": "Packet Tracer'da bir PC'nin masaüstü arayüzünden kablosuz yönlendiricinin yönetim paneline girip DHCP havuzunu ayarlamak isteyen bir öğrenci hangi aracı kullanmalıdır?",
+      "options": [
+        "Terminal",
+        "Web Browser",
+        "Text Editor",
+        "Traffic Generator"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kablosuz yönlendiricilerin yönetim arayüzüne genellikle varsayılan ağ geçidi IP adresi (ör. 192.168.0.1) üzerinden Web Browser (tarayıcı) ile erişilir."
+    },
+    {
+      "question": "Yönlendiricinin Se0/0/0 ve Gig0/0/0 arayüzlerine IP adresi girilmesine rağmen bağlantı ışıklarının kırmızı kalmasının en yaygın sebebi aşağıdakilerden hangisidir?",
+      "options": [
+        "Arayüzlerin Port Status seçeneğinin açık (On / no shutdown) yapılmaması",
+        "Dosyanın .pkt yerine .pkz uzantısıyla kaydedilmiş olması",
+        "Cihazların Fiziksel görünüm yerine Mantıksal görünüme yerleştirilmesi",
+        "Uç cihazlarda Command Prompt penceresinin kapatılmış olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yönlendirici arayüzleri varsayılan olarak kapalı (shutdown) durumdadır; IP atandıktan sonra arayüzün aktif hale gelmesi için Port Status On (no shutdown) yapılmalıdır."
+    }
+  ]
+}

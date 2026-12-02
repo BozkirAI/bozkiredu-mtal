@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-asa-u5",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 5,
+  "title": "Alt Ağlar",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Alt Ağ (Subnet) Mantığı ve Yayın Alanını Bölme",
+      "coreIdea": "Tek bir büyük ağ içinde yüzlerce veya binlerce cihaz bulunduğunda, cihazların gönderdiği genel yayın (broadcast) paketleri tüm ağa yayılarak bant genişliğini tüketir ve performansı düşürür. Alt ağlara bölme (subnetting) işlemi, büyük bir IP ağını daha küçük, bağımsız ve yönetimi kolay mantıksal birimlere ayırır. Bu yöntemle hem ağ trafiği daraltılır hem de birimler arası güvenlik ve arıza takibi kolaylaştırılır.",
+      "bulletPoints": [
+        "Alt ağ oluşturmak yayın etki alanını (broadcast domain) küçülterek gereksiz ağ trafiğini azaltır.",
+        "Bir okul veya işletmede farklı birimler (muhasebe, laboratuvar, yönetim) ayrı alt ağlara yerleştirilerek yönetim kolaylığı sağlanır.",
+        "Temel mantık, cihaz kimliği (Host ID) bitlerinin en solundan bit ödünç alarak ağ kimliği (Network ID) bölümünü uzatmaktır.",
+        "Ödünç alınan bit sayısı arttıkça oluşturulabilecek alt ağ sayısı artar, buna karşılık her alt ağa düşen cihaz sayısı azalır."
+      ],
+      "examTip": "Yazılılarda 'Bir ağı neden alt ağlara böleriz?' sorusuna mutlaka yayın trafiğini azaltma, performans artışı ve kolay yönetim maddelerini yaz.",
+      "commonMistake": "Alt ağlara bölmenin toplam kullanılabilir IP adres sayısını artırdığını sanmak; aslında ağ ve yayın adresleri nedeniyle toplam atanabilir cihaz sayısı biraz azalır.",
+      "codeExample": "Örnek Bölümleme (192.168.1.0/24 -> /27 ile 8 alt ağ):\n1. Alt Ağ: 192.168.1.0   (Aralık: .1  - .30,  Yayın: .31)\n2. Alt Ağ: 192.168.1.32  (Aralık: .33 - .62,  Yayın: .63)\n3. Alt Ağ: 192.168.1.64  (Aralık: .65 - .94,  Yayın: .95)\nMaske    : 255.255.255.224 (/27)",
+      "textDiagram": "[ Büyük Tek Ağ: 254 Cihaz ] ---> Tek Yayın Alanı (Yoğun Trafik)\n            |\n            +--- Alt Ağlara Bölme (3 Bit Ödünç)\n            |\n   +--------+--------+--------+\n   v                 v                 v\n[Alt Ağ 1]       [Alt Ağ 2]       [Alt Ağ 3]\n (30 Host)        (30 Host)        (30 Host)"
+    },
+    {
+      "heading": "Ödünç Bit Alma ve Sabit Uzunluklu Alt Ağ Hesaplama",
+      "coreIdea": "Sabit uzunluklu alt ağ maskesi (FLSM) yönteminde, cihaz kimliği kısmının solundan s adet bit ödünç alınarak tüm alt ağlar eşit büyüklükte oluşturulur. Ödünç alınan s bit ile toplam 2^s adet alt ağ elde edilir; geriye kalan h adet cihaz biti ile ise her alt ağda 2^h - 2 adet cihaza IP verilebilir. Çıkarılan 2 adres, her alt ağın ilk adresi olan Ağ Adresi ve son adresi olan Yayın (Broadcast) adresidir.",
+      "bulletPoints": [
+        "Alt ağ sayısı formülü: 2^s (örneğin 3 alt ağ gerekiyorsa 2'nin kuvveti olan 4 alt ağ için s = 2 bit ödünç alınır).",
+        "Her alt ağda atanabilir cihaz sayısı formülü: 2^h - 2 (h: alt ağ maskesinde 0 olarak kalan bit sayısı).",
+        "C sınıfı 192.168.1.0/24 ağından 2 bit ödünç alınırsa maske /26 (255.255.255.192) olur ve 4 eşit alt ağ oluşur.",
+        "Son oktetteki blok artış miktarı (adım büyüklüğü) 256 - maske değeri (örneğin 256 - 192 = 64) ile pratik olarak bulunur."
+      ],
+      "examTip": "Sınavda hesaplama yaparken önce blok artışını (256 - son dolu oktet) bul; ilk adres Ağ Adresi, bir sonraki ağdan 1 öncesi Yayın Adresi, ikisinin arası ise kullanılabilir IP aralığıdır.",
+      "commonMistake": "Hesaplanan bloktaki ilk ve son IP adreslerini (Ağ ve Broadcast adreslerini) bilgisayarlara atanabilir zannetmek.",
+      "codeExample": "192.168.5.0/24 ağını 4 eşit alt ağa bölme (2 bit ödünç -> /26):\nYeni Maske  : 11111111.11111111.11111111.11000000 = 255.255.255.192\nBlok Artışı : 256 - 192 = 64  |  Cihaz Sayısı: 2^6 - 2 = 62\n\nAlt Ağ 1: Ağ=192.168.5.0   | Cihazlar=.1   .. .62  | Yayın=.63\nAlt Ağ 2: Ağ=192.168.5.64  | Cihazlar=.65  .. .126 | Yayın=.127\nAlt Ağ 3: Ağ=192.168.5.128 | Cihazlar=.129 .. .190 | Yayın=.191\nAlt Ağ 4: Ağ=192.168.5.192 | Cihazlar=.193 .. .254 | Yayın=.255",
+      "textDiagram": "32 Bitlik IPv4 Adresinin Bölünmesi:\n|------ Ağ Kimliği (Network ID) ------|-- Alt Ağ --|-- Cihaz (Host) --|\n|<------------- Sabit Kısım --------->|<-- s bit -->|<---- h bit ----->|"
+    },
+    {
+      "heading": "VLSM (Değişken Uzunluklu Alt Ağ Maskesi)",
+      "coreIdea": "Gerçek ağ tasarımlarında her birimin cihaz ihtiyacı aynı değildir; örneğin bir bölümde 60 bilgisayar varken diğerinde yalnızca 12 bilgisayar bulunabilir. Tüm ağları en büyük birime göre eşit bölmek küçük birimlerde onlarca IP adresinin boşta kalmasına yol açar. VLSM (Variable Length Subnet Mask) tekniği, bir alt ağı kendi içinde tekrar alt ağlara bölerek her birime tam ihtiyacına uygun maske atar ve IP israfını ortadan kaldırır.",
+      "bulletPoints": [
+        "VLSM planlamasına her zaman en fazla cihaza sahip birimden başlanır ve büyükten küçüğe doğru ilerlenir.",
+        "Bir alt ağ bloğu bölündükten sonra sıradaki küçük birim, bir önceki bloğun bittiği yerin hemen sonrasından başlatılır.",
+        "60 cihaz için /26 (62 host), 28 cihaz için /27 (30 host), 12 cihaz için /28 (14 host) maskeleri seçilir.",
+        "VLSM kullanıldığında ağdaki her alt ağın CIDR ön eki (/26, /27, /28 gibi) farklı uzunlukta olabilir."
+      ],
+      "examTip": "VLSM sorularında birimleri mutlaka cihaz sayısına göre büyükten küçüğe sırala; küçükten başlarsan adres blokları çakışır veya sığmaz.",
+      "commonMistake": "VLSM tablosu oluştururken önceki alt ağın yayın adresini geçmeden yeni alt ağa aynı aralıktan IP vermeye çalışmak (adres çakışması).",
+      "codeExample": "VLSM Örneği (195.175.39.0/24 bloğu, büyükten küçüğe):\n1) Üretim (60 PC)      -> /26 (255.255.255.192): .0   - .63   (Kullanılabilir: .1-.62)\n2) Pazarlama (52 PC)   -> /26 (255.255.255.192): .64  - .127  (Kullanılabilir: .65-.126)\n3) Muhasebe (28 PC)    -> /27 (255.255.255.224): .128 - .159  (Kullanılabilir: .129-.158)\n4) Bilgi İşlem (24 PC) -> /27 (255.255.255.224): .160 - .191  (Kullanılabilir: .161-.190)\n5) Depolama (12 PC)    -> /28 (255.255.255.240): .192 - .207  (Kullanılabilir: .193-.206)",
+      "textDiagram": "195.175.39.0/24 (256 Adreslik Havuz)\n|-- .0-.63 (/26) --|-- .64-.127 (/26) --|-- .128-.159 (/27) --|-- .160-.191 (/27) --|-- .192-.207 (/28) --|-- .208-.255 Boş --|"
+    },
+    {
+      "heading": "Erişim ve Yol İzleme Komutları: ping ve tracert",
+      "coreIdea": "Alt ağlar yapılandırıldıktan sonra cihazların birbirine erişip erişemediğini ve paketlerin hangi yönlendiricilerden geçerek hedefe ulaştığını test etmek gerekir. İletişim doğrulama aşamasında ICMP (İnternet Denetim İletisi Protokolü) kullanan ping ve tracert komutları ilk başvurulan araçlardır. Ping iki nokta arasındaki gecikme süresini ve paket kaybını ölçerken, tracert paketin hedefine giderken uğradığı her yönlendiriciyi tek tek listeler.",
+      "bulletPoints": [
+        "ping komutu 32 baytlık ICMP Echo Request paketleri gönderir ve karşıdan gelen Echo Reply yanıtının gidiş-dönüş süresini milisaniye (ms) olarak ölçer.",
+        "ping -t durdurulana kadar (Ctrl+C) sürekli test yapar; ping -n sayı gönderilecek paket adedini belirler; ping -a IP'den alan adını çözer.",
+        "tracert komutu, TTL değerini 1'den başlatıp artırarak paketin geçtiği her yönlendirici atlamasını (hop) ve sürelerini gösterir.",
+        "tracert -d parametresi yönlendiricilerin alan adı çözümlemesini kapatarak çıktıyı hızlandırır; -h ise en fazla atlama sayısını sınırlar."
+      ],
+      "examTip": "Yazılılarda 'Hedefe giden paketin hangi yönlendiricide takıldığını görmek için hangi komut kullanılır?' sorusunun cevabı tracert'tir; sürekli ping için ise '-t' parametresi sorulur.",
+      "commonMistake": "Ping yanıtı gelmeyen bir sunucunun mutlaka kapalı olduğunu düşünmek; güvenlik duvarları (firewall) ICMP ping paketlerini engelliyor olabilir.",
+      "codeExample": "Temel Erişim ve Yol Testi Komutları:\nC:\\> ping 192.168.1.2               # 4 adet standart ICMP paketi gönderir\nC:\\> ping -t 192.168.1.1            # Ctrl+C ile durdurana kadar sürekli ping\nC:\\> ping -n 8 -l 64 10.0.0.1       # 64 baytlık 8 paket gönderir\nC:\\> tracert -d -h 6 www.meb.gov.tr # Ad çözmeden en fazla 6 atlama izler",
+      "textDiagram": "[PC] --(TTL=1)--> [Router 1] --(TTL=2)--> [Router 2] --(TTL=3)--> [Hedef Sunucu]\n  |                  |                      |                       |\n  +<-- Zaman Aşımı --+                      |                       |\n  +<----------- Zaman Aşımı ---------------+                       |\n  +<----------------------- Echo Yanıtı (Ulaşıldı) ----------------+"
+    },
+    {
+      "heading": "Ağ Bağlantı, Ad ve MAC Tanılama: netstat, arp, nbtstat, nslookup",
+      "coreIdea": "Ağ arızaları yalnızca kablo kopmasından kaynaklanmaz; bazen yanlış DNS çözümlemesi, bozuk ARP önbelleği veya istenmeyen bir açık port bağlantısı iletişimi keser. Windows komut istemcisinde çalışan netstat aktif TCP/UDP oturumlarını ve dinlenen portları, arp IP-MAC eşleşmelerini, nbtstat NetBIOS ad tablosunu ve nslookup DNS sunucu kayıtlarını sorgulayarak sorunun kaynağını nokta atışıyla bulmamızı sağlar.",
+      "bulletPoints": [
+        "netstat -an tüm aktif bağlantıları ve dinlenen portları sayısal IP:Port biçiminde listeler; netstat -r yönlendirme tablosunu, -o ise işlem kimliğini (PID) gösterir.",
+        "arp -a yerel ağdaki cihazların IP ve MAC adresi önbelleğini görüntüler; arp -s statik kayıt ekler; arp -d * önbelleği temizler.",
+        "nslookup alan adlarının (A, NS, MX gibi kayıtlarla) IP adresine doğru çözülüp çözülmediğini ve hangi DNS sunucusunun yanıt verdiğini test eder.",
+        "nbtstat yerel ağdaki NetBIOS ad çözümleme kayıtlarını ve önbelleğini denetler; parametreleri büyük/küçük harfe duyarlıdır (ör. -A ve -a farklıdır)."
+      ],
+      "examTip": "Komut eşleştirme sorularında netstat (açık portlar/bağlantılar), arp (IP-MAC tablosu), nslookup (DNS sorgulama) ve nbtstat (NetBIOS isimleri) ayrımı mutlaka bilinmelidir.",
+      "commonMistake": "nbtstat komutunda '-a' (bilgisayar adı ile) ve '-A' (IP adresi ile) parametrelerinin büyük/küçük harf duyarlılığını göz ardı etmek.",
+      "codeExample": "Ağ Tanılama Komutları:\nC:\\> netstat -an | find /i \"listening\"  # Dinlenen açık portları listeler\nC:\\> arp -a                              # IP -> MAC eşleşme tablosunu gösterir\nC:\\> arp -d *                            # ARP önbelleğini tamamen temizler\nC:\\> nbtstat -A 192.168.1.38             # Uzak IP'nin NetBIOS adını sorgular\nC:\\> nslookup                            # Etkileşimli DNS sorgu moduna geçer\n> set querytype=mx                       # Posta sunucusu (MX) kayıtlarını sor",
+      "textDiagram": "Sorun Tipine Göre Komut Seçimi:\n- IP / MAC / Ağ Geçidi?   ---> ipconfig /all\n- Uçtan uca erişim var mı? ---> ping / tracert\n- IP -> MAC eşleşmesi?     ---> arp -a\n- Açık port / Bağlantı?    ---> netstat -an\n- Alan adı -> IP çözümü?   ---> nslookup"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "192.168.10.0/24 ağını 4 eşit alt ağa bölmek isteyen bir ağ yöneticisi kaç bit ödünç almalıdır ve yeni alt ağ maskesi ne olur?",
+      "options": [
+        "1 bit ödünç alır; 255.255.255.128",
+        "2 bit ödünç alır; 255.255.255.192",
+        "3 bit ödünç alır; 255.255.255.224",
+        "4 bit ödünç alır; 255.255.255.240"
+      ],
+      "correctIndex": 1,
+      "explanation": "4 alt ağ elde etmek için 2^s = 4 denkleminden s = 2 bit ödünç alınmalıdır. Mevcut /24 maskesine 2 bit eklenince /26 (11111111.11111111.11111111.11000000), yani 255.255.255.192 elde edilir."
+    },
+    {
+      "question": "26.8.10.71/27 IP adresine sahip bir bilgisayarın bulunduğu alt ağın ağ adresi (Network Address) ve bu alt ağda cihazlara atanabilecek en fazla IP sayısı kaçtır?",
+      "options": [
+        "Ağ Adresi: 26.8.10.64, En fazla 30 cihaz",
+        "Ağ Adresi: 26.8.10.32, En fazla 32 cihaz",
+        "Ağ Adresi: 26.8.10.64, En fazla 62 cihaz",
+        "Ağ Adresi: 26.8.10.0, En fazla 254 cihaz"
+      ],
+      "correctIndex": 0,
+      "explanation": "/27 maskesi 255.255.255.224'tür. Blok artışı 256 - 224 = 32 olduğundan bloklar 0, 32, 64, 96 şeklinde ilerler. 71 değeri 64-95 bloğunda yer alır, dolayısıyla ağ adresi 26.8.10.64'tür. Cihaz için 5 bit kaldığından 2^5 - 2 = 30 cihaz bağlanabilir."
+    },
+    {
+      "question": "VLSM (Değişken Uzunluklu Alt Ağ Maskesi) kullanılarak 60, 28 ve 12 cihazlık üç ayrı birim adreslenecektir. Adres israfını önlemek için bölümleme işlemine hangi sırayla başlanmalıdır?",
+      "options": [
+        "12 cihazlı birimden başlanıp büyüğe doğru gidilmelidir.",
+        "Birimlerin sırası önemli değildir, hepsine /26 verilmelidir.",
+        "60 cihazlı en büyük birimden başlanıp küçüğe doğru gidilmelidir.",
+        "Önce en küçük ve en büyük birim, en son ortanca birim yapılmalıdır."
+      ],
+      "correctIndex": 2,
+      "explanation": "VLSM tasarımında büyük blokların küçük bloklarla çakışmasını önlemek ve IP alanını düzenli bölmek için her zaman en fazla cihaza ihtiyaç duyan birimden (60 -> 28 -> 12) başlanır."
+    },
+    {
+      "question": "Komut istemcisinde 'arp -d *' komutunu çalıştıran bir bilişim teknisyeni aşağıdaki işlemlerden hangisini yapmış olur?",
+      "options": [
+        "Bilgisayarın DNS önbelleğini temizler.",
+        "ARP önbelleğindeki tüm IP-MAC kayıtlarını siler.",
+        "Açık olan tüm TCP bağlantılarını sonlandırır.",
+        "Yönlendirme tablosuna varsayılan ağ geçidi ekler."
+      ],
+      "correctIndex": 1,
+      "explanation": "'arp -d' komutu ARP tablosundan kayıt silmek için kullanılır; '*' joker karakteri ile birlikte kullanıldığında önbellekteki tüm dinamik/statik ARP girdilerini temizler."
+    },
+    {
+      "question": "Hedef bir web sunucusuna gönderilen veri paketlerinin hangi yönlendiricilerden geçtiğini görmek ve bağlantının tam olarak hangi noktada kesildiğini belirlemek için hangi komut kullanılır?",
+      "options": [
+        "netstat -e",
+        "ipconfig /displaydns",
+        "tracert",
+        "nbtstat -n"
+      ],
+      "correctIndex": 2,
+      "explanation": "tracert komutu paketlerin hedefe ulaşırken geçtiği her yönlendiriciyi (atlama noktasını) ve yanıt sürelerini sırayla listelediği için kesintinin nerede oluştuğunu gösterir."
+    }
+  ]
+}

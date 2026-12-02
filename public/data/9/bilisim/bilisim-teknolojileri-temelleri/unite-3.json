@@ -1,0 +1,124 @@
+{
+  "id": "9-bilisim-btt-u3",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilişim Teknolojilerinin Temelleri",
+  "unitNumber": 3,
+  "title": "İşletim Sistemleri, Dosya Yönetimi ve Sanallaştırma",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "İşletim Sisteminin Görevleri ve Çekirdek (Kernel)",
+      "coreIdea": "İşletim sistemi (OS), donanım kaynaklarını yöneten ve uygulama yazılımlarının çalışması için düzenli bir ortam sunan temel sistem yazılımıdır. En alt katmanda bulunan çekirdek (kernel), işlemci zamanlaması (hangi programın ne kadar CPU kullanacağı), RAM bellek tahsisi, G/Ç aygıt erişimi ve dosya sistemi güvenliğinden sorumludur. Kullanıcılar sisteme grafik arayüz (GUI) veya komut satırı (CLI) üzerinden komut verir; kabuk (shell) bu komutları çekirdeğin anlayacağı sistem çağrılarına dönüştürür.",
+      "examTip": "Yazılılarda 'İşletim sisteminin 4 temel görevi nedir?' sorusu sık gelir: Süreç (işlem) yönetimi, bellek yönetimi, dosya/depolama yönetimi ve donanım/G-Ç aygıt yönetimi maddelerini eksiksiz yaz.",
+      "textDiagram": "[ Kullanıcı (GUI / Terminal) ]\n              |\n              v\n[ Kabuk (Shell: Explorer / Bash / PowerShell) ]\n              |\n              v\n[ Çekirdek (Kernel): CPU, Bellek, Dosya, Sürücü Yönetimi ]\n              |\n              v\n[ Fiziksel Donanım: CPU, RAM, Disk, Ağ Kartı ]",
+      "commonMistakes": [
+        "Web tarayıcısı veya ofis paketini işletim sistemi sanmak; bunlar işletim sistemi üzerinde çalışan uygulama yazılımlarıdır.",
+        "CLI (komut satırı) arayüzünün sadece eski sistemlerde kaldığını düşünmek; sunucu yönetimi ve otomasyonda CLI çok daha hızlı ve etkilidir.",
+        "Kernel (çekirdek) ile masaüstü ortamını (GUI) karıştırmak; çekirdek donanımı yönetir, masaüstü ise görsel pencere katmanıdır."
+      ]
+    },
+    {
+      "heading": "Dosya Sistemleri (FAT32, exFAT, NTFS, ext4) ve MBR/GPT",
+      "coreIdea": "Bir diske veri yazılmadan önce bölümleme tablosu (MBR veya GPT) oluşturulur ve bölümler bir dosya sistemiyle biçimlendirilir. FAT32 eski cihazlarla uyumludur ancak tek seferde en fazla 4 GB boyutunda dosya saklayabilir. exFAT bu 4 GB sınırını kaldırır ve taşınabilir flash belleklerde çok kullanılır. NTFS, Windows'un standart dosya sistemidir; dosya izinleri, şifreleme ve günlükleme (journaling) sunar. Linux dağıtımlarında ise genellikle ext4 tercih edilir.",
+      "examTip": "Sınavların favori vaka sorusu: '64 GB'lık USB bellekte 30 GB boş yer var ama 5 GB'lık ISO dosyası kopyalanamıyor, nedeni nedir?' Cevap: Bellek FAT32 ile biçimlendirilmiştir ve 4 GB tek dosya sınırına takılmıştır; çözüm exFAT veya NTFS'e dönüştürmektir.",
+      "textDiagram": "+------------+-------------------+-----------------+------------------------------+\n| Dosya Sist.| Maks. Tek Dosya   | Varsayılan OS   | Öne Çıkan Özellik            |\n+------------+-------------------+-----------------+------------------------------+\n| FAT32      | 4 GB              | Tüm OS / Cihaz  | Geniş uyumluluk, izin yok    |\n| exFAT      | Çok büyük (EB)    | Win / macOS     | Flash bellekler için ideal   |\n| NTFS       | Çok büyük (TB+)   | Windows         | Erişim izinleri, günlükleme  |\n| ext4       | 16 TB             | Linux           | Kararlılık, POSIX izinleri   |\n+------------+-------------------+-----------------+------------------------------+",
+      "commonMistakes": [
+        "Disk biçimlendirme (format) işleminin yalnızca boş alanı temizlediğini sanmak; biçimlendirme bölümdeki tüm verilerin erişim tablosunu siler.",
+        "2 TB üzerindeki bir diskte eski MBR bölümleme kullanıp kapasitenin geri kalanını kullanamamak; modern sistemlerde GPT seçilmelidir.",
+        "USB belleği NTFS yapıp Linux veya televizyon gibi cihazlarda her zaman sorunsuz yazma izni alacağını varsaymak."
+      ]
+    },
+    {
+      "heading": "Komut Satırı (CLI) ile Dosya ve Dizin Yönetimi",
+      "coreIdea": "Dizin (klasör) yapısı ağaç düzenindedir. Bir dosyaya ulaşmak için kök dizinden başlayan tam adresi yazarsak buna mutlak yol (absolute path: C:\\Dersler\\not.txt veya /home/ogrenci/not.txt), bulunduğumuz klasöre göre tarif edersek buna göreceli yol (relative path: ./not.txt veya ../yedek) denir. Komut satırından hızlıca klasör oluşturmak, kopyalamak veya dosya listelemek atölye çalışmalarında zaman kazandırır.",
+      "examTip": "Yazılılarda Windows ve Linux temel komut eşleştirmeleri sorulur: listeleme (dir / ls), dizin değiştirme (cd), klasör oluşturma (mkdir), silme (del / rm) ve bulunulan dizini görme (cd / pwd) komutlarını ezberle.",
+      "codeExample": "# --- WINDOWS CMD / POWERSHELL ---\ncd C:\\Atolye              # Mutlak yolla dizine geç\nmkdir Proje9              # Yeni klasör oluştur\ndir                       # İçeriği listele\ncopy rapor.txt ..\\Yedek\\  # Üst dizindeki Yedek klasörüne kopyala\n\n# --- LINUX BASH ---\npwd                       # Bulunulan tam yolu yazdır\nmkdir -p proje9/src       # İç içe klasör oluştur\nls -la                    # Gizli dosyalar dahil ayrıntılı listele\ncp rapor.txt ../yedek/    # Göreceli yolla kopyala",
+      "commonMistakes": [
+        "Klasör veya dosya adında boşluk varken tırnak işareti kullanmamak (örneğin `cd \"Yeni Klasor\"` yerine `cd Yeni Klasor` yazmak).",
+        "Windows'ta yol ayracı olarak ters eğik çizgi (`\\`), Linux'ta ise düz eğik çizgi (`/`) kullanıldığını karıştırmak.",
+        "Göreceli yolda bir üst klasöre çıkmak için `..` yerine tek nokta `.` (mevcut klasör) yazmak."
+      ]
+    },
+    {
+      "heading": "İşletim Sistemi Kurulumu ve Önyükleme (Boot)",
+      "coreIdea": "Bilgisayara temiz bir işletim sistemi kurmadan önce önemli kullanıcı verileri harici bir diske yedeklenmelidir. Ardından resmi kaynaktan indirilen ISO kalıp dosyası, önyüklenebilir (bootable) bir USB belleğe yazdırılır; UEFI sistemlerde GPT bölüm düzeni seçilir. Bilgisayar açılırken Boot Menu kısayoluyla USB bellekten başlatılır, kurulum yapılacak disk bölümü seçilir, kullanıcı hesabı ve bölge ayarları yapılandırılır.",
+      "examTip": "Uygulama sınavında UEFI + GPT ve Legacy BIOS + MBR eşleşmesi mutlaka kontrol edilir. Ayrıca 'Secure Boot' özelliğinin kurulum USB'siyle uyumunu bilmek puan kazandırır.",
+      "textDiagram": "1. Veri Yedeği Al  --->  2. ISO İndir & USB Yazdır (UEFI/GPT)\n                                      |\n                                      v\n4. Disk Bölümü Seç <---  3. Boot Menüden USB'yi Başlat\n        |\n        v\n5. Kurulum Tamamla -> Sürücüler ve Güncellemeleri Yükle",
+      "commonMistakes": [
+        "ISO dosyasını USB belleğe doğrudan kopyala-yapıştır ile atarak bilgisayarın o USB'den açılmasını beklemek (Rufus vb. araçla yazdırılmalıdır).",
+        "Kurulum ekranında yanlışlıkla yedeklerin bulunduğu D: disk bölümünü silip biçimlendirmek.",
+        "Kurulum biter bitmez ağ ve ekran kartı sürücülerini kontrol etmeden sistemin tamamen hazır olduğunu sanmak."
+      ]
+    },
+    {
+      "heading": "Sanallaştırma (Virtualization) ve Sanal Makine Yönetimi",
+      "coreIdea": "Sanallaştırma, tek bir fiziksel bilgisayarın (Host) donanım kaynaklarını bölerek üzerinde birden fazla bağımsız sanal işletim sistemi (Guest) çalıştırma teknolojisidir. Bu işi yöneten yazılıma Hypervisor denir: Tip-1 hypervisor doğrudan donanım üzerine kurulur (sunucularda), Tip-2 hypervisor ise mevcut işletim sisteminin içine uygulama gibi kurulur (VirtualBox, VMware Workstation). Sanal makine oluştururken işlemcide sanallaştırma desteğinin (Intel VT-x / AMD-V) BIOS'tan açık olması ve test öncesi Anlık Görüntü (Snapshot) alınması atölyede büyük kolaylık sağlar.",
+      "examTip": "Yazılıda Tip-1 ile Tip-2 hypervisor farkı ve Snapshot'ın amacı çok sorulur: Snapshot'ın sistem ayarı bozulduğunda saniyeler içinde eski çalışma durumuna dönmek için alındığını belirt.",
+      "textDiagram": "   TİP-1 (Bare-Metal)                 TİP-2 (Hosted)\n+---------+  +---------+          +---------+  +---------+\n| Guest 1 |  | Guest 2 |          | Guest 1 |  | Guest 2 |\n+---------+  +---------+          +---------+  +---------+\n|      Hypervisor      |          | VirtualBox / VMware  |\n+----------------------+          +----------------------+\n|   Fiziksel Donanım   |          | Host OS (Win/Linux)  |\n+----------------------+          +----------------------+\n                                  |   Fiziksel Donanım   |\n                                  +----------------------+",
+      "codeExample": "# Windows'ta donanım sanallaştırma (VT-x / AMD-V) desteğinin aktif olup olmadığını kontrol etme\nsysteminfo | findstr /I \"Hyper-V Virtualization\"\n\n# Linux'ta CPU sanallaştırma bayrağını (vmx veya svm) kontrol etme\ngrep -E -c \"(vmx|svm)\" /proc/cpuinfo",
+      "commonMistakes": [
+        "8 GB RAM'i olan ana bilgisayarda sanal makineye 7 GB RAM ayırıp hem ana makineyi hem sanal makineyi kilitlemek.",
+        "BIOS üzerinden Intel VT-x / AMD-V özelliğini açmadan 64-bit sanal makine başlatmaya çalışıp hata almak.",
+        "Sanal makine üzerindeki Snapshot'ı fiziksel disk yedeği (backup) sanmak; ana sanal disk dosyası silinirse snapshot tek başına kurtarma sağlamaz."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci 32 GB kapasiteli USB belleğinde 22 GB boş alan bulunmasına rağmen 4,8 GB boyutundaki bir kurulum dosyasını belleğe kopyalarken 'Dosya hedef dosya sistemi için çok büyük' uyarısı alıyor. Bu sorunun nedeni ve çözümü nedir?",
+      "options": [
+        "USB bellek NTFS ile biçimlendirilmiştir; FAT32'ye dönüştürülmelidir",
+        "USB bellek FAT32 ile biçimlendirilmiştir; veriler yedeklenip exFAT veya NTFS ile biçimlendirilmelidir",
+        "USB portu 2.0 hızındadır; USB 3.0 portuna takılmalıdır",
+        "Dosya uzantısı .zip olmadığı için işletim sistemi engellemektedir"
+      ],
+      "correctIndex": 1,
+      "explanation": "FAT32 dosya sistemi tek parça halinde en fazla 4 GB boyutundaki dosyaları destekler. 4,8 GB'lık dosyayı kopyalamak için bellek exFAT veya NTFS olarak biçimlendirilmelidir."
+    },
+    {
+      "question": "İşletim sisteminin doğrudan donanımla iletişim kuran, işlemci zamanlamasını ve bellek tahsisini yöneten çekirdek katmanına ne ad verilir?",
+      "options": [
+        "Shell (Kabuk)",
+        "Kernel",
+        "Hypervisor",
+        "Registry"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kernel (çekirdek), işletim sisteminin merkezidir; donanım kaynaklarını, süreçleri, belleği ve sistem çağrılarını doğrudan yönetir."
+    },
+    {
+      "question": "Komut satırında şu anda `C:\\Ogrenciler\\9A` klasörü içinde bulunan bir öğrenci, yalnızca `..\\9B\\liste.txt` ifadesini kullanarak bir dosyaya erişmek istediğinde hangi yol türünü kullanmış olur?",
+      "options": [
+        "Mutlak yol (Absolute path)",
+        "Ağ yolu (UNC path)",
+        "Göreceli yol (Relative path)",
+        "Kök yol (Root path)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Başında sürücü harfi veya kök `/` bulunmayan, bulunulan konuma göre `..` (bir üst dizin) gibi referanslar içeren yollar göreceli (relative) yoldur."
+    },
+    {
+      "question": "Atölyede VirtualBox kullanarak sanal makineye Linux kuracak olan bir öğrenci, kurulum sırasında tehlikeli bir sistem yapılandırması denemeden önce eski haline kolayca dönebilmek için hangi özelliği kullanmalıdır?",
+      "options": [
+        "Anlık Görüntü (Snapshot)",
+        "Disk Birleştirme (Defragment)",
+        "BIOS Sıfırlama (Clear CMOS)",
+        "Güvenli Mod (Safe Mode)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Snapshot (Anlık Görüntü), sanal makinenin o andaki disk ve durum bilgisini kaydeder; hata yapıldığında tek tıkla o noktaya geri dönmeyi sağlar."
+    },
+    {
+      "question": "VirtualBox veya VMware Workstation gibi bir sanallaştırma yazılımını Windows işletim sisteminin üzerine normal bir program gibi kurduğumuzda kullandığımız yapı hangi sınıfa girer?",
+      "options": [
+        "Tip-1 (Bare-Metal) Hypervisor",
+        "Tip-2 (Hosted) Hypervisor",
+        "Salt Okunur Bellek (ROM)",
+        "Dosya Sistemi Sürücüsü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mevcut bir ana işletim sistemi (Host OS) üzerinde uygulama olarak çalışan sanallaştırma katmanlarına Tip-2 (Hosted) Hypervisor denir."
+    }
+  ]
+}

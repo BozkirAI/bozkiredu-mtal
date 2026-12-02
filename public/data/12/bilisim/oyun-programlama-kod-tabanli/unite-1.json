@@ -1,0 +1,292 @@
+{
+  "id": "12-bilisim-opkt-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Oyun Programlama (Kod Tabanlı)",
+  "unitNumber": 1,
+  "title": "Oyun Programlama Temelleri",
+  "estimatedMinutes": 90,
+  "summaryCards": [
+    {
+      "heading": "Oyun Motoru Kurulumu ve Hub Üzerinden Proje Yönetimi",
+      "coreIdea": "Modern 2B ve 3B oyun geliştirme süreçlerinde fizik, ses, animasyon ve görselleştirme araçlarını tek çatı altında toplayan Unity gibi oyun motorları kullanılır. Kurulum doğrudan editörle değil, tüm motor sürümlerini ve projeleri merkezden yöneten Hub yazılımıyla başlar. Hub üzerinden hesap oturumu açıldıktan sonra Installs sekmesinden uzun süreli destek sunan LTS (Long Term Support) editör sürümü, C# kod düzenleyici (Visual Studio gibi) ve hedef platform modülleri seçilerek yükleme tamamlanır. Projects sekmesinden ise 2D veya 3D Core şablonlarıyla proje adı ve kayıt dizini belirlenerek yeni çalışma ortamı oluşturulur.",
+      "bulletPoints": [
+        "Hub uygulamasındaki Installs sekmesi editör sürümlerini ve Android/WebGL gibi platform derleme modüllerini yönetir.",
+        "Projelerde kararlılık ve uzun süreli hata düzeltme garantisi için genellikle LTS (Long Term Support) sürümleri tercih edilir.",
+        "Learn sekmesi hazır örnek projeler ve eğitim içerikleri sunarken, Community sekmesi geliştirici topluluğuna erişim sağlar.",
+        "Yeni proje oluştururken proje şablonu (2D Core veya 3D Core), klasör konumu ve proje adı başlangıçta belirlenir."
+      ],
+      "examTip": "Okul yazılılarında Hub programındaki sekmelerin (Projects, Installs, Learn, Community) görevleri ile LTS sürümünün neden tercih edildiği sorulur.",
+      "commonMistake": "Editör kurulumu sırasında kod düzenleyici veya hedef platform modüllerini seçmeyi unutup sonradan C# betiklerini harici editörde açamamak.",
+      "codeExample": "// Unity Hub Kurulum ve Proje Açma Sırası\n1. Hub kurulumu -> Hesap girişi (Sign in)\n2. Installs -> Install Editor -> Güncel LTS sürümü seç\n3. Modüller -> Kod Düzenleyici + Hedef Platform (Windows/Android) işaretle\n4. Projects -> New Project -> 3D (Core) -> Ad: \"IlkOyunum\" -> Create",
+      "textDiagram": "Oyun Motoru Hub Yapısı:\n[Unity Hub]\n  |-- Projects  --> Yeni proje aç / Mevcut projeyi başlat\n  |-- Installs  --> LTS editör + Platform modülleri kur\n  |-- Learn     --> Resmi dersler ve örnek projeler\n  |-- Community --> Forum, geri bildirim ve topluluk desteği"
+    },
+    {
+      "heading": "Oyun Motoru Arayüzü ve Temel Çalışma Panelleri",
+      "coreIdea": "Oyun motoru arayüzü, sahne tasarımından kod bileşeni düzenlemeye kadar her adımı hızlandıran özelleştirilebilir panellerden oluşur. Sahne üzerindeki tüm varlıkların listesi Hierarchy panelinde ağaç yapısında görünürken, seçili nesnenin bütün özellikleri ve bileşenleri Inspector panelinden yönetilir. Scene paneli geliştiricinin 2B veya 3B dünyada serbestçe gezindiği ve nesneleri yerleştirdiği tasarım ekranıdır; Game paneli ise kameraların gördüğü gerçek oyun çıktısını simüle eder. Proje klasöründeki tüm ses, model, doku ve betik dosyaları Project panelinde saklanır.",
+      "bulletPoints": [
+        "Toolbar üst çubukta oynatma/duraklatma (Play/Pause) kontrollerini, geri alma geçmişini ve çalışma düzeni (Layout) menüsünü barındırır.",
+        "Overlays katmanları Scene görünümü içinde taşıma, döndürme ve görünüm yardımcı araçlarına hızlı erişim sağlar.",
+        "Status Bar ekranın en altında yer alır; derleme uyarıları, konsol hataları ve arka plan görev bildirimlerini gösterir.",
+        "Kişiselleştirilmiş panel dizilimleri Window > Layouts > Save Layout yoluyla kaydedilerek farklı projelerde tekrar çağrılabilir."
+      ],
+      "examTip": "Yazılı sınavlarda Scene ile Game paneli arasındaki fark ile Hierarchy, Inspector ve Project panellerinin işlevleri eşleştirme sorusu olarak sıkça çıkar.",
+      "commonMistake": "Play (Oynat) modu aktifken Inspector panelinde yapılan değişikliklerin kalıcı olacağını sanmak; oyun durdurulduğunda çalışma anı düzenlemeleri sıfırlanır.",
+      "codeExample": "// Arayüz Düzeni Kısayolları ve Menü Yolları\n// Panel Düzeni Kaydetme : Window > Layouts > Save Layout\n// Konsol Paneli Açma     : Window > General > Console\n// Sahne İçi Gezinti      : Sağ Tık + Sürükle (Bakış), Alt + Sol Tık (Yörünge)\n// Nesneye Odaklanma      : Hierarchy'de Çift Tıkla veya Scene üzerinde F tuşu",
+      "textDiagram": "Varsayılan Editör Arayüz Yerleşimi:\n+----------------------------------------------------------+\n| Toolbar (Oynat / Duraklat / Katmanlar / Layout)          |\n+------------+------------------------------+--------------+\n| Hierarchy  |  Scene (Tasarım) / Game      |  Inspector   |\n| (Sahnedeki |  (Overlays araçları burada)  |  (Bileşenler |\n|  nesneler) |                              |   ve ayarlar)|\n+------------+------------------------------+--------------+\n| Project (Assets Klasör Ağacı) / Console (Hata & Log)     |\n+----------------------------------------------------------+\n| Status Bar (Bildirimler ve Hızlı Erişim)                 |"
+    },
+    {
+      "heading": "Oyun Nesneleri, Koordinat Sistemleri ve Transform Dönüşümleri",
+      "coreIdea": "Oyun dünyasında sahneye yerleştirilen karakter, kamera, ışık, ses ve boş kapsayıcıların her biri GameObject olarak adlandırılır. Bir nesneye işlev kazandırmak için Inspector üzerinden Component (bileşen) eklenir; her GameObject zorunlu olarak konum (Position), dönme (Rotation) ve ölçek (Scale) verilerini tutan Transform bileşenine sahiptir. Uzaydaki yerleşim 2B projelerde X (yatay) ve Y (dikey) eksenleriyle, 3B projelerde ise derinliği temsil eden Z ekseninin eklenmesiyle tanımlanır. Nesneler Hierarchy panelinde birbirinin altına sürüklenerek ebeveyn-çocuk (parent-child) hiyerarşisi kurulabilir; çocuk nesnelerin Transform değerleri dünya merkezine (Global) göre değil ebeveynine (Local) göre hesaplanır.",
+      "bulletPoints": [
+        "Position (Taşıma), Rotation (Döndürme) ve Scale (Ölçekleme) ayarları Inspector'dan sayısal olarak ya da Move, Rotate, Scale araçlarıyla görsel olarak değiştirilir.",
+        "Global koordinat sistemi sahnenin sıfır noktasını referans alırken, Local koordinat sistemi nesnenin kendi veya ebeveyninin eksenlerini temel alır.",
+        "Ebeveyn nesne hareket ettirildiğinde veya döndürüldüğünde tüm çocuk nesneler onunla birlikte dönüşüme uğrar.",
+        "Inspector'da Transform sağ üst menüsündeki Reset komutu konumu ve dönüşü (0,0,0), ölçeği ise (1,1,1) değerine sıfırlar."
+      ],
+      "examTip": "Uygulama ve yazılılarda X-Y-Z eksen yönleri, Global/Local koordinat farkı ve ebeveyn nesne taşındığında çocuk nesnenin Local değerlerinin neden değişmediği sorulur.",
+      "commonMistake": "Bir nesnenin ölçeğini (Scale) sıfırlamak isterken değerleri 0,0,0 yapmak; varsayılan ve görünür ölçek değeri 1,1,1 olmalıdır.",
+      "codeExample": "// C# İçinde Transform Bileşenine Erişim ve Temel Değişiklikler\ntransform.position = new Vector3(5f, 1.5f, 0f);   // Global konumu ata\ntransform.localPosition = Vector3.zero;           // Ebeveyne göre sıfırla\ntransform.Rotate(0f, 90f, 0f);                    // Y ekseninde 90 derece döndür\ntransform.localScale = new Vector3(2f, 2f, 2f);   // Boyutu 2 katına çıkar",
+      "textDiagram": "3B Koordinat Eksenleri ve Ebeveyn-Çocuk İlişkisi:\n\n       +Y (Yukarı)\n        |   +Z (İleri / Derinlik)\n        |  /\n        | /____ +X (Sağa)\n\nHierarchy:\n  MASA-EKRAN (Parent - Global Konum)\n   ├── Masa (Child - Ebeveyne göre Local Konum)\n   └── SoruEkrani (Child - Ebeveynle birlikte döner/taşınır)"
+    },
+    {
+      "heading": "3B Model İçe Aktarma, Mesh Yapısı ve Asset Store Kullanımı",
+      "coreIdea": "Oyun sahnelerinde küp, küre ve kapsül gibi hazır ilkel şekillerin yanı sıra dış modelleme yazılımlarında hazırlanan karmaşık 3B nesneler de kullanılır. Bir 3B modelin geometrik biçimi nokta ve üçgenlerden oluşan Mesh (örgü) yapısıyla tanımlanır; oyun motorunda bu veriyi Mesh Filter bileşeni tutarken, yüzeyin ışıkla etkileşip ekrana çizilmesini Mesh Renderer bileşeni yönetir. Motor .fbx, .obj, .dae, .3ds ve .dxf biçimindeki modelleri destekler; Assets/Models gibi bir klasöre aktarılan dosyalar sahneye sürüklenerek eklenir. Ayrıca Asset Store üzerinden indirilen ücretsiz veya ücretli varlıklar Package Manager penceresindeki My Assets listesinden Import edilerek prefab hâlinde sahneye yerleştirilebilir.",
+      "bulletPoints": [
+        "Mesh Filter modelin üçgen ağ geometrisini (şeklini) tutar; Mesh Renderer ise bu ağın materyal, gölge ve ışık yansımalarını ekrana çizer.",
+        "Mesh Renderer bileşeninin onay kutusu kapatıldığında nesne sahnede var olmaya ve fiziksel çarpışmaya devam eder ancak görünmez hâle gelir.",
+        "Asset Store'dan eklenen bir paket doğrudan sahneye düşmez; önce Package Manager içinden projeye Import edilmesi gerekir.",
+        "Düzenli proje mimarisi için 3B modeller Assets/Models altında, paketlerden gelen hazır nesne şablonları ise Prefabs klasöründe saklanır."
+      ],
+      "examTip": "Yazılılarda Mesh Filter ile Mesh Renderer görev ayrımı ve Asset Store'dan varlık ekleme adımları (Add to My Assets -> Package Manager -> Import) mutlaka bilinmelidir.",
+      "commonMistake": "Bir modeli görünmez yapmak için tüm GameObject'i pasifleştirmek; oysa sadece görünmez duvar/engel isteniyorsa Mesh Renderer kapatılmalıdır.",
+      "codeExample": "// Görünmez Engel Oluşturma (Kod ile Mesh Renderer Kapatma)\nMeshRenderer gorunum = GetComponent<MeshRenderer>();\ngorunum.enabled = false; // Nesne sahnede ve Collider'ı aktif kalır ama görünmez",
+      "textDiagram": "3B Varlık Ekleme Akışı:\n[Harici Model (.fbx/.obj)] --> Assets/Models --> Hierarchy / Scene\n\n[Asset Store (Web)] --(Add to My Assets)--> [Package Manager]\n                                                 |\n                                            (Import)\n                                                 v\n                                     Assets/PaketAdi/Prefabs\n\n3B Nesne Görünüm Bileşenleri:\n[Mesh Filter (Geometri/Üçgenler)] + [Mesh Renderer (Çizim/Işık/Materyal)]"
+    },
+    {
+      "heading": "Materyaller, Dokular (Texture) ve Gölgelendiriciler (Shader)",
+      "coreIdea": "Sahnedeki 3B nesnelerin yüzey rengi, parlaklığı ve yüzey deseni üç grafik ögesinin birlikte çalışmasıyla oluşturulur. Doku (Texture), model yüzeyine giydirilen 2B görsel veya desendir ancak tek başına doğrudan modele atanamaz; öncelikle Assets/Materials klasöründe oluşturulan bir Material (Materyal) içine bağlanır. Materyal, modelin ışık, renk, doku ve yansıma özelliklerinin bütününü kapsayan yapıdır. Yüzeyin ışık altında nasıl hesaplanıp çizileceğini belirleyen algoritma ise Shader (Gölgelendirici) olarak adlandırılır; varsayılan Standard Shader içinde Albedo ile temel renk veya doku, Metallic (0-1) ile metalik yansıma ve Smoothness (0-1) ile yüzey pürüzsüzlüğü ayarlanır.",
+      "bulletPoints": [
+        "Doku (Texture) yüzeyde neyin çizileceğini, Gölgelendirici (Shader) ise bu yüzeyin ışıkla nasıl hesaplanıp çizileceğini belirler.",
+        "Bir 2B resim dosyasını (duvar.jpg vb.) modele uygulamak için doku materyalin Albedo yuvasına sürüklenir, ardından materyal modele atanır.",
+        "Metallic değeri 0 iken yüzey yalıtkan/mat özellik taşır; 1'e yaklaştıkça ayna gibi çevreyi yansıtan metal görünümü kazanır.",
+        "Smoothness değeri 0'da tamamen pürüzlü (mat), 1'de tamamen pürüzsüz ve keskin parlamalı yüzey üretir."
+      ],
+      "examTip": "Sınavlarda Material, Texture ve Shader kavramlarının tanım farkları ile Standard Shader'daki Albedo, Metallic ve Smoothness parametrelerinin 0-1 aralığındaki etkileri sorulur.",
+      "commonMistake": "İndirilen bir 2B doku resmini (JPG/PNG) doğrudan 3B küpün bileşen listesine eklemeye çalışmak; doku önce bir Material'in Albedo kanalına yerleştirilmelidir.",
+      "codeExample": "// Çalışma Anında Kod ile Nesnenin Materyal Rengini Değiştirme\nRenderer nesneRenderer = GetComponent<Renderer>();\nnesneRenderer.material.color = Color.green;\nnesneRenderer.material.SetFloat(\"_Metallic\", 0.4f);\nnesneRenderer.material.SetFloat(\"_Glossiness\", 0.7f);",
+      "textDiagram": "Grafik Katmanı İlişkisi:\n\n[2B Texture (.png/.jpg)] ---(Albedo Kanalı)--> +\n                                             |--> [Material] ---> [3B Model]\n[Shader (Standard vb.)]  ---(Işık Hesabı)--> +"
+    },
+    {
+      "heading": "Oyun Zemini Tasarımı: Plane ve Terrain Kullanımı",
+      "coreIdea": "Oyuncunun üzerinde hareket ettiği oyun alanı, projenin ihtiyacına göre Plane (Düzlem) veya Terrain (Arazi) nesneleriyle oluşturulur. Plane, iç mekân zemini, masa yüzeyi veya basit duvarlar gibi düz geometriler için hafif ve pratik bir 3B nesnedir. Dağ, vadi, tepe ve doğal dış mekân ortamları gerektiğinde ise geniş özelleştirme araçları sunan Terrain tercih edilir. Yeni eklenen Terrain varsayılan olarak çok büyük boyutlu geldiğinden Terrain Settings altındaki Terrain Width (X) ve Terrain Length (Z) çözünürlük değerleri sahneye göre ölçeklenir; ardından Paint Terrain içindeki Raise or Lower Terrain ile yükseklik şekilleri, Paint Texture ve Terrain Layers ile çimen, kum veya kar gibi katmanlı zemin dokuları boyanır.",
+      "bulletPoints": [
+        "Plane düz ve basit yüzeyler için düşük maliyetli çözümdür; Terrain ise engebeli doğal araziler ve çoklu doku boyama için geliştirilmiştir.",
+        "Raise or Lower Terrain aracında fırça tipi (Brushes), boyut (Brush Size) ve etki gücü (Opacity) ayarlanarak tepeler oluşturulur; Shift tuşu basılıyken tıklamak yükseltiyi alçaltır.",
+        "Paint Texture modunda Edit Terrain Layers > Create Layer adımıyla birden çok doku katmanı tanımlanıp arazi üzerine karışımlı şekilde boyanabilir.",
+        "Hatalı boyanan doku bölgeleri, bir önceki temel doku katmanı seçilerek üzerine tekrar boyama yapılıp düzeltilebilir."
+      ],
+      "examTip": "Yazılılarda Plane ile Terrain arasındaki kullanım farkları, Terrain Width/Length ayarı, Raise or Lower Terrain (Shift ile silme) ve Paint Texture adımları test edilir.",
+      "commonMistake": "Terrain boyutunu küçültmek için Transform Scale değerini değiştirmek; oysa Terrain boyutları Terrain Settings içindeki Terrain Width ve Length alanlarından ayarlanmalıdır.",
+      "codeExample": "// Terrain Oluşturma ve Boyama İşlem Özeti\n1. GameObject > 3D Object > Terrain\n2. Inspector > Terrain Settings > Terrain Width = 150, Terrain Length = 150\n3. Paint Terrain > Raise or Lower Terrain (Tıkla: Yükselt, Shift+Tıkla: Alçalt)\n4. Paint Terrain > Paint Texture > Edit Terrain Layers > Create Layer (Çim / Kum)",
+      "textDiagram": "Oyun Zemini Seçimi ve Terrain Araçları:\n\nDüz Zemin / İç Mekân  ---> [Plane] (Hızlı, düz, tek materyal)\nDoğal Açık Dünya      ---> [Terrain]\n                              |-- Terrain Settings  -> Width / Length ayarı\n                              |-- Raise/Lower       -> Dağ, tepe, vadi (Shift = düzelt)\n                              |-- Paint Texture     -> Terrain Layers ile çoklu doku"
+    },
+    {
+      "heading": "C# Script Dosyaları, MonoBehaviour Yaşam Döngüsü ve Console",
+      "coreIdea": "Oyun nesnelerinin hareketini, etkileşimini ve oyun kurallarını yöneten C# kod dosyaları Assets/Scripts klasöründe oluşturulur. Yeni bir script açıldığında dosya adıyla birebir aynı isimde ve MonoBehaviour sınıfından türetilen bir C# sınıfı üretilir; kodların çalışabilmesi için bu betiğin sahnedeki aktif bir GameObject üzerine bileşen olarak eklenmesi şarttır. Temel yaşam döngüsünde Start() metodu nesne etkinleştiğinde yalnızca bir kez başlangıç ayarlarını çalıştırırken, Update() metodu her ekrana çizilen görüntü karesinde (frame) tekrar çağrılır. Saniyedeki kare sayısı FPS (Frame Per Second) olarak adlandırılır; geliştirici Debug.Log() komutuyla çalışma anı verilerini Console paneline yazdırıp Collapse seçeneğiyle tekrarlayan satırları gruplayabilir.",
+      "bulletPoints": [
+        "Script dosyasının adı ile içindeki sınıf (class) adı her zaman aynı olmalıdır; sonradan dosya adı değişirse sınıf adı da güncellenmelidir.",
+        "Üst kısımdaki using UnityEngine; gibi bildirimler hazır kütüphane ve sınıflara erişimi sağlar.",
+        "Edit > Preferences > External Tools üzerinden harici kod düzenleyici (Visual Studio vb.) tanıtılarak kod tamamlama ve hata denetimi aktif edilir.",
+        "Console panelinde bilgi, uyarı ve hata filtre düğmeleri bulunur; Remove Component komutuyla nesneye eklenen script kaldırılabilir."
+      ],
+      "examTip": "Yazılılarda Start() ve Update() metotlarının çalışma sıklığı, FPS kavramı (60 FPS'de Update'in saniyede 60 kez çalışması) ve dosya-sınıf adı eşleşme kuralı mutlaka sorulur.",
+      "commonMistake": "Script dosyasını Project panelinde oluşturup sahnedeki hiçbir oyun nesnesine eklemeden Start/Update kodlarının çalışmasını beklemek.",
+      "codeExample": "using UnityEngine;\n\npublic class MerhabaDunya : MonoBehaviour\n{\n    void Start() // Oyun başladığında SADECE 1 kez çalışır\n    {\n        Debug.Log(\"Oyun başlatıldı!\");\n    }\n\n    void Update() // Her karede (frame) tekrar çalışır\n    {\n        // Sürekli kontrol edilen kodlar buraya yazılır\n    }\n}",
+      "textDiagram": "Script Yaşam Döngüsü ve Bağlantı:\n\n[Assets/Scripts/Oyuncu.cs] --(Sürükle / Add Component)--> [GameObject]\n                                                              |\n  Play Modu Başlar ---> Start() [1 kez] ---> Update() [Her FPS karesinde]"
+    },
+    {
+      "heading": "C# Değişkenler, Veri Türleri, Kapsam ve Koleksiyonlar",
+      "coreIdea": "Oyun içi puan, hız, karakter adı veya aktiflik durumu gibi veriler bellek üzerinde değişkenlerle saklanır. C# dilinde tam sayılar için int, ondalıklı sayılar için sonuna 'f' eklenen float, metinler için string, mantıksal değerler için bool ve tek karakter için char veri türleri kullanılır. Bunların yanında oyun motoruna özgü Vector2, Vector3, Color, GameObject, Transform ve TextMeshProUGUI gibi özel nesne türleri de vardır. Değişkenin tanımlandığı süslü parantez { } bloğu geçerlilik kapsamını belirler; sınıf düzeyinde public olarak tanımlanan değişkenler başka sınıflardan erişilebilir ve Inspector panelinden düzenlenebilirken, private değişkenler gizli kalır. Çoklu veriler sabit boyutlu dizilerde (Array) veya dinamik ekleme/çıkarma sunan List<T> yapılarında tutulur.",
+      "bulletPoints": [
+        "float tipinde değer atanırken sayının sonuna f harfi eklenir (örneğin float hiz = 5.5f;).",
+        "Metot içinde tanımlanan yerel değişkenlere yalnızca o metot bloğundan erişilir; sınıf düzeyindeki alanlar tüm metotlarca paylaşılır.",
+        "public erişim belirleyicisi Inspector'da canlı değer denemesi yapmayı kolaylaştırır; dışarıdan değiştirilmemesi gereken sayaçlar private yapılır.",
+        "Dizilerde boyut tanımlama anında sabitlenirken (new int[5]), List<string> yapısına çalışma anında .Add() ve .RemoveAt() ile eleman eklenip çıkarılabilir."
+      ],
+      "examTip": "Sınavlarda temel veri türleri (int, float, string, bool, char) ile Unity veri türlerinin (Vector3, GameObject vb.) eşleştirilmesi ve public/private farkı sorulur.",
+      "commonMistake": "float değişkene ondalıklı sayı atarken sonuna 'f' koymayı unutmak (5.5 yerine 5.5f yazılmalı) veya Start içindeki yerel değişkene Update içinden erişmeye çalışmak.",
+      "codeExample": "using System.Collections.Generic;\nusing UnityEngine;\n\npublic class OyuncuVerisi : MonoBehaviour\n{\n    public float hiz = 6.5f;             // Inspector'da görünür\n    private int skor = 0;                // Yalnızca bu sınıfta geçerli\n    public string[] sehirler = { \"Bursa\", \"Tokat\" };\n    public List<int> puanlar = new() { 10, 20 };\n\n    void Start()\n    {\n        puanlar.Add(30);\n        Debug.Log(\"İlk şehir: \" + sehirler[0] + \" | Son puan: \" + puanlar[2]);\n    }\n}",
+      "textDiagram": "Erişim Belirleyici ve Veri Yapısı Özeti:\n\npublic degisken  ---> [Inspector'da Görünür] + [Diğer Scriptler Erişir]\nprivate degisken ---> [Inspector'da Gizli]   + [Yalnızca Kendi Sınıfı]\n\nArray (int[3])   ---> Sabit boyutlu indeksli bellek: [0][1][2]\nList<T>          ---> Esnek boyutlu liste: .Add(), .RemoveAt(), .Count"
+    },
+    {
+      "heading": "C# Operatörleri: Aritmetik, Karşılaştırma, Mantıksal ve Atama",
+      "coreIdea": "Değişkenler üzerinde matematiksel hesaplamalar yapmak, koşulları sınamak ve değer güncellemek için beş ana operatör grubu kullanılır. Aritmetik operatörler (+, -, *, /, %) toplama, çıkarma, çarpma, bölme ve bölümden kalanı (mod) bulma işlemlerini yürütür. Karşılaştırma operatörleri (==, !=, >, <, >=, <=) iki değeri kıyaslayarak geriye yalnızca true veya false mantıksal sonucu döndürür. Birden fazla koşulu birleştirmek için mantıksal operatörlerden && (Ve - tümü doğruysa true), || (Veya - en az biri doğruysa true) ve ! (Değil - sonucu tersine çevirir) tercih edilir. Değer güncellemelerini kısaltan +=, -=, *=, /= atama operatörleri ile değeri birer birim değiştiren ++ ve -- operatörleri oyun döngülerinde sıkça yer alır.",
+      "bulletPoints": [
+        "Tek eşittir (=) sağdaki değeri soldaki değişkene atama yaparken, çift eşittir (==) iki değerin eşit olup olmadığını karşılaştırır.",
+        "Mod (%) operatörü bir sayının başka bir sayıya bölümünden kalanı verir; çift/tek kontrolünde veya belirli aralıklarla olay tetiklemede kullanılır.",
+        "++sayi (ön artırma) önce değişkeni 1 artırır sonra ifadeye verir; sayi++ (son artırma) önce mevcut değeri kullanır ardından 1 artırır.",
+        "Mantıksal && operatöründe tek bir false sonucu false yaparken, || operatöründe tek bir true sonucu true yapmaya yeter."
+      ],
+      "examTip": "Yazılılarda özellikle = ile == farkı, ++sayi ile sayi++ çıktısı ve && ile || doğruluk tabloları kod izleme sorusu olarak gelir.",
+      "commonMistake": "Koşul ifadesi içinde eşitlik kontrolü yaparken yanlışlıkla == yerine tek = atama operatörü yazmak ve iki tam sayıyı bölerken ondalıklı sonuç beklemek.",
+      "codeExample": "int can = 3, puan = 10;\npuan += 5;                       // puan artık 15\nint kalan = 10 % 3;              // kalan = 1\nbool oyunaDevam = (can > 0) && (puan >= 10); // true\n\nint x = 2;\nint y = ++x;  // x=3 olur, y=3 atanır\nint z = x++;  // z=3 atanır, ardından x=4 olur",
+      "textDiagram": "Operatör Grupları Hızlı Referans:\n\nAritmetik    : +  -  *  /  % (Mod)\nKarşılaştırma: ==  !=  >  <  >=  <=  ---> Sonuç: bool (true/false)\nMantıksal    : && (Ve)  || (Veya)  ! (Değil)\nAtama        : =  +=  -=  *=  /=\nArtırma/Azalt: ++  -- (Önek ++a vs Sonek a++)"
+    },
+    {
+      "heading": "Karar Yapıları (if / else if / else) ve Rastgele Değer Üretimi",
+      "coreIdea": "Oyun akışında sürenin dolması, oyuncunun canının sıfırlanması veya doğru nesneye temas edilmesi gibi durumlara göre farklı kod yollarının izlenmesi gerekir. Bu dallanma karar yapılarıyla sağlanır: tek bir şartın doğruluğunu sınamak için if, şart doğru veya yanlış olduğunda iki ayrı yol izlemek için if / else, birbirini dışlayan çoklu aralıkları yukarıdan aşağıya kontrol etmek içinse if / else if / else zinciri kurulur. Bir else if zincirinde ilk sağlanan koşul bloğu çalıştıktan sonra kalan basamaklar atlanır. Test ve soru mekaniklerinde sıkça kullanılan Random.Range(min, max) metodu ise tam sayılarda alt sınırı dâhil, üst sınırı hariç tutarak rastgele sayı üretir.",
+      "bulletPoints": [
+        "if bloğu içindeki koşul ifadesi mutlaka bool (true/false) sonuç üreten bir karşılaştırma veya mantıksal ifade olmalıdır.",
+        "Not hesaplama veya puan aralığı kontrolü gibi çoklu eşiklerde büyükten küçüğe (veya küçükten büyüğe) sıralı else if yapısı kullanılmalıdır.",
+        "Tam sayılar için Random.Range(0, 101) çağrısı 0 ile 100 dâhil olmak üzere rastgele bir tam sayı üretir.",
+        "İç içe veya ardışık bağımsız if blokları ile birbirine bağlı else if bloklarının çalışma mantığı birbirinden farklıdır."
+      ],
+      "examTip": "Okul yazılılarında verilen puan/can aralıklarına göre ekrana mesaj yazdıran if / else if kodu yazma ve Random.Range(0, 101) üst sınır sorusu çok yaygındır.",
+      "commonMistake": "Ardışık tüm koşulların else if yerine ayrı ayrı if olarak yazılması sonucu aynı anda birden fazla mesajın tetiklenmesi.",
+      "codeExample": "int puan = Random.Range(0, 101); // 0..100 arası rastgele tam sayı\n\nif (puan >= 85)\n    Debug.Log(\"Pekiyi\");\nelse if (puan >= 70)\n    Debug.Log(\"İyi\");\nelse if (puan >= 50)\n    Debug.Log(\"Geçer\");\nelse\n    Debug.Log(\"Başarısız\");",
+      "textDiagram": "if / else if / else Akış Diyagramı:\n\n[Koşul 1] --(true)--> [Blok 1] --> (Çıkış)\n    |\n (false)\n    v\n[Koşul 2] --(true)--> [Blok 2] --> (Çıkış)\n    |\n (false)\n    v\n[else Bloğu] --------------------> (Çıkış)"
+    },
+    {
+      "heading": "Döngüler: for, while ve foreach Yapıları",
+      "coreIdea": "Aynı kod bloğunu belirli sayıda tekrarlamak, bir koşul sürdükçe işlem yapmak veya bir koleksiyondaki tüm oyun nesnelerini taramak için döngüler kullanılır. for döngüsü başlangıç sayacı, devam şartı ve sayaç artırma/azaltma adımlarını tek satırda topladığı için tekrar sayısı baştan bilinen durumlarda idealdir. while döngüsü ise yalnızca koşula bakar; sayacın döngü dışında tanımlanması ve döngü gövdesi içinde mutlaka güncellenmesi gerekir, aksi hâlde sonsuz döngü oluşup oyun motoru kilitlenir. Dizi veya List elemanlarına indeks numarasıyla uğraşmadan tek tek erişmek içinse foreach döngüsü en güvenli ve okunaklı yoldur.",
+      "bulletPoints": [
+        "for (int i = 0; i < 10; i++) yapısı i değerini 0'dan 9'a kadar yürüterek kodu toplam 10 kez çalıştırır.",
+        "while döngüsünde koşulu bozacak sayaç güncellemesi (örneğin i++) unutulursa sonsuz döngü meydana gelir.",
+        "foreach (string ad in liste) döngüsü koleksiyon boyutunu bilmeye gerek kalmadan her elemanı sırayla döngü değişkenine aktarır.",
+        "Döngü koşullarında < yerine <= kullanılması tekrar sayısını 1 artıracağından sınır değerlerine dikkat edilmelidir."
+      ],
+      "examTip": "Yazılılarda 1'den N'e kadar sayıların toplamını hem for hem while ile yazma, dizi/liste üzerinde foreach kullanma ve döngü çıktısı tahmin etme soruları sorulur.",
+      "commonMistake": "while döngüsü içinde sayaç değişkenini artırmayı unutarak editörün yanıt vermeyi durdurmasına (sonsuz döngüye) yol açmak.",
+      "codeExample": "// 1'den 10'a kadar sayıları for ve while ile toplama\nint toplamFor = 0;\nfor (int i = 1; i <= 10; i++) { toplamFor += i; }\n\nint toplamWhile = 0, sayac = 1;\nwhile (sayac <= 10) { toplamWhile += sayac; sayac++; }\n\nstring[] bolumler = { \"Giriş\", \"Orman\", \"Kale\" };\nforeach (string b in bolumler) { Debug.Log(b); }",
+      "textDiagram": "Üç Temel Döngünün Kullanım Alanı:\n\nfor     --> Tekrar sayısı belli ise: (baslangic; sart; artis)\nwhile   --> Şart sağlandığı sürece: (sart) { ... sayac++ }\nforeach --> Dizi/Liste elemanlarını gezme: (Tip eleman in koleksiyon)"
+    },
+    {
+      "heading": "Metotlar, Parametreler ve Metot Aşırı Yükleme (Overloading)",
+      "coreIdea": "Kodun okunabilirliğini artırmak, tekrar eden işlemleri tek merkezde toplamak ve projeyi modüler hâle getirmek için belirli görevleri yerine getiren metotlar yazılır. Bir metot tanımı erişim belirleyici, geri dönüş türü (değer döndürmüyorsa void), büyük harfle başlayan metot adı, parantez içi parametre listesi ve süslü parantezli gövdeden oluşur. void dışındaki metotlar işlem sonucunu return anahtar kelimesiyle çağrıldığı yere geri iletir. Aynı sınıf içinde aynı ada sahip ancak parametre sayısı veya parametre veri türü farklı birden fazla metot tanımlanmasına ise Metot Aşırı Yüklemesi (Method Overloading) denir; çağrı sırasında verilen argümanlara göre uygun sürüm otomatik seçilir.",
+      "bulletPoints": [
+        "Parametresiz ve void metotlar yalnızca yan etki (ekrana yazma, nesneyi hareket ettirme vb.) üretir; return ifadesi ile değer döndürmez.",
+        "int veya float dönüş tipli metotların tüm kod yollarında return ile uygun tipte bir değer döndürmesi zorunludur.",
+        "Method Overloading sayesinde örneğin Topla(), Topla(int a) ve Topla(int a, int b) aynı isimle farklı esneklikte kullanılabilir.",
+        "Bir butonun On Click() olayından çağrılacak metotların mutlaka public erişim belirleyicisine sahip olması gerekir."
+      ],
+      "examTip": "Yazılılarda metot imzasının bölümlerini yazma, void ile return'lü metot farkını açıklama ve Method Overloading örneği oluşturma sıkça istenir.",
+      "commonMistake": "Geri dönüş türü int veya float olan bir metotta return satırını unutmak ya da metodu çağırırken parantez () koymayı atlamak.",
+      "codeExample": "public class Matematik : MonoBehaviour\n{\n    void Start()\n    {\n        Selamla(\"Ahmet\");\n        Debug.Log(Topla(5, 8));\n        Debug.Log(Topla(5, 8, 12)); // Overloading\n    }\n    void Selamla(string ad) { Debug.Log(\"Merhaba \" + ad); }\n    int Topla(int a, int b) { return a + b; }\n    int Topla(int a, int b, int c) { return a + b + c; }\n}",
+      "textDiagram": "Metot İmzası Yapısı:\n[Erişim]   [Dönüş Türü]   [MetotAdı]   ( [Parametre Listesi] )\n public       float         Bolme        ( int a, int b )\n                                            |\n                                      return (float)a / b;"
+    },
+    {
+      "heading": "Kullanıcı Girişleri: Input Manager, Klavye ve Fare Kontrolü",
+      "coreIdea": "Oyuncunun klavye, fare veya oyun koluyla oyunu yönlendirmesi Input sınıfı ve Project Settings altındaki Input Manager eksenleriyle sağlanır. Input.GetAxis(\"Horizontal\") veya \"Vertical\" çağrıları yön tuşları ile WASD tuşlarından gelen basımları -1 ile +1 arasında yumuşak ondalıklı değerlere çevirir; Sensitivity tepki hızını, Gravity ise tuş bırakıldığında 0'a dönüş hızını belirler. Tek tuş kontrolünde GetKey/GetButton basılı tutulduğu sürece, Down son eki yalnızca basıldığı karede, Up son eki ise bırakıldığı karede true döndürür. Farede ise GetMouseButton(0/1/2) sol-sağ-orta tuşları, Mouse X ve Mouse Y eksenleri imleç değişimini yakalar. Hareket kodlarında Time.deltaTime çarpanı kullanılarak farklı FPS değerine sahip bilgisayarlarda aynı hız korunur.",
+      "bulletPoints": [
+        "GetKeyDown / GetMouseButtonDown zıplama veya ateş etme gibi tek seferlik tetiklemeler için, GetKey / GetAxis ise sürekli yürüme için kullanılır.",
+        "GetMouseButton(0) sol tuşu, (1) sağ tuşu ve (2) orta/tekerlek tuşunu temsil eder; Input.mousePosition imlecin ekran koordinatını Vector3 verir.",
+        "transform.Translate ile nesne eksenlerde ötelenirken, transform.Rotate(Vector3.up, miktar) ile Y ekseni etrafında döndürülür.",
+        "Time.deltaTime bir önceki kareden bu yana geçen saniye süresidir; hız ile çarpılmazsa yüksek FPS'li cihazlarda karakter çok hızlı hareket eder."
+      ],
+      "examTip": "Yazılılarda GetKey vs GetKeyDown vs GetKeyUp farkı, Mouse tuş numaraları (0,1,2) ve Time.deltaTime kullanılmasının temel nedeni kesinlikle sorulur.",
+      "commonMistake": "Update() içinde hareket miktarını Time.deltaTime ile çarpmayı unutmak veya zıplama kontrolünde GetButtonDown yerine GetButton kullanıp her karede kuvvet uygulamak.",
+      "codeExample": "public float hiz = 5f, donusHizi = 200f;\nvoid Update()\n{\n    float x = Input.GetAxis(\"Horizontal\") * hiz * Time.deltaTime;\n    float z = Input.GetAxis(\"Vertical\") * hiz * Time.deltaTime;\n    transform.Translate(new Vector3(x, 0f, z));\n\n    if (Input.GetMouseButton(0)) // Sol fare basılıyken döndür\n    {\n        float fareX = Input.GetAxis(\"Mouse X\") * donusHizi * Time.deltaTime;\n        transform.Rotate(Vector3.up, fareX);\n    }\n}",
+      "textDiagram": "Input Algılama Zamanlaması (Tuş Basılı Tutma):\n\nKare:     1       2       3       4       5\nTuş:    [Bas]---[Tut]---[Tut]---[Tut]---[Bırak]\nDown:    true   false   false   false   false\nHold:    true   true    true    true    false\nUp:      false  false   false   false   true"
+    },
+    {
+      "heading": "Oyun Motorunda Fizik: Collider, Rigidbody, Collision ve Trigger",
+      "coreIdea": "Nesnelerin yer çekimiyle düşmesi, çarpışması veya tetikleme bölgelerinden geçmesi Collider ve Rigidbody bileşenleriyle sağlanır. Box, Sphere, Capsule ve yüksek maliyetli Mesh Collider nesnelerin fiziksel sınırlarını belirler; Rigidbody olmayan nesneler Statik Collider, Rigidbody eklenenler ise Dinamik Collider sayılır. Rigidbody üzerinde kütle (Mass), hava direnci (Drag), yer çekimi (Use Gravity), fizik kuvvetlerini devre dışı bırakan Is Kinematic, hızlı cisimlerde Continuous Collision Detection ve devrilmeyi önleyen Constraints (Freeze Rotation) ayarlanır. Fiziksel temaslar OnCollisionEnter/Stay/Exit metotlarıyla, Is Trigger işaretli hayalet bölgelere giriş-çıkışlar ise OnTriggerEnter/Stay/Exit metotlarıyla yakalanır; Tag ve CompareTag() ile çarpılan nesne ayırt edilir.",
+      "bulletPoints": [
+        "Çarpışma (Collision) veya tetikleme (Trigger) olaylarının tetiklenmesi için çarpışan iki nesneden en az birinde Rigidbody bulunması şarttır.",
+        "Is Trigger özelliği açıldığında Collider katı engel olmaktan çıkar, nesneler içinden geçebilir ve OnTriggerEnter(Collider other) çalışır.",
+        "Karakter zıplarken AddForce(Vector3.up * guc, ForceMode.Impulse) ile anlık kuvvet verilir; havada tekrar zıplamayı önlemek için Zemin etiketi OnCollisionEnter ile kontrol edilir.",
+        "Karakterin çarpışmalarda sağa sola devrilmesini önlemek için Rigidbody Constraints altından Freeze Rotation X, Y, Z kutucukları işaretlenir."
+      ],
+      "examTip": "Yazılılarda OnCollisionEnter ile OnTriggerEnter farkı, Trigger olması için gereken iki şart (en az bir Rigidbody + Is Trigger açık) ve Tag/CompareTag kullanımı sıkça sorulur.",
+      "commonMistake": "İki Statik Collider (ikisinde de Rigidbody yok) birbirine değdiğinde OnCollisionEnter veya OnTriggerEnter metodunun çalışmasını beklemek.",
+      "codeExample": "private Rigidbody rb;\nprivate bool yerdeMi = true;\nvoid Start() { rb = GetComponent<Rigidbody>(); }\n\nvoid Update() {\n    if (yerdeMi && Input.GetButtonDown(\"Jump\")) {\n        rb.AddForce(Vector3.up * 7f, ForceMode.Impulse);\n        yerdeMi = false;\n    }\n}\nvoid OnCollisionEnter(Collision col) {\n    if (col.gameObject.CompareTag(\"Zemin\")) yerdeMi = true;\n}\nvoid OnTriggerEnter(Collider other) {\n    if (other.CompareTag(\"Altin\")) Debug.Log(\"Ödül toplandı!\");\n}",
+      "textDiagram": "Çarpışma (Collision) vs Tetikleme (Trigger) Matrisi:\n\n[Nesne A]             [Nesne B]             [Olay]\nStatic Collider   +   Rigidbody Collider    --> OnCollision... (Katı Çarpışma)\nStatic Collider   +   Static Collider       --> Olay Oluşmaz!\nHerhangi Collider +   Is Trigger Collider   --> OnTrigger... (İçinden Geçer, en az 1 RB şart)"
+    },
+    {
+      "heading": "Sahne Yönetimi, PlayerPrefs ve Kullanıcı Arayüzü (UI) Tasarımı",
+      "coreIdea": "Ana menü, oyun bölümü ve bitiş ekranı gibi ayrı bölümler Scenes klasöründe farklı sahneler olarak hazırlanır. Kod içinden sahne değiştirmek için using UnityEngine.SceneManagement; eklenir ve SceneManager.LoadScene(\"SahneAdi\") çağrılır; geçiş yapılacak tüm sahnelerin File > Build Settings içindeki Scenes In Build listesine eklenmiş olması zorunludur. Sahneler arası küçük ayar ve puan verilerini kalıcı taşımak için PlayerPrefs.SetInt/SetString ile yazma, GetInt ile okuma ve Save() ile diske kaydetme yapılır. Oyuncu etkileşimi için kullanılan Panel, Button, Dropdown, InputField, Image ve TextMeshProUGUI ögeleri ise Canvas tuvali içinde düzenlenir; ekran boyutuna göre doğru hizalama Anchor Presets üzerinden ayarlanır.",
+      "bulletPoints": [
+        "Application.Quit() derlenmiş oyunda uygulamadan çıkış yapar; editör önizlemesinde oyunu kapatmaz.",
+        "PlayerPrefs anahtar-değer mantığıyla çalışır; DeleteKey(\"Puan\") tek anahtarı, DeleteAll() tüm kayıtlı verileri temizler.",
+        "UI elemanları eklenirken sahneye otomatik Canvas ve tıklama olaylarını yöneten EventSystem eklenir.",
+        "Button bileşenindeki On Click() listesine hedef oyun nesnesi sürüklenip ilgili scriptteki public metot (örneğin SahneDegistir) bağlanır."
+      ],
+      "examTip": "Yazılılarda SceneManager.LoadScene öncesinde Build Settings'e sahne ekleme zorunluluğu, Canvas/Anchor Presets görevi ve PlayerPrefs metotları (SetInt, GetInt, Save) sorulur.",
+      "commonMistake": "Build Settings > Scenes In Build listesine eklemeyi unuttuğu sahneyi SceneManager.LoadScene ile açmaya çalışıp çalışma anında sahne bulunamadı hatası almak.",
+      "codeExample": "using UnityEngine;\nusing UnityEngine.SceneManagement;\nusing TMPro;\n\npublic class MenuYoneticisi : MonoBehaviour\n{\n    public TMP_Dropdown zorlukDropdown;\n    public void OyunuBaslat(string sahneAdi)\n    {\n        PlayerPrefs.SetInt(\"zorluk\", zorlukDropdown.value);\n        PlayerPrefs.Save();\n        SceneManager.LoadScene(sahneAdi);\n    }\n    public void Cikis() { Application.Quit(); }\n}",
+      "textDiagram": "UI Hiyerarşisi ve Sahne Geçiş Mimarisi:\n\nCanvas (Anchor Presets ile ekran hizalama)\n  ├── ArkaPlanPanel\n  │     ├── Text (TMP) : Başlık\n  │     ├── Dropdown (TMP) : Seçim --> PlayerPrefs.SetInt()\n  │     └── Button (TMP) : On Click() --> SceneManager.LoadScene(\"OyunSahnesi\")\n\nBuild Settings -> [0: AnaSahne] [1: OyunSahnesi] (Ekli olmalı!)"
+    },
+    {
+      "heading": "JSON Veri İşlemleri ve Zamanlanmış İşlemler (Coroutine & Invoke)",
+      "coreIdea": "Oyunlarda soru bankaları, diyaloglar veya seviye ayarları gibi çok satırlı yapılandırılmış veriler insan tarafından okunabilen JSON metin dosyalarında saklanır. Dosya Assets/Resources klasörüne konulduğunda Resources.Load<TextAsset>(\"dosyaAdi\").text komutuyla okunur ve [System.Serializable] özniteliğine sahip bir C# model sınıfına Newtonsoft.Json (JsonConvert.DeserializeObject) aracılığıyla dönüştürülür. Zaman tabanlı gecikmeler ve sayaçlar içinse iki yöntem kullanılır: Invoke tek seferlik gecikmeli çağrı, InvokeRepeating belirli saniye aralıklarıyla tekrarlı çağrı (durdurmak için CancelInvoke) sağlarken; IEnumerator döndüren Coroutine metotları StartCoroutine ile başlatılıp yield return new WaitForSeconds(sure) satırıyla akışı duraklatarak esnek zamanlama sunar.",
+      "bulletPoints": [
+        "Resources.Load kullanırken dosya adının sonuna .json uzantısı yazılmaz; yalnızca dosya adı belirtilir.",
+        "JSON anahtar isimleri ile [System.Serializable] C# sınıfındaki public alan adları birebir eşleşmelidir.",
+        "InvokeRepeating(nameof(SureSay), 0f, 1f) ifadesindeki nameof operatörü metot adı yazım hatalarını derleme anında yakalamayı kolaylaştırır.",
+        "Coroutine metotları normal metot gibi doğrudan çağrılmaz; mutlaka StartCoroutine(MetotAdi()) içinde çalıştırılır."
+      ],
+      "examTip": "Yazılılarda JSON verisinin Resources klasöründen okunup sınıfa aktarılması ile Coroutine (IEnumerator + WaitForSeconds) ve InvokeRepeating/CancelInvoke farkı kesinlikle sorulur.",
+      "commonMistake": "Coroutine metodunu StartCoroutine() kullanmadan düz metot gibi çağırmak ya da Resources.Load<TextAsset>(\"kelimeler.json\") şeklinde uzantıyı eklemek.",
+      "codeExample": "using System.Collections;\nusing System.Collections.Generic;\nusing UnityEngine;\nusing Newtonsoft.Json;\n\n[System.Serializable]\npublic class Soru { public string Kelime; public bool DogruMu; }\n\npublic class ZamanVeJson : MonoBehaviour\n{\n    private List<Soru> sorular;\n    void Start()\n    {\n        string json = Resources.Load<TextAsset>(\"kelimeler\").text;\n        sorular = JsonConvert.DeserializeObject<List<Soru>>(json);\n        InvokeRepeating(nameof(GeriSay), 0f, 1f);\n        StartCoroutine(BekleVeYaz(2f));\n    }\n    void GeriSay() { Debug.Log(\"1 saniye geçti\"); }\n    IEnumerator BekleVeYaz(float sn)\n    {\n        yield return new WaitForSeconds(sn);\n        CancelInvoke(nameof(GeriSay));\n        Debug.Log(\"Sayaç durduruldu!\");\n    }\n}",
+      "textDiagram": "JSON Okuma ve Zamanlama Mekanizmaları:\n\n[Assets/Resources/kelimeler.json] --(Resources.Load)--> [string json]\n                                                         |\n                                        (JsonConvert.DeserializeObject)\n                                                         v\n                                                  [List<Soru>]\n\nZamanlama Seçenekleri:\n  - Tek Seferlik Gecikme : Invoke(nameof(Metot), beklemeSn)\n  - Periyodik Tekrar     : InvokeRepeating(...) <---> CancelInvoke(...)\n  - Adımlı Akış Kontrolü : StartCoroutine(...) + yield return new WaitForSeconds()"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir oyun nesnesi üzerinde sadece Transform bileşenini bırakıp görünürlüğü kaldırmak ancak fiziksel çarpışma sınırını (Collider) korumak için hangi bileşen kapatılmalıdır?",
+      "options": [
+        "Mesh Filter",
+        "Mesh Renderer",
+        "Event System",
+        "Terrain Settings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mesh Renderer bileşeni devre dışı bırakıldığında nesnenin ekrana çizimi durur yani görünmez olur; ancak GameObject ve üzerindeki Collider bileşeni aktif kalarak görünmez engel görevi görür."
+    },
+    {
+      "question": "İki oyun nesnesi birbirinin içinden fiziksel olarak geçebilsin ve bu geçiş anında OnTriggerEnter metodu tetiklensin isteniyorsa aşağıdakilerden hangisi mutlaka sağlanmalıdır?",
+      "options": [
+        "Her iki nesnede de yalnızca Static Collider bulunmalı ve Is Kinematic seçili olmalıdır.",
+        "En az bir nesnede Rigidbody bulunmalı ve en az bir Collider'ın Is Trigger özelliği aktif olmalıdır.",
+        "Her iki nesnenin Mesh Renderer bileşeni kapatılmalı ve Texture eklenmelidir.",
+        "Çarpışma metodunun adı OnCollisionEnter olarak tanımlanmalı ve Tag atanmamalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Trigger tetiklemesi için fiziksel çarpışmayı kapatan Is Trigger seçeneğinin en az bir Collider'da işaretli olması ve nesnelerden en az birinin Rigidbody bileşeni taşıması gerekir."
+    },
+    {
+      "question": "Farklı FPS değerlerine sahip bilgisayarlarda bir karakterin Update() metodu içinde aynı gerçek dünya hızıyla hareket etmesi için hız değeri aşağıdakilerden hangisiyle çarpılır?",
+      "options": [
+        "Input.mousePosition",
+        "ForceMode.Impulse",
+        "Time.deltaTime",
+        "Random.Range"
+      ],
+      "correctIndex": 2,
+      "explanation": "Time.deltaTime iki kare (frame) arasında geçen saniye süresini verir. Hareket miktarını Time.deltaTime ile çarpmak, 30 FPS ve 120 FPS çalışan cihazlarda aynı saniyede aynı mesafenin alınmasını sağlar."
+    },
+    {
+      "question": "SceneManager.LoadScene(\"OyunSahnesi\") koduyla yeni bir sahneye geçmek isteyen bir öğrencinin sahnenin açılmaması hatasını almaması için hangisini kontrol etmesi gerekir?",
+      "options": [
+        "Sahnenin File > Build Settings penceresindeki Scenes In Build listesine eklenip eklenmediğini",
+        "Sahne dosyasının Assets/Resources klasörüne taşınıp taşınmadığını",
+        "Sahne içindeki tüm nesnelerin Metallic değerinin 1 yapılıp yapılmadığını",
+        "Main Camera nesnesinin Is Trigger özelliğinin açılıp açılmadığını"
+      ],
+      "correctIndex": 0,
+      "explanation": "Oyun motorunun sahneler arası geçiş yapabilmesi için ilgili tüm sahnelerin File > Build Settings penceresindeki Scenes In Build listesine eklenmiş olması zorunludur."
+    },
+    {
+      "question": "Bir Coroutine metodunun belirli bir saniye bekledikten sonra çalışmaya devam etmesi için hangi geri dönüş türü ve bekleme ifadesi birlikte kullanılır?",
+      "options": [
+        "void ve InvokeRepeating",
+        "IEnumerator ve yield return new WaitForSeconds(...)",
+        "bool ve Input.GetButtonDown(...)",
+        "GameObject ve PlayerPrefs.Save()"
+      ],
+      "correctIndex": 1,
+      "explanation": "Coroutine metotları IEnumerator geri dönüş türüyle tanımlanır, StartCoroutine() ile başlatılır ve belirtilen süre boyunca beklemek için yield return new WaitForSeconds(...) ifadesini kullanır."
+    }
+  ]
+}

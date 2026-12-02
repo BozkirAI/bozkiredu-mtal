@@ -1,0 +1,122 @@
+{
+  "id": "11-bilisim-vt-u1",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Veri Tabanı",
+  "unitNumber": 1,
+  "title": "İlişkisel Veri Tabanı Tasarımı, Anahtarlar ve Normalizasyon",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Veri, Bilgi ve İlişkisel Veri Tabanı Mantığı",
+      "coreIdea": "Ham gözlemler ve ölçüm değerleri tek başına veri sayılır; örneğin '85' ya da 'Ahmet' birer veridir. Bu veriler anlamlı bir bağlama oturtulup işlendiğinde bilgiye dönüşür: 'Ahmet adlı öğrenci Veri Tabanı dersinden 85 aldı.' Düz metin veya dağınık elektronik tablolar büyüdükçe aynı bilginin birden fazla yere yazılması (veri tekrarı) ve bir yerde güncellenip diğer yerde eski kalması (tutarsızlık) sorunları doğar. İlişkisel Veri Tabanı Yönetim Sistemi (İVTYS / RDBMS) ise verileri satır (kayıt) ve sütunlardan (alan) oluşan tablolarda tutar; tabloları ortak alanlar üzerinden birbirine bağlayarak tekrarı önler ve hızlı arama sağlar.",
+      "examTip": "Yazılı sınavlarda 'Dosya tabanlı sistemlere göre İVTYS kullanmanın 3 avantajını yazınız' veya bir senaryoda 'veri tekrarı ve tutarsızlık neden oluşur?' soruları sık sorulur. Cevapta veri bütünlüğü, eşzamanlı erişim ve tekrarın azalması maddelerini mutlaka vurgula.",
+      "textDiagram": "+-------------------------------------------------------------------+\n|              İLİŞKİSEL VERİ TABANI TEMEL KAVRAMLARI               |\n+-------------------------------------------------------------------+\n|  Tablo: OGRENCILER                                                |\n|  +-----------+------------+-----------+-------------+             |\n|  | ogrenci_id| ad         | soyad     | bolum_kodu  | <-- Sütun   |\n|  +-----------+------------+-----------+-------------+    (Alan)   |\n|  | 101       | Zeynep     | Kaya      | BIL         | <-- Satır   |\n|  | 102       | Emre       | Demir     | BIL         |    (Kayıt)  |\n|  +-----------+------------+-----------+-------------+             |\n|        |                                     |                    |\n|   Birincil Anahtar (PK)               Yabancı Anahtar (FK)        |\n+-------------------------------------------------------------------+",
+      "commonMistakes": [
+        "Veri ile bilgi kavramlarını birbirinin yerine kullanmak (işlenmemiş değer veri, anlamlandırılmış çıktı bilgidir).",
+        "Her şeyi tek bir dev tabloda tutmanın daha hızlı ve pratik olacağını sanmak.",
+        "Satır (kayıt/tuple) ile sütun (alan/attribute) kavramlarını karıştırmak."
+      ]
+    },
+    {
+      "heading": "Varlık-İlişki (ER) Diyagramı ve İlişki Türleri",
+      "coreIdea": "Kod yazmaya başlamadan önce sistemin haritasını çıkarmak için Varlık-İlişki (ER) modeli çizilir. Gerçek dünyada hakkında veri tutulan nesneler varlık (Ogrenci, Kitap, Siparis), bu varlıkların özellikleri ise nitelik (ad, isbn, tarih) olarak gösterilir. İki varlık arasındaki bağlantı bire-bir (1:1), bire-çok (1:N) veya çoka-çok (M:N) olabilir. Örneğin bir bölümde birden fazla öğrenci okur ama her öğrenci bir ana bölüme kayıtlıdır (1:N). Bir öğrenci birden çok kursa, bir kurs da birden çok öğrenciye sahipse (M:N) bu ilişki doğrudan tabloya dökülemez; araya iki yabancı anahtar taşıyan bir ara tablo (köprü tablo) eklenir.",
+      "examTip": "Uygulama ve yazılı sınavlarında verilen senaryodan (örneğin 'Kütüphane' veya 'Okul Kantini') varlıkları çıkarıp 1:1, 1:N, M:N ilişki türünü belirlemen istenir. M:N gördüğün yerde mutlaka 3. bir ara tablo çiz.",
+      "textDiagram": "1:N (Bire-Çok İlişki)\n[BOLUM] 1 ------------< N [OGRENCI]\n(1 bölümde çok öğrenci vardır)\n\nM:N (Çoka-Çok İlişki -> Ara Tablo ile Çözüm)\n[OGRENCI] 1 ----< N [OGRENCI_KURS] N >---- 1 [KURS]\n                       (Ara Tablo:\n                        ogrenci_id FK,\n                        kurs_id FK,\n                        kayit_tarihi)",
+      "commonMistakes": [
+        "M:N ilişkiyi ara tablo açmadan iki tablo arasına virgüllü ID listesi yazarak çözmeye çalışmak.",
+        "İlişki yönünü ters okuyup 1 ve N işaretlerini yanlış varlıkların yanına koymak.",
+        "Varlık adı yerine varlığın bir niteliğini ayrı tablo gibi modellemek."
+      ]
+    },
+    {
+      "heading": "Anahtar Türleri ve Referans Bütünlüğü",
+      "coreIdea": "Her satırı diğerlerinden kesin olarak ayıran ve boş (NULL) bırakılamayan alana Birincil Anahtar (Primary Key - PK) denir; örneğin ogrenci_no veya otomatik artan id. Aday anahtarlar arasından seçilmeyen ama yine benzersiz olan alanlar (örneğin T.C. kimlik no veya e-posta) Alternatif Anahtar olur. Bir tablonun kendi birincil anahtarının, başka bir tabloda eşleştirme amacıyla sütun olarak yer almasına Yabancı Anahtar (Foreign Key - FK) adı verilir. İki sütun bir araya gelerek benzersizliği sağlıyorsa buna Bileşik Anahtar (Composite Key) denir. Yabancı anahtar sayesinde Referans Bütünlüğü korunur; yani var olmayan bir bölüme ait öğrenci kaydı girilmesi engellenir.",
+      "examTip": "Sınavda bir tablo şeması verilip 'Hangi alan PK, hangisi FK olabilir ve neden?' diye sorulur. Bir alanın PK olabilmesi için hem benzersiz (UNIQUE) hem de boş geçilemez (NOT NULL) olması gerektiğini açıkça yaz.",
+      "codeExample": "-- Anahtarların mantıksal tablo gösterimi:\nBOLUMLER (bolum_id [PK], bolum_adi [UNIQUE])\nOGRENCILER (ogrenci_id [PK], tc_no [Alternatif Anahtar], ad, bolum_id [FK -> BOLUMLER.bolum_id])\nDERS_KAYIT (ogrenci_id [PK, FK], ders_id [PK, FK], donem) -- Bileşik Anahtar örneği",
+      "commonMistakes": [
+        "Ad veya soyad gibi aynı değere sahip olabilecek sütunları birincil anahtar seçmek.",
+        "Yabancı anahtarın değerinin null olabileceğini veya başka tabloda tekrar edebileceğini unutmak (1:N ilişkide N tarafında tekrar eder).",
+        "Bileşik anahtarı iki ayrı bağımsız PK sanmak; oysa iki sütunun ikilisi birlikte tek bir PK oluşturur."
+      ]
+    },
+    {
+      "heading": "Normalizasyon: 1NF, 2NF ve 3NF Kuralları",
+      "coreIdea": "Normalizasyon, tabloları gereksiz tekrardan ve ekleme-silme-güncelleme anormalliklerinden arındırmak için adım adım bölme işlemidir. Birinci Normal Form (1NF) her hücrede yalnızca tek (atomik) değer bulunmasını ister; yani telefon sütununa iki numara birden yazılmaz ve tekrarlayan sütun grupları (ders1, ders2) olmaz. İkinci Normal Form (2NF) için tablo önce 1NF'de olmalı ve özellikle bileşik anahtar varsa anahtar olmayan tüm sütunlar anahtarın sadece bir parçasına değil tamamına bağımlı olmalıdır. Üçüncü Normal Form (3NF) ise 2NF şartına ek olarak anahtar olmayan sütunların kendi aralarındaki dolaylı (geçişli) bağımlılıkları kaldırır; örneğin ogrenci_id üzerinden bolum_kodu, bolum_kodu üzerinden bolum_binasi bulunuyorsa bina bilgisi BOLUMLER tablosuna taşınır.",
+      "examTip": "Yazılılarda en klasik uygulama sorusu, normalleştirilmemiş tek bir sipariş veya öğrenci tablosunu verip 1NF -> 2NF -> 3NF adımlarına ayırmanı istemektir. Her adımda hangi sütunu neden ayrı tabloya çıkardığını birer cümleyle belirt.",
+      "textDiagram": "NORMALİZASYON ÖZETİ\n[Ham Tablo] (Tek hücrede çok değer, tekrarlı alanlar)\n     |\n     v  1NF: Hücreler atomik olsun, tekrarlayan grup kalmasın.\n[1NF Tablosu]\n     |\n     v  2NF: Kısmi bağımlılık olmasın (bileşik PK'nın tamamına bağlılık).\n[2NF Tabloları]\n     |\n     v  3NF: Geçişli bağımlılık olmasın (PK dışı alan başka PK dışı alana bağlı olmasın).\n[3NF Temiz İlişkisel Şema]",
+      "commonMistakes": [
+        "1NF kuralını ihlal edip bir hücreye 'SQL, Java' şeklinde virgüllü birden çok değer yazmak.",
+        "Tabloda tek sütunlu PK varken 2NF ihlali aramak (kısmi bağımlılık ancak bileşik PK varsa oluşur).",
+        "3NF yaparken hesaplanabilir veya doğrudan bağımlı alanları (örneğin ilçe_kodu -> ilçe_adı) aynı tabloda bırakmak."
+      ]
+    },
+    {
+      "heading": "Veri Bütünlüğü ve Anormalliklerden Kaçınma",
+      "coreIdea": "İyi tasarlanmamış bir tabloda üç temel sorun ortaya çıkar: Ekleme anormalliği (henüz öğrencisi olmayan yeni bir bölümü kaydedememek), Silme anormalliği (bölümdeki tek öğrenci silinince bölüm bilgisinin de yok olması) ve Güncelleme anormalliği (bölüm başkanının adı değiştiğinde 200 satırda birden güncelleme yapma zorunluluğu). Normalizasyon ve kısıtlamalar (NOT NULL, UNIQUE, CHECK, FOREIGN KEY) birlikte uygulandığında hem bu anormallikler ortadan kalkar hem de veri tabanı ömür boyu güvenilir kalır.",
+      "examTip": "Bir tabloda aynı şehir ya da tedarikçi adının her satırda tekrar etmesi durumunda hangi anormalliklerin oluşabileceği sorulursa mutlaka 'ekleme, silme ve güncelleme anormallikleri' başlıklarını örnek vererek açıkla.",
+      "textDiagram": "ANORMALLİK ÖRNEĞİ (Tek Tabloda Tutulursa)\n+-------+--------+----------+-------------+\n| ogr_id| ogr_ad | bolum_ad | bolum_tel   |\n+-------+--------+----------+-------------+\n| 1     | Ali    | Bilişim  | 0212-555-01 |\n| 2     | Ayşe   | Bilişim  | 0212-555-01 |  <- Güncelleme yükü & Silme riski\n+-------+--------+----------+-------------+\nÇözüm: BOLUMLER ve OGRENCILER tablolarını ayır + FK bağla.",
+      "commonMistakes": [
+        "Sadece arayüzde (C# veya web formunda) kontrol yapmanın veri tabanı bütünlüğü için yeterli olduğunu düşünmek.",
+        "Silme anormalliğini sadece 'yanlışlıkla veri silmek' sanmak; asıl sorun bir kaydı silerken ona bağlı başka bir varlık bilgisini kaybetmektir."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir okul veri tabanında her öğrencinin birden fazla kulübe üye olabildiği ve her kulübün de birden fazla öğrencisi bulunabildiği bir senaryo modellenmektedir. Bu M:N (çoka-çok) ilişkiyi ilişkisel veri tabanında doğru kurmak için ne yapılmalıdır?",
+      "options": [
+        "Öğrenciler tablosuna kulup1, kulup2, kulup3 şeklinde sütunlar eklenmelidir.",
+        "Kulüpler tablosundaki bir alanın içine üye öğrenci numaraları virgülle yazılmalıdır.",
+        "Hem öğrenci hem kulüp birincil anahtarlarını yabancı anahtar olarak taşıyan bir ara tablo oluşturulmalıdır.",
+        "Öğrenciler tablosunun birincil anahtarı kaldırılıp kulüp adı birincil anahtar yapılmalıdır."
+      ],
+      "correctIndex": 2,
+      "explanation": "M:N ilişkiler doğrudan iki tablo arasında kurulamaz; 1NF'yi bozmadan modellemek için iki tablonun anahtarlarını yabancı anahtar olarak içeren bir ara (köprü) tablo oluşturulur."
+    },
+    {
+      "question": "Bir SIPARIS_DETAY tablosunda birincil anahtar (siparis_id, urun_id) şeklinde bileşik anahtar olarak belirlenmiştir. Bu tabloda yalnızca urun_id alanına bağlı olan 'urun_adi' sütununun bulunması hangi normalizasyon kuralını ihlal eder?",
+      "options": [
+        "1NF (Birinci Normal Form)",
+        "2NF (İkinci Normal Form)",
+        "3NF (Üçüncü Normal Form)",
+        "Referans Bütünlüğü Kuralı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bileşik anahtarın yalnızca bir parçasına bağlı olma durumuna kısmi bağımlılık denir ve bu durum 2NF (İkinci Normal Form) kuralını ihlal eder. urun_adi URUNLER tablosunda tutulmalıdır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir tabloda Birincil Anahtar (Primary Key) seçilecek sütun için zorunlu özelliklerden biridir?",
+      "options": [
+        "Sütunun mutlaka metinsel (VARCHAR) veri tipinde olması",
+        "Değerlerin tekrar edebilir olması ve boş (NULL) bırakılabilmesi",
+        "Değerlerin her satır için benzersiz (UNIQUE) olması ve NULL değer içermemesi",
+        "Başka bir tablodaki aynı adlı sütundan otomatik kopyalanması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Birincil anahtar her kaydı tekil olarak tanımladığı için tüm satırlarda benzersiz olmalı ve hiçbir satırda boş (NULL) bırakılmamalıdır."
+    },
+    {
+      "question": "OGRENCILER tablosunda bulunan 'bolum_id' alanının BOLUMLER tablosundaki 'bolum_id' alanına yabancı anahtar (FK) olarak bağlanması temel olarak aşağıdakilerden hangisini sağlar?",
+      "options": [
+        "Öğrenci adlarının alfabetik sıraya göre otomatik dizilmesini",
+        "BOLUMLER tablosunda bulunmayan bir bölüm numarasıyla öğrenci kaydı açılmasının engellenmesini",
+        "Tüm tablolardaki sütun sayılarının eşitlenmesini",
+        "Veri tabanı dosya boyutunun otomatik olarak sıkıştırılmasını"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yabancı anahtar kısıtlaması referans bütünlüğünü korur; yani ana tabloda var olmayan bir değere işaret eden tutarsız kayıtların eklenmesini önler."
+    },
+    {
+      "question": "Bir PERSONEL tablosunda personelin görev yaptığı 'il_kodu' ve ona bağlı olan 'il_adi' ile 'plaka_bolgesi' sütunları da yer almaktadır. Anahtar olmayan 'il_adi' alanının yine anahtar olmayan 'il_kodu' alanına bağlı olması durumu hangi adımda çözülür?",
+      "options": [
+        "1NF adımında hücreler bölünerek",
+        "2NF adımında bileşik anahtar silinerek",
+        "3NF adımında geçişli bağımlılık kaldırılıp ILLER tablosu ayrılarak",
+        "Tabloya ikinci bir birincil anahtar eklenerek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anahtar olmayan bir sütunun yine anahtar olmayan başka bir sütuna bağlı olması geçişli bağımlılıktır. Bu sorun 3NF aşamasında ilgili alanların ayrı bir tabloya (ILLER) taşınmasıyla çözülür."
+    }
+  ]
+}

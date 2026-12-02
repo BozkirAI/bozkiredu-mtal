@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-sgt-u5",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 5,
+  "title": "Şifreleme Teknikleri",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Kriptografi Temelleri ve Simetrik Şifreleme Yöntemleri",
+      "coreIdea": "Şifreleme (encryption), ağ üzerinden iletilen veya depolanan verilerin yetkisiz kişilerce okunmasını engellemek için düz metni matematiksel algoritmalarla şifreli metne (ciphertext) dönüştürme işlemidir.",
+      "bulletPoints": [
+        "Simetrik (gizli anahtarlı) şifrelemede veriyi şifrelemek ve çözmek (decrypt) için aynı gizli anahtar kullanılır; işlem hızı oldukça yüksektir.",
+        "n kullanıcılı bir sistemde her ikili iletişim için [n * (n-1) / 2] adet gizli anahtar üretilmesi gerektiğinden anahtar saklama ve güvenli dağıtım zordur.",
+        "Tek başına simetrik şifreleme kimlik doğrulama, bütünlük ve inkâr edilemezlik sağlamaz.",
+        "DES 64 bitlik veri bloklarını 56 bitlik etkin anahtarla 16 döngü XOR ve F fonksiyonundan geçirir; günümüzde kısa anahtar boyutu nedeniyle yerini 3DES, AES, Blowfish ve RC5 gibi yöntemlere bırakmıştır."
+      ],
+      "examTip": "Yazılılarda simetrik şifrelemedeki anahtar sayısı formülü [n*(n-1)/2], DES'in 64 bit blok ve 56 bit anahtar boyutu ile simetrik yöntemin avantaj/dezavantajları mutlaka sorulur.",
+      "commonMistake": "Şifreleme ile hash (özetleme) işlemlerini aynı sanmak yanlıştır; şifreli veri doğru anahtarla geri çözülebilir (decrypt), gerçek hash değeri ise geri döndürülmez.",
+      "textDiagram": "[Simetrik Şifreleme Akışı]\n  Düz Metin (Plaintext) ---> [ Şifreleme (Ortak Gizli Anahtar) ] ---> Şifreli Metin\n                                                                         |\n  Düz Metin (Plaintext) <--- [ Şifre Çözme (Aynı Gizli Anahtar) ] <------+\n\nAnahtar Sayısı (n kullanıcı): n * (n - 1) / 2   |   Örnek: 10 kullanıcı -> 45 anahtar"
+    },
+    {
+      "heading": "Tek Yönlü Anahtarsız Özetleme (Hash Fonksiyonları)",
+      "coreIdea": "Hash fonksiyonları, boyutu ne olursa olsun girilen bir veriden sabit uzunlukta benzersiz bir özet (karma) değeri üreten tek yönlü algoritmalardır ve temel olarak veri bütünlüğü ile parola saklamada kullanılır.",
+      "bulletPoints": [
+        "İki farklı girdinin aynı hash çıktısını üretmesine 'hash çarpışması' (collision) denir; güvenli algoritmalarda bu olasılık yok denecek kadar azdır.",
+        "Çığ etkisi (avalanche effect) gereği giriş metnindeki tek bir karakter veya büyük/küçük harf değişimi bile çıktı özetini tamamen değiştirir.",
+        "Kullanıcı parolaları veritabanında düz metin olarak değil hash değerleriyle saklanır; giriş anında girilen parolanın özeti kayıtlı özetle karşılaştırılır.",
+        "MD5 (128 bit) ve SHA-1 (160 bit) günümüzde zayıfladığı için yerini daha güvenli olan SHA-256 (256 bit) ve SHA-512 algoritmalarına bırakmıştır."
+      ],
+      "examTip": "Sınavda 'Merhaba' ile 'merhaba' örnekleri üzerinden çığ etkisi (avalanche effect) ve MD5'in neden artık parola saklamada güvensiz sayıldığı (çarpışma ve hazır özet tabloları) sorulabilir.",
+      "commonMistake": "İnternetteki MD5 çözümleme sitelerinin hash algoritmasını matematiksel olarak tersine çevirdiğini sanmak yanlıştır; bu siteler yalnızca önceden hesaplanmış devasa kelime-özet tablolarında arama yapar.",
+      "codeExample": "# Linux Terminalinde SHA-256 Çığ Etkisi ve Bütünlük Doğrulama Örneği\necho -n \"Merhaba\" | sha256sum\n# Çıktı: 21e9f8... (Büyük 'M' ile tamamen farklı 64 hex karakterlik 256-bit özet)\n\necho -n \"merhaba\" | sha256sum\n# Çıktı: 4c6bcd... (Tek harf değişti, özet tamamen farklılaştı -> Çığ Etkisi)"
+    },
+    {
+      "heading": "Asimetrik Şifreleme ve RSA Algoritması",
+      "coreIdea": "Asimetrik (açık anahtarlı) şifreleme, birbirine matematiksel olarak bağlı biri herkese açık (public) diğeri yalnızca sahibinde saklanan (private) iki farklı anahtar kullanarak anahtar dağıtım sorununu çözer.",
+      "bulletPoints": [
+        "Gizlilik sağlamak için veri alıcının açık anahtarıyla şifrelenir ve yalnızca alıcının özel anahtarıyla çözülür.",
+        "Dijital imza işleminde ise gönderici veriyi kendi özel anahtarıyla imzalar; alıcı göndericinin açık anahtarıyla imzayı doğrulayarak bütünlük ve kimlik sağlar.",
+        "RSA algoritmasının güvenliği çok büyük asal sayıların çarpımını çarpanlarına ayırmanın hesaplama açısından zorluğuna dayanır; HTTPS ve SSH gibi protokollerde yaygın kullanılır.",
+        "RSA hesaplama adımları: iki asal sayı (p, q) seçilir; n = p*q ve φ(n) = (p-1)(q-1) bulunur; aralarında asal e ve e*d ≡ 1 (mod φ(n)) sağlayan d hesaplanır."
+      ],
+      "examTip": "Yazılılarda küçük sayılarla RSA adımları sorulabilir: p ve q verilince n = p*q, φ(n) = (p-1)*(q-1), şifreleme C = M^e mod n, şifre çözme M = C^d mod n formüllerini mutlaka ezberle.",
+      "commonMistake": "Asimetrik şifrelemede şifreleme ve çözme işlemlerinin her ikisinin de aynı anahtarla yapıldığını düşünmek yanlıştır; açık anahtarın şifrelediğini yalnızca eşleşen özel anahtar çözer.",
+      "codeExample": "# RSA Temel Matematiksel Örnek (p=11, q=13)\n1. Asal sayılar : p = 11, q = 13\n2. Modül (n)    : n = 11 * 13 = 143\n3. Totient φ(n) : (11 - 1) * (13 - 1) = 10 * 12 = 120\n4. Açık üs (e)  : φ(120) ile aralarında asal, örn. e = 7\n5. Gizli üs (d) : (7 * d) mod 120 = 1  --> d = 103 (çünkü 721 mod 120 = 1)\n6. Şifreleme    : Mesaj M için C = (M ^ e) mod n\n7. Çözme        : Şifreli C için M = (C ^ d) mod n"
+    },
+    {
+      "heading": "Diffie-Hellman Anahtar Değişimi",
+      "coreIdea": "Diffie-Hellman protokolü, daha önce hiç gizli anahtar paylaşmamış iki tarafın dinlenebilir bir açık ağ üzerinden kendi gizli değerlerini göndermeden aynı ortak gizli anahtarı üretmesini sağlar.",
+      "bulletPoints": [
+        "İki taraf önce herkesin görebileceği ortak asal modül p ve taban g değerleri üzerinde anlaşır.",
+        "Birinci taraf gizli a sayısını seçip A = (g^a mod p) değerini gönderir; ikinci taraf gizli b sayısını seçip B = (g^b mod p) değerini gönderir.",
+        "Birinci taraf (B^a mod p), ikinci taraf ise (A^b mod p) hesapladığında her ikisi de matematiksel olarak (g^(ab) mod p) eşit olan aynı ortak anahtarı elde eder.",
+        "Ağı dinleyen üçüncü kişiler p, g, A ve B değerlerini görse bile ayrık logaritma problemi nedeniyle a ve b'yi bulamaz; ancak aktif MITM saldırısına karşı kimlik doğrulama ile desteklenmelidir."
+      ],
+      "examTip": "Diffie-Hellman sayısal uygulama sorusunda 'Ortak Anahtar = B^a mod p = A^b mod p' eşitliğini kontrol etmeyi unutma; iki tarafın bulduğu sonucun birebir aynı olması gerekir.",
+      "commonMistake": "Diffie-Hellman yönteminin doğrudan uzun metinleri şifrelediğini veya kimlik doğrulama yaptığını sanmak yanlıştır; görevi yalnızca güvenli biçimde ortak oturum anahtarı üretmektir.",
+      "textDiagram": "  [Ali]                                                 [Bülent]\n  Ortak açık değerler: p = 7, g = 5 (Herkes görebilir)\n  Gizli: a = 3                                          Gizli: b = 10\n  A = 5^3 mod 7 = 6  -------- (A = 6 gönder) -------->\n                     <------- (B = 2 gönder) ---------  B = 5^10 mod 7 = 2\n  Ortak = B^a mod p                                     Ortak = A^b mod p\n        = 2^3 mod 7 = 1                                       = 6^10 mod 7 = 1\n  [Sonuç: İki taraf da ağı dinleyene gizli a,b'yi vermeden Ortak Anahtar = 1 buldu]"
+    },
+    {
+      "heading": "Steganografi: Resim İçine Metin ve Resim Gizleme",
+      "coreIdea": "Steganografi, mesajın içeriğini karmaşıklaştırmak yerine mesajın varlığını doğrudan başka bir dijital dosyanın (örneğin bir görselin) içine saklayarak gizli iletişim kurma tekniğidir.",
+      "bulletPoints": [
+        "Kriptografi veriyi okunamaz hâle getirirken, steganografi bir mesajın taşındığını dahi üçüncü kişilerden gizler.",
+        "Linux'ta steghide aracı (-embed ile gizleme, -ef gizlenecek dosya, -cf taşıyıcı resim, extract -sf ile çıkarma) bir görselin içine parola korumalı metin saklayabilir.",
+        "Dijital görsellerdeki her piksel RGB (Kırmızı, Yeşil, Mavi) baytlarından oluşur; her baytın en sağındaki bit (LSB - En Az Anlamlı Bit) değiştirildiğinde renk farkı insan gözüyle ayırt edilemez.",
+        "Gizlenecek veri için fazla sayıda yüksek bit (örneğin 5 ve üzeri bit) değiştirilirse görüntü kalitesi bozulur; şüpheli görseller 'image histogram' analiziyle tespit edilebilir."
+      ],
+      "examTip": "Sınavda bir pikselin ikili kodunda 'en anlamlı bit'in en soldaki bit, steganografide değiştirilen 'en az anlamlı bit'in (LSB) ise en sağdaki bit olduğunu karıştırma!",
+      "commonMistake": "Steghide veya LSB ile görsel içine veri saklandığında dosya boyutunun ve renk histogramının hiç değişmediğini düşünmek yanlıştır; histogram analizi gizli veri izlerini ortaya çıkarabilir.",
+      "codeExample": "# Steghide ile Görsel İçine Metin Gizleme ve Çıkarma (Kali Linux)\nsteghide embed -cf tasiyici.jpg -ef gizli_not.txt   # Parola belirleyip metni görsele göm\nsteghide extract -sf tasiyici.jpg                  # Parolayı girerek gizli dosyayı çıkar\n\n# RGB Pikselde LSB Mantığı (Sağdaki tek bitlik değişim gözle fark edilmez):\n# Orijinal Kırmızı (40) : 0010 1000  -->  LSB Değişimi (41) : 0010 1001"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aynı gizli anahtarın hem şifreleme hem de şifre çözme için kullanıldığı simetrik şifreleme yapısında 8 kullanıcının birbiriyle ayrı ayrı güvenli iletişim kurabilmesi için kaç adet gizli anahtar gerekir?",
+      "options": [
+        "16",
+        "28",
+        "32",
+        "64"
+      ],
+      "correctIndex": 1,
+      "explanation": "n kullanıcılı simetrik sistemde gereken anahtar sayısı n*(n-1)/2 formülüyle bulunur: 8*(8-1)/2 = 28 anahtar."
+    },
+    {
+      "question": "Bir veride yalnızca tek bir harfin büyükten küçüğe çevrilmesiyle üretilen SHA-256 hash çıktısının tamamen farklılaşması özelliği hangi kavramla açıklanır?",
+      "options": [
+        "Çığ etkisi (Avalanche effect)",
+        "Hash çarpışması",
+        "Simetrik anahtar değişimi",
+        "En az anlamlı bit tekniği"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giriş verisindeki çok küçük bir değişikliğin çıktı özetini tamamen değiştirmesi kriptografide çığ etkisi (avalanche effect) olarak adlandırılır."
+    },
+    {
+      "question": "RSA şifreleme algoritmasında asal sayılar p = 5 ve q = 11 seçildiğinde hesaplanacak n ve φ(n) değerleri sırasıyla aşağıdakilerden hangisidir?",
+      "options": [
+        "n = 16, φ(n) = 14",
+        "n = 55, φ(n) = 40",
+        "n = 55, φ(n) = 54",
+        "n = 40, φ(n) = 55"
+      ],
+      "correctIndex": 1,
+      "explanation": "RSA'da n = p * q = 5 * 11 = 55 ve φ(n) = (p - 1) * (q - 1) = 4 * 10 = 40 olarak hesaplanır."
+    },
+    {
+      "question": "Diffie-Hellman anahtar değişimi yönteminin temel amacı aşağıdakilerden hangisidir?",
+      "options": [
+        "Resim dosyalarının içine gizli metin yerleştirmek",
+        "Dinlenebilen bir ağ üzerinden iki tarafın aynı ortak gizli anahtarı güvenli biçimde oluşturmasını sağlamak",
+        "Kullanıcı parolalarını geri döndürülemez sabit özetlere çevirmek",
+        "Veri tabanındaki tüm tabloları sıkıştırarak yedeklemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Diffie-Hellman, iki tarafın kendi gizli değerlerini ağa göndermeden açık kanal üzerinden aynı ortak gizli anahtara ulaşmasını sağlar."
+    },
+    {
+      "question": "Resim içine veri gizleme (steganografi) tekniğinde görselde insan gözünün fark edemeyeceği değişiklik oluşturmak için bir renk baytının (örneğin 0101 1110) hangi biti değiştirilir?",
+      "options": [
+        "En soldaki en anlamlı bit",
+        "İlk dört bitin tamamı",
+        "En sağdaki en az anlamlı bit (LSB)",
+        "Ortadaki iki bit"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bir baytın en sağındaki bit (LSB) sayısal değeri yalnızca ±1 değiştirdiği için piksel renginde gözle fark edilemeyen en küçük etkiyi yaratır."
+    }
+  ]
+}

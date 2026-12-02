@@ -1,0 +1,125 @@
+{
+  "id": "9-bilisim-pt-u4",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Programlama Temelleri",
+  "unitNumber": 4,
+  "title": "Listeler, Fonksiyonlar ve Hata Ayıklama",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Listeler (Lists), İndeksleme ve Dilimleme",
+      "coreIdea": "Liste, birden fazla veriyi sıralı ve değiştirilebilir (mutable) şekilde tek bir değişkende saklayan veri yapısıdır; köşeli parantez `[]` ile tanımlanır. Liste elemanlarına sıfırdan başlayan pozitif indekslerle (`0, 1, 2...`) veya sondan başa doğru negatif indekslerle (`-1` son eleman) erişilir. Liste uzunluğunu bulmak için `len()`, belirli bir aralığı almak için ise `liste[baslangic:bitis]` dilimleme (slicing) söz dizimi kullanılır.",
+      "examTip": "Yazılılarda indeks sayarken mutlaka 0'dan başla! 5 elemanlı bir listenin son indeksi 5 değil `4` (veya `-1`)'dir; `liste[5]` yazmak `IndexError` hatası verir.",
+      "textDiagram": "Liste:       [\"Klavye\", \"Fare\", \"Monitör\", \"Yazıcı\"]\nPozitif İnd:     0         1         2          3\nNegatif İnd:    -4        -3        -2         -1",
+      "codeExample": "donanimlar = [\"Klavye\", \"Fare\", \"Monitör\", \"Yazıcı\"]\nprint(donanimlar[0])       # Klavye\nprint(donanimlar[-1])      # Yazıcı\nprint(donanimlar[1:3])     # ['Fare', 'Monitör'] (3 dahil değil)\n\ndonanimlar[1] = \"Kablosuz Fare\"  # Liste elemanı güncellenebilir\nprint(\"Eleman sayısı:\", len(donanimlar))",
+      "commonMistakes": [
+        "İlk elemana erişmek için `liste[0]` yerine `liste[1]` yazmak.",
+        "Listenin uzunluğu kadar indekse erişmeye çalışıp `IndexError: list index out of range` hatası almak.",
+        "Dilimlemede (`liste[1:3]`) bitiş indeksindeki elemanın da sonuca ekleneceğini sanmak (bitiş dahil edilmez)."
+      ]
+    },
+    {
+      "heading": "Liste Metotları ve Liste Üzerinde Gezinme",
+      "coreIdea": "Listelere dinamik olarak veri eklemek ve çıkarmak için yerleşik metotlar kullanılır: `append(deger)` listenin sonuna eleman ekler, `insert(indeks, deger)` belirtilen konuma ekler, `remove(deger)` değere göre ilk eşleşeni siler, `pop(indeks)` ise indeksteki elemanı listeden çıkarıp döndürür. `sort()` listeyi sıralar. Bir listedeki tüm verileri işlemek için `for eleman in liste:` döngüsü çok pratiktir.",
+      "examTip": "Sınavda `remove()` ve `pop()` farkı sık sorulur: `remove(\"Fare\")` değeri vererek siler, `pop(1)` indeks numarası vererek (boş bırakılırsa son elemanı) siler.",
+      "codeExample": "notlar = [70, 85, 60]\nnotlar.append(95)          # Sona 95 ekler -> [70, 85, 60, 95]\nnotlar.remove(60)          # 60 değerini siler -> [70, 85, 95]\n\ntoplam = 0\nfor n in notlar:\n    toplam += n\n\nprint(\"Ortalama:\", toplam / len(notlar))\nprint(\"En yüksek not:\", max(notlar))",
+      "commonMistakes": [
+        "`notlar = notlar.append(95)` yazıp listeyi kaybetmek (`append` listeyi yerinde değiştirir ve `None` döndürür).",
+        "`remove()` metoduna silinecek değer yerine indeks numarası vermeye çalışmak.",
+        "`for` döngüsü içinde üzerinden geçilen listenin elemanlarını aynı anda silip indekslerin kaymasına yol açmak."
+      ]
+    },
+    {
+      "heading": "Fonksiyon Tanımlama, Parametreler ve return",
+      "coreIdea": "Fonksiyonlar, belirli bir görevi yerine getiren ve ihtiyaç duyulduğunda tekrar tekrar çağrılabilen kod bloklarıdır (`def` anahtar kelimesiyle tanımlanır). Dışarıdan veri almak için parametre tanımlanır. Fonksiyonun içinde `print()` kullanmak sonucu yalnızca ekranda gösterir; sonucu başka bir hesaplamada kullanabilmek için `return` deyimiyle çağıran yere geri döndürmek gerekir.",
+      "examTip": "Yazılılarda en çok puan kıran fark `print` ile `return` farkıdır! Eğer `sonuc = topla(3, 5)` sonrasında `sonuc * 2` yapılıyorsa fonksiyonun içinde mutlaka `return` bulunmalıdır; aksi halde `None` döner ve hata verir.",
+      "textDiagram": "  hesapla(4, 6)  ----(argümanlar parametreye gider)---->  def hesapla(a, b):\n                                                              toplam = a + b\n  sonuc = 10     <---(return değeri geri gönderir)-------      return toplam",
+      "codeExample": "def kdv_hesapla(fiyat, oran=0.20):\n    \"\"\"Verilen fiyata KDV ekleyerek toplam tutarı döndürür.\"\"\"\n    return fiyat * (1 + oran)\n\n# Fonksiyonu çağırma ve dönen değeri kullanma\nakilli_tahta = kdv_hesapla(10000)\nindirimli_urun = kdv_hesapla(500, 0.10)\nprint(\"Toplam:\", akilli_tahta + indirimli_urun)",
+      "commonMistakes": [
+        "Fonksiyonu `def` ile tanımlayıp çağırmayı (`fonksiyon_adi()`) unutmak; tanımlanan fonksiyon çağrılmadan çalışmaz.",
+        "Fonksiyon içinde `return` satırından sonra başka kodların çalışacağını düşünmek (`return` fonksiyonu anında sonlandırır).",
+        "Değer döndüren fonksiyon yerine `print` yazıp dönen değerle matematiksel işlem yapmaya kalkışarak `TypeError` almak."
+      ]
+    },
+    {
+      "heading": "Değişken Kapsamı (Yerel ve Global Değişkenler)",
+      "coreIdea": "Bir fonksiyonun içinde oluşturulan değişkenler yerel (local) değişkendir ve yalnızca o fonksiyon çalışırken yaşar; fonksiyon dışından bu değişkenlere erişilemez. Fonksiyonların dışında, ana program gövdesinde tanımlanan değişkenler ise globaldir. Temiz ve hatasız kod yazmak için fonksiyonların dışarıdaki global değişkenleri doğrudan değiştirmesi yerine parametre alıp `return` ile sonuç döndürmesi tercih edilir.",
+      "examTip": "Kod çıktısı sorularında fonksiyonun içindeki aynı adlı yerel değişkenin dışarıdaki global değişkeni değiştirip değiştirmediği test edilir. Fonksiyon içinde yapılan atamalar aksi belirtilmedikçe yerel kalır.",
+      "codeExample": "puan = 50   # Global değişken\n\ndef puan_artir(mevcut_puan):\n    yeni_puan = mevcut_puan + 10   # yeni_puan yerel değişkendir\n    return yeni_puan\n\npuan = puan_artir(puan)\nprint(\"Güncel puan:\", puan)        # 60\n# print(yeni_puan)                 # NameError: dışarıdan erişilemez",
+      "commonMistakes": [
+        "Fonksiyon içinde tanımlanan bir değişkeni fonksiyon bittikten sonra ana programda kullanmaya çalışıp `NameError` almak.",
+        "Her değişkeni global yapıp hangi fonksiyonun veriyi ne zaman değiştirdiğini takip edemez hale gelmek.",
+        "Parametre adı ile global değişken adı aynı olduğunda ikisinin bellekte aynı değişken olduğunu sanmak."
+      ]
+    },
+    {
+      "heading": "Hata Türleri ve Hata Ayıklama (Debugging)",
+      "coreIdea": "Programlamada üç temel hata türüyle karşılaşılır: 1) Sözdizimi hataları (SyntaxError: iki nokta veya parantez unutmak, kod hiç çalışmaz). 2) Çalışma zamanı hataları (Runtime: kod çalışırken sıfıra bölme `ZeroDivisionError`, hatalı sayı dönüşümü `ValueError` veya taşan indeks `IndexError` oluşması). 3) Mantık hataları (program hata vermeden çalışır ama yanlış formül yüzünden hatalı sonuç üretir). Hata ayıklarken ara değerleri yazdırmak, breakpoint ile satır satır izlemek ve kullanıcı girdilerini `try-except` bloğuyla korumak en etkili yöntemlerdir.",
+      "examTip": "Yazılılarda örnek kod verilip 'Bu hangi hata türüdür?' diye sorulur: Çalışmadan yakalanan yazım hatası -> Sözdizimi; 0'a bölünce çöken kod -> Çalışma zamanı; ortalamada toplamı yanlış sayıya bölen kod -> Mantık hatasıdır.",
+      "codeExample": "# Çalışma zamanı hatalarına karşı try-except ile güvenli bölme\ntry:\n    bolunen = int(input(\"Bölünecek sayı: \"))\n    bolen = int(input(\"Bölen sayı: \"))\n    print(\"Sonuç:\", bolunen / bolen)\nexcept ValueError:\n    print(\"Hata: Lütfen yalnızca tam sayı girin.\")\nexcept ZeroDivisionError:\n    print(\"Hata: Bir sayı 0'a bölünemez.\")",
+      "commonMistakes": [
+        "Program hata mesajı vermeyince sonucun kesinlikle doğru olduğunu sanmak (mantık hataları mesaj vermez, test verileriyle yakalanır).",
+        "Hata mesajındaki satır numarasını ve hata adını (`ValueError`, `IndentationError` vb.) okumadan rastgele satır silmek.",
+        "`try-except` bloğunda her hatayı gizleyip kullanıcıya neyin yanlış gittiğini bildirmemek."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "`dersler = [\"BTT\", \"Programlama\", \"Matematik\", \"Fizik\"]` listesi için `dersler[-2]` ve `dersler[1:3]` ifadelerinin ürettiği değerler sırasıyla hangileridir?",
+      "options": [
+        "\"Matematik\" ve [\"Programlama\", \"Matematik\"]",
+        "\"Programlama\" ve [\"Programlama\", \"Matematik\", \"Fizik\"]",
+        "\"Fizik\" ve [\"BTT\", \"Programlama\"]",
+        "\"Matematik\" ve [\"Matematik\", \"Fizik\"]"
+      ],
+      "correctIndex": 0,
+      "explanation": "Negatif indeks sondan sayar: `-1` Fizik, `-2` Matematik'tir. `dersler[1:3]` dilimlemesi ise 1 ve 2. indeksleri alır (3 dahil değildir), yani `['Programlama', 'Matematik']`."
+    },
+    {
+      "question": "Aşağıdaki kod çalıştırıldığında ekrana ne yazdırılır?\n```python\ndef kare_al(x):\n    print(x * x)\n\nsonuc = kare_al(4)\nprint(sonuc)\n```",
+      "options": [
+        "Yalnızca 16",
+        "Önce 16, alt satırda 16",
+        "Önce 16, alt satırda None",
+        "TypeError hatası verir"
+      ],
+      "correctIndex": 2,
+      "explanation": "`kare_al(4)` çağrıldığında içindeki `print(16)` çalışır ve ekrana 16 yazar; ancak fonksiyonda `return` olmadığı için `sonuc` değişkenine `None` atanır ve ikinci `print` ekrana `None` basar."
+    },
+    {
+      "question": "Bir öğrenci üç sınav notunun ortalamasını hesaplamak için `ortalama = not1 + not2 + not3 / 3` kodunu yazmıştır. Program hiç hata vermeden çalışmakta fakat yanlış ortalama göstermektedir. Bu durum hangi hata türüne örnektir?",
+      "options": [
+        "Sözdizimi hatası (SyntaxError)",
+        "Mantık hatası (Logic Error)",
+        "Çalışma zamanı hatası (Runtime Error)",
+        "Girinti hatası (IndentationError)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Parantez eksikliği nedeniyle yalnızca `not3` üçe bölünmüştür. Python kodu hatasız çalıştırdığı ancak sonuç yanlış çıktığı için bu bir mantık hatasıdır."
+    },
+    {
+      "question": "Aşağıdaki kod parçasında fonksiyon dışındaki son `print(mesaj)` satırı çalıştırılmak istendiğinde neden hata oluşur?\n```python\ndef selamla():\n    mesaj = \"Merhaba 9. Sınıf\"\n\nselamla()\nprint(mesaj)\n```",
+      "options": [
+        "`mesaj` fonksiyon içinde tanımlanan yerel bir değişkendir, dışarıdan erişilemez",
+        "`selamla` fonksiyonuna parametre verilmemiştir",
+        "Python metin değişkenlerini yazdırmaz",
+        "Fonksiyon adı büyük harfle başlamalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fonksiyon içinde tanımlanan `mesaj` değişkeni yerel (local) kapsama sahiptir ve fonksiyon bittiğinde bellekten silinir; dışarıda `NameError` verir."
+    },
+    {
+      "question": "Bir listeden eleman silerken eleman değerini değil de sıra (indeks) numarasını belirterek elemanı çıkarmak için hangi liste metodu kullanılır?",
+      "options": [
+        "`append()`",
+        "`pop()`",
+        "`sort()`",
+        "`len()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`pop(indeks)` belirtilen indeksteki elemanı listeden çıkarır ve değerini döndürür; `remove(deger)` ise değeri vererek siler."
+    }
+  ]
+}

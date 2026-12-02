@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-rvk-u2",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Robotik ve Kodlama",
+  "unitNumber": 2,
+  "title": "Mikrodenetleyici Kart Programlama",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "IDE Kurulumu, USB Bağlantısı ve Breadboard Mantığı",
+      "coreIdea": "Mikrodenetleyici kartı programlayabilmek için bilgisayara ilgili kartın IDE (Tümleşik Geliştirme Ortamı) yazılımı kurulur ve kart USB kablosuyla bağlanır. Orijinal USB arayüzlü kartlar ek sürücü gerektirmeden tanınırken, CH340 USB çipi kullanan klon kartlar için CH341Ser sürücüsünün yüklenmesi gerekir. Kod yüklemeden önce Araçlar menüsünden doğru kart modeli (örneğin Arduino Uno) ve bilgisayarın atadığı seri bağlantı portu (COMx) seçilir. İlk donanım testi olan Blink örneği 13 numaralı dahili LED'i yakıp söndürür. Devre kurulumunda lehim gerektirmeyen breadboard kullanılır: kenarlardaki kırmızı (+) ve mavi (-) güç hatları yatay/boyuna kısa devreyken, orta bölgedeki beşli delik grupları ortadaki oluğa dik biçimde kendi içinde bağlıdır.",
+      "bulletPoints": [
+        "IDE'de 'Derle' (Verify) kodu sözdizimi hatalarına karşı kontrol eder, 'Yükle' (Upload) derlenen kodu seçili COM portundan karta aktarır.",
+        "Program yapısında setup() bir kez çalışarak pin yönlerini ve seri haberleşmeyi başlatır, loop() ise enerji kesilene kadar sonsuz döngüde çalışır.",
+        "LED'in uzun bacağı anot (+), kısa bacağı katot (-) uçtur; 220Ω dirençle korunarak katot GND hattına bağlanır.",
+        "Breadboard ortasındaki oluk entegre ve butonların bacaklarını birbirinden izole etmek için tasarlanmıştır."
+      ],
+      "examTip": "Yazılılarda klon kartlarda gereken CH340/CH341Ser sürücüsü, setup()/loop() farkı ve 220Ω direncin renk kodları (kırmızı-kırmızı-kahverengi-altın) sorulabilir.",
+      "commonMistake": "IDE'de doğru COM portunu seçmeyi unutup yükleme hatası almak ya da LED bacaklarını breadboard'da aynı beşli kısa devre sütununa takıp kısa devre yapmak.",
+      "codeExample": "// Birden fazla LED'i for döngüsüyle sırayla yakıp söndürme (D2..D8)\nvoid setup()\n{\n    for (int i = 2; i <= 8; i++)\n        pinMode(i, OUTPUT);\n}\n\nvoid loop()\n{\n    for (int i = 2; i <= 8; i++) { digitalWrite(i, HIGH); delay(300); }\n    for (int i = 2; i <= 8; i++) { digitalWrite(i, LOW);  delay(300); }\n}",
+      "textDiagram": "Breadboard İç Bağlantı Düzeni:\n\n  (+) ----------------------------------------- (Boyuna kısa devre)\n  (-) ----------------------------------------- (Boyuna kısa devre)\n       a b c d e   [ OLUK ]   f g h i j\n       | | | | |              | | | | |   (Her satırda 5'li dikey hat\n       o o o o o              o o o o o    kendi içinde kısa devredir)"
+    },
+    {
+      "heading": "Dijital Giriş (Buton/Anahtar), Seri Port ve Diziler",
+      "coreIdea": "Mikrodenetleyici dijital pinleri pinMode(pin, INPUT) ile buton, anahtar veya dijital sensörlerden 0 (LOW) ve 1 (HIGH) verisi okumak için girişe ayarlanır. Sürgülü anahtarlar konumunu korurken, butonlar yalnızca basıldığı sürece iletime geçer. Buton basılı değilken giriş pininin boşta (havada) kalıp rastgele gürültü okumasını önlemek için 10KΩ değerinde Pull-Down (varsayılan 0V) veya Pull-Up (varsayılan 5V) direnci bağlanır. Kod içindeki değişkenleri ve sensör değerlerini izlemek için Serial.begin(9600) ile seri haberleşme başlatılıp Serial.print() / Serial.println() ile Seri Port Ekranı'na yazdırılır. Çoklu pin veya tablo verilerini düzenli yönetmek için ise tek boyutlu ve iki boyutlu diziler (int say[10][7]) kullanılır.",
+      "bulletPoints": [
+        "digitalRead(pin) komutu dijital giriş pinindeki lojik seviyeyi (1 veya 0) okur.",
+        "Pull-Down direnci bağlı butonlarda basılmadığında 0, basıldığında 1 okunur; direnç bağlanmazsa pin parazit yüzünden kararsız davranır.",
+        "Trafik lambası veya animasyon uygulamalarında LED pinlerini bir diziye koyup for döngüsüyle gezmek kod tekrarını büyük ölçüde azaltır.",
+        "Serial.println() veriyi yazdırdıktan sonra alt satıra geçerek seri port ekranındaki ölçümleri okunabilir kılar."
+      ],
+      "examTip": "Yazılılarda buton devrelerinde neden 10KΩ Pull-Up/Pull-Down direnci kullanıldığı ve digitalRead()/Serial.begin(9600) komutlarının görevi sorulur.",
+      "commonMistake": "Buton devresini Pull-Down veya Pull-Up direnci olmadan kurup elini yaklaştırınca bile LED'in kendi kendine yanıp sönmesine neden olmak.",
+      "codeExample": "// Pull-Down buton okuma ve Seri Port'ta izleme\nconst int butonPin = 4;\nconst int ledPin = 2;\n\nvoid setup()\n{\n    pinMode(butonPin, INPUT);\n    pinMode(ledPin, OUTPUT);\n    Serial.begin(9600);\n}\n\nvoid loop()\n{\n    int durum = digitalRead(butonPin);\n    digitalWrite(ledPin, durum);\n    Serial.print(\"Buton Durumu: \");\n    Serial.println(durum);\n    delay(100);\n}",
+      "textDiagram": "Pull-Down Direnç Bağlantısı:\n\n  5V ----[ Buton ]----+-----> Dijital Giriş Pini (D4)\n                      |\n                   [10KΩ]\n                      |\n                     GND\n  (Basılı değilken D4 = 0V/LOW; basılınca D4 = 5V/HIGH)"
+    },
+    {
+      "heading": "Analog Giriş (Potansiyometre, LDR) ve PWM (Analog Çıkış)",
+      "coreIdea": "Dijital pinler yalnızca 0 ve 1 değerlerini okurken, kart üzerindeki A0-A5 analog giriş pinleri 0-5V arasındaki sürekli gerilimleri 10 bitlik çözünürlükle 0 ile 1023 arası tam sayıya dönüştürür. Elle çevrilerek direnci değiştirilen potansiyometre ve ortam ışığına göre direnci değişen LDR (Işığa Bağlı Direnç) analogRead(A0) komutuyla okunur. Mikrodenetleyiciler gerçek anlamda değişken analog voltaj üretemedikleri için bunun yerine PWM (Darbe Genişliği Modülasyonu) tekniğiyle sinyali çok hızlı açıp kapatır. Kart üzerinde '~' işaretiyle belirtilen D3, D5, D6, D9, D10 ve D11 pinlerinden analogWrite(pin, deger) ile 0-255 aralığında PWM çıkışı verilerek LED parlaklığı veya motor hızı ayarlanır; 0-1023 girişini 0-255 çıkışına oranlamak için map() fonksiyonu kullanılır.",
+      "bulletPoints": [
+        "analogRead(pin) 0..1023 aralığında değer döndürür; okunan değerin bir pine göre pinMode ile INPUT tanımlanması zorunlu değildir.",
+        "LDR devrelerinde ışık değişimini gerilim bölünmesiyle okuyabilmek için LDR ile seri bir 10KΩ direnç bağlanır.",
+        "Arduino Uno uyumlu kartlarda yalnızca 6 pin (3, 5, 6, 9, 10, 11) PWM destekler; diğer dijital pinlerde analogWrite() ara değer vermez.",
+        "map(deger, girisMin, girisMax, cikisMin, cikisMax) komutu ölçek dönüştürmeyi tek satırda yapar."
+      ],
+      "examTip": "Yazılılarda 0-1023 analog giriş aralığı, 0-255 PWM çıkış aralığı, hangi pinlerin PWM desteklediği (3,5,6,9,10,11) ve map() fonksiyonu parametreleri kesinlikle çıkar.",
+      "commonMistake": "analogWrite() komutunu PWM desteği olmayan D2 veya D12 pininde kullanmaya çalışmak ya da A0'dan okunan 1023'e kadar olan değeri map() yapmadan doğrudan analogWrite'a vermek.",
+      "codeExample": "// Potansiyometre ve LDR ile PWM LED parlaklık kontrolü\nvoid setup()\n{\n    pinMode(3, OUTPUT); // D3 PWM destekli çıkış pini\n    Serial.begin(9600);\n}\n\nvoid loop()\n{\n    int potDeger = analogRead(A0);              // 0 - 1023\n    int parlaklik = map(potDeger, 0, 1023, 0, 255); // 0 - 255\n    analogWrite(3, parlaklik);\n    Serial.println(parlaklik);\n    delay(20);\n}",
+      "textDiagram": "Analog Girişten PWM Çıkışa Dönüşüm:\n\n[Pot / LDR (0-5V)] ---> analogRead(A0) ---> [0 .. 1023]\n                                                 |\n                                      map(val, 0, 1023, 0, 255)\n                                                 |\n                                                 v\n[LED Parlaklık] <--- analogWrite(D3, pwm) <--- [0 .. 255]"
+    },
+    {
+      "heading": "RGB LED, Buzzer ve 7 Segment Display Uygulamaları",
+      "coreIdea": "Tek kılıf içinde kırmızı, yeşil ve mavi LED'leri barındıran RGB LED'ler, ortak bacağın bağlantısına göre Ortak Katot (ortak uç GND, renk yakmak için 1/HIGH) veya Ortak Anot (ortak uç 5V, renk yakmak için 0/LOW) olarak ikiye ayrılır; PWM pinlerine bağlandığında 0-255 değerleriyle milyonlarca ara renk tonu üretilebilir. Sesli uyarılar için kullanılan buzzer elemanlarında aktif buzzer dahili osilatörü sayesinde sadece 5V verilince tek ton bip sesi çıkarırken, pasif buzzer'a tone(pin, frekans) ve noTone(pin) komutlarıyla farklı müzik notaları (Do 261 Hz, La 440 Hz vb.) çaldırılabilir. Rakam göstergesi olan 7 Segment Display ise a-g arasındaki 7 LED ve nokta (dp) LED'inden oluşur; 0-9 arası rakamlar iki boyutlu bir matris dizisinde (say[10][7]) tanımlanarak sayaç devreleri kolayca kodlanır.",
+      "bulletPoints": [
+        "Ortak katot RGB LED'de üç renk birden yakıldığında (R=1, G=1, B=1) beyaz ışık elde edilir.",
+        "Pasif buzzer ile melodi çalarken her nota arası noTone(pin) ve kısa bir delay() koymak notaların birbirine karışmasını önler.",
+        "Ortak katotlu 7 Segment Display'de '1' rakamı için b ve c segmentleri, '8' rakamı için ise a-g arası 7 segmentin tamamı yakılır.",
+        "Display üzerindeki her LED bacağına ya da ortak hatta koruma amaçlı 220Ω direnç bağlanmalıdır."
+      ],
+      "examTip": "Yazılılarda ortak katot ile ortak anot RGB/7-Segment arasındaki lojik fark (1 vs 0 ile yanma), hangi segmentlerin hangi rakamı oluşturduğu ve tone()/noTone() komutları sorulur.",
+      "commonMistake": "Ortak anotlu RGB LED veya 7 Segment Display kullanırken pinlere HIGH (1) vererek LED'lerin yanmasını beklemek (ortak anotta yakmak için LOW/0 gerekir).",
+      "codeExample": "// Pasif buzzer ile nota çalma ve RGB renk geçişi\nint notalar[] = {261, 294, 329, 349, 392, 440, 493, 523};\nconst int buzzerPin = 2;\n\nvoid setup()\n{\n    pinMode(buzzerPin, OUTPUT);\n    pinMode(3, OUTPUT); pinMode(5, OUTPUT); pinMode(6, OUTPUT);\n}\n\nvoid loop()\n{\n    for (int i = 0; i < 8; i++) {\n        tone(buzzerPin, notalar[i]);\n        delay(300);\n        noTone(buzzerPin);\n        delay(40);\n    }\n    analogWrite(3, 255); analogWrite(5, 0); analogWrite(6, 128); // Mor ton\n}",
+      "textDiagram": "7 Segment Display Yerleşimi:       Ortak Katot vs Ortak Anot:\n       aaa                          +-------------+---------+---------+\n      f   b                         | Tip         | Ortak   | Yakma   |\n       ggg                          +-------------+---------+---------+\n      e   c                         | Ortak Katot | GND     | HIGH(1) |\n       ddd  .dp                     | Ortak Anot  | 5V      | LOW (0) |\n                                    +-------------+---------+---------+"
+    },
+    {
+      "heading": "IR Alıcı, Ultrasonik Mesafe, Sıcaklık Sensörü ve 1602 LCD Ekran",
+      "coreIdea": "İleri düzey sensör ve görüntüleme uygulamalarında hazır kütüphaneler büyük kolaylık sağlar. Kızılötesi (IR) uzaktan kumanda sinyallerini okumak için VS1838 alıcısı ve IRremote.h kütüphanesi kullanılır; kumanda tuşlarına basıldığında seri portta okunan onaltılık (HEX, örneğin 0xFD08F7) kodlar koşullarla LED veya ekran kontrolüne bağlanır. HC-SR04 ultrasonik mesafe sensöründe Trig pininden 40 kHz ses dalgası gönderilip Echo pininde dönen darbe süresi pulseIn() ile ölçülür ve '(sure / 2) / 28.97' formülüyle santimetre cinsinden mesafe hesaplanır. TMP36 sıcaklık sensöründe okunan analog gerilim '((analogRead(A0)*5.0/1024.0)-0.5)*100' formülüyle °C'ye çevrilir. Elde edilen tüm veriler ise LiquidCrystal.h kütüphanesi yardımıyla 16 sütun 2 satırlı 1602 LCD ekranda lcd.setCursor(sutun, satir) ve lcd.print() komutlarıyla gösterilir.",
+      "bulletPoints": [
+        "1602 LCD bağlantısında Vss (GND), Vdd (5V), Vo (potansiyometre ile kontrast ayarı), RS, E ve veri pinleri (D4-D7) kullanılır; RW pini yazma modu için GND'ye bağlanır.",
+        "Ultrasonik sensörde ses dalgası engele gidip geri döndüğü için ölçülen toplam süre 2'ye bölünür; 28.97 katsayısı 24°C ortam sıcaklığındaki ses hızına göre hesaplanır.",
+        "IR alıcı döngüsünde her kod okunduktan sonra yeni sinyali dinleyebilmek için mutlaka irrecv.resume() çağrılmalıdır.",
+        "LCD üzerinde kayan yazı animasyonu için lcd.scrollDisplayRight() / scrollDisplayLeft() veya döngü içinde setCursor() kullanılır."
+      ],
+      "examTip": "Yazılılarda HC-SR04 mesafe formülünde sürenin neden 2'ye bölündüğü, LCD komutları (begin, setCursor, print, clear) ve IR tuş kodlarının 0x ile hex yazımı sorulur.",
+      "commonMistake": "LCD ekranın Vo kontrast pinine potansiyometre bağlamayı veya RW pinini GND'ye çekmeyi unuttuğu için ekranda yazıların hiç görünmemesi.",
+      "codeExample": "// HC-SR04 ultrasonik sensör ve 1602 LCD ekran kullanımı\n#include <LiquidCrystal.h>\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\n\nvoid setup()\n{\n    lcd.begin(16, 2);\n    pinMode(6, OUTPUT); // Trig\n    pinMode(7, INPUT);  // Echo\n}\n\nvoid loop()\n{\n    digitalWrite(6, HIGH); delayMicroseconds(10); digitalWrite(6, LOW);\n    long sure = pulseIn(7, HIGH);\n    int mesafe = (sure / 2) / 28.97;\n    lcd.clear();\n    lcd.setCursor(0, 0); lcd.print(\"Mesafe:\");\n    lcd.setCursor(0, 1); lcd.print(mesafe); lcd.print(\" cm\");\n    delay(250);\n}",
+      "textDiagram": "1602 LCD (16 Sütun x 2 Satır) Koordinat Haritası:\n+------------------------------------------------+\n| (0,0) (1,0) (2,0) ...                   (15,0) | <- 1. Satır\n| (0,1) (1,1) (2,1) ...                   (15,1) | <- 2. Satır\n+------------------------------------------------+\nBağlantı: RS->D12, E->D11, D4..D7->D5..D2, Vo->Potansiyometre, RW->GND"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "CH340 USB dönüştürücü çipine sahip bir klon mikrodenetleyici kart bilgisayara ilk kez bağlandığında IDE'nin portu görebilmesi için ne yapılmalıdır?",
+      "options": [
+        "Blink örneği iki kez derlenmelidir",
+        "CH341Ser USB seri port sürücüsü kurulmalıdır",
+        "Breadboard üzerine 10KΩ direnç takılmalıdır",
+        "Kartın 13 numaralı pini GND'ye bağlanmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH340 USB çipli klon kartların bilgisayar tarafından COM portu olarak tanınması için CH341Ser sürücüsünün yüklenmesi gerekir."
+    },
+    {
+      "question": "Bir buton devresinde butona basılmadığı zamanlarda dijital giriş pininin parazitlerden etkilenip rastgele 0 ve 1 okumaması için aşağıdakilerden hangisi kullanılır?",
+      "options": [
+        "220Ω LED koruma direnci",
+        "Pull-Up veya Pull-Down direnci",
+        "Ultrasonik ses modülü",
+        "Ortak anot bağlantısı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Buton açıkken giriş pini boşta kalır; 10KΩ Pull-Down (GND'ye) veya Pull-Up (5V'a) direnci pini kararlı bir başlangıç seviyesinde tutar."
+    },
+    {
+      "question": "Potansiyometreden A0 analog pinine okunan 0-1023 aralığındaki değeri, D3 PWM pinindeki LED parlaklığını ayarlayacak 0-255 aralığına dönüştürmek için hangi fonksiyon kullanılır?",
+      "options": [
+        "pulseIn()",
+        "map()",
+        "tone()",
+        "setCursor()"
+      ],
+      "correctIndex": 1,
+      "explanation": "map(deger, 0, 1023, 0, 255) fonksiyonu giriş aralığındaki sayıyı orantılı olarak hedef çıkış aralığına ölçekler."
+    },
+    {
+      "question": "HC-SR04 ultrasonik mesafe sensörü ile mesafe hesaplanırken 'pulseIn()' fonksiyonundan dönen süre değerinin 2'ye bölünmesinin nedeni nedir?",
+      "options": [
+        "Sensörde iki adet hoparlör bulunması",
+        "Ölçülen sürenin ses dalgasının engele gidiş ve dönüş toplam süresi olması",
+        "Ses hızının saniyede 2 metre olması",
+        "Echo pininin yalnızca çift sayıları okuması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ses dalgası önce engele gider sonra yansıyıp geri döner; tek yönlü uzaklığı bulmak için gidiş-dönüş süresi ikiye bölünür."
+    },
+    {
+      "question": "LiquidCrystal.h kütüphanesiyle kontrol edilen 16x2 LCD ekranda yazıyı ikinci satırın dördüncü sütunundan başlatmak için hangi komut yazılmalıdır?",
+      "options": [
+        "lcd.begin(3, 1);",
+        "lcd.setCursor(3, 1);",
+        "lcd.setCursor(4, 2);",
+        "lcd.scrollDisplayRight(3);"
+      ],
+      "correctIndex": 1,
+      "explanation": "LCD koordinatları 0'dan başlar; ilk parametre sütun (4. sütun = 3), ikinci parametre satır (2. satır = 1) indeksini belirtir."
+    }
+  ]
+}

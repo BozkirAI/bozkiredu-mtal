@@ -1,0 +1,121 @@
+{
+  "id": "10-bilisim-ntp-u4",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesne Tabanlı Programlama",
+  "unitNumber": 4,
+  "title": "Koleksiyonlar, Hata Yakalama ve Olay Güdümlü Programlama",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Genel Koleksiyonlar: List<T> ve Dictionary<TKey, TValue>",
+      "coreIdea": "Standart dizilerin boyutu oluşturulurken sabitlenir; eleman eklenip çıkarıldıkça otomatik büyümezler. C# dilinde System.Collections.Generic içindeki List<T> yapısı boyutu dinamik olarak büyüyen, tür güvenli bir liste sunar. Anahtar-değer eşleşmesi gereken durumlarda ise (örneğin plaka -> şehir veya öğrenci no -> ad) her anahtarın benzersiz olduğu Dictionary<TKey, TValue> koleksiyonu hızlı arama sağlar.",
+      "examTip": "Sınavlarda List<T> için Add, Remove, Count özelliklerini; Dictionary içinse aynı anahtarın ikinci kez eklenemeyeceğini bilmek gerekir.",
+      "codeExample": "using System.Collections.Generic;\n\nList<string> dersler = new List<string>();\ndersler.Add(\"NTP\");\ndersler.Add(\"Web\");\ndersler.Remove(\"Web\");\n\nDictionary<int, string> ogrenciler = new Dictionary<int, string>();\nogrenciler[101] = \"Arda\";\nogrenciler[102] = \"Zeynep\";\n\nif (ogrenciler.TryGetValue(101, out string ad))\n    Console.WriteLine(ad);",
+      "commonMistakes": [
+        "List<T> eleman sayısını almak için dizi gibi '.Length' yazmaya çalışmak (List için '.Count' kullanılır).",
+        "Dictionary içinde var olmayan bir anahtarı doğrudan 'sozluk[999]' ile okuyup KeyNotFoundException hatası almak.",
+        "Koleksiyon üzerinde 'foreach' döngüsü dönerken aynı anda listeden eleman silmeye çalışarak çalışma zamanı hatasına düşmek."
+      ]
+    },
+    {
+      "heading": "Hata Yakalama: try, catch, finally ve throw",
+      "coreIdea": "Program çalışırken kullanıcının sayı yerine harf girmesi veya sıfıra bölme gibi durumlarda çalışma zamanı istisnaları (exception) oluşur ve program durur. 'try' bloğu hata çıkabilecek kodu sarar; 'catch' bloğu hatayı yakalayıp programın çökmesini engeller; 'finally' bloğu ise hata olsa da olmasa da mutlaka çalışarak dosya veya bağlantı kapatma işlerini yapar. Özel kurallarda 'throw' ile bilinçli hata fırlatılabilir.",
+      "examTip": "Birden fazla catch bloğu yazıldığında özel hata türleri (FormatException gibi) üstte, en genel 'Exception' bloğu ise en altta yer almalıdır.",
+      "codeExample": "try\n{\n    int sayi = int.Parse(\"abc\");\n    int sonuc = 100 / sayi;\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"Lütfen geçerli bir tam sayı giriniz.\");\n}\ncatch (DivideByZeroException)\n{\n    Console.WriteLine(\"Sıfıra bölme yapılamaz.\");\n}\ncatch (Exception ex)\n{\n    Console.WriteLine(\"Beklenmeyen hata: \" + ex.Message);\n}\nfinally\n{\n    Console.WriteLine(\"İşlem bloğu tamamlandı.\");\n}",
+      "textDiagram": "  [ try bloğu ] --(Hata Yok)---------------------------> [ finally ]\n        |\n    (Hata Var)\n        v\n  [ Uygun catch bloğu ] ------------------------------> [ finally ]",
+      "commonMistakes": [
+        "Genel 'catch (Exception)' bloğunu en başa yazarak altındaki özel catch bloklarının erişilemez hale gelmesine yol açmak.",
+        "Hata çıkınca hiçbir mesaj vermeden boş 'catch { }' bloğu bırakıp hatayı gizlemek."
+      ]
+    },
+    {
+      "heading": "Olay Güdümlü Programlama (Event-Driven) Mantığı",
+      "coreIdea": "Konsol programları genellikle yukarıdan aşağıya sırayla çalışıp biterken, masaüstü ve görsel arayüzlü uygulamalar olay güdümlü (event-driven) çalışır. Uygulama açıldıktan sonra bir olay döngüsü içinde bekler ve kullanıcının düğmeye tıklaması (Click), metin kutusuna yazması (TextChanged) veya formun kapanması (FormClosing) gibi olaylar gerçekleştiğinde ilgili metotları tetikler.",
+      "examTip": "Yazılılarda sıralı (ardışık) programlama ile olay güdümlü programlama arasındaki temel farkın 'kullanıcı veya sistem olaylarını bekleme' olduğunu açıkça yaz.",
+      "textDiagram": "  Kullanıcı Tıklar (Düğme)\n           |\n           v\n  İşletim Sistemi Olay Mesajı Üretir\n           |\n           v\n  Olay Dinleyicisi (btnKaydet_Click) Tetiklenir\n           |\n           v\n  Arayüz Güncellenir ve Beklemeye Dönülür",
+      "commonMistakes": [
+        "Görsel form uygulamasında kodların Main satırından itibaren tek seferde sırayla akıp biteceğini sanmak.",
+        "Olay metodunun formdaki ilgili kontrolün olayına bağlanmadan sadece adını yazarak çalışmasını beklemek."
+      ]
+    },
+    {
+      "heading": "Temsilciler (Delegate) ve Olay (Event) Aboneliği",
+      "coreIdea": "Olay güdümlü yapıda bir nesne (yayıncı/publisher) bir olay gerçekleştiğinde haberdar edilmek isteyen metotları (abone/subscriber) çalıştırır. C# dilinde metot adreslerini tutan tür güvenli yapılara temsilci (delegate), bu mekanizmanın kontrollü sunumuna ise 'event' denir. Bir olaya abone olmak için '+=' operatörü, abonelikten çıkmak için '-=' operatörü kullanılır. Standart olay metotları 'object sender' ve 'EventArgs e' parametreleri alır.",
+      "examTip": "Olay metodundaki 'sender' parametresinin olayı tetikleyen kontrolü (örneğin hangi butona basıldığını) temsil ettiğini bilmek ortak olay yazımında çok işe yarar.",
+      "codeExample": "public class ButonOrnek\n{\n    public event EventHandler Tiklandi;\n\n    public void Bas()\n    {\n        Tiklandi?.Invoke(this, EventArgs.Empty);\n    }\n}\n\n// Abone olma ve olay dinleme:\nButonOrnek btn = new ButonOrnek();\nbtn.Tiklandi += (sender, e) => Console.WriteLine(\"Butona basıldı!\");\nbtn.Bas();",
+      "commonMistakes": [
+        "Olaya abone olurken '+=' yerine '=' yazmaya çalışmak veya mevcut abonelikleri silmek.",
+        "Bir olay tetiklenmeden önce abone olup olmadığını kontrol etmeyip ('?.' kullanmadan) NullReferenceException almak.",
+        "Ortak olay metodunda 'sender' nesnesini 'as Button' ile dönüştürmeden doğrudan '.Text' özelliğine erişmeye çalışmak."
+      ]
+    },
+    {
+      "heading": "Form Kontrolleri ve Güvenli Girdi İşleme",
+      "coreIdea": "Atölye uygulamalarında kullanıcıdan veri alırken TextBox, ComboBox, CheckBox gibi kontrollerden gelen değerler metin (string) tabanlıdır. Sayısal işlem yapılmadan önce 'int.TryParse' veya 'double.TryParse' ile güvenli dönüşüm yapılmalı, boş alan kontrolleri (string.IsNullOrWhiteSpace) uygulanmalıdır. Sonuçlar ise MessageBox veya Label aracılığıyla kullanıcıya açık biçimde gösterilir.",
+      "examTip": "Uygulama sınavında boş TextBox ile 'Hesapla' butonuna basıldığında programın çökmemesi için mutlaka 'TryParse' veya 'try-catch' kullan.",
+      "codeExample": "private void btnHesapla_Click(object sender, EventArgs e)\n{\n    if (int.TryParse(txtVize.Text, out int vize) &&\n        int.TryParse(txtFinal.Text, out int final))\n    {\n        double ort = vize * 0.4 + final * 0.6;\n        lblSonuc.Text = $\"Ortalama: {ort:F1}\";\n    }\n    else\n    {\n        MessageBox.Show(\"Lütfen geçerli sayısal notlar giriniz.\");\n    }\n}",
+      "commonMistakes": [
+        "Kullanıcı kutuyu boş bıraktığında doğrudan 'int.Parse(txtVize.Text)' çağırıp uygulamayı kilitlemek.",
+        "Sayısal veriyi doğrudan 'lblSonuc.Text = ort;' diye string dönüşümü yapmadan atamaya çalışmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "C# dilinde 'List<string> sehirler' koleksiyonunun içindeki toplam eleman sayısını öğrenmek için hangi özellik kullanılır?",
+      "options": [
+        "sehirler.Length",
+        "sehirler.Count",
+        "sehirler.Size",
+        "sehirler.Index"
+      ],
+      "correctIndex": 1,
+      "explanation": "Normal dizilerde eleman sayısı '.Length' ile alınırken, List<T> ve Dictionary gibi koleksiyonlarda '.Count' özelliği kullanılır."
+    },
+    {
+      "question": "Hata yakalama yapısında hata oluşsa da oluşmasa da her durumda mutlaka çalıştırılan blok hangisidir?",
+      "options": [
+        "try",
+        "catch",
+        "finally",
+        "throw"
+      ],
+      "correctIndex": 2,
+      "explanation": "'finally' bloğu try içinde hata oluşup catch'e düşülse bile, ya da hiç hata oluşmasa bile her zaman en sonda çalışır."
+    },
+    {
+      "question": "Birden fazla 'catch' bloğu yazılırken dikkat edilmesi gereken doğru sıralama kuralı nedir?",
+      "options": [
+        "En genel Exception bloğu en üstte, özel hatalar altta olmalıdır.",
+        "Özel hata türleri üstte, en genel Exception bloğu en altta olmalıdır.",
+        "Sıralamanın hiçbir önemi yoktur.",
+        "Her try bloğunda yalnızca tek bir catch yazılabilir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Hatalar yukarıdan aşağıya eşleştirilir. En genel Exception sınıfı üstte olursa altındaki özel catch bloklarına hiç ulaşılamaz ve derleyici hata verir."
+    },
+    {
+      "question": "C# olay güdümlü programlamada bir butonun 'Click' olayına yeni bir dinleyici metot bağlamak için hangi operatör kullanılır?",
+      "options": [
+        "+=",
+        "==",
+        "->",
+        "::"
+      ],
+      "correctIndex": 0,
+      "explanation": "Olaylara (event) yeni bir abone metot eklemek için '+=' operatörü, aboneliği kaldırmak için ise '-=' operatörü kullanılır."
+    },
+    {
+      "question": "Windows Forms olay metotlarındaki '(object sender, EventArgs e)' imzasında 'sender' parametresi neyi ifade eder?",
+      "options": [
+        "Programın toplam çalışma süresini",
+        "Olayı tetikleyen arayüz bileşenini (örneğin tıklanan butonu)",
+        "Kullanıcının girdiği metnin uzunluğunu",
+        "Oluşan çalışma zamanı hatasının kodunu"
+      ],
+      "correctIndex": 1,
+      "explanation": "'sender', o anki olayı başlatan nesneyi (örneğin tıklanan Button nesnesini) temsil eder; ortak olay metotlarında hangi kontrole basıldığını anlamak için kullanılır."
+    }
+  ]
+}

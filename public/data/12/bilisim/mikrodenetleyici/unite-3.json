@@ -1,0 +1,269 @@
+{
+  "id": "12-bilisim-md-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mikrodenetleyici",
+  "unitNumber": 3,
+  "title": "Mikrodenetleyici ile Çevre Birimleri Bağlama",
+  "estimatedMinutes": 95,
+  "summaryCards": [
+    {
+      "heading": "Matris Tuş Takımı (Keypad) Yapısı, Tarama ve Ark Önleme",
+      "coreIdea": "Çok sayıda buton gereken gömülü projelerde her tuş için ayrı bir mikrodenetleyici pini ayırmak yerine satır ve sütunların kesişiminden oluşan 4x4 veya 4x3 matris tuş takımları tercih edilir. Bu yapıda ilk sayı satır, ikinci sayı sütun sayısını ifade eder; böylece 16 buton yalnızca 8 pin ile okunabilir. Hangi tuşa basıldığını anlamak için satırlar çıkış, sütunlar ise pull-down dirençleriyle lojik 0'da bekleyen giriş olarak yapılandırılır ve tarama yöntemi uygulanır. Yazılım sırayla yalnızca bir satıra +5V (lojik 1) gönderip tüm sütunları okur; hangi sütundan lojik 1 okunursa o satır ve sütunun kesiştiği tuşa basılmış demektir.",
+      "bulletPoints": [
+        "4x4 tuş takımında aynı porta bağlama yapılırken örneğin üst 4 bit (PB4-PB7) satır çıkışı, alt 4 bit (PB0-PB3) sütun girişi seçilerek DDRB = 0xF0 ayarlanır.",
+        "Mekanik kontakların basma ve bırakma anında ürettiği kısa süreli parazite tuş sıçraması (key debounce) denir.",
+        "Tek basışın birden fazla algılanmasını önlemek için tuş okuma sırasında yaklaşık 15-20 ms yazılımsal gecikme veya donanımsal filtre uygulanır.",
+        "Tarama döngüsünde aktif edilen satır dışındaki diğer satırların mutlaka lojik 0 seviyesinde tutulması gerekir."
+      ],
+      "examTip": "Yazılı sınavlarda 4x3 veya 4x4 tuş takımının kaç pin gerektirdiği (satır + sütun), DDRx değerinin nasıl belirlendiği ve 'key debounce' süresinin (15-20 ms) ne işe yaradığı sıkça sorulur.",
+      "commonMistake": "Satır ve sütun pinlerinin giriş-çıkış yönlerini ters ayarlamak veya debounce gecikmesi koymayıp tek basışta ekranı aynı karakterle doldurmak.",
+      "textDiagram": "4x4 MATRİS TARAMA MANTIĞI (DDRB = 0xF0)\n\n   Satır1 (PB4=1) ---> [1]---[2]---[3]---[A]\n   Satır2 (PB5=0) ---> [4]---[5]---[6]---[B]\n   Satır3 (PB6=0) ---> [7]---[8]---[9]---[C]\n   Satır4 (PB7=0) ---> [*]---[0]---[#]---[D]\n                        |     |     |     |\n   Sütunlar (Giriş)   PB0   PB1   PB2   PB3 (10 kOhm ile GND)",
+      "codeExample": "#define F_CPU 1000000UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nchar tus_oku(void) {\n    PORTB = 0b00010000; // 1. satırı lojik 1 yap\n    if (PINB & (1 << PORTB0)) { _delay_ms(20); return 1; }\n    if (PINB & (1 << PORTB1)) { _delay_ms(20); return 2; }\n    if (PINB & (1 << PORTB2)) { _delay_ms(20); return 3; }\n    if (PINB & (1 << PORTB3)) { _delay_ms(20); return 0xA; }\n    PORTB = 0b00100000; // 2. satır -> aynı şekilde diğer satırlar taranır\n    if (PINB & (1 << PORTB0)) { _delay_ms(20); return 4; }\n    return 0xFF;\n}"
+    },
+    {
+      "heading": "7 Segment Display: Ortak Katot, Ortak Anot ve Sayıcı Tasarımı",
+      "coreIdea": "Sayısal verileri ve sınırlı harfleri kullanıcıya göstermek için yatayda 3, dikeyde 4 LED'den ve ondalık nokta (dp) LED'inden oluşan 7 parçalı göstergeler (7 segment display) kullanılır. İç bağlantısına göre iki türü vardır: tüm LED'lerin katot uçları birleştirilmişse ortak katot, anot uçları birleştirilmişse ortak anot display adını alır. Ortak katot göstergede ortak uç (COM) toprağa (GND) bağlanır ve yakılmak istenen segmentlere lojik 1 gönderilir. Ortak anot göstergede ise ortak uç +5V (VCC) hattına bağlanır; bu kez yakılmak istenen segmentlere lojik 0 gönderilerek LED'in iletime geçmesi sağlanır.",
+      "bulletPoints": [
+        "Ortak katot displayde 0-9 rakamları için HEX kodları sırasıyla 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7C, 0x07, 0x7F ve 0x6F şeklindedir.",
+        "Ortak anot displayde bitler terslenir; örneğin 0 rakamı 0xC0, 7 rakamı 0xF8 ve E harfi 0x86 (veya noktasız tablo uyarlamasına göre segment tersi) olarak gönderilir.",
+        "Her segment LED'ini aşırı akımdan korumak için display bacakları ile mikrodenetleyici arasına 220 Ohm akım sınırlama direnci bağlanır.",
+        "İki haneli 00-99 sayıcı uygulamalarında toplam sayaç değerinden onlar basamağı 'sayac / 10', birler basamağı ise 'sayac % 10' işlemiyle ayrıştırılır."
+      ],
+      "examTip": "Laboratuvar ve yazılılarda ortak katot ile ortak anot ayrımı kesinlikle sorulur; 'a-b-c-d-e-f-g' diziliminden bir rakamın (örneğin 3 veya E'nin) ikili ve onaltılık (HEX) kodunu el ile çıkarabilmelisin.",
+      "commonMistake": "Ortak anot display kullanırken ortak uca GND bağlamak ya da ortak katot HEX kodlarını terslemeden doğrudan ortak anot displaye yazmak.",
+      "textDiagram": "7 SEGMENT YERLEŞİMİ VE ORTAK UÇ FARKI\n\n      --a--          Ortak Katot: COM -> GND, Segment = 1 (Yanar)\n     |     |                      0 -> 0b00111111 (0x3F)\n     f     b\n     |     |         Ortak Anot : COM -> +5V, Segment = 0 (Yanar)\n      --g--                       0 -> 0b11000000 (0xC0)\n     |     |\n     e     c\n     |     |\n      --d--  .dp",
+      "codeExample": "#define F_CPU 1000000UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    DDRB = 0xFF; // Onlar basamağı\n    DDRD = 0xFF; // Birler basamağı\n    const uint8_t sayilar[] = {0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7C,0x07,0x7F,0x6F};\n    uint8_t sayac = 0;\n    while (1) {\n        PORTB = sayilar[sayac / 10];\n        PORTD = sayilar[sayac % 10];\n        _delay_ms(1000);\n        sayac = (sayac + 1) % 100;\n    }\n}"
+    },
+    {
+      "heading": "Matris LED Display (5x7 ve 8x8) ile Sütun Tarama Tekniği",
+      "coreIdea": "Yalnızca rakamların değil tüm alfabe harflerinin, okların ve özel grafiklerin gösterilmesi gerektiğinde LED'lerin satır ve sütunlar hâlinde birleştirildiği 5x7 veya 8x8 matris LED displayler kullanılır. Tek bir pin üzerinden bütün LED'ler aynı anda bağımsız kontrol edilemediği için görüntü oluşturmada hızlı sütun tarama metodu uygulanır. Önce birinci sütun aktif edilip o sütunda yanması istenen satırlara uygun lojik değer gönderilir, ardından kısa bir bekleme sonrası ikinci sütuna geçilir. Bu döngü saniyede onlarca kez tekrarlandığında insan gözünün algı sürekliliği sayesinde tüm karakter ekranda sabit ve kesintisiz görünür.",
+      "bulletPoints": [
+        "Katot sütun matris LED'lerde aktif sütuna lojik 0, yanacak satırlara ise lojik 1 verilir.",
+        "Ortak anot (anot sütun) matris LED'lerde aktif sütuna lojik 1, yanacak satırlara ise lojik 0 uygulanır.",
+        "Her sütun arasında yaklaşık 5 ms gibi kısa gecikme kullanılması titremeyi önler ve parlaklığın dengeli olmasını sağlar.",
+        "Bir karakterin ekranda 1 saniye boyunca görünür kalması için sütun tarama döngüsü iç içe döngülerle belirli sayıda tekrarlanır."
+      ],
+      "examTip": "Uygulama sınavında verilen 5x7 harf şablonundan (örneğin 'U' veya 'K' harfi) ortak anot için sütun başına hangi PORTB satır baytının üretileceğini bit bit hesaplamayı pratik et.",
+      "commonMistake": "Tarama döngüsünde sütunlar arası gecikmeyi 5 ms yerine 500 ms koyarak karakterin bir bütün olarak görünmesi yerine tek tek sütunların yanıp sönmesine yol açmak.",
+      "textDiagram": "5x7 ORTAK ANOT MATRİS LED ('U' HARFİ TARAMASI)\n\nSütun (PORTC):  C0    C1    C2    C3    C4\n                0x01  0x02  0x04  0x08  0x10  (Aktif sütun = 1)\nSatır (PORTB):  0x01  0xFE  0xFE  0xFE  0x01  (Yanan satır = 0)\n\n  Satır0:        *     .     .     .     *\n  Satır1:        *     .     .     .     *\n  Satır2:        *     .     .     .     *\n  Satır3:        *     .     .     .     *\n  Satır4:        *     .     .     .     *\n  Satır5:        *     .     .     .     *\n  Satır6:        .     *     *     *     .",
+      "codeExample": "#define F_CPU 1000000UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    DDRB = 0xFF; // Satırlar (Ortak Anot -> 0 yakar)\n    DDRC = 0xFF; // Sütunlar (1 aktif eder)\n    const uint8_t U_harfi[5] = {0x01, 0xFE, 0xFE, 0xFE, 0x01};\n    const uint8_t sutun[5]   = {0x01, 0x02, 0x04, 0x08, 0x10};\n    while (1) {\n        for (uint8_t s = 0; s < 5; s++) {\n            PORTC = sutun[s];\n            PORTB = U_harfi[s];\n            _delay_ms(5);\n        }\n    }\n}"
+    },
+    {
+      "heading": "Karakter LCD (16x2) Donanım Yapısı, Pin Görevleri ve Komutlar",
+      "coreIdea": "Gömülü sistemlerde sensör verilerini, menüleri ve durum mesajlarını okunaklı biçimde sunmak için dahili kontrolcü entegresine sahip karakter LCD paneller (örneğin 2 satır x 16 sütun) kullanılır. Her karakter hücresi 5x8 veya 5x10 nokta matristen oluşur ve ekranın kendi sürücü çipi tarama yükünü üstlenerek mikrodenetleyicide darboğaz oluşmasını engeller. Standart 16 pinli bir LCD'de besleme (VSS, VDD), potansiyometreyle ayarlanan kontrast (VEE), komut/veri ayrımı yapan RS, okuma/yazma yönünü seçen RW, düşen kenarda işlemi onaylayan E (Enable), D0-D7 veri hatları ve arka ışık uçları (A-K) bulunur.",
+      "bulletPoints": [
+        "RS = 0 yapıldığında D0-D7 hattındaki bayt LCD kontrolcüsüne gönderilen bir komut (temizle, imleç taşı vb.), RS = 1 iken ekrana basılacak ASCII karakter olarak yorumlanır.",
+        "RW = 0 konumu LCD'ye yazma, RW = 1 konumu LCD'den okuma modudur; çoğu uygulamada yalnızca yazma yapıldığı için RW doğrudan şaseye (GND) bağlanır.",
+        "Yetki ucu E (Enable) önce lojik 1 yapılıp hemen ardından lojik 0'a çekilerek düşen kenarda veri/komut LCD belleğine işlenir.",
+        "Sık kullanılan komutlar: 0x01 (ekranı temizle), 0x0C (ekran açık, imleç kapalı), 0x28 (4-bit, 2 satır, 5x8), 0x80 (1. satır başı), 0xC0 (2. satır başı)."
+      ],
+      "examTip": "Yazılılarda LCD pin tablosu (özellikle VEE kontrast pini, RS=0/1 ve E düşen kenar tetiklemesi) ile 0x01, 0x28, 0x0C, 0xC0 komutlarının görevleri klasik sorular arasındadır.",
+      "commonMistake": "VEE kontrast pinini boşta bırakmak veya +5V'a bağlamak yüzünden ekran çalışsa bile karakterlerin hiç görünmemesi.",
+      "textDiagram": "16x2 KARAKTER LCD PİN VE KONTROL ÖZETİ\n\nPinler: [1:VSS(GND)] [2:VDD(+5V)] [3:VEE(Pot)] [4:RS] [5:RW(GND)] [6:E]\n        [7..14: D0..D7 Veri Yolu]  [15:A(+5V)] [16:K(GND)]\n\nRS = 0 -> Komut Modu (0x01: Sil, 0x28: 4-bit/2 satır, 0x80/0xC0: Konum)\nRS = 1 -> Veri Modu  ('A', '0', 'S' gibi ASCII karakterler)\n\nE (Yetki) Darbesi:  ____/‾‾‾\\____   (Düşen kenarda okuma/yazma tamamlanır)"
+    },
+    {
+      "heading": "4-Bit Kişisel LCD Sürücü (`lcd.h`) Yazımı ve Başlatma Gecikmesi",
+      "coreIdea": "Mikrodenetleyicinin bacak sayısından tasarruf etmek için karakter LCD'ler D0-D3 uçları boş bırakılarak yalnızca D4-D7 pinleri üzerinden 4-bit haberleşme modunda sürülebilir. Bu modda 8 bitlik bir komut veya karakter iki aşamada gönderilir: önce üst 4 bit (nibble) hatta yerleştirilip E ucu tetiklenir, ardından alt 4 bit 4 bit sola kaydırılarak gönderilir ve tekrar E ucu tetiklenir. LCD modülü enerji verildikten sonra dahili başlatma işlemleri için en az 15 ms açılış gecikmesine ihtiyaç duyar; bu süre beklenmeden gönderilen hiçbir komut işlenmez. Kendi yazdığımız `lcd.h` başlık dosyasında `LCD_Komut()`, `LCD_Baslat()`, `LCD_Yaz()` ve `LCD_Temizle()` fonksiyonlarını tanımlayarak projeyi modüler hâle getiririz.",
+      "bulletPoints": [
+        "Üst 4 bit gönderilirken 'LCD_Port = (LCD_Port & 0x0F) | (veri & 0xF0);' ifadesi kullanılarak portun alt 4 bitindeki RS ve E durumları korunur.",
+        "Başlatma sırası: 15 ms bekleme sonrası 0x02 (4-bit moda geçiş), 0x28 (2 satır 5x8), 0x0C (ekran açık), 0x06 (imleç sağa) ve 0x01 (temizle) gönderilir.",
+        "Karakter dizileri (string) tek seferde gönderilemeyeceği için sonlandırma karakterine (0 / '\\0') kadar bir döngü ile harf harf iletilir.",
+        "Tuş takımı ile birleştirilen uygulamalarda basılan tuş yakalandığında ekran temizlenip yeni metin yazdırılarak kullanıcıya anlık geri bildirim verilir."
+      ],
+      "examTip": "Laboratuvar kodlarında 'LCD neden ilk açılışta bozuk karakter basıyor?' sorusunun cevabı genellikle 15 ms açılış gecikmesinin unutulması veya 0x02 komutunun verilmemesidir.",
+      "commonMistake": "LCD portuna yazarken alt 4 biti maskelemeyi (& 0x0F) unutup RS ve E kontrol bitlerini yanlışlıkla ezmek.",
+      "codeExample": "// Include/lcd.h temel 4-bit sürücü fonksiyonları (PORTD4-7 veri, PD0=RS, PD1=E)\nvoid LCD_Komut(unsigned char komut) {\n    PORTD = (PORTD & 0x0F) | (komut & 0xF0); // Üst 4 bit\n    PORTD &= ~(1 << PD0);                    // RS = 0 (Komut)\n    PORTD |= (1 << PD1); _delay_us(1); PORTD &= ~(1 << PD1);\n    _delay_us(200);\n    PORTD = (PORTD & 0x0F) | (komut << 4);   // Alt 4 bit\n    PORTD |= (1 << PD1); _delay_us(1); PORTD &= ~(1 << PD1);\n    _delay_ms(2);\n}\n\nvoid LCD_Baslat(void) {\n    DDRD = 0xFF;\n    _delay_ms(15);      // LCD açılış gecikmesi\n    LCD_Komut(0x02); LCD_Komut(0x28); LCD_Komut(0x0C);\n    LCD_Komut(0x06); LCD_Komut(0x01); _delay_ms(2);\n}"
+    },
+    {
+      "heading": "Elektromekanik Röle Yapısı ve Endüstriyel Röle Çeşitleri",
+      "coreIdea": "Mikrodenetleyicilerin çalıştığı düşük akımlı 5V lojik devrelerle 220V AC motor, ısıtıcı veya lamba gibi yüksek akımlı yükleri elektriksel izolasyon sağlayarak anahtarlamak için röleler kullanılır. Klasik manyetik röle bir elektromıknatıs bobini ve kontaklardan oluşur; bobinde enerji yokken ortak uç (COM) normalde kapalı kontağa (NC) temas eder, bobine gerilim uygulandığında ise hareketli kontak çekilerek normalde açık (NO) kontağı kapatır. Kullanım amacına göre elektronik devrelerde çubuk (reed), termik ve katı hâl (SSR) röleler; güç ve tesisat hatlarında ise kaçak akım, zaman ve faz koruma röleleri yaygın biçimde tercih edilir.",
+      "bulletPoints": [
+        "Çubuk (Reed) Röle: Asal gaz dolu cam tüp içinde iki kontak barındırır; üzerine sarılı bobin veya yaklaştırılan bir mıknatıs ile kontakları kapanır.",
+        "Termik Röle: Farklı genleşme katsayısına sahip bi-metal kontaklar kullanır; normalde kapalıdır, belirlenen ısının üzerinde açılarak devreyi korur.",
+        "Katı Hâl Rölesi (SSR): Hareketli mekanik parça içermez; optokuplör ile tetiklenen transistör, triyak veya MOSFET kullanarak sessiz ve uzun ömürlü AC/DC anahtarlama yapar.",
+        "Kaçak Akım, Zaman ve Faz Koruma Röleleri: Sırasıyla faz-nötr akım dengesizliğini keser, ayarlanan süre sonunda kontak değiştirir ve üç fazlı motorları faz kesilmesi/sıra hatasına karşı korur."
+      ],
+      "examTip": "Yazılılarda altı röle türünün çalışma prensibi karşılaştırmalı olarak sorulur: 'mekanik parçasız yarı iletken' denince SSR, 'bi-metal ısı duyarlı' denince Termik, 'cam tüp ve mıknatıs' denince Reed röleyi işaretle.",
+      "commonMistake": "Katı hâl rölesi (SSR) içinde mekanik yay ve hareketli kontak bulunduğunu sanmak ya da faz koruma rölesini tek fazlı düşük gerilim devrelerinde kullanmak.",
+      "textDiagram": "MANYETİK RÖLE YAPISI VE RÖLE TÜRLERİ\n\n  [Bobin Enerjisiz]  COM ---- NC (Kapalı)    NO (Açık)\n  [Bobin Enerjili ]  COM      NC (Açık)  ---- NO (Kapalı)\n\n+-------------------+---------------------------------------------+\n| Röle Türü         | Temel Çalışma Prensibi / Kullanım Alanı     |\n+-------------------+---------------------------------------------+\n| Çubuk (Reed)      | Asal gazlı cam tüp, bobin veya mıknatıs     |\n| Termik            | Bi-metal genleşme, aşırı ısıda açma         |\n| Katı Hâl (SSR)    | Optokuplör + triyak/MOSFET, mekaniksiz      |\n| Kaçak Akım        | Faz-nötr akım farkını algılayıp açma        |\n| Zaman Rölesi      | Ayarlanan gecikme sonunda kontak değişimi   |\n| Faz Koruma        | 3 fazda faz kesilmesi/sırası/PTC koruması   |\n+-------------------+---------------------------------------------+"
+    },
+    {
+      "heading": "Röle Seçimi, Transistörlü Sürme ve Ters EMK Koruma Diyotu",
+      "coreIdea": "Mikrodenetleyici port pinleri röle bobinini doğrudan çekmek için gereken akımı sağlıklı biçimde sağlayamaz ve bobinin ürettiği gerilim darbelerinden zarar görebilir. Bu yüzden röle seçilirken öncelikle bobin çalışma gerilimi (5V, 12V, 24V) ile bobin/kontak bacakları doğru tespit edilir; ardından mikrodenetleyici pini ile röle arasına BC337 gibi bir anahtarlama transistörü veya hat sürücü entegresi yerleştirilir. Bobin enerjisi aniden kesildiğinde endüktif yük nedeniyle oluşan yüksek ters gerilimin (ters EMK) transistörü ve denetleyiciyi yakmasını engellemek için bobin uçlarına paralel bir koruma diyotu (1N4007) bağlanır.",
+      "bulletPoints": [
+        "Koruma diyotu bobine ters paralel bağlanır: diyotun katodu bobinin artı (+VCC) ucuna, anodu ise transistörün kollektör tarafındaki bobin ucuna gelir.",
+        "Kontrol edilecek 220V AC veya yüksek akımlı yük devresi her zaman rölenin izole edilmiş kontak uçlarına (COM-NO/NC) bağlanır.",
+        "5V ile çalışan mikrodenetleyici, transistör üzerinden 12V veya 24V beslemeli bir röleyi rahatlıkla kontrol edebilir.",
+        "Butonla röle aç/kapa (toggle) uygulamalarında 'PORTD ^= (1 << ROLE);' işlemiyle tek butona her basışta röle durumu terslenir."
+      ],
+      "examTip": "Devre çizimi sorularında koruma diyotunun yönünü (katot -> +VCC) ve baz direncini (örneğin 1 kOhm) mutlaka göster; bu iki eleman eksikse devre sınavda hatalı sayılır.",
+      "commonMistake": "Koruma diyotunu bobine düz polarma yönünde (katot GND/kollektör tarafında) bağlayıp transistör iletime geçtiğinde kısa devre oluşturmak.",
+      "textDiagram": "MİKRODENETLEYİCİ İLE TRANSİSTÖRLÜ RÖLE SÜRME\n\n                      +5V / +12V\n                          |\n              +-----------+-----------+\n              |                       |\n           (Katot)                [Bobin]\n           1N4007  ▲                  |\n           (Anot)  |                  |\n              +----+------------------+\n                          |\n                    C  / \n  PD0 ---[ 1 kOhm ]--- B |  BC337 (NPN)\n                    E  \\ v\n                          |\n                         GND\n  Yük (220V Lamba/Motor) ---> Yalnızca COM ve NO kontaklarına bağlanır!",
+      "codeExample": "#define F_CPU 1000000UL\n#include <avr/io.h>\n#include <util/delay.h>\n#define ROLE 0\n\nint main(void) {\n    DDRD = 0xFF;               // PD0 röle çıkışı\n    DDRB &= ~(1 << PB0);       // PB0 buton girişi\n    PORTD = 0x00;\n    while (1) {\n        if (!(PINB & (1 << PB0))) { // Aktif düşük buton\n            _delay_ms(20);          // Ark önleme\n            PORTD ^= (1 << ROLE);   // Röle durumunu tersle\n            while (!(PINB & (1 << PB0)));\n        }\n    }\n}"
+    },
+    {
+      "heading": "DC Motor Kontrolü, Ters EMF Koruması ve Transistörlü H-Köprü",
+      "coreIdea": "İçinden akım geçen iletkenin manyetik alan içinde dönme kuvveti üretmesi ilkesiyle çalışan DC motorlar, yüksek akım çektikleri ve indüktif sargı barındırdıkları için mikrodenetleyici pinine asla doğrudan bağlanmazlar. Motor durdurulduğunda eylemsizlikle kısa süre jeneratör gibi davranarak mikrodenetleyiciye zarar verebilecek ters EMF (gerilim darbesi) üretir; bunu sönümlemek için motora paralel snubber (sönümleme) diyotu takılır. Motorun yalnızca çalışıp durması değil, ileri ve geri iki yönde de döndürülmesi gerekiyorsa ikisi PNP, ikisi NPN olmak üzere dört transistörden oluşan H-Köprü (H-Bridge) sürücü devresi kurulur.",
+      "bulletPoints": [
+        "H-Köprü devresinde çapraz iki kol aynı anda iletime sokulur: A=1, B=1, C=0, D=0 iken motor saat yönünde; A=0, B=0, C=1, D=1 iken saat yönünün tersine döner.",
+        "Motoru durdurmak için A=1, B=0, C=1, D=0 (frenleme/OFF); serbest bırakmak için tüm girişler 0000 yapılır.",
+        "H-Köprüde aynı taraftaki üst ve alt transistörlerin aynı anda iletime geçmesi beslemeyi kısa devre edeceğinden yazılım sinyalleri dikkatle verilmelidir.",
+        "Snubber diyotları (4 adet 1N4007), çift yönlü sürücülerde her transistöre paralel yerleştirilerek ters gerilim darbelerini güvenli hatta aktarır."
+      ],
+      "examTip": "H-Köprü tablosunda A-B-C-D girişlerine göre motorun saat yönü (0b00000011), durma (0b00000101) ve ters yön (0b00001100) kodlarını ve neden snubber diyot kullanıldığını ezberle.",
+      "commonMistake": "Aynı dikey koldaki transistörleri (örneğin A ve C veya B ve D) aynı anda iletime geçirip güç kaynağını kısa devre etmek.",
+      "textDiagram": "TRANSİSTÖRLÜ H-KÖPRÜ VE DOĞRULUK TABLOSU\n\n         +VCC                    A  B  C  D | Motor Durumu\n       /      \\                 ------------+------------------\n    [Q1(A)]  [Q3(C)]             1  1  0  0 | Saat yönünde\n       |        |                0  0  1  1 | Saat yönü tersi\n       +--( M )-+                1  0  1  0 | Durur (OFF)\n       |        |                0  0  0  0 | Boşta\n    [Q2(D)]  [Q4(B)]\n       \\      /\n         GND",
+      "codeExample": "#define F_CPU 1000000UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    DDRB = 0xFF; // PB0=A, PB1=B, PB2=C, PB3=D\n    DDRD = 0x00; // PD5=Geri, PD6=Dur, PD7=İleri\n    while (1) {\n        if (PIND & (1 << PD7)) { _delay_ms(15); PORTB = 0b00000011; } // İleri\n        if (PIND & (1 << PD6)) { _delay_ms(15); PORTB = 0b00000101; } // Dur\n        if (PIND & (1 << PD5)) { _delay_ms(15); PORTB = 0b00001100; } // Geri\n    }\n}"
+    },
+    {
+      "heading": "Motor Sürücü Entegreleri (L298 / L293D) ve Step Motor Kontrolü",
+      "coreIdea": "Ayrık transistörlerle köprü kurmak yerine içinde koruma ve iki adet tam H-köprü barındıran L298 veya L293/L293D gibi motor sürücü entegreleri kullanılır. L298 entegresi A ve B köprüleriyle iki DC motoru 46V'a ve 4A'e kadar sürebilir; Enable A-B pinleriyle köprüler yetkilendirilirken Input 1-4 pinleriyle yön kontrolü yapılır. Hassas konum kontrolü gereken yazıcı ve robotik sistemlerde ise bobinleri (stator) dijital darbelerle sırayla enerjilenen step motorlar tercih edilir. ATmega328P pinleri 40 mA ile sınırlı olduğundan 6 uçlu step motorlar genellikle 500 mA / 50 V kapasiteli ULN2003 sürücü entegresi üzerinden tam adım veya yarım adım dizileriyle sürülür.",
+      "bulletPoints": [
+        "L298'de Enable A = 1 iken Input1=1, Input2=0 ileri dönüş; Input1=0, Input2=1 geri dönüş; Input1=Input2 hızlı duruş (stop) sağlar.",
+        "L298'in VS ucu motor beslemesi, VSS ucu lojik (+5V) beslemesidir; her iki uç da 100 nF dekuplaj kondansatörü ile şaseye bağlanır.",
+        "Step motorda stator hareketsiz sargılardan, rotor ise N-S kutuplu sabit mıknatıstan oluşur; 6 uçlu tipte 2 ortak uç ve 4 bobin ucu vardır.",
+        "Tam adım sürmede aynı anda iki bobin enerjilenir (~1.5 kat tork, 2 kat akım); yarım adım sürmede 8 adımlı diziyle daha yüksek açısal hassasiyet elde edilir."
+      ],
+      "examTip": "L298'in VS/VSS ayrımı, Enable pinlerinin görevi ve ULN2003'ün akım yükseltme amacı sık sorulur; ayrıca yarım adım tablosundaki 8 HEX değerini (0x01, 0x03, 0x02, 0x06, 0x04, 0x0C, 0x08, 0x09) sırasıyla bilmelisin.",
+      "commonMistake": "L298 devresinde Enable pinini HIGH yapmayı unutmak ya da step motoru ULN2003 olmadan doğrudan mikrodenetleyici bacaklarına bağlamak.",
+      "textDiagram": "L298 A KÖPRÜSÜ ve ULN2003 STEP SÜRÜCÜ\n\nL298: EnA=1 | In1=1, In2=0 -> İleri     | In1=0, In2=1 -> Geri\n            | In1=In2      -> Hızlı Dur | EnA=0        -> Boşta\n\nStep (6 uçlu): [ATmega328P PB0..PB3] -> [ULN2003 (500mA)] -> [Stator Bobinleri]\n                                              Ortak Uçlar ---> +5V / GND",
+      "codeExample": "// ULN2003 üzerinden 6 uçlu step motoru yarım adım dizisiyle sürme\nconst uint8_t adimlar[8] = {0x01, 0x03, 0x02, 0x06, 0x04, 0x0C, 0x08, 0x09};\n\nvoid step_ileri(uint8_t *indeks) {\n    PORTB = adimlar[*indeks];\n    *indeks = (*indeks + 1) & 0x07; // 0..7 arası döngüsel ilerleme\n    _delay_ms(40);\n}"
+    },
+    {
+      "heading": "SPI Haberleşme Mimarisi, Pin Bağlantıları ve Veri Modları",
+      "coreIdea": "Seri Çevresel Arayüz (SPI), mikrodenetleyici ile sensörler, bellekler veya başka bir mikrodenetleyici arasında ortak bir saat sinyali eşliğinde yüksek hızda senkron (eş zamanlı) tam çift yönlü veri aktarımı sağlar. İletişim bir Master ve bir veya daha fazla Slave cihaz arasında dört hat üzerinden yürütülür: Master'dan Slave'e veri taşıyan MOSI, Slave'den Master'a veri taşıyan MISO, Master'ın ürettiği saat darbesi SCK ve hangi Slave'in seçileceğini belirleyen aktif düşük SS' hattı. Master cihaz haberleşmek istediği Slave'in SS' ucunu lojik 0'a çekerek yetkilendirir; 8 bitlik kaydırmalı SPDR kaydedicisi sayesinde her SCK darbesinde bir bit gönderilirken aynı anda bir bit de alınır.",
+      "bulletPoints": [
+        "ATmega328P SPI pinleri PORTB üzerindedir: SS' = PB2, MOSI = PB3, MISO = PB4, SCK = PB5.",
+        "Slave cihazın saat sinyalini doğru örnekleyebilmesi için SCK darbesinin düşük ve yüksek süreleri en az 2 CPU saat çevrimi olmalıdır.",
+        "CPOL (Saat Polaritesi) boşta SCK seviyesini (0: düşük, 1: yüksek), CPHA (Saat Fazı) ise verinin hangi kenarda örnekleneceğini belirler.",
+        "CPOL ve CPHA kombinasyonlarıyla SPI Mod 0 (0,0), Mod 1 (0,1), Mod 2 (1,0) ve Mod 3 (1,1) olmak üzere dört veri modu oluşur."
+      ],
+      "examTip": "SPI pin isimlerini (MOSI, MISO, SCK, SS') ve Slave seçimi için SS' pinine lojik 0 uygulanması gerektiğini mutlaka bil; USART'ın RXD/TXD pinleriyle SPI pinlerini karıştırma.",
+      "commonMistake": "Master cihazda SS' pinini çıkış yapmayı unutmak (giriş kalıp lojik 0 görürse donanım Master'ı otomatik Slave moduna düşürür).",
+      "textDiagram": "SPI MASTER - SLAVE BAĞLANTISI VE VERİ MODLARI\n\n  [MASTER]                 [SLAVE]       Mod | CPOL | CPHA | Örnekleme Kenarı\n  SCK  (PB5) -----------> SCK  (PB5)     ----+------+------+-------------------\n  MOSI (PB3) -----------> MOSI (PB3)      0  |  0   |  0   | Yükselen (Esas)\n  MISO (PB4) <----------- MISO (PB4)      1  |  0   |  1   | Düşen (Takip eden)\n  SS'  (PB2) ---(0=Aktif)-> SS' (PB2)     2  |  1   |  0   | Düşen (Esas)\n                                          3  |  1   |  1   | Yükselen (Takip)"
+    },
+    {
+      "heading": "SPI Kayıtçıları (`SPCR`, `SPSR`, `SPDR`) ve Veri Aktarımı",
+      "coreIdea": "ATmega328P'de SPI donanımını yapılandırmak ve veri transferini yönetmek için üç temel kaydedici kullanılır: SPI Kontrol Kaydedicisi (`SPCR`), SPI Durum Kaydedicisi (`SPSR`) ve SPI Veri Kaydedicisi (`SPDR`). `SPCR` içindeki `SPE` biti modülü etkinleştirir, `MSTR` biti cihazı Master (1) veya Slave (0) yapar, `DORD` biti ise bitlerin MSB'den LSB'ye (0) ya da tersi yönde (1) kaydırılacağını belirler. Veri hızı `SPR1`, `SPR0` ve `SPSR`'daki `SPI2X` bitleriyle osilatör frekansının 2'den 128'e kadar bölünmesiyle seçilir; aktarım bittiğinde `SPSR` içindeki `SPIF` bayrağı 1 olur.",
+      "bulletPoints": [
+        "SPCR bitleri: [7:SPIE, 6:SPE, 5:DORD, 4:MSTR, 3:CPOL, 2:CPHA, 1:SPR1, 0:SPR0].",
+        "SPSR bitleri: SPIF (8 bit aktarım tamamlandı bayrağı), WCOL (aktarım sürerken SPDR'ye yazılırsa oluşan yazma çakışması bayrağı) ve SPI2X (çift hız biti).",
+        "Master kodunda veri göndermek için 'SPDR = veri;' yazılır ve 'while (!(SPSR & (1 << SPIF)));' ile aktarımın bitmesi beklenir.",
+        "Slave kodunda yalnızca MISO pini çıkış yapılır (DDRB = (1 << PB4)), SPCR'de sadece SPE=1 ayarlanır ve SPIF bayrağı 1 olunca SPDR okunur."
+      ],
+      "examTip": "SPCR'de SPE ve MSTR bitlerinin görevini, f_osc/16 hızı için SPR0=1 ayarını ve veri aktarımı tamamlandığında hangi bayrağın (SPIF) 1 olduğunu kod üzerinde açıklayabilmelisin.",
+      "commonMistake": "Slave modundaki mikrodenetleyicide MOSI ve SCK pinlerini çıkış ayarlamak ya da SPCR'de MSTR bitini 1 bırakmak.",
+      "codeExample": "#define SS PB2\n#define MOSI PB3\n#define MISO PB4\n#define SCK PB5\n\nvoid SPI_MasterInit(void) {\n    DDRB = (1 << SS) | (1 << MOSI) | (1 << SCK);\n    SPCR = (1 << SPE) | (1 << MSTR) | (1 << SPR0); // Master, f_osc/16\n}\n\nuint8_t SPI_MasterTransmit(uint8_t cData) {\n    SPDR = cData;                   // Veriyi kaydırmalı kaydediciye yükle\n    while (!(SPSR & (1 << SPIF)));  // Aktarım bitene kadar bekle\n    return SPDR;                    // Aynı anda Slave'den gelen baytı döndür\n}"
+    },
+    {
+      "heading": "USART Haberleşme Mimarisi, Çalışma Modları ve Çerçeve Formatı",
+      "coreIdea": "Evrensel Senkron ve Asenkron Seri Alıcı ve Gönderici (USART), mikrodenetleyicilerin bilgisayarlarla, Bluetooth/Wi-Fi modülleriyle veya başka denetleyicilerle seri haberleşmesini sağlayan esnek bir birimdir. Saat darbesi üreteci, gönderici (`TXD` - PD1) ve alıcı (`RXD` - PD0) bloklarından oluşur; senkron mod kullanılıyorsa saat darbesi ayrıca `XCK` (PD4) hattından taşınır, asenkron modda ise iki taraf aynı baud hızında anlaşarak XCK'ya ihtiyaç duymaz. Gönderilen her paket belirli bir çerçeve (frame) kuralına uyar: lojik 0 başlangıç bitiyle başlar, 5-9 arası veri biti (LSB'den MSB'ye), isteğe bağlı tek/çift hata kontrol (parity) biti ve lojik 1 seviyesinde 1 veya 2 dur bitiyle tamamlanır.",
+      "bulletPoints": [
+        "USART dört modda çalışır: Normal Asenkron (bölücü 16), Çift Kat Hızlı Asenkron (U2Xn=1, bölücü 8), Master Senkron ve Slave Senkron (bölücü 2).",
+        "En uzun USART çerçevesi 1 başla + 9 veri + 1 parity + 2 dur = 13 (standart 8-bit yapıda 10-12) bit düzeyindedir; kitapta standart 9 veri + parity + 2 dur yapısı 12/13 bit sınırı olarak vurgulanır.",
+        "Hata kontrol (parity) biti XOR işlemiyle hesaplanır: P_çift için veri bitleri 0 ile, P_tek için 1 ile özel VEYA (XOR) işlemine sokulur.",
+        "Haberleşmenin hatasız yürümesi için gönderici ve alıcının baud rate ile çerçeve formatı (veri uzunluğu, parity, dur biti) birebir aynı olmalıdır."
+      ],
+      "examTip": "Sınavda 'Master asenkron modu' diye bir USART modu olmadığını bil (Normal Asenkron, Çift Kat Hızlı Asenkron, Master Senkron, Slave Senkron vardır) ve verilen 8-bitlik bir baytın tek/çift parity bitini XOR ile hesaplamayı öğren.",
+      "commonMistake": "Asenkron bağlantıda iki cihazın TXD uçlarını birbirine bağlamak; doğrusu bir tarafın TXD ucunun karşı tarafın RXD ucuna çapraz bağlanmasıdır.",
+      "textDiagram": "USART ÇERÇEVE FORMATI ve BAUD FORMÜLLERİ\n\nBoşta(1) | Başla(0) | D0 D1 ... Dn (5-9 bit) | Parity (0/1) | Dur(1, 1-2 bit)\n\nNormal Asenkron (U2Xn=0):      UBRRn = (f_osc / (16 * BAUD)) - 1\nÇift Hızlı Asenkron (U2Xn=1):  UBRRn = (f_osc / (8  * BAUD)) - 1\nMaster Senkron:                UBRRn = (f_osc / (2  * BAUD)) - 1"
+    },
+    {
+      "heading": "USART Kayıtçıları (`UDRn`, `UCSR0A/B/C`, `UBRR0`) ve Seri Kodlama",
+      "coreIdea": "ATmega328P'de USART iletişimi `UDR0` veri kaydedicisi üzerinden yapılır; `UDR0` yazıldığında gönderme tamponuna (TXB), okunduğunda ise alma tamponuna (RXB) erişilir. Durum takibi `UCSR0A` kaydedicisiyle (`UDRE0` tampon boş, `RXC0` veri alındı, `TXC0` gönderim bitti, `FE0` çerçeve hatası, `DOR0` taşma, `UPE0` parity hatası), gönderici/alıcı ve kesme izinleri `UCSR0B` ile (`TXEN0`, `RXEN0`, `RXCIE0`, `UCSZ02`), çerçeve formatı ise `UCSR0C` ile (`UMSEL0[1:0]`, `UPM0[1:0]`, `USBS0`, `UCSZ0[1:0]`) ayarlanır. İletişim hızı 12 bitlik `UBRR0H` ve `UBRR0L` kaydedicilerine yazılan değere göre belirlenir.",
+      "bulletPoints": [
+        "Veri göndermeden önce mutlaka 'while (!(UCSR0A & (1 << UDRE0)));' satırıyla gönderme tamponunun boşalması beklenmelidir.",
+        "Veri alırken 'while (!(UCSR0A & (1 << RXC0)));' beklenir ve ardından gelen bayt UDR0 kaydedicisinden okunur.",
+        "UCSR0C'de UMSEL0[1:0]=00 Asenkron, 01 Senkron, 11 Master SPI (MSPIM) modunu seçer; USBS0=0 ise 1 dur biti, 1 ise 2 dur biti üretir.",
+        "8-bit veri formatı için UCSZ02=0 ve UCSZ0[1:0]=11 (3 << UCSZ00) şeklinde ayarlanır."
+      ],
+      "examTip": "Kod tamamlama sorularında `UBRR0H/L` atamasını, `TXEN0 | RXEN0` etkinleştirmesini ve gönderirken `UDRE0`, alırken `RXC0` bayraklarının kontrol edildiğini karıştırmamaya özen göster.",
+      "commonMistake": "Veri gönderirken `RXC0` bayrağını beklemek veya `UDR0` kaydedicisini iki kez peş peşe okuyup tampon verisini kaybetmek.",
+      "codeExample": "#define F_CPU 4000000UL\n#define BAUD 9600\n#define MYUBRR (F_CPU/16/BAUD-1)\n#include <avr/io.h>\n\nvoid USART_Init(unsigned int ubrr) {\n    UBRR0H = (unsigned char)(ubrr >> 8);\n    UBRR0L = (unsigned char)ubrr;\n    UCSR0B = (1 << RXEN0) | (1 << TXEN0);          // Alıcı ve gönderici etkin\n    UCSR0C = (1 << USBS0) | (3 << UCSZ00);         // 8 veri biti, 2 dur biti\n}\n\nvoid USART_Transmit(unsigned char data) {\n    while (!(UCSR0A & (1 << UDRE0)));\n    UDR0 = data;\n}\n\nunsigned char USART_Receive(void) {\n    while (!(UCSR0A & (1 << RXC0)));\n    return UDR0;\n}"
+    },
+    {
+      "heading": "TWI (I2C) Protokolü: START/STOP, Adres-Veri Paketleri ve Çekişme",
+      "coreIdea": "İki Hatlı Seri Arayüz (TWI), I2C protokolüyle tamamen uyumlu olup yalnızca iki çift yönlü hat üzerinden kuramsal olarak 128 adede kadar cihazı haberleştirebilir. Veriler `SDA` (PC4) hattından taşınır, senkronizasyon saat darbesi ise Master cihaz tarafından `SCL` (PC5) hattından üretilir; her iki hat da harici pull-up dirençleriyle VCC'ye bağlandığından boşta lojik 1 seviyesindedir. Aktarım, SCL=1 iken SDA'nın 1'den 0'a düşmesiyle oluşan BAŞLA (START) durumuyla başlar ve SCL=1 iken SDA'nın 0'dan 1'e çıkmasıyla oluşan DUR (STOP) durumuyla biter. İlk bayt 7-bitlik cihaz adresi ile 1-bitlik OKU/YAZ (1/0) bilgisinden oluşur; her adres ve veri baytının sonunda alıcı taraf SDA'yı 0'a çekerek KABUL (ACK) sinyali üretir.",
+      "bulletPoints": [
+        "Veri bitleri yalnızca SCL=1 iken kararlı olmak zorundadır; SCL=1 iken SDA değişimi yalnızca START, REPEATED START ve STOP sinyallerinde olur.",
+        "0000 000 (0x00) adresi genel çağrı (General Call) için ayrılmıştır ve tüm dinleyen cihazlara ortak mesaj gönderir.",
+        "Yalnızca BAŞLA ve DUR durumlarından oluşan boş bir çerçeve geçersizdir; araya en az bir adres paketi girmelidir.",
+        "Çoklu Master ortamında iki cihaz aynı anda hatta çıkarsa gönderdiği SDA bitini hatla kıyaslayan ve farklılık gören Master çekişme çözümlemeyi (arbitration) kaybedip Slave moduna geçer."
+      ],
+      "examTip": "TWI/I2C sorularında START (SCL=1 iken SDA 1->0) ile STOP (SCL=1 iken SDA 0->1) koşullarını, OKU=1/YAZ=0 bitini ve hatlara mutlaka pull-up direnci (örn. 4.7 kOhm) bağlanması gerektiğini unutma.",
+      "commonMistake": "SDA ve SCL hatlarına pull-up direnci bağlamamak veya OKU/YAZ bitinde 0'ın okuma, 1'in yazma olduğunu sanmak.",
+      "textDiagram": "TWI (I2C) PROTOKOL ÇERÇEVESİ\n\nSDA: ‾‾\\_[ 7-Bit Adres ][R/W] [ACK] [ 8-Bit Veri ] [ACK/NACK] _/‾‾\nSCL: ‾‾‾‾|_|‾|_|‾|...|‾|_|‾|___|‾|___|‾|_|‾|...|‾|___|‾|______|‾‾‾‾\n       ^                                                         ^\n    START (SCL=1, SDA:1->0)                               STOP (SCL=1, SDA:0->1)"
+    },
+    {
+      "heading": "TWI Modülü Kayıtçıları (`TWCR`, `TWSR`, `TWBR`, `TWAR`) ve Master/Slave İşleyişi",
+      "coreIdea": "ATmega328P'nin TWI modülü bit rate üreteci, veri yolu arayüzü, adres eşleştirme ve kontrol birimlerinden oluşur. Master hızı `TWBR` ve `TWSR`'daki ön ölçekleme bitleriyle (f_SCL = f_CLK_IO / (16 + 2 * TWBR * N)) belirlenir. Tüm akış `TWCR` kaydedicisindeki `TWINT` bayrağı üzerinden yönetilir: bir adım tamamlandığında donanım `TWINT`'i 1 yapar ve SCL hattını 0'da tutarak yazılımı bekler; sonraki adıma geçmek için `TWINT` bitine yazılımda 1 yazılarak bayrak temizlenir. `TWSR & 0xF8` ile okunan durum kodları (0x08 START, 0x18 SLA+W ACK, 0x28 DATA ACK, 0x40 SLA+R ACK, 0x60/0xA8 Slave modları) aktarımın sağlığını doğrular; Slave cihazda adres `TWAR`, adres maskeleme ise `TWAMR` kaydedicisine yazılır.",
+      "bulletPoints": [
+        "TWCR bitleri: TWINT (bayrak, 1 yazılarak temizlenir), TWEA (ACK üretme izni), TWSTA (START üret), TWSTO (STOP üret), TWWC (yazma çakışması), TWEN (modül etkin), TWIE (kesme izni).",
+        "STOP komutu (TWSTO=1) gönderildikten sonra TWINT bayrağı 1 olmaz ve TWSTO donanım tarafından otomatik sıfırlanır.",
+        "Slave cihazda TWAR'ın üst 7 biti cihaz adresini, en düşük biti olan TWGCE ise genel çağrıyı (0x00) kabul etme iznini tutar.",
+        "Master alıcı modunda son baytı okurken TWEA=0 yapılarak Slave'e NACK gönderilir ve aktarımın biteceği bildirilir."
+      ],
+      "examTip": "TWI kodlarında 'TWINT bayrağını sıfırlamak için neden bitine 1 yazılır?' ve 'TWSR okunurken neden 0xF8 ile AND'lenir (alt 2 bit TWPS ön ölçekleme bitlerini maskelemek için)?' sorularına hazırlıklı ol.",
+      "commonMistake": "TWSR değerini 0xF8 ile maskelemeden durum koduyla karşılaştırmak ya da yeni adım başlatırken TWCR'ye TWINT bitini yazmayı unutmak.",
+      "codeExample": "void TWI_MasterInit(void) {\n    TWSR = 0x00;         // Ön ölçekleyici N = 1\n    TWBR = 0x0C;         // 4 MHz'de ~100 kHz SCL hızı\n    TWCR = (1 << TWEN);  // TWI modülünü etkinleştir\n}\n\nuint8_t TWI_Start(void) {\n    TWCR = (1 << TWINT) | (1 << TWSTA) | (1 << TWEN);\n    while (!(TWCR & (1 << TWINT)));\n    return (TWSR & 0xF8); // 0x08 (START) veya 0x10 (RESTART) beklenir\n}\n\nvoid TWI_WriteByte(uint8_t data) {\n    TWDR = data;\n    TWCR = (1 << TWINT) | (1 << TWEN);\n    while (!(TWCR & (1 << TWINT)));\n}\n\nvoid TWI_Stop(void) {\n    TWCR = (1 << TWINT) | (1 << TWSTO) | (1 << TWEN);\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Ortak anot 7 segment display üzerinde 'E' harfini (a, d, e, f, g segmentleri yanık; b, c, dp sönük) gösterebilmek için displayin bağlı olduğu porta aşağıdaki HEX değerlerinden hangisi gönderilmelidir? (Bit sırası: dp g f e d c b a)",
+      "options": [
+        "0x79",
+        "0x86",
+        "0x3F",
+        "0x06"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ortak anot displayde segmentlerin yanması için ilgili bitlere lojik 0, sönmesi için lojik 1 gönderilir. dp=1, g=0, f=0, e=0, d=0, c=1, b=1, a=0 dizilimi ikilik 10000110 yani 0x86 değerini verir (0x79 ortak katot karşılığıdır)."
+    },
+    {
+      "question": "16x2 karakter LCD kullanırken gün ışığında yazıların silik kaldığını gören bir öğrenci, ekranın kontrast (parlaklık/koyuluk) ayarını yapabilmek için potansiyometrenin orta ucunu LCD'nin hangi pinine bağlamalıdır?",
+      "options": [
+        "RS",
+        "RW",
+        "VEE",
+        "VSS"
+      ],
+      "correctIndex": 2,
+      "explanation": "Karakter LCD'lerde 3 numaralı VEE pini kontrast ayar ucudur; VSS ile VDD arasına bağlanan bir potansiyometrenin orta ucu VEE pinine verilerek karakter görünürlüğü ayarlanır."
+    },
+    {
+      "question": "ATmega328P ile L298 DC motor sürücü entegresi kullanılırken A köprüsünde Enable A = HIGH ve Input 1 = HIGH, Input 2 = LOW sinyalleri uygulanırsa motora bağlı çıkışın durumu ne olur?",
+      "options": [
+        "Motor boşta kalır (serbest duruş)",
+        "Motor hızlı duruş (stop) moduna geçer",
+        "Motor ileri yönde döner",
+        "Motor geri yönde döner"
+      ],
+      "correctIndex": 2,
+      "explanation": "L298 doğruluk tablosuna göre ilgili köprünün Enable ucu HIGH iken Input 1 = HIGH ve Input 2 = LOW uygulanması motoru ileri (saat) yönünde döndürür; girişlerin terslenmesi geri dönüşü, eşitlenmesi ise hızlı duruşu sağlar."
+    },
+    {
+      "question": "SPI haberleşmesinde Master ve Slave mikrodenetleyiciler arasındaki bağlantıda aşağıdaki pinlerden hangisi kullanılmaz?",
+      "options": [
+        "MOSI",
+        "MISO",
+        "RXD",
+        "SCK"
+      ],
+      "correctIndex": 2,
+      "explanation": "SPI haberleşmesi MOSI, MISO, SCK ve SS' pinlerini kullanır. RXD (veri alma pini) ise USART seri haberleşme modülüne aittir."
+    },
+    {
+      "question": "TWI (I2C) protokolünde Master cihazın veri aktarımını başlatabilmesi (START durumu) için SCL ve SDA hatlarında hangi işaret değişimi gerçekleşmelidir?",
+      "options": [
+        "SCL lojik 1 seviyesindeyken SDA hattının lojik 1'den lojik 0'a düşmesi",
+        "SCL lojik 1 seviyesindeyken SDA hattının lojik 0'dan lojik 1'e çıkması",
+        "SDA lojik 0 seviyesindeyken SCL hattının lojik 0'dan lojik 1'e çıkması",
+        "Her iki hattın aynı anda lojik 0'dan lojik 1'e yükselmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "TWI haberleşmesinde BAŞLA (START) durumu, saat hattı SCL = 1 iken veri hattı SDA'nın lojik 1'den lojik 0'a düşürülmesiyle oluşturulur; SDA'nın 0'dan 1'e çıkması ise DUR (STOP) durumudur."
+    }
+  ]
+}

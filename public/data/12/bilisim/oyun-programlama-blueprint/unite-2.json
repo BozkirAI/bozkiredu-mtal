@@ -1,0 +1,188 @@
+{
+  "id": "12-bilisim-opbp-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Oyun Programlama (Blueprint Kod Tabanlı)",
+  "unitNumber": 2,
+  "title": "Karakter ve Çevre Düzenleme",
+  "estimatedMinutes": 70,
+  "summaryCards": [
+    {
+      "heading": "1. Oyun Senaryosu Yazımı ve Tasarım Ölçütleri",
+      "coreIdea": "Güçlü bir oyun senaryosu; oyunun amacını ve ekran ipuçlarını netleştirirken hedef kitleye, çevre kurgusuna, karakter seçeneklerine ve yan görevlere göre şekillenir.",
+      "bulletPoints": [
+        "Senaryo, oyuncuyu görevleri tamamlamaya yönlendiren açık hedefler, açıklayıcı diyaloglar ve akıcı bir hikâye anlatımı sunmalıdır.",
+        "Hitap Edilen Kitle: Genç yaş gruplarına yönelik projelerde öğrenme ve gelişim desteklenmeli, yetişkin veya spor odaklı kitlelerde gerçekçi tema bütünlüğü korunmalıdır.",
+        "Oyun Ortamı: Hikâyenin akışı için algoritma şeması çıkarılmalı; çevre, mitoloji ve kültürel ögeler karakterin dünyayla etkileşimini güçlendirmelidir.",
+        "Karakter Tasarımı: Roman karakterlerinden farklı olarak oyun karakterleri oyuncunun seçimleriyle davranış değiştirebilen etkileşimli yapıya sahip olmalıdır.",
+        "Kurgu Oluşturma: Ana hikâye ara sahneler veya yan görevlerle desteklenebilir; NPC'ler (oynanamayan karakterler) yeni bilgiler ve alternatif sonlar sunarak derinlik katar."
+      ],
+      "examTip": "Yazılı sınavlarda oyun senaryosu yazılırken dikkat edilen 4 temel unsur (Hitap Edilen Kitle, Oyun Ortamı, Karakter Tasarımı, Kurgu Oluşturma) ve NPC'nin rolü sıkça sorulur.",
+      "commonMistake": "Oyun senaryosunu sadece doğrusal bir film metni gibi düşünüp oyuncunun seçimlerini, etkileşimli ortamı ve yan görev akışını planlamamak.",
+      "textDiagram": "[Oyun Senaryosu Çatısı]\n  ├── Hitap Edilen Kitle  (Yaş, ilgi alanı, eğitsel/deneyim hedefi)\n  ├── Oyun Ortamı         (Evren kuralları, harita akışı, etkileşim)\n  ├── Karakter Tasarımı   (Oyuncu seçimleriyle değişen davranışlar)\n  └── Kurgu Oluşturma     (Ana görev + Ara sahneler + Yan görevler + NPC + Alternatif Sonlar)"
+    },
+    {
+      "heading": "2. 3B Modelleme Kavramı, Kullanım Alanları ve Yazılımlar",
+      "coreIdea": "3B modelleme, köşe noktalarının bir araya gelip ağ (mesh) oluşturmasıyla nesnelerin üç boyutlu temsilini üretir ve farklı sektörlere özel yazılımlarla gerçekleştirilir.",
+      "bulletPoints": [
+        "Bir 3B model koordinat sisteminde tanımlı köşe noktaları, kenarlar ve yüzeylerden oluşan bir ağdır; her nokta seçilerek şekil değiştirilebilir.",
+        "Kullanım alanları yalnızca oyunla sınırlı değildir: 3D baskı (fiziksel prototip), sağlık (protez, implant ve cerrahi planlama), mimari (inşaat öncesi 3B yapı) ve animasyon sektörlerinde yaygındır.",
+        "Blender: Ücretsiz ve açık kaynaklıdır; modelleme, animasyon, görsel efekt ve 3D baskı süreçlerinin neredeyse tamamını destekler.",
+        "AutoCAD: 2B ve 3B teknik çizimlerde özellikle mimarlar ve mühendisler tarafından ürün tasarımı için tercih edilir.",
+        "3ds Max ve Maya: Oyun ve sinema/VFX endüstrisinde karakter modelleme, foto-gerçekçi mimari görselleştirme ve dinamik 3B animasyon üretiminde standart araçlardandır.",
+        "ZBrush: Çekme, itme, kazıma ve ezme araçlarıyla yüksek detaylı 3B karakter heykeltraşlığı (sculpting) için kullanılır; SketchUp ise hazır model kütüphanesiyle hızlı mimari/iç mekân tasarımını kolaylaştırır."
+      ],
+      "examTip": "Adobe Photoshop veya GIMP gibi 2B görüntü düzenleme araçlarının 3B katı modelleme yazılımı olmadığını; Blender, 3ds Max, Maya, ZBrush ve SketchUp'ın temel farklarını ayırt et.",
+      "commonMistake": "2B doku düzenleme yazılımlarını (ör. Photoshop) 3B ağ/katı modelleme programlarıyla karıştırmak.",
+      "textDiagram": "3B Yazılım Seçim Rehberi:\n  ├── Blender   -> Açık kaynak, tümleşik 3B/VFX/Animasyon\n  ├── ZBrush    -> Kil gibi oyma/şekillendirme (Sculpting)\n  ├── Maya/3dsMax -> Endüstriyel oyun animasyonu & foto-gerçekçi sahne\n  ├── AutoCAD   -> Mühendislik ve teknik 2B/3B çizim\n  └── SketchUp  -> Hızlı mimari ve geniş hazır model tabanı"
+    },
+    {
+      "heading": "3. HDRI Teknolojisi ve Panoramik Arka Plan Kurulumu",
+      "coreIdea": "HDRI (Yüksek Dinamik Aralık Görüntüleme), aynı sahnenin farklı pozlamalarını birleştirerek en aydınlık ve en karanlık detayları koruyan 360 derece ışık/arka plan tekniğidir.",
+      "bulletPoints": [
+        "HDRI görselleri tek bir standart fotoğraf yerine üç farklı pozlamadan elde edilen yüksek dinamik aralığı kullanır ve 3B sahnelerde doğal aydınlatma sağlar.",
+        "UE5'te hazır HDR çevre kurmak için Edit > Plugins penceresinden HDRI Backdrop eklentisi etkinleştirilir ve Lights menüsünden sahneye sürüklenir.",
+        "HDRI Backdrop seçiliyken Details panelindeki Cubemap alanına panoramik görüntü atanır ve Size değeri (ör. 250.0) ile projeksiyon ölçeği ayarlanır.",
+        "Alternatif olarak internetten indirilen .hdr dosyası bir grafik düzenleyicide (ör. 2048x1024 px) boyutlandırılıp Content Browser'a alınabilir.",
+        "Küre şeklinde özel bir arka plan için kure.fbx modeli sahneye konur; M_kure materyali Default Lit modelinde manzara.hdr dokusuyla bağlanarak küre üzerine kaplanır."
+      ],
+      "examTip": "HDRI Backdrop eklentisinin Edit > Plugins üzerinden açıldığını ve Cubemap alanından manzara değiştirildiğini bil.",
+      "commonMistake": "HDRI Backdrop eklentisini Plugins menüsünden aktifleştirmeden Lights altında aramak veya yüksek çözünürlüklü .hdr dosyalarını boyutlandırmadan sahneye yükleyip bellek şişirmek.",
+      "textDiagram": "Yöntem 1 (Eklenti ile):\n  Edit > Plugins -> [x] HDRI Backdrop -> Lights > HDRI Backdrop'u sahneye sürükle\n  -> Details: Cubemap = Manzara_HDR | Size = 250.0\n\nYöntem 2 (Özel Küre ile):\n  manzara.hdr (2048x1024) + kure.fbx -> M_kure (Material Graph: Texture -> Base Color) -> Küreye uygula"
+    },
+    {
+      "heading": "4. Materyal Editörü, PBR Mantığı ve Paneller",
+      "coreIdea": "Materyal, dokular ve matematiksel düğümler yardımıyla ışığın bir 3B yüzeyle nasıl etkileşeceğini belirleyen Fiziksel Tabanlı İşleme (PBR) varlığıdır.",
+      "bulletPoints": [
+        "Physically Based Rendering (PBR); yapay ışık değerleri yerine Base Color, Metallic, Specular ve Roughness gibi gerçek dünya yüzey özelliklerini hesaplar.",
+        "Content Browser'da sağ tık > Material seçilip M_ on ekiyle adlandırılır; çift tıklandığında düğüm tabanlı Material Editörü açılır.",
+        "Materyal Araç Çubuğu: Save, Apply (derle ve uygula), Search, istatistikler ve canlı düğüm ön izleme kontrollerini içerir.",
+        "Görünüm (Viewport) Paneli: Materyali küre, küp veya silindir üzerinde gerçek zamanlı gösterir; Ayrıntılar (Details) Paneli ise opaklık ve Shading Model ayarlarını sunar.",
+        "Palet Paneli: Sağ tarafta tüm materyal işlev ve ifadelerini barındırır; Grafik Paneli'ne sürükle-bırak, sağ tık menüsü veya kısayol + sol tık ile düğüm eklenir.",
+        "Grafik (Graph) Paneli: Düğüm giriş-çıkış pinlerinin kablolarla Temel Materyal Düğümü'ne (Base Material Node) bağlandığı çalışma alanıdır."
+      ],
+      "examTip": "PBR'nin açılımının 'Fiziksel Tabanlı İşleme' (Physically Based Rendering) olduğunu ve düğüm bağlantılarının yapıldığı yerin Graph (Grafik) paneli olduğunu unutma.",
+      "commonMistake": "Materyal grafiğinde değişiklik yaptıktan sonra Apply veya Save düğmesine basmadan sahnedeki nesnenin güncellenmesini beklemek.",
+      "textDiagram": "Material Editörü Panelleri:\n+-----------------------------------------------------------+\n| Araç Çubuğu: [Save] [Apply] [Search] [Live Preview]       |\n+---------------+---------------------------+---------------+\n| Viewport      | Graph Paneli              | Palette       |\n| (Ön İzleme:   | [Düğümler] ---> [Base     | (İfade ve     |\n|  Küre/Küp)    |                 Material] |  Fonksiyonlar)|\n+---------------+---------------------------+---------------+\n| Details Panel (Shading Model, Opacity, Blend Mode)        |\n+-----------------------------------------------------------+"
+    },
+    {
+      "heading": "5. Base Material Node, Doku Düzenleyici ve Sabit Vektörler",
+      "coreIdea": "Base Material Node üzerindeki kanallar yüzeyin rengini, metalikliğini, yansıtıcılığını ve ışık tepkilerini belirlerken; dokular 2'nin gücü kuralına göre hazırlanır.",
+      "bulletPoints": [
+        "Base Color (Temel Renk): Gölge ve ışık detaylarından bağımsız olarak yüzeyin ana rengini tanımlar.",
+        "Metallic (Metalik): Yüzeyin metal olup olmadığını belirler; 0 (siyah) yalıtkan/metal olmayan yüzeyi, 1 (beyaz) tam metalik yansıtıcı yüzeyi temsil eder.",
+        "Specular (Aynasal): Metalik olmayan (kumaş, plastik vb.) yüzeylerin genel yansıtıcılığını 0 ile 1 arasında ayarlar; metalik materyalleri etkilemez.",
+        "Normal: Kırmızı, yeşil ve mavi (RGB) kanallarını kullanarak ışığın yüzeyle çarpma yönünü değiştirir ve ek poligon harcamadan kabartma/derinlik hissi verir.",
+        "Texture Editor: İçe aktarılan .tga, .png, .jpg, .psd, .hdr gibi 2B dokuların ayarlarını düzenler; dokular kare olmak zorunda değildir ancak her kenarı 2'nin gücü olmalıdır (16x16 ile 8192x8192 arası).",
+        "Sabit Vektörler (Constant Vectors): Grafik panelinde 1, 2, 3 veya 4 tuşlarına basılı tutup sol tıklanarak sabit skaler/renk düğümü eklenir; örneğin 3 + Sol Tık (Constant3Vector) hızlıca RGB renk paleti üretir."
+      ],
+      "examTip": "Normal girişinin RGB kanallarıyla yüzey yönünü belirlediğini, 3 + Sol Tık'ın renk düğümü (Constant3Vector) eklediğini ve dokularda '2'nin gücü' (16..8192 px) kuralını mutlaka ezberle.",
+      "commonMistake": "Grafik panelinde renk eklemek için Shift+3 yerine 3 + Sol Tık (veya kitap notuna göre kısayol kombinasyonu) kullanmayı karıştırmak ve 2'nin kuvveti olmayan (ör. 500x300) dokularla mipmap optimizasyonunu bozmak.",
+      "codeExample": "// M_mavi Materyali Grafik Bağlantısı:\n[Constant3Vector (3 + Sol Tık): R=0.0, G=0.25, B=1.0]\n       | (RGB Çıkış Pini)\n       v\n[Base Material Node: Base Color]\n\n// Metalik Yüzey Örneği:\n// Metallic = 1.0 (Beyaz) -> Tam metalik\n// Metallic = 0.0 (Siyah) -> Metalik değil (Specular aktif)"
+    },
+    {
+      "heading": "6. Oyun Motorunda Modelleme Modu ve Çokgen Araçları",
+      "coreIdea": "Modeling Mode (Shift+5), harici bir 3B yazılıma çıkmadan doğrudan Unreal Engine içinde prototip yapılar, üçgen ağlar ve karmaşık modeller üretmeye yarar.",
+      "bulletPoints": [
+        "Mod seçici menüsünden Modeling seçilerek ya da Shift+5 kısayoluyla Modelleme Düzenleyicisi açılır.",
+        "Oyun motoru tüm 3B nesneleri evrensel grafik kartı standardı olan üçgen ağlar (tris) şeklinde işler; içe aktarılan modeller de otomatik olarak üçgenlere bölünür.",
+        "Shapes kategorisi küp, küre, silindir, koni, torus (simit), disk ve merdiven (Stairs) gibi temel geometrileri sahneye yerleştirir; ESC veya Complete ile şekil modundan çıkılır.",
+        "Create kategorisindeki PolyExt (Polygon Extrude) kapalı çizilen dörtgeni yukarı uzatarak dolu küp oluştururken, PathExt (Path Extrude) kenar kalınlığına sahip içi boş duvar/çerçeve yapısı üretir.",
+        "PolyModel kategorisindeki PolyEd çokgen yüzleri düzenler, PolyDef kenarlara eğim vererek çatı/kanat şekillendirir, SubDiv ise köşeleri yumuşatarak boru veya kupa gibi yuvarlak formlar elde edilmesini sağlar.",
+        "Deform (ör. Warp ile dirsek boru bükme), TriModel (TriSel), MeshOps, VoxOps (VoxMrg/VoxBlnd/VoxBool), Attributes (MatEd), UVs, Baking, Volumes ve Lods diğer araç gruplarıdır.",
+        "Birden fazla parça Ctrl ile seçilip Actor > Merge Actor > Merge komutuyla tek bir Statik Mesh varlığına birleştirilebilir."
+      ],
+      "examTip": "Shift+5 kısayolunu, PolyExt vs PathExt farkını, PolyDef'in eğim verme (ör. çatı/kanat), SubDiv'in yumuşatma ve Torus'un simit şekli olduğunu test sorularında sık göreceksin.",
+      "commonMistake": "İçi boş bir oda veya fincan duvarı çıkarırken PathExt yerine PolyExt kullanmak ya da modelleme bittikten sonra Accept/Complete butonuna basmadan başka moda geçip işlemi kaybetmek.",
+      "textDiagram": "Modeling Mode (Shift+5) İş Akışı:\n  [Shapes: Box, Cyl, Torus, Disk, Stairs]\n  [Create: PolyExt (Dolu uzatma) | PathExt (İçi boş kenar uzatma)]\n       |\n       v\n  [PolyModel: PolyEd (Düzenle) | PolyDef (Eğim) | SubDiv (Yumuşat)]\n  [Deform   : Warp (Bükme)]\n       |\n       v\n  [Accept / Complete] ---> [Ctrl Seçim + Actor > Merge Actor > Merge]"
+    },
+    {
+      "heading": "7. Işık Çeşitleri ve Gökyüzü Atmosferi Bileşeni",
+      "coreIdea": "Sahnenin ruh hâlini ve gerçekçiliğini belirleyen beş temel ışık aktörü, Sky Atmosphere bileşeniyle birleşerek gündüzden yıldızlı geceye kadar tüm atmosferleri simüle eder.",
+      "bulletPoints": [
+        "Directional Light: Sonsuz uzaklıktan paralel ışınlar göndererek güneş ışığını simüle eder; Static (pişmiş, en hızlı), Stationary (kısmi pişmiş, renk/yoğunluk değişir) veya Movable (tam dinamik, en maliyetli) olabilir.",
+        "Point Light: Tek bir noktadan her yöne eşit ışık yayan ampul benzeri iç mekân kaynağıdır.",
+        "Spot Light: Koni biçiminde tek yöne ışık yayar; zayıflama mesafesi ile İç Koni (Inner Cone) ve Dış Koni (Outer Cone) açıları kenar yumuşaklığını ayarlar.",
+        "Rectangular Area Light: Tanımlı genişlik ve yükseklikteki dikdörtgen düzlemden (TV ekranı, pencere, tavan armatürü) ışık yayar.",
+        "Sky Light: Uzaktaki gökyüzü, bulutlar veya atanmış bir küp haritasından gelen çevresel ışığı yakalayıp sahneye yansıtır.",
+        "Sky Atmosphere Component yerden uzaya kadar fiziksel tabanlı gün doğumu/batımı ve hava perspektifi oluşturur; Engine klasöründeki BP_Sky_Sphere ile Sun Height = -1, Stars Brightness = 0.02 ve DirectionalLight Intensity = 0.03 lux yapılarak gece gökyüzü kurulur.",
+        "Atmosferik yönlü ışık indeksi 0 için Sağ Ctrl + L + Fare, indeks 1 için Sağ Ctrl + L + Shift + Fare kısayolu güneş açısını anlık değiştirir."
+      ],
+      "examTip": "Beş ışık türünün kullanım senaryolarını, Directional Light hareketlilik (Static/Stationary/Movable) farklarını ve güneş açısını değiştiren Sağ Ctrl + L kısayolunu unutma.",
+      "commonMistake": "Geniş dış mekân sahnelerinde güneş yerine Point Light kullanmaya çalışmak veya Directional Light'ı Static bırakıp oyun içinde saat/güneş hareketi yaptırmak istemek.",
+      "textDiagram": "Işık Türleri Özeti:\n  ├── Directional Light -> Güneş (Paralel ışın, Static/Stationary/Movable)\n  ├── Point Light       -> Ampul (Her yöne küresel yayılım)\n  ├── Spot Light        -> El feneri/Sahne (İç & Dış Koni açısı)\n  ├── Rect Area Light   -> Monitör/Armatür (Dikdörtgen düzlem)\n  └── Sky Light         -> Gökyüzü/Uzak çevre yansıması\n\nKısayol: Sağ Ctrl + L + Fare -> Güneş açısı (İndeks 0) anlık ayarı"
+    },
+    {
+      "heading": "8. Varlık İçe Aktarma, Filtreleme ve StarterContent",
+      "coreIdea": "Dış kaynaklı 3B modeller, dokular ve başlangıç paketleri Content Browser üzerinden projeye aktarılır, filtrelenir ve kaydedilerek kalıcı hâle getirilir.",
+      "bulletPoints": [
+        "Harici varlıklar (ör. .fbx, .obj, .tga, .png) Content Browser'daki Import düğmesiyle veya işletim sisteminden sürükle-bırak yöntemiyle projeye alınır.",
+        "Kaynak dosyada güncelleme yapıldığında Content Browser'daki varlık üzerinde Reimport komutuyla model veya doku hızlıca yenilenir.",
+        "İçe aktarılan varlık simgesinin sol altındaki yıldız (*) işareti henüz diske kaydedilmediğini gösterir; Save All veya Ctrl+S ile yıldız kaldırılmazsa editör kapanınca veri kaybolabilir.",
+        "Content Browser'ın üstündeki arama kutusu ve filtre araçları Sources panelinde seçili olan klasöre ve alt klasörlerine uygulanır.",
+        "Başlangıç içerikleri proje kurulurken StarterContent işaretlenerek ya da sonradan Add > Add Feature or Content Pack > Content Pack yolundan projeye eklenebilir.",
+        "FBX içe aktarma penceresinde Import All tüm seçili model ve dokuları toplu alır; Starter Map üzerinden hazır materyal, parçacık ve mimari varlıklar incelenebilir."
+      ],
+      "examTip": "Varlık simgesindeki yıldız (*) işaretinin anlamını (kaydedilmemiş), sonradan StarterContent ekleme yolunu (+ Add > Add Feature or Content Pack) ve Reimport komutunu bil.",
+      "commonMistake": "İçe aktarılan .fbx varlıklarını Save All yapmadan editörden çıkıp 'Kaydedilmemiş Dosyalar' uyarısını dikkate almadan kapatmak.",
+      "textDiagram": "İçe Aktarma ve Kayıt Akışı:\n  [.fbx / .obj / .png] --(Import / Sürükle-Bırak)--> [FBX Import Options: Import All]\n                                                              |\n                                                              v\n  [Save All / Ctrl+S] <--(Yıldız '*' kalkar)-- [Content Browser (Yıldızlı '*' Simge)]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Modelleme modunda (Shift+5) sahneye eklenen bir küpün kenarlarına eğim vererek çatı veya roket kanadı gibi üçgenleşen formlar elde etmek için hangi PolyModel aracı kullanılır?",
+      "options": [
+        "PathExt",
+        "PolyDef",
+        "SubDiv",
+        "MshDup"
+      ],
+      "correctIndex": 1,
+      "explanation": "PolyDef (Polygon Deform) aracı çokgen kenarlarına ve yüzeylerine eğim/şekil vererek çatı veya kanat gibi formlar oluşturmakta kullanılır; SubDiv ise kenarları yumuşatır."
+    },
+    {
+      "question": "Base Material Node üzerindeki hangi giriş, RGB kanallarını kullanarak ek geometri eklemeden ışığın yüzeyle çarpışma yönünü ve kabartma detayını belirler?",
+      "options": [
+        "Metallic",
+        "Specular",
+        "Normal",
+        "Base Color"
+      ],
+      "correctIndex": 2,
+      "explanation": "Normal girişi kırmızı, yeşil ve mavi (RGB) kanallarını yüzey yönü açıları olarak yorumlar ve ışığın yüzeye tepkisini gerçekçi kabartma/derinlik hissiyle hesaplar."
+    },
+    {
+      "question": "Unreal Engine projesine aktarılacak 2B dokuların (Texture) boyutlandırma kuralı ve önerilen çözünürlük sınırları aşağıdakilerden hangisinde doğru verilmiştir?",
+      "options": [
+        "Her zaman tam kare olmalı ve en fazla 1024x1024 piksel seçilmelidir.",
+        "Kare olmak zorunda değildir ancak her kenar boyutu 2'nin gücü (16x16 ile 8192x8192 arası) olmalıdır.",
+        "Sadece 100'ün katları (ör. 300x500) kullanılmalıdır.",
+        "Sadece .bmp formatında ve 64x64 piksel boyutunda olmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Dokular kare olmak zorunda değildir (ör. 2048x1024 olabilir), ancak her iki boyut da 2'nin kuvveti olmalıdır; varsayılan aralık 16x16 ile 8192x8192 piksel arasındadır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi dış mekân sahnesinde güneş ışığını simüle etmek için en uygun ışık türüdür ve Sağ Ctrl + L + Fare hareketiyle açısı ayarlanabilir?",
+      "options": [
+        "Point Light",
+        "Spot Light",
+        "Rectangular Area Light",
+        "Directional Light"
+      ],
+      "correctIndex": 3,
+      "explanation": "Directional Light sonsuz uzaklıktan paralel ışınlar göndererek güneşi simüle eder; atmosferik güneş ışığı etkinken Sağ Ctrl + L ile yönü hızlıca değiştirilebilir."
+    },
+    {
+      "question": "Content Browser'da yeni oluşturulan veya içe aktarılan bir varlık simgesinin sol alt köşesinde küçük bir yıldız (*) işareti görünmesi ne anlama gelir?",
+      "options": [
+        "Varlığın henüz diske kaydedilmediğini",
+        "Varlığın yalnızca C++ projelerinde kullanılabileceğini",
+        "Varlığın çarpışma gövdesinin bulunmadığını",
+        "Varlığın StarterContent paketinden silindiğini"
+      ],
+      "correctIndex": 0,
+      "explanation": "Simge üzerindeki yıldız (*) işareti varlıkta kaydedilmemiş değişiklikler olduğunu veya yeni içe aktarıldığını gösterir; Ctrl+S ya da Save All ile kaydedilince kaybolur."
+    }
+  ]
+}

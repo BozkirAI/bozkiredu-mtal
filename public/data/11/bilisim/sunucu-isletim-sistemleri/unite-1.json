@@ -1,0 +1,211 @@
+{
+  "id": "11-bilisim-sis-u1",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sunucu İşletim Sistemleri",
+  "unitNumber": 1,
+  "title": "Sunucu İşletim Sistemleri Kurulumu",
+  "estimatedMinutes": 65,
+  "summaryCards": [
+    {
+      "heading": "Sunucu, İstemci Kavramı ve Sunucu İşletim Sistemi Seçimi",
+      "coreIdea": "Sunucu işletim sistemleri, ağdaki ortak kaynakları ve hizmetleri merkezi olarak yönetmek, istemci cihazlardan gelen talepleri güvenli ve kesintisiz biçimde karşılamak için tasarlanmış gelişmiş sistem yazılımlarıdır.",
+      "bulletPoints": [
+        "Sunucu (server), ağ üzerindeki dosya, yazıcı, web ve kimlik doğrulama gibi kaynakları paylaştıran ve denetleyen yetkili bilgisayardır.",
+        "İstemci (client), yalnızca masaüstü bilgisayarlarla sınırlı olmayıp sunucudan hizmet alan tablet, telefon, akıllı TV ve ağ yazıcıları gibi tüm cihazları kapsar.",
+        "Tek bir sunucu üzerinde Web, E-posta, FTP, DHCP, DNS, Yazdırma, Disk/Yedekleme ve Kullanıcı İzin Yönetimi gibi roller tek başına veya birlikte çalıştırılabilir.",
+        "Kurum ihtiyacına göre Unix (IBM AIX, HP-UX, FreeBSD, Solaris), Linux (Ubuntu Server, Red Hat, SUSE, Debian), Windows Server (2012/2016/2019) veya macOS Server ailesinden biri seçilir."
+      ],
+      "examTip": "Okul yazılılarında sunucu ile istemci arasındaki rol farkı ve bir sunucunun sağlayabileceği temel ağ hizmetlerinden (DHCP, DNS, Web, FTP, Yazdırma) en az beş tanesini saymanız sıkça istenir.",
+      "commonMistake": "İstemci kavramının sadece masaüstü veya dizüstü bilgisayarları kapsadığını düşünmek yanlıştır; sunucudan IP veya hizmet talep eden her akıllı cihaz ağda bir istemcidir.",
+      "textDiagram": "+-------------------------------------------------------------------+\n|                   SUNUCU - İSTEMCİ MİMARİSİ                       |\n+-------------------------------------------------------------------+\n   [İstemciler: PC, Laptop, Akıllı Telefon, Tablet, Akıllı TV]\n              |  Hizmet Talebi (Web, Dosya, IP, İsim Çözümleme)\n              v\n   [Sunucu İşletim Sistemi: Windows Server / Linux / Unix / macOS]\n     |-- Ağ Hizmetleri    : DHCP, DNS, Web (IIS/Apache), FTP, Mail\n     |-- Kaynak Yönetimi  : Disk/RAID, Yedekleme, Yazıcı Paylaşımı\n     +-- Güvenlik/Yetki   : Kullanıcı Hesapları, İzinler, Profiller"
+    },
+    {
+      "heading": "Donanım Gereksinimleri ve Server Core ile Desktop Experience Farkı",
+      "coreIdea": "Sunucu işletim sistemlerinin kesintisiz ve yüksek performansla hizmet verebilmesi için seçilen kurulum arayüzüne (grafik masaüstü veya komut satırı) uygun işlemci, RAM ve disk kapasitesi sağlanmalıdır.",
+      "bulletPoints": [
+        "Windows Server 2019 için en az 1.4 GHz 64-bit işlemci gerekirken; önerilen hız 2 GHz, yoğun kurumsal yükler için ise 3 GHz ve üzeridir.",
+        "Grafik arayüzü olmayan Server Core kurulumu minimum 512 MB RAM ile çalışabilir; Masaüstü Deneyimi (Desktop Experience) için en az 2 GB RAM şarttır.",
+        "Disk alanı açısından minimum sınır 32 GB olsa da verimli çalışma için Server Core'da 10-40 GB, Desktop Experience'ta ise 40-80 GB arası alan planlanmalıdır.",
+        "Kurulum medyası olarak önyüklenebilir (bootable) DVD veya USB bellek hazırlanır ve BIOS/UEFI üzerinden ilk açılış sırası bu medyaya verilir."
+      ],
+      "examTip": "Yazılı sınavlarda ve laboratuvar kurulumlarında masaüstü ekranına ulaşmak için 'Desktop Experience' seçeneğinin işaretlenmesi gerektiği ve 512 MB ile 2 GB RAM farkı mutlaka sorulur.",
+      "commonMistake": "Kurulum ekranında varsayılan olarak seçili gelen Server Core sürümünü fark etmeden kurmak, sunucu açıldığında yalnızca siyah komut penceresi görülmesine ve grafik araçların gelmemesine yol açar.",
+      "textDiagram": "+-----------------------+--------------------------+--------------------------+\n| Donanım Bileşeni      | Server Core (Çekirdek)   | Desktop Experience (GUI) |\n+-----------------------+--------------------------+--------------------------+\n| İşlemci (64-bit)      | Min 1.4 GHz / Öneri 2GHz | Min 1.4 GHz / Yüksek 3GHz|\n| Bellek (RAM)          | Minimum 512 MB           | Minimum 2 GB             |\n| Disk Alanı (Tavsiye)  | 10 GB (Yüksek: 40 GB)    | 40 GB (Yüksek: 80 GB)    |\n| Yönetim Arayüzü       | Komut Satırı / PowerShell| Masaüstü + Server Manager|\n+-----------------------+--------------------------+--------------------------+"
+    },
+    {
+      "heading": "Sunucu İşletim Sistemi Kurulum Adımları ve Disk Bölümlendirme",
+      "coreIdea": "Temiz bir sunucu kurulumu; önyükleme medyasından başlatma, sürüm ve kurulum tipi seçimi, diskin bölümlendirilip biçimlendirilmesi ve güçlü bir Administrator parolası tanımlanması aşamalarından oluşur.",
+      "bulletPoints": [
+        "Windows Server 2019 medyası kurulum dilini varsayılan olarak İngilizce sunar; ancak klavye düzeni, saat ve para birimi kurulum başında Türkçe seçilebilir.",
+        "Kurulum tipi ekranında eski sürümü verileriyle güncellemek için 'Upgrade', sıfırdan temiz kurulum ve disk bölümlendirme için 'Custom' seçeneği kullanılır.",
+        "Bölümlendirilmemiş diskte 'New' ile kapasite (MB) girilip 'Apply' dendiğinde sistem açılış ve kurtarma için ek özel bölümler oluşturur; ayrılmamış kalan alan da ikinci bölüm yapılabilir.",
+        "Kurulum sonunda Administrator hesabı için büyük/küçük harf, rakam ve sembol içeren karmaşık bir parola belirlenir; oturum açma ekranında Ctrl+Alt+Delete kombinasyonuyla giriş yapılır."
+      ],
+      "examTip": "Laboratuvarda 'Custom' kurulumda yeni bir bölüm oluşturduktan sonra kalan alanı kullanmak için ayrıca 'New' ile ikinci bölümü tanımlayıp işletim sisteminin kurulacağı ana bölümü seçerek 'Next'e basmayı unutmayın.",
+      "commonMistake": "Administrator parolası belirlerken yalnızca rakam veya küçük harf gibi basit şifreler girmek, sunucunun parola karmaşıklık ilkesi nedeniyle kurulumun hata uyarısı verip ilerlememesine neden olur.",
+      "textDiagram": "[BIOS/UEFI: USB/DVD Boot] -> [Dil/Klavye Seçimi] -> [Install Now]\n                                                         |\n   +-----------------------------------------------------+\n   v\n[Desktop Experience Seç] -> [Lisans Onayı] -> [Custom (Özel) Kurulum]\n                                                         |\n   +-----------------------------------------------------+\n   v\n[Disk Bölümlendirme (New -> Apply -> Format)] -> [Dosya Kopyalama]\n                                                         |\n   +-----------------------------------------------------+\n   v\n[Güçlü Administrator Parolası] -> [Ctrl+Alt+Delete] -> [Server Manager]"
+    },
+    {
+      "heading": "Sunucu İşletim Sistemine Türkçe Dil Paketi Yüklenmesi",
+      "coreIdea": "Varsayılan olarak İngilizce kurulan Windows Server 2019 arayüzünü Türkçeye çevirmek için dil paketi ISO dosyası sisteme bağlanır, lpksetup aracıyla paket yüklenir ve görüntüleme dili değiştirilir.",
+      "bulletPoints": [
+        "Sunucu dil paketi medyası (SERVERLANGPACKDVD) takıldıktan sonra Başlat arama kutusundan 'lpksetup' çalıştırılarak yükleme sihirbazı açılır.",
+        "Sihirbazda 'Install display languages' seçilip 'Browse' ile medya içindeki 'x64\\langpacks' klasöründen 'Server-Language-Pack_x64_tr-tr' dosyası gösterilir.",
+        "Lisans koşulları onaylandıktan sonra dil paketinin yüklenmesi donanım hızına bağlı olarak birkaç dakika sürer.",
+        "Paket yüklendikten sonra 'Language settings' ekranından 'Windows display language' seçeneği Türkçe yapılır ve değişikliğin etkinleşmesi için sunucu yeniden başlatılır."
+      ],
+      "examTip": "Sınavlarda dil paketi yükleme sihirbazını açan komut ('lpksetup') ve Türkçe dil paketinin medya içindeki klasör yolu ('x64\\langpacks') klasik soru olarak sıkça karşınıza çıkar.",
+      "commonMistake": "Yalnızca lpksetup ile dil paketini yükleyip bilgisayarı yeniden başlatmak arayüzü Türkçeye çevirmez; mutlaka 'Language settings' içinden Windows görüntüleme dilini Türkçe seçmek gerekir.",
+      "codeExample": ":: 1) Dil paketi yükleme sihirbazını (GUI) başlatma\nlpksetup\n\n:: 2) Komut satırından katılımsız Türkçe dil paketi (.cab) yükleme (Örnek Yol)\ndism /online /add-package /packagepath:\"D:\\x64\\langpacks\\lp.cab\"\n\n# 3) PowerShell ile görüntüleme dilini Türkçe (tr-TR) yapıp yeniden başlatma\nSet-WinUILanguageOverride -Language tr-TR\nSet-WinUserLanguageList tr-TR -Force\nRestart-Computer"
+    },
+    {
+      "heading": "Temel Ayarlar (Settings) ve Denetim Masası Kategorileri",
+      "coreIdea": "Sunucu işletim sisteminin günlük yönetim ve donanım yapılandırmaları, modern 'Ayarlar' (11 kategori) ve klasik 'Denetim Masası' (8 kategori) arayüzleri üzerinden gerçekleştirilir.",
+      "bulletPoints": [
+        "Ayarlar penceresi Sistem, Cihazlar, Ağ ve İnternet, Kişiselleştirme, Uygulamalar, Hesaplar, Zaman ve Dil, Erişim Kolaylığı, Gizlilik, Güncelleştirme ve Güvenlik ile Ara olmak üzere 11 bölümden oluşur.",
+        "Arayüz teması, kilit ekranı ve görev çubuğu 'Kişiselleştirme' altında; uzak masaüstü, güç ve depolama ise 'Sistem' bölümünde yer alır.",
+        "Denetim Masası ise Sistem ve Güvenlik, Ağ ve İnternet, Donanım, Programlar, Kullanıcı Hesapları, Saat ve Bölge ile Erişim Kolaylığı kategorilerini barındırır.",
+        "Aygıt Yöneticisi, yazıcı ekleme ve güç planları Denetim Masası'nın 'Donanım' bölümünden; güvenlik duvarı, yedekleme ve yönetimsel araçlar ise 'Sistem ve Güvenlik' bölümünden yönetilir."
+      ],
+      "examTip": "Çoktan seçmeli sorularda hangi ayarın hangi pencerede bulunduğu sorulur: Tema/renk ayarı Ayarlar > Kişiselleştirme'de; Aygıt Yöneticisi ve gelişmiş yazıcı kurulumu Denetim Masası > Donanım'dadır.",
+      "commonMistake": "Ayarlar uygulamasındaki 'Cihazlar' ile Denetim Masası'ndaki 'Donanım' bölümünü veya 'Sistem' ile 'Sistem ve Güvenlik' kategorilerini karıştırmak sınav sorularında hata yaptırır.",
+      "textDiagram": "+----------------------------------+----------------------------------+\n|   AYARLAR (11 Alt Kategori)      |   DENETİM MASASI (8 Kategori)    |\n+----------------------------------+----------------------------------+\n| - Sistem (Ekran, Güç, Depolama)  | - Sistem ve Güvenlik (Backup, FW)|\n| - Cihazlar (Yazıcı, Bluetooth)   | - Ağ ve İnternet (Paylaşım Mrk.) |\n| - Ağ ve İnternet (Ethernet, VPN) | - Donanım (Aygıt Yön., Güç Plan) |\n| - Kişiselleştirme (Tema, Arka Pl)| - Programlar (Kaldır, Güncelleme)|\n| - Uygulamalar / Hesaplar         | - Kullanıcı Hesapları / Kimlik   |\n| - Zaman ve Dil / Erişim Kolaylığı| - Saat ve Bölge                  |\n| - Gizlilik / Güncelleştirme / Ara| - Erişim Kolaylığı               |\n+----------------------------------+----------------------------------+"
+    },
+    {
+      "heading": "Sunucu Yöneticisi (Server Manager): Yerel Yapılandırma, Rol Ekleme ve Kaldırma",
+      "coreIdea": "Sunucu Yöneticisi; sunucunun bilgisayar adını, çalışma grubunu ve statik IP adresini yapılandırmanın yanı sıra DNS, DHCP ve RDS gibi sunucu rollerini ekleyip kaldırmak için kullanılan ana yönetim merkezidir.",
+      "bulletPoints": [
+        "İlk açılışta sistem rastgele bir bilgisayar adı (ör. WIN-...) atar; 'Yerel Sunucu' ekranından Tam Bilgisayar Adı (ör. Sunucu19) ve Çalışma Grubu değiştirilip yeniden başlatılır.",
+        "Sunucu hizmetlerinin kesintisiz ulaşılabilir olması için Ethernet bağdaştırıcısının TCP/IPv4 özelliklerinden otomatik IP yerine sabit (statik) IP, alt ağ maskesi ve ağ geçidi tanımlanır.",
+        "Rol ve Özellik Ekleme Sihirbazı'nda sırasıyla Yükleme Türü (Rol/Özellik Tabanlı), Sunucu Seçimi, Sunucu Rolleri (ör. Remote Desktop Services) ve Özellikler adımları izlenir.",
+        "Gereksiz veya hatalı kurulan bir rolü kaldırmak için 'Rol ve Özellik Kaldırma Sihirbazı' çalıştırılır, ilgili kutucuğun işareti kaldırılıp onaylanır ve sunucu gerekirse yeniden başlatılır."
+      ],
+      "examTip": "Rol ekleme sihirbazının doğru adım sırasını (Yükleme Türü -> Sunucu Seçimi -> Sunucu Rolleri -> Özellikler -> Onay) bilmek yazılı sınavlarda yüksek puan getirir.",
+      "commonMistake": "Bilgisayar adını veya statik IP ayarını değiştirdikten sonra değişikliklerin tam olarak uygulanması için sunucuyu yeniden başlatmayı ihmal etmek ağ erişim sorunlarına yol açar.",
+      "codeExample": "# PowerShell ile Yerel Sunucu Yapılandırma ve Rol Yönetimi\n# 1) Bilgisayar adını değiştirme (Yeniden başlatma gerektirir)\nRename-Computer -NewName \"Sunucu19\" -Restart\n\n# 2) Ethernet0 arayüzüne statik IPv4 adresi atama\nNew-NetIPAddress -InterfaceAlias \"Ethernet0\" -IPAddress 192.168.1.254 -PrefixLength 24 -DefaultGateway 192.168.1.1\n\n# 3) Sunucu rolü ve yönetim araçlarını ekleme / kaldırma\nInstall-WindowsFeature -Name Remote-Desktop-Services -IncludeManagementTools\nUninstall-WindowsFeature -Name Remote-Desktop-Services"
+    },
+    {
+      "heading": "Temel Disk (Basic Disk) Yapısı, Başlatma ve Bölümlendirme",
+      "coreIdea": "Sunucuya yeni takılan diskler varsayılan olarak Temel Disk yapısındadır ve kullanılabilmeleri için önce MBR veya GPT bölümleme stiliyle başlatılıp ardından birincil/genişletilmiş bölümlere ayrılmalıdır.",
+      "bulletPoints": [
+        "Bilgisayar Yönetimi altındaki Disk Yönetimi'ne girildiğinde yeni disk için MBR (eski sistem uyumlu) veya GPT (büyük diskler ve yeni sistemler için) başlatma stili seçilir.",
+        "MBR tabanlı Temel Disklerde en fazla 4 bölüm oluşturulabilir: ya 4 birincil bölüm ya da en fazla 3 birincil bölüm + 1 genişletilmiş (Extended) bölüm.",
+        "Genişletilmiş bölüm doğrudan kullanılmaz; içinde en fazla 32 adet mantıksal sürücü (Logical Drive) oluşturulur.",
+        "Yeni Basit Birim sihirbazında boyut (MB) belirlenir, sürücü harfi atanır veya boş bir NTFS klasörüne bağlanır; biçimlendirilmeyen bölümler RAW kalır ve veri yazılamaz."
+      ],
+      "examTip": "Laboratuvar sınavında 20 GB'lık diske 5 GB'lık 3 birincil ve kalan 5 GB'a 2 mantıksal sürücü istendiğinde, Disk Yönetimi ilk 3 bölümü Birincil, 4. ve sonraki bölümleri otomatik olarak Genişletilmiş içindeki Mantıksal Sürücü yapar.",
+      "commonMistake": "Yeni takılan bir diski 'Diski Başlat' (Initialize Disk) yapmadan bölümlendirmeye çalışmak veya yeni oluşturulan birimi NTFS olarak biçimlendirmeden RAW hâlde kullanmaya çalışmak mümkün değildir.",
+      "textDiagram": "[20 GB Temel Disk (MBR Bölümleme Sınırı: Maks 4 Ana Bölüm)]\n+---------------+---------------+---------------+---------------------------+\n| Birincil #1   | Birincil #2   | Birincil #3   | Genişletilmiş (Extended)  |\n|    (E: 5 GB)  |    (F: 5 GB)  |    (G: 5 GB)  | +-----------+-----------+ |\n|    NTFS       |    NTFS       |    NTFS       | | Mantık. 1 | Mantık. 2 | |\n|               |               |               | | (H: 2.5G) | (I: 2.5G) | |\n+---------------+---------------+---------------+---------------------------+"
+    },
+    {
+      "heading": "Dinamik Disk, Basit Birim ve Dağıtılmış Birim (Spanned Volume)",
+      "coreIdea": "Sunucu işletim sistemlerinde birden fazla fiziksel diski birleştirerek kapasiteyi artırmak, birimleri küçültüp genişletmek ve yazılımsal RAID kurabilmek için Temel Disklerin Dinamik Diske dönüştürülmesi gerekir.",
+      "bulletPoints": [
+        "Disk Yönetimi'nde diske sağ tıklayıp 'Dinamik Diske Dönüştür' seçildiğinde birincil/mantıksal bölüm sınırı kalkar ve çok sayıda dinamik birim oluşturulabilir.",
+        "Dinamik diskteki Basit Birim üzerinde sağ tık menüsünden 'Birimi Küçült' ile boş alan ayrılmamış alana çevrilebilir, 'Birimi Genişlet' ile kapasite artırılabilir.",
+        "Dağıtılmış Birim (Spanned Volume), 2 ile 32 arasındaki farklı diskteki boş alanları birleştirip tek sürücü harfi altında toplar; her diskten farklı boyutta alan alınabilir.",
+        "Dağıtılmış birimde hata kontrolü veya yedeklilik yoktur; kümeye dâhil disklerden yalnızca biri bile arızalansa birimin bütünlüğü bozulur ve veri kaybı yaşanır."
+      ],
+      "examTip": "Dağıtılmış Birim ile Şeritli Birim (RAID 0) farkını iyi ayırt edin: İkisi de hız/kapasite için en az 2 disk kullanır ve hata toleransı yoktur; ancak Dağıtılmış Birimde disklerden farklı boyutlarda alan alınabilirken Şeritli Birimde alanlar eşit olmalıdır.",
+      "commonMistake": "Dinamik diske dönüştürme yapmadan Temel Disk üzerinde Dağıtılmış Birim, RAID 0, RAID 1 veya RAID 5 seçeneklerinin aktif olmasını beklemek hatalıdır.",
+      "textDiagram": "[Dağıtılmış Birim (Spanned Volume) - Farklı Boyutlu Alanları Birleştirir]\n\n  Disk 1 (3477 MB)  ---+ \n  Disk 2 (5477 MB)  ---+---> [ Tek Sürücü Harfi (E:) = 19431 MB ]\n  Disk 3 (10477 MB) ---+\n\n  * Hata Toleransı: YOK (1 disk bozulursa birim çöker)\n  * Amaç          : Disklerdeki dağınık boş alanları tek hacimde değerlendirmek"
+    },
+    {
+      "heading": "Yazılımsal RAID: Şeritli Birim (RAID 0) ve Yansıtılmış Birim (RAID 1)",
+      "coreIdea": "Dinamik diskler üzerinde yazılımsal olarak kurulan RAID 0 performansı en üst düzeye çıkarmak, RAID 1 ise verileri iki diske eş zamanlı kopyalayarak donanım arızalarına karşı veri güvenliği sağlamak için kullanılır.",
+      "bulletPoints": [
+        "Şeritli Birim (RAID 0) en az 2 diskle kurulur, tüm disklerden eşit boyutta alan alır ve veriyi parçalara bölüp paralel yazdığı için okuma/yazma hızı disk sayısı oranında artar.",
+        "RAID 0'da hata kontrolü bulunmaz; üç diskli bir şeritli birimde disklerden biri arızalandığında tüm birimdeki veriler okunamaz hâle gelir.",
+        "Yansıtılmış Birim (RAID 1) tam 2 disk kullanır; yazılan her veri iki diske aynı anda kopyalanır, bu yüzden toplam kullanılabilir kapasite yalnızca tek bir diskin boyutu kadardır.",
+        "RAID 1'de bir disk bozulduğunda 'Başarısız' uyarısı görünür; önce arızalı diskte 'Yansıtmayı Kaldır' yapılır, ardından yeni dinamik disk takılıp 'Yansıtma Ekle' ile veriler eşitlenir."
+      ],
+      "examTip": "Okuma/yazma hızı en yüksek olan birimi soran sorularda cevap Şeritli Birim (RAID 0); veri kopyalayarak güvenlik sağlayan 2 diskli yapıyı soran sorularda cevap Yansıtılmış Birimdir (RAID 1).",
+      "commonMistake": "İki adet 20 GB'lık diskle oluşturulan RAID 1 biriminin 40 GB kullanılabilir alan vereceğini sanmak yanlıştır; iki diske aynı veri yazıldığı için net kapasite 20 GB'tır.",
+      "textDiagram": "[RAID 0 - Şeritli Birim (Hız Odaklı)]    [RAID 1 - Yansıtılmış Birim (Güvenlik)]\n Veri: [A][B][C][D]                        Veri: [A][B]\n       /    |    \\                              /      \\\n  Disk1   Disk2   Disk3                    Disk1        Disk2\n  [A][D]  [B]..   [C]..                    [A][B]       [A][B] (Birebir Kopya)\n  Kapasite: 3 x Alan | Hız: 3x             Kapasite: 1 x Alan | Arıza Toleransı: 1 Disk"
+    },
+    {
+      "heading": "RAID-5 Birim Yapısı ve Arızalı Disk Onarımı",
+      "coreIdea": "RAID-5, verileri birden fazla diske dağıtırken her diskte dönüşümlü hata kontrolü (parity) bilgisi saklayarak hem okuma/yazma performansını artıran hem de tek disk arızasında veri kaybını önleyen dinamik disk yapısıdır.",
+      "bulletPoints": [
+        "RAID-5 kurabilmek için en az 3 dinamik disk gerekir ve her diskten ayrılan alan miktarları birbirine eşit olmalıdır.",
+        "Veri blokları disklere dağıtılırken parity (hata kontrol) verisi sabit bir diske değil, her yazma adımında farklı bir diske dönüşümlü olarak kaydedilir.",
+        "Toplam kullanılabilir kapasite her zaman (Disk Sayısı - 1) x Disk Boyutu formülüyle hesaplanır; örneğin üç adet 20 GB diskle kurulan RAID-5 birimi 40 GB alan sunar.",
+        "Bir disk arızalandığında Disk Yönetimi'nde 'Sorunlu Boşluk' durumu görülür; aynı veya daha büyük kapasitede yeni dinamik disk eklenip birime sağ tıklanarak 'Birimi Onar' ile veriler parity'den kurtarılır."
+      ],
+      "examTip": "Yazılı sınavların klasik hesaplama sorusu şudur: 'Üç adet 20 GB diskle oluşturulan RAID-5 birimin kapasitesi kaç GB'tır?' Cevap, bir disklik alan parity'e ayrıldığı için (3 - 1) x 20 = 40 GB'tır.",
+      "commonMistake": "RAID-5 yapısında iki diskin aynı anda arızalanması durumunda verilerin kurtarılabileceğini düşünmek hatalıdır; RAID-5 yalnızca tek bir diskin arızasını tolere edebilir.",
+      "textDiagram": "+--------------------+-----------+---------------+-----------------+-----------------+\n| Birim Türü         | Min. Disk | Kapasite      | Hız / Amaç      | Disk Arızası    |\n+--------------------+-----------+---------------+-----------------+-----------------+\n| Dağıtılmış (Span.) | 2         | Toplam Alan   | Alan Birleştirme| Veri Kaybolur   |\n| Şeritli (RAID 0)   | 2         | N x Eşit Alan | Maksimum Hız    | Veri Kaybolur   |\n| Yansıtmalı (RAID 1)| 2         | 1 x Eşit Alan | Tam Yedeklilik  | 1 Disk Kurtarır |\n| RAID-5 (Parity)    | 3         | (N-1) x Alan  | Hız + Güvenlik  | 1 Disk Kurtarır |\n+--------------------+-----------+---------------+-----------------+-----------------+"
+    },
+    {
+      "heading": "Sunucu Yedekleme İşlemleri (Server Backup), Kurtarma ve Zamanlama",
+      "coreIdea": "Donanım arızası veya yazılım hatalarından kaynaklanan veri kayıplarını önlemek için sunucuya Server Backup özelliği yüklenerek anlık veya zamanlanmış yedekler alınır ve gerektiğinde Kurtarma Sihirbazı ile geri yüklenir.",
+      "bulletPoints": [
+        "Yedekleme araçları sunucuda varsayılan olarak kurulu değildir; Sunucu Yöneticisi'nde Rol değil 'Özellikler' adımından 'Windows Server Backup' bileşeni yüklenir.",
+        "'Bir Kez Yedekle' sihirbazında tüm sunucu ('Tam Sunucu') veya seçilen klasörler ('Özel') yerel bir sürücüye ya da ağdaki uzak paylaşılan bir klasöre yedeklenebilir.",
+        "'Kurtarma' (Recovery) sihirbazında takvim üzerinde koyu renkle işaretli yedek tarihlerinden biri seçilerek dosya, klasör, birim veya işletim sistemi durumu geri yüklenir.",
+        "'Yedekleme Zamanlaması' ile günlük veya belirli saatlerde otomatik yedek planlanır; mevcut zamanlama sonradan değiştirilebilir veya tamamen durdurulabilir."
+      ],
+      "examTip": "Server Backup'ın 'Sunucu Rolleri' listesinde değil 'Özellikler' (Features) listesinde bulunduğunu ve tek seferlik yedek, kurtarma ile zamanlamanın aynı konsoldan yönetildiğini unutmayın.",
+      "commonMistake": "Yedeklemeyi korunan sistem verilerinin bulunduğu aynı fiziksel disk bölümüne almak, o disk fiziksel olarak bozulduğunda hem asıl verinin hem de yedeğin aynı anda kaybedilmesine yol açar.",
+      "codeExample": "# PowerShell ile Windows Server Backup Özelliğini Kurma\nInstall-WindowsFeature -Name Windows-Server-Backup\n\n:: CMD/Yönetici Satırından 'wbadmin' ile Tek Seferlik Klasör Yedeği Alma\nwbadmin start backup -backupTarget:E: -include:C:\\Veriler -quiet\n\n:: Alınan Yedek Sürümlerini Listeleme ve Kurtarma Başlatma\nwbadmin get versions -backupTarget:E:\nwbadmin start recovery -version:05/12/2026-14:00 -itemType:File -items:C:\\Veriler -backupTarget:E:"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Windows Server 2019 kurulumunda sunucuyu yalnızca siyah komut satırı ekranıyla değil, grafik masaüstü arayüzü ve Sunucu Yöneticisi ile kullanmak isteyen bir teknisyenin kurulum sihirbazında hangi seçeneği işaretlemesi gerekir?",
+      "options": [
+        "Server Core",
+        "Desktop Experience",
+        "Upgrade Installation",
+        "Dynamic Volume"
+      ],
+      "correctIndex": 1,
+      "explanation": "Desktop Experience seçeneği masaüstü ortamını ve grafik yönetim araçlarını yükler; Server Core yalnızca komut satırı tabanlı kurulum yapar."
+    },
+    {
+      "question": "İngilizce olarak kurulmuş bir sunucu işletim sisteminde Türkçe dil paketini yüklemek amacıyla arama kutusundan çalıştırılan sihirbaz komutu aşağıdakilerden hangisidir?",
+      "options": [
+        "lpksetup",
+        "langpacks",
+        "wbadmin",
+        "diskpart"
+      ],
+      "correctIndex": 0,
+      "explanation": "Windows Server sistemlerinde dil paketi (.cab/.lp) ekleme ve kaldırma sihirbazı 'lpksetup' komutuyla başlatılır."
+    },
+    {
+      "question": "MBR bölümleme stiliyle başlatılmış bir Temel Disk (Basic Disk) üzerinde bölüm sayısıyla ilgili geçerli sınır aşağıdakilerden hangisidir?",
+      "options": [
+        "Yalnızca 1 birincil bölüm ve sınırsız mantıksal sürücü oluşturulabilir.",
+        "En fazla 3 birincil bölüm ile 1 genişletilmiş bölüm ve bunun içinde en fazla 32 mantıksal sürücü oluşturulabilir.",
+        "En fazla 8 birincil bölüm oluşturulabilir ancak genişletilmiş bölüm açılamaz.",
+        "Bölümlendirme yapılmadan doğrudan yazılımsal RAID-5 birimi kurulabilir."
+      ],
+      "correctIndex": 1,
+      "explanation": "MBR yapısındaki Temel Diskler en fazla 4 ana bölüme izin verir; 3 birincil bölümün ardından açılan 1 genişletilmiş bölüm kendi içinde en fazla 32 mantıksal sürücüye bölünebilir."
+    },
+    {
+      "question": "Sunucuya bağlanan 4 adet 30 GB'lık dinamik diskten eşit alanlar ayrılarak yazılımsal bir RAID-5 birimi oluşturulduğunda, kullanıcıların erişebileceği toplam net depolama kapasitesi kaç GB olur?",
+      "options": [
+        "30 GB",
+        "60 GB",
+        "90 GB",
+        "120 GB"
+      ],
+      "correctIndex": 2,
+      "explanation": "RAID-5 yapısında bir disk kapasitesi kadar alan dönüşümlü hata kontrolü (parity) için ayrılır; net kapasite (4 - 1) x 30 GB = 90 GB olarak hesaplanır."
+    },
+    {
+      "question": "Sunucuda kurulu olan Windows Server Backup bileşeni üzerinden düzenli otomatik yedekleme planı hazırlamak isteyen bir yöneticinin Eylemler menüsünden kullanacağı seçenek hangisidir?",
+      "options": [
+        "Bir Kez Yedekle",
+        "Kurtarma",
+        "Yedekleme Zamanlaması",
+        "Yansıtmayı Kaldır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Belirli gün ve saatlerde otomatik yedek alınması için 'Yedekleme Zamanlaması' (Backup Schedule) sihirbazı kullanılır; anlık tek seferlik yedekler için 'Bir Kez Yedekle' seçilir."
+    }
+  ]
+}

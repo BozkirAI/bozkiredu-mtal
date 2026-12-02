@@ -1,0 +1,263 @@
+{
+  "id": "12-bilisim-md-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mikrodenetleyici",
+  "unitNumber": 2,
+  "title": "Mikrodenetleyici Programlama",
+  "estimatedMinutes": 75,
+  "summaryCards": [
+    {
+      "heading": "Gömülü Sistemler, Mikro İşlemci ve Mikrodenetleyici Farkları",
+      "coreIdea": "Belirli bir görevi yerine getirmek üzere özelleştirilmiş, çamaşır makinesinden otomobil yol bilgisayarına ve dronlara kadar pek çok üründe bulunan yapılara gömülü bilgisayar sistemleri denir. Bu sistemlerin merkezinde yer alan mikro işlemci (CPU/MİB), içerisinde Aritmetik ve Mantık Birimi (ALU), Kontrol Birimi ve Kaydedicileri barındırır; ancak tek başına çalışamadığından anakart üzerinde haricî RAM, ROM ve Giriş/Çıkış (I/O) birimlerine ile veri/adres/kontrol yollarına ihtiyaç duyar. Mikrodenetleyici ise CPU, FLASH program belleği, SRAM veri belleği, EEPROM, I/O portları, zamanlayıcılar (Timer), ADC ve seri haberleşme (UART, SPI, I2C) birimlerinin tamamını tek bir tümleşik entegre içinde barındıran eksiksiz bir mikrobilgisayardır.",
+      "bulletPoints": [
+        "Mikro işlemciler GHz seviyesinde yüksek hızlarda genel amaçlı bilgisayarlarda kullanılır; haricî donanım gerektirdiği için maliyet ve güç tüketimi yüksektir.",
+        "Mikrodenetleyiciler tüm temel birimleri tek yongada topladığından gömülü sistemlerde ucuz, az yer kaplayan ve düşük güç tüketen çözümler sunar.",
+        "ALU toplama-çıkarma ve mantıksal işlemleri yürütürken, Kontrol Birimi komutları çözer ve kaydediciler ara verileri geçici olarak tutar.",
+        "Kalıcı bellekler (ROM, FLASH, sabit disk) enerji kesildiğinde veriyi korurken, geçici belleklerdeki (RAM, önbellek) veriler silinir."
+      ],
+      "examTip": "Yazılı sınavlarda mikro işlemci ile mikrodenetleyici arasındaki en az 5 farkı (haricî donanım ihtiyacı, mimari, komut sayısı, saat çevrimi, güç tüketimi ve fiyat) tablo halinde karşılaştırman sıkça istenir.",
+      "commonMistake": "Mikro işlemci ile mikrodenetleyiciyi aynı şey sanmak veya mikro işlemcinin kendi içinde FLASH ve I/O portları olmadan çalışamayacağını gözden kaçırmak.",
+      "textDiagram": "MİKRO İŞLEMCİ (CPU) SİSTEMİ           MİKRODENETLEYİCİ (Tek Entegre)\n+-------+   Anakart Yolları           +--------------------------------+\n|  CPU  |<=================> [RAM]    |  [CPU]   [FLASH]   [SRAM]      |\n| (ALU, |   (Veri, Adres,    [ROM]    |  [EEPROM][Timer]   [ADC]       |\n|  KB)  |    Kontrol)        [I/O]    |  [I/O Portları]    [UART/SPI]  |\n+-------+                             +--------------------------------+"
+    },
+    {
+      "heading": "Bellek Organizasyonu: Von Neumann (CISC) ve Harvard (RISC) Mimarileri",
+      "coreIdea": "İşlemcilerin program kodlarına ve verilere erişim biçimi iki temel mimari ile açıklanır: Von Neumann ve Harvard. Kişisel bilgisayarlarda yaygın olan Von Neumann mimarisinde program komutları ile veriler aynı bellek bloğunda tutulur ve aynı veri yolu üzerinden taşınır; bu nedenle tek bir saat çevriminde hem komut hem veri taşınamaz, veri yolu darboğazını azaltmak için önbellek (cache) kullanılır ve 100'den fazla karmaşık komuta sahip CISC yapısı tercih edilir. Günümüz mikrodenetleyicilerinin kullandığı Harvard mimarisinde ise program belleği (FLASH/ROM) ile veri belleği (SRAM/RAM) ve bunların iletişim yolları tamamen ayrıdır; bu sayede aynı saat çevriminde hem komut okunup hem veri işlenebilir ve 50'den az basit komuta dayalı RISC mimarisi ile yüksek hız elde edilir.",
+      "bulletPoints": [
+        "Von Neumann / CISC yapısında komut uzunlukları değişkendir, bir komut birden çok saat çevriminde işlenir ve donanım kontrolü karmaşıktır.",
+        "Harvard / RISC yapısında komutlar sadedir, genellikle 1 saat çevriminde tamamlanır, kaydedici sayısı fazladır ve derleyicilere daha fazla iş düşer.",
+        "RISC işlemcilerde performansı artırmak için komutları aşamalı yürüten Pipeline (kanal işleme) ve Superscalar teknikleri uygulanır.",
+        "Program yolu ile veri yolunun ayrı olması, iki yolun farklı bit genişliklerinde (örneğin 16 bit program, 8 bit veri) tasarlanabilmesini sağlar."
+      ],
+      "examTip": "Sınavlarda 'Program ve veri belleği aynı blokta ise hangi mimari, ayrı bloklarda ise hangi mimari?' sorusu kesin çıkar; Von Neumann -> CISC -> PC ve Harvard -> RISC -> Mikrodenetleyici eşleşmesini unutma.",
+      "commonMistake": "Von Neumann mimarisinde program ile verinin ayrı yollardan taşındığını yazmak veya önbelleğin (cache) Harvard mimarisindeki darboğazı çözdüğünü sanmak.",
+      "textDiagram": "VON NEUMANN MİMARİSİ (CISC)         HARVARD MİMARİSİ (RISC)\n  +---------------+                   +---------+     +-------+     +---------+\n  |  Ortak Bellek |                   | Program |     |       |     |  Veri   |\n  | (Kod + Veri)  |                   | Belleği |<===>|  CPU  |<===>| Belleği |\n  +-------+-------+                   | (FLASH) |     |       |     | (SRAM)  |\n          | (Tek Yol - Darboğaz)      +---------+     +-------+     +---------+\n      +---+---+                        (Ayrı Yollar: Aynı anda komut + veri)\n      |  CPU  |\n      +-------+"
+    },
+    {
+      "heading": "ATmega328P İç Yapısı: Bellekler, PC, Stack Pointer ve SREG Bayrakları",
+      "coreIdea": "Harvard mimarili 8 bitlik ATmega328P mikrodenetleyicisi içinde üç farklı bellek alanı yer alır: derlenmiş makine kodlarının kalıcı olarak saklandığı 32 KB FLASH bellek (10.000 yazma-silme ömrü, Uygulama ve Bootloader bölümleri), program çalışırken geçici değişkenlerin tutulduğu 2 KB SRAM bellek ve kalıcı ayar verilerinin saklandığı 1 KB EEPROM bellek (100.000 yazma ömrü, 1 baytlık erişim). CPU, sıradaki komutun adresini 14 bitlik Program Counter (PC) kaydedicisinden alır; yığın (stack) alanını ise SRAM'in 0x3E-0x3D adreslerindeki 16 bitlik Stack Pointer (SP) yönetir. SRAM'in ilk 32 baytı (0x00-0x1F) ALU'ya doğrudan bağlı genel amaçlı kaydedicilere, 0x20-0xFF aralığı ise donanımı yöneten özel amaçlı kaydedicilere ayrılmıştır.",
+      "bulletPoints": [
+        "FLASH bellek çalışma anında program tarafından doğrudan değiştirilemez; kalıcı makine kodlarını (.hex) saklar ve reset anında PC 0x0000 adresine döner.",
+        "ATmega328P işlemcisinde 32 adet 8 bitlik genel amaçlı kaydedici bulunur; bu durum ALU'nun sürekli SRAM'e gitmesini önleyerek hızı artırır.",
+        "Durum Kaydedicisi (SREG) son ALU işleminin sonucuna göre güncellenen 8 bayraktan oluşur: I (Kesme), T (Bit Kopya), H (Yarım Taşma), S (İşaret), V (İkiye Tümleyen Taşma), N (Negatif), Z (Sıfır), C (Elde).",
+        "PIC mikrodenetleyicilerde PC her 4 saat sinyalinde 1 artarken, ATmega328P'de her saat darbesinde 1 artar (1/1 hız)."
+      ],
+      "examTip": "SREG kaydedicisinin bit sırasını (`7:I, 6:T, 5:H, 4:S, 3:V, 2:N, 1:Z, 0:C`) ve özellikle Z (sonuç sıfırsa 1), C (elde/borç varsa 1), I (kesme izni) bayraklarının görevlerini mutlaka ezberle.",
+      "commonMistake": "Program kodlarının SRAM'de saklandığını veya enerji kesilince EEPROM'daki verilerin silindiğini düşünmek.",
+      "textDiagram": "ATmega328P SREG (DURUM KAYDEDİCİSİ - 8 BİT):\n  Bit:   7     6     5     4     3     2     1     0\n      +-----+-----+-----+-----+-----+-----+-----+-----+\n      |  I  |  T  |  H  |  S  |  V  |  N  |  Z  |  C  |\n      +-----+-----+-----+-----+-----+-----+-----+-----+\n  I: Interrupt Enable | H: Half Carry | N: Negative | Z: Zero | C: Carry\n\nBELLEK ÖZETİ:\n  FLASH  : 32 KB (Kalıcı Program Kodu, 10.000 yazma)\n  SRAM   :  2 KB (Geçici Değişken + Kaydediciler + Stack)\n  EEPROM :  1 KB (Kalıcı Veri Kaydı, 100.000 yazma)"
+    },
+    {
+      "heading": "Kılıf Tipleri, Besleme Bağlantıları ve ATmega328P Teknik Özellikleri",
+      "coreIdea": "Bir mikrodenetleyici seçilirken projedeki dijital/analog pin sayısı, PWM ve zamanlayıcı ihtiyacı, iletişim arayüzleri, bellek kapasitesi, güç tüketimi ve üretici doküman (datasheet) desteği dikkate alınır. ATmega328P; breadboard ve delikli montaja uygun 28 bacaklı DIP, yüzey montajına (SMT) uygun TQFP ve bacaksız bakır pedli kompakt QFN kılıflarıyla üretilir. Dijital besleme gerilimi VCC (DIP'de 7. pin) ve analog-dijital dönüştürücü beslemesi AVCC (20. pin), 1,8-5,5 V aralığında (stabil çalışma için ideal 5 V) beslenir; ADC kullanılmasa dahi AVCC mutlaka VCC'ye bağlanmalıdır. Gerilim dalgalanmalarını bastırmak için VCC ile GND arasına 100 nF dekuplaj kondansatörü yerleştirilir.",
+      "bulletPoints": [
+        "ATmega328P (60 nm üretim) ile ATmega328 (90 nm üretim) aynı mimariye sahiptir; P modeli daha düşük güç tüketir (aktifte 0,2 mA, power-down'da 0,1 µA).",
+        "ATmega328P 20 MHz'e kadar saat hızını destekler; 131 RISC komutunun çoğu tek saat çevriminde yürütülür.",
+        "Üzerinde 23 adet programlanabilir I/O hattı, 6 adet 10 bit ADC kanalı, 6 adet PWM kanalı, 2 adet 8 bit ve 1 adet 16 bit Timer bulunur.",
+        "Seri haberleşme için 1 adet programlanabilir USART, 2 adet SPI (Master/Slave) ve 1 adet I2C (TWI) arayüzü ile 6 uyku modu sunar."
+      ],
+      "examTip": "Laboratuvar devrelerinde denetleyici kararlı çalışmıyorsa ilk bakılacak yer VCC-GND arasındaki 100 nF dekuplaj kondansatörü ile 20. pin olan AVCC'nin +5 V'a bağlanıp bağlanmadığıdır.",
+      "commonMistake": "Analog giriş (ADC) kullanılmayan bir devrede AVCC pinini boş bırakmak; datasheet gereği AVCC her durumda VCC gerilimine bağlanmalıdır.",
+      "textDiagram": "ATmega328P DIP-28 BESLEME VE TEMEL BAĞLANTI:\n          +----U----+\n   RESET -|1      28|- PC5 (ADC5/SCL)\n     PD0 -|2      27|- PC4 (ADC4/SDA)\n    ...   |         |  ...\n     VCC -|7      22|- GND\n     GND -|8      21|- AREF\n   XTAL1 -|9      20|- AVCC ---> (+5V bağlanmalı)\n   XTAL2 -|10     19|- PB5 (SCK)\n          +---------+\n  Not: VCC (7) ile GND (8) arasına 100 nF dekuplaj kondansatörü konur."
+    },
+    {
+      "heading": "Komut İşleme Aşamaları ve Osilatör Devreleri",
+      "coreIdea": "Mikrodenetleyiciler program belleğindeki komutları sıralı işleyebilmek için osilatör devrelerinin ürettiği kare dalga saat sinyaline ihtiyaç duyar. Tek bir komut dört aşamada yürütülür: Fetch (PC'nin gösterdiği adresten komutu getirme), Decode (kontrol biriminde komutu çözme), Execute (ALU'da çalıştırma) ve Write (sonucu kaydediciye yazma). RISC yapılı AVR denetleyiciler Pipelining (kanal işleme) tekniğiyle bir komut çözülürken sıradaki komutu bellekten çekerek her saat darbesinde bir komut tamamlayabilir. Osilatör kaynağı olarak yüksek zamanlama hassasiyeti gereken devrelerde iki adet kondansatörle bağlanan kristal osilatörler (LP, FS, LF) veya dâhilî kondansatörlü 3 bacaklı seramik rezonatörler; hassasiyetin kritik olmadığı yerlerde ise dâhilî 8 MHz / 128 kHz veya haricî R/C (%10-20 sapmalı) ve ER devreleri kullanılır.",
+      "bulletPoints": [
+        "ATmega328P'de osilatör bağlantı uçları DIP kılıfta 9 ve 10 numaralı pinlerdir (OSC1/XTAL1 ve OSC2/XTAL2).",
+        "Haricî Saat Girişi (EC) bağlantısında kararlılık için frekansta ani %2'den fazla değişim yapılmamalıdır; değişim gerekiyorsa denetleyici kesimde tutulmalıdır.",
+        "Fabrika çıkışında ATmega328P, dâhilî 8 MHz kalibre edilmiş RC osilatör ve 8'e bölme aktif olacak şekilde (8 MHz / 8 = 1 MHz) gelir.",
+        "AVR denetleyicilerde osilatör kaynağı C kodunun içine yazılmaz; programlama sırasında CKSEL[3:0] sigorta (fuse) bitleriyle seçilir."
+      ],
+      "examTip": "Yazılı sınavlarda komut işleme sırasını (`1. Fetch -> 2. Decode -> 3. Execute -> 4. Write`), kristal ile seramik osilatör farkını (kristale haricî kondansatör gerekir, seramik 3 bacaklıdır ve kondansatörü içindedir) net yaz.",
+      "commonMistake": "Haricî 16 MHz kristal bağladıktan sonra CKSEL sigorta bitlerini değiştirmeden denetleyicinin otomatik 16 MHz'de çalışacağını sanmak (fabrika ayarı 1 MHz dahili RC'dir).",
+      "textDiagram": "PİPELİNİNG (KANAL KOMUT İŞLEME) VE OSİLATÖR SEÇİMİ:\n  Saat 1: [Komut 1: Fetch ]\n  Saat 2: [Komut 1: Decode]  [Komut 2: Fetch ]\n  Saat 3: [Komut 1: Execute] [Komut 2: Decode] [Komut 3: Fetch]\n\n  ATmega328P Pin 9 (XTAL1) --+--[ Kristal ]--+-- Pin 10 (XTAL2)\n                             |               |\n                           [C1]            [C2]\n                             |               |\n                            GND             GND"
+    },
+    {
+      "heading": "Reset (Sıfırlama) Devreleri, Kaynakları ve MCUSR Kaydedicisi",
+      "coreIdea": "Resetleme işlemi, çalışmakta olan programı keserek Program Counter'ı (PC) program belleğinin başlangıç adresi olan 0x0000 konumuna döndürür ve tüm I/O kaydedicilerini varsayılan başlangıç değerlerine alır. ATmega328P'de dört adet sıfırlama kaynağı bulunur: enerji verildiğinde gerilim dengelenene kadar sistemi tutan Power-On Reset (POR), 1 No.lu RESET (MCLR) pinine butonla lojik 0 (0 V) uygulanmasıyla tetiklenen External Reset, kilitlenen programı kurtarmak için dâhilî 128 kHz osilatörlü sayıcının zaman aşımında devreye giren Watchdog Timer Reset (WDT) ve besleme gerilimi belirli eşik düzeyinin (V_BOT) altına düştüğünde koruma amaçlı tetiklenen Brown-Out Reset (BOR). Denetleyicinin en son hangi kaynaktan resetlendiği ise MCUSR (MCU Status Register) kaydedicisinin alt 4 bitindeki bayraklardan izlenir.",
+      "bulletPoints": [
+        "Haricî reset devresinde normal çalışmada 1. pini +5 V'ta tutmak için 4,7 kΩ - 40 kΩ altı pull-up direnci, yavaş yükselen güç kaynaklarında ise ek olarak 100 nF parazit önleyici kondansatör bağlanır.",
+        "Reset pinine bağlı dâhilî filtre devresi istenmeyen elektriksel parazitlerin denetleyiciyi yanlışlıkla sıfırlamasını engeller.",
+        "WDT, denetleyici maksimum sürede görevi tamamlayamazsa kritik verileri koruyarak sistemi otomatik yeniden başlatır.",
+        "MCUSR kaydedicisinin 3..0 bitleri sırasıyla WDRF (Watchdog), BORF (Brown-Out), EXTRF (Haricî Reset) ve PORF (Power-On) bayraklarıdır."
+      ],
+      "examTip": "Sınavda 'Reset atıldığında PC hangi adresi gösterir?' sorusunun cevabı `0x0000`, 'Reset kaynağını hangi kaydedici tutar?' sorusunun cevabı ise `MCUSR`'dir.",
+      "commonMistake": "Haricî reset butonunu pull-up direnci olmadan doğrudan GND'ye bağlamak veya +5 V verince resetlendiğini düşünmek (AVR'de reset aktif LOW, yani 0 V ile tetiklenir).",
+      "textDiagram": "HARİCÎ RESET DEVRESİ (Aktif LOW)      MCUSR KAYDEDİCİSİ:\n        +5V                             Bit: 7..4 |  3   |  2   |  1    |  0\n         |                                  ------+------+------+-------+------\n       [R1: 4.7kΩ - 10kΩ]                   |  -  | WDRF | BORF | EXTRF | PORF\n         |                              \n         +--------> Pin 1 (RESET)       0x0000: Reset sonrası PC'nin gittiği\n         |       |                              başlangıç program adresi.\n      [Buton]  [C1: 100 nF]\n         |       |\n        GND     GND"
+    },
+    {
+      "heading": "ATmega328P Komut Seti ve Assembly Temelleri",
+      "coreIdea": "ATmega328P, yüksek performanslı RISC komut setine sahip olup 131 adet işlemci komutu içerir ve bu komutların büyük çoğunluğu tek saat çevriminde çalışır. RISC mimarisi gereği komutlar doğrudan SRAM adresleri üzerinde aritmetik işlem yapamaz; veriler önce veri transfer komutlarıyla genel amaçlı kaydedicilere (Rd, Rr) çekilir, ALU'da işlenir ve gerekirse tekrar belleğe yazılır. Assembly dilindeki komutlar beş ana grupta toplanır: aritmetik ve lojik komutlar (ADD, SUB, AND, OR, EOR, INC, MUL), dallanma komutları (JMP, CALL, RET, CP, BREQ), bit ve bit-test komutları (SBI, CBI, LSL, LSR, BSET), veri transfer komutları (MOV, LDI, LDS, STS, IN, OUT, PUSH, POP) ve MCU kontrol komutları (NOP, SLEEP, WDR).",
+      "bulletPoints": [
+        "Örneğin `ADD Rd, Rr` komutu 1 saat çevriminde `Rd <- Rd + Rr` işlemini yapar ve SREG'deki Z, C, N, V, H bayraklarını günceller.",
+        "`MUL Rd, Rr` çarpma komutu 2 saat çevrimi sürer, sonucu `R1:R0` kaydedici çiftine yazar ve Z ile C bayraklarını etkiler.",
+        "`LDI Rd, K` sabit bir sayıyı kaydediciye yüklerken; `IN` ve `OUT` komutları I/O port kaydedicileriyle veri alışverişi yapar.",
+        "`SBI P, b` ve `CBI P, b` komutları bir I/O kaydedicisinin tek bir bitini 2 saat çevriminde doğrudan 1 yapar veya 0'a çeker."
+      ],
+      "examTip": "Assembly tablosunda `Flags` sütunu SREG'de değişen bayrakları, `#Clocks` sütunu ise komutun kaç saat darbesinde bittiğini gösterir (ADD=1, MUL=2, JMP=3 saat).",
+      "commonMistake": "Assembly'de RISC mimarisinin doğrudan RAM adresleri arasında toplama yapabildiğini sanmak; önce `LDS` veya `LDI` ile veriyi yazmaca almak şarttır.",
+      "codeExample": "; ATmega328P Assembly Komut Örnekleri\nLDI  R16, 0xFF      ; R16 kaydedicisine 0xFF sabitini yükle (1 çevrim)\nOUT  DDRD, R16      ; DDRD port yön kaydedicisine yaz (1 çevrim)\nSBI  PORTD, 2       ; PORTD'nin 2. bitini (PD2) HIGH yap (2 çevrim)\nADD  R16, R17       ; R16 = R16 + R17, SREG bayraklarını güncelle (1 çevrim)\nCBI  PORTD, 2       ; PORTD'nin 2. bitini LOW yap (2 çevrim)"
+    },
+    {
+      "heading": "Programlama Gereksinimleri, Microchip Studio IDE ve Derleme (.hex)",
+      "coreIdea": "Bir mikrodenetleyiciye gömülü yazılım geliştirip çalıştırmak için kişisel bilgisayar, IDE yazılımı, donanımsal programlayıcı kartı (örn. USBasp), yükleme yazılımı (AVRDUDE/AVRDUDESS) ve test amaçlı devre simülasyon yazılımı gerekir. AVR ailesi için resmi geliştirme ortamı olan Microchip Studio kurulduğunda, AVR mimarisi seçilerek `GCC C Executable Project` türünde yeni proje açılır ve hedef aygıt olarak `Atmega328P` belirlenir. IDE arayüzünde proje dosyalarını yöneten Solution Explorer (Ctrl+Alt+L), öğe özelliklerini gösteren Properties, hataları satır numarasıyla veren Error List ve derleme adımlarını izleten Output (Alt+2) pencereleri yer alır. Kodlama `main.c` dosyasında `#include <avr/io.h>` ve `while (1)` sonsuz döngüsü içinde yapılır; `Build -> Build Solution` (F7) ile derlendiğinde makine dilindeki `.hex` dosyası `Debug` klasöründe üretilir.",
+      "bulletPoints": [
+        "`#include <avr/io.h>` yönergesi ATmega328P'nin DDRx, PORTx, PINx gibi donanım kaydedicilerinin tanınması için zorunludur.",
+        "`int main(void)` fonksiyonu başlangıç ayarlarını bir kez çalıştırır; `while(1)` döngüsü ise enerji kesilene kadar programı sürekli döndürür.",
+        "`//` tek satırlık, `/* ... */` çok satırlı açıklama (yorum) eklemek içindir; derleyici tarafından dikkate alınmaz.",
+        "Derleme hatasız tamamlandığında oluşan `.hex` dosyası projenin içindeki `Debug` klasörüne kaydedilir."
+      ],
+      "examTip": "Yazılıda 'Kod derlendikten sonra hangi uzantılı dosya oluşur ve hangi klasörde bulunur?' sorusunun yanıtı `.hex` dosyası ve `Debug` klasörüdür; derleme menüsü `Build` ve kısayolu `F7` tuşudur.",
+      "commonMistake": "Program kodlarını `while(1)` sonsuz döngüsünün dışına yazıp mikrodenetleyicinin işlemi yalnızca bir kez yapıp durmasına neden olmak.",
+      "codeExample": "#include <avr/io.h>      // AVR giriş/çıkış kaydedici tanımları\n\nint main(void)\n{\n    // Başlangıç (tek seferlik) ayarları buraya yazılır\n    DDRD = 0x04;         // PD2 pinini çıkış yap (0b00000100)\n\n    while (1)            // Enerji kesilene kadar dönen sonsuz döngü\n    {\n        PORTD = 0b00000100; // PD2 pinine +5V (HIGH) uygula\n    }\n}"
+    },
+    {
+      "heading": "GPIO Port Yapısı: DDRx, PORTx ve PINx Kaydedicileri",
+      "coreIdea": "ATmega328P'de pinler 8'er bitlik gruplar halinde B, C ve D olmak üzere üç adet Genel Amaçlı Giriş/Çıkış (GPIO) portu altında toplanır. Port B (PB0-PB7: 6 ve 7 kristal uçları olduğundan 6 pin kullanılabilir), Port C (PC0-PC6: 6. pin RESET ucu olduğundan 6 pin kullanılabilir) ve Port D (PD0-PD7: 8 pinin tamamı kullanılabilir) toplamda 20 adet standart GPIO pini sağlar. Bu portlar SRAM bellekte `0x23-0x2B` adreslerinde bulunan üç özel kaydedici ile kontrol edilir: `DDRx` (Data Direction Register) pinin giriş (0) mi çıkış (1) mı olacağını belirler, `PORTx` çıkış pinine +5 V (1) veya 0 V (0) gönderir, `PINx` ise giriş olarak ayarlanan pinlerdeki dış gerilim durumunu okur.",
+      "bulletPoints": [
+        "`DDRx` kaydedicilerinin tüm bitleri varsayılan olarak 0 (giriş) durumundadır; çıkış yapmak için ilgili bit 1 yapılmalıdır.",
+        "Pinlere tek tek komut verilebildiği gibi 8 bitlik paralel veri (0-255 arası) tek seferde porta yazılarak 7-segment display veya LCD sürülebilir.",
+        "Örneğin 'D portunun alt 4 pinini çıkış, üst 4 pinini giriş yap' komutu `DDRD = 0x0F;` (`0b00001111`) ile gerçekleştirilir.",
+        "Bir pinden dış dünyadaki +5 V veya 0 V sinyalini okumak için `PORTx` değil, mutlaka `PINx` kaydedicisi okunmalıdır."
+      ],
+      "examTip": "Sınavda en sık çıkan uygulama sorularından biri `DDRC = 0b00101100` kodunu hex'e çevirmek (`0x2C`) veya PD3 pinine LED yakmak için `PORTD = 0b00001000` (3. bit, sağdan 0'dan sayarak!) yazmaktır.",
+      "commonMistake": "Pin numaralarını 1'den başlayarak sayıp PD3 yerine bit 2'yi (0b00000100) değiştirmek veya giriş okumak için PORTD yazmacını kullanmak.",
+      "textDiagram": "ATmega328P GPIO KAYDEDİCİLERİ (Bit7 ... Bit0):\n  DDRx  -> 1: Çıkış (Output)   | 0: Giriş (Input - Varsayılan)\n  PORTx -> 1: +5V (HIGH) Çıkış | 0: 0V (LOW) Çıkış\n  PINx  -> 1: Dışarıdan +5V okundu | 0: Dışarıdan 0V okundu\n\nÖrnek: DDRD = 0x0F (0b00001111)\n  PD7 PD6 PD5 PD4 | PD3 PD2 PD1 PD0\n   0   0   0   0  |  1   1   1   1\n  (Üst 4 bit GİRİŞ) (Alt 4 bit ÇIKIŞ)"
+    },
+    {
+      "heading": "Gecikme İşlemleri (#define F_CPU ve util/delay.h)",
+      "coreIdea": "Mikrodenetleyiciler komutları saniyede milyonlarca kez işlediği için bir LED'in yanıp sönmesi veya trafik ışığı sıralaması gibi olayların insan gözüyle algılanabilmesi amacıyla gecikme fonksiyonlarına ihtiyaç duyulur. AVR-GCC ortamında hazır gecikme fonksiyonlarını kullanabilmek için derleyiciye mikrodenetleyicinin çalışma saat frekansını bildiren `#define F_CPU 1000000UL` (fabrika çıkışı 1 MHz için; 16 MHz kristal takılıysa `16000000UL`) satırı mutlaka en üste eklenmeli ve `#include <util/delay.h>` kütüphanesi projeye dâhil edilmelidir. Bu kütüphane milisaniye cinsinden bekleme sağlayan `_delay_ms()` ve mikrosaniye cinsinden bekleme sağlayan `_delay_us()` fonksiyonlarını sunar; her iki fonksiyon da 0 ile 65535 arası parametre alabilir.",
+      "bulletPoints": [
+        "`#define F_CPU` bildirimi `#include <util/delay.h>` satırından ÖNCE yazılmalıdır; aksi halde derleyici uyarı verir ve gecikme süresi yanlış hesaplanır.",
+        "1 saniyelik bekleme için `_delay_ms(1000);`, 100 mikrosaniyelik bekleme için `_delay_us(100);` kullanılır.",
+        "Gecikme fonksiyonları denetleyiciyi o süre boyunca boş döngüyle meşgul eder; arka planda eş zamanlı başka iş yapılacaksa Timer modülleri tercih edilir.",
+        "Trafik ışığı uygulamasında PB0-PB2 çıkış yapılarak Kırmızı (10 sn), Kırmızı+Sarı (3 sn), Yeşil (10 sn), Sarı (3 sn) döngüsü `_delay_ms()` ile kurulur."
+      ],
+      "examTip": "Yazılıda 1 saniye gecikme kodu sorulduğunda `_delay_ms(1)` değil `_delay_ms(1000)` yazmaya ve `F_CPU` ile `<util/delay.h>` başlıklarını eksiksiz belirtmeye özen göster.",
+      "commonMistake": "`#include <util/delay.h>` satırını `#define F_CPU 1000000UL` tanımlamasının üstüne koymak veya `_delay_ms(1)` yazıp 1 saniye bekleyeceğini sanmak.",
+      "codeExample": "#define F_CPU 1000000UL      // 1 MHz dahili saat frekansı bildirimi\n#include <avr/io.h>\n#include <util/delay.h>      // _delay_ms() ve _delay_us() kütüphanesi\n\nint main(void) {\n    DDRB = 0x01;             // PB0 çıkış\n    while (1) {\n        PORTB = 0x01;        // PB0 +5V (LED yak)\n        _delay_ms(1000);     // 1000 ms = 1 saniye bekle\n        PORTB = 0x00;        // PB0 0V (LED söndür)\n        _delay_ms(1000);\n    }\n}"
+    },
+    {
+      "heading": "Bitwise (Bitsel) Operatörler ve Donanım Kontrolü",
+      "coreIdea": "Gömülü C programlamada bir portun tamamını değiştirmeden yalnızca tek bir veya birkaç bitini ayarlamak, temizlemek, terslemek ya da kaydırmak için bitwise (bitsel) operatörler kullanılır. Karşılaştırma yapan mantıksal operatörlerden (`&&`, `||`, `!`) farklı olarak bitwise operatörler doğrudan sayının 0 ve 1 bitleri üzerinde işlem yapar: `&` (Bitwise AND) belirli bitleri sıfırlamak veya maskeleyip okumak için, `|` (Bitwise OR) belirli bitleri 1 yapmak için, `^` (Bitwise XOR) bit durumunu tersine çevirmek (toggle) için, `~` (Bitwise NOT) tüm bitlerin 1'e tümleyenini almak için kullanılır. `<<` (sola kaydırma) ve `>>` (sağa kaydırma) operatörleri ise bitleri belirtilen adım kadar kaydırırken boşalan tarafa 0 doldurur; Kara Şimşek yürüyen LED uygulaması bu kaydırma mantığıyla yazılır.",
+      "bulletPoints": [
+        "Bir pini diğer bitleri bozmadan HIGH yapmak için `PORTB |= (1 << PB3);`, LOW yapmak için `PORTB &= ~(1 << PB3);` kalıbı kullanılır.",
+        "Bitwise `^` (XOR) operatörü karşılıklı bitler farklıysa 1, aynıysa 0 döndürür; belirli bir LED'i her adımda yakıp söndürmek için idealdir.",
+        "Sola kaydırmada (`sayi << 3`) sağdan 0 eklenir ve soldan taşan 3 bit kaybolur; sağa kaydırmada (`sayi >> 3`) soldan 0 girer.",
+        "`~` operatörü tüm 1'leri 0, tüm 0'ları 1 yapar (örneğin 8 bitlik `0xC3 = 1100 0011` için `~0xC3 = 0011 1100 = 0x3C`)."
+      ],
+      "examTip": "Maskeleme sorularında 'yalnızca PD2'yi 1 yap' denirse `PORTD |= (1 << 2)`, 'yalnızca PD2'yi 0 yap' denirse `PORTD &= ~(1 << 2)` yaz; doğrudan `PORTD = 0x04` yazmak diğer 7 pini sıfırlar!",
+      "commonMistake": "Bit düzeyinde VE/VEYA işlemi yaparken `&` ve `|` yerine mantıksal `&&` ve `||` operatörlerini kullanmak.",
+      "codeExample": "// Kara Şimşek Uygulaması (Bit Kaydırma ile 8 LED)\n#define F_CPU 1000000UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    DDRD = 0xFF; // D portunun 8 pini de çıkış\n    while (1) {\n        for (int i = 0; i < 8; i++) { PORTD = (0x01 << i); _delay_ms(100); }\n        for (int i = 0; i < 8; i++) { PORTD = (0x80 >> i); _delay_ms(100); }\n    }\n}"
+    },
+    {
+      "heading": "Buton Kontrolü, Maskeleme ve AVR Yardımcı Makroları",
+      "coreIdea": "Mikrodenetleyiciye bağlı bir butonun basılı olup olmadığını anlamak için giriş olarak ayarlanmış portun `PINx` kaydedicisinden yalnızca ilgili bit maskelenerek okunur. Tek bir bite doğrudan `=` ile erişilemeyeceği için `PIND & (1 << PORTD0)` ifadesi kullanılır; sonuç 0 ise pinde 0 V (LOW), 0'dan farklı bir değer ise +5 V (HIGH) olduğu anlaşılır. Buton devrelerinde giriş pininin boşta kalarak parazit kapmasını önlemek için 10 kΩ pull-down direnci bağlanır ve mekanik kontak sıçramasını (debounce) bastırmak amacıyla döngü içine 100-200 ms gecikme eklenir. Ayrıca `avr/sfr_defs.h` içindeki `_BV(bit)` makrosu bit maskesi üretmeyi, `bit_is_set(PINx, bit)` ve `bit_is_clear(PINx, bit)` makroları ise pinin 1 veya 0 durumunu okumayı kolaylaştırır.",
+      "bulletPoints": [
+        "`PORTB |= _BV(3);` ifadesi `PORTB |= (1 << 3);` ile özdeştir; `PORTB &= ~_BV(3);` ise ilgili biti sıfırlar.",
+        "`bit_is_set(PINC, 2)` makrosu PC2 pininde +5 V varsa 1, yoksa 0 döndürür; `bit_is_clear(PINC, 2)` ise 0 V varsa 1 döndürür.",
+        "Butonla yürüyen ışık ve BCD sayıcı uygulamalarında her basışta sayacın kontrolsüz artmasını önlemek için `_delay_ms(200)` gecikmesi konur.",
+        "BCD sayıcıda 0-15 arası sayaç değeri 15'i geçtiğinde sıfırlanıp doğrudan `PORTB = sayac;` ile 4 veya 8 LED üzerinde ikili gösterilir."
+      ],
+      "examTip": "Sınavlarda verilen `PINB = 0b00111010` değerine göre `PINB & (1 << PORTB3)` işleminin sonucunu sorarlarsa `0b00001000` (8), yani 0'dan farklı olduğu için koşulun DOĞRU (HIGH) sayılacağını göster.",
+      "commonMistake": "Buton pini girişken `10 kΩ` pull-down direnci koymayı unutmak ve bu yüzden butona basılmadığı halde LED'in rastgele yanıp sönmesine (yüzen giriş) sebep olmak.",
+      "codeExample": "// Butonla BCD Sayıcı (PD0 Buton, PORTB LED'ler)\nDDRD = 0x00;  // Port D giriş\nDDRB = 0xFF;  // Port B çıkış\nint sayac = 0;\n\nwhile (1) {\n    _delay_ms(200);               // Ark önleme (debounce) gecikmesi\n    if (PIND & (1 << PORTD0)) {   // PD0'da +5V varsa (butona basıldıysa)\n        sayac++;\n        if (sayac > 15) sayac = 0;\n        PORTB = sayac;\n    }\n}"
+    },
+    {
+      "heading": "ISP Programlama, USBasp Bağlantısı ve AVRDUDE Kullanımı",
+      "coreIdea": "Microchip Studio'da derlenip `.hex` formatına dönüştürülen makine kodunu ATmega328P'nin FLASH belleğine yazmak için genellikle seri iletişim (bootloader üzerinden) veya ISP (In-System Programming) yöntemi kullanılır. Boş bir AVR entegresini programlarken tercih edilen ISP yönteminde USBasp gibi bir programlayıcının MOSI, MISO, SCK, RESET, VCC ve GND uçları denetleyicinin ilgili SPI/programlama pinlerine bağlanır; eğer entegre haricî kristal bekleyecek şekilde ayarlıysa breadboard üzerinde mutlaka kristal osilatör devresi de kurulmalıdır. Kod yükleme işlemi komut satırında çalışan AVRDUDE aracıyla gerçekleştirilir ve Microchip Studio içindeki `Tools -> External Tools` menüsüne tanımlanarak IDE'den çıkmadan tek tıkla yükleme yapılabilir.",
+      "bulletPoints": [
+        "USBasp programlayıcı yalnızca bellenim tabanlı bir USB sürücüsü kullanır ve AVR denetleyicileri SPI protokolü üzerinden programlar.",
+        "AVRDUDE komutunda `-c usbasp` programlayıcı tipini, `-p m328p` hedef denetleyiciyi, `-U flash:w:dosya.hex:i` ise FLASH belleğe yazma işlemini belirtir.",
+        "Microchip Studio External Tools ayarında `$(TargetDir)$(TargetName).hex:i` argümanı projenin derlenmiş hex dosyasını otomatik yakalar.",
+        "`Use Output window` kutucuğu işaretlendiğinde yükleme başarı veya hata mesajları doğrudan IDE Output penceresinde görüntülenir."
+      ],
+      "examTip": "Yazılıda AVRDUDE parametrelerinin anlamları sorulabilir: `-c` (programmer), `-p` (part/MCU: m328p), `-U` (memory operation: `flash:w:...`) parametrelerini örnek komutla birlikte bil.",
+      "commonMistake": "Haricî kristal sigortası ayarlı bir ATmega328P'yi breadboard üzerinde kristal ve 22 pF kondansatörleri bağlamadan USBasp ile programlamaya çalışıp iletişim hatası almak.",
+      "codeExample": "# AVRDUDE Komut Satırı ve Microchip Studio External Tools Argümanı\navrdude -c usbasp -p m328p -U flash:w:proje.hex:i\n\n# Microchip Studio External Tools -> Arguments alanı:\n-c usbasp -p m328p -U flash:w:$(TargetDir)$(TargetName).hex:i"
+    },
+    {
+      "heading": "AVRDUDESS Arayüzü ve Fuse (Sigorta) Mantığı: Low Byte Fuse",
+      "coreIdea": "AVRDUDE'un komut satırı parametrelerini görsel arayüze taşıyan AVRDUDESS programı, `.hex` dosyası yüklemenin yanı sıra denetleyicinin donanım davranışını belirleyen 3 baytlık (24 bit) sigorta (fuse) ayarlarını yapmaya imkân tanır. PIC denetleyicilerden farklı olarak AVR'lerde sigorta ayarları C kodu içinde değil, program yükleme yazılımı üzerinden yapılandırılır ve en kritik kural mantığın ters olmasıdır: `0 = Programmed (Aktif/Ayarlı)`, `1 = Unprogrammed (Pasif/Ayarlanmamış)`. İlk bayt olan Low Byte Fuse (varsayılan `0x62 = 0b01100010`), saat kaynağı ve başlangıç gecikmesi ayarlarını içerir: `CKDIV8` (bit 7, varsayılan 0 olduğu için saat frekansını 8'e böler), `CKOUT` (bit 6, 0 yapılırsa PORTB0'dan saat sinyali çıkarır), `SUT[1:0]` (başlatma gecikmesi) ve `CKSEL[3:0]` (osilatör seçimi).",
+      "bulletPoints": [
+        "Fabrika çıkışında Low Fuse `0x62` olduğundan dâhilî 8 MHz RC osilatör (`CKSEL=0010`) seçilidir ve `CKDIV8=0` nedeniyle işlemci 1 MHz'de çalışır.",
+        "Haricî 8-16 MHz düşük güçlü kristal osilatör kullanmak ve saat bölmesini kapatmak için Low Fuse `0xFF` (`11111111`) olarak ayarlanır.",
+        "AVRDUDESS'te yalnızca kod yazılacaksa `Set fuses` kutucuğu işaretli bırakılmamalıdır; emin olunmayan sigorta değişikliği denetleyiciyi kilitleyebilir.",
+        "Düşük güçlü haricî kristalde güvenli başlatma için `CKSEL0=1` (16K saat çevrimi) ve `SUT[1:0]=11` (+65 ms) seçilmesi önerilir."
+      ],
+      "examTip": "AVR sigorta sorularının altın kuralı: `0` aktif (programmed), `1` pasiftir (unprogrammed). Fabrika çıkışı Low Fuse'un `0x62` (1 MHz) ve haricî kristalli tam hızın `0xFF` olduğunu unutma.",
+      "commonMistake": "Sigorta ayarlarında 1 değerini 'aktif/açık' sanmak veya `CKSEL` bitlerini yanlışlıkla haricî saat (`0000`) seçip osilatörsüz kalan entegreyi kilitlemek.",
+      "textDiagram": "LOW BYTE FUSE (Varsayılan: 0x62 = 0110 0010) | (0=Aktif, 1=Pasif)\n  Bit:   7      6      5     4      3       2       1       0\n      +------+------+-----+------+-------+-------+-------+-------+\n      |CKDIV8|CKOUT |SUT1 | SUT0 |CKSEL3 |CKSEL2 |CKSEL1 |CKSEL0 |\n      +------+------+-----+------+-------+-------+-------+-------+\n  Def:   0      1      1     0      0       0       1       0\n       (8'e böl)     (14CK+65ms)  (Kalibre Edilmiş 8 MHz Dahili RC)"
+    },
+    {
+      "heading": "High Byte Fuse ve Extended Byte Fuse Ayarları",
+      "coreIdea": "ATmega328P'nin diğer iki sigorta baytı olan High Byte Fuse (varsayılan `0xD9 = 0b11011001`) ve Extended Byte Fuse (varsayılan `0xFF = 0b11111111`), bellek koruması, programlama arayüzü ve besleme gerilimi güvenliğini yönetir. High Byte içindeki `BOOTRST` (0 ise reset sonrası bootloader adresine dallanır), `BOOTSZ[1:0]` (bootloader alan boyutu, varsayılan 1024 word = 2 KB), `EESAVE` (0 ise yeni program yüklenirken EEPROM verilerinin silinmesini önler) ve `WDTON` (Watchdog'u donanımsal zorunlu kılar) ayarları bulunur. Kritik `SPIEN` (varsayılan 0: SPI programlama açık), `DWEN` (0 ise debugWIRE açılır) ve `RSTDISBL` (0 ise RESET pini normal I/O'ya çevrilir) bitlerinin yanlış değiştirilmesi ISP programlayıcı erişimini tamamen keser. Extended Byte ise alt 3 bitindeki `BODLEVEL[2:0]` ile Brown-Out Detection voltaj eşiklerini (varsayılan 111: kapalı; 1,8 V / 2,7 V / 4,3 V) belirler.",
+      "bulletPoints": [
+        "`EESAVE` biti 0 (programlanmış) yapılırsa her yeni `.hex` yüklemesinde EEPROM'daki kayıtlı veriler korunur.",
+        "`SPIEN` biti 1 yapılır ya da `RSTDISBL` / `DWEN` bitleri 0 yapılırsa denetleyici bir daha USBasp gibi seri/SPI programlayıcılarla programlanamaz (yüksek gerilimli paralel programlayıcı gerekir).",
+        "Varsayılan High Byte `0xD9` değeri, `SPIEN=0` ve `BOOTSZ1=0` dışındaki kritik bitleri güvenli konumda tutar.",
+        "Extended Byte'taki `BODLEVEL[2:0]` bitleri 100 yapıldığında 4,3 V, 101 yapıldığında 2,7 V, 110 yapıldığında ise 1,8 V altında otomatik reset devreye girer."
+      ],
+      "examTip": "Yazılı sınavda 'Program yüklerken EEPROM verileri silinmesin istiyorsak hangi bit 0 yapılır?' (`EESAVE`) ve 'Hangi bit 0 yapılırsa RESET pini I/O olur ve ISP kapanır?' (`RSTDISBL`) soruları banko çıkar.",
+      "commonMistake": "RESET pinini ekstra bir giriş/çıkış pini kazanmak için `RSTDISBL = 0` yaptıktan sonra denetleyiciye USBasp ile tekrar kod yükleyebileceğini düşünmek.",
+      "textDiagram": "ATmega328P VARSAYILAN SİGORTA ÖZETİ:\n  Low Fuse      = 0x62 (0110 0010) -> Dahili 8MHz/8 = 1 MHz\n  High Fuse     = 0xD9 (1101 1001) -> RSTDISBL=1, DWEN=1, SPIEN=0, EESAVE=1\n  Extended Fuse = 0xFF (1111 1111) -> BODLEVEL=111 (BOD Devre Dışı)\n\nHIGH BYTE KRİTİK BİTLER:\n  [RSTDISBL=0] -> Reset pini I/O olur (ISP KİLİTLENİR!)\n  [SPIEN=1]    -> Seri SPI programlama kapanır (ISP KİLİTLENİR!)\n  [EESAVE=0]   -> Flash silinirken EEPROM verileri korunur."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Komut ve verilerin ayrı bellek bloklarında saklandığı, ayrı iletişim yolları sayesinde tek saat çevriminde hem komut hem veri erişimine imkân tanıyan ve günümüz mikrodenetleyicilerinde tercih edilen mimari aşağıdakilerden hangisidir?",
+      "options": [
+        "Von Neumann - CISC mimarisi",
+        "Harvard - RISC mimarisi",
+        "Önbellekli anakart mimarisi",
+        "Yalnızca SRAM tabanlı mimari"
+      ],
+      "correctIndex": 1,
+      "explanation": "Harvard mimarisinde program belleği (FLASH/ROM) ile veri belleği (SRAM) ve yolları ayrıdır; bu yapı RISC komut setiyle birleşerek tek saat çevriminde yüksek işlem hızı sunar."
+    },
+    {
+      "question": "ATmega328P mikrodenetleyicisinin D portundaki alt 4 pini (PD0-PD3) çıkış, üst 4 pinini (PD4-PD7) ise giriş olarak yapılandırmak isteyen bir geliştirici aşağıdaki C satırlarından hangisini yazmalıdır?",
+      "options": [
+        "PORTD = 0x0F;",
+        "PIND = 0xF0;",
+        "DDRD = 0x0F;",
+        "DDRD = 0xF0;"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pin yönünü (giriş/çıkış) DDRx kaydedicisi belirler; 1 çıkış, 0 giriş anlamındadır. Alt 4 bitin 1, üst 4 bitin 0 olması 0b00001111 yani 0x0F değerini verir."
+    },
+    {
+      "question": "AVR C programlamada _delay_ms(1000); fonksiyonunun doğru süreyle çalışabilmesi için #include <util/delay.h> satırından önce mutlaka tanımlanması gereken önişlemci direktifi aşağıdakilerden hangisidir?",
+      "options": [
+        "#define SREG 0x01",
+        "#define F_CPU 1000000UL",
+        "#include <avr/eeprom.h>",
+        "#define DDRB 0xFF"
+      ],
+      "correctIndex": 1,
+      "explanation": "util/delay.h kütüphanesi gecikme döngü sayısını mikrodenetleyicinin çalışma saat frekansına göre hesaplar; bu nedenle saat frekansı F_CPU makrosuyla mutlaka delay.h eklenmeden önce tanımlanmalıdır."
+    },
+    {
+      "question": "B portundaki diğer pinlerin çıkış durumunu bozmadan yalnızca PB3 pinini HIGH (+5 V) yapmak ve PD0 pinine bağlı butonun basılı olup olmadığını okumak için kullanılacak doğru bitwise ifadeler sırasıyla hangileridir?",
+      "options": [
+        "PORTB = (1 << 3); ve PORTD & (1 << 0);",
+        "PORTB |= (1 << 3); ve PIND & (1 << 0);",
+        "PORTB &= ~(1 << 3); ve DDRD & (1 << 0);",
+        "PINB |= (1 << 3); ve PIND | (1 << 0);"
+      ],
+      "correctIndex": 1,
+      "explanation": "Diğer bitleri değiştirmeden tek biti 1 yapmak için `|=` (OR atama) operatörü, giriş pininin voltaj durumunu okumak için ise `PINx` kaydedicisi `&` (AND) maskesiyle birlikte kullanılır."
+    },
+    {
+      "question": "ATmega328P sigorta (fuse) ayarları yapılırken yeni program yüklenmesi sırasında EEPROM bellekteki verilerin silinmesini önlemek ve seri (ISP) programlamanın kilitlenmemesi için sigorta bitleri nasıl bırakılmalıdır?",
+      "options": [
+        "EESAVE = 0 (programlanmış), RSTDISBL = 1 ve SPIEN = 0",
+        "EESAVE = 1 (programlanmamış), RSTDISBL = 0 ve SPIEN = 1",
+        "CKDIV8 = 1, BOOTRST = 0 ve DWEN = 0",
+        "BODLEVEL = 000, EESAVE = 1 ve CKOUT = 0"
+      ],
+      "correctIndex": 0,
+      "explanation": "AVR sigortalarında 0 aktif (programmed), 1 pasif (unprogrammed) anlamına gelir. EEPROM'u korumak için EESAVE=0 yapılır; ISP'nin açık kalması için ise SPIEN=0 ve RESET pinini koruyan RSTDISBL=1 kalmalıdır."
+    }
+  ]
+}

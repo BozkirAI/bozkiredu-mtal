@@ -1,0 +1,253 @@
+{
+  "id": "12-bilisim-md-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mikrodenetleyici",
+  "unitNumber": 4,
+  "title": "Mikrodenetleyici ile Analog İşlemler",
+  "estimatedMinutes": 90,
+  "summaryCards": [
+    {
+      "heading": "Analog ve Sayısal İşaretler, Örnekleme (Nyquist) ve Kuantalama",
+      "coreIdea": "Doğadaki sıcaklık, ses, ışık ve basınç gibi fiziksel büyüklükler zamanla kesintisiz değişen ve belirli bir aralıkta sonsuz farklı değer alabilen analog (sürekli zamanlı) işaretlerdir. Mikrodenetleyiciler yalnızca 0 ve 1'lerden oluşan sayısal (dijital) verileri işleyebildiği için analog sinyalin üç aşamadan geçirilmesi gerekir: örnekleme, kuantalama ve sayısallaştırma. Örnekleme aşamasında sürekli sinyalden Ts periyoduyla eşit zaman aralıklarında kesitler alınarak ayrık zamanlı işaret elde edilir; ardından bu genlikler önceden tanımlı basamaklara yuvarlanarak kuantalanır ve ikilik sayı kodlarına dönüştürülür.",
+      "bulletPoints": [
+        "Örnekleme frekansı (fs), örnekleme periyodunun (Ts) çarpmaya göre tersidir: fs = 1 / Ts (birimi Hertz - Hz).",
+        "Nyquist Kriteri (Shannon Kuramı) gereği veri kaybı olmaması için örnekleme frekansı, analog işaretin frekansının iki katından büyük olmalıdır (fs > 2 * fa).",
+        "Örnekleme sıklığı arttıkça (Ts küçüldükçe) ayrık zamanlı işaretin orijinal sürekli zamanlı işareti temsil etme başarısı artar.",
+        "Sayısal işaretlerde genellikle lojik 0 toprak (0 V), lojik 1 ise +3.3 V veya +5 V DC gerilim seviyesine karşılık gelir."
+      ],
+      "examTip": "Yazılı sınavlarda 'Ts = 100 ms ise fs kaç Hz olur?' gibi birim dönüşümlü sorular ve Nyquist Kriteri (fs > 2 * fa) mutlaka çıkar; milisaniyeyi saniyeye (10^-3) çevirmeyi unutma.",
+      "commonMistake": "Örnekleme frekansı ile analog sinyal frekansını eşit seçmenin (fs = fa) sinyali kayıpsız yakalamaya yeteceğini düşünmek.",
+      "textDiagram": "ANALOG -> SAYISAL DÖNÜŞÜM ZİNCİRİ\n\n[Sürekli Zamanlı] ---> (Örnekleme: Ts, fs=1/Ts) ---> [Ayrık Zamanlı]\n                                                          |\n[Sayısal İşaret (0/1)] <--- (Sayısallaştırma) <--- (Kuantalama: Seviyeler)\n\nNyquist Şartı: fs > 2 * fa  (Örn: 100 ms periyot -> fs = 1 / 0.1 s = 10 Hz)"
+    },
+    {
+      "heading": "ADC Kavramı, Çözünürlük Hesabı ve İç Yapısı (S/H, Flash, SAR)",
+      "coreIdea": "Sensörlerden gelen analog gerilimleri mikrodenetleyicinin anlayabileceği ikilik sayılara dönüştüren birime Analog/Sayısal Çevirici (ADC) denir. Bir ADC'nin hassasiyeti n bitlik çözünürlüğüyle belirlenir: toplam 2^n farklı seviye üretilir ve çıkış kodu 0 ile (2^n - 1) arasında değişir. Çevirme sürecinde önce Örnekleme/Tutma (Sample/Hold - S/H) devresi analog gerilimi bir kondansatör üzerinde sabitler; ardından kuantalama ve kodlama bloğu bu gerilimi referans gerilimiyle (Vref) kıyaslayarak sayısal koda dönüştürür. ATmega328P mikrodenetleyicisi, harici entegre gerektirmeyen 10 bitlik (0-1023 arası, 1024 seviyeli) ve DIP kılıfta 6 kanallı (ADC0-ADC5) dahili bir ADC modülüne sahiptir.",
+      "bulletPoints": [
+        "8 bitlik ADC 0..255 (256 seviye), 10 bitlik ADC 0..1023 (1024 seviye), 12 bitlik ADC ise 0..4095 (4096 seviye) çıkış verir.",
+        "Flash ADC mimarisinde gerilim bölücü dirençler, paralel çalışan OP-AMP karşılaştırıcılar ve öncelikli kodlayıcı aynı anda karar verir.",
+        "ATmega328P ADC bloğunda çoklayıcı (MUX) ile seçilen kanal OP-AMP (+) ucuna girer, dahili 10-bit DAC çıkışı ise (-) ucuna verilerek ardışık yaklaşım tamamlanır.",
+        "ADC modülünün kararlı çalışması için VCC ve AVCC pinleri beslenmeli, AREF pinine gürültü önleyici kondansatör (100 nF) bağlanmalıdır."
+      ],
+      "examTip": "Çözünürlük ve adım değeri sorularında 'en yüksek çıkış = 2^n - 1' formülünü kullan; örneğin 0-2048 RPM aralığını 10-bit ADC (1024 seviye) ile ölçerken 1 adımın 2048 / 1024 = 2 RPM olduğunu hesapla.",
+      "commonMistake": "10 bitlik bir ADC'nin en yüksek çıkış değerini 1024 yazmak (0'dan başladığı için maksimum değer 1023'tür) veya AVCC pinini beslemeden ADC okumaya çalışmak.",
+      "textDiagram": "SAMPLE & HOLD ve ATmega328P ADC İÇ YAPISI\n\nV_in ---> [Anahtar S] ---+---> [OP-AMP (+)] ---> [ADC Lojik] ---> ADCH / ADCL\n                        === C (Tutar)                 |\n                                                 [10-bit DAC] ---> OP-AMP (-)\n\nPinler (DIP-28): PC0..PC5 (Pin 23-28: ADC0..ADC5) | AVCC (20) | AREF (21)"
+    },
+    {
+      "heading": "ATmega328P ADC Kayıtçıları (`ADMUX`, `ADCSRA`, `ADCSRB`, `DIDR0`)",
+      "coreIdea": "ATmega328P'de analog kanal seçimi, referans gerilimi belirleme ve çevrim kontrolü özel kaydediciler üzerinden yürütülür. `ADMUX` kaydedicisi referans gerilimini (`REFS[1:0]`), 10 bitlik sonucun hizalama yönünü (`ADLAR`) ve giriş kanalını (`MUX[3:0]`) seçer. `ADCSRA` kaydedicisi ise ADC modülünü açar (`ADEN`), tekil çevrimi başlatır (`ADSC`), otomatik tetiklemeyi (`ADATE` + `ADCSRB` içindeki `ADTS[2:0]`) ve kesme iznini (`ADIE`) kontrol eder, ayrıca `ADPS[2:0]` bitleriyle ADC saat frekansını 2'den 128'e kadar böler. Kullanılmayan dijital giriş tamponları ise güç tasarrufu amacıyla `DIDR0` kaydedicisinden kapatılır.",
+      "bulletPoints": [
+        "REFS[1:0]: 00 harici AREF (dahili Vref kapalı), 01 AREF kondansatörlü AVCC, 11 dahili 1.1 V referans gerilimidir.",
+        "ADLAR = 0 iken sonuç sağa yaslıdır (ADCL'de bit 0-7, ADCH'de bit 8-9); ADLAR = 1 iken sola yaslıdır ve okuma sırası her zaman önce ADCL, sonra ADCH olmalıdır.",
+        "MUX[3:0]: 0000-0101 arası ADC0-ADC5 kanallarını, 1000 dahili sıcaklık algılayıcıyı, 1110 dahili 1.1 V'u ve 1111 ise 0 V'u (GND) seçer.",
+        "İlk ADC çevrimi kurulum nedeniyle 25 ADC saat darbesi, sonraki çevrimler ise 13 ADC saat darbesi sürer; güç tüketimini azaltmak için kullanılmayan dijital girişler DIDR0 (ADC0D..ADC5D) ile kapatılır."
+      ],
+      "examTip": "Tablo doldurma sorularında bit numaralarını karıştırma: ADMUX = [REFS1 REFS0 ADLAR - MUX3 MUX2 MUX1 MUX0], ADCSRA = [ADEN ADSC ADATE ADIF ADIE ADPS2 ADPS1 ADPS0] sırasındadır.",
+      "commonMistake": "ADLAR=0 veya 1 fark etmeksizin ADCH kaydedicisini ADCL'den önce okuyup ADC veri kilitleme mekanizmasını bozmak (C'de doğrudan 'ADC' okumak en güvenlisidir).",
+      "textDiagram": "ADMUX ve ADCSRA BİT HARİTASI\n\nADMUX : [ 7:REFS1 | 6:REFS0 | 5:ADLAR | 4:- | 3:MUX3 | 2:MUX2 | 1:MUX1 | 0:MUX0 ]\nADCSRA: [ 7:ADEN  | 6:ADSC  | 5:ADATE | 4:ADIF | 3:ADIE | 2:ADPS2 | 1:ADPS1 | 0:ADPS0 ]\n\nADLAR = 0 (Sağa yaslı): ADCH = [......9 8]   ADCL = [7 6 5 4 3 2 1 0]\nADLAR = 1 (Sola yaslı): ADCH = [9 8 7 6 5 4 3 2]   ADCL = [1 0......]"
+    },
+    {
+      "heading": "ADC Çevrim Hesabı, Adımları (Polling) ve ADC Kesmesi (`ISR`)",
+      "coreIdea": "ADC çevrimi bittiğinde elde edilen 10 bitlik sayısal kod, giriş geriliminin referans gerilimine oranıyla hesaplanır: `ADC = (V_IN * 1024) / V_REF`. Kodlamada önce referans, kanal, hizalama ve ön ölçekleyici ayarlanıp `ADEN=1` ile modül açılır; ardından `ADSC=1` yapılarak çevrim başlatılır. Bekleme yöntemi olan polling'de işlemci `while(ADCSRA & (1 << ADSC));` satırında çevrim bitene kadar bloke olur ve başka iş yapamaz. Bunun yerine `ADIE=1` ve `sei()` ile ADC çevirme tamamlama kesmesi etkinleştirilirse işlemci ana döngüde diğer görevlerini yürütür, çevrim tamamlandığında donanım otomatik olarak `ISR(ADC_vect)` rutinine dallanır.",
+      "bulletPoints": [
+        "Sayısal koddan gerçek gerilim değerini bulmak için 'vvalue = (float)cvalue * V_REF / 1024.0;' dönüşümü kullanılır.",
+        "Polling yönteminde ADSC biti çevrim sürerken 1 kalır, tamamlandığında donanım tarafından 0'a çekilir.",
+        "Kesme yönteminde çevrim bitince ADIF bayrağı 1 olur, kesme vektörüne girildiğinde ADIF otomatik temizlenir; kritik hesaplar sırasında cli() ve sonunda sei() kullanılabilir.",
+        "LCD'de ondalıklı gerilim basmak için sprintf() kullanıldığında Atmel/Microchip Studio bağlayıcı (linker) ayarlarına '-lprintf_flt' ve 'vprintf' desteği eklenmelidir."
+      ],
+      "examTip": "Yazılılarda 'while(ADCSRA & (1<<ADSC));' satırının dezavantajı (işlemciyi boş yere bekletmesi) ile kesme kullanmanın avantajı ve V_IN = (ADC * V_REF) / 1024 hesabı sıkça sorulur.",
+      "commonMistake": "ADC kesmesini (ADIE=1) açıp global kesmeleri (sei()) etkinleştirmeyi unutmak ya da kesme vektöründe yeniden ADSC=1 başlatmayı atlamak.",
+      "codeExample": "#include <avr/io.h>\n#include <avr/interrupt.h>\nvolatile uint16_t adc_deger = 0;\nvolatile float gerilim = 0.0;\n\nISR(ADC_vect) {\n    adc_deger = ADC;                      // 10-bit ADC sonucunu oku\n    gerilim = (float)adc_deger * 5.0 / 1024.0;\n}\n\nint main(void) {\n    ADMUX  = (1 << REFS0);                // AVCC referans, ADC0 kanalı\n    ADCSRA = (1 << ADEN) | (1 << ADIE) | (1 << ADPS2) | (1 << ADPS1); // /64\n    sei();                                // Global kesmeleri aç\n    while (1) {\n        ADCSRA |= (1 << ADSC);            // Yeni çevrimi başlat\n        // Çevrim sürerken işlemci burada başka görevleri yürütebilir\n    }\n}"
+    },
+    {
+      "heading": "Sayısal-Analog Çeviriciler (DAC), R-2R Merdiveni ve Harici DAC0800",
+      "coreIdea": "Mikrodenetleyicinin ürettiği sayısal kodları gerçek dünyada motor sürmek, ses üretmek veya ışık şiddetini kademeli ayarlamak üzere analog akım/gerilime çeviren devrelere Sayısal/Analog Çevirici (DAC) denir. Yaygın kullanılan R-2R merdiven direnç ağı, her bite karşılık gelen anahtarlar üzerinden referans gerilimini ikinin kuvvetleriyle ağırlıklandırıp (Vref/2, Vref/4, Vref/8...) bir işlemsel yükselteç girişinde toplar. ATmega328P içinde dahili bir DAC modülü bulunmadığından analog çıkış elde etmek için iki yöntem izlenir: PORTD gibi 8 bitlik bir portu harici DAC0800 entegresine bağlamak veya Zamanlayıcı/Sayıcı (Z/S) modülleri ile PWM dalgası üretmek.",
+      "bulletPoints": [
+        "DAC0800, 8 bit paralel girişli (B1 en yüksek değerli MSB, B8 en düşük değerli LSB), akım çıkışlı (IOUT ve tümleyen çıkış) 16 pinli bir DAC entegresidir.",
+        "DAC0800 çıkış akımı referans gerilimi (VREF+), referans direnci (RREF) ve giriş baytına bağlıdır: I_OUT = (V_REF(+) / R_REF) * (B / 256) ölçeğiyle değişir.",
+        "PORTD üzerinden DAC0800'e 0'dan 255'e artan ve azalan değerler gönderilerek transistör üzerinden LED parlaklığı yumuşak biçimde artırılıp azaltılabilir.",
+        "Harici entegre maliyeti istenmediğinde mikrodenetleyicinin dahili Z/S birimleriyle PWM üreterek ortalama gerilim elde etmek en pratik DAC alternatifi olarak kullanılır."
+      ],
+      "examTip": "Sınavda 'ATmega328P içinde dahili DAC modülü var mıdır?' sorusunun yanıtının HAYIR olduğunu ve çözüm olarak ya harici DAC0800 entegresi ya da Z/S ile PWM üretimi kullanıldığını net yaz.",
+      "commonMistake": "DAC0800'ün gerilim çıkışlı olduğunu sanıp R_REF direnci bağlamamak veya paralel veri hatlarında MSB-LSB sırasını ters bağlamak.",
+      "textDiagram": "4-BİT R-2R MERDİVEN DAC ve DAC0800 BAĞLANTI MANTIĞI\n\nVref --[Bit3]-> 2R --+--[Bit2]-> 2R --+--[Bit1]-> 2R --+--[Bit0]-> 2R --+-- 2R -- GND\n                     R                R                R               |\n                                                                       v\n                                                                 [OP-AMP (-)] -> V_out\n\nATmega328P [PORTD (8-bit)] ===> [DAC0800 (B1..B8)] ---> I_OUT ---> [NPN Transistör / LED]",
+      "codeExample": "#define F_CPU 8000000UL\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {\n    uint8_t forward = 1;\n    DDRD = 0xFF; // DAC0800 8-bit paralel veri çıkışı\n    PORTD = 0x00;\n    while (1) {\n        if (forward) PORTD++; else PORTD--;\n        _delay_ms(75);\n        if (PORTD == 255) forward = 0;\n        if (PORTD == 0)   forward = 1;\n    }\n}"
+    },
+    {
+      "heading": "Zamanlayıcı/Sayıcı (Z/S) Modüllerinin Yapısı ve PWM Temelleri",
+      "coreIdea": "Gömülü yazılımda `_delay_ms()` kullanmak işlemciyi kilitlerken, Zamanlayıcı/Sayıcı (Z/S - Timer/Counter) modülleri ana program akışından bağımsız olarak donanımsal sayma, olay zamanlama ve dalga şekli üretme görevlerini yürütür. ATmega328P üzerinde Z/S0 (8-bit), Z/S1 (16-bit) ve Z/S2 (8-bit) olmak üzere üç modül bulunur. Her saat darbesinde sayıcı kaydedicisi (`TCNTn`) artar veya azalır ve sürekli olarak çıkış karşılaştırma kaydedicileriyle (`OCRnA`, `OCRnB`) kıyaslanır; eşitlik yakalandığında karşılaştırma kesmesi üretilebilir veya `OCnx` pininin durumu değiştirilerek Darbe Genişlik Modülasyonu (PWM) oluşturulur. PWM tekniği, kare dalganın lojik 1'de kaldığı sürenin toplam periyoda oranı olan görev döngüsünü (duty cycle) değiştirerek ortalama çıkış gerilimini kontrol eder.",
+      "bulletPoints": [
+        "BOTTOM sayıcının en küçük değeri (0), TOP ulaşabileceği ayarlı üst sınır, MAX ise bit genişliğine göre donanımsal tavan değeridir (8-bit: 255, 16-bit: 65535).",
+        "TCNTn değeri MAX/TOP sınırını aşıp başa döndüğünde zamanlayıcı taşma bayrağı (TOVn) 1 olur.",
+        "OCnx pinlerinden çıkış alabilmek için o pine ait DDR yön bitinin mutlaka çıkış (1) yapılması gerekir.",
+        "PWM'de %0 görev döngüsü sürekli 0V, %50 yarım ortalama gerilim, %100 ise tam besleme gerilimi anlamına gelir ve motor hızı/ışık parlaklığı kontrolünde kullanılır."
+      ],
+      "examTip": "Z/S sorularında TCNTn (anlık sayaç), OCRnx (karşılaştırma eşiği), TOP ve MAX farklarını netleştir; %25, %50, %75 duty cycle kare dalga çizimlerini bil.",
+      "commonMistake": "PWM sinyali üretmek için TCCRnx ayarlarını yapıp OCnx çıkış pininin DDR bitini girişte (0) bırakmak; bu durumda pinden hiç sinyal alınamaz.",
+      "textDiagram": "Z/S MODÜLÜ VE PWM GÖREV DÖNGÜSÜ (DUTY CYCLE)\n\n[Saat / Ön Ölçekleyici] --> [TCNTn Sayacı] ===> [Karşılaştırıcı] <=== [OCRnx]\n                                  |                   |\n                               (Taşma: TOVn)     (OCnx Pini / OCFnx Kesmesi)\n\n%25 Duty:  |‾|___|‾|___|‾|___     (Ortalama gerilim düşük)\n%50 Duty:  |‾‾|__|‾‾|__|‾‾|__     (Ortalama gerilim yarı)\n%75 Duty:  |‾‾‾|_|‾‾‾|_|‾‾‾|_     (Ortalama gerilim yüksek)"
+    },
+    {
+      "heading": "Ön Ölçekleyici (Prescaler) Kullanımı ve Zamanlama Hesapları",
+      "coreIdea": "Mikrodenetleyiciler megahertz düzeyinde çok yüksek frekanslarda çalıştığı için 8 veya 16 bitlik bir sayıcı doğrudan sistem saatine bağlanırsa mikrosaniyeler içinde taşar ve saniyelik zamanlamalar yapılamaz. Bu sorunu çözmek amacıyla sistem saat frekansını (f_I/O) belirli katsayılara bölen ön ölçekleyici (prescaler) devreleri kullanılır. Saat seçim bitleri (`CSn[2:0]`) aracılığıyla Z/S0 ve Z/S1 için 1, 8, 64, 256 veya 1024; Z/S2 için ise ayrıca 32 ve 128 bölme faktörleri seçilebilir. İstenirse `T0` veya `T1` pinlerinden harici saat darbesi (düşen veya yükselen kenar tetiklemeli) verilerek Z/S modülü dış olay sayıcısı olarak da çalıştırılabilir.",
+      "bulletPoints": [
+        "Zamanlayıcı çalışma frekansı f_CLK_Tn = f_I/O / N formülüyle, sayıcının bir adım artma süresi (periyot) ise T_CLK_Tn = 1 / f_CLK_Tn ile bulunur.",
+        "Örnek: f_I/O = 1 MHz ve N = 1024 için f_CLK_T0 = 976.56 Hz ve 1 adım süresi T = 1.024 ms olur; 250 ms elde etmek için TOP = 250 / 1.024 ≈ 244 seçilir.",
+        "CSn[2:0] = 000 seçildiğinde zamanlayıcıya saat darbesi gitmez ve sayıcı tamamen durdurulmuş olur.",
+        "Harici tetikleme modlarında (CSn[2:0] = 110 düşen kenar, 111 yükselen kenar) T0/T1 pinine uygulanan her darbe sayacı 1 artırır."
+      ],
+      "examTip": "Sınavdaki sayısal problemlerde 'f_I/O = 4 MHz iken adım periyodunun 256 us olması için prescaler N kaç olmalı?' sorusu T = N / f_I/O => N = T * f_I/O = 256 us * 4 MHz = 1024 şeklinde çözülür.",
+      "commonMistake": "Prescaler N değerini artırdıkça zamanlayıcı sayma frekansının arttığını sanmak (N büyüdükçe sayma frekansı düşer, sayma süresi uzar)." ,
+      "textDiagram": "ÖN ÖLÇEKLEYİCİ (PRESCALER) SAAT SEÇİM MİMARİSİ\n\n                   +---> /1, /8, /64, /256, /1024 ---+\nclk_I/O -----------+                                 |--> [MUX (CSn2:0)] --> clk_Tn\nHarici Pin (T0/T1) ---> [Kenar Algılama (110/111)] --+\n\nFormüller:  f_CLK_Tn = f_I/O / N      |      T_adım = N / f_I/O"
+    },
+    {
+      "heading": "Z/S0 (8-Bit) Çalışma Modları: Normal, CTC, Hızlı PWM ve Doğru Faz PWM",
+      "coreIdea": "8 bitlik Z/S0 modülü, `WGM0[2:0]` bitleriyle belirlenen dört ana çalışma modunda 0 ile 255 arasında sayar. Normal modda (`000`) sayıcı 0'dan 255'e kadar sayıp taşar (`TOV0=1`) ve sıfırlanmadan başa döner. CTC (Karşılaştırma Eşleşmesinde Sıfırlama, `010`) modunda sayıcı `OCR0A` değerine ulaştığı anda sıfırlanır ve `OC0A` pini toggle edilerek hassas kare dalga frekansları üretilir. PWM üretiminde ise iki seçenek vardır: tek yönlü sayarak yüksek frekanslı sinyal üreten Hızlı PWM (`011`/`111`) ve 0'dan TOP'a çıkıp tekrar 0'a inerek motor kontrolünde tercih edilen simetrik Doğru Faz PWM (`001`/`101`).",
+      "bulletPoints": [
+        "CTC çıkış frekansı: f_OCnx = f_CLK_IO / (2 * N * (1 + OCRnx)); toggle modu için COM0A[1:0] = 01 ayarlanır.",
+        "Hızlı PWM frekansı (TOP=255): f_OCnxPWM = f_CLK_IO / (N * 256); 1 MHz ve N=64 iken yaklaşık 61.03 Hz üretilir (%25 duty için OCR0A=63, %75 için OCR0B=191).",
+        "Evirmeyen Hızlı PWM'de (COM0x=10) TCNT0=OCR0x eşleşmesinde çıkış 0 olur, BOTTOM(0)'da 1 olur; eviren modda (COM0x=11) bunun tam tersi gerçekleşir.",
+        "Doğru Faz PWM çift yönlü saydığı için çıkış frekansı yarıya düşer: f_OCnx_PCPWM = f_CLK_IO / (N * 510), ancak darbe simetrisi yüksektir."
+      ],
+      "examTip": "Üç frekans formülünü (CTC'de 2*N*(1+OCR), Hızlı PWM'de N*256, Doğru Faz PWM'de N*510) ve %25 görev döngüsü için 256*0.25-1 = 63 hesabını sınav öncesinde mutlaka ezberle.",
+      "commonMistake": "Doğru Faz PWM modunun Hızlı PWM ile aynı frekansta çalıştığını sanmak (çift yönlü sayma nedeniyle frekans yaklaşık yarı yarıya düşer).",
+      "textDiagram": "Z/S0 ÇALIŞMA MODLARI KARŞILAŞTIRMASI\n\nNormal / Hızlı PWM (Tek Yön):   / | / | / |      (0 -> TOP, ani dönüş -> Yüksek f)\nDoğru Faz PWM (Çift Yön)    :   / \\ / \\ / \\      (0 -> TOP -> 0, simetrik dalga)\nCTC Modu (TOP = OCR0A)      :   /| /| /|         (OCR0A'da sıfırla, f ayarlanabilir)"
+    },
+    {
+      "heading": "Z/S0 Kayıtçıları (`TCCR0A/B`, `TIMSK0`, `TIFR0`) ve Kurulum Adımları",
+      "coreIdea": "Z/S0 modülünü programlamak için beş temel adım izlenir: önce `TCCR0A` ve `TCCR0B` içindeki `WGM0[2:0]` bitleriyle çalışma modu, `COM0A[1:0]` ve `COM0B[1:0]` bitleriyle çıkış pinlerinin davranışı ayarlanır; ardından `TCNT0` sıfırlanıp `OCR0A`/`OCR0B` eşik değerleri yüklenir; kesme gerekiyorsa `TIMSK0` (`OCIE0A`, `OCIE0B`, `TOIE0`) ve `sei()` açılır; son olarak `CS0[2:0]` bitleriyle prescaler seçilerek sayıcı başlatılır. `TCCR0B`'deki `FOC0A`/`FOC0B` bitleri PWM dışı modlarda yazılımla anlık eşleşme zorlamak için kullanılırken, `TIFR0` içindeki kesme bayrakları kesme rutinine girildiğinde otomatik ya da yazılımda bitlere 1 yazılarak temizlenir.",
+      "bulletPoints": [
+        "TCCR0A bitleri: [COM0A1 COM0A0 COM0B1 COM0B0 - - WGM01 WGM00].",
+        "TCCR0B bitleri: [FOC0A FOC0B - - WGM02 CS02 CS01 CS00].",
+        "TIMSK0 bitleri: bit 2 OCIE0B, bit 1 OCIE0A, bit 0 TOIE0; kesmelerin çalışması için SREG I biti (sei()) mutlaka 1 olmalıdır.",
+        "Uygulamalarda ana while(1) döngüsü boşken ya da başka işler yaparken ISR(TIMER0_COMPA_vect) fonksiyonu tam zamanlı LED yakıp söndürebilir."
+      ],
+      "examTip": "Z/S0 kodlarında kesme bayraklarını (TIFR0) yazılımla sıfırlamak için o bite 0 değil 1 yazılması gerektiğini unutma; ayrıca CS0[2:0] bitlerinin sayacı en son başlatan adım olduğuna dikkat et.",
+      "commonMistake": "TCCR0A'ya WGM02 bitini yazmaya çalışmak (WGM02 biti TCCR0A'da değil, TCCR0B kaydedicisinin 3. bitindedir).",
+      "codeExample": "// Z/S0 Hızlı PWM: OC0A (PD6) %25, OC0B (PD5) %75 duty cycle (~61 Hz @ 1MHz)\n#include <avr/io.h>\n\nint main(void) {\n    DDRD = (1 << PD6) | (1 << PD5);              // OC0A ve OC0B çıkış\n    TCCR0A = (1 << WGM01) | (1 << WGM00)         // WGM0[2:0] = 011 (Hızlı PWM)\n           | (1 << COM0A1) | (1 << COM0B1);      // Evirmeyen PWM modu (10)\n    TCCR0B = (1 << CS01) | (1 << CS00);          // Prescaler /64 -> Z/S0 başlar\n    TCNT0 = 0;\n    OCR0A = 63;                                  // %25 görev döngüsü\n    OCR0B = 191;                                 // %75 görev döngüsü\n    while (1);\n}"
+    },
+    {
+      "heading": "Z/S1 (16-Bit) Modülü, Giriş Yakalama (Input Capture) ve Kayıtçılar",
+      "coreIdea": "Daha uzun zaman aralıkları ve yüksek çözünürlük gerektiğinde 0 ile 65.535 arasında sayabilen 16 bitlik Z/S1 modülü kullanılır. `TCNT1`, `OCR1A`, `OCR1B` ve `ICR1` kaydedicilerinin her biri 16 bitliktir (H ve L bayt çiftlerinden oluşur) ve C dilinde doğrudan isimleriyle okunup yazılabilir. Z/S1'i diğer iki zamanlayıcıdan ayıran en önemli özellik Giriş Yakalama (Input Capture) birimidir: `ICP1` (PB0) pinine veya analog karşılaştırıcıya gelen harici sinyalde kenar değişimi (`ICES1`: 0 düşen, 1 yükselen kenar) algılandığında o anki `TCNT1` değeri otomatik olarak `ICR1` kaydedicisine kopyalanır, `ICF1` bayrağı 1 olur ve kronometre ya da frekans ölçümü gibi hassas süre ölçümleri gerçekleştirilir.",
+      "bulletPoints": [
+        "TCCR1B'deki ICNC1 biti 1 yapıldığında giriş yakalama gürültü engelleyicisi devreye girerek ICP1 pinindeki parazitleri filtreler.",
+        "TIMSK1 kaydedicisinde giriş yakalama kesmesi ICIE1 (bit 5), karşılaştırma kesmeleri OCIE1B/A (bit 2/1) ve taşma kesmesi TOIE1 (bit 0) bulunur.",
+        "Giriş yakalama kesmesi etkinse olay anında ISR(TIMER1_CAPT_vect) çalışır ve donanım ICF1 bayrağını temizler.",
+        "Uzun süre ölçümlerinde TCNT1 65535'i aşarsa ISR(TIMER1_OVF_vect) taşma kesmesi sayacı artırılarak toplam süre 'ICR1 + sayac * 65536' üzerinden hesaplanır."
+      ],
+      "examTip": "Sınavda 'Harici bir kare dalganın frekansını veya iki buton basışı arasındaki süreyi ölçmek için hangi birim ve pin kullanılır?' sorusunun cevabı Z/S1 Giriş Yakalama Birimi (ICP1 / ICR1) olur.",
+      "commonMistake": "16 bitlik sayacın 65.535'te taşmasını hesaba katmadan uzun kronometre ölçümlerinde yanlış süre hesaplamak.",
+      "textDiagram": "Z/S1 GİRİŞ YAKALAMA (INPUT CAPTURE) AKIŞI\n\nICP1 (PB0) ---> [Gürültü Filtresi (ICNC1)] ---> [Kenar Algılama (ICES1)]\n                                                        |\n[TCNT1 (16-bit)] ======(WR Tetiklenir)======> [ICR1 (16-bit)] + ICF1=1 -> ISR(TIMER1_CAPT_vect)",
+      "codeExample": "#include <avr/io.h>\n#include <avr/interrupt.h>\nvolatile uint16_t yakalanan = 0, tasma = 0;\n\nISR(TIMER1_CAPT_vect) {\n    yakalanan = ICR1;          // Kenar anındaki TCNT1 kopyasını oku\n    TCCR1B ^= (1 << ICES1);    // Sonraki kenar yönünü değiştir\n}\nISR(TIMER1_OVF_vect) { tasma++; }\n\nvoid ZS1_Yakalama_Kur(void) {\n    TCCR1A = 0x00;                               // Normal mod\n    TCCR1B = (1 << ICNC1) | (1 << CS12) | (1 << CS10); // Filtre + düşen kenar + /1024\n    TIMSK1 = (1 << ICIE1) | (1 << TOIE1);        // Yakalama ve taşma kesmesi\n    sei();\n}"
+    },
+    {
+      "heading": "Z/S1 PWM Modları (Hızlı, Doğru Faz, Doğru Faz ve Frekans PWM)",
+      "coreIdea": "Z/S1 modülü 4 bitlik `WGM1[3:0]` ayar bitleri sayesinde toplam 15 farklı çalışma modu (16 kombinasyon, mod 13 rezerve) sunar. Normal ve CTC modlarının yanı sıra 8-bit (`0x00FF`), 9-bit (`0x01FF`) veya 10-bit (`0x03FF`) sabit TOP değerli ya da `ICR1`/`OCR1A` ile programlanabilir TOP değerli PWM modları desteklenir. Z/S0'da bulunmayan Doğru Faz ve Frekans PWM modu (Mod 8 ve Mod 9), `OCR1x` ve `TOP` güncellemelerini sayıcı BOTTOM (`0x0000`) değerine indiğinde yaptığı için yükselen ve düşen kenarların etrafında tam simetrik dalga şekli üreterek PWM frekansının anlık değiştiği uygulamalarda büyük avantaj sağlar.",
+      "bulletPoints": [
+        "Z/S1 Hızlı PWM frekansı: f_OCnxPWM = f_CLK_IO / (N * (1 + TOP)); burada ICR1 veya OCR1A'ya yazılacak en küçük TOP değeri 0x0003'tür.",
+        "Doğru Faz PWM (güncelleme TOP'ta) ve Doğru Faz ve Frekans PWM (güncelleme BOTTOM'da) çıkış frekansı: f = f_CLK_IO / (2 * N * TOP).",
+        "10-bit Hızlı PWM (WGM1[3:0] = 0111) ile 0-1023 aralığında ince parlaklık kontrolü yapılabilir (OC1A çıkışı PB1 pinindedir).",
+        "TCCR1C kaydedicisindeki FOC1A ve FOC1B bitleri yalnızca PWM olmayan modlarda zorlamalı karşılaştırma çıkışı üretir ve kesme tetiklemez."
+      ],
+      "examTip": "Doğru Faz PWM ile Doğru Faz ve Frekans PWM arasındaki temel farkın 'OCR1x/TOP güncelleme anı' (biri TOP'ta, diğeri BOTTOM'da güncellenir) olduğunu yazılılarda mutlaka vurgula.",
+      "commonMistake": "WGM13 ve WGM12 bitlerini TCCR1A içinde aramak (WGM11-10 TCCR1A'da, WGM13-12 ise TCCR1B'de yer alır).",
+      "codeExample": "// Z/S1 10-bit Hızlı PWM ile OC1A (PB1) üzerinden lamba parlaklık kontrolü\n#include <avr/io.h>\n#include <avr/interrupt.h>\n\nISR(TIMER1_COMPA_vect) {\n    if (!(PINB & (1 << PINB0)) && (OCR1A > 5))    OCR1A -= 5; // Azalt\n    if (!(PINB & (1 << PINB2)) && (OCR1A < 1018)) OCR1A += 5; // Artır\n}\n\nint main(void) {\n    PORTB = (1 << PB0) | (1 << PB2);             // Buton pull-up\n    DDRB  = (1 << PB1);                          // OC1A (PB1) çıkış\n    TCCR1A = (1 << COM1A1) | (1 << WGM11) | (1 << WGM10);\n    TCCR1B = (1 << WGM12) | (1 << CS11);         // Mod 7 (10-bit Fast PWM), /8\n    OCR1A = 512;                                 // Başlangıç %50 duty\n    TIMSK1 = (1 << OCIE1A); sei();\n    while (1);\n}"
+    },
+    {
+      "heading": "Z/S2 (8-Bit) Modülü, Asenkron Çalışma (`ASSR`) ve Motor Hız Kontrolü",
+      "coreIdea": "Z/S2 modülü, 8 bitlik sayma yapısı (`TCNT2`, `OCR2A/B`), Normal/CTC/Hızlı PWM/Doğru Faz PWM modları ve `TIMSK2`/`TIFR2` kesme yönetimi bakımından Z/S0 ile büyük benzerlik taşır. Ancak Z/S2'yi özel kılan iki önemli fark vardır: `CS2[2:0]` saat seçicisinde 32 ve 128 ön ölçekleme kademelerini de sunması ve Asenkron Durum Kaydedicisi (`ASSR`) içindeki `AS2` biti 1 yapıldığında sistem saatinden bağımsız olarak `TOSC1`/`TOSC2` pinlerine bağlanan harici bir kristalle (örneğin 32.768 kHz gerçek zamanlı saat uygulaması) asenkron çalışabilmesidir. PWM çıkışları `OC2A` (PB3) ve `OC2B` (PD3) üzerinden alınarak transistörlü motor sürücü katına uygulanıp DC motor devir sayısı hassas biçimde ayarlanabilir.",
+      "bulletPoints": [
+        "Z/S2 ön ölçekleme seçenekleri (clk_T2S): /1, /8, /32, /64, /128, /256 ve /1024; Z/S0'dan farklı olarak harici T0/T1 pini değil asenkron TOSC1/TOSC2 saat girişi bulunur.",
+        "AS2 = 1 seçilip TOSC1-TOSC2 kullanıldığında bu pinlerle paylaşılan PORTB6/7 pinleri genel I/O olarak devre dışı kalır.",
+        "DC motor kontrolünde OC2A çıkışı doğrudan motora değil, 2N2222 gibi bir NPN transistörün bazına dirençle bağlanır ve motora paralel 1N4007 koruma diyotu takılır.",
+        "OCR2A değeri 0 ile 255 arasında butonlarla artırılıp azaltılarak motorun dönüş hızı kademesiz şekilde değiştirilebilir."
+      ],
+      "examTip": "Z/S0 ile Z/S2 farkı sorulursa Z/S2'deki '/32 ve /128' ek prescaler değerlerini ve `ASSR` kaydedicisi (AS2 biti) ile asenkron çalışma özelliğini mutlaka yaz.",
+      "commonMistake": "Z/S2'de prescaler bit tablosunu Z/S0 ile birebir aynı sanmak (örneğin Z/S2'de CS2[2:0]=011 değeri /64 değil, /32 bölme faktörüne karşılık gelir).",
+      "codeExample": "// Z/S2 Hızlı PWM (OC2A = PB3) ile DC motor hız kontrolü (clk_T2S / 32)\n#include <avr/io.h>\n#include <avr/interrupt.h>\n\nISR(TIMER2_COMPA_vect) {\n    if (!(PINB & (1 << PINB0)) && (OCR2A > 0))   OCR2A--; // Yavaşlat\n    if (!(PINB & (1 << PINB2)) && (OCR2A < 255)) OCR2A++; // Hızlandır\n}\n\nint main(void) {\n    PORTB = (1 << PB0) | (1 << PB2);             // Pull-up butonlar\n    DDRB  = (1 << PB3);                          // OC2A çıkış\n    TCCR2A = (1 << COM2A1) | (1 << WGM21) | (1 << WGM20); // Hızlı PWM, evirmeyen\n    TCCR2B = (1 << CS21) | (1 << CS20);          // CS2[2:0]=011 -> /32 prescaler\n    OCR2A = 128; TIMSK2 = (1 << OCIE2A); sei();\n    while (1);\n}"
+    },
+    {
+      "heading": "Mikrodenetleyici Dâhilî Sıcaklık Algılayıcısı ve Kalibrasyon",
+      "coreIdea": "ATmega328P mikrodenetleyicisi, herhangi bir harici sensör bağlamadan çip içi ısınmayı izleyebilmek amacıyla ADC modülü içine yerleştirilmiş dahili bir sıcaklık algılayıcısına sahiptir. Bu algılayıcı 1 mV/°C duyarlılığa ve ±10 °C doğruluğa sahip olduğundan hassas ortam termometresi yerine daha çok devrelerde aşırı ısınma tespiti ve koruma amaçlı kullanılır. Dahili sensörü okuyabilmek için `ADMUX` kaydedicisinde mutlaka iki özel ayar yapılmalıdır: `MUX[3:0] = 1000` seçilerek ADC8 kanalı aktif edilmeli ve `REFS[1:0] = 11` yapılarak dahili 1.1 V referans gerilimi seçilmelidir. Üretim toleransları her çipte farklı ofset ve eğim oluşturduğundan referans bir termometre ile yazılımsal kalibrasyon yapılması şarttır.",
+      "bulletPoints": [
+        "Dahili sıcaklık sensöründen okunan ADC değeri sıcaklıkla doğrusal bir ilişkiye sahiptir ancak ±10 °C tolerans nedeniyle tekil çipe göre kalibre edilmelidir.",
+        "Zorunlu ADMUX ayarı: REFS1=1, REFS0=1 (1.1 V dahili referans) ve MUX3=1, MUX[2:0]=000 (ADC8 kanalı).",
+        "Uygulama devresinde kalibrasyon formülü olarak örneğin 'tempC = (cvalue - 347) / 0.7;' kullanılır ve bilinen ortam sıcaklığına göre eğim/ofset katsayısı güncellenir.",
+        "ADPS[2:0] = 110 (/64) gibi uygun bir ön ölçekleme seçilerek ADC örnekleme saatinin kararlı aralıkta kalması sağlanır."
+      ],
+      "examTip": "Sınavlarda dahili sıcaklık sensörü için hangi ADC kanalının (ADC8 -> MUX[3:0]=1000) ve hangi referans geriliminin (dahili 1.1 V -> REFS[1:0]=11) seçilmesi gerektiği kesin soru adayıdır.",
+      "commonMistake": "Dahili sıcaklık algılayıcısını okurken referans gerilimini 5V AVCC (REFS=01) olarak bırakmak; sensör mV düzeyinde çıkış verdiği için 1.1V referans seçilmelidir.",
+      "codeExample": "ADMUX  = (1 << REFS1) | (1 << REFS0) | (1 << MUX3); // 1.1V ref + ADC8 (1000)\nADCSRA = (1 << ADEN) | (1 << ADPS2) | (1 << ADPS1); // ADC etkin, /64 prescaler\n\nADCSRA |= (1 << ADSC);\nwhile (ADCSRA & (1 << ADSC));\nuint16_t cvalue = ADC;\nfloat tempC = (cvalue - 347) / 0.7; // Çip kalibrasyon katsayılarıyla °C hesabı"
+    },
+    {
+      "heading": "Haricî Sıcaklık Algılayıcıları ve LM35 Uygulaması",
+      "coreIdea": "Endüstriyel süreçlerde ve günlük elektronik cihazlarda sıcaklık ölçüm aralığı, hassasiyet ve doğrusallık ihtiyacına göre dört farklı harici sıcaklık algılayıcı türü kullanılır: Isıl Çift (Termokupl), Termistör (NTC/PTC), Direnç Sıcaklık Detektörü (RTD / PT100) ve Yarı İletken Algılayıcılar. Mikrodenetleyici projelerinde doğrusal gerilim çıkışı ve yüksek hassasiyeti nedeniyle en çok LM35 yarı iletken sensörü tercih edilir. LM35, -55 °C ile +150 °C arasında ±0.5 °C doğrulukla çalışır ve her 1 °C sıcaklık artışında çıkış gerilimini doğrusal olarak 10 mV artırır; +5V beslemeyle çalıştırıldığında çıkışı doğrudan ATmega328P'nin ADC0 pinine bağlanıp okunabilir.",
+      "bulletPoints": [
+        "Isıl Çift (Termokupl): İki farklı metalin birleşiminden oluşur; -200 °C ile +2000 °C arasındaki çok yüksek endüstriyel sıcaklıklarda mV düzeyinde gerilim üretir.",
+        "Termistör: Yarı iletken yapılıdır ve eğrisi doğrusal değildir; NTC'de sıcaklık arttıkça direnç azalır, PTC'de ise artar (genellikle akım sınırlama ve basit algılamada kullanılır).",
+        "RTD (PT100): Sargılı iletken yapıdadır, PTC karakteristiği gösterir, doğrusaldır ve -200 ile +600 °C arasında hassas ölçüm yapar (2, 3 veya 4 telli çeşitleri vardır).",
+        "LM35 + 5V AVCC referansında her ADC adımı 5000 mV / 1024 ≈ 4.88 mV olduğundan sıcaklık 'tempC = ADC * 0.4875;' (veya 0.48828) formülüyle °C'ye çevrilir."
+      ],
+      "examTip": "Senaryo sorularında '25-300 °C arası doğrusal ve hassas ölçüm için hangisi seçilir?' dendiğinde RTD (PT100), '2000 °C fırın için' dendiğinde Termokupl, 'doğrusal 10 mV/°C elektronik devre için' dendiğinde LM35 yanıtını ver.",
+      "commonMistake": "LM35'in çıkışını doğrudan ADC değeri olarak yazdırmak veya 200 °C üzeri endüstriyel ölçüm için LM35 seçmek.",
+      "textDiagram": "HARİCİ SICAKLIK ALGILAYICI TÜRLERİ\n\n+----------------+------------------+------------+-----------------------------+\n| Algılayıcı     | Ölçüm Aralığı    | Doğrusallık| Temel Özellik               |\n+----------------+------------------+------------+-----------------------------+\n| Termokupl      | -200 .. +2000 °C | Düşük/Orta | İki farklı metal, mV farkı  |\n| Termistör      | Dar aralık       | Doğrusal X | NTC: T↑ R↓  |  PTC: T↑ R↑   |\n| RTD (PT100)    | -200 .. +600 °C  | Doğrusal   | 2/3/4 telli, yüksek maliyet |\n| LM35 (Yarıil.) | -55  .. +150 °C  | Doğrusal   | 10 mV/°C, ±0.5 °C doğruluk  |\n+----------------+------------------+------------+-----------------------------+",
+      "codeExample": "// LM35 (10 mV/°C) ile ADC0 üzerinden sıcaklık okuma (Vref = 5V AVCC)\nADMUX  = (1 << REFS0);                              // AVCC referans, ADC0\nADCSRA = (1 << ADEN);                               // ADC etkin\n\nADCSRA |= (1 << ADSC);\nwhile (ADCSRA & (1 << ADSC));\nuint16_t cvalue = ADC;\nfloat tempC = cvalue * 0.4875;                      // (ADC * 5.0 / 1024.0) * 100"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir otomasyon sisteminde harici sıcaklık sensöründen her 50 ms'de bir örnek alınmaktadır. Bu sistemin örnekleme frekansı (fs) kaç Hz'dir?",
+      "options": [
+        "5 Hz",
+        "20 Hz",
+        "50 Hz",
+        "200 Hz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Örnekleme frekansı fs = 1 / Ts formülüyle hesaplanır. Ts = 50 ms = 0.05 s olduğundan fs = 1 / 0.05 = 20 Hz bulunur."
+    },
+    {
+      "question": "ATmega328P'nin dahili sıcaklık algılayıcısını kullanmak isteyen bir öğrencinin ADMUX kaydedicisinde yapması gereken referans gerilimi (REFS[1:0]) ve giriş kanalı (MUX[3:0]) ayarları hangisidir?",
+      "options": [
+        "REFS[1:0] = 01 (AVCC), MUX[3:0] = 0000 (ADC0)",
+        "REFS[1:0] = 11 (Dahili 1.1 V), MUX[3:0] = 1000 (ADC8)",
+        "REFS[1:0] = 00 (AREF), MUX[3:0] = 1110 (1.1 V)",
+        "REFS[1:0] = 11 (Dahili 1.1 V), MUX[3:0] = 0101 (ADC5)"
+      ],
+      "correctIndex": 1,
+      "explanation": "ATmega328P'de dahili sıcaklık algılayıcısı ADC8 kanalına (MUX[3:0] = 1000) bağlıdır ve üretilen milivolt düzeyindeki gerilimin doğru ölçülebilmesi için dahili 1.1 V referansının (REFS[1:0] = 11) seçilmesi zorunludur."
+    },
+    {
+      "question": "Zamanlayıcı/Sayıcı (Z/S) modülünde sayıcı değeri (TCNTn) ileri doğru sayarken OCRnx karşılaştırma değerine eşit olduğu anda sayacın sıfırlanmasını sağlayan çalışma modu hangisidir?",
+      "options": [
+        "Normal Mod",
+        "CTC Modu",
+        "Doğru Faz PWM Modu",
+        "Giriş Yakalama Modu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Karşılaştırma Eşleşmesinde Z/S'yi Sıfırlama (CTC) modunda TCNTn değeri OCRnx (TOP) değerine ulaştığı anda sayıcı sıfırlanır ve yeniden baştan sayar."
+    },
+    {
+      "question": "f_CLK_IO = 4 MHz çalışma saatine sahip bir sistemde 8 bitlik Z/S0 modülü Doğru Faz PWM modunda ve ön ölçekleyici N = 8 seçilerek çalıştırılıyor. PWM çıkış frekansı yaklaşık kaç Hz olur?",
+      "options": [
+        "980.39 Hz",
+        "1953.12 Hz",
+        "3906.25 Hz",
+        "7812.50 Hz"
+      ],
+      "correctIndex": 0,
+      "explanation": "Doğru Faz PWM modunda çıkış frekansı f = f_CLK_IO / (N * 510) formülüyle hesaplanır: 4.000.000 / (8 * 510) = 4.000.000 / 4080 ≈ 980.39 Hz bulunur."
+    },
+    {
+      "question": "Bir endüstriyel süreç kontrolünde 25 °C ile 300 °C arasındaki sıcaklığı yüksek doğrusallık ve hassasiyetle ölçmek için aşağıdaki harici sıcaklık algılayıcılarından hangisinin seçilmesi en uygundur?",
+      "options": [
+        "LM35 yarı iletken algılayıcı",
+        "NTC termistör",
+        "RTD (PT100)",
+        "Dahili mikrodenetleyici algılayıcısı"
+      ],
+      "correctIndex": 2,
+      "explanation": "LM35 en fazla +150 °C'ye kadar çalışır ve termistörler doğrusal değildir. RTD (PT100) ise -200 °C ile +600 °C arasında doğrusal ve yüksek hassasiyetli ölçüm yaptığı için 25-300 °C aralığında en uygun seçimdir."
+    }
+  ]
+}

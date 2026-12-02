@@ -1,0 +1,134 @@
+{
+  "id": "9-bilisim-btu-u1",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilgisayarlı Tasarım Uygulamaları",
+  "unitNumber": 1,
+  "title": "Temel Teknik Resim Uygulamaları",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Teknik Resim Araç Gereçleri, Kâğıt Ölçüleri ve Antet",
+      "coreIdea": "Teknik resim, bir ürün fikrini üretim aşamasına geçmeden önce herkesin aynı şekilde anlayabileceği evrensel bir mühendislik diline dönüştürür. Çizimlerin hassas ve temiz olabilmesi için çizim masası, T cetveli, gönye (30°/45°/60°/90°), pergel, açı ölçer, şablonlar ve farklı sertlikte çizim kalemleri kullanılır. Uluslararası ISO A serisi kâğıt boyutları ise en büyük boy olan A0'ın uzun kenarından ikiye bölünmesiyle aynı en-boy oranını koruyarak A1, A2, A3, A4 ve A5 ölçülerine iner.",
+      "bulletPoints": [
+        "H serisi sert uçlar ince ve yardımcı çizgilerde, HB orta sertlikteki uçlar norm yazı ve kesik çizgilerde, B serisi yumuşak uçlar belirgin ana çizgilerde tercih edilir.",
+        "Eskiz kâğıdı taslak için, bristol/resim kâğıdı asıl çizim için, yarı saydam aydınger kâğıdı kopyalama için, ozalit kâğıdı ise çoğaltma için kullanılır.",
+        "ISO A serisi ölçüler: A0 (841x1189 mm), A1 (594x841 mm), A2 (420x594 mm), A3 (297x420 mm), A4 (210x297 mm), A5 (148x210 mm).",
+        "Kâğıt çerçevesi dosyalama için sol kenardan 2 cm (20 mm), diğer üç kenardan 0,7 cm (7 mm) içeriden çizilir; sağ alt köşeye antet (yazı alanı) yerleştirilir."
+      ],
+      "examTip": "Yazılılarda A4 kâğıdın ölçüsü (210x297 mm), sol kenar çerçeve boşluğu (2 cm / 20 mm) ve kalem sertlik sırası (H ince yardımcı -> HB yazı -> B kalın ana çizgi) sıkça sorulur.",
+      "commonMistake": "A3 veya A4 kâğıt çerçevesinde dört kenardan eşit boşluk bırakmak; dosya delme payı nedeniyle sol kenar mutlaka 2 cm, diğer kenarlar 0,7 cm olmalıdır.",
+      "textDiagram": "ISO A SERİSİ BÖLÜNME VE A4 ÇERÇEVE + ANTET DÜZENİ\n\n+-------------------+-------------------+      +-------------------+\n|                   |        A2         |      |<-2cm->   0,7cm    |\n|        A1         +---------+---------+      |  +-------------+  |\n|                   |   A3    | A4 | A5 |      |  | ÇİZİM ALANI |  |\n|                   |         |    +----+      |  |      +------+  |\n+-------------------+---------+---------+      |  |      |ANTET |  |\n           (A0 = 841 x 1189 mm)                +--+------+------+--+"
+    },
+    {
+      "heading": "Standart Çizgi Çeşitleri (TS EN ISO 128-2) ve Norm Yazı",
+      "coreIdea": "Teknik çizimde her çizgi tipi belirli bir fiziksel bilgiyi temsil eder; çizgi kalınlıklarının ve desenlerinin karıştırılması üretim hatalarına yol açar. TS EN ISO 128-2 standardı görünen kenarları, görünmeyen iç detayları, eksenleri ve ölçü çizgilerini net biçimde ayırır. Çizim üzerindeki açıklamaların herkes tarafından aynı netlikte okunması içinse TS EN ISO 3098 standardına uygun dik veya yaklaşık 75° sağa eğik norm yazı yazılır.",
+      "bulletPoints": [
+        "Sürekli kalın çizgi parçanın doğrudan görünen dış kenarlarını; sürekli ince çizgi ise ölçü çizgisi, taşıma çizgisi ve kesit taramasını gösterir.",
+        "İnce kesik çizgi (- - -) bakış yönünde önde başka bir yüzey tarafından gizlenen görünmeyen kenarları ve iç delikleri ifade eder.",
+        "Noktalı kesik ince çizgi (- · - ·) daire ve silindirlerin simetri eksenlerini, serbest el ince çizgisi kırık/kısaltılmış sınırları belirtir.",
+        "Dik norm yazı özellikle bilgisayarlı tasarım ekranlarında, 75° sağa eğik norm yazı ise makine ve kalıpçılık gibi alanlarda kılavuz çizgilerle kullanılır."
+      ],
+      "examTip": "Görünüş çıkarma sorularında parçanın arkasında kalan delik veya kanal kenarlarını sürekli kalın değil mutlaka ince kesik çizgi (- - -) ile göstermeyi unutma.",
+      "commonMistake": "Daire ve delik eksenlerini düz ince çizgiyle çizmek ya da görünmeyen kenarları sürekli kalın çizgiyle birleştirip parçanın dış sınırıymış gibi göstermek.",
+      "textDiagram": "TS EN ISO 128-2 TEMEL ÇİZGİ TÜRLERİ\n───────────────  Sürekli Kalın        : Görünen kenarlar ve dış hatlar\n───────────────  Sürekli İnce         : Ölçü, sınır, yardımcı ve tarama çizgileri\n- - - - - - - -  İnce Kesik           : Görünmeyen kenarlar ve iç detaylar\n- · - · - · - ·  Noktalı Kesik İnce   : Daire, yay ve simetri eksenleri\n~ ~ ~ ~ ~ ~ ~ ~  Serbest El (İnce)    : Kırık (kısaltılmış) görünüş sınırları\n- ·· - ·· - ··   İki Noktalı Kesik    : Hareketli parça konumu, ağırlık merkezi"
+    },
+    {
+      "heading": "Temel Geometrik Çizimler: Doğru ve Çokgen İnşası",
+      "coreIdea": "Karmaşık makine veya elektronik muhafaza çizimlerinin tamamı nokta, doğru parçası, yay, teğet, kiriş ve çokgenlerin kurallı birleşiminden oluşur. Atölyede T cetveli, gönye ve pergel kullanılarak bir doğruya dikme çıkma, uç noktadan dik açı kurma, doğruyu eşit parçalara bölme ve paralel doğru çizme işlemleri ölçü almadan saf geometrik yöntemlerle hatasız yapılır. Benzer şekilde birbirine dik eksenler ve sabit pergel açıklığıyla çember içerisine düzgün üçgen, dörtgen, beşgen ve altıgen inşa edilir.",
+      "bulletPoints": [
+        "Teğet çembere yalnızca tek noktada dokunan doğrudur; kiriş ise çember üzerindeki iki farklı noktayı birleştiren doğru parçasıdır.",
+        "Doğru parçasını N eşit parçaya bölmek için uçtan dar açılı yardımcı doğru çizilir, pergel sabitlenerek N eşit yay işaretlenir ve son noktadan paralel kaydırma yapılır.",
+        "Daire içine eşkenar üçgen veya altıgen çizerken eksenlerin çemberi kestiği noktalardan yarıçap açıklığını hiç bozmadan yaylar atılır.",
+        "Beşgen, dörtgen ve dikme çizimlerinde pergel açıklığının işlem ortasında kayması simetriyi ve kenar eşitliğini tamamen bozar."
+      ],
+      "examTip": "Uygulama sınavında doğruyu 5 eşit parçaya bölerken yardımcı doğru üzerindeki eşit aralıkları cetvelle değil, pergel açıklığını sabit tutarak işaretlemen beklenir.",
+      "commonMistake": "Yay kesimleriyle çokgen köşelerini bulurken pergelin vidası gevşediği için açıklığı farkında olmadan değiştirmek ve düzgün olmayan kenarlar elde etmek.",
+      "textDiagram": "DOĞRUYU EŞİT PARÇAYA BÖLME (PARALEL KAYDIRMA)\n\nA ----------------------- B   (Bölünecek doğru)\n \\   /   /   /   /   /\n  \\ /   /   /   /   /\n   1---2---3---4---5(C)       (Dar açılı yardımcı doğru üzerinde 5 eşit pergel aralığı)\n\n(C noktası B'ye birleştirilir; diğer işaretlerden gönye kaydırılarak paralel çizilir)"
+    },
+    {
+      "heading": "İzdüşüm Düzlemleri ve Üç Görünüş Çıkarma",
+      "coreIdea": "İzdüşüm, üç boyutlu bir nesnenin belirli bir bakış yönünden iki boyutlu düzleme kurallı biçimde aktarılmasıdır. Teknik resim ve CAD uygulamalarında boyutların gerçek oranını koruyan paralel izdüşüm kullanılır; perspektif (merkezî) izdüşüm ise derinlik vererek görselleştirme sağlar. Bir parçanın alın (ön), yatay (üst) ve profil (yan) düzlemlerindeki üç görünüşü, epür düzlemi üzerinde birbirine dik taşıma çizgileriyle hizalanarak yüksekliği, genişliği ve derinliği eksiksiz anlatır.",
+      "bulletPoints": [
+        "Noktanın uzaydaki konumu üç büyüklükle belirlenir: Aralık (profile uzaklık), Kot (yataya/zemine yükseklik) ve Uzaklık (alına/ön düzleme uzaklık).",
+        "Ön görünüş alın düzlemine, üst görünüş yatay düzleme, yan görünüş ise profil düzlemine çizilir; en karakteristik yüzey ön görünüş seçilir.",
+        "Görünüşler hizalı olmalıdır: Ön görünüşten aşağı inen düşey taşıma çizgileri üst görünüşle, yatay taşıma çizgileri yan görünüşle aynı hizada buluşur.",
+        "Yan görünüşteki derinlik ölçüleri orijin merkezli 90° yay (veya 45° gönye) taşıma çizgileriyle üst görünüşe hatasız aktarılır."
+      ],
+      "examTip": "Yazılılarda üç görünüş çıkarırken ön görünüşün tam altında üst görünüşün, sağında ise sol yan görünüşün yer aldığını ve aynı köşelerin taşıma çizgileriyle hizalanması gerektiğini unutma.",
+      "commonMistake": "Üç görünüşü kağıda birbirinden bağımsız rastgele yerleştirmek veya yan görünüş ile üst görünüş arasındaki derinlik ölçüsünü farklı çizmek.",
+      "textDiagram": "EPÜR DÜZLEMİ VE ÜÇ GÖRÜNÜŞ YERLEŞİMİ\n\n         ALIN (ÖN GÖRÜNÜŞ)       |      PROFİL (YAN GÖRÜNÜŞ)\n      [ Yükseklik x Genişlik ]   |    [ Yükseklik x Derinlik ]\n  -------------------------------+-------------------------------\n       YATAY (ÜST GÖRÜNÜŞ)       |   Orijinden 90° Yay / 45° Hat\n      [ Genişlik x Derinlik ]    |   (Derinlik Ölçüsü Taşıma)"
+    },
+    {
+      "heading": "Ölçülendirme Kuralları ve Ölçek Türleri",
+      "coreIdea": "Şekli doğru çizilmiş bir parçanın üretilebilmesi için gerçek boyutlarının standart kurallara göre üzerine yazılması gerekir. Ölçülendirme; parçaya değmeyen ölçü sınır çizgileri, uçlarında ok bulunan ince sürekli ölçü çizgileri ve parçanın gerçek ölçüsünü belirten ölçü rakamlarından oluşur. Büyük parçaları kâğıda sığdırmak veya çok küçük elektronik bileşenleri net göstermek için ölçek kullanılsa bile ölçü rakamı olarak daima parçanın gerçek boyutu yazılır.",
+      "bulletPoints": [
+        "Gerçek ölçek (1:1) çizimle gerçek boyutun eşit olduğu durumdur; 1200 mm'lik bir gövde A4 kâğıda sığmadığında küçültme ölçeği (1:2, 1:5, 1:10) seçilir.",
+        "Küçük elektronik veya mekanik detayları okunur kılmak için büyütme ölçeği (2:1, 5:1, 10:1) uygulanır.",
+        "Ölçü sınır çizgileri parçanın kenarına temas etmeden başlar ve ölçü çizgisini birkaç milimetre geçer; ölçü çizgileri görünüşü kesmeyecek şekilde dışarı taşınır.",
+        "Eksik, çakışan veya yanlış ölçekli ölçülendirme atölyede hatalı kesime, montaj uyumsuzluğuna ve malzeme israfına yol açar."
+      ],
+      "examTip": "Yazılıların klasik tuzak sorusu: '1:5 küçültme ölçeğiyle çizilen 100 mm'lik kenarın üzerine ölçü rakamı olarak 20 mi yazılır, 100 mü?' Doğru cevap: Daima gerçek ölçü olan 100 yazılır!",
+      "commonMistake": "Küçültme veya büyütme ölçeği kullanıldığında ölçü çizgisinin üzerine parçanın gerçek ölçüsü yerine cetvelle kağıtta çizilen uzunluğu yazmak.",
+      "codeExample": "# Ölçek Hesaplama Mantığı: Ölçek = Çizim Ölçüsü / Gerçek Ölçü\n# Örnek 1 (Küçültme 1:5): Gerçek parça = 500 mm -> Kâğıtta 500 / 5 = 100 mm çizilir.\n#                          Üzerine yazılacak ölçü rakamı yine 500 olmalıdır!\n# Örnek 2 (Büyütme 5:1):   Gerçek parça = 8 mm   -> Kâğıtta 8 * 5 = 40 mm çizilir.\n#                          Üzerine yazılacak ölçü rakamı yine 8 olmalıdır!",
+      "textDiagram": "ÖLÇÜLENDİRME ELEMANLARI\n\n   |<-------- 80 -------->|  <-- Ölçü Rakamı (Gerçek boyut) + İnce Ölçü Çizgisi + Oklar\n   |                      |  <-- Ölçü Sınır Çizgisi (Parçaya değmez!)\n\n   +======================+  <-- Sürekli Kalın Parça Kenarı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci teknik resim dersinde bir parçanın dıştan bakıldığında arkasında kalan kare deliğinin kenarlarını çizmek istemektedir. TS EN ISO 128-2 standardına göre hangi çizgi türünü kullanmalıdır?",
+      "options": [
+        "Sürekli kalın çizgi",
+        "İnce kesik çizgi",
+        "Noktalı kesik ince çizgi",
+        "Serbest el çizgisi"
+      ],
+      "correctIndex": 1,
+      "explanation": "TS EN ISO 128-2 standardına göre parçanın doğrudan görülmeyen iç detayları ve arka kenarları ince kesik çizgi (- - -) ile gösterilir."
+    },
+    {
+      "question": "Gerçek uzunluğu 1200 mm olan bir metal kasa profilini A4 (210x297 mm) teknik resim kâğıdına sığdırmak isteyen bir öğrenci hangi ölçek türünü tercih etmelidir?",
+      "options": [
+        "Büyütme ölçeği (örneğin 5:1)",
+        "Gerçek ölçek (1:1)",
+        "Küçültme ölçeği (örneğin 1:10)",
+        "Serbest el ölçeği"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kâğıda sığmayan büyük parçalar küçültme ölçeği (1:n) ile oranlanarak küçültülür; 1:10 ölçeğinde 1200 mm'lik parça kâğıda 120 mm olarak rahatça çizilir."
+    },
+    {
+      "question": "1:2 küçültme ölçeği ile teknik resmi çizilen bir parçanın gerçek uzunluğu 160 mm ise kâğıda çizilen uzunluk ve ölçü çizgisinin üzerine yazılacak ölçü rakamı sırasıyla kaç olmalıdır?",
+      "options": [
+        "Çizim: 80 mm | Ölçü Rakamı: 80",
+        "Çizim: 80 mm | Ölçü Rakamı: 160",
+        "Çizim: 320 mm | Ölçü Rakamı: 160",
+        "Çizim: 160 mm | Ölçü Rakamı: 80"
+      ],
+      "correctIndex": 1,
+      "explanation": "1:2 ölçeğinde çizim kâğıtta yarı boyuta (80 mm) indirilir ancak üretimde hata olmaması için ölçü rakamı olarak daima parçanın gerçek ölçüsü (160) yazılır."
+    },
+    {
+      "question": "Teknik resimde bir parçanın üç görünüşü (ön, üst ve yan) çıkarılırken yan görünüşten elde edilen derinlik ölçüleri üst görünüş bölgesine hangi yöntemle aktarılır?",
+      "options": [
+        "Göz kararı tahmin edilerek yazılır",
+        "Yalnızca serbest el çizgisiyle birleştirilir",
+        "Orijin merkez alınarak 90° yay veya 45° taşıma çizgisiyle aktarılır",
+        "Antet kutusunun içine not olarak yazılır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Epür düzleminde yan görünüşteki derinlikler orijin merkezli 90° yaylar (veya 45° gönye doğrusu) ve taşıma çizgileri yardımıyla üst görünüşle hizalanır."
+    },
+    {
+      "question": "Teknik resim kâğıdında çerçeve ve antet (yazı alanı) hazırlanırken standart kural aşağıdakilerden hangisidir?",
+      "options": [
+        "Sol kenardan 2 cm, diğer kenarlardan 0,7 cm boşluk bırakılır; antet sağ alt köşeye konur",
+        "Dört kenardan da 2 cm boşluk bırakılır; antet sol üst köşeye konur",
+        "Kenar boşluğu bırakılmaz; antet kâğıdın tam ortasına çizilir",
+        "Yalnızca sağ kenardan 2 cm boşluk bırakılır; antet arka sayfaya yazılır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dosyalama payı için sol kenardan 2 cm, üst-alt-sağ kenarlardan 0,7 cm boşluk bırakılarak çerçeve çizilir ve antet sağ alt köşeye yerleştirilir."
+    }
+  ]
+}

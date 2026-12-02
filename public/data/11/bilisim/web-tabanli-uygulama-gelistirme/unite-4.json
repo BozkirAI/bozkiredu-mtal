@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-wtug-u4",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 4,
+  "title": "Basamaklı Stil Şablonu (CSS)",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "CSS Ekleme Yöntemleri ve Seçici (Selector) Türleri",
+      "coreIdea": "CSS kuralları HTML sayfasına üç farklı yöntemle bağlanır: doğrudan etiketin içine yazılan satır içi (inline) CSS, <head> içindeki <style> bloğuna yazılan sayfa içi (internal) CSS ve ayrı bir .css dosyasının <link rel=\"stylesheet\" href=\"stil.css\"> etiketiyle bağlandığı sayfa dışı (haricî / external) CSS. Gerçek projelerde tüm sayfalardan ortak yönetilebildiği için haricî CSS tercih edilir. Seçiciler ise stilin hangi HTML elemanına uygulanacağını hedefler: etiket seçici (p), tekil kimlik seçici (#baslik), çoklu kullanılabilen sınıf seçici (.kart), çoklu seçici (h1, p), doğrudan çocuk (div > p), torun (div p), sözde sınıf (:hover, :link) ve sözde eleman (::first-line, ::first-letter).",
+      "bulletPoints": [
+        "Öncelik (basamaklama) sırası genel olarak satır içi > kimlik (#id) > sınıf (.class) > etiket şeklindedir.",
+        "Bir HTML elemanına birden fazla class değeri boşlukla ayrılarak atanabilir; ancak aynı sayfada id değeri benzersiz olmalıdır.",
+        "div > p yalnızca div'in doğrudan altındaki p etiketlerini seçerken, div p iç içe geçmiş tüm alt p etiketlerini etkiler.",
+        "Sözde sınıflar (:hover, :focus, :visited) elemanın durumuna göre stil verir; sözde elemanlar (::first-line) metnin belirli parçasını seçer."
+      ],
+      "examTip": "Yazılılarda '#kutu' (ID), '.kutu' (Class), 'div > b' (Çocuk) ve 'div b' (Torun) seçicilerinin farkı ile haricî CSS bağlantı etiketi (<link rel='stylesheet' href='...'>) mutlaka sorulur.",
+      "commonMistake": "Birden çok etikette ortak kullanılacak stil için id (#) tanımlamak veya <link> etiketi yerine <style src='...'> yazmaya çalışmak.",
+      "codeExample": "/* Haricî stil.css dosyası içinde farklı seçici örnekleri */\nbody { background-color: #f8fafc; font-family: Arial, sans-serif; }\n#anaBaslik { color: #1e3a8a; border-bottom: 2px solid #93c5fd; }\n.kart { background-color: #ffffff; border-radius: 10px; }\ndiv > p { color: #0f172a; }        /* Sadece doğrudan çocuk paragraflar */\ndiv b { font-weight: bold; }       /* İçindeki tüm kalın etiketler */\na:hover { color: #dc2626; }        /* Fare üzerine gelince */\np::first-letter { font-size: 24px; color: #2563eb; }"
+    },
+    {
+      "heading": "CSS Kutu Modeli (Box Model), Ölçü Birimleri ve Görünüm",
+      "coreIdea": "HTML'deki her eleman tarayıcı tarafından dört katmanlı bir kutu (Box Model) olarak işlenir: merkezde içerik (content), etrafında iç boşluk (padding), onu çevreleyen kenarlık (border) ve diğer elemanlarla arayı açan dış boşluk (margin). Boyutlandırmada sabit px biriminin yanında kapsayıcıya göre yüzde (%) veya yazı boyutuna göre göreceli em birimi kullanılır. Ayrıca display özelliği elemanın blok (block), satır içi (inline), satır içi blok (inline-block) ya da tamamen gizli (none) davranmasını belirler. Dikkat edilmesi gereken nokta, display: inline yapıldığında genişlik (width) ve yükseklik (height) değerlerinin geçersiz kalmasıdır.",
+      "bulletPoints": [
+        "margin ve padding tek değerle tüm yönlere, iki değerle (dikey yatay) veya dört değerle (üst sağ alt sol) saat yönünde verilebilir.",
+        "border özelliği kalınlık, çizgi tipi (solid, dashed, dotted) ve renk değerlerini birlikte alır; border-radius köşeleri yuvarlar.",
+        "display: none elemanı sayfadan tamamen gizler ve yer kaplamamasını sağlar; inline-block ise yan yana dizilirken boyut alabilir.",
+        "float: left veya float: right ile kutular yan yana hizalanabilir; taşma sorunlarında clear özelliği düzeni toparlar."
+      ],
+      "examTip": "Kutu modelinin içten dışa sırasını (Content -> Padding -> Border -> Margin) çizebilmeli ve 'display: inline ile inline-block farkı nedir?' sorusunu genişlik/yükseklik alma üzerinden açıklamalısın.",
+      "commonMistake": "İçerik ile kenarlık arasındaki boşluk (padding) yerine dış boşluk (margin) vererek kutunun arka plan renginin dar kalmasına yol açmak.",
+      "textDiagram": "CSS KUTU MODELİ (BOX MODEL)\n+-------------------------------------------------------+\n|  margin (Dış Boşluk - Arka plan rengini almaz)        |\n|  +-------------------------------------------------+  |\n|  |  border (Kenarlık - örn: 2px solid #334155)     |  |\n|  |  +-------------------------------------------+  |  |\n|  |  |  padding (İç Boşluk - Arka planı alır)    |  |  |\n|  |  |  +-------------------------------------+  |  |  |\n|  |  |  |  content (İçerik: metin / görsel)   |  |  |  |\n|  |  |  +-------------------------------------+  |  |  |\n|  |  +-------------------------------------------+  |  |\n|  +-------------------------------------------------+  |\n+-------------------------------------------------------+"
+    },
+    {
+      "heading": "Pozisyon Ayarları (Position), Katman Sırası (z-index) ve Geçişler",
+      "coreIdea": "Sayfa elemanlarının normal akış dışında belirli koordinatlara (top, right, bottom, left) yerleştirilmesi position özelliğiyle sağlanır. Varsayılan static akışta koordinatlar çalışmaz. relative elemanı kendi olağan konumuna göre kaydırırken; absolute elemanı, kendisine en yakın static olmayan (genellikle relative) üst kapsayıcıya göre sabit noktaya yerleştirir. fixed ise tarayıcı penceresine göre sabitler ve sayfa kaydırılsa bile yerinden oynamaz. Üst üste binen elemanların hangisinin önde görüneceğini z-index değeri belirler; büyük z-index değerine sahip eleman üstte kalır.",
+      "bulletPoints": [
+        "Bir kartın köşesine rozet veya profil fotoğrafı oturtmak için kapsayıcıya position: relative, iç elemana position: absolute verilir.",
+        "Sayfa kaydırılsa da ekranda sabit kalan üst menü veya sosyal medya çubukları position: fixed ile tasarlanır.",
+        "Renkler İngilizce isimler, HEX (#021037), RGB veya saydamlık ekleyen RGBA(0,0,0,0.75) formatlarında tanımlanabilir.",
+        "background: linear-gradient(...) geçişli renk, box-shadow gölge, transition ise hover durumlarında yumuşak animasyon oluşturur."
+      ],
+      "examTip": "Uygulama sınavlarında 'relative içindeki absolute eleman nasıl konumlanır?' ve 'z-index hangi position değerleri varken çalışır?' sorularına dikkat et.",
+      "commonMistake": "Kapsayıcı kutuya position: relative vermeden içindeki elemana position: absolute yazıp elemanın sayfa gövdesine (body) göre kaymasına sebep olmak.",
+      "codeExample": ".kartKapsayici {\n  position: relative;\n  width: 240px; height: 160px;\n  background: linear-gradient(135deg, #1d4ed8, #0f172a);\n  border-radius: 12px;\n  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);\n  transition: width 0.5s ease;\n}\n.kartKapsayici:hover { width: 280px; }\n.rozet {\n  position: absolute;\n  top: 10px; right: 10px;\n  z-index: 2;\n}"
+    },
+    {
+      "heading": "Duyarlılık (Responsivity) ve CSS Medya Sorguları (@media)",
+      "coreIdea": "Günümüzde aynı web sayfası geniş masaüstü monitörlerde, tabletlerde ve dar telefon ekranlarında açılmaktadır. Duyarlı (responsive) tasarım, sayfanın görüntülendiği cihazın ekran genişliğine göre sütun sayısını, yazı boyutunu ve görsel düzeni otomatik uyarlamasıdır. Saf CSS'te bu uyum @media sorgularıyla kurulur. Birden fazla koşul birleştirileceğinde and operatörü kullanılır; örneğin belirli piksel aralığındaki ekranlar için farklı arka plan rengi, yazı boyutu veya menü yerleşimi tanımlanarak içerik taşmaları engellenir.",
+      "bulletPoints": [
+        "@media screen and (max-width: 600px) kuralı yalnızca 600 piksel ve daha dar ekranlarda geçerli stiller uygular.",
+        "min-width tabanlı kurallarda mobil öncelikli (mobile-first) yaklaşım kurulur; ekran büyüdükçe yeni kurallar devreye girer.",
+        "Görsellerde max-width: 100% ve height: auto kullanmak küçük ekranlarda resimlerin taşmasını önler.",
+        "Duyarlı tasarımın HTML tarafında düzgün çalışması için <head> içinde viewport meta etiketi mutlaka bulunmalıdır."
+      ],
+      "examTip": "Yazılıda min-width ile max-width koşullarının farkı ve birden fazla koşulu 'and' anahtar sözcüğüyle bağlayan @media bloğu yazımı sıkça sorulur.",
+      "commonMistake": "@media sorgusunda 'and' operatöründen sonra boşluk bırakmamak veya büyük ekran kurallarını küçük ekran kurallarının ezmesine neden olan sıralama hatası yapmak.",
+      "codeExample": "/* Varsayılan masaüstü görünümü */\nbody { background-color: #e2e8f0; }\n.kutu { width: 48%; display: inline-block; }\n\n/* 600px ile 900px arası tablet ekranları */\n@media screen and (min-width: 600px) and (max-width: 900px) {\n  body { background-color: #457b9d; }\n}\n\n/* 599px ve altı telefon ekranları */\n@media screen and (max-width: 599px) {\n  body { background-color: #e76f51; }\n  .kutu { width: 100%; display: block; }\n}"
+    },
+    {
+      "heading": "Bootstrap Framework: Konteyner, 12'li Grid Sistemi ve Bileşenler",
+      "coreIdea": "Bootstrap, hızlı ve duyarlı web arayüzleri geliştirmek için hazır CSS sınıfları ve etkileşim bileşenleri sunan popüler bir kütüphanedir. Sayfa çerçevesi kenarlardan boşluklu sabit genişlikli .container ya da ekranın tamamını kaplayan .container-fluid sınıfıyla kurulur. Bootstrap'ın en güçlü yanı 12 sütunlu Grid (ızgara) sistemidir: her .row satırı toplam 12 birimden oluşur ve cihaz genişliğine göre (col-sm-, col-md-, col-lg-, col-xl-) bölünür; toplam 12'yi aşan sütun otomatik olarak alt satıra iner. Ayrıca buton (.btn), uyarı (.alert), rozet (.badge), kart (.card), tablo (.table), gezinme çubuğu (.navbar) ve form (.form-control) sınıfları pratik biçimde uygulanır.",
+      "bulletPoints": [
+        "Renk temaları anlamsal isimlerle verilir: primary (mavi), success (yeşil), info (camgöbeği), warning (sarı), danger (kırmızı), dark, light.",
+        "Bir satırda 3 eşit sütun için masaüstünde her sütuna col-md-4, mobilde alt alta dizilmesi için col-12 verilir.",
+        "Görsellerde .rounded köşeleri yuvarlar, .rounded-circle tam daire/elips görünümü oluşturur.",
+        "Açılır kapanır alanlar (collapse), açılır menüler (dropdown) ve modal pencereler data-* nitelikleriyle kod yazmadan çalışır."
+      ],
+      "examTip": "Bootstrap Grid sorularında bir .row içinde toplam sütun sayısının 12 olması gerektiğini (örneğin 3 eşit kutu = col-md-4) ve .container ile .container-fluid farkını mutlaka bil.",
+      "commonMistake": "Bootstrap sütunlarını (col-*) kapsayıcı bir <div class=\"row\"> içine almadan doğrudan yerleştirip kenar boşluklarının bozulmasına yol açmak.",
+      "codeExample": "<div class=\"container\">\n  <div class=\"row\">\n    <div class=\"col-12 col-md-4\">\n      <div class=\"card p-3\">\n        <h5>Bilişim <span class=\"badge badge-primary\">Yeni</span></h5>\n        <button class=\"btn btn-success\">İncele</button>\n      </div>\n    </div>\n    <div class=\"col-12 col-md-8\">\n      <div class=\"alert alert-info\">Duyarlı 12 sütunluk grid yerleşimi aktif.</div>\n    </div>\n  </div>\n</div>"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aynı HTML sayfasında hem haricî CSS dosyasında 'p { color: blue; }', hem <style> içinde '.yazi { color: green; }', hem de etiketin içinde 'style=\"color: red;\"' tanımlanmışsa paragraf yazısı ekranda hangi renkte görünür?",
+      "options": [
+        "Mavi",
+        "Yeşil",
+        "Kırmızı",
+        "Siyah"
+      ],
+      "correctIndex": 2,
+      "explanation": "CSS basamaklama önceliğinde doğrudan HTML etiketi içine yazılan satır içi (inline) stil, sınıf ve etiket seçicilerine göre daha yüksek önceliğe sahiptir."
+    },
+    {
+      "question": "CSS kutu modelinde bir butonun içindeki yazının kenarlık çizgisine çok yapışık durmasını engellemek için hangi özellik artırılmalıdır?",
+      "options": [
+        "margin",
+        "padding",
+        "z-index",
+        "position"
+      ],
+      "correctIndex": 1,
+      "explanation": "padding (iç boşluk), elemanın içeriği ile kenarlığı (border) arasındaki mesafeyi belirler; margin ise kutunun dışındaki boşluğu ayarlar."
+    },
+    {
+      "question": "Bir kart kutusunun sağ üst köşesine indirim etiketi yerleştirmek isteyen geliştirici, indirim etiketine 'position: absolute; top: 8px; right: 8px;' yazdığında etiketin sayfaya göre değil kartın köşesine göre konumlanması için kart kutusuna hangi CSS kuralını eklemelidir?",
+      "options": [
+        "position: static;",
+        "position: relative;",
+        "display: inline;",
+        "float: none;"
+      ],
+      "correctIndex": 1,
+      "explanation": "position: absolute verilen eleman, kendisine en yakın static olmayan (genellikle position: relative) kapsayıcıya göre konumlanır."
+    },
+    {
+      "question": "Bootstrap grid sisteminde tablet ve üzeri ekranlarda yan yana 4 eşit sütun, küçük telefon ekranlarında ise her sütunun tam genişlikte alt alta görünmesi için her sütun div'ine hangi sınıflar yazılmalıdır?",
+      "options": [
+        "col-12 col-md-3",
+        "col-4 col-md-12",
+        "col-12 col-md-4",
+        "row-4 col-fluid"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bootstrap satırı 12 birimdir: 12 / 4 = 3 olduğundan orta ve geniş ekranlar için col-md-3, küçük ekranlarda tam satır kaplaması için col-12 kullanılır."
+    },
+    {
+      "question": "Ekran genişliği en fazla 768 piksel olan cihazlarda tüm paragrafların yazı boyutunu 14px yapmak için yazılan CSS medya sorgusu hangisidir?",
+      "options": [
+        "@media screen and (max-width: 768px) { p { font-size: 14px; } }",
+        "@media screen and (min-width: 768px) { p { font-size: 14px; } }",
+        "@media print (width = 768px) { p { font-size: 14px; } }",
+        "@responsive (max-width: 768px) { p { font-size: 14px; } }"
+      ],
+      "correctIndex": 0,
+      "explanation": "En fazla 768px genişliğe kadar olan ekranları hedeflemek için @media screen and (max-width: 768px) koşulu yazılır."
+    }
+  ]
+}

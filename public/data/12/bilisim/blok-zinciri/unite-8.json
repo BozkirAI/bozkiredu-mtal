@@ -1,0 +1,198 @@
+{
+  "id": "12-bilisim-bz-u8",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 8,
+  "title": "İleri Düzey Akıllı Kontratlar",
+  "estimatedMinutes": 75,
+  "summaryCards": [
+    {
+      "heading": "Solidity Temel Veri Tipleri: Tam Sayılar, Boolean ve String",
+      "coreIdea": "Makine diline yakın düşük seviyeli bir programlama dili olarak konumlanan Solidity, her değişkenin bellekte kaplayacağı alanı ve alabileceği değer aralığını açıkça belirlemeyi gerektirir. İşaretsiz tam sayılar için yalnızca sıfır ve pozitif değerleri tutabilen `uint` (`uint8` ile `uint256` arası, 1 ila 32 byte), hem pozitif hem negatif sayıları saklamak için ise 8 bitlik adımlarla `int8`–`int256` aralığında tanımlanan `int` kullanılır. İkili mantıksal durumlar için varsayılan değeri `false` olan `bool`, metinsel veriler içinse tek veya çift tırnakla değer atanan `string` veri tipi tercih edilir.",
+      "bulletPoints": [
+        "`uint` (varsayılan `uint256`) yalnızca 0 ve pozitif tam sayıları tutar; negatif değer atanmaya çalışılırsa hata oluşur.",
+        "`int` (varsayılan `int256`) işaretli tam sayıdır; sıfırla birlikte negatif ve pozitif tam sayıları saklayabilir.",
+        "`bool` tipi yalnızca `true` veya `false` değerlerini alır ve ilk değer atanmadığında `false` olarak başlar.",
+        "`string` değişkenleri metin saklar ancak dinamik boyutlu olduğu için gas tüketimi sabit boyutlu tiplere göre daha yüksektir."
+      ],
+      "examTip": "Yazılı sınavda negatif sıcaklık veya borç bakiyesi gibi bir veri tanımlaman istendiğinde `uint` yerine mutlaka `int` seç; `bool` tipinin varsayılan değerinin `false` olduğunu unutma.",
+      "commonMistake": "Negatif değer alabilecek bir değişkende `uint` kullanmak ya da `int256` ile `int` tiplerinin farklı bit genişliğine sahip olduğunu sanmak.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract TemelTipler {\n    uint256 public stokAdedi = 150;     // Sadece >= 0\n    int256 public sicaklik = -12;       // Negatif ve pozitif\n    bool public aktifMi;                // Varsayilan: false\n    string public okulAdi = \"MTAL\";     // Metin verisi\n}"
+    },
+    {
+      "heading": "Adres (address) Tipi ve Sabit (constant) Değişkenler",
+      "coreIdea": "Solidity'de hem özel anahtarla türetilen kullanıcı cüzdanları hem de ağa dağıtılan akıllı sözleşmeler 20 byte uzunluğunda `address` veri tipiyle temsil edilir. Adres değişkenlerinin bakiye sorgulama ve değer gönderme gibi yerleşik üyeleri vardır; bir sözleşmenin kendi bakiyesini okumak için `address(this).balance` ifadesi, alıcı adrese Ether göndermek içinse `transfer` metodu kullanılır. Değerinin çalışma boyunca hiç değişmeyeceği bilinen veriler ise `constant` anahtar sözcüğüyle sabit olarak tanımlanır; bu yaklaşım hem koddaki değiştirme hatalarını engeller hem de sözleşmenin harcayacağı gas maliyetini azaltır.",
+      "bulletPoints": [
+        "`address` tipi 20 byte (160 bit) uzunluğunda blok zincir hesap ve sözleşme adreslerini tutar.",
+        "Güncel Solidity sürümlerinde sözleşmenin kendi bakiyesi `address(this).balance` sözdizimi ile okunur.",
+        "Bir adrese Ether aktarmak için `payable(alici).transfer(miktar)` yapısı kullanılır.",
+        "`constant` ile işaretlenen sabitlerin değeri derleme anında kod içine gömüldüğünden durum depolama gas ücretinden tasarruf edilir."
+      ],
+      "examTip": "Çoktan seçmeli yazılı sorularında 'Akıllı sözleşmenin bakiyesini almak için hangi sözdizimi kullanılır?' sorusunun güncel doğru yanıtının `address(this).balance;` olduğunu özellikle hatırla.",
+      "commonMistake": "Eski sürümlerdeki `this.balance` veya geçersiz `self.balance` ifadelerini güncel Solidity `^0.8.x` sözleşmelerinde kullanmaya çalışmak.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract AdresVeSabit {\n    address public admin = 0x003b012aB50a2D8C47308647ebD20530Fb4C22B5;\n    uint256 public constant KDV_ORANI = 20;\n\n    function kontratBakiyesi() public view returns (uint256) {\n        return address(this).balance;\n    }\n}"
+    },
+    {
+      "heading": "Diziler (Arrays) ve Byte Dizileri ile Gas Optimizasyonu",
+      "coreIdea": "Solidity, diğer programlama dillerine benzer şekilde hem sabit uzunluklu (`uint[8] sayilar`) hem de boyutu çalışma sırasında büyüyüp küçülebilen dinamik dizileri (`uint[] sayilar`) destekler. Dizilerin eleman sayısını öğrenmek için `.length`, dinamik dizinin sonuna yeni öğe eklemek için `.push()` ve son öğeyi çıkarmak için `.pop()` metotları kullanılır. Metin veya ham veri saklarken boyutu önceden biliniyorsa `bytes1` ile `bytes32` arasında sabit boyutlu byte dizisi seçmek gas ücretini öngörülebilir kılar; dinamik boyut gerektiğinde ise `bytes` tipi `string` tipine göre daha az gas harcar. Sabit byte çıktıları onaltılık (hex) göründüğünden Web3 Tip Dönüştürücü ile okunabilir metne çevrilebilir.",
+      "bulletPoints": [
+        "Sabit dizi `tip[boyut] ad;` şeklinde tanımlanır ve `push` veya `pop` metotlarıyla boyutu değiştirilemez.",
+        "Dinamik dizi `tip[] ad;` şeklinde tanımlanır; `push(deger)` ile ekleme, `pop()` ile sondan silme yapılır.",
+        "`bytes1..bytes32` sabit byte dizileri, gerektiğinden fazla depolama alanı ayırmadığı için gas maliyetini netleştirir.",
+        "Dinamik veride `bytes` kullanımı `string` kullanımına kıyasla daha düşük gas ücreti gerektirir."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda `bytes32` çıktısının neden `0x3233...` gibi onaltılık göründüğünü ve `bytes` tipinin neden `string` yerine tercih edildiğini (daha az gas ücreti) mutlaka açıkla.",
+      "commonMistake": "Sabit boyutlu bir diziye (`uint[3]`) dinamik dizi gibi `.push()` ile yeni eleman eklemeye çalışmak derleme hatasına neden olur.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract DiziOrnegi {\n    uint256[] public sayilar;\n    bytes32 public sabitMesaj = \"23 Nisan 1920\";\n\n    function ekle(uint256 deger) public {\n        sayilar.push(deger);\n    }\n\n    function sonuCikar() public {\n        sayilar.pop();\n    }\n\n    function uzunluk() public view returns (uint256) {\n        return sayilar.length;\n    }\n}"
+    },
+    {
+      "heading": "Kullanıcı Tanımlı Veri Yapıları: Enum, Struct ve Mapping",
+      "coreIdea": "Karmaşık iş kurallarını sadeleştirmek için Solidity üç güçlü veri organizasyon yapısı sunar. `enum` (numaralandırma), bir değişkenin yalnızca önceden tanımlanan sınırlı seçeneklerden birini almasını sağlayarak hatalı değer girişini önler. `struct` (yapı), bir öğrenci ya da harcama talebi gibi farklı tipteki alanları tek bir bileşik veri türü altında gruplar. `mapping` (haritalama) ise anahtar–değer (`key => value`) çiftleri üzerinden veriye anında erişim sağlar; özellikle merkeziyetsiz uygulamalarda kayıtların büyük bölümü `mapping` ve `struct` birleşimiyle saklanır.",
+      "bulletPoints": [
+        "`enum` örneği: Trafik ışığını `Kirmizi, Turuncu, Yesil` ile sınırlayarak geçersiz renk atamasını engeller.",
+        "`struct` içinde `uint`, `string`, `address`, `bool` gibi farklı tipteki alanlar bir arada tutulabilir.",
+        "`mapping(key => value) isim;` yapısı sözlük veya hash tablosu gibi doğrudan anahtarla kayıt bulur.",
+        "DApp projelerinde kullanıcı profilleri veya talepler genellikle `mapping(address => structAdi)` şeklinde modellenir."
+      ],
+      "examTip": "Sınavda 'Kullanıcı tanımlı veri türleri oluşturmak için hangi anahtar sözcükler kullanılır?' sorusunda `enum` ve `struct` yapılarını yaz; `mapping`'in ise `key => value` eşleşmesi yaptığını belirt.",
+      "commonMistake": "`mapping` veri yapısının üzerinde `for` döngüsüyle doğrudan tüm anahtarların gezilebileceğini varsaymak.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract YapiVeHarita {\n    enum Sinyal { Kirmizi, Turuncu, Yesil }\n    Sinyal public mevcutSinyal = Sinyal.Kirmizi;\n\n    struct Ogrenci {\n        string ad;\n        uint256 numara;\n    }\n\n    mapping(address => Ogrenci) public ogrenciler;\n\n    function kayitOl(string memory _ad, uint256 _no) public {\n        ogrenciler[msg.sender] = Ogrenci(_ad, _no);\n    }\n}"
+    },
+    {
+      "heading": "Karar Yapıları, Üçlü Operatör ve Döngü Kontrolleri",
+      "coreIdea": "Akıllı sözleşmelerde iş akışını yönlendirmek için `if`, `else if` ve `else` karar blokları ile kısa koşul atamalarında kullanılan üçlü koşul operatörü (`koşul ? doğruDeğer : yanlışDeğer`) yer alır. Tekrarlı işlemler için `for`, giriş kontrollü `while` ve koşulu döngü sonunda denetlediği için en az bir kez çalışan çıkış kontrollü `do-while` döngüleri kullanılır. Döngülerin akışını dinamik olarak değiştirmek gerektiğinde ise geçerli adımı atlamak için `continue`, döngüyü tamamen sonlandırmak için `break` komutu devreye girer.",
+      "bulletPoints": [
+        "`if / else if / else` blokları birden çok koşulu sırayla test ederek yalnızca sağlanan dalı yürütür.",
+        "Üçlü operatör (`a < b ? a : b`) iki seçenekli karşılaştırmaları tek satırda ifade etmeyi sağlar.",
+        "`do { ... } while (kosul);` yapısı koşul yanlış olsa bile gövdeyi en az bir defa çalıştırır.",
+        "`continue` sadece o turu pas geçerken, `break` döngü bloğundan tamamen çıkış yapar."
+      ],
+      "examTip": "Yazılı sınavlarda `while` ile `do-while` arasındaki fark (giriş kontrolü vs çıkış kontrolü) ve `break` ile `continue` farkı mutlaka kod çıktısı sorusu olarak gelir.",
+      "commonMistake": "Blok zincirde sonsuz veya çok büyük döngüler yazmanın sınırsız gas tüketip işlemi başarısızlığa düşüreceğini gözden kaçırmak.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract KontrolOrnek {\n    function kucukBul(uint256 a, uint256 b) public pure returns (uint256) {\n        return a < b ? a : b; // Kosul operatoru\n    }\n\n    function ciftleriTopla(uint256 sinir) public pure returns (uint256 toplam) {\n        for (uint256 i = 1; i <= sinir; i++) {\n            if (i % 2 != 0) continue; // Tek sayiyi atla\n            if (i > 20) break;        // 20'yi gecince donguyu kir\n            toplam += i;\n        }\n    }\n}"
+    },
+    {
+      "heading": "Sözleşme Değişken Kapsamları: Durum, Yerel ve Genel Değişkenler",
+      "coreIdea": "Solidity'de verinin nerede tutulduğu hem erişim sınırını hem de işlem maliyetini belirler. Sözleşme gövdesinde tanımlanan durum değişkenleri (state variables) blok zincire kalıcı yazılır; değerlerini okumak ücretsizken değiştirmek bir işlem (transaction) ve gas ücreti gerektirir. Yalnızca bir fonksiyon içinde tanımlanan yerel değişkenler (local variables) işlem bitince bellekten silinir ve dışarıdan okunamaz. Genel değişkenler (global variables) ise geliştirici tanımlamadan doğrudan blok zincir bağlamı hakkında bilgi sunar; örneğin `msg.sender` çağrıyı yapan adresi, `block.timestamp` (eski adıyla `now`) geçerli bloğun UNIX zaman damgasını verir.",
+      "bulletPoints": [
+        "Durum değişkenleri (State): Sözleşmede kalıcı saklanır; güncelleme gas gerektirir, `view` okuma ücretsizdir.",
+        "Yerel değişkenler (Local): Sadece tanımlandıkları fonksiyon bloğunda geçerlidir ve kalıcı depolanmaz.",
+        "Genel değişkenler (Global): `msg.sender` işlem gönderen adresi, `msg.value` gönderilen Wei tutarını döndürür.",
+        "`block.timestamp` (eski sürümlerde `now`) güncel bloğun zaman bilgisini UNIX saniye biçiminde sunar."
+      ],
+      "examTip": "Sınavda bir kod parçası verilip değişkenlerin türünü (durum, yerel, genel) sınıflandırman ve hangisinin değiştirilmesinin işlem ücreti gerektirdiğini açıklaman istenir.",
+      "commonMistake": "Bir durum değişkenini okuyan `view` fonksiyonu çağırmanın da yazma işlemi gibi gas ücreti harcadığını sanmak.",
+      "textDiagram": "+-----------------------------------------------------------------+\n|                      SOLİDİTY DEĞİŞKENLERİ                      |\n+-------------------+--------------------+------------------------+\n| DURUM (State)     | YEREL (Local)      | GENEL (Global)         |\n| - Blok zincirde   | - Sadece fonksiyon | - Ağ ve işlem bilgisi  |\n|   kalıcı saklanır |   içinde yaşar     | - msg.sender, msg.value|\n| - Yazma ücretli   | - Geçici bellek    | - block.timestamp      |\n+-------------------+--------------------+------------------------+"
+    },
+    {
+      "heading": "Fonksiyon Erişim Belirleyicileri, Modifiers ve Events",
+      "coreIdea": "Nesne yönelimli dillerdeki sınıflara benzeyen Solidity sözleşmelerinde fonksiyonların kimler tarafından çağrılabileceği dört erişim belirleyicisiyle düzenlenir: `public` (her yerden erişilir), `private` (yalnızca aynı sözleşme içinden erişilir), `internal` (aynı sözleşme ve onu miras alan alt sözleşmelerden erişilir) ve `external` (yalnızca sözleşme dışından çağrılır, miras alan sözleşme doğrudan iç çağrı yapamaz). Ayrıca fonksiyon çalışmadan önce tekrarlı yetki kontrollerini otomatikleştiren fonksiyon değiştiriciler (`modifier`) ve gerçekleşen önemli adımları EVM işlem günlüğüne (log) kaydeden olaylar (`event`) sözleşmenin temel yapı taşlarıdır.",
+      "bulletPoints": [
+        "`public`: Hem dış kullanıcılar/sözleşmeler hem de sözleşme içi fonksiyonlar tarafından çağrılabilir.",
+        "`private`: Sadece tanımlandığı sözleşme içinden erişilebilir; alt sözleşmeler bile çağıramaz.",
+        "`internal`: Tanımlandığı sözleşme ile ondan türetilen (kalıtım alan) alt sözleşmelere açıktır.",
+        "`external`: Yalnızca dış çağrılara açıktır; `modifier` ön koşul ekler, `event` ise EVM loglarına kayıt düşer."
+      ],
+      "examTip": "Yazılı sınavda 4 erişim belirleyicisini (`public`, `private`, `internal`, `external`) karşılaştırman istenebilir; 'integrated' gibi uydurma bir belirleyicinin Solidity'de olmadığını bil.",
+      "commonMistake": "`private` olarak tanımlanan bir durum değişkeninin blok zincirde şifreli ve kimsenin okuyamayacağı şekilde gizlendiğini sanmak (veriler zincirde yine şeffaftır, sadece diğer sözleşmeler doğrudan okuyamaz).",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract ErisimVeOlay {\n    address private sahip;\n    event DegerDegisti(address indexed kim, uint256 yeniDeger);\n\n    constructor() { sahip = msg.sender; }\n\n    modifier sadeceSahip() {\n        require(msg.sender == sahip, \"Yetkisiz erisim\");\n        _;\n    }\n\n    function islemYap(uint256 x) external sadeceSahip {\n        emit DegerDegisti(msg.sender, x);\n    }\n}"
+    },
+    {
+      "heading": "Akıllı Sözleşmelerde Hata Yönetimi: assert, require ve revert",
+      "coreIdea": "Blok zincir üzerindeki işlemler geri döndürülemez sonuçlar doğurabildiğinden hatalı girdilerin veya yetkisiz aktarımların işlem onaylanmadan engellenmesi gerekir. Solidity'de bunun için üç temel hata denetim mekanizması kullanılır: `require(koşul, mesaj)` kullanıcı girdilerini ve haricî bileşen koşullarını doğrulayarak hata durumunda açıklayıcı uyarı verir ve kalan gas'ı iade eder. `assert(koşul)` kodun iç tutarlılığını ve asla bozulmaması gereken dâhilî değişmezleri test etmek için kullanılır. `revert(mesaj)` ise karmaşık `if` blokları içinde yürütmeyi anında durdurup o ana kadar yapılan tüm durum değişikliklerini geri almak için çağrılır.",
+      "bulletPoints": [
+        "`require(koşul)` veya `require(koşul, \"mesaj\")`: Giriş parametrelerini, bakiye yeterliliğini ve yetkiyi kontrol eder.",
+        "`assert(koşul)`: Sözleşme içi mantıksal hataları (dâhilî hata ayıklama) yakalamak amacıyla kullanılır.",
+        "`revert()` veya `revert(\"mesaj\")`: Yürütmeyi iptal ederek durum değişikliklerini işlem öncesi hâline geri döndürür.",
+        "Yanlış adrese veya sıfır tutarla kripto varlık gönderimini engellemek için `require` ve `revert` güvenliği sağlar."
+      ],
+      "examTip": "Sınavda `require` ile `assert` arasındaki kullanım farkı sorulursa; dış girdi ve haricî koşul kontrolünde `require`, iç mantık hatası kontrolünde `assert` kullanıldığını yaz.",
+      "commonMistake": "Kullanıcıdan gelen hatalı bir tutarı `assert` ile kontrol etmek; kullanıcı girdi doğrulamalarında `require` veya `revert` kullanılmalıdır.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract HataKontrol {\n    function transferEt(address alici, uint256 tutar) public pure {\n        require(alici != address(0), \"Gecersiz alici adresi\");\n        if (tutar == 0) {\n            revert(\"Gonderilecek tutar sifir olamaz\");\n        }\n        assert(tutar > 0); // Dahili tutarlilik kontrolu\n    }\n}"
+    },
+    {
+      "heading": "Akıllı Kontrat Dizaynı ve Blok Zincir Gereksinim Analizi",
+      "coreIdea": "Her yazılım projesi otomatik olarak blok zincir üzerinde geliştirilmek zorunda değildir; gereksiz yere blok zincir kullanmak maliyeti ve karmaşıklığı artırır. Tasarım öncesinde şu karar akışı izlenir: Veriler değişkense, veriyi değiştirecek kullanıcı sayısı birden fazlaysa ve çevrimiçi güvenilir tek bir otorite kullanılamıyorsa blok zincir değerlendirilir. Veriyi ekleyenler biliniyor ve hepsi güvenilirse yine blok zincire gerek yoktur. Ekleyenler biliniyor ancak birbirine tam güvenmiyorsa evrensel doğrulama ihtiyacına göre 'Açık ve İzinli' ya da 'Gizli ve İzinli' blok zincir seçilir; ekleyenler bilinmiyorsa 'Açık Blok Zincir' tercih edilir.",
+      "bulletPoints": [
+        "Tek yazıcı varsa veya veriler hiç değişmiyorsa geleneksel veri tabanı yeterlidir (Blok zincir kullanılmaz).",
+        "Çevrimiçi güvenilir tek bir otorite kabul edilebiliyorsa ya da tüm yazıcılar güvenilirse blok zincire gerek yoktur.",
+        "Yazıcılar biliniyor ancak tam güven yoksa ve herkesin doğrulaması gerekiyorsa 'Açık ve İzinli', gerekmiyorsa 'Gizli ve İzinli' yapı kurulur.",
+        "Veri ekleyenler anonimse (bilinmiyorsa) 'Açık Blok Zincir' mimarisi kullanılır."
+      ],
+      "examTip": "Sınavda verilen bir senaryoya (örneğin birbirine güvenmeyen 5 tedarikçi firma veya tek bir okul idaresi) göre karar ağacından hangi ağ türünün çıkacağını adım adım göster.",
+      "commonMistake": "Veri tabanında saklanabilecek tek kullanıcılı basit bir uygulamayı sırf popüler olduğu için açık blok zincire taşımaya karar vermek.",
+      "textDiagram": "[Veriler değişken ve birden fazla yazıcı var mı?] --Hayır--> (Blok Zincir Kullanmayın)\n                       |\n                      Evet\n                       v\n[Online güvenilir otorite kullanılabilir mi?] --Evet--> (Blok Zincir Kullanmayın)\n                       |\n                     Hayır\n                       v\n[Veri ekleyenler biliniyor mu?] --Hayır--> [AÇIK BLOK ZİNCİR]\n                       |\n                      Evet\n                       v\n[Hepsi güvenilir mi?] --Evet--> (Blok Zincir Kullanmayın)\n                       |\n                     Hayır\n                       v\n[Evrensel doğrulama gerekli mi?] --Evet--> [AÇIK VE İZİNLİ] / --Hayır--> [GİZLİ VE İZİNLİ]"
+    },
+    {
+      "heading": "Kitle Fonlaması Sözleşmesi ve Compile–Deploy–Test Döngüsü",
+      "coreIdea": "Kitle fonlaması akıllı sözleşmesinde yönetici, katılımcılardan gelen fonların kötüye kullanılmasını önlemek amacıyla harcama taleplerini bir `struct` yapısı içinde kayıt altına alır. Yönetici bir satıcıya ödeme yapmak için harcama talebi açtığında katılımcılar oy kullanır ve ancak katılımcıların çoğunluğunun (%50'sinden fazlasının) onayı alındığında fon satıcı hesabına aktarılır. Yazılan bu sözleşmenin doğrulanması üç aşamada tamamlanır: önce Remix IDE'de `Compile` edilerek yeşil onay işareti görülür, ardından `Deploy` işlemiyle ağa gönderilip işlem onayı alınır, son olarak `Deployed Contracts` panelinden kampanya tutarı (örneğin 100) girilerek fonksiyon testinin yeşil tikle tamamlandığı gözlemlenir.",
+      "bulletPoints": [
+        "Harcama talebi `struct` içinde açıklama, tutar, alıcı satıcı adresi, tamamlanma durumu ve onay sayısını tutar.",
+        "Yöneticinin tek başına parayı çekememesi için %50 üzeri katılımcı oyu şartı sözleşmeye kodlanır.",
+        "1. Aşama (Compile): Söz dizimi hatası olmadan bytecode üretildiğini gösteren yeşil tik alınır.",
+        "2. ve 3. Aşama (Deploy & Test): Sözleşme ağa dağıtılır ve örnek değerlerle fonksiyon çağrılarının yeşil tik verdiği doğrulanır."
+      ],
+      "examTip": "Uygulamalı proje değerlendirmesinde kitle fonlaması sözleşmesini Remix'te Compile, Deploy ve Test ederken her üç aşamada da konsolda yeşil onay işaretini kontrol etmeyi unutma.",
+      "commonMistake": "Yönetici harcama talebi oluşturduğunda katılımcıların %50'sinden fazlasının onayını beklemeden ödemeyi doğrudan serbest bırakmak.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract KitleFonlamasi {\n    struct HarcamaTalebi {\n        string aciklama;\n        uint256 tutar;\n        address payable satici;\n        bool tamamlandi;\n        uint256 onaySayisi;\n    }\n\n    address public yonetici;\n    uint256 public katilimciSayisi;\n    HarcamaTalebi[] public talepler;\n\n    constructor() { yonetici = msg.sender; }\n\n    function odemeYap(uint256 talepId) public {\n        require(msg.sender == yonetici, \"Sadece yonetici\");\n        HarcamaTalebi storage t = talepler[talepId];\n        require(!t.tamamlandi && t.onaySayisi > katilimciSayisi / 2, \"Yetersiz onay\");\n        t.tamamlandi = true;\n        t.satici.transfer(t.tutar);\n    }\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Güncel Solidity sürümlerinde bir akıllı sözleşmenin kendi üzerinde tuttuğu Ether bakiyesini okumak için kullanılan doğru ifade hangisidir?",
+      "options": [
+        "self.balance;",
+        "this.balance;",
+        "address(this).balance;",
+        "payable.balance;"
+      ],
+      "correctIndex": 2,
+      "explanation": "Solidity 0.8.x ve sonrasında sözleşme örneği `this` doğrudan adrese dönüştürülerek `address(this).balance;` ifadesiyle sözleşme bakiyesi okunur."
+    },
+    {
+      "question": "Solidity dilinde kullanıcı tanımlı özel veri türleri oluşturmak amacıyla aşağıdakilerden hangi ikisi birlikte kullanılabilir?",
+      "options": [
+        "uint ve bool",
+        "enum ve struct",
+        "string ve address",
+        "continue ve break"
+      ],
+      "correctIndex": 1,
+      "explanation": "`enum` sonlu sabit seçeneklerden oluşan bir veri türü tanımlarken, `struct` farklı tipteki değişkenleri bir araya getirerek kullanıcı tanımlı bileşik veri türü oluşturur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi Solidity fonksiyonlarında kullanılan dört erişim belirleyicisinden (visibility) biri değildir?",
+      "options": [
+        "public",
+        "private",
+        "internal",
+        "integrated"
+      ],
+      "correctIndex": 3,
+      "explanation": "Solidity'de fonksiyonların dört erişim belirleyicisi `public`, `private`, `internal` ve `external`'dır; `integrated` diye bir erişim belirleyicisi bulunmaz."
+    },
+    {
+      "question": "Akıllı sözleşmede dışarıdan gelen hatalı bir kullanıcı parametresini doğrulayıp açıklayıcı bir hata mesajıyla işlemi durdurmak için en uygun metot hangisidir?",
+      "options": [
+        "require(koşul, \"mesaj\");",
+        "continue;",
+        "constant;",
+        "bytes32;"
+      ],
+      "correctIndex": 0,
+      "explanation": "`require(bool koşul, string memory mesaj)` girişlerdeki veya haricî bileşenlerdeki koşulları denetlemek ve sağlanmadığında açıklayıcı hata mesajı verip işlemi geri almak için kullanılır."
+    },
+    {
+      "question": "Blok zincir gereksinimi karar şemasına göre; verilerin değişken olduğu, birden fazla yazıcının bulunduğu, veri ekleyenlerin bilindiği ancak birbirine güvenmediği ve evrensel doğrulamanın gerekmediği bir senaryoda hangi mimari seçilmelidir?",
+      "options": [
+        "Açık Blok Zincir",
+        "Açık ve İzinli Blok Zincir",
+        "Gizli ve İzinli Blok Zincir",
+        "Blok Zincir Kullanılmamalıdır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Veri ekleyenler biliniyor ancak hepsi güvenilir değilse ve herkesin erişeceği evrensel doğrulama şart değilse 'Gizli ve İzinli Blok Zincir' tercih edilir."
+    }
+  ]
+}

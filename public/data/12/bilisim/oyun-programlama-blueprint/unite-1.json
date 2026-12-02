@@ -1,0 +1,255 @@
+{
+  "id": "12-bilisim-opbp-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Oyun Programlama (Blueprint Kod Tabanlı)",
+  "unitNumber": 1,
+  "title": "Oyun Programlama Temelleri",
+  "estimatedMinutes": 95,
+  "summaryCards": [
+    {
+      "heading": "1. Oyun Motoru Kurulumu ve Proje Oluşturma",
+      "coreIdea": "Unreal Engine 5; fizik, animasyon, yapay zekâ ve görsel kodlama bileşenlerini tek çatıda sunan bir geliştirme ortamıdır ve Epic Games Launcher üzerinden yönetilir.",
+      "bulletPoints": [
+        "Kurulum öncesinde motorun resmi dokümanlarındaki Minimum (asgari) ve Recommended (tavsiye edilen) donanım/yazılım listeleri kontrol edilir.",
+        "Epic Games Launcher (EGL) içindeki Kütüphane sekmesinden motor sürümleri yüklenir, öğrenme kaynaklarına ve topluluk forumlarına erişilir.",
+        "Project Browser penceresi; Recent Projects, Games, Film/Video & Live Events, Architecture ve Automotive şablon kategorilerini sunar.",
+        "Project Defaults alanında Blueprint veya C++ proje türü, Target Platform (Desktop/Mobile) ve Quality Preset (Maximum/Scalable) belirlenir.",
+        "Starter Content kutucuğu temel materyal, mesh ve parçacık paketini ekler; Raytracing ise RTX-2000/RX-6000 ve üzeri kartlarda gerçekçi yansıma sağlar.",
+        "Proje adı alfabetik karakterle başlamalı, 20 karakteri aşmamalı ve boşluk, tire veya özel sembol içermemelidir."
+      ],
+      "examTip": "Yazılılarda Project Defaults ayarlarının ne işe yaradığı (özellikle Desktop vs Mobile ve Maximum vs Scalable farkı) ile proje adlandırma kuralları sıkça sorulur.",
+      "commonMistake": "Proje adına boşluk ya da Türkçe/özel karakter yazmak ve donanım desteği olmadan Raytracing açarak editörü aşırı yavaşlatmak.",
+      "textDiagram": "[Epic Games Launcher] -> Kütüphane (+) -> UE5 Kurulumu\n         |\n         v\n[Project Browser] -> Sekme Seç (Games: First/Third Person/Blank)\n         |\n         v\n[Project Defaults]\n  ├── Kodlama: Blueprint / C++\n  ├── Hedef  : Desktop (Kalite) | Mobile (Performans)\n  ├── Kalite : Maximum | Scalable\n  └── Ekler  : [x] Starter Content  [ ] Raytracing\n         |\n         v\n[Konum & Ad]: C:\\UE_Projects\\FP_Oyun (<=20 krk, harfle başlar)"
+    },
+    {
+      "heading": "2. Level Editor Arayüzü, Viewport Gezinme ve Ön İzleme",
+      "coreIdea": "Level Editor penceresi; sahneyi görme, nesneleri yönetme, özellikleri düzenleme ve varlık dosyalarına ulaşma işlerini altı temel panelle birleştirir.",
+      "bulletPoints": [
+        "Menü Çubuğu (File, Edit, Window, Tools, Build, Select, Actor, Help) ve Level Editor Araç Çubuğu kaydetme, aktör ekleme, Play ve paketleme işlemlerini toplar.",
+        "Viewport sahneye açılan penceredir; biri Perspektif (Alt+G) ve altısı Ortografik (Üst Alt+J, Alt Alt+Shift+J, Sol Alt+K, Sağ Alt+Shift+K, Ön Alt+H, Geri Alt+Shift+H) olmak üzere 7 mod sunar.",
+        "Layouts menüsü ile tek bölmeli görünümden 2, 3 veya 4 bölmeli mimari düzene geçilebilir; Lit düğmesiyle görünüm modları (Unlit, Wireframe, Detail Lighting), Show Flags ile Grid/Collision açılır.",
+        "Outliner sahnedeki tüm Actor'leri hiyerarşik ağaç olarak listeler; Details paneli seçili aktörün konum, rotasyon, ölçek ve sınıfa özel ayarlarını düzenler.",
+        "Content Browser (alt kısımda Content Drawer) projedeki tüm asset'leri yönetir; araç çubuğundan dörde kadar ayrı pencere olarak sabitlenebilir.",
+        "Viewport içinde Sağ Tık + WASD ile FPS tarzı gezilir, F tuşu seçili aktöre odaklanır, Alt + Sol/Sağ Tık ile bir nokta etrafında dönülür veya yakınlaşılır.",
+        "Play düğmesinin yanındaki üç noktadan Selected Viewport, New Editor Window veya hedef ekran oranını test eden Advanced Settings seçilebilir."
+      ],
+      "examTip": "Outliner (sahnedeki yerleştirilmiş aktörler) ile Content Browser (diskteki ham varlıklar) arasındaki görev farkını ve Viewport kısayollarını (F, Alt+G/J/K/H, Sağ Tık+WASD) ezberle.",
+      "commonMistake": "Sahneye henüz yerleştirilmemiş bir varlığı Outliner panelinde aramak veya Viewport içinde W/A/S/D tuşlarına sağ fare tuşunu basılı tutmadan basmak.",
+      "textDiagram": "+------------------------------------------------------------------+\n| Menu Bar (File, Edit, Window, Tools...) & Level Editor Toolbar   |\n+-----------------------------------------------+------------------+\n|                                               | Outliner Panel   |\n|   VIEWPORT (Perspektif / Ortografik)          | (Sahne Actorler) |\n|   - Sol üst: Layouts, Lit, Show Flags         +------------------+\n|   - Sağ Tık + WASD: Gez | F: Odaklan          | Details Panel    |\n|   - Play: Selected Viewport / New Window      | (Transform vb.)  |\n+-----------------------------------------------+------------------+\n| Content Drawer / Content Browser (Projedeki Asset Klasörleri)    |\n+------------------------------------------------------------------+"
+    },
+    {
+      "heading": "3. Proje Klasör Yapısı ve Asset Yönetimi",
+      "coreIdea": "Unreal Engine projeleri diskte düzenli alt klasörlerden oluşur; varlıkların bozulmaması için taşıma ve bağımlılık takibi motorun kendi araçlarıyla yapılmalıdır.",
+      "bulletPoints": [
+        "Proje kökündeki .uproject dosyası motor sürümünü ve proje parametrelerini tutar; Config klasörü .ini ayarlarını ve giriş .json dosyalarını barındırır.",
+        "Content klasörü tüm .uasset (varlık) ve .umap (seviye haritası) dosyalarını içerir; DerivedDataCache derlenmiş varlık verilerini, Intermediate geçici çalışma dosyalarını, Saved ise otomatik yedek ve günlükleri saklar.",
+        "C++ projelerinde ek olarak kaynak kodlar için Source ve derlenmiş ikili dosyalar için Binaries klasörleri oluşur.",
+        "Varlık adlandırmada tür kısaltmaları kullanılır: BP_ (Blueprint), M_ (Material), MI_ (Material Instance), S_ (Static Mesh), SK_ (Skeletal Mesh), TX_ (Texture), PS_ (Particle System), _Audio ve _Lighting.",
+        "Dışarıdan .fbx/.obj model, .png/.tga/.hdr doku veya .wav ses dosyaları Import düğmesiyle ya da sürükle-bırak ile Content Browser'a alınır; sol alt köşedeki yıldız (*) kaydedilmediğini gösterir (Ctrl+S ile kaydedilir).",
+        "Başka bir projeye içerik taşırken dosya yöneticisinden kopyalamak yerine Asset Actions > Migrate komutu kullanılır; böylece klasör yapısı ve bağımlı dosyalar korunur.",
+        "Reference Viewer komutu bir varlığın hangi materyal, doku veya Blueprint'lere bağlı olduğunu grafiksel olarak gösterir."
+      ],
+      "examTip": "Sorularda .uasset dosyalarının Windows Gezgini üzerinden manuel taşınmasının referansları kıracağı, doğru yolun Migrate olduğu mutlaka vurgulanır.",
+      "commonMistake": "Yeni içe aktarılan varlıkları Ctrl+S ile kaydetmeden editörü kapatmak veya Content Browser dışından dosya taşıyıp referans hatalarına yol açmak.",
+      "textDiagram": "Proje_Koku/\n├── Oyunum.uproject       (Motor sürümü ve proje tanımı)\n├── Config/               (.ini ve .json ayar dosyaları)\n├── Content/              (.uasset varlıkları ve .umap haritalar)\n│   ├── Blueprints/BP_*\n│   ├── Materials/M_*, MI_*\n│   └── Meshes/S_*, SK_*\n├── DerivedDataCache/     (Platforma göre derlenmiş veriler)\n├── Intermediate/         (Geçici veriler, CachedAssetRegistry.bin)\n├── Saved/                (Otomatik kayıtlar, loglar, ekran görüntüleri)\n└── [C++ ise] Binaries/ ve Source/\n\nTaşıma: Sağ Tık -> Asset Actions -> Migrate -> Hedef Content/"
+    },
+    {
+      "heading": "4. Gameplay Framework Sınıfları ve Görev Dağılımı",
+      "coreIdea": "Gameplay Framework; oyunun kurallarını, oyuncu girdisini, kamerayı, arayüzü ve seviyeler arası kalıcı veriyi sorumluluklara bölen hazır sınıf mimarisidir.",
+      "bulletPoints": [
+        "Game Mode sınıfı oyunun kurallarını, varsayılan Pawn/HUD/Controller sınıflarını ve yeniden doğma ya da süre mantığını yönetir; her seviyede yalnızca bir Game Mode aktiftir.",
+        "Proje genelinde Maps & Modes altından varsayılan Game Mode seçilir; belirli bir seviyede bunu geçersiz kılmak için World Settings içindeki GameMode Override kullanılır.",
+        "Pawn sınıfı oyuncu ya da yapay zekâ tarafından kontrol edilebilen aktörün dünyadaki fiziksel ve görsel temsilidir.",
+        "Player Controller, insan oyuncu ile Pawn arasındaki köprüdür; girdiyi işleyip Pawn'a hareket komutu verir ve Pawn yok olsa bile varlığını sürdürür.",
+        "HUD sınıfı ekrana çizilen 2B bilgi ögelerinin temel nesnesidir; her insan oyuncunun kendi viewport'u için ayrı bir HUD örneği bulunur.",
+        "Player State oyuncu adı, skor ve sıralama gibi katılımcı durumlarını (çok oyunculuda senkronize biçimde) tutar; yapay zekâ botları dışında AI bu nesneye sahip değildir.",
+        "Game State tüm oyuncuların listesi ve görev ilerlemesi gibi genel oyun durumunu sunucu ve istemcilerde paylaşır; Game Instance ise seviye değişiminde silinmeyen can/puan gibi verileri korur."
+      ],
+      "examTip": "Seviye geçişinde Game Mode ve Player Controller'ın sıfırlandığını, bu yüzden can veya toplam puan gibi kalıcı verilerin Game Instance içinde tutulduğunu unutma.",
+      "commonMistake": "Seviye değiştikçe korunması gereken oyuncu puanını Game Mode içinde saklamak ya da GameMode Override varken Project Settings'teki seçimin çalışmasını beklemek.",
+      "textDiagram": "[Game Instance]  <-- Seviye geçişlerinde SİLİNMEZ (Toplam Puan, Can)\n       |\n[Mevcut Level] -> [Game Mode] (Kurallar + GameMode Override)\n                     ├── [Game State]  (Genel oyun/görev durumu)\n                     ├── [Player State] (Oyuncu skoru, adı)\n                     ├── [HUD]          (2B ekran arayüzü)\n                     └── [Player Controller] ---> [Pawn] (Sahnedeki avatar)"
+    },
+    {
+      "heading": "5. 3B Koordinat Sistemi, Dönüşümler ve Sahne Organizasyonu",
+      "coreIdea": "Unreal Engine'de her aktörün konumu, dönüşü ve ölçeği kendi pivot noktasına göre X-Y-Z eksenlerinde hesaplanır ve Outliner/Layers araçlarıyla düzenlenir.",
+      "bulletPoints": [
+        "Koordinat renkleri sabittir: X ekseni kırmızı (ileri-geri), Y ekseni yeşil (sağ-sol), Z ekseni mavi (yukarı-aşağı); döndürmede X=Pitch, Y=Yaw, Z=Roll adını alır.",
+        "Tüm dönüşümler aktörün yerel ekseni olan Pivot Noktası baz alınarak uygulanır; pivot tabandaysa ölçek küçülünce nesne zemine bitişik kalır.",
+        "Araç kısayolları Q (Seç), W (Konum/Location), E (Döndürme/Rotation), R (Ölçek/Scale) ve aralarında geçiş için Boşluk (Space) tuşudur.",
+        "Dönüşüm modu World (dünya eksenlerine göre) veya Object/Relative (nesne ya da ebeveyn eksenine göre) olarak seçilebilir; Grid yapışma (Snap) hareketi 5'in katları, açıyı ise 360'ın bölenleriyle hizalar.",
+        "Motor ölçü birimi Unreal Unit'tir (1 uu = 1 cm); 180 uu boyundaki bir karakter için kapılar yaklaşık 220x130 uu, pencereler 180x110 uu oranlanır.",
+        "Outliner panelinde klasör oluşturma, arama çubuğunda '-' ile hariç tutma, sürükleyerek Ebeveyn-Çocuk ilişkisi kurma ve GroupActor (Lock/Unlock) ile toplu taşıma yapılabilir.",
+        "Window > Layers paneliyle sahne parçaları katmanlara ayrılıp tek tıkla gizlenebilir veya görünür yapılabilir."
+      ],
+      "examTip": "1 uu = 1 cm dönüşümünü, Q/W/E/R kısayollarını ve ebeveyn-çocuk ilişkisinde ebeveynin dönüşümünün çocuğu etkilerken çocuğun ebeveyni etkilemediğini iyi bil.",
+      "commonMistake": "Ebeveyne bağlı bir çocuk aktörde Rotation ayarını Relative yerine World bırakıp ebeveyn döndüğünde çocuğun neden dönmediğine şaşırmak.",
+      "textDiagram": "Eksenler & Kısayollar:\n  Z (Mavi / Roll)  ^   [Q] Seçim  [W] Taşı  [E] Döndür  [R] Ölçek\n                   |   [Space] Araçlar arası geçiş\n                   +---> Y (Yeşil / Yaw)\n                  /\n                 v  X (Kırmızı / Pitch)\n\nÖlçek Referansı (1 uu = 1 cm):\n  Karakter ≈ 180 uu  |  Kapı ≈ 220 x 130 uu  |  Pencere ≈ 180 x 110 uu"
+    },
+    {
+      "heading": "6. Statik Mesh Varlıkları, UV Haritaları ve Çarpışma Ayarları",
+      "coreIdea": "Statik Mesh'ler dış modelleme araçlarından .fbx veya .obj olarak içe aktarılan, UV kanalları, LOD seviyeleri ve çarpışma gövdeleri içeren temel 3B yapı taşlarıdır.",
+      "bulletPoints": [
+        "İçerik Tarayıcı'daki bir Statik Mesh Asset'inde (ör. çarpışma silme) yapılan değişiklik, sahnedeki tüm Statik Mesh Actor örneklerini etkiler; tekil aktör değişimi ise orijinali bozmaz.",
+        "UV Kanalı 0 materyal dokularını yüzeye sarmak için, UV Kanalı 1 ise Lightmap (ışık ve gölge) verilerini depolamak için kullanılır.",
+        "Çarpışma gövdesi (Collision) nesneyi saran basitleştirilmiş sınır şeklidir; kemer gibi içi geçilebilir modellerde otomatik kutu yerine çoklu Box Simplified veya Auto Convex Collision kullanılır.",
+        "Çok yüksek hassasiyet gerektiğinde Details > Collision Complexity ayarı Use Complex Collision as Simple yapılabilir ancak poligon başına kontrol performansı ciddi biçimde düşürür.",
+        "Mobilite ayarları ışık/gölge hesaplamasını belirler: Static (oyun içi hareket etmez, önceden pişirilir), Stationary (hareket etmez ama renk/yoğunluk değişebilir), Movable (fizik ve animasyon için tamamen dinamiktir).",
+        "Alt+C ile seviyedeki çarpışma gövdeleri görüntülenir; Collision Presets > Custom altında Ignore (yok say), Overlap (kesişme algıla) ve Block (geçişi engelle) tepkileri Object Type'a (WorldStatic/WorldDynamic) göre seçilir."
+      ],
+      "examTip": "UV Kanalı 0 (materyal) ile UV Kanalı 1 (Lightmap) farkı, Mobilite türleri ve üç çarpışma tepkisi (Ignore, Overlap, Block) çoktan seçmeli testlerin favorisidir.",
+      "commonMistake": "Bir kapı kemerinin otomatik çarpışma kutusunu düzenlemeden bırakıp karakterin kemer altından geçememesine neden olmak veya tüm dekorlara Complex Collision açıp FPS düşürmek.",
+      "textDiagram": "Statik Mesh Yapısı (.fbx / .obj)\n├── UV Kanalı 0 -> Materyal Dokusu | UV Kanalı 1 -> Lightmap (Işık/Gölge)\n├── Mobilite    -> Static (Pişmiş) | Stationary (Sabit) | Movable (Dinamik/Fizik)\n└── Çarpışma    -> [Alt+C] Görünüm\n                   ├── Simple / Auto Convex (Hızlı)\n                   ├── Use Complex as Simple (Poligon bazlı - Maliyetli)\n                   └── Tepkiler: Ignore (Yok Say) | Overlap (Kesiş) | Block (Engelle)"
+    },
+    {
+      "heading": "7. Fizik Sistemi, Fizik Materyalleri ve Physics Constraint",
+      "coreIdea": "Unreal Engine fizik motoru; kütle, yerçekimi, sürtünme ve kısıtlama eklemleri yardımıyla Statik Mesh aktörlerinin gerçekçi çarpışma ve hareket tepkileri üretmesini sağlar.",
+      "bulletPoints": [
+        "Temel terimler: Rigid Body (sert, şekil değiştirmeyen), Soft Body / Cloth (esnek/kumaş), Force (sürekli kuvvet) vs Impulse (anlık itme), Mass (kütle), Density (yoğunluk), Damping (sönümleme), Friction (sürtünme) ve Restitution (esneklik/sekme).",
+        "Varsayılan yerçekimi Project Settings > Engine > Physics içinde Z = -980 değerindedir; tek bir seviyede değiştirmek için World Settings > Override World Gravity kullanılır.",
+        "Bir Statik Mesh aktöründe Simulate Physics açılabilmesi için aktörün bir çarpışma gövdesine sahip olması ve Mobilite ayarının Movable olması gerekir.",
+        "Details > Physics sekmesinde Mass in kg, Enable Gravity, Constraints (Lock Rotation X/Y/Z), Start Awake (başlangıçta uyuma/uyanıklık) ve Physics Thruster ile itiş gücü ayarlanabilir.",
+        "Content Browser'da Physics > Physical Material ile oluşturulan fizik materyalleri Friction, Restitution ve Density değerlerini tanımlar; Phys Material Override ile aktöre atanır.",
+        "Fiziği simüle eden iki aktör Outliner'da birbirine bağlanırsa çalışma zamanında birbirini yok sayar; gerçek eklem (Ball-and-Socket, Hinge, Prismatic) kurmak için Physics Constraint aktörü (Constraint Actor 1 ve 2) kullanılır."
+      ],
+      "examTip": "Simulate Physics seçeneğinin neden pasif (tıklanamaz) göründüğünün cevabı 'Statik Mesh'in çarpışma gövdesi olmamasıdır'; bunu mutlaka hatırla.",
+      "commonMistake": "Fiziği simüle eden iki nesneyi menteşe gibi bağlamak için Outliner'da sürükleyip bırakmak (ikisi de Simulate Physics=True ise birbirini yok sayar; Physics Constraint gerekir).",
+      "textDiagram": "Fizik Aktifleştirme Kontrol Listesi:\n  1. Statik Mesh'te Collision Gövdesi var mı? -> Yoksa ekle\n  2. Mobility = Movable mı?                  -> Evet\n  3. Details > Physics > [x] Simulate Physics\n\nİki Fizik Gövdesini Bağlama:\n  [Aktör A] <--- Constraint Actor 1 --- [Physics Constraint] --- Constraint Actor 2 ---> [Aktör B]\n  (Türler: Ball-and-Socket / Hinge / Prismatic)"
+    },
+    {
+      "heading": "8. Blueprint Türleri ve Görsel Kodlama Altyapısı",
+      "coreIdea": "Blueprintler, kaynak kodun Bytecode ara diline çevrilip Sanal Makine tarafından işlendiği düğüm tabanlı görsel betik sistemidir ve kullanım amacına göre sekiz türe ayrılır.",
+      "bulletPoints": [
+        "Derleme kaynak kodu makine diline çevirirken Blueprintler Bytecode'a derlenir ve Virtual Machine üzerinde çalıştığı için saf C++ koduna göre yavaş kalabilir; paketlemede Nativization bu farkı azaltabilir.",
+        "Level Blueprint her seviyeye özel global olay grafiğidir; Viewport, Components paneli ve Construction Script içermez.",
+        "Blueprint Class içerik tarayıcıda oluşturulup saklanır; içine bileşen, değişken ve kod eklenerek sahneye birden fazla aktör örneği yerleştirilebilir.",
+        "Data-only Blueprint yalnızca üst sınıftan miras alınan özellikleri değiştirmek için sade editör açar; istenirse tam Blueprint editörüne çevrilebilir.",
+        "Blueprint Interface (yalnızca adı olan ortak işlev imzaları) farklı Blueprint'ler arasında veri paylaşımı sağlar; Blueprint Macros ise yeniden kullanılabilir düğüm gruplarını daraltarak okunabilirliği artırır.",
+        "Enumeration tam sayılar yerine anlamlı adlar (0=Ana Menü, 1=Oyun) sunar; Structure ise can, cephane ve konum gibi farklı değişkenleri tek bir özel veri yapısında toplar.",
+        "Animation Blueprint, Skeletal Mesh'lerin kemik pozlarını ve animasyon geçişlerini kare bazlı yönetir."
+      ],
+      "examTip": "Level Blueprint ile Blueprint Class arasındaki temel farkları (sahneye bağlılık vs yeniden kullanılabilir varlık; panel farkları) ve Enumeration vs Structure ayrımını iyi kavra.",
+      "commonMistake": "Level Blueprint içinde yazdığı bir mekaniği başka bir haritada da doğrudan kullanabileceğini sanmak (birden çok seviyede gereken mantık Blueprint Class içine yazılmalıdır).",
+      "textDiagram": "Blueprint Çalışma Süreci:\n  [Blueprint Düğümleri] --(Derle)--> [Bytecode] --> [Virtual Machine] --> [Donanım]\n\nBlueprint Türleri:\n  ├── Level Blueprint      : Sadece o seviyeye özel akış\n  ├── Blueprint Class      : Tekrar kullanılabilir aktör şablonu\n  ├── Data-only Blueprint  : Sadece üst sınıf özelliklerini ayarlar\n  ├── Blueprint Interface  : Sınıflar arası ortak mesaj/veri köprüsü\n  ├── Blueprint Macros     : Paylaşılan daraltılmış düğüm kalıbı\n  ├── Enumeration / Struct : Sıralı isim listesi / Karma veri paketi\n  └── Animation Blueprint  : İskelet ve poz geçiş kontrolü"
+    },
+    {
+      "heading": "9. Blueprint Editörü, Düğümler, Pinler, Kablolar ve Değişkenler",
+      "coreIdea": "Blueprint editörü; bileşen hiyerarşisini, değişkenleri ve Event Graph üzerindeki renk kodlu pin-kablo akışını tek pencerede yönetir.",
+      "bulletPoints": [
+        "Blueprint editörü altı parçadan oluşur: Menü Çubuğu, Araç Çubuğu (Compile/Save), Components Paneli, My Blueprint Paneli, Details Paneli ve Event Graph.",
+        "Event Graph kodun kalbidir; soldaki giriş pinleri ve sağdaki çıkış pinleri akış (beyaz yürütme pinleri) veya veri (veri türüne göre renkli pinler) taşır.",
+        "Kablo bağlarken aynı tip pinler sürüklenir ya da pin boşluğa bırakılıp bağlam menüsünden uyumlu düğüm seçilir; bağlantıyı kesmek için Alt + Tık veya sağ tık > Break link kullanılır.",
+        "Olay (Event) düğümleri kırmızıdır ve akışı başlatır; Fonksiyon düğümleri mavidir, bir Target (varsayılan self) üzerinde işlem yapar ve sonuç döndürebilir.",
+        "Değişken renkleri veri tipini belli eder: Boolean (kırmızı), Integer (camgöbeği), Float (yeşil), String (fuşya), Text (pembe), Vector (altın), Rotator (eflatun), Transform (turuncu), Object (mavi).",
+        "My Blueprint'ten grafiğe sürüklenen değişkende GET (akış pinsiz okuma) veya SET (akış pinli değer atama) seçilir; varsayılan değer girebilmek için en az bir kez Compile yapılmalıdır.",
+        "Operatörler (toplama, çıkarma, karşılaştırma) verileri işlerken Branch ve Loop gibi akış kontrol düğümleri yürütme yolunu belirler."
+      ],
+      "examTip": "Akış (Execution) pinlerinin beyaz renkli olduğunu, GET düğümünde akış pini bulunmadığını, SET düğümünde ise akış pini olduğunu ve yeni değişkenin varsayılan değeri için Compile gerektiğini bil.",
+      "commonMistake": "Yeni oluşturduğu bir değişkene Details panelinden başlangıç değeri vermeye çalışıp seçeneği görememek (önce Compile düğmesine basmak gerekir).",
+      "codeExample": "// Event Graph Örnek Akış (Renkli Pin & Akış Mantığı):\n[Kırmızı: Event BeginPlay] ==(Beyaz Akış)==>\n  [SET Can (Integer - Camgöbeği): 100] ==>\n  [Branch (Koşul: Can <= 0 ?)]\n    ├── True  ==> [Mavi Fonksiyon: Print String (In String: \"Oyun Bitti\")]\n    └── False ==> [Mavi Fonksiyon: Print String (In String: \"Devam\")]\n\n// Değişken Erişimi:\n// GET Can ---> (Akış pini YOK, sadece veri kablosu)\n// SET Can ---> (Hem beyaz akış giriş/çıkışı hem veri girişi VAR)"
+    },
+    {
+      "heading": "10. Seviye Blueprinti, Tetikleyiciler ve Çarpışma Olayları",
+      "coreIdea": "Seviye Blueprinti; sahneye yerleştirilmiş Trigger aktörleri ve Aktör Referans Değişkenleri aracılığıyla oyuncunun çevresel etkileşimlerini yönetir.",
+      "bulletPoints": [
+        "Place Actors panelinde dört tetikleyici bulunur: Trigger Box, Trigger Capsule, Trigger Sphere ve Trigger Volume; bunlar görünmez kesişim bölgeleri tanımlar.",
+        "Test sırasında tetikleyici sınırlarını oyun içinde görebilmek için Details > Rendering altındaki Actor Hidden in Game işareti geçici olarak kaldırılabilir.",
+        "Seviye Blueprinti sahnedeki aktörleri doğrudan tanımaz; aktörü seçip grafikte sağ tıklayarak olay eklenir veya 'Create a Reference to [Aktör]' ile mavi referans değişkeni oluşturulur.",
+        "Overlap olayları (OnActorBeginOverlap / OnActorEndOverlap) çarpışma gövdeleri kesişmeye başladığında ve bittiğinde birer kez tetiklenir (ör. alana girince hız düşürme veya materyal değiştirme).",
+        "Hit olayları iki aktörün çarpışma gövdeleri fiziksel olarak birbirine vurduğunda oluşur; çalışması için her iki tarafta da Block tepkisinin ve ilgili Simulation Generates Hit Events ayarının açık olması gerekir.",
+        "Aktör referansına bağlanan Set Material veya Set Actor Location gibi fonksiyon düğümleri sahnedeki nesnenin görünümünü ve konumunu dinamik olarak günceller."
+      ],
+      "examTip": "Begin Overlap / End Overlap ile Hit olayı arasındaki farkı ve Trigger aktörünün test sırasında görünür olması için Actor Hidden in Game seçeneğinin kapatıldığını unutma.",
+      "commonMistake": "Overlap beklenen bir Trigger ya da Statik Mesh'te Collision tepkisini Block bırakıp karakterin içeri girememesine yol açmak veya Hit olayında Block açmamak.",
+      "codeExample": "// Seviye Blueprinti: TriggerBox ile Sandalye Materyali Değiştirme\n[OnActorBeginOverlap (TriggerBox)] ==>\n  [Print String (\"Alana girildi.\")] ==>\n  [Set Material (Target: Chair_Ref, Material: M_Metal_Gold)]\n\n[OnActorEndOverlap (TriggerBox)] ==>\n  [Print String (\"Alandan çıkıldı.\")] ==>\n  [Set Material (Target: Chair_Ref, Material: M_Chair_Orijinal)]"
+    },
+    {
+      "heading": "11. Blueprint Sınıfları, Kalıtım ve BP_Damage Tasarımı",
+      "coreIdea": "Blueprint Class yapısı, nesne tabanlı programlamadaki kalıtım ve geçersiz kılma ilkelerini görsel bileşenler ve olaylarla birleştirerek yeniden kullanılabilir aktörler üretir.",
+      "bulletPoints": [
+        "Class bir şablon, Object bu şablonun örneği, Actor ise sahneye yerleştirilebilen temel nesne sınıfıdır; sahnede oluşturma işlemine Spawn denir.",
+        "Inheritance (kalıtım) ile bir Parent Class'tan (üst sınıf) türetilen Child Class (alt sınıf) tüm değişken, bileşen ve işlevleri miras alır ve Override ile davranışları özelleştirebilir.",
+        "Actor Blueprint editörü Level Blueprint'ten farklı olarak Components paneli, Viewport ve nesne doğarken çalışan Construction Script sekmesini içerir.",
+        "Ana Blueprint sınıfında yapılan değişiklik sahnedeki tüm örnekleri günceller; ancak tek bir örnekte (ör. silindiri koni yapmak) yapılan yerel değişiklik o örnekte üst sınıf değerini geçersiz kılar.",
+        "BP_Damage uygulamasında Box Collision (DamageTrigger) ve Statik Mesh (SM_Damage) bileşenleri eklenir; Begin Overlap akışı Do Once düğümüyle tek seferlik tetiklemeye sınırlandırılır.",
+        "Akış sırasıyla Apply Damage (Base Damage: 25), Play Sound at Location (Explosion_Cue), Spawn Emitter at Location (P_Explosion) ve 3 saniye Delay sonrası Do Once Reset piniyle yeniden aktifleşir.",
+        "Değişkenin yanındaki göz simgesi açılarak (Instance Editable) sahneye konulan her BP_Damage kopyası için PatlarMi gibi farklı başlangıç davranışları seçilebilir."
+      ],
+      "examTip": "Do Once düğümünün Delay sonrası Reset pinine bağlanmasının amacını (3 saniye bekleme/soğuma süresi) ve sınıf değişikliği ile örnek (instance) geçersiz kılma farkını kavra.",
+      "commonMistake": "Do Once çıkışını doğrudan Delay olmadan Reset'e bağlamak veya göz simgesini açmadan sahnedeki her aktör örneği için ayrı değişken değeri atamaya çalışmak.",
+      "codeExample": "// BP_Damage (Actor Blueprint) Event Graph Akışı:\n[On Component Begin Overlap (DamageTrigger)]\n  -->(Exec)--> [Do Once]\n                 |--(Completed)--> [Branch (Condition: PatlarMi)]\n                                      |--(True)--> [Apply Damage (Damaged Actor: Other Actor, Base Damage: 25.0)]\n                                                   --> [Play Sound at Location (Explosion_Cue, Loc: GetActorLocation)]\n                                                   --> [Spawn Emitter at Location (P_Explosion, Loc: GetActorLocation)]\n                                                   --> [Delay (3.0 sn)] --> (Do Once: Reset)"
+    },
+    {
+      "heading": "12. Kullanıcı Girişi, Input Mapping ve VR Kontrolcüleri",
+      "coreIdea": "Unreal Engine girdi sistemi ham donanım sinyallerini Action ve Axis olaylarına dönüştürerek belirlenmiş bir öncelik yığını üzerinden oyun mantığına iletir.",
+      "bulletPoints": [
+        "Action girişleri tuşa basma/bırakma gibi tek seferlik olayları, Axis girişleri ise fare hareketi veya analog çubuk gibi sürekli [0, 1] ya da [-1, 1] aralığındaki float değerlerini üretir.",
+        "Edit > Project Settings > Engine > Input altındaki Input Mapping, W/A/S/D ve yön tuşları gibi farklı donanımları tek bir olay adına bağlar ve DefaultInput.ini dosyasında saklanır.",
+        "Axis Mapping içinde W için Scale=1.0, S için Scale=-1.0 tanımlanarak kod yazmadan ileri-geri yön çarpanı elde edilir.",
+        "Girdi işleme sırası: PlayerInput -> Auto Receive Input açık Aktör -> PlayerController -> Level Blueprint -> sahip olunan Pawn -> Game Logic.",
+        "Bir katman girdiyi tüketirse (Consume Input) alt katmanlara geçmez; bu yüzden envanter veya duraklatma gibi genel kontroller PlayerController'da, hareket kodları ise Pawn'da yazılır.",
+        "Sanal Gerçeklik (VR) projelerinde başlık ve el kontrolcülerini düşük gecikmeyle izlemek için aktöre Motion Controller bileşeni eklenir ve Motion Source (Left/Right) seçilir."
+      ],
+      "examTip": "Action ve Axis eşlemelerinin farkını, W(+1)/S(-1) Axis mantığını ve girdi öncelik sırasını (Input Enabled Actor -> PlayerController -> Level BP -> Pawn) mutlaka bil.",
+      "commonMistake": "Normal bir aktörde Auto Receive Input özelliğini Disabled bırakıp klavye tuş olayının neden çalışmadığını aramak veya karakter hareket kodunu Level Blueprint içine yazmak.",
+      "textDiagram": "Kullanıcı Girişi Yığını (Input Stack):\n  [Donanım: Klavye, Fare, Gamepad, VR]\n                 |\n                 v\n          [PlayerInput] (DefaultInput.ini: Action / Axis Mapping)\n                 |\n                 v  (Girdi tüketilmezse aşağı iner)\n  1. Auto Receive Input Açık Aktör\n  2. PlayerController (Menü, Envanter, Duraklatma)\n  3. Level Blueprint  (Test / Seviyeye özel tekil olay)\n  4. Pawn             (Yürüme, zıplama, kamera hareketi)\n                 |\n                 v\n        [Blueprint / C++ Game Logic]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir Unreal Engine projesinde seviyeler arası geçiş yapıldığında silinmesini istemediğimiz toplam puan veya oyuncu canı gibi veriler hangi Gameplay Framework sınıfında saklanmalıdır?",
+      "options": [
+        "Game Mode",
+        "Player Controller",
+        "Game Instance",
+        "Level Blueprint"
+      ],
+      "correctIndex": 2,
+      "explanation": "Game Mode, Player Controller ve Level Blueprint seviye değiştiğinde yeniden oluşturulup sıfırlanır. Game Instance ise oyun açık kaldığı sürece seviyeler arası veriyi korur."
+    },
+    {
+      "question": "Details panelinde bir Statik Mesh aktörünün Simulate Physics onay kutusu pasif (işaretlenemez) görünüyorsa bunun en olası nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Statik Mesh varlığında çarpışma gövdesi (Collision) bulunmaması",
+        "Starter Content paketinin projeye eklenmemiş olması",
+        "Outliner panelinde aktörün bir klasör içine taşınmış olması",
+        "Viewport modunun Lit yerine Wireframe olarak seçilmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fizik simülasyonunun çalışabilmesi için Statik Mesh varlığının tanımlı bir çarpışma gövdesine (Collision) sahip olması gerekir; aksi hâlde Simulate Physics etkinleştirilemez."
+    },
+    {
+      "question": "Blueprint Event Graph üzerinde veri pinleri ve değişkenlerle çalışırken aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "GET değişken düğümlerinde beyaz renkli akış (Execution) giriş ve çıkış pinleri bulunur.",
+        "Boolean değişkenler camgöbeği, Integer değişkenler ise kırmızı renkte gösterilir.",
+        "Yeni oluşturulan bir değişkene Details panelinden başlangıç değeri verebilmek için Blueprint en az bir kez Compile edilmelidir.",
+        "SET değişken düğümleri yalnızca veri pini içerir ve akış kablosuna bağlanmaz."
+      ],
+      "correctIndex": 2,
+      "explanation": "Yeni tanımlanan bir değişkenin varsayılan (Default Value) alanının Details panelinde aktif olması için Blueprint'in en az bir kez Compile edilmesi gerekir. GET düğümünde akış pini yoktur, SET düğümünde vardır."
+    },
+    {
+      "question": "Bir projedeki materyal ve doku bağımlılıklarını bozmadan bir grup Statik Mesh ve Blueprint varlığını başka bir UE5 projesine taşımanın doğru yolu nedir?",
+      "options": [
+        "Content klasöründeki .uasset dosyalarını Windows Gezgini'nden kopyala-yapıştır yapmak",
+        "Content Browser'da varlıkları seçip sağ tıklayarak Asset Actions > Migrate komutunu kullanmak",
+        "Outliner panelinden aktörleri kopyalayıp diğer projenin Viewport'una yapıştırmak",
+        "DerivedDataCache klasörünü hedef projenin kök dizinine taşımak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Asset Actions > Migrate komutu seçilen varlıklarla birlikte tüm bağımlı materyal, doku ve alt varlıkları klasör hiyerarşisini ve referanslarını bozmadan hedef projenin Content klasörüne aktarır."
+    },
+    {
+      "question": "TriggerBox ile bir kapı veya materyal tetiklemesi kodlanırken iki aktörün fiziksel olarak birbirinin içinden geçmeden çarpıp çarpmadığını algılayan olay ve gerekli çarpışma tepkisi hangisidir?",
+      "options": [
+        "Begin Overlap olayı ve Ignore tepkisi",
+        "Event Tick olayı ve No Collision ayarı",
+        "Hit olayı ve her iki aktörde Block tepkisi",
+        "End Overlap olayı ve WorldStatic ayarı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hit olayı, iki aktörün çarpışma gövdeleri birbirine fiziksel olarak temas ettiğinde tetiklenir ve çalışması için her iki aktörde de Block çarpışma tepkisinin seçili olması gerekir."
+    }
+  ]
+}

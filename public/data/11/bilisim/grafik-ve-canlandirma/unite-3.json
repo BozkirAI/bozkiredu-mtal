@@ -1,0 +1,178 @@
+{
+  "id": "11-bilisim-gc-u3",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Grafik ve Canlandırma",
+  "unitNumber": 3,
+  "title": "Hareketli Görüntüler",
+  "estimatedMinutes": 65,
+  "summaryCards": [
+    {
+      "heading": "Kompozisyon Oluşturma, Ayarlar ve Katman Sıralaması",
+      "coreIdea": "Hareketli görüntü projelerinde resim, video, ses ve şekiller bir kompozisyon içinde katmanlar hâlinde bir araya getirilir; kompozisyonların içine başka kompozisyonlar da yerleştirilebilir ve katman hiyerarşisi sahnedeki görünüm sırasını belirler.",
+      "bulletPoints": [
+        "Yeni kompozisyon Composition > New Composition (Ctrl+N) ile veya Project panelindeki bir dosyayı Create a New Composition simgesine sürükleyerek oluşturulur.",
+        "Sürükle-bırak yöntemiyle oluşturulan kompozisyon kaynak dosyanın çözünürlük, süre ve fps değerlerini otomatik alır; sonradan düzenlemek için Ctrl+K (Composition Settings) açılır.",
+        "Kompozisyon ayarlarında Composition Name, Preset, Frame Rate (fps), Width/Height, Duration ve Background Color belirlenir.",
+        "Zaman çizelgesinde en üstte yer alan katman Composition panelinde diğer tüm katmanların önünde görünür; sıralama sürükle-bırak ile değiştirilir."
+      ],
+      "examTip": "Okul yazılılarında Composition Settings (Ctrl+K) ile New Composition (Ctrl+N) kısayolları ve 'En üst katman sahnede en önde görünür' kuralı sıkça sorulur.",
+      "commonMistake": "Bir video dosyasını farklı ayarlarla elle açılmış bir kompozisyona koyup çözünürlük/fps uyumsuzluğu yaşamak yerine, videoyu New Composition simgesine sürüklemek ayarları otomatik eşitler.",
+      "textDiagram": "[Kompozisyon Oluşturma ve Katman Sırası]\n  Project Paneli --(Sürükle-Bırak)--> [New Comp Simgesi] => Kaynakla aynı FPS & Boyut\n  Composition > New Comp (Ctrl+N)  --> Özel Width, Height, FPS, Duration (Düzenle: Ctrl+K)\n\n  Timeline Sırası       Composition Sahnesi\n  [1] Üst Katman   ===> En önde (diğerlerini örter)\n  [2] Orta Katman  ===> Ortada\n  [3] Alt Katman   ===> En arkada (zemin)"
+    },
+    {
+      "heading": "Transform Özellikleri ve Ön İzleme (Preview) Kısayolları",
+      "coreIdea": "Her katman standart olarak Transform menüsüne sahiptir; çapa noktası, konum, ölçek, döndürme ve şeffaflık parametreleri klavye kısayollarıyla hızla açılır ve yapılan hareketler farklı ön izleme yöntemleriyle kontrol edilir.",
+      "bulletPoints": [
+        "Anchor Point (A) tüm ölçekleme ve döndürme hareketlerinin merkez noktasını, Position (P) X-Y (ve 3D'de Z) koordinatını belirler.",
+        "Scale (S) genişlik ve yükseklik oranını ayarlar; zincir simgesi kapatıldığında yatay ve dikey boyutlar birbirinden bağımsız değiştirilebilir.",
+        "Rotation (R) değerindeki '3x+180' ifadesi nesnenin 3 tam tur ve ek 180 derece (toplam 3,5 tur) döneceğini gösterir; Opacity ise %0 görünmezlik ile %100 tam görünürlük arasında şeffaflık verir.",
+        "Ön izleme RAM kapasitesine bağlı olarak Spacebar, Shift+Spacebar, Numpad 0, Shift+Numpad 0, Alt+Numpad 0 kısayollarıyla veya Preview panelinden (Ctrl+3) başlatılır."
+      ],
+      "examTip": "Sınav sorularında Rotation alanındaki '2x+90' veya '3x+180' yazımının anlamı sorulur: İlk sayı tam tur sayısını, artıdan sonraki sayı ise ek derece açısını ifade eder.",
+      "commonMistake": "Scale özelliğinde zincir (orantı kilidi) simgesini kaldırmadan tek eksende esnetme yapmaya çalışmak iki değerin de birlikte değişmesine neden olur.",
+      "textDiagram": "+--------------------+----------+---------------------------------------------+\n| Transform Özelliği | Kısayol  | İşlevi ve Değer Yapısı                      |\n+--------------------+----------+---------------------------------------------+\n| Anchor Point       | A        | Dönüş ve ölçekleme merkez noktası           |\n| Position           | P        | X, Y (3D katmanda Z) sahne konumu           |\n| Scale              | S        | % Genişlik / Yükseklik (Zincir = Oran kilidi)|\n| Rotation           | R        | Tur x + Açı° (örn. 3x+180° = 3,5 tur)       |\n| Opacity            | T        | %0 (görünmez) .. %100 (tam opak) şeffaflık  |\n+--------------------+----------+---------------------------------------------+\nÖn İzleme: Spacebar | Numpad 0 | Window > Preview (Ctrl+3) > Play"
+    },
+    {
+      "heading": "Anahtar Kare (Keyframe) Yönetimi ve Grafik Editör",
+      "coreIdea": "Katman özelliklerini zaman içinde değiştirmek için en az iki anahtar kare kullanılır; anahtar kareler arasındaki mesafe hızı belirlerken, Grafik Editör X ve Y hareket eğrilerini görsel olarak düzenlemeye imkân tanır.",
+      "bulletPoints": [
+        "Current Time Indicator (CTI) başlangıç süresine getirilip özelliğin yanındaki kronometre simgesine basılarak ilk anahtar kare oluşturulur; sonraki bir sürede değer değiştirildiğinde veya Add/Remove Keyframe simgesine basıldığında ikinci anahtar kare eklenir.",
+        "Anahtar kareler birbirine yaklaştırıldığında dönüşüm daha hızlı, birbirinden uzaklaştırıldığında ise daha yavaş gerçekleşir.",
+        "Tek veya Shift ile seçili birden fazla anahtar kare Delete ile silinir; CTI üzerindeki kare simgeye tekrar tıklanarak kaldırılır; kronometreye tıklanırsa o özelliğe ait tüm anahtar kareler silinir.",
+        "Anahtar kareler sürükle-bırak ile veya Ctrl+X / Ctrl+V kısayollarıyla farklı zaman noktalarına taşınabilir.",
+        "Grafik Editör (Graph Editor) açıldığında Position için kırmızı çizgi X konumunu, yeşil çizgi Y konumunu gösterir; çizgiyi yukarı-aşağı çekmek konumu, sağa-sola çekmek süreyi değiştirir."
+      ],
+      "examTip": "Bir özelliğin yanındaki aktif (mavi) kronometre simgesine tekrar tıklarsan o özelliğe eklediğin TÜM anahtar kareler silinir; tek bir kareyi silmek için Delete tuşunu veya elmas simgesini kullan.",
+      "commonMistake": "İlk anahtar kareyi koyduktan sonra zaman göstergesini (CTI) başka bir saniyeye kaydırmadan değeri değiştirmek, yeni bir hareket oluşturmak yerine ilk anahtar karenin değerini ezer.",
+      "textDiagram": "[Keyframe Zaman-Hız İlişkisi]\n  <>--------<>   (Uzak aralık = Yavaş animasyon)\n  <>--<>         (Yakın aralık = Hızlı animasyon)\n\n[Grafik Editör (Graph Editor) Renkleri - Position]\n  Kırmızı Eğri : X Ekseni (Yukarı = X artar | Aşağı = X azalır)\n  Yeşil Eğri   : Y Ekseni (Sağa = Süre uzar | Sola = Süre kısalır)"
+    },
+    {
+      "heading": "Katman Türleri, Karışım Modları, Stiller ve Pre-composition",
+      "coreIdea": "Kompozisyona Solid, Text, Light, Camera, Null Object, Shape ve Adjustment Layer gibi özel katmanlar eklenebilir; katmanlar Blending Modes ve Layer Styles ile zenginleştirilip kalabalık projelerde Pre-composition içine toplanabilir.",
+      "bulletPoints": [
+        "Layer > New > Solid ile arka plan veya efekt zemini olarak kullanılan katı katman oluşturulur; Make Comp Size sahne boyutunu alır, Square Pixels döndürmede şekil bozulmasını önler.",
+        "Her katman satırında Göz (gizle), Hoparlör (ses kapat), Solo/Nokta (yalnızca bu katmanı göster) ve Kilit (düzenlemeyi engelle) anahtarları bulunur.",
+        "Toggle Switches / Modes düğmesiyle açılan Blending Modes (Screen, Hue, Saturation, Color vb.), seçili katmanın yalnızca altındaki katmanla renk karışımı yapmasını sağlar.",
+        "Katmana sağ tıklanıp Layer Styles (örn. Stroke) eklendiğinde Blend Mode, Color, Size, Opacity ve Position parametreleri ayrı ayrı anahtar kareyle hareketlendirilebilir.",
+        "Çok sayıda katman seçilip sağ tık > Pre-compose (Move all attributes into the new composition) ile tek bir ön kompozisyon katmanına toplanarak Timeline karmaşası azaltılır."
+      ],
+      "examTip": "Sınavlarda 'Solo' (nokta) simgesi sık sorulur: Solo işaretlendiğinde yalnızca işaretli katman veya katmanlar görünür kalır, diğer tüm katmanlar geçici olarak gizlenir.",
+      "commonMistake": "Pre-compose yaparken Move all attributes seçeneğini işaretlemeyi atlamak, mevcut katman efektlerinin ve animasyonlarının yeni alt kompozisyona taşınmasını engelleyebilir.",
+      "textDiagram": "+--------------------+--------------------------------------------------------+\n| Katman / Özellik   | Temel Görevi                                           |\n+--------------------+--------------------------------------------------------+\n| Solid Layer        | İstenen renk ve çözünürlükte katı zemin/efekt katmanı  |\n| Adjustment Layer   | Üzerindeki efektleri kendinden alttaki katmanlara yansıtır|\n| Null Object        | Çıktıda görünmez; diğer katmanları yönlendiren kılavuz |\n| Blending Mode      | Üst katmanı alt katmanla harmanlar (Screen, Hue, Color)|\n| Pre-composition    | Çoklu katmanı tek katman altında gruplar (düzen sağlar)|\n+--------------------+--------------------------------------------------------+"
+    },
+    {
+      "heading": "Zaman Cetveli (Timeline) İşlevleri, Çalışma Alanı ve Katman Kesme",
+      "coreIdea": "Timeline paneli katmanların başlangıç-bitiş sürelerini, çalışma alanı sınırlarını ve ön-render durumunu gösterir; katman çubukları kısaltılıp taşınabilir veya belirli bir karede bölünebilir.",
+      "bulletPoints": [
+        "Zaman Gezgini Çubuğu cetveli belirli kare aralığına yakınlaştırır; Çalışma Alanı Süre Çubuğu (Work Area) ise çıktıda render edilecek aralığı sınırlar (B ile başlangıç, N ile bitiş konur).",
+        "Çalışma alanı süre çubuğu üzerinde sağ tıklanıp Trim Comp to Work Area seçilirse tüm kompozisyon süresi seçilen aralığa göre kırpılır.",
+        "Kompozisyon Ön Render Göstergesinde yeşil renkte görünen bölümler RAM'e alınmış ve akıcı oynatılabilen kısımları ifade eder.",
+        "Fotoğraf, Text ve Shape katmanları kompozisyon süresi kadar oluşur ve uzatılabilir; video ve ses katmanları ise kendi dosya sürelerinden daha fazla uzatılamaz, yalnızca uçlarından kırpılır.",
+        "CTI istenen zamana getirilip Ctrl+Shift+D tuşlandığında seçili katman tam o noktadan iki ayrı katmana bölünür."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda B (Beginning), N (eNd) ve Ctrl+Shift+D (Katmanı böl/Split Layer) kısayolları zaman çizelgesi kontrolünün vazgeçilmez üçlüsüdür.",
+      "commonMistake": "Render alırken kompozisyonun yalnızca ilk 5 saniyesini almak isteyip Work Area çubuğunu (B ve N) ayarlamamak tüm boş sürenin de render edilmesine yol açar.",
+      "textDiagram": "[Timeline Zaman Çubuğu Kontrolleri]\n  [Zaman Gezgini]  : Kare bazlı yakınlaştırma/uzaklaştırma\n  [Work Area (B/N)]: B = Başlangıç | N = Bitiş | Sağ Tık > Trim Comp to Work Area\n  [Yeşil Şerit]    : RAM ön-render tamamlanmış, takılmadan oynayan alan\n  [Ctrl + Shift + D]: CTI konumundan katmanı iki parçaya keser"
+    },
+    {
+      "heading": "Yazı Oluşturma, Source Text, Path Options, Animate ve Hazır Efektler",
+      "coreIdea": "Yazı katmanları Character ve Paragraph panelleriyle biçimlendirilir, Align ile hizalanır; Source Text, Path Options, Animator Range Selector veya hazır Animation Presets efektleriyle dinamik metin animasyonlarına dönüştürülür.",
+      "bulletPoints": [
+        "Yazı katmanı Toolbar'daki Type aracı (Ctrl+T) ile ya da sağ tık / Layer > New > Text komutuyla eklenir; karakter ve paragraf özellikleri ilgili panellerden, hizalama ise Align panelinden yapılır.",
+        "Text > Source Text özelliğine anahtar kare verilerek belirli saniyelerde metnin kendisi değiştirilebilir (örneğin 5'ten 0'a geri sayan sayaç).",
+        "Yazı katmanı seçiliyken çizilen maske, Text > Path Options > Path üzerinden seçilirse metin o yol üzerinde hizalanır; Reverse Path dışa çevirir, Force Alignment çevreye yayar, First/Last Margin ile döndürülür.",
+        "Animate menüsünden Position veya Scale eklendiğinde oluşan Animator 1 > Range Selector 1 içindeki Start (%0 ilk harf - %100 son harf) değeri anahtar karelenerek harf harf animasyon yapılır.",
+        "Effects & Presets > Animation Presets > Text (ör. Foggy) veya Backgrounds (ör. Deep Tissue) altındaki hazır ön ayarlar çift tıklanarak uygulanır ve oluşan anahtar kareler zaman çizelgesinde kaydırılabilir."
+      ],
+      "examTip": "Bir yazıyı daire etrafında döndürmek istediğinde yazı katmanı seçiliyken Ellipse Tool ile maske çizip Path Options > Path = Mask 1 seçmen, ardından First Margin değerini anahtar karelemen gerekir.",
+      "commonMistake": "Metin içeriğini zamanla değiştirmek (geri sayım gibi) için yeni katmanlar açmak yerine tek katman üzerinde Source Text kronometresini kullanmak çok daha temizdir.",
+      "textDiagram": "[Metin Animasyonu Yöntemleri]\n  1. Source Text        : Farklı saniyelerde metni değiştirir (Sayaç: 5 -> 4 -> 3...)\n  2. Path Options       : Yazıyı Mask 1 yolu üzerine oturtur (First/Last Margin ile dönme)\n  3. Animate > Animator : Range Selector (Start %0->%100) ile karakter bazlı hareket\n  4. Animation Presets  : Effect & Presets > Text > Blurs (Foggy) / Backgrounds"
+    },
+    {
+      "heading": "Şekil Katmanları, Kalem Aracı, Düzenleyiciler ve Kukla Aracı",
+      "coreIdea": "Temel geometrik şekiller ve Pen Tool ile çizilen vektörel yollar Shape Layer altında yönetilir; Repeater, Twist, Wiggle Paths ve Trim Paths düzenleyicileriyle şekiller canlandırılırken, Puppet Pin Tool karakter görsellerini eklem noktalarından hareketlendirir.",
+      "bulletPoints": [
+        "Hiçbir katman seçili değilken şekil çizilirse yeni Shape Layer oluşur; mevcut bir Shape Layer seçiliyken çizilirse yeni şekil aynı katmanın Contents bölümüne eklenir; resim/video seçiliyken çizilirse maske oluşur.",
+        "Pen Tool serbest şekil çizer; üst çubuktan Fill (None ile boşaltılabilir) ve Stroke (piksel kalınlığı) ayarlanır; Convert Vertex köşeleri eğime çevirir, Add/Delete Vertex nokta ekler veya siler.",
+        "Shape Layer > Contents > Add menüsündeki Repeater şekli Copies sayısınca çoğaltır; Twist referans noktadan büker; Wiggle Paths anahtar karesiz rastgele titreşim verir (Size, Detail, Points, Wiggles/Seconds).",
+        "Stroke altında Dashes (+) ile kesikli çizgi yapılır; Trim Paths düzenleyicisinin Start ve End (%0-%100) değerleri anahtar karelenerek çizginin çizilip kaybolma animasyonu oluşturulur.",
+        "Puppet Position Pin Tool genellikle arka planı şeffaf .png karakterlere eklem pinleri yerleştirir; oluşan Effects > Puppet > Deform altındaki pin Position anahtar kareleriyle el sallama gibi hareketler yapılır."
+      ],
+      "examTip": "Yazılılarda en çok karıştırılan durum: Aynı kompozisyonda iki şeklin birbirinden bağımsız Transform hareketi yapması isteniyorsa çizimden önce Timeline'da seçili katman olmamalıdır.",
+      "commonMistake": "Wiggle Paths düzenleyicisini ekledikten sonra animasyon için ayrıca anahtar kare koymaya çalışmak gereksizdir; Wiggles/Seconds değeri 0'dan büyük olduğu sürece hareket otomatik oluşur.",
+      "textDiagram": "[Shape Layer & Pen Seçim Kuralları]\n  Katman seçili DEĞİL  + Shape/Pen  ==> Yeni Shape Layer\n  Shape Layer seçili   + Shape/Pen  ==> Aynı Shape Layer > Contents içine eklenir\n  Resim/Video seçili   + Shape/Pen  ==> Seçili katmana Maske (Mask 1) olur\n\n[Contents > Add Düzenleyicileri]\n  |-- Repeater     : Copies ve Transform ile çoğaltma\n  |-- Twist        : Angle ve Center ile bükme\n  |-- Wiggle Paths : Size, Detail, Wiggles/s ile otomatik dalgalanma\n  |-- Trim Paths   : Start / End (%0..%100) ile yol çizme animasyonu"
+    },
+    {
+      "heading": "Hareket Takibi: Parent (Ebeveyn) İlişkisi ve Null Object",
+      "coreIdea": "Birden fazla katmanın birbirinin hareketini izlemesi veya kendi bireysel animasyonlarını koruyarak toplu biçimde hareket etmesi gerektiğinde Parent bağlama yöntemi ve kılavuz katman olan Null Object kullanılır.",
+      "bulletPoints": [
+        "Parent sütunundaki spiralli bağlama simgesi (Pick Whip) başka bir katmana sürüklenirse, alt katman (Child) üst katmanın (Parent) konum, ölçek ve dönüş hareketlerini aynen takip eder.",
+        "Yalnızca katmanın tamamı değil, bir katmanın tek bir Transform özelliği (örneğin Scale) başka bir katmanın farklı bir özelliğine (örneğin Rotation) bağlanabilir.",
+        "Parent ilişkisini sonlandırmak için katmanın Parent kutusundan None seçeneği işaretlenir.",
+        "Null Object sahnede kılavuz çerçevesi olarak görünen ancak render çıktısında görünmeyen boş bir katmandır.",
+        "Kendi içinde farklı animasyonlara sahip birden çok katman bir Null Object'e bağlandığında, Null Object'e verilen Transform animasyonu tüm bağlı katmanları toplu hâlde hareketlendirir."
+      ],
+      "examTip": "Sınavda 'Çıktıda görünmeyen ama birden çok katmanı aynı anda tek merkezden hareket ettirmek için kullanılan katman hangisidir?' sorusunun yanıtı Null Object'tir.",
+      "commonMistake": "Tüm katmanları bir Null Object'e bağlamadan önce Null Object'in konumunu (örneğin dönme merkezini) doğru yere yerleştirmemek, bağlı katmanların istenmeyen bir merkez etrafında dönmesine neden olur.",
+      "textDiagram": "[Parent - Child ve Null Object Hiyerarşisi]\n  [Null 1] (Kılavuz - Çıktıda görünmez, Rotation: 0° -> 40°)\n     ^--- (Parent bağı) --- [Text Katmanı 1] (Kendi Mask Expansion animasyonu var)\n     ^--- (Parent bağı) --- [Text Katmanı 2] (Kendi Mask Expansion animasyonu var)\n  Sonuç: İki yazı hem kendi maske animasyonunu oynatır hem Null 1 ile birlikte döner!"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir katmanın Rotation (R) özelliğine '3x+180' değeri girildiğinde nesne animasyon boyunca nasıl bir dönüş hareketi gerçekleştirir?",
+      "options": [
+        "180 piksel sağa kayar ve 3 saniye bekler.",
+        "3 tam tur döner ve üzerine 180 derece daha açı yapar.",
+        "Yalnızca 180 derece döner ve 3 kat büyür.",
+        "3 saniyede bir 180 derece geri zıplar."
+      ],
+      "correctIndex": 1,
+      "explanation": "Rotation değerindeki ilk sayı (3x) tam tur adedini, ikinci değer (+180) ise ek dönüş açısını ifade eder; toplam 3,5 tur dönüş yapılır."
+    },
+    {
+      "question": "Timeline panelinde bir katmanı tam Current Time Indicator (zaman imleci) konumundan iki ayrı katmana kesmek/bölmek için kullanılan klavye kısayolu hangisidir?",
+      "options": [
+        "Ctrl + K",
+        "Ctrl + Shift + D",
+        "Ctrl + N",
+        "Shift + Ctrl + I"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ctrl+Shift+D kısayolu seçili katmanı zaman imlecinin bulunduğu kareden iki ayrı katmana ayırır."
+    },
+    {
+      "question": "Timeline panelinde bir şekil katmanı seçiliyken araç çubuğundan yeni bir elips çizildiğinde gerçekleşen durum aşağıdakilerden hangisidir?",
+      "options": [
+        "Yeni elips bağımsız bir Shape Layer 2 katmanı olarak oluşur.",
+        "Yeni elips mevcut seçili Shape Layer katmanının Contents bölümüne eklenir.",
+        "Program otomatik olarak Pre-composition penceresini açar.",
+        "Seçili şekil katmanı tamamen silinir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Mevcut bir şekil katmanı seçiliyken yeni şekil çizilirse yeni şekil ayrı bir katman olmaz, seçili katmanın Contents içine eklenir ve ortak Transform değerlerini paylaşır."
+    },
+    {
+      "question": "Bir Text katmanına harflerin baştan sona sırayla ekrana gelmesini sağlayan 'Animator 1' hareketi eklenmek istendiğinde katman içindeki hangi menü kullanılır?",
+      "options": [
+        "Animate > Range Selector 1",
+        "Layer Styles > Remove All",
+        "Blending Mode > Screen",
+        "Wiggle Paths > Detail"
+      ],
+      "correctIndex": 0,
+      "explanation": "Text katmanında Animate menüsünden eklenen özellikler Animator 1 altında Range Selector 1 (Start %0 - %100) ile karakter bazında animasyon oluşturur."
+    },
+    {
+      "question": "Kendi içlerinde farklı animasyonlara sahip üç katmanı çıktıya görünmeyen tek bir merkez katmana bağlayarak hep birlikte döndürmek isteyen bir tasarımcı hangi katman türünü kullanmalıdır?",
+      "options": [
+        "Solid Layer",
+        "Null Object",
+        "Adjustment Layer",
+        "Camera Layer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Null Object sahnede kılavuz görevi gören ancak çıktıya yansımayan bir katmandır; diğer katmanlar Parent ile Null Object'e bağlanarak toplu hareket ettirilir."
+    }
+  ]
+}

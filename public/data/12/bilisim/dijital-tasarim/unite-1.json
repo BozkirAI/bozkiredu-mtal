@@ -1,0 +1,197 @@
+{
+  "id": "12-bilisim-dt-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Dijital Tasarım",
+  "unitNumber": 1,
+  "title": "Dijital Tasarım",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Dijital Tasarım Kavramı ve Tasarım Araçları",
+      "coreIdea": "Verilerin elektronik ekranlar üzerinde işlenip görselleştirilmesiyle kâğıt yerine bilgisayar ortamında model ve ürün geliştirme sürecine dijital tasarım denir. Çevrim içi (web tabanlı) ve çevrim dışı (masaüstü) çalışan birçok tasarım yazılımı bulunur. Web arayüzü üzerinden bulut tabanlı çalışan üç boyutlu modelleme araçları, projeleri tek kullanıcı hesabında sakladığı için farklı bilgisayarlardan ek kurulum gerektirmeden tasarıma devam etme kolaylığı sağlar.",
+      "bulletPoints": [
+        "Dijital tasarım araçları ücretli, ücretsiz, çevrim içi (tarayıcı tabanlı) veya çevrim dışı (yerel kurulum) seçeneklerle sunulur.",
+        "Bulut tabanlı web arayüzleri, öğrenci ve öğretmen hesaplarında tasarımların otomatik olarak senkronize edilmesini sağlar.",
+        "Üç boyutlu dijital modeller eğitim, prototipleme, mühendislik ve 3D baskı üretimi için doğrudan çıktıya dönüştürülebilir."
+      ],
+      "examTip": "Yazılı sınavlarda web tabanlı (çevrim içi) tasarım araçlarının en belirgin avantajı sorulduğunda 'tek kullanıcı hesabıyla her ortamdan tasarıma erişebilme' yanıtını vurgula.",
+      "commonMistake": "Dijital tasarım yazılımlarının yalnızca bilgisayara kurulan masaüstü programlardan ibaret olduğunu düşünmek.",
+      "textDiagram": "DİJİTAL TASARIM ARAÇLARININ SINIFLANDIRILMASI\n+-----------------------------+------------------------------------------+\n| Çalışma Ortamı              | Temel Özellik                            |\n+-----------------------------+------------------------------------------+\n| Çevrim İçi (Web Tabanlı)    | Kurulum gerektirmez, bulutta saklar      |\n| Çevrim Dışı (Masaüstü)      | Yerel donanım/GPU kullanır, ağsız çalışır|\n+-----------------------------+------------------------------------------+"
+    },
+    {
+      "heading": "Profil Hesabı Oluşturma, OAuth ve Güçlü Parola Ölçütleri",
+      "coreIdea": "Çevrim içi üç boyutlu tasarım platformlarını kullanabilmek için ücretsiz bir kişisel hesap açılır. Kullanıcılar geçerli bir e-posta adresiyle kayıt olabileceği gibi mevcut dış hesaplarını bağlayan OAuth kimlik doğrulama yöntemini de tercih edebilir. Hesap güvenliği açısından belirlenen parolaların belirli karmaşıklık kurallarına uyması gerekir; ayrıca profil ekranından ekran adı, avatar görseli, kısa tanıtım ve kullanım rolü (Öğrenci, Öğretmen vb.) güncellenir.",
+      "bulletPoints": [
+        "Kayıt sırasında ülke ve doğum tarihi bilgileri seçilir; hizmet şartları ve gizlilik beyanı onaylanır.",
+        "Güçlü parola ölçütleri en az 8 karakter uzunluğunda olmalı; en az 1 harf, 1 rakam ve en az 3 farklı karakter içermelidir.",
+        "OAuth yöntemi, harici bir servis sağlayıcı üzerinden parola paylaşmadan hızlı oturum açmayı mümkün kılar.",
+        "Profil düzenleme ekranında rol seçimi (Öğrenci, Öğretmen, Ebeveyn, Bireysel) çalışma deneyimini kişiselleştirir."
+      ],
+      "examTip": "Sınavda parola güvenliği sorulursa 'en az 8 karakter, en az 1 harf, 1 sayı ve 3 farklı karakter' ölçütlerini mutlaka eksiksiz sırala.",
+      "commonMistake": "Yalnızca ardışık rakamlardan veya 8 karakterden kısa sözcüklerden oluşan zayıf parolaların güvenli olduğunu varsaymak.",
+      "textDiagram": "HESAP OLUŞTURMA VE PROFİL DÜZENLEME AKIŞI\n[Hemen Katıl] -> [Kişisel Hesap Oluştur]\n                     |\n        +------------+------------+\n        v                         v\n[E-posta ile Kayıt]       [OAuth ile Giriş]\n        |\n        v\n[Ülke / Doğum Tarihi] -> [Güçlü Parola (8+ krk)] -> [Profil & Rol Seçimi]"
+    },
+    {
+      "heading": "Çizim Programı Arayüzü ve Yeni Proje Oluşturma",
+      "coreIdea": "Tasarıma giriş yapıldığında karşılaşılan kontrol paneli, kullanıcının yapacağı işleme göre bölümlere ayrılmıştır. Sol menüde 3D Tasarımlar, sanal devre kurulumu için Circuits, kodla modelleme için Kod Blokları ve rehber içerikler için Dersler seçenekleri yer alır. Üst çubukta ise Galeri, Blog, Öğren, Öğret ve Profil menüleri bulunur. Yeni proje başlatıldığında program rastgele bir çalışma adı atar; orta alanda yer alan kayıtlı projeler istendiğinde düzenleme moduyla yeniden açılabilir.",
+      "bulletPoints": [
+        "3D Tasarımlar bölümü katı modeller oluşturmak için, Circuits bölümü sanal Arduino/elektronik devreler için kullanılır.",
+        "Kod Blokları (Codeblocks) menüsü, sürükle-bırak programlama mantığıyla parametrik 3D modeller üretir.",
+        "Üst menüdeki Galeri sekmesi diğer kullanıcıların paylaştığı hazır tasarımları incelemeye ve kullanmaya imkân tanır.",
+        "Otomatik atanan tasarım adı proje başlığına tıklanarak anlamlı bir isimle değiştirilebilir."
+      ],
+      "examTip": "Sol menüdeki '3D Tasarımlar', 'Circuits' (sanal devre) ve 'Kod Blokları' modüllerinin görev farkları karşılaştırmalı soru olarak sık çıkar.",
+      "commonMistake": "Circuits veya Kod Blokları bölümünün yalnızca kod yazma editörü olduğunu sanıp 3D Tasarımlar modülüyle karıştırmak.",
+      "textDiagram": "ÇİZİM PROGRAMI ANA ARAYÜZ HARİTASI\n+------------------------------------------------------------------+\n| ÜST MENÜ: Galeri | Blog | Öğren | Öğret | Profil                 |\n+-------------------+----------------------------------------------+\n| SOL MENÜ          | ORTA ALAN                                    |\n| - 3D Tasarımlar   | [Yeni Tasarım Oluştur]                       |\n| - Circuits        |                                              |\n| - Kod Blokları    | Önceden kaydedilen projeler ('Bunu düzenle') |\n| - Dersler         |                                              |\n+-------------------+----------------------------------------------+"
+    },
+    {
+      "heading": "Çalışma Düzlemi, Temel Kısayollar ve Görünüm Kontrolleri",
+      "coreIdea": "Yeni tasarım açıldığında modellerin yerleştirildiği ızgaralı çalışma düzlemi (Workplane) görünür. Tasarım sırasında kopyalama, çoğaltma, geri alma gibi temel düzenlemeler klavye kısayollarıyla hızla uygulanır. Görünüm küpü (ViewCube), farenin sağ tuşu ve yakınlaştırma düğmeleri sahneye her açıdan bakmayı sağlar. Ayrıca sağ alt köşedeki ızgara ayarlarından ölçü birimi seçilebilir; çalışma düzleminin genişlik ve uzunluğu en fazla 1000 x 1000 mm olarak ayarlanabilir.",
+      "bulletPoints": [
+        "Kopyala (Ctrl+C), Yapıştır (Ctrl+V), Çoğalt ve Tekrarla (Ctrl+D), Sil (Delete), Geri Al (Ctrl+Z) ve Yinele (Ctrl+Y) temel işlem kontrolleridir.",
+        "Tümünü görünüme sığdır için 'F' tuşu, yakınlaştırma/uzaklaştırma için '+' / '-' düğmeleri veya fare tekerleği kullanılır.",
+        "Düz görünüme geç (ortografik görünüm) seçeneği perspektif bozulmasını kaldırarak iki boyutlu hizalama kontrolünü kolaylaştırır.",
+        "Izgara Düzenle penceresinde desteklenen maksimum çalışma düzlemi boyutu 1000 mm x 1000 mm'dir; Izgarayı Tuttur (Snap Grid) taşıma adımını belirler."
+      ],
+      "examTip": "Kısayol sorularında Ctrl+D'nin 'Çoğalt ve Tekrarla' (Duplicate), 'F' tuşunun 'Görünüme Sığdır' olduğunu ve çalışma düzlemi sınırının 1000x1000 mm olduğunu unutma.",
+      "commonMistake": "Çoğalt ve Tekrarla (Ctrl+D) ile Kopyala-Yapıştır (Ctrl+C/V) işlemlerini aynı sanmak; Ctrl+D nesneyi aynı konumda çoğaltıp son dönüşümü de tekrarlayabilir.",
+      "textDiagram": "TEMEL KISAYOLLAR VE GÖRÜNÜM KONTROLLERİ\n  Ctrl + C : Kopyala            Ctrl + Z : Geri Al\n  Ctrl + V : Yapıştır           Ctrl + Y : Yinele\n  Ctrl + D : Çoğalt ve Tekrarla Delete   : Sil\n  F        : Tümünü Sığdır      Sağ Tuş  : Sahneyi Döndür\n  Izgara Sınırı: En fazla 1000 mm x 1000 mm"
+    },
+    {
+      "heading": "Çalışma Ortamına 3D Nesne, Metin ve Karakter Ekleme",
+      "coreIdea": "Sağ paneldeki şekil kütüphanesi; Temel Şekiller (kutu, silindir, küre, piramit, koni, poligon, paraboloit, halka), Metin ve Sayılar, Karakterler ve Şekil Oluşturucular kategorilerinden oluşur. Çalışma düzlemine sürüklenen her nesnenin denetçi penceresinden rengi, en-boy-yükseklik ölçüleri ve kenar yumuşaklığını belirleyen 'Taraflar' (Sides/Segments) değeri değiştirilebilir. Metin aracında ise yazılacak içerik, Sans/Serif yazı tipi ve yükseklik parametreleri ayarlanır.",
+      "bulletPoints": [
+        "Silindir veya halka gibi yuvarlak nesnelerde 'Taraflar' değerini yükseltmek (örneğin 64 yapmak) köşeli görünümü azaltıp yüzeyi pürüzsüzleştirir.",
+        "Piramit veya poligon modellerinde kenar/köşe sayısı şekil özelliklerinden doğrudan değiştirilebilir.",
+        "Metin ve Sayılar menüsünden eklenen üç boyutlu yazılarda Sans veya Serif gibi yazı tipleri ve milimetre cinsinden yükseklik belirlenir.",
+        "Karakterler menüsü aksesuar ve figür parçalarını (örneğin baret gibi hazır modelleri) hızlıca sahneye ekler."
+      ],
+      "examTip": "Uygulama sorularında yuvarlak hatlı bir silindirin pürüzsüz görünmesi için 'Taraflar' (Sides) değerinin artırılması gerektiği sık sorulur.",
+      "commonMistake": "Üç boyutlu metin nesnesinin içeriğini çalışma düzlemi üzerinde çift tıklayarak değiştirmeye çalışmak; metin içeriği sağdaki şekil özellikleri panelindeki 'Metin' kutusundan düzenlenir.",
+      "textDiagram": "SAĞ ŞEKİL PANELİ KATEGORİLERİ\n[Temel Şekiller]       -> Kutu, Silindir, Piramit, Küre, Koni, Halka\n[Metin ve Sayılar]     -> 3D Yazı (Sans / Serif, Yükseklik, Kalınlık)\n[Karakterler]          -> Hazır figür ve aksesuar modelleri\n[Şekil Oluşturucular]  -> Özel parametrik tasarlanmış şekiller"
+    },
+    {
+      "heading": "Nesne Taşıma, Döndürme (22,5° / 1°) ve Boyutlandırma",
+      "coreIdea": "Çalışma düzlemine bırakılan nesneler seçildiğinde kenarlarında beyaz/siyah boyut tutamaçları, üstünde yükseltme konisi ve eksenlerde eğri döndürme okları belirir. Köşe tutamaçları sürüklenerek veya doğrudan milimetre değeri girilerek en, boy ve yükseklik ayarlanır; Shift tuşu basılı tutulursa orantılı ölçekleme yapılır. Döndürme halkasında imleç açı dairesinin iç kısmında tutulursa 22,5°'lik basamaklarla, dairesinin dışına çıkarılırsa 1°'lik hassas adımlarla dönüş sağlanır.",
+      "bulletPoints": [
+        "Nesneyi çalışma düzlemi üzerinde kaydırmak için farenin sol tuşu veya klavye ok tuşları kullanılır; Z ekseninde kaldırmak için üstteki siyah koni çekilir.",
+        "Eğri döndürme oklarında iç çember 22,5° aralıklı hızlı döndürme (45°, 90° vb.), dış çember 1° hassas açı kontrolü sunar.",
+        "Açı veya ölçü kutucuklarına tıklandığında klavyeden doğrudan sayısal değer yazılarak tam doğruluk elde edilir.",
+        "Çalışma düzlemini döndürüp uygun bakış açısı yakalamak, yanlış eksende boyutlandırma hatalarını önler."
+      ],
+      "examTip": "Döndürme çemberinin içinden çevirmenin 22,5°, dışından çevirmenin 1° hassasiyet sağladığını sayısal değerleriyle mutlaka bil.",
+      "commonMistake": "Bakış açısını değiştirmeden nesneyi döndürmeye çalışıp yanlış eksendeki oku seçmek.",
+      "textDiagram": "NESNE DÖNDÜRME HASSASİYET BÖLGELERİ\n          . - - - - - .\n       . '   Dış Alan  ' .\n      /    (1° Hassas)    \\\n     |   . - - - - - .     |\n     |  |  İç Çember  |    |\n     |  |  (22,5°)    |    |\n      \\  ' - - - - - '    /\n       ' . _ _ _ _ _ _ . '"
+    },
+    {
+      "heading": "Gruplama, Grup Çözme ve Eksiltme (Delik) ile Yeni Şekil Üretme",
+      "coreIdea": "Temel geometrik şekiller tek başına karmaşık modelleri karşılamadığında birleştirme (gruplama) ve çıkarma (delik/eksiltme) işlemleri kullanılır. Shift tuşuyla birden fazla katı şekil seçilip Gruplandır (Ctrl+G) komutuna basıldığında nesneler tek bir birleşik modele dönüşür ve ilk seçilen şeklin rengini alır. Bir şekli diğerinden oymak içinse çıkarılacak parçanın özelliği 'Delik' (Hole) yapılır ve ana şekille birlikte gruplandırılır; Grubu Çöz (Ctrl+Shift+G) komutu ise parçaları eski renk ve bağımsız hâllerine geri döndürür.",
+      "bulletPoints": [
+        "Gruplandır (Ctrl+G) birden çok nesneyi tek parça hâline getirir; Grubu Çöz (Ctrl+Shift+G) birleşimi bozar.",
+        "Gruplama sonrası yeni şeklin rengi, seçim sırasında ilk tıklanan katı şeklin rengiyle eşleşir.",
+        "Eksiltme yapmak için çıkarılacak nesne 'Delik' (Hole) moduna alınır, ana nesneyle kesiştirilir ve Ctrl+G ile gruplanır.",
+        "Yüzük, düğme deliği veya bardak içi boşaltma gibi tasarımlar bu Boolean birleşim ve fark mantığıyla üretilir."
+      ],
+      "examTip": "Yazılılarda 'Ctrl+G' (Gruplandır) ile 'Ctrl+Shift+G' (Grubu Çöz) kısayolları ve bir şekilden başka bir şekli çıkarmak için 'Delik + Gruplandır' adımları banko sorudur.",
+      "commonMistake": "Bir şekli 'Delik' durumuna getirdikten sonra gruplamadan eksiltmenin tamamlandığını sanmak; delik ancak katı şekille gruplandığında kesme işlemini uygular.",
+      "textDiagram": "BOOLEAN BİRLEŞTİRME VE EKSİLTME MANTIĞI\n[Katı Kutu] + [Katı Silindir]  -- (Shift Seç + Ctrl+G) --> [Tek Birleşik Model]\n[Katı Küre] + [Delik Kutu]     -- (Shift Seç + Ctrl+G) --> [Oyulmuş Yeni Model]\n[Birleşik Model]               -- (Ctrl + Shift + G)   --> [Parçalar Eski Rengine Döner]"
+    },
+    {
+      "heading": "Şekilleri Yatay ve Dikey Hizalama",
+      "coreIdea": "Birden çok parçayı göz kararı yerine kusursuz simetriyle konumlandırmak için Hizala (L) aracı kullanılır. Shift tuşuyla seçilen nesneler için Hizala düğmesine basıldığında etraflarında siyah hizalama noktaları belirir. Fare imleci bir noktanın üzerine getirildiğinde nesnelerin nereye kayacağını gösteren turuncu/gri ön izleme çıkar; tıklandığında şekiller X, Y veya Z ekseninde başa, ortaya ya da sona hizalanır.",
+      "bulletPoints": [
+        "Hizalama aracı kısayolu 'L' harfidir ve seçili tüm nesneler çevresinde üç eksenli tutamaçlar gösterir.",
+        "Yatay eksende sol, orta, sağ; dikey (yükseklik) ekseninde taban, orta ve tavan hizalama seçenekleri bulunur.",
+        "Tek bir nesneyi sabit tutup diğerlerini ona göre hizalamak için hizalama noktasını seçmeden önce sabit kalacak nesneye tıklanabilir.",
+        "Düğme delikleri veya bardak kulpu gibi simetri gerektiren projelerde önce merkez hizalama, ardından gruplama yapılır."
+      ],
+      "examTip": "Hizala komutunun kısayolunun 'L' olduğunu ve hizalama öncesi fareyi siyah noktaların üzerine getirerek ön izleme görülebildiğini hatırla.",
+      "commonMistake": "Yalnızca tek bir nesne seçiliyken Hizala (L) düğmesinin aktif olmasını beklemek; hizalama için en az iki nesne seçili olmalıdır.",
+      "textDiagram": "HİZALAMA (L) EKSEN TUTAMAÇLARI\n        [Üst]   <- Dikey (Z) Hizalama\n        [Orta]\n        [Alt]\n  (Sol)---(Orta)---(Sağ)  <- Yatay (X / Y) Hizalama"
+    },
+    {
+      "heading": "Var Olan Tasarımları İçe Aktarma (.STL, .OBJ, .SVG)",
+      "coreIdea": "Harici programlarda çizilmiş modeller veya vektörel logolar İçe Aktar (Import) menüsüyle çalışma düzlemine getirilebilir. Program yalnızca belirli üç boyutlu ve iki boyutlu dosya biçimlerini kabul eder ve yükleme performansını korumak için 25 MB dosya boyutu sınırı uygular. Dosyalar bilgisayardan seçilebileceği gibi doğrudan internet adresi (Import From URL) üzerinden de sahneye aktarılabilir.",
+      "bulletPoints": [
+        "İçe aktarma işleminde desteklenen dosya uzantıları .stl, .obj (3D modeller) ve .svg (2D vektör çizimler) biçimleridir.",
+        "İçe aktarılacak tek bir dosyanın boyutu en fazla 25 MB olabilir.",
+        ".psd (Photoshop) gibi piksel tabanlı tasarım dosyaları doğrudan 3D çalışma düzlemine aktarılamaz.",
+        "İçe aktarılan .svg vektör dosyaları belirli bir yükseklik kazanarak üç boyutlu kabartma nesnelere dönüşür."
+      ],
+      "examTip": "Sınavlarda içe aktarma boyut sınırının '25 MB' olduğu ve desteklenen formatların '.stl, .obj, .svg' (.psd değil!) olduğu sıkça yoklanır.",
+      "commonMistake": "Raster görüntü (.jpg, .png) veya Photoshop (.psd) dosyalarının doğrudan 3D şekil olarak içe aktarılabileceğini düşünmek.",
+      "textDiagram": "İÇE AKTARMA DESTEK MATRİSİ (MAKS. 25 MB)\n  Dosya Seç / URL Yapıştır\n          |\n          +--> .STL  (3D Baskı Ağ Modeli)     -> DESTEKLENİR\n          +--> .OBJ  (3D Geometri Dosyası)    -> DESTEKLENİR\n          +--> .SVG  (2D Vektör -> 3D Kabartma)-> DESTEKLENİR\n          +--> .PSD  (Piksel Katman Dosyası)  -> DESTEKLENMEZ"
+    },
+    {
+      "heading": "Dışa Aktarma, G-Code Dilimleme ve 3D Yazıcı Filamentleri",
+      "coreIdea": "Tamamlanan üç boyutlu modeller Dışa Aktar (Export) menüsüyle başka yazılımlara veya üretime aktarılır. Üç boyutlu yazıcılar için .stl ve .obj, sanal/artırılmış gerçeklik için .glb, lazer kesim içinse .svg formatı seçilir. .stl çıktısı doğrudan yazıcıya gönderilemez; önce bir dilimleme (slicing) yazılımında katmanlara bölünerek yazıcının anlayacağı G-code komutlarına dönüştürülür. Baskı kalitesini belirleyen ham maddeye filament denir ve yaygın olarak doğa dostu PLA ile petrol türevli ABS kullanılır.",
+      "bulletPoints": [
+        "Dışa aktarma formatları .stl, .obj, .glb (3D) ve lazer kesim için .svg biçimlerini kapsar (.psd desteklenmez).",
+        "Dilimleme (slicing) programı .stl dosyasını katman kalınlığı, doluluk ve sıcaklığa göre G-code makine diline çevirir.",
+        "PLA filament mısır nişastası ve şeker kamışı gibi bitkisel kaynaklardan üretilir, kokusuzdur ve basımı kolaydır.",
+        "ABS filament petrol türevlidir; darbe ve ısı dayanımı yüksektir ancak baskıda ısıtmalı tabla ve havalandırma gerektirir."
+      ],
+      "examTip": "3D yazıcıların ham maddesinin 'filament' olduğunu, .stl dosyasının dilimleme yazılımıyla 'G-code'a dönüştürüldüğünü ve PLA ile ABS farkını mutlaka öğren.",
+      "commonMistake": "Bilgisayardan dışa aktarılan .stl dosyasını dilimleme programından geçirmeden doğrudan SD karta atıp yazıcının basmasını beklemek.",
+      "textDiagram": "3D TASARIMDAN FİZİKSEL BASKIYA ÜRETİM HATTI\n[3D Model] --(.STL Dışa Aktar)--> [Dilimleme Programı] --(Katmanlama)--> [.G-code]\n                                                                            |\n[Fiziksel Ürün] <---(PLA / ABS Filament Eritme)--- [3D Yazıcı] <---(SD Kart/USB)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Üç boyutlu çizim programında seçili bir nesneyi kopyalayıp aynı adımda çoğaltarak tekrarlamak için kullanılan klavye kısayolu hangisidir?",
+      "options": [
+        "Ctrl + C",
+        "Ctrl + D",
+        "Ctrl + V",
+        "Ctrl + Z"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ctrl + D kısayolu 'Çoğalt ve Tekrarla' (Duplicate) işlemini gerçekleştirir; Ctrl+C yalnızca panoya kopyalar, Ctrl+V yapıştırır, Ctrl+Z son adımı geri alır."
+    },
+    {
+      "question": "Çizim programının çalışma düzlemi (ızgara) ayarlarında desteklenen maksimum genişlik ve uzunluk sınırı kaç milimetredir?",
+      "options": [
+        "250 x 250 mm",
+        "500 x 500 mm",
+        "1000 x 1000 mm",
+        "2000 x 2000 mm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Çalışma düzlemi ölçü ayarlarında genişlik ve uzunluk değerleri için desteklenen en büyük boyut 1000 x 1000 mm'dir."
+    },
+    {
+      "question": "Bir küreden başka bir küp şeklini eksilterek oyuk bir model oluşturmak isteyen öğrenci hangi işlem sırasını izlemelidir?",
+      "options": [
+        "Küpü seçip 'Delik' özelliğine getirmeli, ardından Shift ile her iki şekli seçip Gruplandır (Ctrl+G) uygulamalıdır.",
+        "Her iki şekli seçip Hizala (L) düğmesine basmalı ve Grubu Çöz (Ctrl+Shift+G) komutunu vermelidir.",
+        "Küpü kürenin üzerine koyup Ctrl+D ile çoğaltmalı ve rengini beyaza çevirmelidir.",
+        "Küpü lazer kesim formatı olan .svg olarak dışa aktarıp tekrar içe aktarmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Eksiltme (çıkarma) işlemi için çıkarılacak parça 'Delik' durumuna getirilir, ana katı şekille birlikte seçilip Ctrl+G ile gruplandırılır."
+    },
+    {
+      "question": "Çizim programının 'İçe Aktar' (Import) özelliğinde desteklenen dosya formatları ve dosya boyutu üst sınırı aşağıdakilerden hangisinde doğru verilmiştir?",
+      "options": [
+        ".psd, .jpg, .png — en fazla 10 MB",
+        ".stl, .obj, .svg — en fazla 25 MB",
+        ".docx, .pdf, .stl — en fazla 50 MB",
+        ".glb, .psd, .obj — en fazla 15 MB"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tasarım ortamı içe aktarma sırasında .stl, .obj ve .svg formatlarını kabul eder ve dosya boyutunu en fazla 25 MB ile sınırlar."
+    },
+    {
+      "question": "Üç boyutlu yazıcıda çıktı alınabilmesi için dışa aktarılan .stl dosyası dilimleme programıyla hangi makine diline dönüştürülür ve ham madde olarak ne kullanılır?",
+      "options": [
+        "HTML koduna dönüştürülür, ham madde olarak toner kullanılır.",
+        "SVG formatına dönüştürülür, ham madde olarak reçel kullanılır.",
+        "G-code diline dönüştürülür, ham madde olarak PLA veya ABS filament kullanılır.",
+        "SQL sorgusuna dönüştürülür, ham madde olarak silikon yonga kullanılır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Dilimleme yazılımları .stl ağ modelini 3D yazıcının hareket ve sıcaklık komutları olan G-code dosyasına çevirir; baskıda PLA veya ABS filament kullanılır."
+    }
+  ]
+}

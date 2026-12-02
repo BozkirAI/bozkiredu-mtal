@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-asy-u7",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Yönlendirme",
+  "unitNumber": 7,
+  "title": "Güvenlik Duvarı Teknolojileri",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Güvenlik Duvarı (Firewall) Teknolojileri",
+      "coreIdea": "Güvenlik duvarı, yerel ağ ile dış dünya arasındaki gelen ve giden tüm veri trafiğini belirlenmiş kurallara, protokollere ve saldırı imzalarına göre denetleyerek zararlı erişimleri engelleyen koruma sistemidir.",
+      "bulletPoints": [
+        "Yazılım tabanlı güvenlik duvarları işletim sistemleri veya antivirüslerle tek bir bilgisayarı korurken, donanım tabanlı cihazlar yoğun kurumsal ağ trafiğini yönetir.",
+        "Ev ve küçük işletmelerde modem ve yönlendiricilerin üzerinde yerleşik bulunan güvenlik duvarı modülleri temel koruma sağlar.",
+        "Güvenlik duvarlarının etkin kalabilmesi için kural listeleri, protokol tanımları ve tehdit imza veritabanları düzenli aralıklarla güncellenmelidir.",
+        "Kurumsal yapılarda daha kapsamlı koruma için güvenlik duvarı sistemleri IDS ve IPS teknolojileriyle bütünleşik olarak konumlandırılır."
+      ],
+      "examTip": "Yazılılarda yazılım ve donanım tabanlı güvenlik duvarlarının kullanım ölçekleri ile kuralların/imzaların güncel tutulması gerekliliği sık sorulur.",
+      "commonMistake": "Güvenlik duvarının tek başına kurulup bir daha hiç güncellenmeden tüm yeni saldırıları engelleyeceğini düşünmek; imzalar ve kurallar sürekli güncellenmelidir.",
+      "textDiagram": "Güvenlik Duvarı Konumlandırması:\n[İnternet / Dış Ağ] <===> [Donanım Firewall + IPS/IDS] <===> [Switch] ---> [Kurumsal LAN]\n                                                              |\n                                                  [Yerel PC + Yazılım Firewall]"
+    },
+    {
+      "heading": "Saldırı Tespit Sistemi (IDS) Yapısı ve Çalışma Mantığı",
+      "coreIdea": "IDS (Intrusion Detection System), ağ trafiğinin bir kopyasını pasif olarak izleyip saldırı imzalarıyla karşılaştıran, şüpheli durumlarda günlük tutup ağ yöneticisini uyaran tespit sistemidir.",
+      "bulletPoints": [
+        "IDS ağ hattına doğrudan seri bağlanmaz; trafiğin bir kopyasını analiz ettiği için normal veri akışını yavaşlatmaz ve gecikme oluşturmaz.",
+        "Sensör cihazı arızalansa veya kapasitesi dolsa dahi ağ iletişimi kesintisiz şekilde çalışmaya devam eder.",
+        "Tespit edilen tehditleri SYSLOG gibi günlük sunucularına kaydeder ve güvenlik uzmanına anlık alarm üretir.",
+        "En büyük kısıtı, saldırı paketlerini bizzat durduramaması veya düşürememesidir; engelleme müdahalesini ağ yöneticisi yapmalıdır."
+      ],
+      "examTip": "Sınavlarda IDS'nin pasif izleme yaptığı için ağ performansını etkilemediği ancak saldırıyı otomatik engelleyemediği mutlaka vurgulanmalıdır.",
+      "commonMistake": "IDS ile IPS'i aynı eylemi yapan sistemler sanmak; IDS yalnızca tespit eder ve bildirir (Detect), paketi düşürmez.",
+      "textDiagram": "IDS (Pasif İzleme) Akışı:\n[Dış Ağ] <====================> [Switch / Router] <====================> [İç Ağ]\n                                       |\n                             (Trafik Kopyası)\n                                       v\n                           [IDS Sensörü: İmza Analizi]\n                                       |\n                                       +--> [SYSLOG / Yöneticiye Uyarı (Engelleme Yok)]"
+    },
+    {
+      "heading": "Saldırı Önleme Sistemi (IPS) ve IDS–IPS Karşılaştırması",
+      "coreIdea": "IPS (Intrusion Prevention System), IDS teknolojisinin üzerine inşa edilerek ağ trafiğinin tam içine (inline) yerleşen ve zararlı paketleri anında engelleyip düşürebilen aktif koruma sistemidir.",
+      "bulletPoints": [
+        "IPS, imza tabanlı algılama, normalizasyon teknikleri ve protokol analizi yaparak kötü niyetli paketleri kurala göre otomatik olarak düşürür (deny-packet-inline).",
+        "Ağa doğrudan dahil (aktif) çalıştığı için analiz süresince paket geçişinde küçük bir gecikmeye yol açabilir.",
+        "IPS sensörü aşırı yüklenip taşarsa veya devre dışı kalırsa ağ trafiğinin tamamı etkilenip kesintiye uğrayabilir.",
+        "Her iki sistem de imza dosyalarını üretici sunucularından güncelleyerek zararlı kod, yetkisiz erişim ve adli kayıt takibini destekler."
+      ],
+      "examTip": "Yazılılarda IDS ve IPS karşılaştırma tablosunu (ağa etkisi, sensör arızası sonucu, saldırıyı engelleme yeteneği) bilmek tam puan kazandırır.",
+      "commonMistake": "IPS sensörü kapandığında veya taştığında trafiğin sorunsuz akmaya devam edeceğini sanmak; IPS hatta seri bağlı olduğu için ağ bağlantısı kesilebilir.",
+      "textDiagram": "Özellik                | IDS (Tespit)               | IPS (Önleme)\n-----------------------+----------------------------+----------------------------\nBağlantı Şekli         | Pasif (Trafik kopyası)     | Aktif / Inline (Hat üstü)\nSaldırı Müdahalesi     | Sadece uyarı & log         | Paketi düşürür / engeller\nAğ Gecikmesine Etkisi  | Yok                        | Analiz kaynaklı gecikme var\nSensör Kapanırsa       | Ağ trafiği etkilenmez      | Ağ iletişimi kesilebilir"
+    },
+    {
+      "heading": "Cisco IOS IPS/IDS Temel Kurulumu ve SYSLOG Entegrasyonu",
+      "coreIdea": "Yönlendirici üzerinde IPS/IDS özelliğini çalıştırmak için güvenlik lisansının etkinleştirilmesi, imza klasörü oluşturulması ve günlük kayıtlarının SYSLOG sunucusuna yönlendirilmesi gerekir.",
+      "bulletPoints": [
+        "İlk aşamada 'show version' ile lisans kontrol edilir; gerekirse 'license boot module c1900 technology-package securityk9' yazılıp kaydedilerek cihaz yeniden başlatılır.",
+        "Flash bellekte 'mkdir ips-ids' ile imza dosyaları için klasör açılır ve 'ip ips config location flash:ips-ids' komutuyla konum gösterilir.",
+        "'ip ips name <kural_adi>' ile IPS kural seti adlandırılır; 'ip ips notify log' komutuyla olayların loglanması aktif edilir.",
+        "Kayıtların doğru zaman bilgisiyle sunucuda toplanması için 'service timestamps log datetime msec', 'clock set' ve 'logging host <SYSLOG_IP>' ayarlanır."
+      ],
+      "examTip": "Uygulama ve test sorularında log kaydını açan 'ip ips notify log' komutu ile güvenlik paketi lisansı 'securityk9' adı sıkça sorulur.",
+      "commonMistake": "Güvenlik paketini (securityk9) etkinleştirdikten sonra 'do write' ve 'do reload' yapmadan IPS komutlarını girmeye çalışmak komutların tanınmamasına yol açar.",
+      "codeExample": "! 1. Güvenlik lisansı ve flash klasörü hazırlığı\nOsmanli(config)# license boot module c1900 technology-package securityk9\nOsmanli(config)# do write\nOsmanli(config)# do reload\nOsmanli# mkdir ips-ids\n\n! 2. Temel IPS ve SYSLOG ayarları\nOsmanli(config)# ip ips config location flash:ips-ids\nOsmanli(config)# ip ips name hisar\nOsmanli(config)# ip ips notify log\nOsmanli(config)# service timestamps log datetime msec\nOsmanli(config)# logging host 192.168.1.50"
+    },
+    {
+      "heading": "İmza Kategorileri, Eylem Seçimi (IDS vs IPS) ve Doğrulama",
+      "coreIdea": "İmza kategorileri ve olay eylemleri (event-action) yapılandırılarak yönlendiricinin yalnızca uyarı üreten bir IDS olarak mı yoksa paket düşüren bir IPS olarak mı çalışacağı belirlenir.",
+      "bulletPoints": [
+        "ip ips signature-category altında önce 'category all' için 'retired true' ile tüm imzalar kapatılır, ardından 'category ios_ips basic' için 'retired false' yapılarak temel imzalar açılır.",
+        "Hedef arayüzde 'ip ips <kural_adi> in|out' komutuyla kural giriş veya çıkış yönünde devreye alınır.",
+        "ip ips signature-definition içinde 'event-action produce-alert' tanımlanırsa cihaz sadece uyarı/log üreten bir IDS gibi davranır.",
+        "Aynı bölümde 'event-action deny-packet-inline' eklendiğinde ise zararlı paket anında düşürülerek yönlendirici aktif IPS moduna geçer; durum 'show ip ips all' ile izlenir."
+      ],
+      "examTip": "Yazılılarda yönlendiriciyi IDS'ten IPS moduna geçiren kritik komutun 'event-action deny-packet-inline' olduğu kesinlikle bilinmelidir.",
+      "commonMistake": "Arayüzde 'ip ips <ad> out' yazıp imza kategorisinde 'ios_ips basic' kategorisini açmayı (retired false) unutmak hiçbir imzanın tetiklenmemesine yol açar.",
+      "codeExample": "! İmza kategorisi seçimi ve arayüze uygulama\nOsmanli(config)# ip ips signature-category\nOsmanli(config-ips-category)# category all\nOsmanli(config-ips-category-action)# retired true\nOsmanli(config-ips-category-action)# exit\nOsmanli(config-ips-category)# category ios_ips basic\nOsmanli(config-ips-category-action)# retired false\nOsmanli(config-ips-category-action)# exit\nOsmanli(config-ips-category)# exit\n\nOsmanli(config)# interface GigabitEthernet0/1\nOsmanli(config-if)# ip ips hisar out\n\n! İmza eylemini IPS (paket düşürme) olarak ayarlama\nOsmanli(config)# ip ips signature-definition\nOsmanli(config-sigdef)# signature 2004 0\nOsmanli(config-sigdef-sig)# status\nOsmanli(config-sigdef-sig-status)# retired false\nOsmanli(config-sigdef-sig-status)# enabled true\nOsmanli(config-sigdef-sig-status)# exit\nOsmanli(config-sigdef-sig)# engine\nOsmanli(config-sigdef-sig-engine)# event-action produce-alert\nOsmanli(config-sigdef-sig-engine)# event-action deny-packet-inline\nOsmanli# show ip ips all"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir kurum ağında zararlı trafiği yalnızca tespit edip SYSLOG sunucusuna bildiren, ancak ağ hızında gecikme oluşturmamak için paketleri doğrudan durdurmayan sistem aşağıdakilerden hangisidir?",
+      "options": [
+        "IDS (Saldırı Tespit Sistemi)",
+        "IPS (Saldırı Önleme Sistemi)",
+        "PAT (Port Address Translation)",
+        "DHCP Sunucusu"
+      ],
+      "correctIndex": 0,
+      "explanation": "IDS ağ trafiğinin kopyasını pasif olarak analiz ettiği için ağ performansını etkilemez, saldırı tespit ettiğinde günlük tutar ve uyarı verir fakat trafiği engellemez."
+    },
+    {
+      "question": "IPS (Saldırı Önleme Sistemi) cihazlarının IDS'e göre en belirgin avantajı ve olası dezavantajı aşağıdaki hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Saldırıları engeller; ancak ağ trafiğinde gecikmeye yol açabilir ve sensör arızasında ağı etkiler.",
+        "Ağ trafiğini hiç etkilemez; ancak yalnızca yerel bilgisayarda çalışabilir.",
+        "Şifreli parolaları çözer; ancak hiçbir kayıt (log) tutamaz.",
+        "Kablolu bağlantılarda çalışmaz; yalnızca kablosuz sinyalleri denetler."
+      ],
+      "correctIndex": 0,
+      "explanation": "IPS hatta aktif (inline) bağlı olduğu için zararlı paketleri anında düşürerek saldırıları engeller; ancak analiz nedeniyle gecikmeye neden olabilir ve sensör taşması ağı kesebilir."
+    },
+    {
+      "question": "Cisco IOS tabanlı bir yönlendiricide IPS/IDS olay kayıtlarının tutulmasını etkinleştirmek ve kayıtları `192.168.1.50` adresindeki SYSLOG sunucusuna göndermek için hangi iki komut birlikte kullanılır?",
+      "options": [
+        "`ip ips notify log` ve `logging host 192.168.1.50`",
+        "`ip nat inside` ve `ip route 192.168.1.50`",
+        "`enable secret` ve `service password-encryption`",
+        "`show flash` ve `encapsulation ppp`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`ip ips notify log` IPS/IDS kayıt üretimini açar, `logging host 192.168.1.50` ise üretilen kayıtların belirtilen SYSLOG sunucusuna gönderilmesini sağlar."
+    },
+    {
+      "question": "Yönlendiricide daha önce yalnızca uyarı üretmek (`event-action produce-alert`) için yapılandırılmış bir imzanın, zararlı paketi tespit ettiği anda düşürüp engellemesi (IPS davranışı) için hangi komut eklenmelidir?",
+      "options": [
+        "`event-action deny-packet-inline`",
+        "`retired true`",
+        "`no ip ips notify log`",
+        "`passive-interface GigabitEthernet0/1`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`event-action deny-packet-inline` komutu yönlendiricinin zararlı paketleri yalnızca loglamak yerine doğrudan hat üzerinde durdurmasını (IPS modu) sağlar."
+    },
+    {
+      "question": "Yönlendirici üzerinde yaptığınız tüm IPS yapılandırmasını, imza dosyası konumunu ve etkin arayüz kurallarını tek ekranda doğrulamak için hangi komutu çalıştırırsınız?",
+      "options": [
+        "`show ip ips all`",
+        "`show ip ospf neighbor`",
+        "`show hosts`",
+        "`show ip nat translations`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`show ip ips all` komutu yönlendiricideki aktif IPS konfigürasyonunu, imza kategorilerini, kuralları ve uygulanan arayüzleri listeler."
+    }
+  ]
+}

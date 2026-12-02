@@ -1,0 +1,250 @@
+{
+  "id": "12-bilisim-md-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mikrodenetleyici",
+  "unitNumber": 1,
+  "title": "Sayısal İşlemler",
+  "estimatedMinutes": 65,
+  "summaryCards": [
+    {
+      "heading": "Sayı Sistemleri ve Dijital Veri Birimleri",
+      "coreIdea": "Günlük hesaplamalarda 0-9 arası rakamların kullanıldığı onluk (decimal) taban tercih edilirken, elektronik ve mikrodenetleyici devreleri gerilim varlığına göre çalışan ikilik (binary) mantığı temel alır. İkilik sistemde 0 rakamı düşük gerilim seviyesini (LOW: 0 V), 1 rakamı ise yüksek gerilim seviyesini (HIGH: 3,3 V veya 5 V gibi) ifade eder. Çok uzun ikilik dizileri insanlar için okumayı ve yazmayı zorlaştırdığından, bunları daha kompakt gösterebilmek amacıyla sekizlik (octal: 0-7) ve onaltılık (hexadecimal: 0-9 ve A-F) sistemler kullanılır. Onaltılık sistemde A=10, B=11, C=12, D=13, E=14 ve F=15 değerlerine karşılık gelir; ayrıca ikilik veriler uzunluğuna göre bit, nibble, byte, word ve double word olarak gruplanır.",
+      "bulletPoints": [
+        "1 bit tek bir 0 veya 1 bilgisidir; 4 bit bir nibble, 8 bit 1 byte, 16 bit 1 word ve 32 bit 1 double word oluşturur.",
+        "Bir ikilik sayının en sağdaki basamağı en düşük değerlikli bit (LSB), en soldaki basamağı en yüksek değerlikli bit (MSB) olarak adlandırılır.",
+        "Sekizlik sayı sistemi yalnızca 0'dan 7'ye kadar sekiz rakam içerir; 8 ve 9 rakamları bu tabanda kesinlikle yer almaz.",
+        "Onaltılık sistemde 10-15 arası değerler tek hane ile A, B, C, D, E, F harfleri biçiminde temsil edilir."
+      ],
+      "examTip": "Yazılı sınavlarda verilen bir onaltılık sayıda geçersiz harf olup olmadığını (örneğin H, J, X gibi harfler geçersizdir) ve 8 bitlik bir sayıda MSB ile LSB bitlerinin yerini göstermen sıkça istenir.",
+      "commonMistake": "MSB ile LSB yönlerini karıştırıp en sağdaki biti en yüksek değerlikli (MSB) sanmak veya sekizlik sistemde 8 rakamının kullanılabileceğini düşünmek.",
+      "textDiagram": "8 BİTLİK (1 BYTE) SAYI YAPISI:\n  MSB (En Yüksek Bit)                  LSB (En Düşük Bit)\n   |                                       |\n  [1]  [0]  [1]  [1]   [0]  [1]  [0]  [1]\n  |<--- Üst Nibble --->|<--- Alt Nibble --->|\n\nTABAN KARŞILAŞTIRMASI (10-15 ARASI):\n  Onluk (10):  10    11    12    13    14    15\n  İkilik (2): 1010  1011  1100  1101  1110  1111\n  Sekizlik(8): 12    13    14    15    16    17\n  Onaltılık:    A     B     C     D     E     F"
+    },
+    {
+      "heading": "İkilik (Binary) Sayılarda Toplama ve Çıkarma İşlemleri",
+      "coreIdea": "İkilik tabanda toplama ve çıkarma işlemleri onluk sistemdeki basamak mantığıyla, yani en sağdaki düşük değerlikli bitten (LSB) sola doğru ilerlenerek yapılır. İkilik toplamada 0+0=0, 0+1=1, 1+0=1 sonuçlarını verirken, 1+1 toplamı ikilik tabanda 10 olduğundan toplam hanesine 0 yazılır ve bir sol basamağa 1 elde (carry) aktarılır. Eğer bir önceki basamaktan elde gelmiş ve üç adet 1 toplanıyorsa (1+1+1), sonuç hanesine 1 yazılır ve sola yine 1 elde taşınır. Çıkarma işleminde ise 0'dan 1 çıkarılamadığı durumlarda bir soldaki basamaktan 2 değerlikli borç alınır; böylece 2-1=1 farkı elde edilir ve borç veren basamaktaki 1 değeri 0'a düşer.",
+      "bulletPoints": [
+        "İkilik toplamada 1 + 1 = 0 (elde 1) ve 1 + 1 + 1 = 1 (elde 1) kuralları eksiksiz uygulanmalıdır.",
+        "İşlem en sağdaki LSB basamağından başlar; en solda son bir elde kalırsa doğrudan sonucun başına yazılır.",
+        "İkilik çıkarmada 0 - 1 ile karşılaşıldığında soldaki ilk 1 olan basamaktan 2'lik borç alınır, aradaki sıfırlar ise 1'e dönüşür.",
+        "Sonucun doğruluğunu sınav sırasında her iki sayıyı onluk tabana çevirip kontrol ederek saniyeler içinde doğrulayabilirsin."
+      ],
+      "examTip": "Okul yazılılarında özellikle yan yana sıfırların bulunduğu `(1001)2 - (0111)2` gibi borç aktarmalı ikilik çıkarma soruları sorulur; aradaki sıfırlardan borç geçerken basamakların 1 kaldığını mutlaka kâğıda yaz.",
+      "commonMistake": "İkilik çıkarmada 0'dan 1 çıkarken soldan onluk sistemdeki gibi 10 borç almak yerine 2 borç alınması gerektiğini unutmak.",
+      "textDiagram": "İKİLİK TOPLAMA (1110 + 0101):     İKİLİK ÇIKARMA (1001 - 0111):\n  Elde: 1 1 0 0                     Borç:  0  1  2\n        1 1 1 0 (14)                       1  0  0  1 (9)\n      + 0 1 0 1 ( 5)                     - 0  1  1  1 (7)\n      ---------                          ------------\n      1 0 0 1 1 (19)                       0  0  1  0 (2)"
+    },
+    {
+      "heading": "İkilik (Binary) Sayılarda Çarpma ve Bölme İşlemleri",
+      "coreIdea": "İkilik tabanda çarpma ve bölme, sadece 0 ve 1 rakamları bulunduğu için onluk tabandaki çarpım ve bölme tablolarından çok daha sadedir. Çarpma işleminde çarpanın her biti ile çarpılan sayı tek tek çarpılır (1 ile çarpım sayının kendisini, 0 ile çarpım ise sıfırları verir) ve her basamakta bir hane sola kaydırılarak kısmi sonuçlar ikilik kurallara göre toplanır. Bölme işleminde ise bölünenin en solundan başlanarak bölenin içine sığıp sığmadığına bakılır; bölünüyorsa bölüme 1 yazılır ve ikilik çıkarma yapılır, bölünemiyorsa bölüme 0 yazılıp bir sonraki basamak aşağı indirilir. Bu mekanizma mikrodenetleyicilerin ALU birimindeki kaydırma ve toplama devrelerinin de temelini oluşturur.",
+      "bulletPoints": [
+        "İkilik çarpmada 0x0=0, 0x1=0, 1x0=0 ve 1x1=1 dışında başka bir çarpım ihtimali yoktur.",
+        "Kısmi çarpımların toplanması sırasında birden fazla 1 alt alta geldiğinde ikilik elde aktarımına dikkat edilmelidir.",
+        "İkilik bölmede bölen, indirilen sayıdan büyükse bölüme mutlaka 0 eklenerek sıradaki bit aşağı indirilir.",
+        "Son basamakta kalan 0 varsa ve bölme devam ediyorsa bölüme 0 yazmayı unutmamak gerekir."
+      ],
+      "examTip": "Yazılılarda üç ya da dört basamaklı iki ikilik sayının çarpımı veya bölümü verildiğinde, her kısmi satırı basamak hizasını bozmadan alt alta yazıp onluk karşılıkla sağlamasını yap.",
+      "commonMistake": "İkilik bölmede yukarıdan indirilen basamak bölen sayıdan küçük olduğunda bölüme 0 yazmayı atlayıp doğrudan sıradaki basamağı indirmek.",
+      "textDiagram": "İKİLİK ÇARPMA (110 x 11):          İKİLİK BÖLME (10100 / 10):\n        1 1 0  (6)                  10100 | 10\n      x   1 1  (3)                - 10    |-----\n      -------                     ----     1010 (10)\n        1 1 0                       001\n      + 1 1 0                       0010\n      -------                     -   10\n      1 0 0 1 0 (18)              ------\n                                      00"
+    },
+    {
+      "heading": "Sekizlik (Octal) ve Onaltılık (Hexadecimal) Aritmetik İşlemler",
+      "coreIdea": "Sekizlik ve onaltılık sayı sistemlerinde toplama ve çıkarma yapılırken izlenen temel kural, çalışılan sayı tabanının sınırını unutmamaktır. Sekizlik toplama işleminde bir sütundaki rakamların toplamı 8 veya daha büyük çıkarsa toplamdan 8 çıkarılır (8'e bölünür), kalan sonuç hanesine yazılır ve sol basamağa 1 elde aktarılır. Aynı mantıkla onaltılık toplamada sütun toplamı 16'ya ulaştığında veya geçtiğinde 16 çıkarılarak kalan yazılır ve sola 1 elde taşınır; 10 ile 15 arası sonuçlar A-F harfleriyle yazılır. Çıkarma işleminde ise üstteki rakam alttakinden küçük kaldığında soldaki basamaktan sekizlik sistemde 8, onaltılık sistemde ise 16 borç alınarak işlem tamamlanır.",
+      "bulletPoints": [
+        "Sekizlik toplamada `7 + 5 = 12` çıktığında `12 - 8 = 4` yazılır ve sol basamağa 1 elde geçirilir.",
+        "Sekizlik çıkarmada soldan borç alındığında mevcut basamak değeri 8 artar, borç veren basamak 1 azalır.",
+        "Onaltılık işlemlerde A=10, B=11, C=12, D=13, E=14, F=15 sayısal değerleri zihinde veya kâğıt kenarında dönüştürülerek işlem yapılır.",
+        "Onaltılık çıkarmada soldan alınan her 1 borç, sağdaki haneye +16 olarak eklenir (örneğin D için `16 + 13`)."
+      ],
+      "examTip": "Onaltılık toplama ve çıkarma sorularında harfleri hata yapmamak için kenara `A=10, B=11, C=12, D=13, E=14, F=15` şeklinde not alıp ara işlemleri onluk değerlerle yaptıktan sonra tekrar harfe çevir.",
+      "commonMistake": "Sekizlik veya onaltılık çıkarmada borç alırken onluk sistem alışkanlığıyla sağdaki basamağa +8 veya +16 yerine +10 eklemek.",
+      "textDiagram": "SEKİZLİK TOPLAMA (8 tabanı):       ONALTILIK ÇIKARMA (16 tabanı):\n  Elde: 1  0                         (AD8)16 - (7E3)16\n        7  2  5                      * 8 - 3 = 5\n      + 5  3  4                      * D(13) < E(14): Soldan 16 borç al\n      ---------                        -> (16 + 13) - 14 = 15 -> F\n      1 4  6  1  (5+4=9 -> 1 elde 1) * A(10) borç verdiği için 9 olur\n                 (7+5=12 -> 1 elde 4)  -> 9 - 7 = 2  ==> Sonuç: (2F5)16"
+    },
+    {
+      "heading": "Onluk Tabandan İkilik ve Onaltılık Tabana Dönüştürme",
+      "coreIdea": "İnsanların kullandığı onluk sayı sistemindeki bir tam sayıyı mikrodenetleyici veya bilgisayar ortamında ifade etmek için sürekli bölme yöntemi uygulanır. Sayıyı ikilik tabana çevirmek için onluk sayı, bölüm 2'den küçük kalana kadar art arda 2'ye bölünür ve her adımdaki kalan (0 veya 1) kaydedilir. Benzer şekilde onaltılık tabana çevirmek için sayı, bölüm 16'dan küçük olana kadar art arda 16'ya bölünür ve kalanlar (10-15 arası ise A-F harfleri olarak) not edilir. Her iki dönüşümde de en son elde edilen bölüm en sol basamağı (MSB), ilk bölmeden elde edilen kalan ise en sağ basamağı (LSB) oluşturacak şekilde sondan başa doğru yazılır.",
+      "bulletPoints": [
+        "Onluktan ikiliğe çevirirken kalanlar yalnızca 0 veya 1 çıkabilir; farklı bir kalan çıkması bölme hatası olduğunu gösterir.",
+        "Onluktan onaltılığa çevirirken kalan veya son bölüm 10-15 arasındaysa mutlaka A-F harflerine dönüştürülmelidir.",
+        "Okuma sırası daima en son bölümden başlayıp yukarı doğru ilk kalana kadar (MSB -> LSB) ilerler.",
+        "Alternatif kontrol olarak ikilik dönüşümde 2'nin kuvvetleri (32, 16, 8, 4, 2, 1) toplamı yöntemiyle doğrulama yapılabilir."
+      ],
+      "examTip": "Yazılılarda kalanları doğru bulup sırayı baştan sona ters yazdığı için puan kaybeden çok öğrenci vardır; ilk kalanın yanına `LSB`, son bölümün yanına `MSB` yazarak yönü sabitle.",
+      "commonMistake": "Bölme adımlarını doğru yapmasına rağmen kalanları yukarıdan aşağıya doğru yazıp ikilik sayıyı tamamen ters çevirmek.",
+      "textDiagram": "(35)10 -> İKİLİK:                    (185)10 -> ONALTILIK:\n  35 / 2 = 17  kalan: 1  (LSB)         185 / 16 = 11  kalan: 9 (LSB)\n  17 / 2 =  8  kalan: 1                Son bölüm 11 < 16 -> B (MSB)\n   8 / 2 =  4  kalan: 0\n   4 / 2 =  2  kalan: 0                Okuma yönü: MSB -> LSB\n   2 / 2 =  1  kalan: 0                Sonuç: (185)10 = (B9)16\n  Son bölüm = 1          (MSB)\n  Sonuç: (35)10 = (100011)2"
+    },
+    {
+      "heading": "İkilik ve Onaltılık Sayıları Onluk Tabana Dönüştürme",
+      "coreIdea": "İkilik veya onaltılık tabanda verilmiş bir sayının onluk değerini bulmak için basamak ağırlıklandırma (çözümleme) yöntemi kullanılır. En sağdaki basamaktan (LSB) sola doğru gidilirken tabanın kuvvetleri sıfırdan başlayarak birer birer artırılır; yani ikilik sistemde 2⁰, 2¹, 2², 2³... ağırlıkları, onaltılık sistemde ise 16⁰, 16¹, 16², 16³... ağırlıkları her basamaktaki rakamla çarpılır. Onaltılık sistemde A'dan F'ye kadar olan harfler çarpma işleminden önce 10-15 arası onluk karşılıklarıyla yerine konur. Tüm basamak çarpımlarının toplanmasıyla sayının onluk tabandaki tam değeri elde edilir.",
+      "bulletPoints": [
+        "Herhangi bir tabanın sıfırıncı kuvveti (2⁰ = 1, 16⁰ = 1) daima 1'dir ve en sağdaki basamağın ağırlığını verir.",
+        "İkilik sayılarda yalnızca 1 bulunan basamakların 2'nin kuvveti değerlerini toplamak işlemi büyük ölçüde hızlandırır.",
+        "Onaltılık çözümlemede 16⁰=1, 16¹=16, 16²=256, 16³=4096 basamak değerlerini bilmek hesaplamayı kolaylaştırır.",
+        "Sıfır ile çarpılan basamaklar toplama etki etmediği için doğrudan 0 olarak geçilir."
+      ],
+      "examTip": "Mikrodenetleyici C kodlarında `PORTD = 0x2C;` veya `DDRB = 0b00101100;` gibi atamaların kaç pin veya hangi desimal sayıya denk geldiğini hesaplarken bu çözümleme yöntemini kullan.",
+      "commonMistake": "En sağdaki ilk basamağın üssünü 0 yerine 1'den başlatmak (örneğin 2⁰ yerine 2¹ ile çarpmak) ve sonucu iki kat büyük bulmak.",
+      "textDiagram": "(101101)2 -> ONLUK:                  (7B3)16 -> ONLUK:\n  2^5  2^4  2^3  2^2  2^1  2^0         16^2   16^1   16^0\n   1    0    1    1    0    1            7      B      3\n  = 1*32 + 0*16 + 1*8 + 1*4 + 0*2 + 1*1  = 7*256 + 11*16 + 3*1\n  = 32 + 8 + 4 + 1 = (45)10              = 1792 + 176 + 3 = (1971)10"
+    },
+    {
+      "heading": "İkilik, Sekizlik ve Onaltılık Tabanlar Arasında Hızlı Dönüşümler",
+      "coreIdea": "8 ve 16 sayıları 2'nin tam kuvvetleri (2³=8 ve 2⁴=16) olduğu için ikilik sayı sistemi ile sekizlik ve onaltılık sistemler arasında onluk tabana uğramadan doğrudan gruplama yoluyla dönüşüm yapılabilir. İkilik bir sayıyı onaltılığa çevirmek için LSB'den (en sağdan) sola doğru dörder bitlik gruplar ayrılır; en soldaki grup dört bite tamamlanmıyorsa başına sıfır eklenir ve her grup 0-F arası tek bir hex karaktere çevrilir. Tersine onaltılıktan ikiliğe geçerken her hane 4 bitlik ikilik karşılığıyla açılır. Sekizlik ile ikilik arasındaki dönüşümde ise aynı kural 4 bit yerine 3 bitlik gruplar kullanılarak uygulanır.",
+      "bulletPoints": [
+        "İkilikten onaltılığa geçerken gruplama daima en sağdan (LSB) başlar ve her 4 bit tek bir hex basamağı üretir.",
+        "İkilikten sekizliğe geçerken yine en sağdan başlanarak 3 bitlik gruplar oluşturulur; eksik kalan sol başa 0 eklenir.",
+        "Onaltılıktan veya sekizlikten ikiliğe geçerken en baştaki gereksiz sıfırlar (MSB tarafındaki sıfırlar) atılarak sade yazım elde edilebilir.",
+        "Mikrodenetleyici kayıtçılarına değer atarken 8 bitlik ikili sayıları iki adet 4 bitlik hex karaktere çevirmek kodu çok kısaltır."
+      ],
+      "examTip": "C dilinde `0b00101100` ifadesini `0x2C` biçimine çevirme soruları doğrudan 4'lü gruplama bilgisini ölçer; sağdan sola `1100` (C) ve `0010` (2) şeklinde ayırarak saniyede çözebilirsin.",
+      "commonMistake": "İkilik sayıyı 3'lü veya 4'lü gruplara ayırırken en sağdan (LSB) başlamak yerine en soldan (MSB) başlayıp yanlış gruplar oluşturmak.",
+      "textDiagram": "İKİLİK <-> ONALTILIK (4'lü Grup):     İKİLİK <-> SEKİZLİK (3'lü Grup):\n  (1110110001)2 -> (?)16              (1110110001)2 -> (?)8\n  Sol başa 00 ekle:                   Sol başa 00 ekle:\n  [0011] [1011] [0001]                [001] [110] [110] [001]\n    3      B      1                     1     6     6     1\n  Sonuç: (3B1)16                      Sonuç: (1661)8"
+    },
+    {
+      "heading": "Temel Lojik Kapılar: VE (AND), VEYA (OR) ve DEĞİL (NOT)",
+      "coreIdea": "Lojik kapılar, girişlerine uygulanan lojik 1 (HIGH: 5 V) ve lojik 0 (LOW: 0 V) sinyallerini işleyerek çıkışta belirli bir mantıksal sonuç üreten temel sayısal devrelerdir. Tüm karmaşık dijital sistemlerin çekirdeğini oluşturan üç temel kapı VE (AND), VEYA (OR) ve DEĞİL (NOT) kapılarıdır. VE kapısı girişlerin mantıksal çarpımını (Q = A . B) alır ve yalnızca tüm girişler 1 olduğunda çıkıştan 1 verir; seri bağlı iki anahtar gibi davranır. VEYA kapısı mantıksal toplama (Q = A + B) yapar ve girişlerden en az biri 1 ise çıkışa 1 verir; paralel bağlı iki anahtar gibidir. DEĞİL (evirici) kapısı ise tek girişlidir ve giriş sinyalinin tersini (Q = A') çıkışa aktarır.",
+      "bulletPoints": [
+        "VE (AND) kapısı TTL serisinde 7408, CMOS serisinde 4081 entegresiyle temsil edilir; `Q = A . B` ile ifade edilir.",
+        "VEYA (OR) kapısı TTL serisinde 7432, CMOS serisinde 4071 entegresi olarak üretilir; `Q = A + B` ile ifade edilir.",
+        "DEĞİL (NOT) kapısı tek girişlidir, TTL'de 7404 ve CMOS'ta 4069 entegrelerinde bulunur; `Q = A'` şeklinde gösterilir.",
+        "Giriş ve çıkış arasındaki tüm olası 0-1 durumlarını gösteren tabloya doğruluk tablosu adı verilir."
+      ],
+      "examTip": "Laboratuvar sınavlarında ve yazılılarda temel kapıların elektriksel eşdeğer anahtar devreleri ile 7404/7408/7432 (TTL) ve 4069/4081/4071 (CMOS) entegre kodları sıklıkla eşleştirme olarak sorulur.",
+      "commonMistake": "VEYA (OR) kapısında iki girişin de 1 olması durumunda (1 + 1) çıkışın 2 ya da 0 olacağını sanmak; Boolean toplamada 1 + 1 = 1'dir.",
+      "textDiagram": "VE (AND) Q=A.B    VEYA (OR) Q=A+B   DEĞİL (NOT) Q=A'\n A B | Q           A B | Q           A | Q\n-----+---         -----+---         ---+---\n 0 0 | 0           0 0 | 0           0 | 1\n 0 1 | 0           0 1 | 1           1 | 0\n 1 0 | 0           1 0 | 1\n 1 1 | 1           1 1 | 1"
+    },
+    {
+      "heading": "Türetilmiş ve Özel Lojik Kapılar: NAND, NOR, BUFFER, EXOR ve EXNOR",
+      "coreIdea": "Temel lojik kapıların birleşiminden elde edilen diğer kapılar dijital devre tasarımını büyük ölçüde kolaylaştırır. VE DEĞİL (NAND) kapısı, VE kapısının çıkışına DEĞİL eklenmiş halidir ve yalnızca tüm girişler 1 olduğunda 0 çıkışı verir. VEYA DEĞİL (NOR) kapısı, VEYA işleminin tersidir ve yalnızca tüm girişler 0 olduğunda 1 çıkışı üretir. TAMPON (BUFFER) kapısı girişteki lojik seviyeyi değiştirmeden (Q = A) çıkışa aktarır; görevi devre katları arasında empedans uygunlaştırmak ve akım sürme gücünü artırmaktır. ÖZEL VEYA (EXOR/XOR) kapısı girişler farklıysa 1, aynıysa 0 çıkış verirken; ÖZEL VEYA DEĞİL (EXNOR/XNOR) girişler aynı olduğunda 1 çıkış vererek karşılaştırıcı olarak çalışır.",
+      "bulletPoints": [
+        "NAND (`Q = (A.B)'`, örn. 7400) ve NOR (`Q = (A+B)'`, örn. 7402) kapılarında çıkış ucundaki yuvarlak (baloncuk) tersleme işlemini gösterir.",
+        "BUFFER kapısı mantıksal değeri değiştirmez ancak zayıf bir sinyalin sonraki lojik katı sürmesini güvence altına alır.",
+        "EXOR (`Q = A ⊕ B`, örn. 4070 veya 74LS386) girişler birbirinden farklı olduğunda (0-1 veya 1-0) çıkıştan 1 üretir.",
+        "EXNOR (`Q = A ⊙ B`) girişlerin birbirine eşit olup olmadığını (0-0 veya 1-1 durumunda 1) denetler."
+      ],
+      "examTip": "EXOR ile EXNOR kapılarının çıkışlarını karıştırmamak için 'EXOR farklıysa 1, EXNOR eşitse 1 verir' kuralını ve 4070 / 74LS386 entegrelerini aklında tut.",
+      "commonMistake": "TAMPON (BUFFER) kapısını gereksiz sanıp devreden çıkarmak; oysa yüksek akım veya empedans uyumu gerektiren dijital hatlarda kritik rol oynar.",
+      "textDiagram": " A B | NAND (A.B)' | NOR (A+B)' | EXOR (A^B) | EXNOR (A⊙B)\n-----+-------------+------------+------------+-------------\n 0 0 |      1      |     1      |     0      |      1\n 0 1 |      1      |     0      |     1      |      0\n 1 0 |      1      |     0      |     1      |      0\n 1 1 |      0      |     0      |     0      |      1"
+    },
+    {
+      "heading": "Boolean Cebri Kuralları ve De Morgan Teoremi",
+      "coreIdea": "George Boolean tarafından geliştirilen mantık cebri, karmaşık lojik devreleri daha az kapıyla ve daha düşük maliyetle kurabilmek için ifadeleri sadeleştirmede kullanılır. Boolean çarpma (0.0=0, 1.1=1) ve Boolean toplama (0+1=1, 1+1=1) üzerine kurulu temel kanunlar arasında VE kanunu (A.1=A, A.0=0), VEYA kanunu (A+1=1, A+0=A), Özdeşlik (A.A=A, A+A=A), Değişme, Birleşme, Dağılma, Yutma (A+A.B=A, A.(A+B)=A) ve Çift Tersleme ((A')'=A) yer alır. Augustus De Morgan tarafından ortaya konulan De Morgan Teoremi ise tümleyen (değil) çizgisi altındaki VE işlemini VEYA'ya, VEYA işlemini ise VE'ye dönüştürerek parantezleri açmayı sağlar.",
+      "bulletPoints": [
+        "Yutma kuralları `A + A.B = A` ve `A.(A + B) = A` biçimindedir; ortak parantez alarak `A.(1 + B) = A` şeklinde kolayca ispatlanır.",
+        "Dağılma kuralı yalnızca çarpma için değil toplama için de geçerlidir: `A + (B.C) = (A+B).(A+C)`.",
+        "1. De Morgan Kuralı: `(A . B)' = A' + B'` (Çarpımın değili, değillerin toplamına eşittir).",
+        "2. De Morgan Kuralı: `(A + B)' = A' . B'` (Toplamın değili, değillerin çarpımına eşittir)."
+      ],
+      "examTip": "Yazılı sınavlarda sadeleştirme sorusu geldiğinde önce De Morgan ile ortak değil çizgilerini parçala, ardından `A + 1 = 1` ve `A . A' = 0` özdeşliklerini kullanarak terimleri yok et.",
+      "commonMistake": "De Morgan uygularken yalnızca harflerin değilini alıp aradaki `.` (VE) ile `+` (VEYA) işaretlerini değiştirmeyi unutmak.",
+      "textDiagram": "TEMEL BOOLEAN KANUNLARI & DE MORGAN:\n  VE Kanunu     : A.1 = A    |  A.0 = 0     |  A.A' = 0\n  VEYA Kanunu   : A+0 = A    |  A+1 = 1     |  A+A' = 1\n  Özdeşlik      : A.A = A    |  A+A = A\n  Yutma Kuralı  : A + A.B = A        |  A.(A + B) = A\n  Çift Tersleme : (A')' = A\n  De Morgan 1   : (A . B)' = A' + B'\n  De Morgan 2   : (A + B)' = A' . B'"
+    },
+    {
+      "heading": "Minterm (Çarpımların Toplamı) ve Maxterm (Toplamların Çarpımı) İfadeleri",
+      "coreIdea": "Doğruluk tablosundan standart bir lojik ifade yazmak istendiğinde iki temel gösterim biçimi kullanılır: Çarpımların Toplamı (Minterm / Sum of Products) ve Toplamların Çarpımı (Maxterm / Product of Sums). Minterm yönteminde değişkenler önce VE kapılarında çarpılır, ardından elde edilen çarpım terimleri bir VEYA kapısında toplanır (örneğin `Q = A.B + B.C`). Doğruluk tablosunda çıkışın 1 olduğu satırlar mintermleri oluşturur ve 0 olan değişken terslenerek yazılır. Maxterm yönteminde ise önce değişkenler VEYA kapılarında toplanır, sonra bu toplam terimleri VE kapısında çarpılır (örneğin `Q = (A+B).(B+C)`); doğruluk tablosunda çıkışın 0 olduğu satırlar baz alınır.",
+      "bulletPoints": [
+        "Minterm (Çarpımların Toplamı) formunda giriş seviyesinde VE kapıları, çıkış aşamasında VEYA kapısı yer alır.",
+        "Maxterm (Toplamların Çarpımı) formunda giriş seviyesinde VEYA kapıları, çıkış aşamasında VE kapısı bulunur.",
+        "Minterm yazılırken değişken değeri 1 ise kendisi (A), 0 ise değili (A') alınır; Maxterm'de ise bunun tam tersi (0 için A, 1 için A') yazılır.",
+        "Her iki form da Boolean kuralları veya Karno haritası ile sadeleştirilerek daha az entegreyle kurulabilir."
+      ],
+      "examTip": "Bir soruda 'Çarpımların Toplamı (Minterm)' istenirse çıkışta `Q = 1` olan satırları seçmeyi, 'Toplamların Çarpımı (Maxterm)' istenirse `Q = 0` olan satırları seçmeyi unutma.",
+      "commonMistake": "Minterm ile Maxterm devre yapılarını karıştırıp çarpımların toplamında çıkış kapısına VE kapısı koymak.",
+      "textDiagram": "MİNTERM (SOP): Q = A.B + B.C        MAXTERM (POS): Q = (A+B).(B+C)\n  A --|     |                         A --|      |\n      | VE  |---\\                         | VEYA |---\\\n  B --|     |    \\   |      |         B --|      |    \\   |    |\n                  )--| VEYA |-- Q                      )--| VE |-- Q\n  B --|     |    /   |      |         B --|      |    /   |    |\n      | VE  |---/                         | VEYA |---/\n  C --|     |                         C --|      |"
+    },
+    {
+      "heading": "Lojik Devreden İfade Çıkarma, Devre Çizimi ve Doğruluk Tablosu",
+      "coreIdea": "Verilmiş bir lojik şemadan çıkış ifadesini bulmak için girişten çıkışa doğru adım adım ilerlenir ve her kapının çıkış ucuna ürettiği ara Boolean ifadesi yazılır. Son çıkış kapısının ürettiği ifade devrenin genel Q denklemini verir. Tersine bir lojik ifadeden şema çizilirken önce varsa parantez içi işlemler, ardından DEĞİL ve VE (çarpma) işlemleri, en son ise VEYA (toplama) işlemleri uygun kapılarla bağlanır. Devrenin tüm çalışma durumlarını görmek için hazırlanan doğruluk tablosunda ise n adet giriş değişkeni için `2^n` adet satır oluşturulur (2 girişte 4, 3 girişte 8, 4 girişte 16 satır) ve her kombinasyon denklemde yerine konarak Q sütunu doldurulur.",
+      "bulletPoints": [
+        "Devre okurken her kapı çıkışına ara ifadeyi yazmak (örneğin `A+B` ve `B.C`), büyük şemalarda hata riskini sıfırlar.",
+        "İfadeden devre çizerken işlem önceliği sırası: Parantez içi -> DEĞİL (NOT) -> VE (AND) -> VEYA (OR) şeklindedir.",
+        "n girişli bir doğruluk tablosunda satır sayısı `2^n` formülüyle hesaplanır ve ikilik sayım sırasına (000..111) göre dizilir.",
+        "Elektronik simülasyon programlarında girişlere lojik anahtar, Q çıkışına ise LED bağlanarak tablo pratik olarak test edilir."
+      ],
+      "examTip": "İşlem önceliğini koru: `Q = A + B . C` ifadesinde önce `B . C` için VE kapısı çizilir, sonra bunun çıkışı `A` ile VEYA kapısına girer; asla önce `A + B` yapılmaz.",
+      "commonMistake": "Doğruluk tablosunda `A + B . C` gibi bir ifadeyi değerlendirirken çarpma önceliğini atlayıp `(A + B) . C` gibi soldan sağa hesaplamak.",
+      "textDiagram": "ÖNCELİK KURALI (Q = A + B.C) VE 3 GİRİŞLİ DOĞRULUK TABLOSU (2^3 = 8 satır):\n  A B C | B.C | Q = A + B.C\n -------+-----+------------\n  0 0 0 |  0  |     0\n  0 0 1 |  0  |     0\n  0 1 0 |  0  |     0\n  0 1 1 |  1  |     1\n  1 0 0 |  0  |     1\n  1 0 1 |  0  |     1\n  1 1 0 |  0  |     1\n  1 1 1 |  1  |     1"
+    },
+    {
+      "heading": "Lojik Entegre Seçimi, Besleme, Pull-Up/Pull-Down ve Breadboard Kurulumu",
+      "coreIdea": "Gerçek devrelerde lojik kapılar 14 veya 16 bacaklı entegrelerin (IC) içinde birden fazla kapı barındıracak şekilde paketlenir. TTL ailesi (74xx serisi: 7404 NOT, 7408 AND, 7432 OR) kesinlikle +5 V gerilimle çalışırken, standart CMOS ailesi (40xx serisi: 4069 NOT, 4081 AND, 4071 OR) genellikle 12 V (74HCxx serisi 5 V) ile beslenir. Entegrelerin kararsız kalmasını önlemek için kullanılmayan veya anahtarlı lojik girişler pull-down direnciyle toprağa çekilir; çıkışı açık kollektör/boşta (open collector/drain, örn. 74S38) olan entegrelerin çıkışları ise pull-up direnciyle beslemeye bağlanır. 14 bacaklı DIP entegrelerde yarım daire çentiğin solundaki bacak 1'dir, saat yönünün tersine sayılır; 7. bacak GND, 14. bacak +VCC beslemesidir.",
+      "bulletPoints": [
+        "TTL serisi 5 V üstündeki gerilimlerde yanar, altındaki gerilimlerde ise kararsız çalışır veya hiç tepki vermez.",
+        "7400 (NAND) gibi standart totem-pole çıkışlı entegreler çıkışta pull-up direnci gerektirmezken, 74S38 gibi açık kollektörlü entegreler gerektirir.",
+        "Breadboard kurulumunda giriş sinyalleri 4'lü DIP anahtar ve pull-down dirençleriyle, çıkış ise 470 Ω ön dirençli LED ile gözlemlenir.",
+        "14 pinli temel lojik entegrelerde genellikle 7 No.lu bacak GND (-), 14 No.lu bacak VCC (+) olarak bağlanır."
+      ],
+      "examTip": "Atölye uygulamalarında güç kaynağını açmadan önce entegrenin çentik yönünü, 14. pinin +5 V'a ve 7. pinin GND'ye bağlı olduğunu kontrol et; ters besleme entegreyi anında bozar.",
+      "commonMistake": "74xx serisi bir TTL entegreyi 12 V kaynakla beslemek veya DIP anahtar girişlerini dirençsiz bırakıp girişin havada (kararsız) kalmasına neden olmak.",
+      "textDiagram": "14 BACAKLI DIP ENTEGRE BACAK DİZİLİMİ (Örn: 7408 VE Kapısı):\n            +---U---+\n  1A (Giriş)|1    14| +VCC (+5V TTL)\n  1B (Giriş)|2    13| 4B\n  1Y (Çıkış)|3    12| 4A\n  2A        |4    11| 4Y\n  2B        |5    10| 3B\n  2Y        |6     9| 3A\n  GND (-)   |7     8| 3Y\n            +-------+"
+    },
+    {
+      "heading": "Karno (Karnaugh) Haritası ile Sadeleştirme (2, 3 ve 4 Değişkenli)",
+      "coreIdea": "Maurice Karnaugh tarafından 1953 yılında geliştirilen Karno haritası, Boolean ifadelerini cebirsel kural ezberine ihtiyaç duymadan görsel olarak en sade hale getiren tablo yöntemidir. n giriş değişkeni için `2^n` hücreden oluşan (2 değişkende 4, 3 değişkende 8, 4 değişkende 16 hücre) bir ızgara çizilir; hücrelerin satır ve sütun başlıkları komşu iki hücre arasında yalnızca tek bir bit değişecek şekilde (00, 01, 11, 10 - Gray kodu sırasıyla) yerleştirilir. Doğruluk tablosundaki 1 değerleri ilgili hücrelere yazıldıktan sonra komşu 1'ler yalnızca 2'nin kuvvetleri boyutunda (1, 2, 4, 8, 16) olabilecek en büyük dikdörtgen gruplar halinde toplanır. Her grupta değeri hem 0 hem 1 olan değişken elenir, sabit kalan değişkenler çarpım (VE) olarak yazılır ve tüm gruplar VEYA ile toplanır.",
+      "bulletPoints": [
+        "3 ve 4 değişkenli Karno haritalarında sütun ve satır sıralaması mutlaka `00, 01, 11, 10` düzeninde yazılmalıdır (10 ile 11 yer değiştirir).",
+        "Haritanın en üst kenarı ile en alt kenarı ve en sol kenarı ile en sağ kenarı da birbirine komşu sayılır (silindir mantığı).",
+        "Grup boyutu ne kadar büyük olursa (örneğin 4'lü grup 2'li gruptan iyidir) elde edilen lojik ifade o kadar sade ve az kapılı olur.",
+        "Bir 1 hücresi birden fazla büyük grubun içine dahil edilebilir ancak tüm 1'leri kapsayan gereksiz ekstra grup oluşturulmaz."
+      ],
+      "examTip": "Yazılılarda en sık yapılan hata `00, 01, 10, 11` şeklinde normal ikili sıra yazmaktır; başlıkları mutlaka `00, 01, 11, 10` yazarak yan yana komşuluk şartını sağla.",
+      "commonMistake": "Karno haritasında 3 veya 6 adet 1'i tek bir grup içine almak (gruplar sadece 1, 2, 4, 8, 16 olabilir) ya da 11 ile 10 sütunlarının sırasını karıştırmak.",
+      "textDiagram": "3 DEĞİŞKENLİ KARNO HARİTASI (Örn: Q = A'.B'.C + A'.B.C + A.B'.C + A.B.C):\n       BC\n   A \\ 00  01  11  10\n  ---+---+---+---+---+\n   0 | 0 | 1 | 1 | 0 |\n  ---+---+(1)+(1)+---+\n   1 | 0 | 1 | 1 | 0 |\n  ---+---+---+---+---+\n  * 4'lü grupta A (0 ve 1) elenir, B (0 ve 1) elenir, C hep 1 kalır.\n  * Sadeleşmiş sonuç: Q = C"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıda verilen sayılardan hangisi onaltılık (hexadecimal) sayı sistemine ait geçerli bir gösterimdir?",
+      "options": [
+        "(78G)16",
+        "(9AJ)16",
+        "(A1F)16",
+        "(1CL)16"
+      ],
+      "correctIndex": 2,
+      "explanation": "Onaltılık sayı sisteminde 0-9 rakamları ile yalnızca A, B, C, D, E ve F harfleri kullanılır. G, J ve L harfleri geçersizdir; (A1F)16 geçerli bir onaltılık sayıdır."
+    },
+    {
+      "question": "İkilik (binary) tabanda verilen (101101)2 sayısının onluk (decimal) sayı sistemindeki karşılığı aşağıdakilerden hangisidir?",
+      "options": [
+        "37",
+        "45",
+        "43",
+        "53"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sağdan sola basamak değerleri çarpılıp toplanırsa: (1×2⁰) + (0×2¹) + (1×2²) + (1×2³) + (0×2⁴) + (1×2⁵) = 1 + 0 + 4 + 8 + 0 + 32 = 45 bulunur."
+    },
+    {
+      "question": "İki girişli bir lojik kapının yalnızca girişlerinin ikisi de birbirinden farklı değerler aldığında (0-1 veya 1-0) çıkıştan lojik 1 ürettiği gözlemlenmiştir. Bu kapı aşağıdakilerden hangisidir?",
+      "options": [
+        "VE (AND) kapısı",
+        "VEYA DEĞİL (NOR) kapısı",
+        "ÖZEL VEYA (EXOR) kapısı",
+        "ÖZEL VEYA DEĞİL (EXNOR) kapısı"
+      ],
+      "correctIndex": 2,
+      "explanation": "ÖZEL VEYA (EXOR) kapısında girişler aynı (0-0 veya 1-1) ise çıkış 0, girişler birbirinden farklı (0-1 veya 1-0) ise çıkış 1 olur."
+    },
+    {
+      "question": "De Morgan Teoremi ve Boolean cebri kuralları uygulandığında Q = (A . B)' + A' lojik ifadesinin en sade hali aşağıdakilerden hangisi olur?",
+      "options": [
+        "A' + B'",
+        "A . B",
+        "1",
+        "B"
+      ],
+      "correctIndex": 0,
+      "explanation": "De Morgan Teoremi gereği (A . B)' = A' + B' olur. İfadeye A' eklendiğinde Q = A' + B' + A' elde edilir; özdeşlik kanunundan (A' + A' = A') sonuç Q = A' + B' bulunur."
+    },
+    {
+      "question": "Breadboard üzerinde kurulan 5 V beslemeli temel lojik devrede, 7408 (VE) ve 7432 (VEYA) TTL entegrelerinin kararlı çalışabilmesi için aşağıdakilerden hangisinin yapılması doğrudur?",
+      "options": [
+        "Entegrelere 12 V DC besleme gerilimi uygulanması",
+        "14 No.lu bacağa +5 V, 7 No.lu bacağa GND bağlanıp girişlerin pull-down direnciyle sabitlenmesi",
+        "Boşta kalan lojik girişlerin hiçbir yere bağlanmadan serbest bırakılması",
+        "Çentik işaretinin sağındaki ilk bacağın 1 numaralı bacak kabul edilmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "74xx TTL entegreleri 5 V ile çalışır; 14. bacak +VCC ve 7. bacak GND'dir. Çentik solundaki bacak 1 olarak numaralanır ve girişlerin kararsız kalmaması için pull-down direnci kullanılır."
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "12-bilisim-dt-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Dijital Tasarım",
+  "unitNumber": 2,
+  "title": "İçerik Yönetim Sistemi",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "İçerik Yönetim Sistemi (CMS) Kavramı ve Yaygın Yazılımlar",
+      "coreIdea": "İçerik Yönetim Sistemi (CMS - Content Management System), kullanıcıların HTML, CSS, PHP veya JavaScript gibi web dillerini ileri düzeyde bilmesine gerek kalmadan hazır blok ve şablonlarla web sitesi kurup yönetmesini sağlayan yazılım altyapısıdır. Kişisel bloglardan kurumsal tanıtım portallarına ve e-ticaret mağazalarına kadar geniş bir yelpazede kullanılır. Açık kaynak dünyasında en yaygın sistemler PHP tabanlıdır; bu sayede içerik ekleme, güncelleme ve silme işlemleri görsel panellerden zahmetsizce yapılır.",
+      "bulletPoints": [
+        "WordPress, Joomla ve Drupal genel amaçlı içerik yönetiminde; PrestaShop, Magento, OpenCart ve VirtueMart ise e-ticaret projelerinde yaygın kullanılır.",
+        "CMS kullanımı teknik kod bilgisi zorunluluğunu ortadan kaldırarak tasarım ve yayın sürecinde ciddi zaman kazandırır.",
+        "Altyapısında HTML, CSS, JavaScript ve sunucu tarafında PHP ile ilişkisel veri tabanı sistemleri çalışır.",
+        "CMS doğrudan bir yazılım ürününün adı değil, içerik üretimi ve yönetimini kolaylaştıran sistem yaklaşımının genel adıdır."
+      ],
+      "examTip": "Yazılılarda 'CMS nedir?' ve 'Aşağıdakilerden hangisi içerik yönetim yazılımı değildir?' sorularında WordPress/Joomla/Drupal/Magento'yu ayırt edip CMS'in genel sistem kavramı olduğunu belirt.",
+      "commonMistake": "CMS'i tek bir programa verilen özel ad sanmak veya içerik yönetim yazılımlarının kodlama bilmeden site kurmayı desteklemediğini düşünmek.",
+      "textDiagram": "İÇERİK YÖNETİM SİSTEMİ (CMS) YAZILIM KATEGORİLERİ\n+----------------------------------+---------------------------------------+\n| Kullanım Alanı                   | Popüler PHP Tabanlı CMS Örnekleri     |\n+----------------------------------+---------------------------------------+\n| Blog / Kurumsal / Portal         | WordPress, Joomla, Drupal             |\n| E-Ticaret ve Online Mağaza       | OpenCart, PrestaShop, Magento         |\n+----------------------------------+---------------------------------------+"
+    },
+    {
+      "heading": "Yerel Web Sunucusu (Local Web Server) ve Veritabanı Hazırlığı",
+      "coreIdea": "PHP tabanlı bir içerik yönetim yazılımı doğrudan çift tıklanarak çalıştırılamaz; çünkü PHP kodlarının yorumlanması için bir web sunucusuna ve verilerin saklanması için bir veritabanı sunucusuna ihtiyaç vardır. Kişisel bilgisayarda geliştirme ve deneme yapmak amacıyla XAMPP gibi yerel sunucu (Local Web Server) paketleri kurulur. Kontrol panelinden Apache ve MySQL modülleri başlatıldığında yeşil durum göstergesi yanar ve tarayıcıdan 'localhost' adresi üzerinden yerel sunucuya erişilir.",
+      "bulletPoints": [
+        "Apache modülü web sayfalarının tarayıcıya sunulmasını (HTTP), MySQL modülü ise veritabanı işlemlerini yönetir.",
+        "Yerel sunucuda dosyalar genellikle 'htdocs' (örneğin C:\\xampp\\htdocs\\proje_adi) klasörü içine çıkarılır.",
+        "Tarayıcıda 'localhost/phpmyadmin' adresi açılarak yeni bir veritabanı oluşturulur ve Türkçe karakter desteği için 'utf8_general_ci' karşılaştırması seçilir.",
+        "Kurulum öncesi kelime işlemci veya resim düzenleme programına değil, yerel web sunucusu ve veritabanı yönetimine ihtiyaç vardır."
+      ],
+      "examTip": "Kurulum adımlarında Apache + MySQL başlatma, dosyaları 'htdocs' içine koyma ve phpMyAdmin'de 'utf8_general_ci' seçme sırasını mutlaka hatırla.",
+      "commonMistake": "WordPress dosyalarını htdocs dışındaki rastgele bir masaüstü klasörüne koyarak tarayıcıda 'localhost' üzerinden açmaya çalışmak.",
+      "textDiagram": "YEREL SUNUCU VE VERİTABANI KURULUM ADIMLARI\n1. Yerel Sunucu Kur  -> Control Panel'den [Apache] & [MySQL] Start (Yeşil)\n2. Klasör Hazırla    -> C:\\xampp\\htdocs\\ders içine CMS dosyalarını çıkar\n3. Veritabanı Oluştur-> localhost/phpmyadmin -> Yeni DB (utf8_general_ci)\n4. Kurulumu Başlat   -> localhost/ders adresinden sihirbazı aç"
+    },
+    {
+      "heading": "CMS Kurulum Bilgileri ve Yönetici Girişi",
+      "coreIdea": "Veritabanı hazırlandıktan sonra tarayıcıda proje adresi açıldığında kurulum sihirbazı önce veritabanı bağlantı bilgilerini ister. Yerel ortamda varsayılan veritabanı kullanıcısı 'root', sunucu adresi 'localhost' ve parola genellikle boş bırakılır; tablo ön eki güvenlik veya çoklu kurulum için düzenlenebilir. İkinci aşamada ise sitenin adı, yönetici kullanıcı adı, güçlü yönetici parolası ve e-posta adresi tanımlanarak kurulum tamamlanır.",
+      "bulletPoints": [
+        "Veritabanı bağlantı ekranında DB adı, DB kullanıcı adı, DB şifresi, sunucu adı ve tablo ön eki girilir; tekil tablo isimlerine önceden ihtiyaç yoktur.",
+        "Yönetici parolası belirlenirken büyük-küçük harf, rakam ve özel semboller içeren karmaşık bir şifre seçilmelidir.",
+        "Kurulum bittiğinde tarayıcı adres çubuğuna 'localhost/klasor_adi/wp-admin' yazılarak yönetim paneline giriş yapılır.",
+        "İlk kurulum sonrasında site ön yüzünde yazılımın varsayılan teması otomatik olarak görüntülenir."
+      ],
+      "examTip": "Localhost'ta yönetici paneline erişim yolunun 'localhost/klasor_adi/wp-admin/' olduğunu ve güçlü parola örneğinde büyük/küçük harf, sayı ve sembol bulunması gerektiğini unutma.",
+      "commonMistake": "Veritabanı kullanıcı adı (root) ile WordPress yönetici paneli kullanıcı adını birbirine karıştırmak.",
+      "textDiagram": "VERİTABANI BAĞLANTISI VE PANEL ERİŞİMİ\n[Tarayıcı: localhost/ders] --> [DB Adı, root, localhost, Ön Ek]\n                                          |\n                                          v\n[Site Başlığı + Yönetici Kullanıcı + Güçlü Parola + E-posta]\n                                          |\n                                          v\n[Yönetim Paneli: localhost/ders/wp-admin/]"
+    },
+    {
+      "heading": "Yönetim Paneli ve Genel / Yazma / Okuma Ayarları",
+      "coreIdea": "Yönetim paneli (Dashboard), sitenin tüm içeriğini ve görünümünü kontrol eden merkezdir; sol menüde Yazılar, Ortam, Sayfalar, Yorumlar, Görünüm, Eklentiler, Kullanıcılar, Araçlar ve Ayarlar yer alır. Ayarlar menüsü altındaki Genel sekmesinde site başlığı, slogan, saat dilimi ve tarih biçimi belirlenir. Yazma sekmesi varsayılan yazı kategorisini, e-posta ile içerik gönderimini ve güncelleme servislerini düzenlerken; Okuma sekmesi ana sayfada sabit sayfa mı yoksa son yazıların mı gösterileceğini ve arama motoru indeksleme iznini belirler.",
+      "bulletPoints": [
+        "Genel Ayarlar: Site başlığı, slogan, URL adresi, yönetici e-postası, saat dilimi ve hafta başlangıç günü.",
+        "Yazma Ayarları: Varsayılan yazı kategorisi, varsayılan yazı biçimi ve e-posta yoluyla yayınlama ayarları.",
+        "Okuma Ayarları: Ana sayfa görünümü (son yazılar veya sabit sayfa), sayfada gösterilecek yazı sayısı ve arama motorlarına görünürlük.",
+        "Ayarlar menüsünde Eklenti Ayarları adında ayrı bir sekme bulunmaz; eklentiler sol menüdeki kendi başlığından yönetilir."
+      ],
+      "examTip": "Ayarlar alt menüsünde Genel, Yazma, Okuma, Tartışma, Ortam, Kalıcı Bağlantılar ve Gizlilik bulunduğunu, 'Eklenti ayarları' diye bir alt başlık olmadığını bil.",
+      "commonMistake": "Okuma ayarlarındaki 'Arama motorlarının bu siteyi indekslemesine engel ol' kutucuğunu yayındaki sitede işaretli unutmak.",
+      "textDiagram": "AYARLAR MENÜSÜ ALT SEKMELERİ\nAyarlar\n  +-- Genel              (Başlık, Slogan, Tarih/Saat)\n  +-- Yazma              (Varsayılan Kategori, Mail ile Yazma)\n  +-- Okuma              (Ana Sayfa Düzeni, Yazı Sayısı, SEO İndeksi)\n  +-- Tartışma           (Yorum İzinleri ve Bildirimler)\n  +-- Ortam              (Otomatik Görsel Boyutları)\n  +-- Kalıcı Bağlantılar (SEO Dostu URL Yapısı)\n  +-- Gizlilik           (Gizlilik Politikası Sayfası)"
+    },
+    {
+      "heading": "Tartışma, Ortam ve Kalıcı Bağlantılar (Permalink) Ayarları",
+      "coreIdea": "Sitenin etkileşim, depolama ve arama motoru optimizasyonu (SEO) kalitesi Ayarlar menüsündeki diğer üç kritik sekmeden yönetilir. Tartışma ayarları içeriklere yapılan yorumların onay sürecini, alıntı bildirimlerini ve ziyaretçi kimlik kurallarını denetler. Ortam ayarları yüklenen her görselin piksel cinsinden kaç farklı kopyasının (küçük, orta, büyük) oluşturulacağını belirler. Kalıcı Bağlantılar ise tarayıcı adres çubuğundaki URL biçimini düzenleyerek arama motorlarının sayfa konusunu kolayca anlamasını sağlar.",
+      "bulletPoints": [
+        "Tartışma sekmesinde yorumların yönetici onayı olmadan yayınlanıp yayınlanmayacağı ve kara liste sözcükleri ayarlanır.",
+        "Ortam ayarlarında varsayılan piksel değerleri açık bırakılırsa yüklenen her görsel 3 ek boyutta kopyalanarak sunucu diskini doldurabilir.",
+        "Kalıcı Bağlantılar (Permalinks) bölümünde '?p=123' gibi karmaşık adresler yerine 'Yazı ismi' seçilerek okunabilir URL elde edilir.",
+        "Temiz URL yapısı hem ziyaretçi güvenini hem de arama motoru sıralamasını olumlu etkiler."
+      ],
+      "examTip": "Kalıcı Bağlantılar sekmesinin doğrudan SEO ve tarayıcı adres çubuğundaki URL görünümüyle ilgili olduğunu, Ortam ayarlarının ise sunucu disk alanını etkileyen görsel boyutlarını yönettiğini vurgula.",
+      "commonMistake": "Kalıcı bağlantıları karmaşık tarih/sayı yapısında bırakmak veya Ortam ayarlarının görsel kopyalarıyla sunucu alanını hızla tüketebileceğini göz ardı etmek.",
+      "textDiagram": "KALICI BAĞLANTI (URL) DÖNÜŞÜMÜ\nDüz (Varsayılan) : https://siteadi.com/?p=42\nYazı İsmi (SEO)  : https://siteadi.com/dijital-tasarim-nedir/"
+    },
+    {
+      "heading": "Yazılar (Posts), Taslak, Ön İzleme ve Yayımlama",
+      "coreIdea": "Güncel duyurular, haberler ve blog içerikleri Yazılar menüsünden oluşturulur. Yeni Ekle ekranında üst kısma başlık yazılır; gövde alanında ise blok tabanlı düzenleyici kullanılarak metin, alıntı, görsel veya video blokları eklenir. Sağ yan panelden yazı biçimi, kategori ve etiketler seçilirken; üst sağdaki araç çubuğunda çalışmayı kaybetmeden saklamak için 'Taslağı Kaydet', yayın öncesi son görünümü denetlemek için 'Ön İzleme' ve ziyaretçilere açmak için 'Yayımla' düğmeleri bulunur.",
+      "bulletPoints": [
+        "Blok yapısı metin, alıntı, resim, video ve liste gibi içerik parçalarının bağımsız biçimlendirilmesini sağlar.",
+        "Taslağı Kaydet, bitmemiş yazıları ziyaretçilere göstermeden güvenli biçimde veritabanında saklar.",
+        "Ön İzleme, yazının aktif tema üzerinde nasıl görüneceğini yayımlamadan önce test eder.",
+        "Yayımla menüsünden içerik hemen paylaşılabilir, ileri bir tarihe zamanlanabilir veya parola/özel link ile kısıtlanabilir."
+      ],
+      "examTip": "Sayfa veya yazı ekleme ekranında içeriğin sayfa yapısını ve düzenini belirleyen temel birimin 'Blok' olduğunu unutma.",
+      "commonMistake": "Ön izleme yapmadan ve taslağı kaydetmeden doğrudan yayımla düğmesine basarak hatalı veya eksik içerikleri ziyaretçilere açmak.",
+      "textDiagram": "YAZI OLUŞTURMA VE YAYIMLAMA AKIŞI\n[Başlık Ekle] -> [Bloklarla İçerik (Metin/Görsel/Video)] -> [Kategori & Etiket]\n                                                                     |\n                 [Yayımla / Zamanla] <--- [Ön İzleme] <--- [Taslağı Kaydet]"
+    },
+    {
+      "heading": "Kategoriler (Ana/Alt Kategori) ve Etiketler (Tags)",
+      "coreIdea": "İçerik sayısı arttıkça ziyaretçilerin aradığı yazıya hızla ulaşabilmesi için düzenleme araçları devreye girer. Kategoriler içerikleri ana konu başlıkları altında toplar ve hiyerarşik (ebeveyn-alt kategori) yapı kurabilir. Yeni kategori eklenirken İsim (sitede görünen ad), Kısa İsim/Slug (URL'de görünen biçim), Ebeveyn Kategori ve yönetici notu olarak Açıklama alanları doldurulur. Etiketler (Tags) ise farklı kategorilerdeki ortak kavramları virgülle ayırarak birbirine bağlayan anahtar kelimelerdir.",
+      "bulletPoints": [
+        "Varsayılan ilk kategori (Genel) silinemez, yalnızca adı ve kısa ismi düzenlenebilir; sonradan eklenen kategoriler silinebilir.",
+        "Kısa isim (slug) Türkçe karakter ve boşluk içermeyen URL dostu biçimde tanımlanmalıdır (örneğin 'duyurular').",
+        "Kategori ekleme ve atama işlemi hem Yazılar > Kategoriler sayfasından hem de yazı editörünün sağ panelinden yapılabilir.",
+        "Etiket eklerken konuyla ilgisiz anahtar kelimelerden kaçınılmalı ve etiketler virgülle ayrılmalıdır."
+      ],
+      "examTip": "Kategorilerin hiyerarşik (ebeveyn-alt) yapıda olup genel konuları böldüğünü, Etiketlerin ise hiyerarşisiz olup yazılar arası yatay konu bağı kurduğunu karşılaştır.",
+      "commonMistake": "Yazıları hiçbir kategoriye atamadan bırakarak site içi gezinme karmaşası yaratmak veya her cümleyi etiket olarak eklemek.",
+      "textDiagram": "KATEGORİ VE ETİKET İLİŞKİSİ\n[Ana Kategori: Dersler] (slug: dersler)\n    +-- [Alt Kategori: 3D Modelleme] (slug: 3d-modelleme)\n           +-- Yazı: 'Blender Arayüzü'\n                 Etiketler: 3d, modelleme, temel-komutlar"
+    },
+    {
+      "heading": "Görünüm Menüsü: Temalar, Özelleştir, Bileşenler ve Kod Düzenleyici",
+      "coreIdea": "Görünüm menüsü web sitesinin görsel kimliğini ve yerleşim şablonunu belirleyen araçları barındırır. Temalar sekmesinden blog, tanıtım veya e-ticaret amacına uygun ücretsiz ya da yüklü bir tema seçilip etkinleştirilir. Özelleştir ekranı seçili temanın izin verdiği renk, logo ve başlık düzenlemelerini canlı ön izlemeyle sunar. Bileşenler (Widgets) ise kenar çubuğu (Sidebar) ve alt bilgi alanlarına Son Yazılar, Kategoriler veya Arşiv gibi kutular yerleştirir; Tema Düzenleyicisi ileri düzey kullanıcılara HTML/CSS müdahalesi imkânı tanır.",
+      "bulletPoints": [
+        "Temalar sekmesinde 'Yeni Ekle' ile resmi tema dizininden veya yerel .zip paketinden yeni tasarım yüklenebilir.",
+        "Özelleştir panelinde yapılan değişiklikler yayımlanmadan önce canlı ekranda test edilir.",
+        "Bileşenler (Sidebar / Yan Bloklar), sayfa yanlarında veya altında dinamik bilgi blokları gösterir ve istenirse kapatılabilir.",
+        "Tema Düzenleyicisi dikkatli kullanılmalıdır; yanlış PHP/CSS düzenlemesi site görünümünü bozabilir."
+      ],
+      "examTip": "Sidebar (yan blok) alanlarındaki Son Yazılar, Arşiv ve Kategoriler kutularının 'Bileşenler' menüsünden yönetildiğini kesin olarak bil.",
+      "commonMistake": "Temayı değiştirdikten sonra önceki temaya ait bileşen veya menü konumlarının otomatik olarak aynı yere yerleşmesini beklemek.",
+      "textDiagram": "GÖRÜNÜM MENÜSÜ BİLEŞENLERİ\nGörünüm\n  +-- Temalar           -> Tasarım şablonu seç/kur/etkinleştir\n  +-- Özelleştir        -> Logo, renk ve başlık canlı ayarı\n  +-- Bileşenler        -> Sidebar (Son Yazılar, Kategoriler, Arşiv)\n  +-- Menüler           -> Üst/alt gezinme bağlantıları\n  +-- Tema Düzenleyicisi-> İleri düzey HTML/CSS/PHP kod alanı"
+    },
+    {
+      "heading": "Menüler ve Sabit Sayfalar (Pages) Yönetimi",
+      "coreIdea": "Ziyaretçilerin site içinde kaybolmadan gezinmesi için Görünüm > Menüler bölümünden gezinme çubukları oluşturulur; kategori, sayfa veya özel bağlantılar sürükle-bırak ile ana menü ve alt menü olarak sıralanır. Sabit bilgi içeren Hakkımızda, İletişim, Vizyon gibi değişmeyen içerikler ise Yazılar yerine Sayfalar menüsünden hazırlanır. Yazılar tarih sırasına ve kategorilere göre akan dinamik içeriklerken, Sayfalar sitenin kalıcı bilgi yapı taşlarını oluşturur.",
+      "bulletPoints": [
+        "Menü oluştururken önce menüye bir ad verilir, ardından konum (örneğin birincil üst menü) seçilip ögeler eklenir.",
+        "Bir menü ögesini hafifçe sağa kaydırarak üst ögenin altında açılır alt menü (dropdown) oluşturulabilir.",
+        "Sayfalar tarih akışına veya etiketlere bağlı değildir; Hakkımızda ve İletişim en yaygın sabit sayfa örnekleridir.",
+        "İletişim sayfasında form üzerinden e-posta/rapor alınacaksa iletişim formu eklentisi ve SMTP eklentisi birlikte kullanılır."
+      ],
+      "examTip": "Yazılar ile Sayfalar arasındaki fark sorulduğunda 'Yazılar dinamik ve kategori/tarih tabanlıdır; Sayfalar ise Hakkımızda/İletişim gibi statik/sabit içeriklerdir' şeklinde açıkla.",
+      "commonMistake": "Blog yazılarını Sayfalar bölümünde, sabit İletişim sayfasını ise Yazılar bölümünde oluşturarak menü ve arşiv düzenini bozmak.",
+      "textDiagram": "MENÜ HİYERARŞİSİ VE SAYFA/YAZI FARKI\n[Ana Menü]\n  |-- Ana Sayfa (Sabit Sayfa)\n  |-- Hakkımızda (Sabit Sayfa)\n  |-- Dersler (Kategori)\n  |     +-- Dijital Tasarım (Alt Menü)\n  +-- İletişim (Sabit Sayfa + İletişim Formu Eklentisi)"
+    },
+    {
+      "heading": "Eklentiler (Plugins), Kullanıcı Rolleri, Araçlar ve Ortam",
+      "coreIdea": "Eklentiler (Plugins), kod yazmaya gerek kalmadan siteye slayt gösterisi (MetaSlider), iletişim formu, SEO veya güvenlik gibi yeni yetenekler kazandıran hazır yazılım paketleridir; ancak sitenin ihtiyacına ve aktif temaya uyumluluğuna bakılarak seçilmelidir. Çok yazarlı sitelerde görev dağılımı Kullanıcılar menüsünden yapılır ve her kullanıcıya yetki sınırını belirleyen bir rol atanır. Araçlar menüsü içeri/dışarı veri aktarımı sağlarken, Ortam kütüphanesi tüm görsel ve video dosyalarını tek merkezde toplar.",
+      "bulletPoints": [
+        "Eklenti kurarken site ihtiyacına ve tema/sürüm uyumluluğuna bakılmalıdır; gereksiz çok sayıda eklenti siteyi yavaşlatır ve güvenlik açığı doğurabilir.",
+        "MetaSlider gibi eklentiler kurulduktan sonra oluşturulan kısa kod (örneğin [metaslider id='28']) sayfa içine yapıştırılarak gösterilir.",
+        "Kullanıcı rolleri yetki sırasına göre (en düşükten en yükseğe): Abone, İçerik Sağlayıcı, Yazar, Editör ve Yönetici şeklindedir.",
+        "Abone yalnızca profil/yorum yönetir; İçerik Sağlayıcı taslak yazar ama yayımlayamaz; Yazar kendi yazısını yayımlar; Editör tüm yazıları düzenler; Yönetici tam yetkilidir."
+      ],
+      "examTip": "Beş temel kullanıcı rolünün (Abone < İçerik Sağlayıcı < Yazar < Editör < Yönetici) yetki farkları yazılı sınavların vazgeçilmez sorusudur.",
+      "commonMistake": "İçerik Sağlayıcı rolündeki bir kullanıcının yazısını kendi başına yayımlayabileceğini sanmak veya bulduğu her eklentiyi uyumluluk kontrolü yapmadan kurmak.",
+      "textDiagram": "KULLANICI ROLLERİ YETKİ PİRAMİDİ\n  [Yönetici]          -> Tüm site ayarları, tema, eklenti, kullanıcı yönetimi\n  [Editör]            -> Tüm yazarların yazılarını/sayfalarını düzenler ve yayımlar\n  [Yazar]             -> Kendi yazılarını yazar, yayımlar ve silebilir\n  [İçerik Sağlayıcı] -> Kendi yazısını oluşturur, yönetici onayına (Taslak) sunar\n  [Abone]             -> Yalnızca profil günceller ve yorum yapar"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi içerik yönetim sisteminin (CMS) sağladığı temel avantajlardan biri değildir?",
+      "options": [
+        "İleri düzey programlama bilgisi olmadan web sitesi kurabilme",
+        "İçerikleri görsel panel üzerinden hızlıca ekleyip güncelleyebilme",
+        "Kurulum ve geliştirme sürecinden zaman tasarrufu sağlama",
+        "İçerik eklemek için her seferinde sunucudaki tüm HTML kodlarını baştan yazmayı zorunlu kılma"
+      ],
+      "correctIndex": 3,
+      "explanation": "CMS'in temel amacı kod yazma zorunluluğunu ortadan kaldırarak içeriklerin yönetim panelinden pratik biçimde eklenip güncellenmesini sağlamaktır."
+    },
+    {
+      "question": "Yerel bilgisayarda (localhost) PHP tabanlı bir içerik yönetim yazılımı kurmadan önce aşağıdakilerden hangisinin çalıştırılması ve hazırlanması gerekmez?",
+      "options": [
+        "Yerel web sunucusu programında Apache ve MySQL modüllerinin başlatılması",
+        "phpMyAdmin üzerinden uygun karakter setiyle yeni bir veritabanı oluşturulması",
+        "Yazılım dosyalarının yerel sunucunun htdocs klasörüne çıkarılması",
+        "Resim düzenleme programında tüm site görsellerinin .psd formatında hazırlanması"
+      ],
+      "correctIndex": 3,
+      "explanation": "Yerel CMS kurulumu için Apache/MySQL çalıştırılması, dosyaların htdocs klasörüne açılması ve phpMyAdmin'de veritabanı oluşturulması gerekir; .psd görsel dosyası zorunlu değildir."
+    },
+    {
+      "question": "WordPress yönetim panelindeki 'Ayarlar' menüsünün alt başlıkları arasında aşağıdakilerden hangisi yer almaz?",
+      "options": [
+        "Genel Ayarlar",
+        "Kalıcı Bağlantılar",
+        "Eklenti Ayarları",
+        "Okuma Ayarları"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ayarlar menüsü altında Genel, Yazma, Okuma, Tartışma, Ortam, Kalıcı Bağlantılar ve Gizlilik sekmeleri bulunur; Eklentiler sol menüde ayrı bir ana sekme olarak yer alır."
+    },
+    {
+      "question": "Çok kullanıcılı bir içerik yönetim sitesinde kendi yazılarını oluşturabilen ancak yönetici veya editör onayı olmadan bunları doğrudan yayımlayamayan kullanıcı rolü hangisidir?",
+      "options": [
+        "Abone",
+        "İçerik Sağlayıcı",
+        "Yazar",
+        "Editör"
+      ],
+      "correctIndex": 1,
+      "explanation": "İçerik Sağlayıcı yeni yazı yazabilir ve kendi taslaklarını düzenleyebilir; ancak yazıyı doğrudan yayımlama yetkisi yoktur, onay gerektirir."
+    },
+    {
+      "question": "Web sitesine iletişim formu, galeri veya güvenlik özelliği eklemek için kullanılan eklentiler (Plugins) hakkında hangi ifade doğrudur?",
+      "options": [
+        "Eklenti seçerken sitenin ihtiyacına ve mevcut tema/sistemle uyumluluğuna dikkat edilmelidir.",
+        "Sistemde bulunan tüm ücretsiz eklentileri aynı anda kurmak site hızını artırır.",
+        "Eklentiler yalnızca temaların içine gömülü gelir, sonradan yüklenemez.",
+        "Her eklenti tüm temalar ve sunucu sürümleriyle koşulsuz sorunsuz çalışır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Eklentiler işlevsellik katsa da gereksiz eklentiler performansı düşürür ve uyumsuzluk çıkarabilir; bu yüzden ihtiyaca ve uyumluluğa bakılarak kurulmalıdır."
+    }
+  ]
+}

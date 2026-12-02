@@ -1,0 +1,125 @@
+{
+  "id": "9-bilisim-btt-u1",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilişim Teknolojilerinin Temelleri",
+  "unitNumber": 1,
+  "title": "Bilgisayar Donanımı ve İç Bileşenler",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Kasa İçi Mimari ve Anakart (Motherboard)",
+      "coreIdea": "Bilgisayar, veriyi dışarıdan alıp işleyen, geçici ya da kalıcı olarak saklayan ve sonucu kullanıcıya sunan bir bütündür. Anakart, tüm bu iç bileşenlerin üzerine takıldığı ve aralarında elektrik ile veri yollarını (bus) taşıyan ana devre kartıdır. Üzerindeki yonga seti (chipset), işlemcinin RAM, depolama birimleri ve genişletme yuvalarıyla uyumlu haberleşmesini yönetir.",
+      "examTip": "Yazılılarda anakart üzerindeki yuvaların görevleri sık sorulur: PCIe yuvasının ekran kartı ve hızlı genişletme kartları, M.2 yuvasının yüksek hızlı SSD, DIMM yuvasının ise RAM için kullanıldığını eşleştirme sorularında net ayırt et.",
+      "textDiagram": "+----------------------------------------------------------+\n|                        ANAKART                           |\n|  +--------------+        +----------------------------+  |\n|  | CPU Soketi   |<------>| DIMM (RAM) Yuvaları        |  |\n|  +--------------+        +----------------------------+  |\n|         ^                                                |\n|         | (Yüksek Hızlı Veri Yolu)                       |\n|         v                                                |\n|  +--------------+   +---------------+   +-------------+  |\n|  | PCIe x16     |   | M.2 NVMe      |   | SATA        |  |\n|  | (Ekran Kartı)|   | (Hızlı SSD)   |   | (HDD / SSD) |  |\n|  +--------------+   +---------------+   +-------------+  |\n|         ^                                                |\n|  +------+---------------------------------------------+  |\n|  | Yonga Seti (Chipset) + Arka G/Ç Portları           |  |\n|  +----------------------------------------------------+  |\n+----------------------------------------------------------+",
+      "commonMistakes": [
+        "Anakartın işlemci soket tipini (örneğin AM5 veya LGA1700) kontrol etmeden işlemci seçmeye çalışmak.",
+        "Kasa içine anakart montajında yükseltme vidalarını (standoff) takmayıp kısa devreye yol açmak.",
+        "Yonga setini (chipset) tek başına işlemci sanmak; oysa chipset veri trafiğini koordine eden yardımcı köprüdür."
+      ]
+    },
+    {
+      "heading": "Merkezi İşlem Birimi (CPU) ve Soğutma",
+      "coreIdea": "İşlemci (CPU), program komutlarını okuyup çözen ve hesaplamaları gerçekleştiren temel bileşendir. İçerisinde mantıksal ve matematiksel işlemleri yapan ALU (Aritmetik Mantık Birimi), komut sırasını yöneten Kontrol Birimi ve çok hızlı geçici hücreler olan yazmaçlar (register) bulunur. Çekirdek sayısı arttıkça aynı anda yürütülen iş parçacığı sayısı da artar; işlemcinin aşırı ısınıp hız düşürmemesi (thermal throttling) için termal macun ve soğutucu montajı şarttır.",
+      "examTip": "Sınavda önbellek (Cache) hız sıralaması ve CPU alt birimleri mutlaka çıkar: Yazmaçlar > L1 > L2 > L3 > RAM şeklinde hızdan yavaşa (kapasitede tam tersi) sıralamayı ve ALU ile Kontrol Birimi arasındaki görev farkını tek cümleyle yazabil.",
+      "textDiagram": "HIZ (En Hızlı)                                 KAPASİTE (En Büyük)\n    ^                                                    |\n    |   [ Yazmaçlar (Register) ]  -> Baytlar             |\n    |   [ L1 Önbellek          ]  -> Kilobaytlar         |\n    |   [ L2 Önbellek          ]  -> Megabaytlar         |\n    |   [ L3 Önbellek          ]  -> Onlarca Megabayt    |\n    |   [ Ana Bellek (RAM)     ]  -> Gigabaytlar         v",
+      "codeExample": "# Windows PowerShell ile işlemci çekirdek ve mantıksal işlemci bilgisini okuma\nGet-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed\n\n# Linux terminalde işlemci mimarisi ve önbellek özetini görme\nlscpu | grep -E \"Model name|CPU\\(s\\)|Thread|L1|L2|L3\"",
+      "commonMistakes": [
+        "Sadece GHz (saat hızı) değerine bakarak eski bir işlemcinin yeni nesil çok çekirdekli işlemciden hızlı olduğunu düşünmek.",
+        "Termal macunu işlemcinin tamamına taşırmak yerine ince ve eşit bir tabaka bırakmak gerektiğini unutmak.",
+        "L1 önbelleğin L3 önbellekten daha büyük kapasiteli olduğunu zannetmek; tam tersine L1 en küçük ama en hızlıdır."
+      ]
+    },
+    {
+      "heading": "Birincil Bellekler: RAM, ROM ve POST Süreci",
+      "coreIdea": "RAM (Rastgele Erişimli Bellek), o anda çalışan programların ve açık dosyaların tutulduğu geçici çalışma alanıdır; elektrik kesildiğinde içindeki veriler silinir (volatile). ROM (Salt Okunur Bellek) ise bilgisayar açılırken donanımı test eden BIOS veya modern UEFI yazılımını barındıran kalıcı (non-volatile) bellektir. Güç tuşuna basıldığında ilk çalışan POST (Power-On Self-Test) işlemi, işlemci, RAM ve ekran kartında sorun olup olmadığını kontrol eder.",
+      "examTip": "Açık uçlu yazılı sorularında 'Elektrik kesilince RAM ve ROM içindeki verilere ne olur?' ve 'Çift kanal (Dual Channel) RAM nasıl takılır?' soruları çok yaygındır. Aynı renkli veya kullanım kılavuzunda belirtilen A2-B2 yuvalarına eş modül takıldığını vurgula.",
+      "textDiagram": "Güç Tuşuna Basıldı\n       |\n       v\n[ ROM / UEFI Çalışır ] ---> [ POST Donanım Testi ]\n                                   |\n               +-------------------+-------------------+\n               | Hata Var (Bip / LED)                  | Sorun Yok\n               v                                       v\n      [ Başlatma Durur ]                    [ İşletim Sistemi RAM'e Yüklenir ]",
+      "commonMistakes": [
+        "RAM kapasitesi dolduğunda bilgisayarın bozulacağını sanmak; sistem yavaşlayarak diskteki sanal belleği (pagefile/swap) kullanır.",
+        "İki adet RAM modülünü çift kanal yerine yan yana yanlış yuvalara takıp bellek bant genişliğini yarıda bırakmak.",
+        "ROM belleği sabit disk veya SSD gibi kullanıcı dosyalarının kaydedildiği bir alanla karıştırmak."
+      ]
+    },
+    {
+      "heading": "Kalıcı Depolama: HDD, SATA SSD ve M.2 NVMe",
+      "coreIdea": "Verileri bilgisayar kapandıktan sonra da saklamak için ikincil depolama birimleri kullanılır. HDD (Sabit Disk) dönen manyetik plakalar ve hareketli okuma/yazma kafasıyla çalıştığı için sarsıntıya duyarlıdır ve yavaştır. SSD'ler ise hareketli parça içermez; flash bellek yongaları kullanır. SATA arayüzlü SSD'ler yaklaşık 550 MB/sn hıza ulaşırken, doğrudan PCIe hatlarını kullanan M.2 NVMe SSD'ler birkaç bin MB/sn hızlara çıkarak işletim sistemini saniyeler içinde açar.",
+      "examTip": "Uygulama ve yazılı sınavlarında depolama karşılaştırma tablosu doldurman istenebilir. HDD'nin mekanik/yüksek kapasite-düşük maliyet, SATA SSD'nin orta hız, NVMe'nin ise PCIe üzerinden en yüksek okuma/yazma hızı sunduğunu belirt.",
+      "textDiagram": "+-----------------+--------------------+---------------------+------------------------+\n| Özellik         | HDD (3.5\" / 2.5\") | SATA SSD (2.5\")     | M.2 NVMe SSD           |\n+-----------------+--------------------+---------------------+------------------------+\n| Yapı            | Mekanik plaka      | NAND Flash          | NAND Flash             |\n| Bağlantı Yolu   | SATA               | SATA                | PCIe (M.2 yuvası)      |\n| Yaklaşık Hız    | 100 - 160 MB/sn    | 500 - 560 MB/sn     | 3000 - 7000+ MB/sn     |\n| Darbe Dayanımı  | Düşük              | Yüksek              | Yüksek                 |\n+-----------------+--------------------+---------------------+------------------------+",
+      "codeExample": "# Windows PowerShell ile takılı fiziksel disklerin türünü ve arayüzünü listeleme\nGet-PhysicalDisk | Format-Table FriendlyName, MediaType, BusType, @{Name=\"GB\";Expression={[math]::Round($_.Size/1GB,1)}}\n\n# Linux ortamında diskleri ve NVMe/SATA aygıtlarını görme\nlsblk -d -o NAME,MODEL,TRAN,SIZE",
+      "commonMistakes": [
+        "M.2 formundaki her SSD'nin NVMe olduğunu sanmak; M.2 yuvasına takılan ama SATA protokolü kullanan daha yavaş modeller de vardır.",
+        "Çalışır durumdaki bir HDD'yi kasayla birlikte sertçe sarsarak disk plakasında fiziksel çizik (bad sector) oluşturmak.",
+        "Birincil bellek (RAM) ile kalıcı depolamayı (SSD) karıştırıp '1 TB RAM'im var' şeklinde hatalı ifade kullanmak."
+      ]
+    },
+    {
+      "heading": "Ekran Kartı, Güç Kaynağı (PSU) ve Atölye Güvenliği",
+      "coreIdea": "Ekran kartı (GPU), görüntü oluşturma ve paralel grafik hesaplamalarını kendi VRAM belleğiyle üstlenir; günlük ofis işlerinde işlemci içindeki dahili GPU yeterliyken, 3B tasarım ve oyunlarda harici PCIe ekran kartı gerekir. Güç kaynağı (PSU), prizden gelen 220V alternatif akımı (AC), bilgisayar bileşenlerinin ihtiyaç duyduğu +3.3V, +5V ve +12V doğru akıma (DC) dönüştürür. Atölyede kasa içi işlem yapmadan önce fiş çekilmeli ve vücuttaki statik elektriği (ESD) boşaltmak için antistatik bileklik takılmalı ya da kasanın boyasız metal şasisine dokunulmalıdır.",
+      "examTip": "Atölye uygulama sınavlarında puan kırılan en kritik nokta güvenliktir: Fişi çekip güç düğmesine birkaç saniye basarak kapasitörleri boşaltmayı ve ESD önlemi almayı her adımda uygula veya yazılıda maddeler halinde yaz.",
+      "textDiagram": "Priz (220V AC) ---> [ PSU (Güç Kaynağı) ]\n                         |\n                         +---> 24-Pin ATX      -> Anakart Ana Gücü\n                         +---> 4+4 Pin EPS     -> İşlemci (CPU) Beslemesi\n                         +---> 6+2 Pin PCIe    -> Harici Ekran Kartı\n                         +---> SATA Güç        -> HDD / SSD / Fan Kontrolcü",
+      "commonMistakes": [
+        "İşlemci için ayrılan 4+4 pin EPS güç kablosunu zorlayarak ekran kartının 6+2 pin PCIe yuvasına takmaya çalışmak.",
+        "Bilgisayar fişe takılıyken veya güç kaynağı anahtarı açıkken kasa içine RAM ya da ekran kartı takıp sökmek.",
+        "PSU seçerken sadece watt değerine bakıp 80+ verimlilik sertifikası ve kısa devre koruması gibi güvenlik özelliklerini göz ardı etmek."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci atölyede bilgisayar kasasının güç tuşuna bastığında fanlar dönüyor ancak ekrana görüntü gelmiyor ve anakarttan belirli aralıklarla uzun bip sesleri duyuluyor. Bu durum aşağıdakilerden hangisiyle doğrudan ilgilidir?",
+      "options": [
+        "RAM modülünün yuvasına tam oturmaması nedeniyle POST testinin hata vermesi",
+        "HDD içerisindeki işletim sistemi dosyalarının silinmiş olması",
+        "Monitör parlaklık ayarının sıfırlanmış olması",
+        "Klavye kablosunun yanlış USB portuna takılması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bilgisayar açılırken ilk çalışan POST (Power-On Self-Test) işlemi temel donanımları denetler. RAM algılanmadığında veya temas etmediğinde görüntü gelmez ve anakart bip sesleriyle uyarı verir."
+    },
+    {
+      "question": "Aynı nesil mimariye sahip bir sistemde veriye erişim hızı en yüksekten en düşüğe doğru hangi seçenekte doğru sıralanmıştır?",
+      "options": [
+        "RAM > L3 Önbellek > L1 Önbellek > NVMe SSD",
+        "L1 Önbellek > L3 Önbellek > RAM > NVMe SSD",
+        "NVMe SSD > RAM > L1 Önbellek > L3 Önbellek",
+        "L3 Önbellek > L1 Önbellek > RAM > HDD"
+      ],
+      "correctIndex": 1,
+      "explanation": "İşlemci çekirdeğine en yakın bellek olan L1 önbellek en hızlıdır; onu L2/L3 önbellek, ardından ana bellek (RAM) ve kalıcı depolama olan NVMe SSD izler."
+    },
+    {
+      "question": "Atölyede eski bir masaüstü bilgisayarın açılış ve program yükleme süresini en belirgin biçimde hızlandırmak isteyen bir teknisyen, anakartta M.2 yuvası varsa hangi yükseltmeyi yapmalıdır?",
+      "options": [
+        "Güç kaynağını daha yüksek watt değerli bir modelle değiştirmek",
+        "Mekanik HDD yerine işletim sistemini M.2 NVMe SSD üzerine taşımak",
+        "ROM belleği söküp daha büyük kapasiteli bir ROM takmak",
+        "Kasa fan sayısını ikiden dörde çıkarmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "M.2 NVMe SSD'ler PCIe veri yolunu kullandığı için mekanik HDD'lere kıyasla katbekat yüksek okuma/yazma hızı sunar ve açılış süresini dramatik biçimde düşürür."
+    },
+    {
+      "question": "Kasa içi montaj sırasında işlemci veya RAM modülüne dokunmadan önce öğrencinin metal kasa şasisine dokunması ya da antistatik bileklik kullanmasının temel nedeni nedir?",
+      "options": [
+        "Bileşenlerin ısısını el sıcaklığına eşitlemek",
+        "Elektrostatik deşarj (ESD) kaynaklı hassas devre hasarını önlemek",
+        "Vidalama sırasında mıknatıslanmayı artırmak",
+        "Termal macunun daha hızlı kurumasını sağlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "İnsan vücudunda biriken statik elektrik fark edilmese bile mikroçiplerdeki hassas transistörleri kalıcı olarak bozabilir. ESD önlemleri bu yükü güvenli şekilde toprağa aktarır."
+    },
+    {
+      "question": "Anakart üzerindeki bileşen bağlantılarıyla ilgili aşağıdaki eşleştirmelerden hangisi doğrudur?",
+      "options": [
+        "24-pin ATX kablosu -> Yalnızca kasa ön panel USB portlarını besler",
+        "PCIe x16 yuvası -> Genellikle harici ekran kartının takıldığı genişletme yuvasıdır",
+        "Chipset (Yonga Seti) -> Bilgisayar kapalıyken kullanıcı fotoğraflarını depolar",
+        "SATA veri kablosu -> İşlemci soğutucusunun fan hızını kontrol eder"
+      ],
+      "correctIndex": 1,
+      "explanation": "PCIe x16 yuvası yüksek bant genişliği sunar ve harici ekran kartlarının bağlandığı standart yuvadır. 24-pin ATX anakartı besler, chipset veri trafiğini yönetir, SATA ise depolama birimlerini bağlar."
+    }
+  ]
+}

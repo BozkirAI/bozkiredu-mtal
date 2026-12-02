@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-iot-u7",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesnelerin İnterneti",
+  "unitNumber": 7,
+  "title": "IoT Çözümleri Geliştirme",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "IoT Uygulama Tasarlama ve Arduino IoT Cloud Yapısı",
+      "coreIdea": "Bir IoT çözümünün temel prensibi, fiziksel donanımın internet üzerinden veri göndermesi veya uzaktan kontrol edilebilmesidir. Bunun için güvenilir bir sunucu altyapısı gerekir; Arduino IoT Cloud bu süreci tarayıcı üzerinden kolaylaştıran bulut platformudur. Kurulumda önce bir Nesne (Thing) oluşturulur, ardından bu nesneye bağlı değişkenler (Variables) tanımlanır. Değişken izinleri kullanım amacına göre seçilir: sıcaklık ve nem gibi yalnızca sensörden okunan verilerde 'Read Only' izni yeterli olurken, uzaktan lamba yakma gibi kontrol amaçlı çıkış işlemlerinde hem okuma hem yazma sağlayan 'Read & Write' izni verilir. Değişken güncelleme politikası ise değişim anında ('On Change') veya belirli saniye aralıklarıyla ('Periodically', örn. her 10 saniyede bir) ayarlanabilir.",
+      "bulletPoints": [
+        "Sensör ve durum izleme değişkenleri genellikle 'Read Only', aktüatör/anahtar kontrol değişkenleri 'Read & Write' seçilir.",
+        "Arduino IoT Cloud projelerinde donanım olarak sıkça ESP8266 tabanlı NodeMCU 1.0 (12E) kartı tercih edilir.",
+        "NodeMCU 1.0 (12E) kartında 1 adet 10-bit analog giriş, 11 dijital G/Ç (10 PWM paylaşımlı), Seri, I2C, SPI ve 1-Wire desteği vardır.",
+        "Veri tipinin doğru seçilmesi (örneğin ondalıklı sıcaklık/nem değerleri için `float`, aç/kapa anahtarı için `bool`) şarttır."
+      ],
+      "examTip": "Yazılılarda 'Read Only ile Read & Write değişken izinlerinin farkı nedir?' sorusu mutlaka sorulur; sensör okumalarının Read Only, uzaktan kontrol çıkışlarının Read & Write olduğunu örnekle açıkla.",
+      "commonMistake": "Uzaktan lamba açıp kapatacak bir Switch değişkenini 'Read Only' tanımlayıp kontrol panelinden neden komut gönderilemediğini bulamamak.",
+      "textDiagram": "ARDUINO IoT CLOUD PROJE KURULUM AKIŞI:\n[1. Things Oluştur] --> [2. Variables Tanımla (Read Only / Read & Write)] --> [3. Device Seç (NodeMCU)]\n                                                                                    |\n[6. Sketch Kodla & Yükle] <-- [5. Dashboard Tasarla (Widget Bağla)] <-- [4. Network (SSID + Secret Key)]"
+    },
+    {
+      "heading": "Device ID, Secret Key Güvenliği ve Dashboard Tasarımı",
+      "coreIdea": "Arduino IoT Cloud üzerinde donanım (Device) tanımlandığında sistem karta özgü benzersiz bir `Device ID` ve gizli bir `Secret Key` üretir. Bu `Secret Key` PDF olarak bilgisayara indirilir ve Network aşamasında Wi-Fi ağ adı (SSID) ile parolasının yanında buluta doğrulama amacıyla kaydedilir; çünkü Secret Key'e sahip herhangi bir kişi cihaz verilerini okuyabilir veya değiştirebilir. Arayüz tasarımı ise `Dashboards` sekmesindeki `BUILD DASHBOARD` üzerinden yapılır. Buraya eklenen Switch, Slider, Gauge veya Chart gibi görsel bileşenler (widget) `Link Variable` seçeneğiyle nesnenin değişkenlerine bağlanır. Hazırlanan pano web tarayıcısının yanı sıra mobil mağazadan indirilen `IoT Remote` uygulamasıyla cep telefonundan da eşzamanlı yönetilir.",
+      "bulletPoints": [
+        "`Secret Key` cihazın bulut kimlik anahtarıdır; PDF olarak güvenle saklanmalı ve başkalarıyla paylaşılmamalıdır.",
+        "Switch veya Slider gibi kontrol elemanlarını arayüze eklemek için mutlaka `Dashboards` sekmesi kullanılır.",
+        "Her widget'ın ayarlarında (Edit Settings) `Link Variable` ile ilgili `Thing` altındaki değişken seçilmelidir.",
+        "Tarayıcı üzerinden fiziksel karta kod yükleyebilmek için bilgisayarda `Arduino Create Agent` yardımcı yazılımı çalışmalıdır."
+      ],
+      "examTip": "Sınavda 'Slider ve Switch nesneleri hangi sekmeden eklenir?' sorusunun yanıtı 'Dashboards', 'Secret Key neden gizli tutulmalıdır?' sorusunun yanıtı ise yetkisiz cihaz erişimini önlemektir.",
+      "commonMistake": "Dashboard'a Switch veya Gauge widget'ı ekledikten sonra `Link Variable` ile değişkene bağlamayı unutmak ya da Arduino Create Agent kurmadan yükleme yapmaya çalışmak.",
+      "codeExample": "// Arduino IoT Cloud Otomatik Oluşturulan Dosya Yapısı\n// 1) thingProperties.h -> Değişken izinleri ve callback fonksiyonları\n// 2) Arduino_Secrets.h (Secret sekmesi) -> SSID, Wi-Fi Şifresi, SECRET_DEVICE_KEY\n\nvoid onLambaChange() {\n  // Dashboard'dan Switch değiştiğinde otomatik tetiklenir\n  digitalWrite(D4, lamba ? HIGH : LOW); // NodeMCU'da GPIO2 = D4 pini\n}"
+    },
+    {
+      "heading": "IoT Uygulama Örnekleri: Aydınlatma, DHT11 ve Acil Durum Butonu",
+      "coreIdea": "Arduino IoT Cloud editöründe kod yazarken iki kritik sekme kontrol edilir: değişkenleri bağlayan `thingProperties.h` ve Wi-Fi ile `Secret Key` bilgilerini tutan `Secret` sekmesi. NodeMCU gibi kartları bulut editöründen programlarken kart üzerindeki pin etiketleri ile yazılımdaki GPIO numaraları arasındaki eşleşmeye dikkat edilmelidir; örneğin kodda 2 numaralı pin olarak tanımlanan çıkış, kart üzerinde D4 pinine karşılık gelir. Çevresel izleme uygulamasında DHT11 sensörü 10 saniyede bir sıcaklık ve nem gönderirken, sensör modülünde dahili direnç yoksa veri hattına 10 kΩ'luk Pull-Up direnci bağlanır. Ayrıca evde yalnız yaşayan yaşlılar için tasarlanan acil durum sisteminde aynı butona tek basışta acil bildirim etkinleştirilir, çift basışta ise bildirim iptal edilir.",
+      "bulletPoints": [
+        "Kod derlenirken `BUSY` uyarısı yüklemenin sürdüğünü gösterir; işlem bitince USB portu üzerinden karta aktarım tamamlanır.",
+        "Çıplak DHT11 sensörlerinde kararlı veri iletişimi için veri pini ile besleme arasına 10 kΩ Pull-Up direnci bağlanmalıdır.",
+        "NodeMCU pin haritasında yazılımsal GPIO2 numarası fiziksel kart üzerindeki D4 pinine denk gelir.",
+        "Acil durum butonu gibi kritik tasarımlarda tek basış ve çift basış zamanlaması yazılımda ayrılarak yanlış alarmlar iptal edilir."
+      ],
+      "examTip": "Yazılılarda çıplak DHT11 sensörünün veri hattına 10 kΩ Pull-Up direnci takıldığını ve NodeMCU'da kod içi pin numarasıyla kart üzerindeki D pin etiketinin (örn. GPIO2 -> D4) farklı olabileceğini belirt.",
+      "commonMistake": "NodeMCU üzerinde kodda `pin = 2` yazıp kabloyu kart üzerindeki `D2` pinine takmak (GPIO2 aslında kartta `D4` pinidir).",
+      "textDiagram": "DHT11 + PULL-UP BAĞLANTISI & PIN EŞLEŞMESİ:\n[VCC (3.3V)] ----+----[10 kOhm Pull-Up]----+\n                 |                         |\n              [DHT11] --- (DATA) ----------+---> [NodeMCU Dijital Pin]\n                 |\n               [GND] --------------------------> [NodeMCU GND]"
+    },
+    {
+      "heading": "IoT Prototipi Kavramı ve Tahıl Silosu İzleme Çözümü",
+      "coreIdea": "Bir ürünün seri üretimine geçilmeden önce fikrin çalışabilirliğini test etmek için geliştirilen ilk işlevsel örneğe prototip denir. Prototip geliştirme, tasarım hatalarını erken görmeyi, maliyeti düşürmeyi ve gerçek ortam verileriyle doğrulama yapmayı sağlar. Gerçek dünya problemlerinden biri olan tahıl silolarında biriken aşırı nem ürünün çürümesine, yüksek sıcaklık ise haşere üremesine yol açar. Bu sorunu çözen IoT prototipinde silonun üst ortam nem ve sıcaklığını ölçmek için DHT11, tahıl yığınının farklı derinliklerindeki sıcaklığı ölçmek içinse tek hat üzerinden (1-Wire) haberleşen ve üretimde her birine benzersiz 64-bit ROM seri numarası atanan DS18B20 sıcaklık sensörleri kullanılır.",
+      "bulletPoints": [
+        "Prototip, nihai ürün öncesi geliştirilen çalışan modeldir; IoT projelerinde sensör ve ağ bağlantısı olmadan işlev kazanamaz.",
+        "Tahıl silolarında kontrolsüz nem çürümeye, yüksek sıcaklık ise haşere sorununa neden olduğu için sürekli izleme şarttır.",
+        "DS18B20 sensörü 1-Wire arayüzünü kullanır ve her sensörde benzersiz 64-bit ROM seri kodu bulunduğu için aynı hatta çoklu bağlanabilir.",
+        "Proje başlamadan önce izlenecek metodoloji ve blok diyagram çizilerek sensör-kontrolör-sunucu akışı netleştirilir."
+      ],
+      "examTip": "Sınavda doğru/yanlış ve test sorularında 'Prototip nedir?', 'DS18B20 hangi arayüzle haberleşir (1-Wire) ve kaç bitlik benzersiz seri numarasına sahiptir (64-bit)?' bilgileri sıkça yoklanır.",
+      "commonMistake": "Tahıl silosu derinlik ölçümünde birden fazla DS18B20 sensörünün her biri için ayrı pin gerektiğini sanmak; 1-Wire sayesinde aynı veri hattından okunabilirler.",
+      "textDiagram": "TAHIL SİLOSU IoT PROTOTİP BLOK DİYAGRAMI:\n[Ortam: DHT11] -------+\n                       +--> [NodeMCU (ESP8266)] --(HTTP POST + apiKeyValue)--> [PHP API & MySQL]\n[Derinlik: DS18B20 xN] +                                                                |\n   (1-Wire, 64-bit ID)                                                                  v\n                                                                           [HTML/PHP Web İzleme Paneli]"
+    },
+    {
+      "heading": "Yerel Sunucu Kayıt Mimarisi ve Prototip Değerlendirme Ölçütleri",
+      "coreIdea": "Tahıl silosu veya gaz/alev algılama gibi bir IoT prototipinin uçtan uca tamamlanması için gömülü kod, sunucu API'si ve veri tabanı uyumlu çalışmalıdır. NodeMCU tarafında 115200 baud hızıyla seri port ve Wi-Fi başlatılır; sensörlerden alınan veriler `apiKeyValue` güvenlik parametresiyle yerel sunucudaki (`localhost`) PHP dosyasına HTTP isteği olarak gönderilir ve işlem sonrası Wi-Fi gücü yönetilir. Sunucu tarafında PHP betiği veri tabanına bağlanıp gelen son ölçümü MySQL'e kaydeder; HTML/CSS arayüzü de en güncel sıcaklık ve nem değerlerini kullanıcıya sunar. Geliştirilen her IoT prototipi şu 7 ölçüt üzerinden test edilir: doğru cihaz seçimi, devre şeması, karta doğru kurulum, temiz kablo bağlantısı, hatasız kod, başarılı yükleme ve verinin hedef ortama doğru depolanması.",
+      "bulletPoints": [
+        "Gömülü yazılımda HTTP yanıt kodu (Response Code) kontrol edilerek verinin sunucuya ulaşıp ulaşmadığı doğrulanır.",
+        "Sunucu tarafındaki PHP kodu veri tabanı sunucusu, kullanıcı adı ve şifreyle MySQL'e bağlanıp kayıt ve sorgulama yapar.",
+        "Prototip değerlendirmesinde devrenin kurulması kadar sensör verilerinin hedeflenen veri tabanı veya buluta yazılması da ölçüttür.",
+        "Yanıcı/zehirli gaz (MQ) ve alev sensörlü prototiplerde verilerin kaydedilmesi erken uyarı ve geçmiş analizi sağlar."
+      ],
+      "examTip": "Uygulama sınavı değerlendirme ölçütlerini aklında tut: cihaz seçimi -> devre şeması -> breadboard kurulumu -> bağlantılar -> kodlama -> karta aktarım -> veriyi hedefe depolama sırası eksiksiz olmalıdır.",
+      "commonMistake": "Sensör değerlerini sadece Arduino seri monitöründe görmeyi yeterli sayıp verinin veri tabanına veya bulut platformuna gerçekten kaydedilip kaydedilmediğini kontrol etmemek.",
+      "codeExample": "// Silo Prototipi Veri Gönderim ve PHP Sorgu Özeti\n// 1) NodeMCU HTTP İsteği:\nString httpRequestData = \"api_key=\" + apiKeyValue + \"&temp=\" + String(t) + \"&hum=\" + String(h);\nint httpResponseCode = http.POST(httpRequestData);\n\n// 2) Sunucu (PHP/MySQL) Son Veriyi Çekme Mantığı:\n// $sql = \"SELECT id, sicaklik, nem, kayit_zamani FROM silo_verileri ORDER BY id DESC LIMIT 1\";"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Arduino IoT Cloud platformunda bir sensörden yalnızca sıcaklık verisi okuyacak değişkenin izin (Permission) ayarı aşağıdakilerden hangisi olarak seçilmelidir?",
+      "options": [
+        "Read & Write",
+        "Read Only",
+        "Execute",
+        "Periodically"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sensör ve durum bilgisi gibi sadece okunacak değerler için 'Read Only' izni kullanılır; uzaktan kontrol edilecek çıkış değişkenleri ise 'Read & Write' olarak tanımlanır."
+    },
+    {
+      "question": "Arduino IoT Cloud arayüzünde oluşturulan bir projeye Switch, Slider veya Gauge gibi görsel kontrol elemanları yerleştirip değişkene bağlamak için hangi sekme kullanılır?",
+      "options": [
+        "Templates",
+        "Integrations",
+        "Dashboards",
+        "Devices"
+      ],
+      "correctIndex": 2,
+      "explanation": "Projenin web ve mobil arayüzündeki görsel bileşenler 'Dashboards' sekmesi altından eklenir ve 'Link Variable' seçeneğiyle nesne değişkenlerine bağlanır."
+    },
+    {
+      "question": "Arduino IoT Cloud üzerinde donanım tanımlaması yapılırken üretilen ve Network ayarlarında Wi-Fi bilgileriyle birlikte girilen 'Secret Key' neden gizli tutulmalıdır?",
+      "options": [
+        "Sadece kod editörünün yazı tipi rengini belirlediği için",
+        "Bu anahtara sahip herkes ilgili IoT cihazının verilerini okuyabileceği veya değiştirebileceği için",
+        "Sensörlerin analog pin sayısını artırdığı için",
+        "Yalnızca bilgisayardaki USB port numarasını gösterdiği için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Secret Key, donanımın bulut ile güvenli kimlik doğrulaması yapmasını sağlar; ele geçirilmesi hâlinde yetkisiz kişiler cihaz verilerine erişebilir veya müdahale edebilir."
+    },
+    {
+      "question": "Tahıl silolarında derinlik sıcaklığını ölçmek için kullanılan ve tek hat üzerinden haberleşirken her birinin ROM hafızasında benzersiz 64-bitlik seri numarası bulunan sensör hangisidir?",
+      "options": [
+        "DS18B20",
+        "LDR",
+        "MQ-3",
+        "HC-SR04"
+      ],
+      "correctIndex": 0,
+      "explanation": "DS18B20 sıcaklık sensörü mikrodenetleyici ile 1-Wire arayüzü üzerinden tek hatla haberleşir ve her sensör üretim aşamasında atanan tekil 64-bit ROM seri numarasına sahiptir."
+    },
+    {
+      "question": "IoT prototipi kavramı ve özellikleri hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "Prototip, ürünün seri üretimi bittikten sonra yapılan kullanım kılavuzudur.",
+        "IoT prototipleri sensör veya iletişim bileşenine ihtiyaç duymadan çalışır.",
+        "Prototip, bir ürünün geliştirilmeden önceki ilk çalışan örneği veya modelidir.",
+        "IoT cihazları buluta ölçüm aktarabilir fakat uzaktan hiçbir şekilde komut alamaz."
+      ],
+      "correctIndex": 2,
+      "explanation": "Prototip, nihai ürün öncesinde tasarımı ve işlevselliği doğrulamak için oluşturulan ilk örnek/modeldir; IoT prototiplerinde sensörler, kontrolörler ve iletişim altyapısı birlikte test edilir."
+    }
+  ]
+}

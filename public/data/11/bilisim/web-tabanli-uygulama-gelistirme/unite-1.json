@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-wtug-u1",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 1,
+  "title": "Temel Kavramlar",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Web Sayfası, Web Sitesi ve Alan Adı (Domain) Mimarisi",
+      "coreIdea": "İnternet tarayıcılarının açabildiği her tekil belgeye web sayfası, bu sayfaların bir amaç etrafında bağlantılarla birleştirilmiş bütününe ise web sitesi denir. Bilgisayarlar ağ üzerinde sayısal IP adresleriyle haberleşir; ancak insanların bu uzun sayıları akılda tutması zor olduğu için DNS sistemi aracılığıyla IP adreslerine karşılık gelen okunabilir isimler tanımlanır. Alan adı (domain), bir web sitesinin internetteki adres kimliğidir ve genellikle alt alan adı, alan ismi, kurum türü uzantısı ile ülke kodundan oluşur.",
+      "bulletPoints": [
+        "Alan adı uzantıları kurumun amacını yansıtır: .com ticari, .org kâr amacı gütmeyen kuruluşları, .gov devlet kurumlarını belirtir.",
+        "Eğitim tarafında .edu yükseköğretim kurumları için, .k12 ise temel eğitim ve ortaöğretim okulları için ayrılmıştır.",
+        "Alan adı kaydında yetkili kayıt kuruluşundan isim uygunluğu sorgulanır; müsaitse kullanım süresi seçilip tescil edilir.",
+        "Kısa, akılda kalıcı ve site içeriğiyle uyumlu alan adı seçmek ziyaretçi erişimini doğrudan kolaylaştırır."
+      ],
+      "examTip": "Yazılı sınavlarda 'www.meb.gov.tr' veya 'okul.k12.tr' gibi örnek adresler verilerek her parçanın (alt alan adı, alan ismi, uzantı türü, ülke kodu) ayrıştırılması sıkça sorulur.",
+      "commonMistake": "Web sayfası ile web sitesi kavramlarını aynı sanmak ve alan adı ile barındırma (hosting) hizmetini tek bir işlem olarak düşünmek.",
+      "textDiagram": "ALAN ADI YAPISI VE ÇÖZÜMLEME\n  https://  www  .  meb  .  gov  .  tr\n            |       |       |       |\n        Sunucu    Alan    Alan    Ülke\n         Adı      İsmi    Türü    Kodu\n\nYAYGIN ALAN ADI UZANTILARI\n  .com -> Ticari şirketler     .gov -> Devlet daireleri\n  .edu -> Üniversiteler        .k12 -> İlk/Ortaöğretim okulları\n  .org -> Sivil toplum / dernek .net -> Ağ servis sağlayıcıları\n  .mil -> Askerî kurumlar      .info -> Bilgi içerikli siteler"
+    },
+    {
+      "heading": "Web Barındırma (Hosting), Sunucu Kaynakları ve DNS Eşleştirme",
+      "coreIdea": "Hazırlanan HTML, CSS, görsel ve yazılım dosyalarının internet kullanıcılarına kesintisiz sunulabilmesi için 7/24 açık kalan güçlü sunucu (server) bilgisayarlarda saklanması gerekir. Bu kiralanan disk alanı, işlemci, bellek (RAM) ve ağ trafiği hizmetine hosting (web barındırma) denir. Alan adı tek başına yalnızca adres tabelası gibidir; sitenin açılabilmesi için alan adı yönetim panelinden barındırma hizmetine ait ad sunucusu (Name Server / DNS) kayıtlarının bağlanması şarttır.",
+      "bulletPoints": [
+        "Hosting paketlerinin maliyeti ayrılan disk kapasitesi, trafik kotası, RAM, CPU gücü ve e-posta/güvenlik ek özelliklerine göre değişir.",
+        "Alan adı ve hosting aynı firmadan alınırsa eşleştirme çoğunlukla otomatik yapılır; farklı firmalarda NS adresleri elle girilir.",
+        "Sunucu bilgisayarlar aynı anda yüzlerce veya binlerce istemcinin HTTP isteğine yanıt verecek donanıma sahiptir.",
+        "Kurumsal hosting paketleri web dosyalarının yanında alan adına bağlı e-posta hesapları ve SSL güvenlik desteği de sunar."
+      ],
+      "examTip": "Alan adı ile hosting arasındaki farkı 'Alan adı evin adresi, hosting ise evin kurulduğu arsa ve binadır' benzetmesiyle özetleyip Name Server (NS) bağlantısını mutlaka vurgula.",
+      "commonMistake": "Yalnızca alan adı satın alarak web sitesinin dosyalarını yüklemeden internette yayınlanacağını sanmak.",
+      "textDiagram": "ALAN ADI VE HOSTING EŞLEŞME AKIŞI\n[Kullanıcı Tarayıcısı]\n        |\n        | 1. ornekokul.k12.tr adresini ister\n        v\n[Alan Adı (Domain) & DNS]\n        | 2. Name Server (ns1/ns2) kaydıyla sunucu IP'sine yönlendirir\n        v\n[Hosting Sunucusu (Server)]\n  - HTML / CSS / JS Dosyaları\n  - Görseller, Veritabanı, E-posta Servisi\n        |\n        +---> 3. Web sayfasını kullanıcının ekranına gönderir"
+    },
+    {
+      "heading": "Web Geliştirici Rolleri: Ön Uç, Arka Uç ve Full Stack",
+      "coreIdea": "Modern web projeleri görsel arayüz ve sunucu mantığı olmak üzere iki ana katmanda üretilir. Ön uç (Frontend) geliştirici; ziyaretçinin doğrudan gördüğü, menülere tıkladığı ve form doldurduğu tarayıcı arayüzünü HTML, CSS ve JavaScript kullanarak tasarlar ve kodlar. Arka uç (Backend) geliştirici ise kullanıcının görmediği sunucu tarafında oturum açma, veri tabanına kayıt ekleme, güncelleme, silme ve güvenlik denetimi gibi iş süreçlerini yönetir. Her iki katmanda da yetkin olan geliştiricilere Full Stack yazılımcı adı verilir.",
+      "bulletPoints": [
+        "Ön uç (Frontend) temel teknolojileri: yapı için HTML, görünüm için CSS, tarayıcı etkileşimi için JavaScript.",
+        "Arka uç (Backend) tarafında yaygın kullanılan diller ve platformlar: ASP.NET Core (C#), PHP, Python, Java ve Node.js.",
+        "Node.js, JavaScript'i sunucu tarafında çalıştırarak giriş/çıkış işlemlerini asenkron biçimde hızlı yönetir.",
+        "ASP.NET Core özellikle MVC (Model-View-Controller) mimarisiyle ön uç ve arka uç arasındaki veri akışını düzenler."
+      ],
+      "examTip": "Yazılıda 'Aşağıdaki teknolojileri Frontend ve Backend olarak gruplandırınız' sorusu gelebilir. HTML/CSS'yi ön uca; PHP, Python, ASP.NET, Java ve Node.js'yi arka uca yazmayı unutma.",
+      "commonMistake": "JavaScript'in yalnızca tarayıcıda çalıştığını düşünüp Node.js ile sunucu (backend) geliştirilebildiğini gözden kaçırmak.",
+      "textDiagram": "WEB YAZILIMCISI ROLLERİ VE TEKNOLOJİ YIĞINI\n+------------------------------------------------------------------+\n|                        FULL STACK GELİŞTİRİCİ                    |\n+--------------------------------+---------------------------------+\n| ÖN UÇ (FRONTEND) - İstemci     | ARKA UÇ (BACKEND) - Sunucu      |\n| - Tarayıcıda görünür           | - Arka planda çalışır           |\n| - HTML (İskelet)               | - C# / ASP.NET Core, PHP        |\n| - CSS (Stil ve yerleşim)       | - Python, Java, Node.js         |\n| - JavaScript (Etkileşim)       | - Veri tabanı (MySQL, SQL Server)|\n+--------------------------------+---------------------------------+"
+    },
+    {
+      "heading": "İşaretleme Dili (HTML) ve CSS Kavramı",
+      "coreIdea": "HTML (HyperText Markup Language), bir programlama dili değil; başlık, paragraf, bağlantı ve resim gibi içeriklerin tarayıcıya nasıl anlamlandırılacağını bildiren bir işaretleme dilidir. Web sitesinin iskeletini kurar ve 'HyperText' özelliğiyle sayfalar arası köprü bağlantıları oluşturur. CSS (Cascading Style Sheets - Basamaklı Stil Şablonu) ise HTML ile oluşturulan bu ham iskelete renk, yazı tipi, kenar boşluğu ve ekran yerleşimi kazandırır. Etiketlerin kurallara uygun açılıp kapatılması, arama motorları ve tarayıcı uyumu için temel koşuldur.",
+      "bulletPoints": [
+        "HTML komutları '<etiket>' ve '</etiket>' biçiminde açılıp kapatılır; iç içe etiketlerde ilk açılan etiket en son kapatılır.",
+        "Etiket isimlerinde Türkçe karakterler (ç, ğ, ı, ö, ş, ü) kesinlikle kullanılmaz.",
+        "HTML dışındaki diğer bilinen işaretleme ve veri biçimlendirme dilleri arasında XML, JSON, SGML, TeX ve LaTeX sayılabilir.",
+        "CSS kuralları HTML yapısından ayrı tutulduğunda sayfa tasarımı tek merkezden kolayca güncellenebilir."
+      ],
+      "examTip": "Sınavlarda HTML'in açılımı, işaretleme dili oluşu ve 'İlk açılan etiket en son kapatılır' kuralı çok sık sorulur. Etiket kapanışındaki '/' işaretine dikkat et.",
+      "commonMistake": "İç içe yazılan HTML etiketlerini yanlış sırada kapatmak (örneğin <b><i>metin</b></i> yazmak) veya HTML'i döngü/koşul içeren bir programlama dili sanmak.",
+      "codeExample": "<!-- Temel HTML iskeleti ve CSS stil tanımı örneği -->\n<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Atölye Tanıtım Sayfası</title>\n  <style>\n    h1 { color: #1d4ed8; font-family: Arial, sans-serif; }\n    p  { color: #334155; line-height: 1.6; }\n  </style>\n</head>\n<body>\n  <h1>Bilişim Teknolojileri Alanı</h1>\n  <p>Bu sayfa <strong>HTML</strong> iskeleti ve CSS biçimlendirmesi kullanır.</p>\n</body>\n</html>"
+    },
+    {
+      "heading": "Kod Editörleri ve WYSIWYG Tasarım Araçları",
+      "coreIdea": "HTML ve CSS kodları Windows Not Defteri gibi basit bir metin düzenleyicide bile yazılıp .html uzantısıyla kaydedilebilir; ancak profesyonel geliştirme sürecinde özel kod editörleri büyük hız kazandırır. HTML kod editörleri söz dizimi renklendirme, otomatik etiket kapatma, hata uyarısı ve kısayol tamamlama özellikleri sunar. Buna karşılık WYSIWYG (What You See Is What You Get - Ne Görüyorsan Onu Alırsın) editörleri, kullanıcıya doğrudan görsel arayüz üzerinde sürükle-bırak veya metin düzenleme imkânı vererek kod yazmadan web sayfası üretmesini sağlar.",
+      "bulletPoints": [
+        "Kod editörleri (örneğin VS Code, Sublime Text, Notepad++) etiket hatalarını azaltır ve proje klasörünü düzenli yönetir.",
+        "WYSIWYG araçları (görsel web editörleri veya CMS sayfa oluşturucuları) kod bilgisi olmayan kullanıcılar için hızlı başlangıç sunar.",
+        "WYSIWYG araçlarının oluşturduğu arka plan HTML/CSS kodları gereksiz etiketler içerebildiğinden profesyonel projelerde elle düzenleme gerekebilir.",
+        "Mesleki uygulamalarda temiz, performanslı ve SEO uyumlu çıktı almak için kod editörüyle çalışma becerisi esastır."
+      ],
+      "examTip": "WYSIWYG kısaltmasının açılımını ('What You See Is What You Get') ve kod editörleriyle (söz dizimi vurgulama, otomatik tamamlama) farkını net biçimde yazabilmelisin.",
+      "commonMistake": "WYSIWYG editörlerinin arka planda HTML üretmediğini sanmak; oysa görsel olarak yapılan her düzenleme arka planda HTML/CSS koduna dönüştürülür.",
+      "textDiagram": "HTML ÜRETİM ARAÇLARI KARŞILAŞTIRMASI\n+--------------------------+-------------------------------------------+\n| Araç Türü                | Özellik ve Kullanım Amacı                 |\n+--------------------------+-------------------------------------------+\n| Düz Metin (Not Defteri)  | Renklendirme/tamamlama yok; öğrenme/test  |\n| Kod Editörü (VS Code)    | Söz dizimi rengi, otomatik tamamlama, hız |\n| WYSIWYG Editör           | Görsel tasarım; kod yazmadan hızlı çıktı  |\n+--------------------------+-------------------------------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir meslek lisesinin resmi web adresi 'www.okuladi.k12.tr' olarak belirlenmiştir. Bu adresteki 'k12' uzantısı aşağıdakilerden hangisini ifade eder?",
+      "options": [
+        "Üniversite ve yükseköğretim kurumlarını",
+        "Temel eğitim ve ortaöğretim kurumlarını",
+        "Ticari ve ekonomik işletmeleri",
+        "Kâr amacı gütmeyen uluslararası dernekleri"
+      ],
+      "correctIndex": 1,
+      "explanation": ".k12 uzantısı okul öncesi, ilkokul, ortaokul ve lise düzeyindeki temel eğitim ve ortaöğretim kurumları için kullanılır; üniversiteler için ise .edu uzantısı tercih edilir."
+    },
+    {
+      "question": "Alan adı ile barındırma (hosting) hizmetini farklı iki firmadan satın alan bir geliştirici, alan adına tıklandığında kendi sunucusundaki dosyaların açılabilmesi için öncelikle hangi ayarı yapmalıdır?",
+      "options": [
+        "HTML dosyalarının sonuna .css uzantısı eklemelidir.",
+        "Alan adı yönetim panelinden hostinge ait Name Server (ad sunucusu) DNS bilgilerini tanımlamalıdır.",
+        "Bilgisayarındaki tüm dosyaları WYSIWYG editörüyle yeniden kaydetmelidir.",
+        "Alan adını .org uzantısından .net uzantısına dönüştürmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Domain ve hosting farklı firmalardaysa, alan adı panelinden barındırma firmasının verdiği Name Server (NS) kayıtları girilerek alan adı ile sunucu eşleştirilir."
+    },
+    {
+      "question": "Bir e-ticaret sitesinde kullanıcının sepete ürün ekledikten sonra sipariş bilgilerinin veri tabanına kaydedilmesi ve stoktan düşülmesi süreçlerini kodlayan geliştirici rolü aşağıdakilerden hangisidir?",
+      "options": [
+        "Ön Uç (Frontend) Geliştirici",
+        "Grafik Arayüz Tasarımcısı",
+        "Arka Uç (Backend) Geliştirici",
+        "Donanım Teknikeri"
+      ],
+      "correctIndex": 2,
+      "explanation": "Veri tabanı kayıt, güncelleme, silme ve sunucu taraflı iş mantığı Arka Uç (Backend) geliştiricinin sorumluluğundadır."
+    },
+    {
+      "question": "Aşağıdaki HTML kod yazımlarından hangisi iç içe etiket kapatma ve karakter kurallarına tam olarak uygundur?",
+      "options": [
+        "<p><b>Web Tasarımı</p></b>",
+        "<başlık>Ana Sayfa</başlık>",
+        "<p><strong>Web Tasarımı</strong></p>",
+        "<p><b>Web Tasarımı<b></p>"
+      ],
+      "correctIndex": 2,
+      "explanation": "HTML etiketlerinde Türkçe karakter kullanılmaz, kapanışta '/' işareti konur ve ilk açılan etiket (<p>) en son kapatılır (<p><strong>...</strong></p>)."
+    },
+    {
+      "question": "Kod yazma deneyimi olmayan bir kullanıcının görsel bir arayüz üzerinde çıktıya birebir benzer biçimde sayfa tasarlayabilmesini sağlayan editör yaklaşımı hangisidir?",
+      "options": [
+        "MVC (Model-View-Controller)",
+        "WYSIWYG (What You See Is What You Get)",
+        "DNS (Domain Name System)",
+        "HTTP (HyperText Transfer Protocol)"
+      ],
+      "correctIndex": 1,
+      "explanation": "WYSIWYG ('Ne görüyorsan onu alırsın') editörleri, kullanıcıya doğrudan görsel tasarım ekranı üzerinden kod yazmadan web sayfası hazırlama olanağı sunar."
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "id": "12-bilisim-myd-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mesleki Yabancı Dil",
+  "unitNumber": 1,
+  "title": "Hardware Concepts in a Foreign Language",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Bilişim Teknolojileri (IT) ve Temel Donanım Kavramları",
+      "coreIdea": "Bilgiyi pratik biçimde işleyerek insanlar için yararlı hizmetlere dönüştüren sistemlerin bütününe Information Technology (IT - Bilişim Teknolojileri) denir. Bilişim teknolojileri yazılım (software), hizmetler (services), ekipman (equipment) ve donanım (hardware) olmak üzere dört ana bileşenden oluşur. Bir bilgisayarın fiziksel olarak görebildiğimiz ve dokunabildiğimiz tüm elektronik parçaları donanım kapsamına girer; bu parçaların bir kısmı sistemin açılması için zorunlu (compulsory), bir kısmı ise ihtiyaca göre sonradan eklenen isteğe bağlı (optional) birimlerdir.",
+      "bulletPoints": [
+        "Hardware (donanım) işletim sisteminden bağımsız fiziksel parçalardır; ancak donanımı verimli yönetmek için bir operating system (işletim sistemi) gerekir.",
+        "Input device (giriş birimi) sisteme veri aktarırken, output device (çıkış birimi) işlenen bilgiyi kullanıcının algılayabileceği biçime dönüştürür.",
+        "Peripheral (çevre birimi) bilgisayar kasasına dışarıdan bağlanan yazıcı, tarayıcı, fare gibi yardımcı aygıtları tanımlar.",
+        "Literatürde sık geçen terimler: Bug (yazılım/sistem hatası), Cache (ön bellek), Default (varsayılan ayar), Storage (depolama) ve Cloud-based system (bulut tabanlı sistem)."
+      ],
+      "examTip": "Okul yazılılarında 'What are the four elements of IT?' veya 'Define hardware in English' soruları klasik olarak sorulur; 'physical parts we can touch and see' kalıbını mutlaka kullan.",
+      "commonMistake": "Uygulama programlarını (applications/apps) veya işletim sistemini 'hardware' grubunda saymak; oysa yazılımlar fiziksel olmayan 'software' bileşenidir.",
+      "textDiagram": "TEMEL BİLİŞİM İNGİLİZCESİ SÖZLÜĞÜ (ÜNİTE GİRİŞİ)\n+----------------------+-------------------------------------------+\n| İngilizce Terim      | Türkçe Karşılığı ve Açıklaması            |\n+----------------------+-------------------------------------------+\n| Information Tech (IT)| Bilişim Teknolojileri (4 ana bileşen)     |\n| Hardware / Software  | Donanım (fiziksel) / Yazılım (programlar) |\n| Compulsory/Optional  | Zorunlu bileşen / İsteğe bağlı bileşen    |\n| Peripheral           | Çevre birimi (klavye, yazıcı vb.)         |\n| Bug / Default        | Sistem hatası / Varsayılan değer          |\n| Data Processing      | Veri işleme (topla, işle, analiz et)      |\n+----------------------+-------------------------------------------+\nÖrnek Cümle: \"Hardware refers to the physical parts of a computer.\""
+    },
+    {
+      "heading": "Temel Donanım Listesi: Kasa, Güç Kaynağı ve Ses Kartı",
+      "coreIdea": "Bir masaüstü bilgisayarı oluşturan iç ve dış donanım birimlerinin İngilizce adlarını bilmek, teknik dokümanları ve ürün kılavuzlarını anlamak için ilk adımdır. Bilgisayar kasası (Computer Case) tüm iç parçaları dış darbelere ve toza karşı koruyan gövdedir. Sistemin çalışması için gereken elektrik akımını prizden güç kablosu (Power Cable) taşırken, güç kaynağı (Power Supply / PSU) bu elektriği bileşenlerin kullanabileceği uygun voltaj değerlerine dönüştürerek dağıtır.",
+      "bulletPoints": [
+        "Computer case (bilgisayar kasası), anakart, işlemci, diskler ve genişleme kartlarını bir arada tutan koruyucu kutudur.",
+        "Power supply (güç kaynağı), bileşenlerin çalışması için gereken enerjiyi düzenleyip dağıtan dahili donanım birimidir.",
+        "Power cable (güç kablosu), elektrik akımını güç kaynağına ileten dış bağlantı kablosudur.",
+        "Sound card (ses kartı), bilgisayardaki analog ve dijital ses işleme görevlerini yerine getiren donanımdır."
+      ],
+      "examTip": "İngilizce boşluk doldurma sorularında 'Box which contains all physical parts' ifadesi Computer Case'i, 'supplies electricity to the computer' ifadesi ise Power Supply veya Power Cable'ı işaret eder; cümlenin devamındaki ipucuna dikkat et.",
+      "commonMistake": "'Power supply' (güç kaynağı ünitesi) ile 'power cable' (elektrik iletim kablosu) terimlerini eşleştirme sorularında birbirine karıştırmak.",
+      "textDiagram": "TEMEL DONANIM PARÇALARI (LIST OF HARDWARE)\n  [Power Cable] ---> [Power Supply (PSU)] ---> Enerji Dağıtımı\n                             |\n  +--------------------------v---------------------------+\n  |                 COMPUTER CASE (KASA)                 |\n  |  * Mainboard (Motherboard)   * CPU & CPU Fan         |\n  |  * RAM (Random Access Memory)* Graphics Card         |\n  |  * Hard Disk (HDD / SSD)     * Sound Card            |\n  |  * Optical Drive (CD-ROM / DVD)                      |\n  +------------------------------------------------------+"
+    },
+    {
+      "heading": "Anakart (Mainboard), Yonga Seti (Chipset) ve BIOS",
+      "coreIdea": "Anakart (Mainboard veya Motherboard), bilgisayarın tüm dahili ve harici bileşenlerini üzerinde barındıran ve bu birimler arasında veri iletişimini sağlayan ana elektronik devre kartıdır. İşlemciyi (CPU) barındırmak, diğer donanımların işlemciyle haberleşmesini sağlamak ve takılı donanımların listesini işletim sistemine bildirmek temel görevleridir. Ani elektrik dalgalanmalarından ve statik elektrikten kolayca zarar görebildiği için montaj veya bakım sırasında mutlaka yalıtım önlemi alınmalı, takılacak kartların uyumluluğu anakart kullanım kılavuzundan (user manual) kontrol edilmelidir.",
+      "bulletPoints": [
+        "Northbridge (Kuzey Köprüsü) doğrudan CPU'ya bağlıdır; işlemci, bellek (RAM) ve AGP/PCIe ekran kartı yuvaları arasındaki yüksek hızlı trafiği yönetir.",
+        "Southbridge (Güney Köprüsü) PCI yuvaları, BIOS, SATA/IDE disk bağlantıları, USB portları ve güç yönetimi gibi giriş-çıkış birimlerinden sorumludur.",
+        "BIOS (Basic Input Output System), anakart üzerindeki ROM yongasına yazılmış yerleşik yazılımdır; açılışta donanımları denetler ve işletim sisteminin yüklenmesine yardımcı olur.",
+        "BIOS arayüzüne (interface) bilgisayar açılırken genellikle DEL, ESC veya F2 tuşlarına basılı tutularak erişilir; CMOS Backup Battery ise BIOS ayarlarını ve sistem saatini korur."
+      ],
+      "examTip": "Sınavlarda Northbridge ve Southbridge görev ayrımı sıkça sorulur: 'CPU + RAM + Graphics Slot = Northbridge', 'USB + SATA + IDE + BIOS = Southbridge' kuralını aklında tut.",
+      "commonMistake": "Her donanım kartının her anakartta çalışacağını sanmak veya BIOS'un sabit diskte (HDD) saklanan bir yazılım olduğunu düşünmek (BIOS anakarttaki ROM çipindedir).",
+      "textDiagram": "ANAKART MİMARİSİ VE YONGA SETİ BAĞLANTILARI\n                  [ CPU (Processor Socket) ]\n                              |\n                     [ NORTHBRIDGE ] <---> [ RAM Slots ]\n                        /           \\\n       [ AGP / PCIe Slot ]         [ SOUTHBRIDGE ]\n       (Graphics Card)             /      |       \\\n                              [BIOS/ROM] [SATA/IDE] [USB / PCI]"
+    },
+    {
+      "heading": "Anakart Yuvaları, Veri Yolları (Data Bus) ve Bant Genişliği",
+      "coreIdea": "Anakartın fiziksel şekli ve bileşen yerleşim düzeni 'Form Factor' olarak adlandırılır. Kart üzerindeki bileşenlerin ve portların birbirleriyle iletişim kurmasını sağlayan iletken hatlara ise veri yolu (Data Bus) adı verilir. Bir bağlantı hattı veya ağ üzerinden saniyede aktarılabilen maksimum veri kapasitesi Bant Genişliği (Bandwidth) terimiyle ifade edilir. Yeni nesil anakartlarda bant genişliği düşük olan eski ISA yuvaları terk edilmiş, bunun yerine yüksek hızlı PCIe ve SATA arayüzleri standart hâle gelmiştir.",
+      "bulletPoints": [
+        "Expansion slots (genişleme yuvaları), anakarta harici ses, ağ veya ekran kartı gibi ek donanımlar takmak için kullanılır.",
+        "AGP (Accelerated Graphics Port) ve PCIe (PCI Express) yuvaları ekran kartlarının işlemciyle doğrudan ve hızlı iletişim kurması için geliştirilmiştir.",
+        "IDE ve SATA bağlantıları sabit diskler ile optik sürücüleri anakarta bağlayan veri yolu standartlarıdır.",
+        "ATX Power Connector anakarta güç sağlayan ana soketi, CPU Fan & Heatsink Mounting Points ise işlemci soğutucusunun montaj noktalarını ifade eder."
+      ],
+      "examTip": "İngilizce tanımlarda 'the shape and layout of the mainboard' ifadesini görürsen 'Form Factor', 'data capacity transmitted per second' ifadesini görürsen 'Bandwidth' cevabını yaz.",
+      "commonMistake": "Düşük bant genişliğine sahip eski ISA yuvalarının günümüz modern anakartlarında hâlâ ekran kartı için kullanıldığını düşünmek.",
+      "textDiagram": "ANAKART TERİMLERİ VE İNGİLİZCE KARŞILIKLARI\n+-----------------------+--------------------------------------------+\n| Terim                 | Görevi / Tanımı                            |\n+-----------------------+--------------------------------------------+\n| Form Factor           | Anakartın fiziksel boyutu ve yerleşim düzeni|\n| Expansion Slot        | Harici kartlar için genişleme yuvası       |\n| Bandwidth             | Saniyede iletilebilen veri kapasitesi      |\n| Data Bus              | Bileşenler arası veri taşıyan devre yolları|\n| CMOS Backup Battery   | Anakart ayarlarını saklayan yedek pil      |\n| Plug-and-Play (PnP)   | Tak-çalıştır destekli bağlantı özelliği    |\n+-----------------------+--------------------------------------------+"
+    },
+    {
+      "heading": "Merkezi İşlem Birimi (CPU): Yapısı ve Veri Yolları",
+      "coreIdea": "Central Processing Unit (CPU), bilgisayarın beyni (brain of the computer) olarak adlandırılır ve işletim sistemi ile tüm yazılımların çalışmasını sağlar. Matematiksel ve mantıksal komutları yerine getirir; çalışma hızları üretim teknolojisine ve mimarisine göre Hz, MHz ve GHz birimleriyle ölçülür. İşlemciler 0 ve 1'lerden oluşan en alt düzey kodlama dili olan Makine Dili (Machine Language) ile çalışır. Çok hızlı çalıştığı için yoğun ısı üretir; bu nedenle üzerine ısı transferini mükemmelleştiren termal macun (Thermal Paste) sürülür ve soğutucu blok (Heatsink) ile ısı boruları (Heat Pipe) monte edilir.",
+      "bulletPoints": [
+        "Control Unit (Kontrol Birimi): CPU'nun kendi beynidir; komutları yorumlar, bellek ve giriş-çıkış birimlerini senkronize biçimde yönetir.",
+        "Arithmetic Logic Unit (ALU): İşlemci içindeki tüm matematiksel ve mantıksal işlemlerin yapıldığı en kritik bölümdür.",
+        "Cache (Ön Bellek): Sistem belleğinden (RAM) gelen verilerin işlemci hızına yetişebilmesi için L1, L2 ve L3 düzeylerinde geçici tutulduğu çok hızlı bellektir.",
+        "Counters (Sayaçlar): İşlenecek komut ve verilerin adreslerini taşıyarak hangi verinin hangi sırayla kullanılacağını belirler.",
+        "Data Transmission Bus (Veri İletim Yolları): Address Bus (cihaz adreslerini taşır), Data Bus (veri akışını sağlar) ve Control Bus (yönetim ve eşzamanlama sinyallerini iletir) olmak üzere üçe ayrılır."
+      ],
+      "examTip": "Yazılı sınavda CPU'nun 5 temel bileşeni (Control Unit, ALU, Cache, Counters, Bus) ve üç farklı veri yolu (Address, Data, Control Bus) arasındaki görev farkı neredeyse kesin sorulur.",
+      "commonMistake": "Adres yolu (Address Bus) ile Kontrol yolunu (Control Bus) karıştırmak: Address Bus sadece bellek/cihaz adreslerini taşır, kontrol ve eşzamanlama sinyallerini taşıyan Control Bus'tır.",
+      "textDiagram": "CPU İÇ YAPISI VE 3 VERİ YOLU\n+----------------------------------------------------------+\n|              CPU (Central Processing Unit)               |\n|  [ Control Unit ] <---> [ ALU (Arithmetic Logic Unit) ]  |\n|         |                         |                      |\n|  [ Counters ]           [ Cache: L1 / L2 / L3 ]          |\n+----------------------------------------------------------+\n       |                     |                     |\n  Address Bus            Data Bus             Control Bus\n (Adres taşır)         (Veri taşır)       (Yönetim sinyali)\n\nSoğutma Katmanı: [CPU] -> [Thermal Paste] -> [Heatsink / Heat Pipe]"
+    },
+    {
+      "heading": "Bellek Birimleri: RAM (SRAM / DRAM) ve ROM Türleri",
+      "coreIdea": "Bilgisayarlarda veriler bazen geçici, bazen kalıcı olarak saklanır. İşlemcinin sabit diskten doğrudan veri okuması sistemi yavaşlatacağı için, aktif çalışan programlara ait veriler çok daha hızlı erişilebilen geçici bellek (Volatile Memory - RAM) üzerine aktarılır. RAM, anakarttaki bellek yuvalarına doğrudan takılır; seçim yapılırken anakartın desteklediği yuva tipi (slot type) ve çalışma frekansı (operating frequency) dikkate alınmalıdır. Güç kesildiğinde RAM içindeki bilgiler silinirken, ROM (Read-Only Memory) kalıcı (non-volatile) bir bellektir ve başlangıç yazılımlarını saklar.",
+      "bulletPoints": [
+        "SRAM (Static RAM): Çok hızlı ve pahalıdır; bu nedenle genellikle işlemcilerin ön belleklerinde (cache) kullanılır.",
+        "DRAM (Dynamic RAM): Maliyeti daha düşüktür ve bilgisayarların ana sistem belleği (main memory) olarak kullanılır; kapasite birimi genellikle GB'tır.",
+        "PROM (Programmable ROM): Boş üretilir ve kullanıcı tarafından yalnızca bir kez programlanabilir; sonrasında değiştirilemez.",
+        "EPROM (Erasable Programmable ROM): Morötesi (ultraviolet) ışık kullanılarak içeriği silinip yeniden programlanabilir.",
+        "EEPROM (Electrically Erasable Programmable ROM): Elektrik alanı uygulanarak silinip yeniden yazılabilen kalıcı bellek türüdür."
+      ],
+      "examTip": "ROM türlerinin silinme yöntemlerini eşleştir: PROM = tek seferlik (değişmez), EPROM = UV ışık (Ultraviolet light), EEPROM = Elektrik alanı (Electric field).",
+      "commonMistake": "RAM'in elektrik kesildiğinde veriyi sakladığını düşünmek veya EPROM ile EEPROM'un silinme yöntemlerini ters yazmak.",
+      "textDiagram": "BELLEK TÜRLERİ KARŞILAŞTIRMASI\n+----------+------------+-------------------+------------------------+\n| Bellek   | Kalıcılık  | Hız / Maliyet     | Kullanım / Silme Yönt. |\n+----------+------------+-------------------+------------------------+\n| SRAM     | Geçici     | Çok hızlı / Pahalı| CPU Cache              |\n| DRAM     | Geçici     | Hızlı / Ekonomik  | Ana sistem RAM'i       |\n| PROM     | Kalıcı     | Sadece okunur     | 1 kez programlanır     |\n| EPROM    | Kalıcı     | Yeniden yazılabilir| UV ışığı ile silinir  |\n| EEPROM   | Kalıcı     | Yeniden yazılabilir| Elektrik ile silinir  |\n+----------+------------+-------------------+------------------------+\nRAM Fiziksel Parçaları: Memory Chip, Edge Connector, Notches, Socket"
+    },
+    {
+      "heading": "Ekran Kartı (Graphics Card): GPU, VRAM ve RAMDAC",
+      "coreIdea": "Görüntü işleme bilgisayardaki en karmaşık hesaplamalardan biridir. Ekran kartı (Graphics Card / Display Adapter), görüntü oluşturma yükünü CPU'nun üzerinden alarak kendi üzerindeki özel birimlerle işler ve monitöre aktarır. Kartın hızı ve bellek kapasitesi, özellikle 3 boyutlu (3D) grafiklerin ve yüksek çözünürlüklü videoların akıcılığını doğrudan belirler. Eski analog monitörlere sinyal gönderirken dijital veriyi analoğa çeviren RAMDAC birimi kritikti; günümüzde ise DVI ve HDMI bağlantılarında elektromanyetik paraziti önleyen TMDS teknolojisi kullanılmaktadır.",
+      "bulletPoints": [
+        "GPU (Graphics Processor): Ekran kartı üzerindeki grafik işlemcisidir; büyük veri kümeleri üzerinde milisaniyeler içinde paralel hesaplamalar yaparak 3D görüntüler üretir.",
+        "Video RAM (VRAM): Görüntü işlenirken her pikselin rengini ve ekrandaki konum bilgisini geçici olarak tutan yüksek hızlı ekran kartı belleğidir.",
+        "RAMDAC (Digital-Analog Converter): GPU'nun ürettiği dijital (digital) sinyalleri, eski analog (VGA/CRT) monitörlerin anlayacağı analog sinyale dönüştürür.",
+        "TMDS (Transition-Minimized Differential Signaling): DVI ve HDMI kablolarında sinyal iletimi sırasında elektromanyetik girişimi (interference) önleyen dijital iletim yöntemidir."
+      ],
+      "examTip": "Yazılıda 'GPU ne yapar?' ve 'RAMDAC'in görevi nedir?' soruları çıkar. GPU -> paralel grafik hesaplaması, VRAM -> piksel renk/konum bilgisi, RAMDAC -> dijitalden analoğa dönüştürme olarak özetle.",
+      "commonMistake": "Her pikselin renk ve konum bilgisini GPU'nun sakladığını sanmak; bu veriyi geçici olarak tutan birim GPU değil, Video RAM'dir.",
+      "textDiagram": "EKRAN KARTI SİNYAL AKIŞI\n[ GPU ] ---> (Dijital görüntü verisini işler)\n   |\n   v\n[ Video RAM ] ---> (Piksel renk & konum bilgisini tutar)\n   |\n   +---> Eski Analog Çıkış: [ RAMDAC ] ---> Analog Sinyal ---> [ CRT Monitör ]\n   |\n   +---> Modern Dijital Çıkış: [ TMDS (DVI/HDMI) ] ---> Dijital Sinyal ---> [ LCD/LED ]\n\nMontaj Adımları: Unscrew old card -> Unplug cables -> Pull out of slot -> Press into slot until clips lock"
+    },
+    {
+      "heading": "Kalıcı Depolama Diskleri: HDD ve SSD Teknolojileri",
+      "coreIdea": "Verileri kalıcı (permanent) olarak saklayan birimlere disk denir ve sabit diskler (HDD, SSD, HD) dahili veya harici kullanılabilir. Geleneksel Sabit Disk Sürücüsü (HDD - Hard Disk Drive) elektrik, elektronik ve mekanik parçalardan oluşur; veriyi manyetik alüminyum plakalar (platter) üzerine okuma-yazma kafalarıyla (read-write head) işler. Katı Hal Sürücüsü (SSD - Solid State Drive) ise hiç hareketli parça içermez; veriyi RAM benzeri ancak elektrik kesilse bile silinmeyen flash bellek (flash memory) yongalarında tutar.",
+      "bulletPoints": [
+        "HDD plakaları merkezdeki motorla döner; dakikadaki devir sayısı RPM (Rotate Per Minute) ile ölçülür ve RPM arttıkça disk performansı yükselir.",
+        "Manyetik plaka üzerindeki eş merkezli halkalara Track (iz), izlerin bölündüğü küçük parçalara Sector (sektör), sektörlerin birleşimine ise Cluster (küme) denir.",
+        "HDD'de veri kaybı yaşandığında mekanik yapısı nedeniyle veri kurtarma (data recovery) ihtimali SSD'ye göre daha yüksektir; ancak düşme ve darbelere karşı hassastır.",
+        "SSD'de hareketli parça bulunmadığından düşmelere karşı daha dayanıklıdır, işletim sisteminin ve uygulamaların çok daha hızlı açılmasını sağlar."
+      ],
+      "examTip": "İngilizce tanımlarda 'concentric circles' -> Track, 'small units of a track' -> Sector, 'group of sectors' -> Cluster ve 'revolutions per minute' -> RPM eşleştirmelerini mutlaka ezberle.",
+      "commonMistake": "SSD'lerin çalışma mantığı flash belleğe benzediği için geçici (volatile) olduğunu düşünmek; oysa SSD veriyi kalıcı (permanent) saklar.",
+      "textDiagram": "HDD VE SSD KARŞILAŞTIRMASI\n+--------------------+---------------------------+--------------------------+\n| Özellik            | HDD (Hard Disk Drive)     | SSD (Solid State Drive)  |\n+--------------------+---------------------------+--------------------------+\n| Yapı               | Mekanik (Platter, Motor,  | Elektronik (Flash Memory |\n|                    | Actuator Arm, R/W Head)   | yongaları, hareket yok)  |\n| Hız Ölçütü         | RPM (Rotate Per Minute)   | Çok yüksek veri aktarımı |\n| Darbe Dayanıklılığı| Düşük (mekanik arıza)     | Yüksek                   |\n| Veri Organizasyonu | Track -> Sector -> Cluster| Flash hücre blokları     |\n+--------------------+---------------------------+--------------------------+"
+    },
+    {
+      "heading": "Optik Sürücüler ve Disk Türleri: CD, DVD ve Blu-Ray",
+      "coreIdea": "Optik sürücüler (Optical Drives), verileri özel bir lazer ışık sistemiyle okuyan ve yazan depolama birimleridir. CD, DVD ve Blu-Ray olmak üzere üç temel optik disk standardı bulunur. Teknolojiler geliştikçe disk yüzeyindeki çukurların (pits) genişliği küçülmüş, daha kısa dalga boyuna sahip lazerler kullanılarak aynı fiziksel boyuttaki disklere çok daha yüksek kapasitelerde veri sığdırılmıştır.",
+      "bulletPoints": [
+        "CD (Compact Disc): Polikarbonat kaplı alüminyum disktir, tek katmanlıdır (single layered) ve yalnızca bir yüzüne 650-750 MB veri yazılabilir. CD-ROM (salt okunur), CD-R (bir kez yazılır) ve CD-RW (tekrar yazılabilir) türleri vardır.",
+        "DVD (Digital Video Disc): CD'ye göre daha küçük çukurları okumak için kırmızı lazer (red laser) kullanır. Tek katmanlıda 4.7 GB, çift katmanlı tek yüzde (double-layer) 8.5 GB, çift katmanlı çift yüzde (double-sided) 17 GB kapasite sunar.",
+        "Blu-Ray Disc (BD): Yüksek çözünürlüklü (high-definition) filmler için geliştirilmiştir; kırmızı yerine mavi lazer (blue light) kullanır.",
+        "Tek katmanlı bir Blu-Ray disk (BD-R) 27 GB, çift katmanlı (dual-layer) bir Blu-Ray disk ise 54 GB veri depolayabilir."
+      ],
+      "examTip": "Kapasite ve lazer rengi tablosu yazılıda kesin çıkar: CD (650-750 MB), DVD (4.7 / 8.5 / 17 GB - Red laser), Blu-Ray (27 / 54 GB - Blue laser). Adımlarda 'Press eject button -> Place the disc -> Push tray' sırasını hatırla.",
+      "commonMistake": "CD'lerin çift katmanlı (double layered) olduğunu veya Blu-Ray sürücülerin veriyi kırmızı lazerle okuduğunu işaretlemek.",
+      "textDiagram": "OPTİK DİSK KAPASİTE VE LAZER KARŞILAŞTIRMASI\n  CD      | ~650 - 750 MB | Tek katman        | Lazer\n  DVD     | 4.7 GB        | Tek katman        | Kırmızı Lazer (Red)\n  DVD-DL  | 8.5 GB        | Çift katman/1 yüz | Kırmızı Lazer (Red)\n  DVD-DS  | 17 GB         | Çift katman/2 yüz | Kırmızı Lazer (Red)\n  Blu-Ray | 27 GB / 54 GB | Tek / Çift katman | Mavi Lazer (Blue)"
+    },
+    {
+      "heading": "Giriş Birimleri I: Klavye (Keyboard) Yapısı ve Çalışma Mantığı",
+      "coreIdea": "Klavye (Keyboard), üzerinde harfler, sayılar, semboller ve işlevsel tuşlar bulunan en temel veri giriş donanımıdır. Tuş dizilimine göre Q ve F klavye olarak ayrılır; kablolu (wired), kablosuz (wireless) ve dizüstü (laptop) türleri vardır. Klavye ile bilgisayar arasındaki iletişim tek yönlü değildir: kullanıcı tuşa bastığında (key down) ve bıraktığında (key up) bilgisayar hex kodları (onaltılık kod) alırken, bilgisayar da Num Lock gibi LED ışıklarını ve tuş tekrar hızını yönetmek için klavyeye sinyal gönderir.",
+      "bulletPoints": [
+        "Function keys (F1-F12 işlev tuşları) ekrana doğrudan karakter yazmaz; kullanılan yazılıma göre özel komutlar çalıştırır.",
+        "Yaygın kullanılan kauçuk anahtarlı (rubber switch) klavyeler üç ana parçadan oluşur: koruyucu plastik kasa (case), şeffaf plastikten iletken yollu devre kartı (circuit board / conductive paths) ve klavye işlemci kartı (processor board).",
+        "Kablolu klavyeler PS/2 veya USB arabirimleriyle bağlanırken, kablosuz klavyeler kızılötesi (IR), radyo frekansı (RF) ve Bluetooth teknolojilerini kullanır.",
+        "Klavyenin 5 temel tuş bölgesi: Typewriter Keyboard (yazı tuşları), Function Keys (işlev), Numeric Keypad (sayısal tuş takımı), Movement Keys (yön tuşları) ve Enter Key."
+      ],
+      "examTip": "İngilizce doğru/yanlış sorularında 'The connection between keyboard and computer is unidirectional' (tek yönlü) cümlesi YANLIŞTIR (False); iletişim çift yönlüdür.",
+      "commonMistake": "Fonksiyon tuşlarının (Function Keys) ekrana karakter yazdırdığını sanmak veya Q/F klavye değişikliğinde işletim sisteminden düzen ayarı gerekmediğini düşünmek.",
+      "textDiagram": "KLAVYE SİNYAL AKIŞI VE 3 ANA KATMAN\n[Tuşa Basılır (Key Down)] -> [Gümüş Nitrat Devre Kapanır]\n        -> [Klavye Mikroişlemcisi] --(Hex Code)--> [Bilgisayar]\n[Bilgisayar] --(LED/Num Lock Sinyali)--> [Klavye] (Çift Yönlü İletişim)\n\n3 Parça: 1. Plastic Case  2. Circuit Board (Conductive Paths)  3. Processor Board (PS/2, USB, IR/RF/BT)"
+    },
+    {
+      "heading": "Giriş Birimleri II: Fare (Mouse) Türleri ve DPI Hassasiyeti",
+      "coreIdea": "Fare (Mouse), bilgisayar ekranındaki imleci (cursor) istenilen konuma hareket ettiren ve tıklama komutlarıyla sistemi yöneten harici giriş birimidir. Standart bir farede sol, orta ve sağ olmak üzere üç tuş ile sayfayı yukarı-aşağı kaydıran kaydırma tekerleği (scroll wheel) bulunur. Çalışma teknolojisine göre mekanik (toplu), optik ve lazer fareler üretilmiştir; farenin hareket hassasiyeti ise inç başına düşen nokta sayısını ifade eden DPI (Dots Per Linear Inch) birimiyle ölçülür.",
+      "bulletPoints": [
+        "Mechanical mouse (mekanik/toplu fare) altındaki ağır topun dönmesiyle çalışır; ancak etraftaki tozlar topu kirlettiğinde hareket yeteneği kısıtlanır.",
+        "Optical mouse (optik fare) alt yüzeyden kırmızı, mavi veya kızılötesi LED ışık yayarak yüzeyden yansıyan ışığı işler; ancak cam gibi saydam yüzeylerde çalışamaz.",
+        "Laser mouse (lazer fare) ışık kaynağı olarak kızılötesi lazer (infrared laser) kullanır; cam gibi saydam yüzeylerdeki mikroskobik çizikleri algılayabildiği için optik farelerden daha yüksek çözünürlüğe (hassasiyete) sahiptir.",
+        "Kaydırma tekerleğinin (scroll wheel) görevi işletim sistemindeki fare ayarlarından veya özel sürücü yazılımıyla değiştirilebilir."
+      ],
+      "examTip": "'Laser mice vs Optical mice' karşılaştırması sık sorulur: Optical = LED (camda çalışmaz), Laser = Infrared laser (daha yüksek DPI ve cam yüzeyde çalışabilir).",
+      "commonMistake": "Optik farelerde ışık kaynağı olarak kızılötesi lazer kullanıldığını veya optik farelerin cam üzerinde sorunsuz çalıştığını sanmak.",
+      "textDiagram": "FARE TEKNOLOJİLERİ KARŞILAŞTIRMASI\n+-----------------+--------------------+--------------------+----------------+\n| Fare Türü       | Algılama Yöntemi   | Hassasiyet (DPI)   | Cam Yüzey      |\n+-----------------+--------------------+--------------------+----------------+\n| Mechanical      | Dönen ağır top     | Düşük (tozdan etki)| Çalışmaz       |\n| Optical         | Kırmızı/Mavi/IR LED| Orta - Yüksek      | Çalışmaz       |\n| Laser           | Infrared Laser     | Çok Yüksek         | Çalışır        |\n+-----------------+--------------------+--------------------+----------------+\nİç Parçalar: Scroll Wheel, Right-Left Button, Optical Sensor, Capacitors, Resistors"
+    },
+    {
+      "heading": "Çıkış Birimleri I: Monitör Teknolojileri (CRT, LCD, Plasma, LED)",
+      "coreIdea": "Monitörler (Monitors), bilgisayarda işlenen verileri görsel biçimde kullanıcıya sunan temel çıkış birimleridir. Görüntü oluşturma teknolojilerine göre CRT (Katot Işın Tüplü), LCD (Sıvı Kristal Ekran), Plazma ve LED olarak dört sınıfa ayrılırlar. Tüm modern ekranlarda renkler Kırmızı, Yeşil ve Mavi (RGB - Red, Green, Blue) ana renklerinin farklı oranlarda karıştırılmasıyla oluşturulur; bu üç ışığın %100 birleşimi beyazı, hiç ışık olmaması ise siyahı üretir.",
+      "bulletPoints": [
+        "CRT (Cathode Ray Tube): Koni biçimli arka uçtaki elektron tabancasından (electron gun) fırlatılan elektronlar, delikli gölge maskesinden (shadow mask) geçerek ön yüzeydeki fosfor (phosphor) tabakasını aydınlatır.",
+        "LCD (Liquid Crystal Display): Sıvı kristallerin ışığı yansıtmasıyla çalışır; kendi ışığını üretmediği için arkada veya yanda bir ışık kaynağına (floresan lamba) ihtiyaç duyar. Az yer kaplar, düşük enerji tüketir ve radyasyon yaymaz; ancak yandan bakıldığında renk bozulması oluşabilir.",
+        "Plasma Display: İki cam plaka arasındaki neon ve xenon gazı dolu odacıklara elektrik verildiğinde oluşan UV ışını (ultraviolet radiation) fosforu uyarır. Her piksel bağımsız aydınlatıldığı için gerçek siyah ve geniş görüş açısı sunar; ancak yüksek güç tüketir.",
+        "LED Display: Aslında arka aydınlatmalı bir LCD türevidir; floresan lamba yerine aydınlatma için LED (Light-Emitting Diode) dizileri kullanarak daha parlak ve net görüntü üretir."
+      ],
+      "examTip": "Yazılı sorularında her monitörün ayırt edici kelimesini eşleştir: CRT = Electron gun & Phosphor & Shadow mask, LCD = Liquid crystal & Light source, Plasma = Neon/Xenon gas & UV radiation, LED = Backlit LCD with LEDs.",
+      "commonMistake": "LCD ekranlarda elektron tabancası olduğunu veya Plazma ekranların arkada harici bir ışık kaynağına ihtiyaç duyduğunu düşünmek.",
+      "textDiagram": "MONİTÖR TEKNOLOJİLERİ ÖZETİ\n  [CRT]    -> Elektron Tabancası + Shadow Mask + Fosfor Ekran (Ağır/Koni)\n  [LCD]    -> Sıvı Kristal + Floresan Arka Işık (Az enerji, radyasyon yok)\n  [Plasma] -> Neon/Xenon Gaz + UV Işınım + Fosfor (Gerçek siyah, çok güç)\n  [LED]    -> Sıvı Kristal + LED Arka Aydınlatma (Yüksek parlaklık/netlik)"
+    },
+    {
+      "heading": "Çıkış Birimleri II: Yazıcı Türleri ve 3B Yazıcılar (Printers)",
+      "coreIdea": "Yazıcılar (Printers), bilgisayardaki dijital verileri kağıda veya fiziksel nesnelere aktaran çıkış aygıtlarıdır. Baskı yöntemine göre Nokta Vuruşlu (Dot Matrix), Mürekkep Püskürtmeli (Inkjet), Lazer (Laser), LED ve 3 Boyutlu (3D) yazıcılar olarak çeşitlenirler. Yazıcı fiyatları baskı hızı, çözünürlük, gürültü düzeyi, sayfa başı maliyet ve baskı kalitesine göre belirlenir.",
+      "bulletPoints": [
+        "Dot Matrix (Nokta Vuruşlu): Yazıcı kafasındaki iğnelerin (pins) mürekkepli şeride mekanik olarak vurmasıyla yazar; gürültülüdür ama karbon kâğıtla çoklu nüsha (fatura, irsaliye, makbuz) basabilir ve sayfa maliyeti düşüktür.",
+        "Inkjet (Mürekkep Püskürtmeli): Yazıcı kafası (printhead) üzerindeki siyah ve renkli kartuşlardan (cartridges) kâğıda mürekkep püskürterek baskı alır.",
+        "Laser & LED Printers: Toner tozu kullanırlar; developer roller toneri tambura (drum) dağıtır, statik elektrikle kâğıda yapışan toner ısıtılarak eritilir. Lazerde hareketli lazer ışını, LED yazıcıda ise tüm satırı aynı anda aydınlatan LED dizisi bulunur. Toner parçacıkları (2-30 mikrometre) solunmaması için kapalı ortamda açılmamalıdır.",
+        "3D Printers (3B Yazıcılar): Katmanlı üretim (additive manufacturing) yapar. Tasarlanan 3B model STL formatına çevrilir, dilimleme (slicing) işlemiyle G-code hareket komutlarına dönüştürülür ve en yaygın yöntem olan FDM teknolojisinde filament malzemesi eritilerek katman katman nesne üretilir."
+      ],
+      "examTip": "3D yazıcı iş akışını mutlaka sırayla bil: 3D Graphic Model -> STL File -> Slicing -> G-Code -> Filament (FDM) ile katmanlı üretim. Lazer yazıcılarda 'toner', mürekkeplilerde 'cartridge' sarf malzemesidir.",
+      "commonMistake": "Lazer yazıcıların sarf malzemesinin filament olduğunu veya dilimleme (slicing) işleminin LED yazıcılarda yapıldığını sanmak.",
+      "textDiagram": "3D YAZICI VE LAZER YAZICI İŞ AKIŞLARI\n3D Printer (FDM): [3D Model] -> [.STL] -> [Slicing] -> [G-Code] -> [Eritilmiş Filament]\n\nLaser Printer:    [Toner Hopper] -> [Developer Roller] -> [Drum] -> [Kağıda Isıtma]\n                  * Dikkat: Toner tozu 2-30 mikrometre boyutundadır, solunmamalıdır!"
+    },
+    {
+      "heading": "Tarayıcılar (Scanners): CCD/CIS Sensörleri ve ADC Dönüşümü",
+      "coreIdea": "Tarayıcılar (Scanners), kitap, dergi, fotoğraf ve kartvizit gibi basılı belgelerdeki renkli veya siyah-beyaz metin ve görselleri dijital olarak bilgisayar ortamına aktaran giriş birimleridir. Günümüzde tarayıcılarda ışık algılayıcı optik sensör olarak en yaygın biçimde CCD (Charge-Coupled Device) veya CIS yongaları kullanılır. Renk taraması kırmızı, yeşil ve mavi (RGB) renk tonlarıyla gerçekleştirildiğinden renk algılama kapasitesi yüksek tarayıcılar daha kaliteli sonuç verir.",
+      "bulletPoints": [
+        "CCD tarayıcı şu temel bileşenlerden oluşur: ışık kaynağı (light source - lamba veya LED), aynalar (mirrors), mercek (lens), optik sensör (CCD) ve adım motoru (stepper motor).",
+        "Tarama işlemi ışık kaynağının belgeyi aydınlatmasıyla başlar; belgeden yansıyan ışık aynalar aracılığıyla merceğe iletilir.",
+        "Mercek, gelen ışığı CCD sensörünün üzerine odaklar; CCD ışığı analog sinyale (analog signal) dönüştürür.",
+        "Analog-to-Digital Converter (ADC - Analog-Dijital Dönüştürücü) birimi, CCD'den gelen analog sinyali bilgisayarın anlayacağı dijital sinyallere çevirir; stepper motor ise tarama düzeneğini yatay düzlemde ileri geri hareket ettirir."
+      ],
+      "examTip": "Tarama sürecindeki dönüşüm zincirini unutma: Işık kaynağı -> Belge -> Aynalar (Mirrors) -> Mercek (Lens) -> CCD (Analog sinyal) -> ADC (Dijital sinyal). 'CCD ışığı doğrudan dijital sinyale çevirir' ifadesi YANLIŞTIR, dijitalleştirmeyi ADC yapar!",
+      "commonMistake": "CCD sensörünün ışığı doğrudan dijital sinyale dönüştürdüğünü sanıp Analog-to-Digital Converter (ADC) aşamasını atlamak.",
+      "textDiagram": "TARAYICI (SCANNER) OPTİK VE SİNYAL YOLU\n[Light Source] ---> (Aydınlatır) ---> [Document (Flatbed)]\n                                              |\n                                    (Yansıyan Işık)\n                                              v\n[ADC (Digital)] <--- (Analog Sinyal) <--- [CCD Sensor] <--- [Lens] <--- [Mirrors]\n\nHareket Mekanizması: [Stepper Motor] tarama kafasını yatay düzlemde taşır."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir bilgisayarın anakartında CPU, sistem belleği (RAM) ve AGP/PCIe ekran kartı yuvası arasındaki yüksek hızlı veri iletişimini yöneten yonga seti birimi aşağıdakilerden hangisidir?",
+      "options": [
+        "Southbridge (Güney Köprüsü)",
+        "Northbridge (Kuzey Köprüsü)",
+        "RAMDAC Dönüştürücüsü",
+        "Analog-to-Digital Converter (ADC)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Anakart üzerinde CPU'ya doğrudan bağlı olan ve işlemci, bellek ile AGP/PCIe ekran kartı yuvaları arasındaki iletişimi kontrol eden birim Northbridge (Kuzey Köprüsü) yongasıdır."
+    },
+    {
+      "question": "CPU içerisinde tüm matematiksel ve mantıksal işlemlerin gerçekleştirildiği, aynı zamanda işlemcinin en önemli parçalarından biri sayılan birim hangisidir?",
+      "options": [
+        "Arithmetic Logic Unit (ALU)",
+        "CMOS Backup Battery",
+        "Address Bus",
+        "Developer Roller"
+      ],
+      "correctIndex": 0,
+      "explanation": "Arithmetic Logic Unit (ALU - Aritmetik Mantık Birimi), işlemci içinde verilen tüm matematiksel ve mantıksal komutların işlendiği temel bölümdür."
+    },
+    {
+      "question": "Aşağıdaki kalıcı bellek (ROM) türlerinden hangisinin içeriği morötesi (ultraviolet) ışık kullanılarak silinebilir ve yeniden programlanabilir?",
+      "options": [
+        "PROM (Programmable Read-Only Memory)",
+        "SRAM (Static Random Access Memory)",
+        "EPROM (Erasable Programmable Read-Only Memory)",
+        "DRAM (Dynamic Random Access Memory)"
+      ],
+      "correctIndex": 2,
+      "explanation": "EPROM morötesi (UV) ışıkla silinip tekrar programlanabilirken, PROM yalnızca bir kez yazılabilir ve SRAM/DRAM geçici (volatile) RAM türleridir."
+    },
+    {
+      "question": "3B yazıcılarda (3D Printers) dijital olarak tasarlanan bir modelin katmanlı üretim için yazıcının anlayacağı G-code komutlarına dönüştürülmesi sürecine ne ad verilir?",
+      "options": [
+        "Slicing (Dilimleme)",
+        "Rendering (Görüntüleme)",
+        "Formatting (Biçimlendirme)",
+        "Scanning (Tarama)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tasarlanan 3B modelin .STL biçiminden her katman için kafa hareket komutlarını (G-code) içerecek şekilde hazırlanması işlemine 'slicing' (dilimleme) denir."
+    },
+    {
+      "question": "Düz yataklı (flatbed) bir tarayıcıda CCD sensörü tarafından analog sinyale dönüştürülen ışık verisini bilgisayarın işleyebileceği sayısal (dijital) sinyale çeviren donanım birimi hangisidir?",
+      "options": [
+        "Stepper Motor",
+        "Shadow Mask",
+        "RAMDAC",
+        "Analog-to-Digital Converter (ADC)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tarayıcıda CCD sensörü ışığı analog elektrik sinyaline dönüştürür; ardından ADC (Analog-to-Digital Converter) bu analog sinyali dijital veriye çevirir."
+    }
+  ]
+}

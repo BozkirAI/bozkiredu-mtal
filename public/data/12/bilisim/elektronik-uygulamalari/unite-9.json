@@ -1,0 +1,200 @@
+{
+  "id": "12-bilisim-eu-u9",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 9,
+  "title": "Tümleşik Devreler",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Tümleşik Devreler (Entegreler) ve Kodlayıcı (Encoder) Mantığı",
+      "coreIdea": "Tümleşik devreler (entegre, çip veya mikroçip), diyot ve transistör gibi aktif elemanlar ile direnç ve kondansatör gibi pasif elemanların tek bir silikon yonga üzerine yüksek yoğunlukla yerleştirilmesiyle üretilir. Baskı devre üzerinde yer tasarrufu, düşük maliyet ve kararlı çalışma sağladıkları için sayısal elektronikte vazgeçilmezdirler. Bilgisayarların yalnızca 0 ve 1'lerle işlem yapabilmesi sebebiyle günlük hayattaki rakam ve karakterleri ikili koda dönüştüren sayısal tümleşik devrelere kodlayıcı (encoder) adı verilir.",
+      "bulletPoints": [
+        "Tümleşik devreler analog, dijital veya karma sinyalle çalışacak biçimde tasarlanır.",
+        "Kodlayıcı devrelerde en fazla 2^n adet giriş hattına karşılık n bitlik ikili çıkış üretilir.",
+        "Klavye tuş takımları ve butonlu kontrol panelleri donanımsal kodlama mantığıyla mikroişlemciye veri aktarır."
+      ],
+      "examTip": "Yazılı sınavlarda 'Bilgisayar sistemlerinde harf ve rakamların ikili sayı sistemine dönüştürülmesine ne ad verilir?' ve 'Entegre kullanımının 3 temel avantajı nedir?' sorularına net yanıt ver.",
+      "commonMistake": "Kodlayıcı (Encoder) ile Kod Çözücü (Decoder) görevlerini karıştırıp kodlayıcının az girişten çok çıkış ürettiğini sanmak.",
+      "textDiagram": "KODLAYICI (ENCODER) GENEL BLOK YAPISI:\n  2^n Adet Giriş                  n Bit İkili Çıkış\n  D0 ----\\\n  D1 -----\\    +---------------+    ---> Q0\n  ...      --->|   KODLAYICI   |    ---> ...\n  D(2^n-1)/    +---------------+    ---> Q(n-1)"
+    },
+    {
+      "heading": "BCD Kodlayıcı (8421 Kodlayıcı)",
+      "coreIdea": "BCD (Binary Coded Decimal - İkili Kodlanmış Onlu) kodlayıcı, onlu sistemdeki 0 ile 9 arasındaki rakamların her birini 4 bitlik ikili (8421 ağırlıklı) koda dönüştüren devredir. D0'dan D9'a kadar on adet giriş hattı (örneğin on adet buton veya DIP anahtar) ile A, B, C, D (veya Q3-Q0) şeklinde dört adet çıkış hattı içerir. Örneğin 7 rakamına karşılık gelen D7 girişi aktif edildiğinde çıkış hatlarında (0111)2 kodu oluşur.",
+      "bulletPoints": [
+        "BCD kodunda 4 bit kullanılmasına rağmen 1010 ile 1111 arası değerler kullanılmaz; yalnızca 0000-1001 arası geçerlidir.",
+        "D0 aktifken çıkış (0000)2, D5 aktifken (0101)2 ve D9 aktifken (1001)2 değerini üretir.",
+        "Simülasyon devrelerinde aktif-düşük girişli entegrelerde ilgili DIP anahtar 'OFF' (veya lojik 0) konumuna alınarak çıkış LED'leri gözlemlenir."
+      ],
+      "examTip": "Sınavda BCD kodlayıcıda bir rakamın ikili karşılığı sorulduğunda 8-4-2-1 ağırlıklarını kullan: Örneğin 8 için (1000)2, 9 için (1001)2 değerini 4 bit olarak yaz.",
+      "commonMistake": "BCD kodunu 3 bit yazmaya çalışmak veya onlu 9'un üzerindeki sayıları tek BCD basamağıyla göstermeye çalışmak.",
+      "textDiagram": "BCD (8421) KODLAYICI DOĞRULUK TABLOSU:\n Aktif Giriş | Q3 (8) | Q2 (4) | Q1 (2) | Q0 (1)\n-------------+--------+--------+--------+-------\n     D0      |   0    |   0    |   0    |   0\n     D3      |   0    |   0    |   1    |   1\n     D5      |   0    |   1    |   0    |   1\n     D7      |   0    |   1    |   1    |   1\n     D9      |   1    |   0    |   0    |   1"
+    },
+    {
+      "heading": "Sekizli (BCO) ve On Altılı (BCH) Kodlayıcılar",
+      "coreIdea": "Sekizli (oktal) kodlayıcı, 0-7 arası sekiz farklı giriş hattını 2^3 = 8 bağıntısı gereği 3 bitlik ikili koda çeviren devredir (örneğin D6 girişine karşılık 110 üretilir). On altılı (heksadesimal) kodlayıcı ise D0'dan D15'e kadar on altı adet girişi 2^4 = 16 bağıntısıyla 4 bitlik ikili sayıya kodlar. Her iki devrede de her giriş pini tek bir sayı tabanı rakamını temsil eder.",
+      "bulletPoints": [
+        "Sekizli kodlayıcı (8->3 hat): D0..D7 girişlerine karşılık 000 ile 111 arası 3 bit çıkış verir.",
+        "On altılı kodlayıcı (16->4 hat): D0..D15 girişlerine karşılık 0000 ile 1111 arası 4 bit çıkış verir.",
+        "On altılı kodlayıcıda D12 girişi aktif olduğunda çıkış (1100)2, D15 aktif olduğunda (1111)2 olur."
+      ],
+      "examTip": "Yazılılarda 'Sekizli kodlayıcıda kaç giriş ve kaç çıkış hattı vardır?' sorusuna 8 giriş (D0-D7), 3 çıkış; 'On altılı kodlayıcıda?' sorusuna 16 giriş (D0-D15), 4 çıkış yanıtını ver.",
+      "commonMistake": "Sekizli kodlayıcı çıkışını 4 bit veya on altılı kodlayıcıyı 0-16 arası 17 girişli sanmak (0-15 arası 16 giriş vardır).",
+      "textDiagram": "KODLAYICI ÇIKIŞ KARŞILAŞTIRMASI:\n\n  Sekizli Kodlayıcı (8 -> 3)       On Altılı Kodlayıcı (16 -> 4)\n  D0 -> 000   D4 -> 100            D0  -> 0000   D10 (A) -> 1010\n  D1 -> 001   D5 -> 101            D2  -> 0010   D12 (C) -> 1100\n  D2 -> 010   D6 -> 110            D7  -> 0111   D15 (F) -> 1111\n  D3 -> 011   D7 -> 111"
+    },
+    {
+      "heading": "Yedi Segment Display ve Kod Çevirici Entegreler (7447 / 7448)",
+      "coreIdea": "Yedi segment display, a'dan g'ye isimlendirilen yedi adet LED diyotun 8 rakamı biçiminde dizilmesiyle 0-9 arası rakamları görsel olarak sunan gösterge elemanıdır. İç yapısındaki LED'lerin bağlantı biçimine göre ortak anot (ortak uç +V) ve ortak katot (ortak uç GND) olmak üzere ikiye ayrılır. Yedi segment display kod çevirici entegreler ise 4 bitlik BCD kodunu 7 bitlik segment sürme sinyaline dönüştürür.",
+      "bulletPoints": [
+        "Ortak anot yedi segment displayleri sürmek için 7447 entegresi (aktif-düşük çıkış) kullanılır ve ortak bacak +5 V'a bağlanır.",
+        "Ortak katot yedi segment displayleri sürmek için 7448 entegresi (aktif-yüksek çıkış) kullanılır ve ortak bacak GND'ye bağlanır.",
+        "Örneğin girişe BCD (0010)2 verildiğinde ilgili segmentler yanarak ekranda '2' rakamı görüntülenir."
+      ],
+      "examTip": "Okul sınavlarında 7447 ile 7448 ayrımı mutlaka sorulur: '7447 -> Ortak Anot (+ besleme)', '7448 -> Ortak Katot (GND)' eşleşmesini kesinleştir.",
+      "commonMistake": "Ortak anot displayi 7448 ile veya ortak katot displayi 7447 ile doğrudan sürerek rakamların ters ya da hiç yanmamasına sebep olmak.",
+      "textDiagram": "YEDİ SEGMENT DISPLAY YERLEŞİMİ VE SÜRÜCÜ MİMARİSİ:\n\n       a               4-Bit BCD     +---------------+     7 Segment\n     +---+             Girişi        | 7447 (O.Anot) |     (a..g)\n   f |   | b           A, B, C, D -->|      veya     |===============> [ 8 ]\n     +-g-+                           | 7448 (O.Katot)|                  .\n   e |   | c                         +---------------+\n     +---+  .dp\n       d"
+    },
+    {
+      "heading": "Kod Çözücü (Decoder) Mantığı ve İkiden Dörde Kod Çözücü",
+      "coreIdea": "Kod çözme, ikili biçimde kodlanmış bir veriyi özgün çıkış hatlarına geri açma işlemidir. Sayısal bir kod çözücü (decoder), girişine uygulanan 'n' adet ikili hattı analiz ederek en fazla 2^n adet çıkış hattından yalnızca giriş kodunun onlu karşılığına denk gelen bir tanesini aktif hâle getirir. İkiden dörde (2:4) kod çözücüde 2 adet giriş (A, B) ve 2^2 = 4 adet çıkış (Q0, Q1, Q2, Q3) bulunur.",
+      "bulletPoints": [
+        "İkiden dörde kod çözücüde girişler (00) ise Q0, (01) ise Q1, (10) ise Q2, (11) ise Q3 çıkışı aktif olur.",
+        "Herhangi bir anda dört çıkış hattından yalnızca biri aktif konuma geçerken diğer üçü pasif kalır.",
+        "Kod çözücüler bellek adresleme ve devre seçme (chip select) işlemlerinde yaygın olarak kullanılır."
+      ],
+      "examTip": "Kodlayıcı 2^n giriş -> n çıkış iken, kod çözücü n giriş -> 2^n çıkış yapısındadır; sınavda bu ikisi arasındaki ters ilişkiyi mutlaka vurgula.",
+      "commonMistake": "2:4 kod çözücüde girişe (10)2 uygulandığında birden fazla çıkışın aynı anda aktif olacağını düşünmek.",
+      "textDiagram": "İKİDEN DÖRDE KOD ÇÖZÜCÜ (2:4 DECODER) DOĞRULUK TABLOSU:\n  Girişler | Çıkışlar\n   B   A   | Q3  Q2  Q1  Q0\n  ---------+---------------\n   0   0   |  0   0   0   1  (Q0 aktif)\n   0   1   |  0   0   1   0  (Q1 aktif)\n   1   0   |  0   1   0   0  (Q2 aktif)\n   1   1   |  1   0   0   0  (Q3 aktif)"
+    },
+    {
+      "heading": "BCD Kod Çözücü (0-9) Uygulamaları",
+      "coreIdea": "BCD kod çözücü, girişine uygulanan 4 bitlik BCD ikili sayısını çözerek 0 ile 9 arasındaki rakamlara karşılık gelen on adet çıkış hattından (Q0-Q9) yalnızca birini aktif eden tümleşik devredir. Dört bit normalde 2^4 = 16 farklı kombinasyon üretse de BCD kodlaması yalnızca 0-9 arası on rakamı kapsadığı için 1010..1111 arası altı durum geçersiz kabul edilir ve kullanılmaz.",
+      "bulletPoints": [
+        "Girişe (0011)2 uygulandığında Q3 hattı, (0110)2 uygulandığında Q6 hattı, (1001)2 uygulandığında ise Q9 hattı aktif olur.",
+        "Tek bir anda sadece aktif rakama bağlı LED veya çıkış hattı konum değiştirir.",
+        "BCD kod çözücüler dijital saat, sayaç ve endüstriyel gösterge panellerinde tekil çıkış seçimi için tercih edilir."
+      ],
+      "examTip": "Sınavda '4 girişli olmasına rağmen neden 16 yerine 0-9 arası çıkış aktiftir?' sorusu gelirse BCD kodunun yalnızca 0-9 arası onlu rakamları kapsadığını belirt.",
+      "commonMistake": "BCD kod çözücüye (1100)2 gibi 9'dan büyük bir değer uygulandığında çıkışta 12. hattın aktif olacağını sanmak.",
+      "textDiagram": "BCD KOD ÇÖZÜCÜ ÖRNEK DURUMLAR:\n   D  C  B  A  (BCD) | Aktif Çıkış Hattı\n  -------------------+-------------------\n   0  0  0  0   (0)  | Q0\n   0  0  1  1   (3)  | Q3\n   0  1  1  0   (6)  | Q6\n   1  0  0  1   (9)  | Q9\n  (1010..1111 girişleri BCD dışı olduğundan geçersizdir)"
+    },
+    {
+      "heading": "Dörtten On Altıya Kod Çözücü (4:16 Decoder)",
+      "coreIdea": "Dörtten on altıya (4:16) kod çözücü, girişindeki 4 basamaklı ikili sayının tamamını değerlendirerek 2^4 = 16 çıkış hattından (Q0-Q15) ilgili olan tek bir hattı aktif duruma getiren devredir. BCD kod çözücüden farklı olarak 0000'dan 1111'e kadar olan tüm 16 ikili kombinasyonun tamamı çıkışta bir hatta karşılık gelir.",
+      "bulletPoints": [
+        "4 adet veri girişi ve 16 adet veri çıkış hattı vardır.",
+        "Giriş (1010)2 olduğunda Q10, (1100)2 olduğunda Q12 ve (1111)2 olduğunda Q15 hattı aktifleşir.",
+        "Geniş bellek modüllerinde 16 farklı bellek bloğundan birini seçmek için adres çözücü olarak kullanılır."
+      ],
+      "examTip": "Sınav sorularında 4 giriş -> 10 çıkış (0-9) ile 4 giriş -> 16 çıkış (0-15) arasındaki farka dikkat et; tüm 4-bit kombinasyonları kullanan devre 4:16 kod çözücüdür.",
+      "commonMistake": "On altılı sistemdeki bit dizilimini ters okuyup (1100)2 için Q3 hattını aktif işaretlemek (MSB-LSB sırası: 8+4+0+0 = Q12).",
+      "textDiagram": "4'TEN 16'YA KOD ÇÖZÜCÜ BLOK VE ÖRNEK:\n  D3 (MSB) --\\\n  D2 --------+--> [ 4:16 DECODER ] --> Q0 .. Q15\n  D1 --------|        Örnek:\n  D0 (LSB) --/    (1100)2 => Q12 aktif\n                  (1010)2 => Q10 aktif"
+    },
+    {
+      "heading": "Çoklayıcı (Multiplexer - MUX) ve 4x1 Çoklayıcı",
+      "coreIdea": "Elektronikte 'veri seçici' olarak da adlandırılan çoklayıcı (multiplexer - MUX), birden fazla analog veya dijital giriş hattı arasından seçim yaparak seçilen girişteki veriyi tek bir çıkış hattına aktaran devredir. Hangi girişin çıkışa bağlanacağı 'n' adet seçici (kontrol) hattı ile belirlenir ve 2^n adet veri girişi yönetilir. Amaç, birden çok kaynaktan gelen veriyi zaman paylaşımlı olarak tek bir iletim hattı üzerinden taşımaktır.",
+      "bulletPoints": [
+        "Dörtten bire (4x1) çoklayıcıda 4 veri girişi (D0-D3), 2 seçici girişi (S1, S0) ve 1 çıkış (Q) vardır.",
+        "Seçiciler S1S0 = (00) ise D0, (01) ise D1, (10) ise D2 ve (11) ise D3 verisi Q çıkışına iletilir.",
+        "İç yapısında seçici kombinasyonlarına bağlı VE kapıları ve bunları toplayan bir VEYA kapısı yer alır."
+      ],
+      "examTip": "Sınavda S1 ve S0 bit sıralamasına çok dikkat et: S1 yüksek ağırlıklı (2^1), S0 düşük ağırlıklı (2^0) seçici bittir; dolayısıyla S1=1, S0=0 ise (10)2 = D2 seçilir.",
+      "commonMistake": "S0=0, S1=1 durumunu ikili (01) okuyup D2 yerine D1'i seçmek (doğru ikili sıralama S1S0 = 10 -> D2'dir).",
+      "textDiagram": "4x1 ÇOKLAYICI (MUX) SEÇİM TABLOSU VE ŞEMASI:\n  D0 --|     |\n  D1 --| 4x1 |                 S1  S0 | Çıkış (Q)\n  D2 --| MUX |---> Q           -------+----------\n  D3 --|     |                  0   0 |    D0\n        ^   ^                   0   1 |    D1\n        S1  S0                  1   0 |    D2\n                                1   1 |    D3"
+    },
+    {
+      "heading": "8x1 ve 16x1 Çoklayıcı (Multiplexer) Uygulamaları",
+      "coreIdea": "Çoklayıcı kapasitesi artırıldığında daha fazla veri hattı tek çıkışta birleştirilebilir. Sekizden bire (8x1) çoklayıcıda D0-D7 arası 8 veri girişini seçmek için 3 adet seçici giriş (S2, S1, S0) kullanılır. On altıdan bire (16x1) çoklayıcıda ise D0-D15 arası 16 veri girişi, 4 adet seçici hat (S3, S2, S1, S0) yardımıyla tek çıkış hattına (Q) yönlendirilir.",
+      "bulletPoints": [
+        "8x1 MUX devresinde S2S1S0 = (100)2 ise D4, (101)2 ise D5, (110)2 ise D6 verisi çıkışa aktarılır.",
+        "16x1 MUX devresinde S3S2S1S0 = (0101)2 ise D5, (1100)2 ise D12, (1110)2 ise D14 verisi Q çıkışında görülür.",
+        "Giriş seçimi aktifken yalnızca seçilen hattaki lojik 0 veya 1 değişimi çıkış LED'ine doğrudan yansır."
+      ],
+      "examTip": "Çoklayıcılarda giriş sayısı 2^n, seçici sayısı n kuralını unutma; yazılıda '16x1 çoklayıcıda S3=1, S2=1, S1=1, S0=0 ise hangi giriş çıkışa aktarılır?' tarzı sorular sık çıkar (1110 -> D14).",
+      "commonMistake": "8x1 veya 16x1 MUX'ta seçici bit sırasını (S0'ın LSB, S2/S3'ün MSB olduğunu) ters okuyarak yanlış veri hattını işaretlemek.",
+      "codeExample": "8x1 ve 16x1 MUX SEÇİCİ HESAPLAMA:\n8x1 MUX  -> 2^3 = 8 giriş  (S2 S1 S0)\n  Örn: S2=1, S1=1, S0=0 => (110)2 = 6  => Q = D6\n\n16x1 MUX -> 2^4 = 16 giriş (S3 S2 S1 S0)\n  Örn: S3=1, S2=1, S1=0, S0=1 => (1101)2 = 13 => Q = D13"
+    },
+    {
+      "heading": "Azaltıcı (Demultiplexer - DEMUX) ve 1:4 Azaltıcı",
+      "coreIdea": "Elektronikte 'veri dağıtıcı' olarak da adlandırılan azaltıcı (demultiplexer - DEMUX), çoklayıcının tam tersi görevini üstlenir: tek bir veri giriş hattından gelen analog ya da dijital sinyali, 'n' adet veri seçici hattın belirlediği 2^n adet çıkış hattından yalnızca birine yönlendirir. Birden dörde (1:4) azaltıcıda 1 veri girişi (D), 2 seçici giriş (S1, S0) ve 4 çıkış hattı (Q0-Q3) bulunur.",
+      "bulletPoints": [
+        "1:4 azaltıcıda D girişindeki veri; S1S0 = (00) iken Q0'a, (01) iken Q1'e, (10) iken Q2'ye, (11) iken Q3'e aktarılır.",
+        "Tek bir iletişim hattı üzerinden zaman paylaşımlı gelen veriyi alıcı tarafta ilgili alt devrelere dağıtmak için kullanılır.",
+        "Çoklayıcı (MUX) ile azaltıcı (DEMUX) seri haberleşme hatlarının verici ve alıcı uçlarında çift olarak çalışır."
+      ],
+      "examTip": "Sınavlarda MUX 'çoktan teke (veri seçici)', DEMUX ise 'tekten çoka (veri dağıtıcı)' olarak karşılaştırılır; temel amaçlarını birer cümleyle net yaz.",
+      "commonMistake": "Azaltıcıyı (DEMUX) çoklayıcı (MUX) ile karıştırıp birden fazla girişi tek çıkışa indirdiğini ifade etmek.",
+      "textDiagram": "1:4 AZALTICI (DEMUX) YAPISI VE DOĞRULUK TABLOSU:\n                 +-----+---> Q0\n                 | 1:4 |---> Q1    S1  S0 | Veri (D) Yönlendirilen Çıkış\n  Veri (D) ----->|DEMUX|---> Q2    -------+-----------------------------\n                 |     |---> Q3     0   0 | Q0 = D\n                  ^   ^             0   1 | Q1 = D\n                  S1  S0            1   0 | Q2 = D\n                                    1   1 | Q3 = D"
+    },
+    {
+      "heading": "1:8 ve 1:16 Azaltıcı (Demultiplexer) Uygulamaları",
+      "coreIdea": "Çok sayıda alıcı birime veri dağıtmak gerektiğinde 1:8 ve 1:16 azaltıcı devreler tercih edilir. Birden sekize (1:8) azaltıcıda tek veri girişi, 3 adet seçici giriş (S2, S1, S0) ve Q0-Q7 arası 8 çıkış hattı yer alır. Birden on altıya (1:16) azaltıcıda ise tek veri girişi, 4 adet seçici hat (S3, S2, S1, S0) yardımıyla Q0-Q15 arasındaki 16 çıkış hattından seçilen birine iletilir.",
+      "bulletPoints": [
+        "1:8 DEMUX devresinde S2=1, S1=0, S0=0 (100)2 uygulandığında D verisi Q4 çıkışına yönlenir.",
+        "1:8 DEMUX devresinde S2=1, S1=1, S0=1 (111)2 olduğunda D verisi en son hat olan Q7'ye gider.",
+        "1:16 DEMUX devresinde S3S2S1S0 = (1001)2 ise Q9, (0110)2 ise Q6 çıkış hattı veri taşır."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda seçici hatların ikili değerini hesaplarken S0'ı en sağdaki (1'ler basamağı), en büyük numaralı seçiciyi (S2 veya S3) en soldaki basamak olarak al.",
+      "commonMistake": "Seçilen çıkış hattına aktarılacak değerin her zaman lojik 1 olduğunu sanmak; çıkışa aktarılan şey D veri girişindeki sinyalin (0 veya 1) kendisidir.",
+      "textDiagram": "MUX - DEMUX TEK HAT İLETİŞİM SİSTEMİ:\n  D0 --\\                                     /-- Q0\n  D1 ---\\  +-----+    Tek İletim    +-----+ /--- Q1\n  ...    ->| MUX |==================|DEMUX|----  ...\n  D7 ---/  +-----+       Hattı      +-----+ \\--- Q7\n             ^                        ^\n         S2,S1,S0 (Senkron Seçim) S2,S1,S0"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Yedi segment display uygulamalarında ortak anot yapıdaki bir göstergeyi sürmek için aşağıdakilerden hangisi kullanılmalıdır?",
+      "options": [
+        "7447 entegresi ve ortak bacağa +5 V besleme",
+        "7448 entegresi ve ortak bacağa +5 V besleme",
+        "7447 entegresi ve ortak bacağa 0 V (GND) bağlantı",
+        "7408 entegresi ve ortak bacağa 0 V (GND) bağlantı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ortak anot yedi segment displaylerin ortak bacağına artı (+5 V) gerilim bağlanır ve aktif-düşük çıkışlı 7447 BCD-to-7 segment kod çevirici entegresi ile sürülür."
+    },
+    {
+      "question": "Girişine uygulanan 'n' adet ikili sinyale karşılık en fazla 2^n adet çıkış hattından yalnızca birini aktif duruma getiren tümleşik sayısal devre aşağıdakilerden hangisidir?",
+      "options": [
+        "Kodlayıcı (Encoder)",
+        "Kod çözücü (Decoder)",
+        "Çoklayıcı (Multiplexer)",
+        "Karşılaştırıcı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kod çözücü (decoder), girişindeki n bitlik ikili veriyi çözerek 2^n çıkış hattından yalnızca karşılık gelen bir tanesini aktif hâle getirir."
+    },
+    {
+      "question": "Dörtten bire (4x1) çoklayıcı devresinde veri seçici hatlara S0 = 0 ve S1 = 1 uygulandığında Q çıkışına hangi veri girişi aktarılır?",
+      "options": [
+        "D0",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "correctIndex": 2,
+      "explanation": "S1 en yüksek ağırlıklı (2^1) ve S0 en düşük ağırlıklı (2^0) seçici bittir. S1S0 = (10)2 = 2 olduğundan D2 veri girişi Q çıkışına aktarılır."
+    },
+    {
+      "question": "Tek bir iletişim hattı üzerinden zaman paylaşımlı olarak taşınan veriyi, seçici hatların kontrolüyle birden fazla çıkış hattından istenilene dağıtan devre aşağıdakilerden hangisidir?",
+      "options": [
+        "BCD Kodlayıcı",
+        "Yedi Segment Kod Çevirici",
+        "Çoklayıcı (Multiplexer)",
+        "Azaltıcı (Demultiplexer)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Azaltıcı (Demultiplexer - DEMUX), tek veri girişinden aldığı bilgiyi seçici kontrol hatlarına göre 2^n adet çıkıştan seçilene yönlendiren veri dağıtıcı devredir."
+    },
+    {
+      "question": "Birden sekize (1:8) azaltıcı devresinde seçici uçlara S2 = 1, S1 = 1 ve S0 = 1 uygulandığında veri girişi hangi çıkış hattına yönlendirilir?",
+      "options": [
+        "Q3",
+        "Q5",
+        "Q6",
+        "Q7"
+      ],
+      "correctIndex": 3,
+      "explanation": "S2S1S0 = (111)2 ikili sayısının onlu karşılığı 7 olduğu için veri girişi Q7 çıkış hattına yönlendirilir."
+    }
+  ]
+}

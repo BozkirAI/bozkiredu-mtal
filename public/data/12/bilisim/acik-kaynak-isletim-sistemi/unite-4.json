@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-akis-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Açık Kaynak İşletim Sistemi",
+  "unitNumber": 4,
+  "title": "Açık Kaynak Kodlu İşletim Sisteminde Temel Komut Satırı İşlemleri",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Uçbirim Yapısı, Komut Kuralları ve Yardım Komutları",
+      "coreIdea": "Açık kaynak sistemlerde kabuk programla metin tabanlı işlem yapılan pencereye terminal, konsol veya uçbirim denir. Komut istemi genellikle 'kullanici@makine:~$' biçiminde görünür; burada '$' normal kullanıcıyı, '#' ise root yetkisini temsil eder. Linux komut satırı büyük-küçük harfe duyarlıdır (case-sensitive) ve genel sözdizimi 'komut [seçenekler] [argümanlar]' şeklindedir. Bir komutun kullanımını öğrenmek için dört temel yardım aracı vardır: yerleşik kabuk komutları için 'help', ayrıntılı kılavuz sayfaları için 'man', tek satırlık özet için 'whatis' ve kılavuz açıklamalarında anahtar kelime aramak için 'apropos' (veya 'man -k').",
+      "bulletPoints": [
+        "Dosya ve dizin adlarında büyük/küçük harf ayrımı vardır; 'Deneme.txt' ile 'deneme.txt' iki farklı dosyadır.",
+        "man ekranından çıkmak için 'q' tuşuna basılır; 'whatis ls' yalnızca komutun tek satırlık tanımını verir.",
+        "history daha önce girilen komutları numaralı listeler; 'history -d <satir>' listeden istenen komutu siler.",
+        "Komutların yanında her zaman seçenek ya da argüman bulunması zorunlu değildir (örneğin pwd, date, clear)."
+      ],
+      "examTip": "Yazılıda '$ ve #' simgelerinin farkı ile yardım komutlarının (help, man, whatis, apropos) görev ayrımı mutlaka sorulur.",
+      "commonMistake": "Komutları veya dosya adlarını yazarken büyük/küçük harf duyarlılığını göz ardı edip 'Dosya bulunamadı' hatası almak.",
+      "codeExample": "# Yardım ve bilgi alma komutları\nhelp cd             # Kabuk içi cd komutu hakkında kısa yardım\nman ls              # ls komutu için ayrıntılı kılavuz sayfası\nwhatis uname        # Tek satırlık özet bilgi\napropos copy        # Açıklamasında 'copy' geçen komutları listeler\nhistory -d 4        # Geçmişteki 4 numaralı satırı siler"
+    },
+    {
+      "heading": "Sistem Bilgisi, Donanım, Disk, Bellek ve Süreç İzleme Komutları",
+      "coreIdea": "Sistem yöneticileri ve teknik elemanlar bilgisayarın donanım, çekirdek, dağıtım, disk ve bellek durumunu uçbirimden tek komutla denetleyebilir. 'uname -a' çekirdek ve mimari bilgisini, 'hostname' ağ üzerindeki konak adını, 'lsb_release -a' dağıtım sürümünü, 'dmidecode' ise root yetkisiyle anakart/RAM/BIOS donanım ayrıntılarını gösterir. Zaman tarafında 'date', 'cal', 'uptime' (açık kalma süresi) ve 'time' (komut çalışma süresi) kullanılır. Dosya ve program konumlarını 'which', 'whereis', 'locate'; disk ve bellek kullanımını ise 'fdisk -l', 'df -h', 'du -sh', 'free -h', 'stat' ve anlık sistem performansını 'vmstat' ile 'top' izler.",
+      "bulletPoints": [
+        "df dosya sistemlerinin genel boş/dolu alanını, du ise belirli bir dosya veya klasörün diskte kapladığı alanı gösterir.",
+        "free bellek (RAM) ve swap kullanımını verir; -h veya -g seçeneğiyle okunabilir GB/MB formatına döner.",
+        "vmstat 5 8 komutu 5 saniye aralıklarla 8 kez anlık işlemci/bellek/G-Ç istatistiği basar.",
+        "top komutu çalışan süreçleri canlı gösterir; '|' borusuyla 'top | grep systemd' gibi filtreleme yapılabilir."
+      ],
+      "examTip": "Sınavda 'df ile du farkı' (bölüm alanı vs dizin/dosya boyutu) ve 'uname, hostname, lsb_release, dmidecode, uptime, cal' komutlarının görev eşleştirmeleri sıkça çıkar.",
+      "commonMistake": "Bir klasörün boyutunu öğrenmek için du yerine df kullanmak veya root izni olmadan fdisk -l / dmidecode çıktısı almaya çalışmak.",
+      "codeExample": "# Sistem, donanım ve kaynak izleme komutları\nuname -a            # Çekirdek adı, sürümü ve sistem mimarisi\nlsb_release -a      # Dağıtım (Pardus vb.) sürüm bilgileri\ndu -sh Resimler/    # Resimler klasörünün toplam boyutu\ndf -h               # Tüm disk bölümlerinin doluluk durumu\nfree -h             # RAM ve takas alanı kullanımı\ncal 6 1995          # 1995 yılı Haziran ayı takvimi"
+    },
+    {
+      "heading": "Dosya ve Dizin Yönetimi: Gezinme, Oluşturma, Kopyalama ve Silme",
+      "coreIdea": "Uçbirimde dosya ağacı içinde hareket etmek ve düzenleme yapmak için temel dizin komutları kullanılır: 'pwd' bulunulan tam yolu yazdırır; 'cd /' kök dizine, 'cd ~' ev dizinine, 'cd ..' bir üst dizine geçer. 'ls' dizin içeriğini listeler (-l ayrıntılı, -a gizli dosyalar dahil), 'tree' ise içeriği ağaç görünümünde gösterir. Yeni klasör 'mkdir' (-p ile iç içe), boş dosya ve zaman damgası güncelleme 'touch', kopyalama 'cp' (dizin için -r), taşıma ve yeniden adlandırma 'mv', silme ise 'rm' (dizin için -r), boş dizin silme 'rmdir' ve geri döndürülemez güvenli silme 'shred' ile gerçekleştirilir.",
+      "bulletPoints": [
+        "İçinde boşluk bulunan dosya veya klasör adları tırnak içinde (örneğin mkdir \"Ders Notları\") yazılmalıdır.",
+        "'*' joker karakteri birden fazla dosyayı tek hamlede seçmeyi sağlar (örneğin cp D* Belgeler/).",
+        "rmdir yalnızca içi tamamen boş dizinleri silebilir; dolu dizinleri silmek için 'rm -r' (onay için -ri) gerekir.",
+        "mv komutu aynı dizin içinde kullanıldığında dosyayı yeniden adlandırır, farklı dizin verildiğinde taşır."
+      ],
+      "examTip": "Yazılılarda 'pwd', 'cd ..', 'ls -la', 'mkdir -p', 'rmdir vs rm -r', 'cp vs mv' ve 'shred' komutlarının farkları çok sık test edilir.",
+      "commonMistake": "İçi dolu bir klasörü 'rmdir' ile silmeye çalışmak veya 'rm -rf' kullanırken hedef yolu kontrol etmeden kritik dosyaları silmek.",
+      "codeExample": "# Temel dosya ve dizin komutları\npwd                                  # Bulunulan dizini gösterir\ncd ~/Belgeler                        # Ev dizinindeki Belgeler'e gider\nmkdir -p Biyoloji/Test1              # İç içe dizin oluşturur\ntouch notlar.txt                     # Boş dosya oluşturur / tarih günceller\ncp D* Belgeler/                      # D ile başlayan dosyaları kopyalar\nmv eski.txt yeni.txt                 # Dosyayı yeniden adlandırır\nrm -ri EskiKlasor                    # Onay sorarak dizini ve içini siler"
+    },
+    {
+      "heading": "Metin İşleme, Filtreleme ve Borulama (|)",
+      "coreIdea": "Linux komut satırının en güçlü yönü metin dosyalarını editör açmadan işleyebilmek ve '|' (pipe/boru) operatörüyle bir komutun çıktısını başka bir komuta girdi olarak aktarabilmektir. Dosya içeriğini görüntülemede 'cat' baştan sona, 'tac' satırları tersten, 'rev' her satırdaki karakterleri tersten yazar; uzun dosyalar 'more' veya geri kaydırma destekli 'less' ile sayfalanır. 'head' baştan, 'tail' sondan satır keser (-n ile sayı belirtilir). Ayrıca 'nl' satır numaralar, 'sort' sıralar (-r ters), 'wc' satır/kelime/bayt sayar, 'cut' sütun keser, 'grep' kelime arar, 'find' dosya arar, 'diff'/'cmp' karşılaştırır, 'tr' karakter siler/değiştirir ve 'tee' çıktıyı hem ekrana hem dosyaya yazar.",
+      "bulletPoints": [
+        "echo \"metin\" > dosya.txt içeriğin üzerine yazar; '>>' ise mevcut içeriğin sonuna ekleme yapar.",
+        "paste komutu iki dosyadaki karşılıklı satırları yan yana sütunlar halinde birleştirir.",
+        "find ~ -type f -size +15k komutu ev dizininde boyutu 15 KB'tan büyük normal dosyaları bulur; xargs ile toplu işlem yapılabilir.",
+        "echo \"Hoş Geldiniz\" | tr -d \"diniz\" örneğinde olduğu gibi tr -d belirtilen karakterleri metinden temizler."
+      ],
+      "examTip": "'>' (üzerine yaz) ile '>>' (sonuna ekle) yönlendirmesi, 'head/tail', 'cat/tac/rev', 'grep', 'wc' ve 'find' komutlarının kullanımı yazılıların pratik kodlama sorularıdır.",
+      "commonMistake": "Dosyaya yeni satır eklemek isterken '>>' yerine tek '>' kullanıp dosyanın önceki tüm içeriğini kaybetmek.",
+      "codeExample": "# Metin işleme ve borulama örnekleri\necho \"Birinci satır\" > gunler.txt\necho \"İkinci satır\" >> gunler.txt\nnl gunler.txt                        # Satırları numaralandırarak yazdırır\nsort -r gunler.txt                   # Ters alfabetik sıralar\ntail -n 4 aylar.txt                  # Son 4 satırı gösterir\ngrep -i \"linux\" notlar.txt           # Büyük/küçük harf duyarsız arar\nwc -l notlar.txt                     # Satır sayısını verir"
+    },
+    {
+      "heading": "Arşivleme, Sıkıştırma ve Dosya Yetkilendirme (chmod, chown, chattr)",
+      "coreIdea": "Büyük boyutlu dosyaları saklamak veya aktarmak için arşivleme ve sıkıştırma araçları kullanılır. 'tar' komutu birden çok dosyayı tek arşivde toplar (-c oluştur, -x çıkar, -v ayrıntı, -f dosya adı; -z ile gzip, -j ile bzip2 sıkıştırması ekler). Sıkıştırmada 'gzip/gunzip', 'bzip2/bunzip2', 'zip/unzip' ve 'rar/unrar' kullanılır; sıkıştırılmış metinleri açmadan okumak/aramak için 'zcat/zgrep' ve 'bzcat/bzgrep' vardır. Güvenlik tarafında 'ls -l' çıktısındaki izinler sahip (u), grup (g) ve diğerleri (o) için okuma (r=4), yazma (w=2) ve çalıştırma (x=1) olarak tanımlanır. 'chmod' izinleri değiştirir, 'chown/chgrp' dosya sahibini ve grubunu değiştirir, 'chattr +i' ise dosyayı root dahil silinmeye/değiştirilmeye karşı kilitler (lsattr ile görülür).",
+      "bulletPoints": [
+        "Sayısal chmod hesabında r=4, w=2, x=1 toplanır: örneğin 'chmod 755 betik.sh' (sahip rwx=7, grup rx=5, diğer rx=5).",
+        "Sembolik chmod kullanımında 'chmod a+x dosya' herkese çalıştırma izni verir, 'chmod o-w dosya' diğerlerinden yazma iznini alır.",
+        "Varsayılan dosya ve dizin izinlerini belirleyen umask değeri genellikle 0022'dir (dosyalar -rw-r--r--, dizinler drwxr-xr-x oluşur).",
+        "chattr +i ile kilitlenen (immutable) bir dosya kilidi '-i' ile kaldırılmadan root tarafından bile değiştirilemez veya silinemez."
+      ],
+      "examTip": "Sınavda r=4, w=2, x=1 sayısal yetki hesaplaması (örn. 754 veya -rwxr-xr-- dönüşümü), 'tar -czvf / -xzvf' parametreleri ve 'chown' vs 'chmod' farkı kesinlikle sorulur.",
+      "commonMistake": "Dosyayı korumak için yalnızca chmod 444 verip root'un hâlâ yazabileceğini unutmak veya chown komutunda 'kullanici:grup' yerine yanlış sıra yazmak.",
+      "textDiagram": "ERİŞİM YETKİLERİ (ls -l) VE SAYISAL KARŞILIKLARI\n  - rwx r-x r--   (Dosya tipi '-' veya Dizin 'd')\n  |  |   |   |\n  |  |   |   +--> Diğerleri (o): r=4, w=0, x=0 -> 4\n  |  |   +------> Grup (g)     : r=4, w=0, x=1 -> 5\n  |  +----------> Sahip (u)    : r=4, w=2, x=1 -> 7   ==> chmod 754 dosya\n\nARŞİV VE YETKİ KOMUT ÖZETİ\n  tar -czvf arsiv.tar.gz klasor/   | gzip / bzip2 / zip / rar\n  chmod u+x,o-w betik.sh           | chown ali:bilisim dosya.txt\n  sudo chattr +i gizli.txt         | lsattr gizli.txt"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Uçbirimde 'ls' komutu hakkında tek satırlık kısa bir açıklama görmek ve daha sonra geçmişte çalıştırılan komutlar arasından 5. satırdaki komutu silmek için sırasıyla hangi komutlar kullanılır?",
+      "options": [
+        "help ls ve history -c",
+        "whatis ls ve history -d 5",
+        "apropos ls ve rm history 5",
+        "man -a ls ve clear 5"
+      ],
+      "correctIndex": 1,
+      "explanation": "whatis komutu belirtilen komutun tek satırlık özet açıklamasını gösterir; history -d <numara> ise komut geçmişinden belirtilen satırı siler."
+    },
+    {
+      "question": "Bir metin dosyasına önceki içeriğini kaybetmeden (silmeden) yeni bir satır metin eklemek isteyen öğrenci hangi yönlendirme operatörünü kullanmalıdır?",
+      "options": [
+        "echo \"Yeni satır\" > notlar.txt",
+        "echo \"Yeni satır\" >> notlar.txt",
+        "echo \"Yeni satır\" | notlar.txt",
+        "echo \"Yeni satır\" < notlar.txt"
+      ],
+      "correctIndex": 1,
+      "explanation": "'>' işareti dosyanın mevcut içeriğini sıfırlayıp üzerine yazar; '>>' işareti ise mevcut içeriği koruyarak yeni metni dosyanın sonuna ekler."
+    },
+    {
+      "question": "Kullanıcının ev dizini (~) içinde türü yalnızca normal dosya olan ve boyutu 15 kilobayttan büyük dosyaları bulmak için yazılacak 'find' komutu aşağıdakilerden hangisidir?",
+      "options": [
+        "find ~ -type f -size +15k",
+        "find ~ -type d -size -15k",
+        "grep ~ -file +15k",
+        "locate ~ -size 15k"
+      ],
+      "correctIndex": 0,
+      "explanation": "find komutunda '~' ev dizinini, '-type f' normal dosyaları, '-size +15k' ise 15 KB'tan büyük boyutlu dosyaları filtreler."
+    },
+    {
+      "question": "'rapor.txt' dosyasına sahibinin okuma, yazma ve çalıştırma; grubunun okuma ve çalıştırma; diğer kullanıcıların ise yalnızca okuma yetkisine sahip olması (-rwxr-xr--) için kullanılacak sayısal chmod komutu hangisidir?",
+      "options": [
+        "chmod 754 rapor.txt",
+        "chmod 644 rapor.txt",
+        "chmod 764 rapor.txt",
+        "chmod 541 rapor.txt"
+      ],
+      "correctIndex": 0,
+      "explanation": "r=4, w=2, x=1 değerleri toplanır: sahip (rwx = 4+2+1 = 7), grup (r-x = 4+0+1 = 5), diğerleri (r-- = 4+0+0 = 4) => chmod 754 rapor.txt."
+    },
+    {
+      "question": "Önemli bir yapılandırma dosyasının yanlışlıkla düzenlenmesini veya silinmesini engellemek amacıyla kilitleme (immutable) yapmak ve bu kilidin durumunu kontrol etmek için sırasıyla hangi iki komut kullanılır?",
+      "options": [
+        "chmod +x ve ls -l",
+        "sudo chattr +i ve lsattr",
+        "sudo chown ve id",
+        "gzip ve zcat"
+      ],
+      "correctIndex": 1,
+      "explanation": "chattr +i komutu dosyayı değişiklik ve silme işlemlerine karşı kilitler; lsattr komutu ise dosya üzerindeki bu özel öznitelikleri görüntüler."
+    }
+  ]
+}

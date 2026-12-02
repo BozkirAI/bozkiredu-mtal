@@ -1,0 +1,185 @@
+{
+  "id": "12-bilisim-bz-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 4,
+  "title": "Blok Zincir 1.0 Mimarisi",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Eşten-Eşe Elektronik Nakit Ödeme Protokolü ve 6 Aşamalı İşleyişi",
+      "coreIdea": "Protokol, verilerin ağdaki bilgisayarlar arasında hangi kurallara göre gönderilip paylaşılacağını tanımlayan kurallar bütünüdür. Eşten-eşe Elektronik Nakit Ödeme Sistemi protokolü, dijital değerlerin merkezî bir aracı olmadan güvenle takas edilmesini sağlarken aynı paranın ikinci kez kullanılmasını (çift harcama) tıpkı bir günde yalnızca bir kez okutulabilen okul yemekhane kartı mantığıyla engeller. Ağdaki iletişim altı aşamada yürür: yeni işlemler tüm düğümlere yayınlanır (Broadcast), düğümler işlemleri blokta toplar, her düğüm zorlu İş Kanıtı (PoW) problemini çözmeye çalışır, çözümü bulan düğüm PoW'u ağa yayınlar, diğer düğümler geçerlilik ve harcanmamışlık kontrolüyle bloğu kabul eder ve son adımda yeni bloğun özetini kullanarak bir sonraki bloğu kazmaya geçer.",
+      "bulletPoints": [
+        "1-2. Adım (Broadcast ve Bloklama): Yeni işlemler ağa duyurulur ve düğümler tarafından yeni bir blokta toplanır.",
+        "3-4. Adım (PoW ve Yayın): En yüksek elektrik ve CPU tüketimi PoW bulma aşamasında gerçekleşir; çözüm bulununca tüm düğümlere yayınlanır.",
+        "5-6. Adım (Kabul ve Zincirleme): Düğümler işlemlerin geçerliliğini doğruladıktan sonra önceki hash üzerinden yeni bloğu zincire ekler.",
+        "Çift Harcama Koruması: Harcanan bir değer deftere işlendiği için aynı tutarla ikinci işlem ağ tarafından reddedilir."
+      ],
+      "examTip": "Yazılı sınavda Tablo 4.1'deki 6 protokol adımını sırasıyla bilmek ve elektrik tüketiminin en yüksek olduğu aşamanın 3. adım olan 'İş Kanıtı (PoW)' aşaması olduğunu işaretlemek çok önemlidir.",
+      "commonMistake": "Ağdaki en yüksek elektrik tüketiminin yeni işlemlerin tüm düğümlere yayınlandığı (Broadcast) aşamada yaşandığını sanmak.",
+      "textDiagram": "6 AŞAMALI PROTOKOL AKIŞI:\n[1. Broadcast] --> [2. İşlem Bloku] --> [3. PoW (Yüksek CPU/Elektrik)]\n                                                    |\n[6. Zincire Ekleme] <-- [5. Blok Kabulü] <-- [4. Broadcast PoW]"
+    },
+    {
+      "heading": "Ödüllendirme Politikası ve Yarılama (Halving) Süreci",
+      "coreIdea": "Merkezî olmayan bir blok zincir ağının ayakta kalması için madencilerin işlemleri doğrulamaya ve yeni blok üretmeye teşvik edilmesi gerekir. Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde her dört yılda bir veya her 210.000 blok üretildiğinde blok başına verilen ödül miktarı yarıya indirilir; bu işleme 'yarılama' (halving) denir. Toplam para arzı 21 milyon adede ulaştığında yeni blok ödülü tamamen sona erer ve madenciler yalnızca kullanıcıların ödediği işlem ücretlerinden gelir elde etmeye devam eder. Bu politika hem üçüncü taraf komisyonlarını düşürerek maliyet verimliliği sağlar hem de sistemi sabote eden bir madencinin kendi ödülünün değerini yok edeceği için dürüst davranmayı ekonomik olarak zorunlu kılar.",
+      "bulletPoints": [
+        "Yarılama periyodu her 4 yılda bir ya da 210 bin blokta bir gerçekleşerek blok ödülünü %50 azaltır.",
+        "Toplam 21 milyonluk arz sınırına erişildiğinde yeni para basımı (blok ödülü) biter, yerini işlem ücretleri alır.",
+        "Maliyet Verimliliği: Aracı kurum komisyonları olmadan ağ içi teşviklerle sürdürülebilir ekonomi kurulur.",
+        "Dürüstlük Teşviki: Ağı ele geçirmeye çalışan kötü niyetli düğüm güveni sarsarak kendi varlığının değerini düşürür."
+      ],
+      "examTip": "Testlerde yarılama süresinin '4 yıl veya 210 bin blok' ve maksimum arz sınırının '21 milyon' olduğunu ezbere bil; 24 milyon veya 120 bin blok gibi çeldiricilere kanma.",
+      "commonMistake": "21 milyon adetlik arz tamamlandığında madenciliğin ve işlem onaylarının tamamen duracağını sanmak; oysa madenciler işlem ücretleriyle çalışmaya devam eder.",
+      "textDiagram": "YARILAMA (HALVING) VE ÖDÜL GEÇİŞİ:\n[Başlangıç Blok Ödülü] --(Her 210.000 Blok / 4 Yıl)--> [Ödül Yarılanır (%50)]\n                                                               |\n         [21 Milyon Arz Dolduğunda] ---> [Blok Ödülü = 0 | Sadece İşlem Ücretleri]"
+    },
+    {
+      "heading": "Oyun Teorisi, Mahkûm Problemi ve Nash Dengesi",
+      "coreIdea": "Oyun teorisi, bir oyuncunun elde edeceği sonucun yalnızca kendi kararına değil diğer oyuncuların hamlelerine de bağlı olduğu stratejik etkileşimleri inceleyen disiplindir. Klasik örneklerden 'Mahkûm Problemi'nde ayrı odalarda sorgulanan A ve B şüphelileri birbirleriyle iletişim kuramaz; ikisi de susarsa delil yetersizliğinden birer yıl, ikisi de birbirini suçlarsa beşer yıl, yalnızca biri itiraf ederse itiraf eden serbest kalıp diğeri 10 yıl ceza alır. 'Ortadaki Para' senaryosunda ise içinde 50 TL ve 200 TL bulunan iki kutudan aynı kutuyu seçen oyuncular 0 TL alırken farklı kutuları seçenler toplam 250 TL kazanır. Karşı tarafın seçimleri veri iken oyuncunun tek taraflı strateji değiştirerek daha yüksek kazanç elde edemediği bu kararlı duruma 'Nash Dengesi' adı verilir.",
+      "bulletPoints": [
+        "Oyun teorisi satranç gibi ardışık ve karşılıklı bağımlı karar süreçlerinin sonuçlarını analiz eder.",
+        "Mahkûm Probleminde en iyi ortak sonuç susmaktır (1'er yıl), ancak iletişim eksikliği ve güvensizlik bireysel itirafa iter.",
+        "Ortadaki Para oyununda oyuncuların çıkarı aynı kutuda çakışmamaya (koordinasyona) bağlıdır.",
+        "Nash Dengesi: Hiçbir oyuncunun tek başına hamlesini değiştirerek kazancını artıramadığı denge noktasıdır."
+      ],
+      "examTip": "Yazılı sınavda Mahkûm Problemindeki ceza sürelerini (1 yıl, 5 yıl, 10 yıl) ve Nash Dengesinin tanımını örnek üzerinden açıklayabilmen gerekir.",
+      "commonMistake": "Nash Dengesinin daima tüm tarafların maksimum toplam kazancı elde ettiği mükemmel iş birliği durumu olduğunu sanmak.",
+      "textDiagram": "MAHKÛM PROBLEMİ KARAR MATRİSİ (A / B):\n+-------------------+---------------------+---------------------+\n|                   | B: Susar            | B: İtiraf Eder      |\n+-------------------+---------------------+---------------------+\n| A: Susar          | A: 1 Yıl | B: 1 Yıl | A: 10 Yıl | B: 0    |\n| A: İtiraf Eder    | A: 0     | B: 10 Yıl| A: 5 Yıl  | B: 5 Yıl|\n+-------------------+---------------------+---------------------+"
+    },
+    {
+      "heading": "Blok Zincirde Oyun Teorisi İlişkisi ve Bileşenleri",
+      "coreIdea": "Birbirini tanımayan, dünyanın farklı noktalarına dağılmış ve iletişim kurmayan düğümlerin merkezî bir denetçi olmadan dürüst çalışabilmesi oyun teorisiyle mümkün hâle gelir. Eşten-eşe Elektronik Nakit Ödeme Sistemi, kriptografi ve İş Kanıtı algoritmasını ödül-ceza teşvikleriyle birleştirerek kullanıcı ve madencilerin çıkarlarını Nash dengesinde buluşturur. Bir oyun teorisi modelinin eksiksiz işlemesi için altı temel bileşen gerekir: sonuç üreten sistem olan 'Oyun', karar veren 'Oyuncu', oyunun sürmesi için mevcut veriyi kapsayan 'Bilgi Kümesi', oyuncunun seçeceği eylem planı olan 'Strateji', ulaşılan sonuçtan hak edilen 'Ödeme' ve tüm kararların oturduğu son durum olan 'Denge'.",
+      "bulletPoints": [
+        "Oyun ve Oyuncu: Karşılıklı etkileşime giren sistemi ve sistem içinde karar alan kullanıcı/madencileri tanımlar.",
+        "Bilgi Kümesi ve Strateji: Oyuncuların karar anında bildiği verileri ve bu verilere göre izledikleri davranış planını gösterir.",
+        "Ödeme ve Denge: Doğru davranışa verilen blok/işlem ödülü ile sistemin ulaştığı kararlı sonuç durumudur.",
+        "Dürüst madencilik kârlı, hile girişimi ise yüksek maliyetli ve kazançsız kılınarak ağ güvenliği korunur."
+      ],
+      "examTip": "Testlerde 'Aşağıdakilerden hangisi oyun teorisinin bileşenlerinden biri değildir?' sorusunda 6 bileşeni (Oyun, Bilgi Kümesi, Oyuncu, Strateji, Ödeme, Denge) hatırla; 'Oyun Şeması' gibi şıklar yanlıştır.",
+      "commonMistake": "Blok zincir ağlarının yalnızca şifreleme algoritmalarıyla korunduğunu düşünüp madencileri dürüst tutan ekonomik oyun teorisi boyutunu unutmak.",
+      "textDiagram": "OYUN TEORİSİNİN 6 BİLEŞENİ:\n[Oyun] + [Bilgi Kümesi] + [Oyuncu] + [Strateji] + [Ödeme] ---> [Denge (Nash)]"
+    },
+    {
+      "heading": "Madencilik Aktörleri ve Dinamik Zorluk Seviyeleri",
+      "coreIdea": "Blok zincir 1.0 mimarisinde ağdaki temel aktörler ikiye ayrılır: genel ve özel anahtar ikilisiyle para gönderip alan 'kullanıcılar' ile işlemleri doğrulayıp yeni blokları zincire ekleyen 'madenciler'. Ağa katılan madenci sayısı ve toplam hesaplama gücü arttıkça aynı ödül için rekabet büyür ve blok üretme süresi kısalma eğilimine girer. Sistem, bir bloğun önerilip onaylanma süresini ortalama 10 dakika düzeyinde sabit tutabilmek için otomatik bir zorluk ayarlama algoritması çalıştırır. Her 2.016 blok üretildikten sonra (yaklaşık iki haftalık zorluk dönemi) geçen süre denetlenir; eğer bloklar 10 dakikadan daha kısa sürede çıkarılmışsa ağda çok fazla madenci olduğu kabul edilerek madencilik zorluğu otomatik artırılır.",
+      "bulletPoints": [
+        "Kullanıcılar transfer başlatır; madenciler ise kimlik/imza doğrulaması yapıp blokları zincirin sonuna ekler.",
+        "Hedef blok üretim süresi ortalama 10 dakika olarak tasarlanmıştır.",
+        "Zorluk seviyesi her 2.016 blokta bir (yaklaşık 2 haftada bir) otomatik olarak yeniden hesaplanır.",
+        "Bloklar 10 dakikadan hızlı bulunuyorsa zorluk derecesi yükseltilerek üretim dengesi korunur."
+      ],
+      "examTip": "Yazılı sınavlarda zorluk ayarlama periyodu olan '2.016 blok / yaklaşık 2 hafta' ve hedef süre olan '10 dakika' değerlerini mutlaka doğru eşleştir.",
+      "commonMistake": "Madencilik zorluğunun her tekil blok eklendikten hemen sonra ya da yönetici tarafından elle değiştirildiğini düşünmek.",
+      "textDiagram": "[2.016 Blok Çıkarımı (~2 Hafta)] ---> [Ortalama Blok Süresi Kontrolü]\n                                                  |\n                 +--------------------------------+--------------------------------+\n                 v                                                                 v\n    (Süre < 10 Dakika ise)                                            (Süre > 10 Dakika ise)\n  [Zorluk Seviyesi ARTIRILIR]                                       [Zorluk Seviyesi AZALTILIR]"
+    },
+    {
+      "heading": "Ağ Saldırıları, %51 Saldırısı ve Çift Harcama",
+      "coreIdea": "Bir madencinin ağ kurallarını çiğneyerek yapabileceği başlıca hileler geçersiz işlemleri onaylamak, İş Kanıtı doğrulamasını beklemeden blok eklemek ve geçersiz bloklar üzerinde kazıma devam etmektir. Kötü niyetli bir kişi veya grubun ağı manipüle edebilmesi için toplam hash hesaplama gücünün yarısından fazlasını (%51) ele geçirmesi gerekir. Bu senaryoda saldırgan, gerçek ana zincirdeki bir bloktan (örneğin Blok 100) ayrılarak gizlice sahte bir alternatif zincir (sahte Blok 101, 102) üretir; ana zincirde harcadığı parayı sahte zincirde harcanmamış göstererek aynı parayı iki kez kullanmaya ('çift harcama') çalışır. Ancak böyle bir saldırı kripto paraya olan güveni anında çökerteceği için saldırganın harcadığı dev elektrik ve donanım maliyeti değersiz hâle gelir; bu ekonomik caydırıcılık da sistemi Nash dengesinde tutar.",
+      "bulletPoints": [
+        "Çift Harcama (Double Spending): Aynı kripto parayı ana zincir ve alternatif sahte zincir üzerinden iki kez harcama girişimidir.",
+        "%51 Saldırısı: Saldırganın ağdaki toplam hash gücünün yarısından fazlasını kontrol etmesini gerektirir.",
+        "Ağ kuralları gereği çift harcama içeren veya terk edilmiş çatal blokları dürüst düğümler tarafından reddedilir.",
+        "Ekonomik Caydırıcılık: Saldırı başarılı olsa bile paranın değeri düşeceğinden madenciler dürüst kalmayı seçer."
+      ],
+      "examTip": "Sınavda sahte bir blok dalı çizilerek aynı ID'li paranın iki satıcıya gönderildiği senaryo sorulursa bunun 'Çift Harcama' girişimi olduğunu ve '%51 saldırısı' ile ilişkili olduğunu belirt.",
+      "commonMistake": "%51 saldırısının yalnızca sahte düğüm sayısıyla değil, doğrudan ağdaki toplam hash işlem gücünün %51'inden fazlasına sahip olunmasıyla yapıldığını karıştırmak.",
+      "textDiagram": "ANA ZİNCİR (Dürüst):  [Blok 99] -> [Blok 100] -> [Blok 101 (Gerçek Ödeme)] -> [ONAY]\n                                        \\\nSAHTE ZİNCİR (Hileli):                   +-> [Sahte Blok 101 (Para Harcanmamış)] -> [RET / TERK]"
+    },
+    {
+      "heading": "Sybil Saldırısı Kavramı ve Ağ Üzerindeki Etkileri",
+      "coreIdea": "Sybil saldırısı, kötü niyetli bir saldırganın aynı anda çok sayıda sahte hesap ve düğüm kimliği oluşturarak ağdaki karar mekanizmaları ve veri akışı üzerinde haksız üstünlük kurmaya çalışmasıdır. Bu durum tek bir kişinin onlarca sahte e-posta ya da sosyal medya hesabı açarak bir anketi manipüle etmesine benzer. Saldırgan diğer düğümlerin IP adreslerini toplayıp hedef düğümün etrafını sahte Sybil düğümleriyle sararak dürüst düğümün gerçek ağ ile bağlantısını kesebilir, tüm işlemlerini izleyebilir ve yeni blokların onaylanmasını reddederek ağ performansını düşürebilir. Eğer saldırgan yeterince sahte kimlik ve işlem gücü kontrolü sağlarsa saldırı ağı durduracak boyutta bir %51 saldırısına dönüşebilir.",
+      "bulletPoints": [
+        "Amaç: Çok sayıda sahte düğüm oluşturarak ağ oylamalarını, anketleri ve veri trafiğini ele geçirmektir.",
+        "İzolasyon Etkisi: Hedeflenen dürüst düğüm, sahte Sybil düğümleriyle çevrelenerek ağı görmesi engellenebilir.",
+        "Çift Harcama Aracı: Sybil düğümleri üzerinden sahte onaylar veya işlem engellemeleri yapılarak çift harcama hedeflenir.",
+        "Yeterli çoğunluk elde edilirse yeni blok eklenmesi reddedilerek ağın işleyişi yavaşlatılır veya durdurulur."
+      ],
+      "examTip": "Doğru-Yanlış sorularında 'Sahte düğümler oluşturarak ağı ele geçirme saldırısına %50 saldırısı denir' ifadesinin YANLIŞ olduğunu bil; bu saldırının adı 'Sybil Saldırısı'dır.",
+      "commonMistake": "Sybil saldırısı ile %51 saldırısını birbirine karıştırmak; Sybil çoklu sahte kimlik/düğüm üretmeye dayanır.",
+      "textDiagram": "             [Sybil Düğümü] --- [Sybil Düğümü]\n                 /                    \\\n[Dürüst Ağ] --x-- [Hedef Dürüst Düğüm] --x-- [Sybil Düğümü]\n                 \\                    /\n             [Sybil Düğümü] --- [Sybil Düğümü]\n(Hedef düğüm sahte düğümlerle çevrelenerek trafiği kesilir ve izlenir)"
+    },
+    {
+      "heading": "Sybil Saldırılarına Karşı Alınabilecek Önlemler",
+      "coreIdea": "Merkezî olmayan ağlarda Sybil saldırılarını sıfıra indirmek güç olsa da uygulanacak teknik ve sosyal tedbirlerle saldırı maliyeti artırılarak etkisi büyük ölçüde azaltılabilir. Ders kapsamında dört temel koruma yöntemi öne çıkar: doğrudan (merkezî otorite sorgusu) veya dolaylı (mevcut üyelerin kefaleti) yapılan 'Kimlik Doğrulama'; fiziksel bir zaman-mekân etkinliğiyle gerçek kişinin varlığını kriptografik belirtece bağlayan 'Kişilik Doğrulaması'; Advogato Trust Metric veya SybilGuard gibi bağlantı analizlerine dayalı 'Sosyal Güven Grafikleri'; ve her sahte düğümün yeni blok üretebilmesi için gerçek bilgisayar donanımı ya da ekonomik hisse harcamasını zorunlu kılan İş Kanıtı (PoW) ile Hisse Kanıtı (PoS) gibi 'Uzmanlaşmış Algoritmalar'.",
+      "bulletPoints": [
+        "Kimlik Doğrulama: Doğrudan (telefon/kart gibi merkezi sorgu) ya da dolaylı (onaylı kullanıcı kefaleti) yapılır.",
+        "Kişilik Doğrulaması: Kimlik bilgisini değil gerçek kişinin fiziksel varlığını doğrulayarak sanal kimliğe bağlar.",
+        "Sosyal Güven Grafikleri: Advogato Trust Metric ve SybilGuard gibi araçlarla düğüm ilişkilerini analiz eder.",
+        "Uzmanlaşmış Algoritmalar: PoW donanım maliyeti ve PoS sermaye şartı getirerek sahte kimlik açmayı ekonomik açıdan imkânsız kılar."
+      ],
+      "examTip": "Yazılıda Sybil saldırısına karşı alınan 4 önlem sorulursa: Kimlik Doğrulama (Doğrudan/Dolaylı), Kişilik Doğrulaması, Sosyal Güven Grafikleri (SybilGuard) ve Uzmanlaşmış Algoritmalar (PoW/PoS) başlıklarını yaz.",
+      "commonMistake": "Doğrudan kimlik doğrulama ile kişilik doğrulamasını aynı şey sanmak; kişilik doğrulamasında kişinin kim olduğu değil gerçek tekil bir insan olduğu doğrulanır.",
+      "textDiagram": "SYBİL SALDIRISINA KARŞI 4 KORUMA KALKANI:\n1. Kimlik Doğrulama       -> Doğrudan (Otorite) / Dolaylı (Kefalet)\n2. Kişilik Doğrulaması    -> Fiziksel + Sanal Kimlik Bağlama\n3. Sosyal Güven Grafiği   -> Advogato Trust Metric / SybilGuard\n4. Uzmanlaşmış Algoritma  -> PoW (Donanım Maliyeti) / PoS (Hisse Maliyeti)"
+    },
+    {
+      "heading": "Lightning Ağı ve Katman-2 Ödeme Kanalları",
+      "coreIdea": "Eşten-eşe Elektronik Nakit Ödeme Sistemi'nin her bloğu yaklaşık 10 dakikada onaylaması ve işlem kapasitesinin düşük olması (örneğin kredi kartlarındaki yaklaşık saniyede 5.200 işlem hızına kıyasla çok daha yavaş kalması) günlük küçük ödemelerde ciddi bir darboğaz yaratır. Ayrıca madenciler yüksek ücretli işlemleri öne aldığı için küçük tutarlı ödemelerde işlem ücreti gönderilen paradan bile pahalıya gelebilir. Bu sorunu çözmek için ana zincirin üzerine ek bir katman olarak kurulan 'Lightning Ağı', akıllı sözleşmeler yardımıyla gönderici ve alıcı arasında blok zincir dışında (off-chain) doğrudan ödeme kanalları açar. Kanal açık olduğu sürece taraflar madenci onayı beklemeden gerçek zamanlı, anlık ve neredeyse sıfır ücretle sınırsız transfer gerçekleştirebilir.",
+      "bulletPoints": [
+        "Ana blok zincirin düşük işlem kapasitesi ve 10 dakikalık onay gecikmesi sorununa çözüm üretir.",
+        "Alıcı ve gönderici arasında akıllı sözleşmelerle blok zincir dışı (off-chain) ödeme kanalı oluşturur.",
+        "İşlemler doğrudan iki taraf arasında gerçekleştiği için her transferde madenci onayı gerekmez.",
+        "Küçük tutarlı (mikro) ödemelerde işlem onay ücreti çok düşüktür ve çoğu zaman sıfıra yakındır."
+      ],
+      "examTip": "Sınavda 'Mikro ödemelerde yüksek işlem ücretini ve 10 dakikalık onay beklemesini aşmak için ana zincire eklenen katman hangisidir?' sorusunun yanıtı Lightning Ağıdır.",
+      "commonMistake": "Lightning Ağındaki her bir anlık ödemenin tek tek madenciler tarafından ana blok zincire kazılarak onaylandığını sanmak.",
+      "textDiagram": "KATMAN-2: [Gönderici] <=== (Anlık & Düşük Ücretli Ödeme Kanalı) ===> [Alıcı]\n                \\                                                      /\nKATMAN-1:        +---> [Ana Blok Zincir (Kanal Açılış & Kapanış Kaydı)]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Eşten-eşe Elektronik Nakit Ödeme Sistemi protokol aşamaları incelendiğinde elektrik tüketiminin diğer aşamalara göre en yüksek olduğu adım hangisidir?",
+      "options": [
+        "Yeni işlemlerin yayınlanması (Broadcast)",
+        "İş Kanıtı (PoW) hesaplanması",
+        "Yeni bloğun kabulü",
+        "Zincire yeni blok ekleme"
+      ],
+      "correctIndex": 1,
+      "explanation": "Protokolün altı aşaması içinde yüksek işlemci gücü ve yoğun enerji tüketimi madencilerin İş Kanıtı (PoW) problemini çözmeye çalıştığı üçüncü aşamada gerçekleşir."
+    },
+    {
+      "question": "Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde blok ödüllerinin yarıya düşürüldüğü yarılama (halving) süreci hangi periyotta gerçekleşir?",
+      "options": [
+        "Her 2 yılda veya 120 bin blokta bir",
+        "Her 4 yılda veya 210 bin blokta bir",
+        "Her 6 ayda veya 2.016 blokta bir",
+        "Her 10 yılda veya 21 milyon blokta bir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sistem tasarımı gereği madencilik blok ödülleri, 21 milyonluk toplam arz sınırına ulaşılana kadar her 4 yılda bir veya her 210 bin blokta bir yarıya indirilir."
+    },
+    {
+      "question": "Oyun teorisinin temel bileşenleri arasında aşağıdakilerden hangisi yer almaz?",
+      "options": [
+        "Bilgi Kümesi",
+        "Strateji",
+        "Oyun Şeması",
+        "Ödeme"
+      ],
+      "correctIndex": 2,
+      "explanation": "Oyun teorisinin altı temel bileşeni Oyun, Bilgi Kümesi, Oyuncu, Strateji, Ödeme ve Denge olarak tanımlanır; Oyun Şeması bu bileşenlerden biri değildir."
+    },
+    {
+      "question": "Ağdaki düğümlerin kararlarını etkilemek veya bir hedef düğümün trafiğini izole etmek için çok sayıda sahte hesap ve düğüm oluşturularak yapılan saldırı türü nedir?",
+      "options": [
+        "Sybil saldırısı",
+        "Lightning saldırısı",
+        "Halving saldırısı",
+        "Nash saldırısı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sybil saldırısı, saldırganın birden fazla sahte kimlik ve düğüm oluşturarak ağ yönetimini veya hedef düğümün bağlantısını ele geçirmeye çalıştığı saldırıdır."
+    },
+    {
+      "question": "Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde blok onay sürelerinin 10 dakikalık hedef süreden sapmasını önlemek için zorluk seviyesi kaç blokta bir otomatik güncellenir?",
+      "options": [
+        "Her 500 blokta bir",
+        "Her 2.016 blokta bir",
+        "Her 210.000 blokta bir",
+        "Her 10 blokta bir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yaklaşık iki haftaya denk gelen her 2.016 blok çıkarımının ardından zorluk algoritması devreye girer ve blok süresi 10 dakikanın altındaysa zorluğu artırır."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "12-bilisim-opbp-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Oyun Programlama (Blueprint Kod Tabanlı)",
+  "unitNumber": 4,
+  "title": "Oyun Oluşturma ve Yayımlama",
+  "estimatedMinutes": 65,
+  "summaryCards": [
+    {
+      "heading": "1. AIController Oluşturma ve NPC İlişkilendirme",
+      "coreIdea": "Yapay zekâ tarafından yönetilen NPC'ler, AIController sınıfı üzerinden hedef takip etme ve zamanlayıcı döngüleriyle otonom hareket kazanır.",
+      "bulletPoints": [
+        "NPC (Oyuncu Olmayan Karakter), insan yerine yapay zekâ (AI) tarafından yönlendirilen rakip veya dost karakterdir; kontrolü AIController sınıfıyla sağlanır.",
+        "Content Browser > Blueprint Class > All Classes arama kutusundan AIController türetilerek örneğin BP_AIKontrolcu sınıfı oluşturulur.",
+        "BP_AIKontrolcu Event Graph'ında OyuncuyuTakipEt gibi bir Custom Event tanımlanır ve içine AI MoveTo düğümü eklenir.",
+        "AI MoveTo düğümünde Pawn pinine Get Controlled Pawn, Target Actor pinine Get Player Character (oyuncu), Acceptance Radius pinine ise hedefe yaklaşma sınırı bağlanır.",
+        "Oyuncu hareket ettikçe NPC'nin hedefi güncellemesi için Event BeginPlay'den Set Timer by Function Name çağrılır; Function Name alanına 'OyuncuyuTakipEt' yazılır ve Looping işaretlenir.",
+        "BP_ThirdPersonCharacter çoğaltılarak (Ctrl+D) BP_AIKarakter oluşturulur; Details > Pawn altındaki AI Controller Class özelliğine BP_AIKontrolcu atanır."
+      ],
+      "examTip": "Set Timer by Function Name düğümünde olayın belirli aralıklarla tekrar çalışması için Looping parametresinin işaretli olması gerektiğini ve Function Name yazımının birebir eşleşmesi gerektiğini unutma.",
+      "commonMistake": "AI MoveTo düğümünü sadece Event BeginPlay'e bağlayıp Looping zamanlayıcı kurmadığı için NPC'nin oyuncunun yalnızca ilk konumuna gidip durmasına neden olmak.",
+      "codeExample": "// BP_AIKontrolcu Event Graph:\n[Event BeginPlay]\n  --> [Set Timer by Function Name (Function Name: \"OyuncuyuTakipEt\", Time: 1.0, Looping: True)]\n\n[Custom Event: OyuncuyuTakipEt]\n  --> [AI MoveTo]\n         ├── Pawn             <-- [Get Controlled Pawn]\n         ├── Target Actor     <-- [Get Player Character]\n         └── Acceptance Radius: 50.0\n\n// BP_AIKarakter Details > Pawn:\n//   AI Controller Class = BP_AIKontrolcu"
+    },
+    {
+      "heading": "2. NavMeshBoundsVolume ile Yapay Zekâ Gezinme Sınırı",
+      "coreIdea": "NavMeshBoundsVolume aktörü, AI kontrollü karakterlerin yürüyebileceği ve tırmanabileceği geçerli zemin alanlarını belirleyen gezinme ağı (NavMesh) üretir.",
+      "bulletPoints": [
+        "AIController hareket komutları verse de sahnede gezinme sınırı tanımlanmazsa NPC yol bulamaz; bunun için Place Actors > Volumes altından NavMeshBoundsVolume eklenir.",
+        "NavMeshBoundsVolume kutusu BoxCollision'a benzer, oyun sırasında görünmezdir ve yapay zekânın hareket edeceği zemini fiziksel olarak kesip temas etmelidir.",
+        "Editörde NavMesh'in kapsadığı alanı yeşil renkte görselleştirmek ve kontrol etmek için klavyeden P tuşuna basılır.",
+        "NavMesh hacmi merdivenleri kapsarsa NPC merdivenden çıkabilir; ancak yüksek platformların üstüne yetişmiyorsa yapay zekâ o platformlara tırmanamaz veya orada takip edemez.",
+        "Tüm oyun alanında gezinme isteniyorsa NavMeshBoundsVolume aktörünün ölçeği tüm zemin ve katları içine alacak şekilde büyütülür."
+      ],
+      "examTip": "NavMeshBoundsVolume'un oyun oynanırken görünmediğini, editörde yeşil görünürlük açma kısayolunun 'P' tuşu olduğunu ve hacmin zeminle temas etmesinin şart olduğunu bil.",
+      "commonMistake": "NavMeshBoundsVolume'u zeminin üzerinde havada bırakmak ya da çok küçük tutup NPC'nin neden hiç hareket etmediğini aramak.",
+      "textDiagram": "NavMesh Kontrol Adımları:\n  Place Actors > Volumes > NavMeshBoundsVolume (Zeminle temas etmeli)\n         |\n         v (Editörde [P] tuşuna bas)\n  [Yeşil Alan Görünür] -> Kaplanan zemin ve merdivenlerde AI yürüyebilir\n  [Yeşil Alan Yok]     -> Yüksek platformlar/dış alanlar erişilemez"
+    },
+    {
+      "heading": "3. Performans Metrikleri, Yer İmi ve GPU Visualizer",
+      "coreIdea": "Test ve optimizasyon süreci görsel kalite ile hedef kare hızı (FPS) arasındaki dengeyi konsol komutları ve donanım çözümleyicileriyle ölçerek darboğazı bulur.",
+      "bulletPoints": [
+        "Hedef kare hızları donanıma göre değişir: PC ve konsollarda genellikle 60 FPS, sanal gerçeklik (VR) uygulamalarında ise akıcılık için 90+ FPS hedeflenir; mobil cihazlar daha sıkı bütçeye sahiptir.",
+        "Optimizasyon öncesi aynı kamera açısından kıyaslama yapabilmek için Viewport'ta Ctrl+1 ile kamera yer imi kaydedilir; istenen anda 1 tuşuyla o açıya dönülür.",
+        "Komut satırına yazılan 'Stat FPS' anlık kare hızını ve kare süresini, 'Stat Unit' ise CPU (Game ve Draw iş parçacıkları) ile GPU sürelerini ayrı ayrı göstererek darboğaz kaynağını ayırır.",
+        "Ctrl + Shift + Virgül (,) kısayoluyla açılan GPU Visualizer, o anki karenin grafik dökümünü çıkarır (ör. PostProcessing aşamasının ne kadar ms harcadığını gösterir).",
+        "Geliştiricinin güçlü bilgisayarında sorunsuz çalışan bir sahnenin son kullanıcının orta/düşük donanımında kasmaması için testler hedef donanım profiline göre yapılmalıdır."
+      ],
+      "examTip": "'Stat FPS', 'Stat Unit' (CPU Game/Draw vs GPU) ve 'Ctrl+Shift+Virgül' (GPU Visualizer) araçlarının görevlerini ve PC (60 FPS) / VR (90+ FPS) hedeflerini mutlaka ayırt et.",
+      "commonMistake": "Sadece kendi yüksek performanslı geliştirici bilgisayarındaki FPS'e bakıp optimizasyonu atlamak veya aynı sahne açısını sabitlemeden yapılan değişiklikleri karşılaştırmak.",
+      "textDiagram": "Darboğaz Teşhis Akışı:\n  [Ctrl+1] Kamera Yer İmi Kaydet (Geri dönüş: [1])\n       |\n       v\n  Komut: [Stat FPS] ---> Hedefin altında mı? (PC: 60, VR: 90+)\n       |\n       v\n  Komut: [Stat Unit]\n    ├── Game / Draw yüksekse -> CPU Darboğazı\n    └── GPU yüksekse         -> [Ctrl+Shift+Virgül] GPU Visualizer aç"
+    },
+    {
+      "heading": "4. Bellek Yönetimi ve Texture Streaming Pool",
+      "coreIdea": "Ekran kartı dokuları Texture Streaming Pool alanında tutar; bellek taşmalarını önlemek için Statistics aracıyla ağır dokular bulunup maksimum boyutları düşürülür.",
+      "bulletPoints": [
+        "Yüksek çözünürlüklü dokular VRAM'deki Texture Streaming Pool alanını doldurduğunda Viewport'un sol üstünde taşma uyarısı belirir.",
+        "Geçici çözüm olarak konsoldan 'streaming.poolsize' komutuyla bellek havuzu sınırı artırılabilir; mevcut bellek dağılımını görmek için ise 'stat memory' komutu kullanılır.",
+        "Kalıcı çözüm için Tools > Audit > Statistics penceresi açılıp sol üstten Texture Stats seçilir; Fully Loaded Memory sütunu sıralanarak aşırı yer kaplayan dokular tespit edilir.",
+        "Sorunlu dokuya Name sütunundan gidilip Doku Editörü açılır; Compression > Advanced > Maximum Texture Size değeri küçültülerek VRAM tüketimi azaltılır."
+      ],
+      "examTip": "Yazılılarda üç komut çok karışır: kare hızı için 'stat fps', CPU/GPU süresi için 'stat unit', bellek havuzunu artırmak için 'streaming.poolsize' ve bellek kullanımı için 'stat memory' kullanılır.",
+      "commonMistake": "Texture Streaming Pool uyarısını görmezden gelip gereksiz yere 4K/8K dokuları küçük dekor nesnelerinde kullanmaya devam etmek.",
+      "textDiagram": "[Uyarı: Texture Streaming Pool Over Budget]\n  ├── Geçici Yol : Konsol -> streaming.poolsize <MB>\n  └── Kalıcı Yol : Tools > Audit > Statistics > Texture Stats\n                      -> Ağır dokuyu bul -> Compression > Advanced\n                      -> Maximum Texture Size değerini düşür"
+    },
+    {
+      "heading": "5. Optimizasyon Görünüm Modları ve Proje Ayarları",
+      "coreIdea": "Viewport görünüm modları sahnedeki aşırı ışık çakışmalarını, ağır shader komutlarını ve yoğun poligon çizimlerini renk kodlarıyla görselleştirir.",
+      "bulletPoints": [
+        "Light Complexity: Dinamik ışıkların üst üste binme yoğunluğunu mavi (az), yeşil (orta), kırmızı/beyaz (çok yüksek) renklerle gösterir; gereksiz ışıklar silinmeli veya zayıflama yarıçapları daraltılmalıdır.",
+        "Shader Complexity: GPU'nun her piksel için çalıştırdığı shader talimat sayısını gösterir; açık yeşil ideal, kırmızı/beyaz aşırı karmaşıktır (özellikle üst üste binen saydam cam katmanları maliyeti artırır).",
+        "Quad Overdraw: Aynı piksel üzerinde birden fazla üçgenin çizilme yoğunluğunu gösterir; yüksek poligon maliyetini düşürmek için uzak mesafelerde modeli basitleştiren LOD (Level Of Details) kullanılır.",
+        "Edit > Project Settings > Project > Target Hardware üzerinden hedef platform (Desktop/Mobile) ve kalite profili (Maximum/Scalable) sonradan değiştirilebilir.",
+        "Target Hardware Mobile yapıldığında mobil donanımlarda kararsız olan veya ağır çalışan bazı Post Process efektleri otomatik olarak devre dışı bırakılır."
+      ],
+      "examTip": "Light Complexity (örtüşen dinamik ışıklar), Shader Complexity (piksel başı talimat/saydamlık maliyeti) ve Quad Overdraw (üçgen yoğunluğu + LOD çözümü) modlarını renk skalalarıyla birlikte bil.",
+      "commonMistake": "Aynı odaya çok sayıda büyük yarıçaplı Movable Point Light koyup zayıflama yarıçaplarını çakıştırmak veya yüksek poligonlu modellere LOD tanımlamamak.",
+      "textDiagram": "Optimizasyon Görünüm Modları (Lit Menüsü):\n  ├── Light Complexity  : Mavi (İyi) -> Yeşil -> Kırmızı/Beyaz (Çakışan Işık)\n  ├── Shader Complexity : Yeşil (Hafif) -----> Kırmızı/Beyaz (Ağır Materyal/Cam)\n  └── Quad Overdraw     : Yoğun Üçgen Alanı -> Çözüm: LOD (Detay Seviyeleri)"
+    },
+    {
+      "heading": "6. Paketleme Süreci ve Varsayılan Harita Ayarı",
+      "coreIdea": "Oyunun editör dışında tek başına çalışabilir hâle gelmesi için kaynak kod derlenir, varlıklar hedef platforma uygun Cook edilir ve başlangıç haritası tanımlanır.",
+      "bulletPoints": [
+        "Paketleme, projenin tüm güncel içeriğini son kullanıcının cihazında (Windows .exe, Android .apk vb.) çalışacak biçimde bir araya getirir.",
+        "Süreç sırasıyla özel kodların derlenmesi, tüm .uasset/.umap içeriklerinin hedef platform için dönüştürülmesi (Cook) ve dağıtılabilir paket dosyasının kaydedilmesinden oluşur.",
+        "Paketleme öncesi Edit > Project Settings > Maps & Modes > Default Maps altındaki Game Default Map alanında açılışta yüklenecek ilk harita (genellikle UMG ana menü veya ilk seviye) seçilmelidir.",
+        "Blank şablonla başlanan projede Game Default Map ayarlanmazsa paketlenen oyun açıldığında siyah ekranla karşılaşılır.",
+        "Level Editor araç çubuğundaki Platforms menüsünden hedef işletim sistemi seçilerek paketleme başlatılır."
+      ],
+      "examTip": "Paketlenen oyun açıldığında siyah ekran çıkmasının sebebinin Maps & Modes > Game Default Map alanının boş bırakılması olduğunu ve bunun nereden ayarlandığını bil.",
+      "commonMistake": "Editörde üzerinde çalıştığı seviye açıkken oyunu paketleyip Game Default Map'i ayarlamadığı için dağıtımda boş/siyah ekran görmek.",
+      "textDiagram": "Paketleme Boru Hattı:\n  1. Maps & Modes > Game Default Map Seç (Siyah ekranı önler)\n  2. Kaynak Kod Derleme (Compile)\n  3. İçerik Pişirme (Cook: .uasset / .umap -> Hedef platform formatı)\n  4. Platforms > [Windows / Android] > Package Project -> .exe / .apk"
+    },
+    {
+      "heading": "7. Cook İşlemi ve Build Configuration Seçenekleri",
+      "coreIdea": "Cook aşaması tüm Blueprint, shader ve varlık eksiklerini denetleyip platforma dönüştürürken; Build Configuration paketin hata ayıklama veya son sürüm davranışını belirler.",
+      "bulletPoints": [
+        "Cook işlemi, editöre özgü verileri .uasset ve .umap dosyalarından ayırıp hedef cihazın okuyabileceği formata çevirir; Blueprint derleme, hata denetimi, tüm shader derlemesi ve eksik varlık kontrolünü yapar.",
+        "Cook otomatik olarak paketleme sırasında çalışır ancak Platforms > Windows > Cook Content üzerinden manuel de başlatılabilir; manuel cook projenin dosya boyutunu artırmaz.",
+        "Edit > Project Settings > Project > Packaging veya Platforms alt menüsünden Build Configuration seçilir.",
+        "Development: Varsayılan geliştirme yapılandırmasıdır; minimum hata ayıklama desteği sunar ve yapılan kod değişikliklerinin oyuna yansımasını test etmek için uygundur.",
+        "Shipping: Son kullanıcıya dağıtılacak nihai pakette seçilir; maksimum performans için konsol komutlarını, istatistikleri ve profil oluşturma araçlarını paketten çıkarır.",
+        "DebugGame: C++ kodlarında ayrıntılı hata ayıklama yapmak için kullanılır; yalnızca Blueprint içeren projelerde etkin değildir."
+      ],
+      "examTip": "Shipping (son kullanıcı dağıtımı, konsol/profil araçları yok) ile Development (test ve geliştirme) konfigürasyonlarının farkını ve Cook işleminin 4 kontrol adımını iyi öğren.",
+      "commonMistake": "Son kullanıcıya dağıtılacak oyunu Development modunda paketleyip performans düşüklüğüne ve konsol komutlarının açık kalmasına yol açmak.",
+      "textDiagram": "Build Configuration Karşılaştırması:\n  ├── DebugGame   : C++ hata ayıklama (Saf Blueprint projesinde pasif)\n  ├── Development : Test/geliştirme (Varsayılan, temel debug açık)\n  └── Shipping    : Nihai dağıtım (Konsol komutları & istatistikler kapalı, en hızlı)"
+    },
+    {
+      "heading": "8. Gelişmiş Paketleme Ayarları, Çıktı ve Çalıştırma",
+      "coreIdea": "Packaging Settings altındaki gelişmiş seçenekler paketin tek .pak dosyasında birleşmesini, tam yeniden derlemeyi ve dağıtım klasörüne güvenli çıktıyı yönetir.",
+      "bulletPoints": [
+        "Paketleme sırasında hedef klasör proje klasörünün dışında seçilmelidir (ör. Paketlenmis_Proje); süreç arka planda ilerlerken sağ alt durum panelinden Cancel veya Show Output Log açılabilir.",
+        "Output Log (Window > Output Log), Cook veya paketleme hatayla durduğunda hangi varlık veya düğümün soruna yol açtığını gösterir.",
+        "Full Rebuild: İşaretsizse yalnız değişen kod derlenerek hız kazandırır; Shipping paketlerinde hiçbir şeyin eksik kalmaması için işaretlenmesi önerilir.",
+        "Use Pak File (varsayılan açık): Tüm varlıkları binlerce dağınık dosya yerine tek bir .pak arşivinde toplayarak dağıtımı kolaylaştırır.",
+        "Generate Chunks ve Build Http Chunk Install Data ağ/HTTP üzerinden parça parça indirme verisi üretir; Include Prerequisites Installer gerekli işletim sistemi çalışma zamanı bileşenlerini ekler.",
+        "Çalıştırmak için hedef dizindeki Windows (veya WindowsNoEditor) klasörü içindeki .exe açılır; klasör ve .exe adı değiştirilebilir ancak paketin iç dosya yapısı bozulmamalıdır."
+      ],
+      "examTip": "Use Pak File'ın tüm varlıkları tek .pak dosyasında topladığını, Full Rebuild'in Shipping'de tam derleme sağladığını ve hataların Output Log'dan takip edildiğini hatırla.",
+      "commonMistake": "Paketlenen proje klasöründen sadece .exe dosyasını kopyalayıp yanındaki .pak ve destek klasörlerini almadan başka bilgisayarda çalıştırmaya çalışmak.",
+      "textDiagram": "Packaging Settings & Çıktı Yapısı:\n  ├── Staging Directory : Hedef klasör (Proje klasörü DIŞINDA olmalı)\n  ├── Full Rebuild      : Tüm kodu sıfırdan derle (Shipping için önerilir)\n  ├── Use Pak File      : Varlıkları tek .pak dosyasında birleştir\n  └── Çıktı Klasörü/Windows/\n        ├── Oyunum.exe  (Yeniden adlandırılabilir)\n        └── Content/Paks/*.pak + Gerekli bileşenler (Bütün olarak dağıtılır)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "BP_AIKontrolcu içinde oyuncunun sürekli güncellenen konumunu takip etmesi için Custom Event'in belirli aralıklarla tekrar tetiklenmesini sağlayan Set Timer by Function Name düğümünde hangi parametre mutlaka işaretli olmalıdır?",
+      "options": [
+        "Acceptance Radius",
+        "Looping",
+        "Auto Receive Input",
+        "Full Rebuild"
+      ],
+      "correctIndex": 1,
+      "explanation": "Set Timer by Function Name düğümünde olayın yalnızca bir kez değil belirtilen süre sonunda sürekli tekrar çalışması için Looping parametresi işaretlenmelidir."
+    },
+    {
+      "question": "Level Editor içinde yapay zekâ karakterinin gezinebileceği alanları belirlemek üzere yerleştirilen NavMeshBoundsVolume aktörünün kapsadığı alanı yeşil renkte görebilmek için hangi tuşa basılır?",
+      "options": [
+        "F",
+        "Alt + C",
+        "P",
+        "Shift + 6"
+      ],
+      "correctIndex": 2,
+      "explanation": "Viewport editör modundayken klavyeden P tuşuna basıldığında NavMeshBoundsVolume tarafından hesaplanan yürünebilir NavMesh alanı yeşil renkle görünür hâle gelir."
+    },
+    {
+      "question": "Sahnede Viewport'un sol üst köşesinde Texture Streaming Pool bellek taşması uyarısı görüldüğünde, yüksek boyutlu dokuları tespit edip Maximum Texture Size değerini düşürmek için hangi araç yolu izlenir?",
+      "options": [
+        "Tools > Audit > Statistics > Texture Stats",
+        "Edit > Project Settings > Maps & Modes",
+        "Window > World Settings > Override World Gravity",
+        "Platforms > Windows > Cook Content"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tools > Audit > Statistics > Texture Stats penceresi sahnedeki dokuların bellek kullanımını listeler; buradan ağır dokular bulunup Maximum Texture Size düşürülebilir."
+    },
+    {
+      "question": "Sahnede üst üste binen çok fazla dinamik ışığın (ör. birden çok Point Light) performansı nasıl etkilediğini mavi-yeşil-kırmızı/beyaz gradyanla gösteren optimizasyon görünüm modu hangisidir?",
+      "options": [
+        "Quad Overdraw",
+        "Shader Complexity",
+        "Light Complexity",
+        "Unlit"
+      ],
+      "correctIndex": 2,
+      "explanation": "Light Complexity görünüm modu, sahnedeki dinamik ışıkların çakışma yoğunluğunu düşükten yükseğe mavi, yeşil, kırmızı ve beyaz renklerle görselleştirir."
+    },
+    {
+      "question": "Oyunu son kullanıcıya dağıtmadan önce konsol komutlarını, istatistikleri ve profil oluşturma araçlarını çıkararak en yüksek performansı hedefleyen Build Configuration seçeneği hangisidir?",
+      "options": [
+        "DebugGame",
+        "Development",
+        "Staging",
+        "Shipping"
+      ],
+      "correctIndex": 3,
+      "explanation": "Shipping yapılandırması son kullanıcı dağıtımı içindir; hata ayıklama, profil araçları ve konsol komutlarını paketten çıkararak optimum performans sunar."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-wtug-u6",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 6,
+  "title": "Arka Uç Yazılım Geliştirme",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": ".NET Platformu, ASP.NET Core MVC Mimarisi ve Razor Pages",
+      "coreIdea": ".NET, Windows, macOS ve Linux üzerinde çalışabilen açık kaynaklı ve çapraz platform (cross-platform) bir geliştirme ortamıdır. ASP.NET Core ise yüksek performanslı web uygulamaları ve Web API'ler üretmek için MVC (Model-View-Controller) veya Razor Pages yaklaşımını sunar. MVC deseninde Model veri yapısını ve iş kurallarını, View kullanıcının gördüğü Razor (.cshtml) HTML arayüzünü, Controller ise tarayıcıdan gelen istekleri karşılayıp Model ile View arasında köprü kuran Action metotları yönetir. Razor Pages ise sayfaya bağlı C# mantığını aynı Pages klasörü altında .cshtml ve .cshtml.cs çiftiyle daha sade biçimde düzenler.",
+      "bulletPoints": [
+        "Terminalde 'dotnet new mvc' komutuyla MVC projesi, 'dotnet new webapp' ile Razor Pages projesi oluşturulur.",
+        "View dosyalarında '@' işaretiyle C# kodları HTML içine gömülebilir (Razor View Motoru); ilk satırda '@page' varsa sayfa Razor Page olur.",
+        "Controller Action metotları View() dışında JsonResult (JSON) veya Content() döndürebilir; ViewBag, ViewData veya Model ile View'e veri aktarır.",
+        "Standart projede Program.cs başlangıç noktasını, appsettings.json yapılandırma ayarlarını, wwwroot statik dosyaları, _Layout.cshtml ortak şablonu tutar."
+      ],
+      "examTip": "Yazılılarda MVC'nin üç katmanını (Model, View, Controller), Action metottan View'e veri aktarma yöntemlerini (ViewBag, ViewData, Model) ve 'dotnet new mvc' komutunu mutlaka yazabilmelisin.",
+      "commonMistake": "MVC projesinde Controller içindeki bir Action metoduna karşılık gelen .cshtml dosyasını Views/<ControllerAdi>/<ActionAdi>.cshtml yoluna açmayı unutmak.",
+      "textDiagram": "ASP.NET CORE MVC İSTEK-YANIT AKIŞI\n[Tarayıcı: /Kitap/Liste]\n         |\n         v\n[Routing & Middleware] ---> Uygun Controller/Action bulunur\n         |\n         v\n[Controller (KitapController.Liste())]\n   |---> Model katmanından / veritabanından veriyi alır\n   +---> Veriyi ViewBag, ViewData veya doğrudan Model ile View'e gönderir\n         |\n         v\n[View (Views/Kitap/Liste.cshtml - Razor)] ---> HTML üretip tarayıcıya döner"
+    },
+    {
+      "heading": "Ara Katman (Middleware) İşlem Hattı ve Yönlendirme (Routing)",
+      "coreIdea": "ASP.NET Core'da sunucuya ulaşan her HTTP isteği ve dönen yanıt, işlem hattı (Pipeline) adı verilen sıralı ara katman (Middleware) zincirinden geçer. Hata yakalama, HTTPS yönlendirme, statik dosya sunma ve yetkilendirme gibi ara katmanların yazım sırası kritiktir; örneğin geliştirme ortamı hata sayfası ile HTTPS yönlendirme en başa konur. app.Map() işlem hattını adres yoluna göre dallandırırken, app.Run() hattı sonlandırıcı yanıt üretir. Yönlendirme (Routing) ise gelen URL'i doğru Controller ve Action'a eşler; geleneksel şablon ('{controller=Home}/{action=Index}/{id?}') yanında [Route('...')] öznitelik yönlendirmesi ve '{id:int}' gibi parametre kısıtlamaları kullanılır.",
+      "bulletPoints": [
+        "Varsayılan yönlendirmede adres belirtilmezse Home controller içindeki Index action metodu çalıştırılır.",
+        "Parametre kısıtlamaları ({sayi:int}, {aktif:bool}) kurala uymayan istekleri reddederek 404 Not Found döndürür.",
+        "Öznitelik yönlendirmesinde [Route('Kitap/Detay/{id}')] doğrudan controller veya action metot üzerine yazılır.",
+        "Ara katman sıralamasında kimlik doğrulama ve statik dosyalar routing/endpoint aşamasından önce konumlandırılır."
+      ],
+      "examTip": "Sınavda '{controller=Home}/{action=Index}/{id?}' şablonundaki '=' (varsayılan değer) ve '?' (isteğe bağlı parametre) anlamları ile '{id:int}' kısıtlaması sıkça sorulur.",
+      "commonMistake": "Middleware işlem hattında app.UseStaticFiles() veya app.UseRouting() sıralamasını karıştırmak ya da app.Run() sonrasına başka ara katman ekleyip çalışmasını beklemek.",
+      "codeExample": "// Özel yönlendirme ve öznitelik yönlendirmesi örneği\n[Route(\"Urun\")]\npublic class UrunController : Controller\n{\n    [Route(\"Detay/{id:int}\")]\n    public IActionResult Detay(int id)\n    {\n        return Content($\"Ürün ID: {id}\");\n    }\n}"
+    },
+    {
+      "heading": "Form İşlemleri (GET/POST), Dosya Yükleme ve Doğrulama (Validation)",
+      "coreIdea": "Kullanıcıdan alınan form verileri GET metoduyla URL üzerinden sorgu parametresi olarak veya POST metoduyla HTTP gövdesinde sunucuya iletilir. Controller tarafında [HttpGet] sayfayı açarken [HttpPost] gönderilen formu işler; veriler Action parametreleri, model bağlama (Model Binding) veya IFormCollection ile okunur. Dosya yükleme (IFormFile) için form etiketinde enctype='multipart/form-data' ve POST metodu şarttır. Doğrulama (Validation) sürecinde model özelliklerine Data Annotations ([Required], [StringLength], [EmailAddress]) eklenir ve sunucuda ModelState.IsValid kontrol edilir; istemci taraflı doğrulama hız kazandırır ancak asla sunucu doğrulamasının yerini tutmaz.",
+      "bulletPoints": [
+        "Güvenlik için formlarda [ValidateAntiForgeryToken] özniteliği sahte çapraz site isteklerine karşı koruma sağlar.",
+        "ModelState.IsValid özelliği gelen verilerin model üzerindeki tüm Data Annotations kurallarını geçip geçmediğini bildirir.",
+        "Dosya yüklemede System.IO isim uzayı ile IFormFile içeriği sunucudaki hedef klasöre FileStream üzerinden kopyalanır.",
+        "İstemci taraflı (jQuery Validation) kontrol kullanıcıya anlık uyarı verir; ancak kötü niyetli istekler sunucuda tekrar denetlenmelidir."
+      ],
+      "examTip": "'İstemci taraflı doğrulama neden tek başına yeterli değildir?' ve 'Form ile dosya yüklemede enctype neden multipart/form-data olmalıdır?' soruları yazılıların favorilerindendir.",
+      "commonMistake": "Yalnızca tarayıcı/HTML5 doğrulamasına güvenip Controller içindeki [HttpPost] metodunda ModelState.IsValid kontrolünü yazmamak.",
+      "codeExample": "public class OgrenciModel\n{\n    [Required(ErrorMessage = \"Ad soyad zorunludur.\")]\n    [StringLength(80)]\n    public string AdSoyad { get; set; }\n}\n\n[HttpPost]\n[ValidateAntiForgeryToken]\npublic IActionResult Kaydet(OgrenciModel model)\n{\n    if (!ModelState.IsValid) return View(model);\n    return RedirectToAction(\"Liste\");\n}"
+    },
+    {
+      "heading": "Etiket Yardımcıları (Tag Helpers) ve NuGet Paket Yönetimi",
+      "coreIdea": "Tag Helper'lar, Razor View dosyalarında standart HTML etiketlerine sunucu taraflı ASP.NET Core özellikleri ekleyen (asp-for, asp-controller, asp-action, asp-validation-for) yardımcılardır. Tüm View dosyalarında aktif olmaları için Views/_ViewImports.cshtml dosyasına @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers satırı eklenir. Bir modele bağlı formda asp-for kullanıldığında giriş alanının name, id, tip ve mevcut değer özellikleri otomatik üretilir. Projeye dış kütüphane eklemek içinse NuGet paket yöneticisi kullanılır; terminalden 'dotnet add package <PaketAdi>', 'dotnet restore' ve 'dotnet remove package' komutlarıyla bağımlılıklar yönetilir.",
+      "bulletPoints": [
+        "Form Tag Helper (asp-controller, asp-action) doğru hedef URL'i routing kurallarına göre otomatik oluşturur.",
+        "Label ve Input Tag Helper (asp-for) model üzerindeki [Display(Name='...')] ve veri tipini doğrudan HTML etiketine yansıtır.",
+        "Validation Tag Helper (asp-validation-for ve asp-validation-summary) model doğrulama hatalarını kullanıcıya düzenli gösterir.",
+        "NuGet paketleri Visual Studio arayüzünden veya komut satırından (dotnet add package Microsoft.EntityFrameworkCore) kurulur."
+      ],
+      "examTip": "Tag Helper örneklerinde 'asp-for', 'asp-action', 'asp-validation-for' niteliklerinin ne işe yaradığını ve tüm sayfalarda tanınması için _ViewImports.cshtml dosyasını bilmelisin.",
+      "commonMistake": "_ViewImports.cshtml içinde @addTagHelper tanımı olmadan asp-for yazıp HTML çıktısında niteliğin işlenmeden kalmasına neden olmak.",
+      "codeExample": "@model Kutuphane.Models.Kullanici\n<form asp-controller=\"Kullanici\" asp-action=\"Kaydet\" method=\"post\">\n  <div asp-validation-summary=\"All\" class=\"text-danger\"></div>\n  <div class=\"form-group\">\n    <label asp-for=\"AdSoyad\"></label>\n    <input asp-for=\"AdSoyad\" class=\"form-control\" />\n    <span asp-validation-for=\"AdSoyad\" class=\"text-danger\"></span>\n  </div>\n  <button type=\"submit\" class=\"btn btn-primary\">Kaydet</button>\n</form>"
+    },
+    {
+      "heading": "Entity Framework Core (EF Core), CRUD İşlemleri ve Yayınlama",
+      "coreIdea": "Entity Framework Core (EF Core), SQL sorguları yazmadan C# nesneleri üzerinden veri tabanı işlemleri yapılmasını sağlayan bir ORM (Nesne-İlişkisel Eşleme) aracıdır. DbContext sınıfı veri tabanı bağlantısını ve DbSet<T> özellikleriyle tabloları temsil eder. Code-First yaklaşımında model sınıfları yazıldıktan sonra Migrations ('dotnet ef migrations add', 'dotnet ef database update') ile tablolar oluşturulur. Kayıt ekleme (Add), güncelleme (Update), silme (Remove) ve SaveChanges() ile kalıcı hale getirilir; veri çekmede ise LINQ metotları (Find, Where, FirstOrDefault, Single, OrderBy, ToList) kullanılır. Proje tamamlandığında çalışma zamanına bağlı veya bağımsız yayınlama (Publish) ile IIS ya da bulut sunuculara dağıtılır ve katmanlı mimaride Web Servisler (REST/Web API) sunulur.",
+      "bulletPoints": [
+        "FirstOrDefault() eşleşen kayıt yoksa null döndürür; Single() ise birden fazla eşleşme varsa hata fırlatır.",
+        "Veri açıklamalarında [Key] birincil anahtarı, [Table] ve [Column] özel tablo/sütun adını, [NotMapped] veri tabanına aktarılmayacak alanı belirtir.",
+        "Veri tabanında bire-bir (1:1), bire-çok (1:N) ve çoka-çok (N:N) ilişkiler gezinme özellikleri ve yabancı anahtarlarla kurulur.",
+        "Bağımsız yayınlamada (Self-Contained) hedef sunucuda .NET Runtime kurulu olmasa da uygulama çalışabilir."
+      ],
+      "examTip": "Yazılılarda ORM ve DbContext/DbSet kavramları, LINQ'te FirstOrDefault ile Single farkı ve EF Core'da 'SaveChanges()' çağrısının neden zorunlu olduğu çok sık sorulur.",
+      "commonMistake": "db.Add(kitap) veya db.Update(kitap) yaptıktan sonra db.SaveChanges() çağırmayı unutup değişikliğin veri tabanına kaydedilmemesine yol açmak.",
+      "codeExample": "// EF Core DbContext ve temel LINQ / CRUD örneği\npublic class KutuphaneDbContext : DbContext\n{\n    public DbSet<Kitap> Kitaplar { get; set; }\n}\n\n// Controller içinde ekleme ve sıralı listeleme\ndb.Kitaplar.Add(yeniKitap);\ndb.SaveChanges();\nvar siraliListe = db.Kitaplar.OrderBy(k => k.KitapAdi).ToList();"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "ASP.NET Core MVC mimarisinde kullanıcının tarayıcıdan gönderdiği URL isteğini karşılayan, Model ile iletişim kurup sonucu View katmanına yönlendiren bileşen hangisidir?",
+      "options": [
+        "View (.cshtml)",
+        "Controller",
+        "appsettings.json",
+        "NuGet Paketi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Controller katmanı gelen HTTP isteklerini Action metotları aracılığıyla karşılar, gerekli iş mantığını ve veriyi Model üzerinden alır ve uygun View çıktısını üretir."
+    },
+    {
+      "question": "ASP.NET Core uygulamasında geliştirme ortamındaki hata sayfası, HTTPS yönlendirme ve statik dosyaların tarayıcıya sunulması gibi adımların sırayla çalıştığı yapı aşağıdakilerden hangisidir?",
+      "options": [
+        "Migrations",
+        "Middleware (Ara Katman) İşlem Hattı",
+        "Tag Helper",
+        "Razor View Motoru"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gelen her istek ve dönen yanıt, Configure/Program akışı içinde sırayla tanımlanmış Middleware (ara katman) işlem hattından (pipeline) geçer."
+    },
+    {
+      "question": "Bir kayıt formunda kullanıcı JavaScript'i devre dışı bırakarak veya doğrudan istek atarak boş alan gönderebilir. Sunucu tarafında modelin tüm doğrulama kurallarından geçip geçmediğini kontrol eden ifade hangisidir?",
+      "options": [
+        "ModelState.IsValid",
+        "env.IsDevelopment()",
+        "db.SaveChanges()",
+        "app.UseStaticFiles()"
+      ],
+      "correctIndex": 0,
+      "explanation": "Controller'daki [HttpPost] Action metodu içinde ModelState.IsValid kontrolü yapılarak gelen verilerin Data Annotations kurallarına uyumu sunucu tarafında doğrulanır."
+    },
+    {
+      "question": "Entity Framework Core kullanırken LINQ sorgusunda belirtilen koşula uygun kayıt bulunmadığında programın çökmesi yerine null değer döndüren metot hangisidir?",
+      "options": [
+        "Single()",
+        "FirstOrDefault()",
+        "SaveChanges()",
+        "ToList()"
+      ],
+      "correctIndex": 1,
+      "explanation": "FirstOrDefault() metodu eşleşen ilk kaydı getirir, kayıt bulamazsa hata fırlatmak yerine null döndürür; Single() ise birden fazla kayıt veya sıfır kayıt durumunda hata üretir."
+    },
+    {
+      "question": "Bir ASP.NET Core projesine komut satırından 'Microsoft.EntityFrameworkCore' paketini kurmak için hangi NuGet / .NET CLI komutu çalıştırılır?",
+      "options": [
+        "dotnet new mvc Microsoft.EntityFrameworkCore",
+        "dotnet add package Microsoft.EntityFrameworkCore",
+        "dotnet ef database update",
+        "dotnet remove package Microsoft.EntityFrameworkCore"
+      ],
+      "correctIndex": 1,
+      "explanation": "Komut satırından NuGet paketi eklemek için 'dotnet add package <PaketAdi>' komutu kullanılır."
+    }
+  ]
+}

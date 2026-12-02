@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-akis-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Açık Kaynak İşletim Sistemi",
+  "unitNumber": 2,
+  "title": "Açık Kaynak İşletim Sistemi Yönetimi",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Paket Kurulumu: Pardus Mağaza, Synaptic ve APT Komutları",
+      "coreIdea": "Açık kaynak kodlu sistemlerde yazılımlar derlenmiş ve bağımlılıkları tanımlanmış paketler (.deb gibi) halinde merkezi depolarda tutulur. Pardus'ta yazılım kurmanın üç temel yolu vardır: yeni başlayanlar için güvenli ve kolay arayüz sunan Pardus Mağaza, gelişmiş depo ve bağımlılık kontrolü sağlayan grafik arayüzlü Synaptic Paket Yöneticisi ve hızlı yönetim imkânı veren uçbirimdeki apt / apt-get komutları. Komut satırıyla metin düzenleyici nano, sunucu bileşenleri (Apache2, PHP, MySQL), C/C++ derleyicisi (build-essential / gcc) veya Blender gibi uygulamalar tek komutla kurulabilir.",
+      "bulletPoints": [
+        "Pardus Mağaza içindeki uygulamalar güvenlik taramalarından geçmiş resmi depolardan sunulur.",
+        "Synaptic Paket Yöneticisinde aranan paket çift tıklanıp yeşil tik ile işaretlendikten sonra 'Uygula' düğmesiyle kurulur.",
+        "Uçbirimden kalıcı sistem paketleri kurulurken komutun başına yönetici izni için 'sudo' eklenir (örneğin sudo apt install build-essential).",
+        "PHP kurulumunun doğruluğunu görmek için /var/www içine phpinfo() içeren dosya eklenip tarayıcıdan localhost üzerinden test edilebilir."
+      ],
+      "examTip": "Yazılılarda apt ve deb dosya/paket yapısını, Apache2 + PHP + MySQL görevlerini ve Synaptic ile uçbirim kurulum farklarını net biçimde açıklayabilmelisin.",
+      "commonMistake": "İnternetten bulduğu her dosyayı kaynak kontrolü yapmadan sisteme yüklemeye çalışmak veya sudo yetkisi yazmadan apt install komutunu çalıştırmak.",
+      "codeExample": "# Uçbirim üzerinden paket kurulumu ve sürüm kontrol örnekleri\nsudo apt-get install nano\nsudo apt install build-essential\nsudo apt-get install apache2 mysql-server php-mysql\n\n# Kurulum doğrulama kontrolleri\nnano --version\ngcc --version"
+    },
+    {
+      "heading": "Paket Güncelleme ve Sistemden Paket Kaldırma",
+      "coreIdea": "Kurulu uygulamaların kararlı ve güvenli kalması için düzenli olarak güncellenmesi gerekir. Grafik arayüzde Synaptic Paket Yöneticisi üzerinden güncellenecek tüm paketler filtrelenip işaretlenebilir; kaldırma işleminde ise paket üzerinde sağ tıklayıp 'Kaldırmak İçin İşaretle' seçilir. Komut satırında ise iki aşamalı mantık vardır: önce 'sudo apt-get update' ile depolardaki yeni sürüm listeleri çekilerek yerel liste güncellenir, ardından 'sudo apt-get upgrade' ile kurulu paketler yeni sürümlere yükseltilir. Paket silmek içinse 'sudo apt-get remove <paket>' komutu uygulanır.",
+      "bulletPoints": [
+        "update komutu paketleri doğrudan kurmaz; yalnızca sistemdeki paket listesini depodaki güncel sürümlerle eşitler.",
+        "upgrade -y parametresi onay sorularına (E/H) otomatik 'Evet' yanıtı vererek yükseltmeyi kesintisiz tamamlar.",
+        "Tek bir paketi güncellemek için update veya install komutu paket adıyla birlikte kullanılabilir.",
+        "Pardus Mağaza üzerinden kurulu bir program üzerindeki 'Kaldır' düğmesi ve onay penceresiyle kolayca silinebilir."
+      ],
+      "examTip": "Sınavların klasik sorusu 'apt-get update ile apt-get upgrade arasındaki fark nedir?' ve 'Program kurma, güncelleme, kaldırma komutlarını sırasıyla yazınız' şeklindedir.",
+      "commonMistake": "Depo listesini 'apt-get update' ile yenilemeden doğrudan 'apt-get upgrade' çalıştırıp sistemin yeni sürümleri görememesine neden olmak.",
+      "codeExample": "# 1. Depo listelerini güncelleme\nsudo apt-get update\n\n# 2. Kurulu paketleri onay beklemeden yükseltme\nsudo apt-get upgrade -y\n\n# 3. Kurulu bir paketi sistemden kaldırma\nsudo apt-get remove 2048-qt"
+    },
+    {
+      "heading": "Kullanıcı Hesapları, Root Güvenliği ve Kullanıcı Yönetimi",
+      "coreIdea": "Çok kullanıcılı Linux sistemlerinde her kişi kendi dosya, izin ve ortam ayarlarını koruyan ayrı bir kullanıcı hesabına sahiptir; kullanıcı kayıtları /etc/passwd dosyasında, şifrelenmiş parolalar ise /etc/shadow dosyasında tutulur. Sistemdeki en yetkili hesap olan root (sistem yöneticisi) sınırsız hakka sahip olduğundan günlük kullanımda kesinlikle root ile oturum açılmamalıdır; bunun yerine normal hesapla çalışılıp gerektiğinde yalnızca ilgili komut için 'sudo' kullanılır. Yeni kullanıcı eklemek için 'sudo adduser <ad>', silmek için 'sudo userdel <ad>' (ev dizini ve postalarla silmek için '-r') kullanılır; grafik arayüzde ise Ayarlar > Ayrıntılar > Kullanıcılar yolu izlenir.",
+      "bulletPoints": [
+        "users komutu sistemde oturumu açık kullanıcıları, 'cat /etc/passwd' ise tüm kullanıcı hesap ayrıntılarını listeler.",
+        "userdel komutuna '-r' parametresi eklendiğinde kullanıcının hesabıyla birlikte ev dizini (/home/...) ve posta dosyaları da silinir.",
+        "Grafik arayüzden kullanıcı eklerken önce 'Kilidi Kaldır' düğmesine tıklayıp yönetici parolası girilmelidir.",
+        "Kullanıcı klasörlerinin Özellikler > Erişim Hakları sekmesinden sahip ve grup için okuma/yazma yetkileri düzenlenebilir."
+      ],
+      "examTip": "/etc/passwd ile /etc/shadow farkını, 'userdel -r' parametresinin etkisini ve günlük işlerde neden root hesabı yerine sudo tercih edildiğini yazılıda mutlaka vurgula.",
+      "commonMistake": "Kullanıcıyı 'userdel' ile -r parametresi olmadan silip /home altında sahipsiz kalmış eski kullanıcı dosyalarının diskte yer kaplamasına yol açmak.",
+      "codeExample": "# Kullanıcı oluşturma, listeleme ve tam silme komutları\nsudo adduser ogrenci          # Yeni kullanıcı ve aynı adda grup oluşturur\nusers                         # Oturumu açık kullanıcıları gösterir\ncat /etc/passwd               # Sistemdeki kullanıcı kayıtlarını listeler\nsudo userdel -r ogrenci       # Kullanıcıyı ev diziniyle birlikte siler"
+    },
+    {
+      "heading": "Grup Hesabı Yönetimi: Oluşturma, Üyelik ve Sorgulama",
+      "coreIdea": "Büyük sistemlerde veya okul laboratuvarlarında her kullanıcıya ayrı ayrı dosya ve dizin yetkisi vermek yerine ortak haklara sahip gruplar oluşturulur. Kullanıcı eklenirken özel bir grup belirtilmezse sistem otomatik olarak kullanıcının kendi adında bir grup açar. Grup tanımları /etc/group dosyasında, grup parolaları ise /etc/gshadow dosyasında saklanır. Uçbirimde yeni grup açmak için 'groupadd', grup silmek için 'groupdel', mevcut grupları listelemek için 'getent group', gruba kullanıcı eklemek için 'gpasswd -a', çıkarmak için 'gpasswd -d' ve bir kullanıcının UID/GID bilgilerini görmek için 'id <kullanici>' komutu çalıştırılır.",
+      "bulletPoints": [
+        "'sudo groupadd bilisim' komutu bilisim adında yeni bir grup oluşturur.",
+        "'sudo gpasswd -a kaynak bilisim' komutu kaynak kullanıcısını bilisim grubuna üye yapar; '-d' parametresi gruptan çıkarır.",
+        "'id ogrenci' komutu kullanıcının kullanıcı numarasını (UID), ana grup numarasını (GID) ve üye olduğu tüm grupları gösterir.",
+        "'getent group' komutu sistemdeki tüm tanımlı grupların listesini terminale yazdırır."
+      ],
+      "examTip": "Yazılı sınavlarda grup dosyaları (/etc/group, /etc/gshadow) ile 'groupadd', 'gpasswd -a / -d', 'getent group' ve 'id <kullanıcı>' komutları mutlaka sorulur.",
+      "commonMistake": "Gruba kullanıcı eklerken gpasswd -a parametresindeki sıralamayı (önce kullanıcı adı, sonra grup adı) ters yazmak.",
+      "codeExample": "# Grup yönetimi tam senaryo\nsudo groupadd bilisim            # Grup oluştur\ngetent group                     # Grupları listele\nsudo gpasswd -a kaynak bilisim   # 'kaynak' kullanıcısını 'bilisim' grubuna ekle\nid kaynak                        # Kullanıcının UID/GID ve gruplarını sorgula\nsudo gpasswd -d kaynak bilisim   # Kullanıcıyı gruptan çıkar"
+    },
+    {
+      "heading": "Hesap Kilitleme (Aktif/Pasif) ve Kimlik Değişimi (su)",
+      "coreIdea": "Bir kullanıcının sistemdeki dosyalarını silmeden geçici olarak giriş yapmasını engellemek için hesabı pasif (kilitli) duruma getirebiliriz. Bu işlem 'sudo usermod -L <kullanici>' (Lock) komutuyla yapılır; hesabı yeniden açmak içinse 'sudo usermod -U <kullanici>' (Unlock) komutu kullanılır. Öte yandan, oturumu kapatmadan başka bir kullanıcının kimliğine veya yönetici yetkisine geçmek için 'su' (Substitute User / Switch User) komutu kullanılır. 'whoami' komutuyla o an hangi hesapta olduğumuzu doğrulayabilir, 'su - <kullanici>' ile diğer hesaba geçip işimiz bitince 'exit' yazarak önceki oturuma dönebiliriz.",
+      "bulletPoints": [
+        "usermod -L hesabı kilitler; grafik arayüzdeki Kullanıcılar penceresinde de hesabın kilitli olduğu görülür.",
+        "usermod -U kilitli hesabı yeniden aktif hale getirerek kullanıcının oturum açmasına izin verir.",
+        "su komutu parametre verilmezse doğrudan root (süper kullanıcı) oturumuna geçiş ister; 'su - ogrenci' ilgili kullanıcıya geçer.",
+        "Kimlik değişimi sonrası açılan alt kabuk oturumundan çıkmak için mutlaka 'exit' komutu girilmelidir."
+      ],
+      "examTip": "'usermod -L' (Lock = Kilitle/Pasifleştir) ve 'usermod -U' (Unlock = Kilidi Aç/Aktifleştir) harflerini İngilizce karşılıklarıyla kodlarsan sınavda asla karıştırmazsın.",
+      "commonMistake": "su komutuyla başka bir kullanıcıya geçtikten sonra işlemi bitirip 'exit' yazmayı unutarak yanlış kullanıcı oturumunda dosya oluşturmaya devam etmek.",
+      "codeExample": "# Hesap kilitleme / açma ve kullanıcı geçişi\nsudo usermod -L ogrenci   # Hesabı pasif (kilitli) yap\nsudo usermod -U ogrenci   # Hesabı tekrar aktif yap\n\nwhoami                    # Mevcut kullanıcıyı gör\nsu - ogrenci              # ogrenci hesabına geçiş yap\nwhoami                    # 'ogrenci' olduğunu doğrula\nexit                      # Önceki oturuma geri dön"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Pardus işletim sisteminde uçbirim üzerinden önce depolardaki güncel paket listesini almak, ardından sistemde kurulu tüm paketleri kullanıcı onayı sormadan otomatik yükseltmek için sırasıyla hangi komutlar çalıştırılmalıdır?",
+      "options": [
+        "sudo apt-get upgrade ve sudo apt-get remove",
+        "sudo apt-get update ve sudo apt-get upgrade -y",
+        "sudo apt-get install -y ve sudo apt-get update",
+        "sudo nano --version ve sudo apt-get remove -y"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce 'apt-get update' ile paket listeleri güncellenir, ardından 'apt-get upgrade -y' ile kurulu paketler E/H onayı beklemeden yükseltilir."
+    },
+    {
+      "question": "Sistemden 'stajyer' adlı kullanıcıyı ev dizini (/home/stajyer) ve e-posta dosyalarıyla birlikte tamamen silmek için hangi komut kullanılmalıdır?",
+      "options": [
+        "sudo userdel -r stajyer",
+        "sudo adduser -d stajyer",
+        "sudo usermod -L stajyer",
+        "sudo gpasswd -d stajyer"
+      ],
+      "correctIndex": 0,
+      "explanation": "userdel komutu -r parametresiyle kullanıldığında kullanıcı hesabının yanı sıra kullanıcının ev dizinini ve posta dosyalarını da sistemden kaldırır."
+    },
+    {
+      "question": "Linux tabanlı bir sistemde 'kaynak' adlı kullanıcıyı 'bilisim' grubuna eklemek ve ardından kullanıcının ait olduğu grupları sorgulamak için hangi iki komut sırasıyla kullanılır?",
+      "options": [
+        "groupadd kaynak bilisim ve users kaynak",
+        "sudo gpasswd -a kaynak bilisim ve id kaynak",
+        "sudo gpasswd -d kaynak bilisim ve getent group",
+        "sudo usermod -U kaynak ve whoami"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gruba kullanıcı eklemek için 'gpasswd -a <kullanici> <grup>', kullanıcının UID/GID ve grup üyeliklerini görmek için 'id <kullanici>' komutu kullanılır."
+    },
+    {
+      "question": "Sistemdeki bir kullanıcının hesabını silmeden geçici olarak oturum açmasını engellemek (pasif/kilitli hale getirmek) için hangi komut ve parametre uygulanır?",
+      "options": [
+        "sudo usermod -U kullanici",
+        "sudo usermod -L kullanici",
+        "sudo su - kullanici",
+        "sudo cat /etc/shadow"
+      ],
+      "correctIndex": 1,
+      "explanation": "'usermod -L' (Lock) hesabı kilitler ve pasif duruma getirir; '-U' (Unlock) ise kilidi açarak hesabı yeniden aktifleştirir."
+    },
+    {
+      "question": "Linux sistemlerde kullanıcı hesap bilgileri ile şifrelenmiş kullanıcı parolaları sırasıyla hangi iki dosyada saklanır?",
+      "options": [
+        "/etc/group ve /etc/gshadow",
+        "/etc/passwd ve /etc/shadow",
+        "/home/users ve /dev/passwd",
+        "/var/www ve /etc/apt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kullanıcı hesap tanımları /etc/passwd dosyasında, parolaların şifrelenmiş özetleri ise yalnızca yetkili erişime açık olan /etc/shadow dosyasında tutulur."
+    }
+  ]
+}

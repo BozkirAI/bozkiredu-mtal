@@ -1,0 +1,185 @@
+{
+  "id": "9-ortak-mga-u6",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 6,
+  "title": "Fikrî ve Sınai Mülkiyet Hakları",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Fikrî Mülkiyet Kavramı ve Telif Hakkı",
+      "coreIdea": "Fikrî mülkiyet, insanın zihinsel emeğiyle ortaya koyduğu tüm özgün çalışmaları koruyan çatı kavramdır; bu çatı altında sanat ve bilim alanındaki eserleri telif hakkı, üretim ve ticaret alanındaki yenilikleri ise sınai mülkiyet hakları güvence altına alır.",
+      "bulletPoints": [
+        "Telif hakkı; edebiyat, müzik, resim, sinema, afiş, kullanım kılavuzu ve bilgisayar yazılımı gibi fikir ve sanat eserlerini korur.",
+        "Sadece akıldan geçen soyut bir düşünce telif koruması alamaz; fikrin yazı, çizim, ses veya yazılım kodu gibi somut bir biçime dönüşmesi şarttır.",
+        "Eseri ortaya çıkaran kişiye eser sahibi denir; telif koruması eserin üretildiği anda kendiliğinden başlar ve resmî tescil zorunluluğu yoktur.",
+        "Telif hakları, eser sahibinin yaşamı boyunca ve ölümünden sonra da yasalarla belirlenen ek süre boyunca geçerliliğini korur."
+      ],
+      "examTip": "Okul yazılılarında telif hakkı ile sınai mülkiyet farkı sıkça sorulur: Telif hakkı eser yaratıldığı an otomatik doğarken, sınai mülkiyet hakları için TÜRKPATENT'e başvuru ve tescil gerekir.",
+      "commonMistake": "Bir fikri sadece deftere not almadan akılda tutmanın veya sohbet sırasında anlatmanın telif hakkı kazandıracağını sanmak yanlıştır; koruma için fikrin somut bir esere dönüşmesi gerekir.",
+      "textDiagram": "[ FİKRÎ MÜLKİYET (Zihinsel Üretim Hakları) ]\n  |\n  +-- 1. Telif Hakları (Fikir ve Sanat Eserleri)\n  |     * Konusu  : Kitap, müzik, grafik, yazılım kodu, kullanım kılavuzu\n  |     * Başlangıç: Eser somutlaştığı an otomatik doğar (tescil şart değil)\n  |\n  +-- 2. Sınai Mülkiyet Hakları (Sanayi ve Ticaret)\n        * Konusu  : Patent, faydalı model, marka, tasarım, coğrafi işaret\n        * Başlangıç: TÜRKPATENT başvurusu ve tescil işlemi ile kazanılır"
+    },
+    {
+      "heading": "Sınai Mülkiyet: Patent ve Faydalı Model",
+      "coreIdea": "Patent ve faydalı model, teknik bir probleme pratik ve uygulanabilir çözüm getiren buluşları koruyan sınai mülkiyet haklarıdır; ikisi de teknik işlevi korur ancak koruma şartları ve inceleme ölçütleri farklıdır.",
+      "bulletPoints": [
+        "Patent alabilmek için buluşun üç temel şartı taşıması gerekir: dünyada yeni olması, buluş basamağı içermesi ve sanayiye uygulanabilmesi.",
+        "Faydalı model korumasında buluşun yeni ve sanayiye uygulanabilir olması yeterlidir; patentten farklı olarak buluş basamağı şartı aranmaz.",
+        "Faydalı model, mevcut bir el aletinin sapını daha güvenli tutacak yeni bir kilit düzeneği gibi işlevsel ve teknik iyileştirmeler için sıkça tercih edilir.",
+        "Türkiye'de patent ve faydalı model dâhil tüm sınai mülkiyet başvurularını ve tescil işlemlerini Türk Patent ve Marka Kurumu (TÜRKPATENT) yürütür."
+      ],
+      "examTip": "Yazılı sınavlarda Patent ve Faydalı Model kıyaslaması geldiğinde anahtar farkı yaz: İkisi de teknik çözümdür, ikisinde de yenilik ve sanayiye uygulanabilirlik vardır; fakat 'buluş basamağı' yalnızca Patent için şarttır.",
+      "commonMistake": "Patent ile faydalı model arasındaki farkı sadece 'büyük buluş-küçük buluş' diye açıklamak veya bir ürünün şık dış görünüşüne patent alınabileceğini düşünmek hatalıdır.",
+      "textDiagram": "+--------------------+----------------------+----------------------+\n| Değerlendirme      | Patent               | Faydalı Model        |\n+--------------------+----------------------+----------------------+\n| Korunan Konu       | Teknik buluş/çözüm   | Teknik iyileştirme   |\n| Yenilik Şartı      | Var                  | Var                  |\n| Buluş Basamağı     | Var (Zorunlu)        | Aranmaz              |\n| Sanayiye Uygunluk  | Var                  | Var                  |\n| Kurum              | TÜRKPATENT           | TÜRKPATENT           |\n+--------------------+----------------------+----------------------+"
+    },
+    {
+      "heading": "Marka, Endüstriyel Tasarım ve Coğrafi İşaret",
+      "coreIdea": "Teknik işlevin dışında kalan ayırt edici ad ve işaretler marka ile, ürünün göze hitap eden dış görünüşü tasarım ile, belirli bir yöreye özgü nitelik taşıyan geleneksel ürünler ise coğrafi işaret ile korunur.",
+      "bulletPoints": [
+        "Marka; bir işletmenin mal veya hizmetlerini rakiplerinden ayıran sözcük, şekil, logo, harf, sayı, renk, ses veya ayırt edici sloganlardır.",
+        "Günlük konuşmada herkesin kullandığı genel ve ayırt edicilikten uzak ifadeler tek başına marka olarak tescil edilemez.",
+        "Tasarım; ürünün tamamının ya da bir parçasının çizgi, biçim, renk, doku ve süsleme gibi teknik zorunluluktan bağımsız dış görünüşünü korur.",
+        "Coğrafi işaret; ünü veya belirgin niteliği belirli bir bölgeye bağlı ürünleri gösterir ve tek bir firmanın değil, o yörede standartlara uygun üretim yapan tüm üreticilerin ortak hakkıdır."
+      ],
+      "examTip": "Atölye ve yazılı sorularında Marka ile Coğrafi İşareti karıştırmamak için kime ait olduğuna bak: Marka tek bir işletmeyi diğerlerinden ayırır, Coğrafi İşaret ise yöreyle özdeşleşen ürünü ve şartları sağlayan tüm bölge üreticilerini korur.",
+      "commonMistake": "Bir su ısıtıcısının dış gövde estetiğini patent ile veya bir yöreye özgü gıda adını tek bir işletmenin özel markası gibi değerlendirmek kavram karmaşasına yol açar.",
+      "textDiagram": "[ Görsel, İşaret ve Köken Koruması ]\n  |-- Marka          : İşletmeyi ayıran ad, logo, ayırt edici slogan\n  |-- Tasarım        : Ürünün teknik olmayan dış görünüşü (biçim, renk, doku)\n  |-- Coğrafi İşaret : Yöreyle bütünleşmiş ürün niteliği (ortak yöre hakkı)"
+    },
+    {
+      "heading": "Tek Üründe Birden Fazla Hak Türü: Bileşen Analizi",
+      "coreIdea": "Geliştirilen tek bir ürün veya hizmet her zaman tek bir mülkiyet hakkıyla korunmaz; ürünün adı, dış görünüşü, teknik mekanizması ve dijital içeriği kendi niteliğine uygun ayrı hak türleriyle koruma altına alınır.",
+      "bulletPoints": [
+        "Bir atölyede geliştirilen akıllı koruyucu eldiven örneğinde ürünün adı ve özgün sloganı Marka hakkı kapsamına girer.",
+        "Eldivenin dikkat çekici dış çizgileri, renk yerleşimi ve biçimsel görünümü Endüstriyel Tasarım korumasıyla güvenceye alınır.",
+        "Sıcak yüzeyi algılayıp titreşimle uyaran yeni sensör mekanizması Patent, bilek kısmındaki pratik takma-çıkarma iyileştirmesi ise Faydalı Model konusu olabilir.",
+        "Eldivenin uyarı sistemini çalıştıran özgün yazılım kodları ve kutudan çıkan kullanım kılavuzu metni Telif Hakkı ile korunur; hak sahibi dilerse lisans sözleşmesiyle başka işletmelere kullanım izni verebilir."
+      ],
+      "examTip": "Performans görevlerinde veya yazılı senaryo sorularında bir ürün verildiğinde önce ürünü bileşenlerine ayır (ad, görünüm, teknik çözüm, metin/yazılım) ve her birini ayrı hak türüyle gerekçelendirerek eşleştir.",
+      "commonMistake": "Bir ürün için tek bir tescil belgesi almanın ürünün logosunu, yazılımını, dış kasasını ve teknik düzeneğini aynı anda koruyacağını sanmak ciddi hak kayıplarına neden olur.",
+      "textDiagram": "[ Örnek Ürün: Akıllı Koruyucu Atölye Eldiveni ]\n  |-- Adı ve Sloganı        ---> Marka\n  |-- Dış Çizgi ve Rengi    ---> Tasarım\n  |-- Isı Algılama Sistemi  ---> Patent\n  |-- Pratik Bilek Kilidi   ---> Faydalı Model\n  |-- Yazılım & Kılavuz     ---> Telif Hakkı\n  |-- İzinli Kullanım Devri ---> Lisans Sözleşmesi"
+    },
+    {
+      "heading": "Özgün Fikirleri ve Emeği Korumanın Önemi",
+      "coreIdea": "Fikrî ve sınai mülkiyet haklarının korunması sadece yasal bir zorunluluk değil; yaratıcılığın teşvik edilmesi, emeğe saygı, dürüst rekabet, sektörel sürdürülebilirlik ve toplumsal kalkınma için temel güvencedir.",
+      "bulletPoints": [
+        "Yaratıcılık: Ürettiği tasarımın veya buluşun izinsiz kopyalanmadığını gören girişimci ve öğrenciler yeni çözümler üretme cesareti kazanır.",
+        "Emeğe saygı ve dürüstlük: Bir ürünün arkasındaki araştırma, deneme ve zaman çabasını sahiplenmemek meslek ahlakının gereğidir.",
+        "Sektörel sürdürülebilirlik: Ar-Ge yatırımlarının korunduğu sektörlerde işletmeler daha kaliteli ürünler geliştirmek için kaynak ayırmaya devam eder.",
+        "Toplumsal kalkınma: Enerji tasarrufu sağlayan cihazlar veya iş güvenliğini artıran sistemler gibi yenilikler tüm toplumun yaşam kalitesini yükseltir."
+      ],
+      "examTip": "Yorum sorularında özgün ürünlerin korunmamasının sonuçlarını açıklarken mutlaka 'emeğe saygı, dürüst rekabet, Ar-Ge isteği ve toplumsal fayda' ölçütlerinden en az üçünü neden-sonuç ilişkisiyle bağla.",
+      "commonMistake": "Mülkiyet haklarının yalnızca mucidin bireysel para kazanmasını sağladığını düşünmek eksiktir; asıl büyük etki sektörün yenilik üretme gücünü ve toplumsal refahı korumasıdır.",
+      "textDiagram": "Koruma Güçlü --> Emek Güvende --> Adil Rekabet --> Ar-Ge ve Yatırım --> Toplumsal Kalkınma\nKoruma Zayıf --> Taklit Artar --> Güven Azalır  --> Yenilik Yavaşlar  --> Sektör Geriler"
+    },
+    {
+      "heading": "Korsan ve Taklit Ürünlerin Zararları",
+      "coreIdea": "Telifli eserlerin izinsiz çoğaltılması olan korsan kullanım ile marka veya ürün görünümünün tüketiciyi yanıltacak biçimde kopyalanması olan taklit ürün üretimi hem ekonomiye hem de meslek ahlakına zarar verir.",
+      "bulletPoints": [
+        "Korsan kullanım; yazılım, kitap, film veya müzik gibi telif koruması altındaki eserlerin hak sahibinin izni olmadan kopyalanıp dağıtılmasıdır.",
+        "Taklit ürünlerde ise başka bir firmanın tescilli markası, ambalajı veya ayırt edici dış tasarımı tüketiciyi aldatacak şekilde benzetilir.",
+        "Korsan ve taklit ürünler tüketicilerin güvenlik ve kalite standartlarından yoksun, sağlıksız veya çabuk bozulan ürünlerle karşılaşmasına yol açar.",
+        "Gerçek emek ve sermaye harcayan dürüst işletmelerin rekabet gücünü zayıflatır, haksız kazancı yaygınlaştırır ve sektörel güveni zedeler."
+      ],
+      "examTip": "Sınavlarda 'Korsan' ve 'Taklit' kavramlarını ayırman istenirse: Korsan genellikle telif kapsamındaki eserlerin (yazılım, kitap, müzik) izinsiz çoğaltılmasıdır; Taklit ise sınai mülkiyet kapsamındaki ürünlerin marka ve dış görünüşünün kopyalanmasıdır.",
+      "commonMistake": "Taklit ürünlerin daha ucuz olduğu için tüketiciye fayda sağladığını düşünmek yanlıştır; denetimsiz üretim nedeniyle güvenlik riski taşır ve yenilikçi üretimi baltalar.",
+      "textDiagram": "+------------------+-----------------------------------+-----------------------------------+\n| İhlal Türü       | Hedef Aldığı Hak                  | Tipik Örnek                       |\n+------------------+-----------------------------------+-----------------------------------+\n| Korsan Kullanım  | Telif Hakkı (Fikir/Sanat Eseri)   | Lisanssız yazılım, izinsiz e-kitap|\n| Taklit Ürün      | Sınai Mülkiyet (Marka/Tasarım)    | Sahte logolu ayakkabı, benzer kutu|\n+------------------+-----------------------------------+-----------------------------------+"
+    },
+    {
+      "heading": "Patent Bilgi Kaynakları ve Tekniğin Bilinen Durumu",
+      "coreIdea": "Patent sistemi bir yandan buluşçunun hakkını korurken diğer yandan yayımlanan patent belgeleriyle teknik bilgiyi paylaşarak yeni buluşların önceki birikim üzerine inşa edilmesini sağlar.",
+      "bulletPoints": [
+        "Patent belgeleri; buluşun adını, teknik özetini, başvuru sahibini, buluşçuyu, tarihleri ve çözümün nasıl çalıştığını anlatan teknik açıklamaları içerir.",
+        "Başvuru tarihinden önce dünyanın herhangi bir yerinde kamuya açıklanmış tüm teknik bilgi birikimine 'tekniğin bilinen durumu' denir.",
+        "Bir buluşun yeni sayılıp sayılmayacağını görmek için yalnızca Türkiye'deki TÜRKPATENT kayıtlarını taramak yetmez; küresel veri tabanlarına da bakılmalıdır.",
+        "Uluslararası ön araştırmada Dünya Fikrî Mülkiyet Örgütü'nün WIPO Patentscope sistemi ile Avrupa Patent Ofisi'nin Espacenet veri tabanı yaygın kullanılır."
+      ],
+      "examTip": "Yazılı sınavda 'Patent belgeleri neden herkese açık yayımlanır?' sorusu gelirse iki işlevi vurgula: Hem başkasının aynı buluşu tekrar icat etmesini önler hem de araştırmacılara ilham verip ekonomide Ar-Ge hızını artırır.",
+      "commonMistake": "Sadece Türkiye'deki patent veri tabanında arama yapıp benzer kayıt bulamayınca buluşun dünyada kesinlikle yeni olduğunu varsaymak büyük bir hatadır.",
+      "textDiagram": "[ Patent Sisteminin İki Temel İşlevi ]\n  1. Koruma İşlevi    : Buluşçunun emeğini ve yatırımını yasal güvenceye alır.\n  2. Paylaşım İşlevi  : Teknik bilgiyi yayımlar -> Yeni Ar-Ge'ye zemin hazırlar.\n\n[ Başlıca Patent Veri Tabanları ]\n  * Ulusal      : TÜRKPATENT Çevrim İçi Araştırma Sistemi\n  * Uluslararası: WIPO Patentscope | Espacenet"
+    },
+    {
+      "heading": "Patent Ön Araştırması ve Yenilik Düzeyi Sorgulama",
+      "coreIdea": "Patent ön araştırması, geliştirilen bir teknik fikrin mevcut teknolojilerden hangi yönüyle ayrıldığını ortaya koyar; ancak bu ön tarama bilgilendirme amaçlıdır ve resmî patent incelemesinin yerine geçmez.",
+      "bulletPoints": [
+        "Araştırmaya teknoloji alanını belirleyip farklı anahtar kelimeler seçerek başlanır; tek bir kelime veya tek bir kaynakla yetinilmez.",
+        "İncelenen belgelerde buluşun hangi soruna çözüm ürettiği ve hedef çalışmayla örtüşüp örtüşmediği eleştirel biçimde kontrol edilir.",
+        "Yenilik düzeyi üç soruyla sınanır: Mevcut teknoloji nasıl çalışıyor, yeni buluş neyi çözüyor ve mevcut çözümden temel farkı nedir?",
+        "Veri tabanında benzer bir buluşa rastlamak, yeni fikrin hiçbir yenilik taşımadığı anlamına gelmez; aradaki teknik farklar ayrıntılı incelenmelidir."
+      ],
+      "examTip": "Atölye görevlerinde bir buluşun yenilik düzeyini savunurken üç adımlı şablonu kullan: (1) Mevcut durum, (2) Buluşun getirdiği teknik çözüm, (3) İkisi arasındaki net fark.",
+      "commonMistake": "Veri tabanında benzer bir ürün görüldüğünde çalışmadan hemen vazgeçmek veya ön araştırmada temiz sonuç çıkınca buluşun kesin patent alacağından emin olmak yanlıştır.",
+      "textDiagram": "Mevcut Teknoloji (Örn: Sabit güneş paneli)\n       |\n       v  [3 Sorulu Yenilik Testi]\nYeni Buluş (Örn: Güneşi algılayıp otomatik dönen panel)\n       |\n       v\nTemel Teknik Fark (Çevresel veriye göre konum güncelleme)\n(Not: Ön araştırma yol gösterir; kesin karar resmî incelemede verilir.)"
+    },
+    {
+      "heading": "Basit Finansal Fizibilite ve Başvuru Süreci",
+      "coreIdea": "Korunmaya değer bir ürün fikri geliştirildiğinde, fikrin ekonomik olarak uygulanabilirliği basit fizibilite ölçütleriyle test edilmeli ve ardından TÜRKPATENT nezdindeki başvuru adımları planlı biçimde izlenmelidir.",
+      "bulletPoints": [
+        "Basit finansal fizibilitede dört unsur incelenir: hedef kitle, üretim/geliştirme maliyeti, finansman kaynağı (öz kaynak veya KOSGEB gibi güncel kamu destekleri) ve gelir beklentisi.",
+        "Başvuru sürecinin ilk iki adımı, ürünün korunacak bileşenlerini netleştirmek ve her bileşene uygun mülkiyet hakkı türünü seçmektir.",
+        "Üçüncü ve dördüncü adımda veri tabanlarından ön araştırma yapılır, seçilen hak türüne uygun resmî başvuru belgeleri eksiksiz hazırlanır.",
+        "Son adımda TÜRKPATENT elektronik başvuru sistemi üzerinden başvuru yapılır, resmî bildirim süreleri izlenir ve rüçhan hakkı gibi öncelik tarihlerine dikkat edilir."
+      ],
+      "examTip": "Başvuru süreci sıralama sorularında 5 adımı unutma: (1) Unsuru belirle -> (2) Hak türünü seç -> (3) Ön araştırma yap -> (4) Belgeleri hazırla -> (5) Başvuruyu yap ve takip et.",
+      "commonMistake": "Ön araştırma yapmadan ve fikrin hangi bileşeninin hangi hakka girdiğini belirlemeden doğrudan başvuru yapmaya çalışmak hem zaman hem de başvuru ücreti kaybına yol açar.",
+      "textDiagram": "[ Başvuru ve Fizibilite Yol Haritası ]\n  1. Korumaya Değer Unsuru Belirle (Sorun -> İhtiyaç -> Özgün Çözüm)\n  2. Basit Fizibilite Yap (Hedef Kitle + Maliyet + Finansman + Gelir)\n  3. Uygun Hak Türünü Seç (Marka / Tasarım / Patent / Faydalı Model / Telif)\n  4. Ön Araştırma Yap (TÜRKPATENT / WIPO / Espacenet)\n  5. Başvuru Dosyasını Hazırla --> Çevrim İçi Başvur & Süreci Takip Et"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir meslek lisesi öğrencisi grubu, atölyeler için ısıya duyarlı titreşimli bir koruyucu eldiven geliştirmiştir. Bu eldivenin adı, dış renk deseni, ısı algılama devresi ve uyarı yazılımı sırasıyla hangi hak türleriyle korunabilir?",
+      "options": [
+        "Marka - Tasarım - Patent - Telif hakkı",
+        "Patent - Marka - Telif hakkı - Tasarım",
+        "Coğrafi işaret - Patent - Tasarım - Marka",
+        "Telif hakkı - Faydalı model - Marka - Patent"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ürünün adı Marka ile, dış görünüş ve renk deseni Tasarım ile, teknik soruna çözüm getiren ısı algılama düzeneği Patent ile, özgün uyarı yazılım kodları ise Telif hakkı ile korunur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi Patent ile Faydalı Model koruması arasındaki temel farkı doğru biçimde açıklar?",
+      "options": [
+        "Faydalı model için yenilik ve sanayiye uygulanabilirlik şartı aranırken buluş basamağı şartı aranmaz.",
+        "Patent yalnızca dış görünüşü korurken faydalı model yalnızca yazılım kodlarını korur.",
+        "Faydalı model başvuruları tescil gerektirmez, ürün üretildiği anda kendiliğinden başlar.",
+        "Patent Türkiye'de geçerliyken faydalı model yalnızca coğrafi işaretli ürünlere verilir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Her iki hak türü de teknik çözümleri korur ve yenilik ile sanayiye uygulanabilirlik ister; ancak patentten farklı olarak faydalı modelde buluş basamağı şartı aranmaz."
+    },
+    {
+      "question": "Bir girişimci geliştirdiği buluşun başvuru tarihinden önce dünyada kamuya açıklanıp açıklanmadığını görmek için WIPO Patentscope ve Espacenet üzerinde tarama yapmaktadır. Girişimcinin kontrol ettiği teknik bilgi birikimine ne ad verilir?",
+      "options": [
+        "Korsan kullanım",
+        "Tekniğin bilinen durumu",
+        "Coğrafi işaret tescili",
+        "Lisans sözleşmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Başvuru tarihinden önce kamuya açıklanmış tüm teknik bilgi birikimi 'tekniğin bilinen durumu' olarak adlandırılır ve buluşun yenilik değerlendirmesinde esas alınır."
+    },
+    {
+      "question": "Bir firmanın başka bir işletmeye ait tescilli logo ve ambalaj biçimini tüketiciyi yanıltacak şekilde kendi ürününde kullanması hangi hak ihlaline örnektir ve meslek ahlakı açısından neden sorunludur?",
+      "options": [
+        "Taklit ürün ihlalidir; emeğe saygı ve dürüst rekabet ilkelerini zedeler.",
+        "Korsan yazılımdır; yalnızca yazılım geliştiricilerin gelirini etkiler.",
+        "Rüçhan hakkı kullanımıdır; tüketicinin daha ucuza ürün almasını destekler.",
+        "Tersine mühendislik tescilidir; sektördeki Ar-Ge yatırımlarını hızlandırır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Başka bir işletmenin marka veya dış görünüş özelliklerinin izinsiz kopyalanması taklit ürün ihlalidir; haksız kazanca yol açarak dürüst rekabeti ve yenilikçi üretimi olumsuz etkiler."
+    },
+    {
+      "question": "TÜRKPATENT üzerinden sınai mülkiyet hakkı başvurusu yapmayı planlayan bir öğrencinin izleyeceği başvuru eylem planında hangi aşama diğerlerinden daha önce gelmelidir?",
+      "options": [
+        "Başvurunun resmî inceleme sonuçlarını takip etmek",
+        "Korumaya değer ürün bileşenini belirleyip uygun hak türünü seçmek",
+        "Başvuru harçlarını yatırıp elektronik sisteme belgeleri yüklemek",
+        "Ürünü seri üretime geçirip lisans anlaşmaları imzalamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doğru bir başvuru süreci, öncelikle ürünün hangi özelliğinin korunacağını belirlemek ve ona uygun koruma türünü seçmekle başlar; ön araştırma ve belge hazırlığı bundan sonra gelir."
+    }
+  ]
+}

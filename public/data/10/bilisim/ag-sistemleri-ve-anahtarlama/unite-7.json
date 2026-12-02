@@ -1,0 +1,124 @@
+{
+  "id": "10-bilisim-asa-u7",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 7,
+  "title": "Sanal Yerel Alan Ağları (VLAN)",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "VLAN Kavramı, Avantajları ve VLAN Türleri",
+      "coreIdea": "Sanal Yerel Alan Ağı (VLAN), tek bir fiziksel anahtar veya birbirine bağlı anahtarlar üzerindeki cihazları mantıksal gruplara ayırarak her grubu bağımsız bir ağ hâline getirme teknolojisidir. Varsayılan durumda tüm anahtar portları VLAN 1 üyesidir ve tek bir yayın alanı oluşturur. Yeni VLAN'lar tanımlandığında her VLAN kendi ayrı yayın etki alanına (broadcast domain) kavuşur; böylece ağ güvenliği artar, gereksiz yayın trafiği azalır ve yeni fiziksel anahtar satın alma maliyeti ortadan kalkar.",
+      "bulletPoints": [
+        "Data VLAN: Son kullanıcı bilgisayarları ve yazıcıların normal veri trafiğini taşımak için oluşturulan standart VLAN'lardır (1-1001 arası numaralanır).",
+        "Default VLAN (VLAN 1): Fabrika çıkışında tüm portların bağlı olduğu varsayılan VLAN'dır; silinemez ve yeniden adlandırılamaz. (1002-1005 ise ayrılmış/reserved VLAN'lardır.)",
+        "Native VLAN: 802.1Q trunk hattı üzerinden etiketsiz (untagged) taşınan trafik için ayrılır; güvenlik amacıyla varsayılan VLAN 1'den başka bir VLAN'a alınması önerilir.",
+        "Yönetim (Management) VLAN'ı anahtara uzaktan SSH/Telnet erişimi için SVI IP'si taşır; Ses (Voice) VLAN'ı ise IP telefon trafiğini önceliklendirir."
+      ],
+      "examTip": "Yazılılarda VLAN'ın dört temel faydası (güvenlik, performans artışı, yayın alanını bölme, maliyet düşürme) ile VLAN 1 ve Reserved VLAN (1002-1005) kuralları sıkça sorulur.",
+      "commonMistake": "VLAN 1'in silinebileceğini sanmak veya portları VLAN'lara atamadan yalnızca 'vlan 10' oluşturmanın trafiği böleceğini düşünmek.",
+      "codeExample": "VLAN Oluşturma ve Kontrol Komutları:\nSwitch(config)# vlan 10\nSwitch(config-vlan)# name Muhasebe\nSwitch(config-vlan)# exit\nSwitch(config)# vlan 20\nSwitch(config-vlan)# name Bilisim\nSwitch(config-vlan)# end\nSwitch# show vlan brief          ! Oluşturulan VLAN ve port listesini gör",
+      "textDiagram": "+---------------------------------------------------+\n|               FİZİKSEL ANAHTAR (Switch)           |\n|  [VLAN 10: Muhasebe]       [VLAN 20: Bilisim]     |\n|   Fa0/1   Fa0/2             Fa0/11   Fa0/12       |\n|    PC0     PC1               PC2      PC3         |\n|  (Yayın Alanı 1)           (Yayın Alanı 2)        |\n+---------------------------------------------------+\n  Not: VLAN 10 yayınları yalnızca Fa0/1-2'ye gider."
+    },
+    {
+      "heading": "Access, Trunk ve DTP Arayüz Modları",
+      "coreIdea": "Anahtar portları taşıdığı VLAN sayısına göre Access (Erişim) veya Trunk (Gövde) modunda çalıştırılır. Son kullanıcı cihazlarına (PC, yazıcı, sunucu) bağlanan portlar yalnızca tek bir VLAN'a hizmet veren Access modunda yapılandırılır. İki anahtar arasında veya anahtar ile yönlendirici arasında birden fazla VLAN trafiğini tek bir kablodan taşımak için ise IEEE 802.1Q etiketleme protokolünü kullanan Trunk modu etkinleştirilir.",
+      "bulletPoints": [
+        "Access Modu: 'switchport mode access' ve 'switchport access vlan <id>' komutlarıyla portu tek bir VLAN'a bağlar; Ethernet II çerçevesi taşır.",
+        "Trunk Modu: 'switchport mode trunk' ile birden fazla VLAN trafiğini IEEE 802.1Q etiketiyle tek fiziksel hat üzerinden geçirir; 'show interfaces trunk' ile izlenir.",
+        "İzinli VLAN Filtreleme: 'switchport trunk allowed vlan 10,20' komutuyla trunk hattından yalnızca belirli VLAN'ların geçmesine izin verilir.",
+        "DTP (Dinamik Trunk Protokolü): Portlar varsayılan 'dynamic auto' modundadır. Karşı taraf 'trunk' veya 'dynamic desirable' olursa hat otomatik Trunk'a dönüşür."
+      ],
+      "examTip": "Yazılılarda 'show vlan' komutunun çıktısında Trunk portların neden görünmediği sorulur; Trunk portlar belirli bir VLAN'a ait olmadığı için yalnızca 'show interfaces trunk' ile listelenir.",
+      "commonMistake": "İki anahtarı birbirine bağlarken aradaki portu Access bırakıp farklı VLAN'lardaki bilgisayarların birbirine ping atmasını beklemek.",
+      "codeExample": "Access ve Trunk Yapılandırması:\n! 1-5 arası portları VLAN 10 Access yapma\nSwitch(config)# interface range fastEthernet 0/1-5\nSwitch(config-if-range)# switchport mode access\nSwitch(config-if-range)# switchport access vlan 10\n\n! Anahtarlar arası Fa0/24 portunu Trunk yapıp filtreleme\nSwitch(config)# interface fastEthernet 0/24\nSwitch(config-if)# switchport mode trunk\nSwitch(config-if)# switchport trunk allowed vlan 10,20",
+      "textDiagram": "[Switch 1]                                  [Switch 2]\n  Fa0/1 (Access VLAN 10)                       Fa0/1 (Access VLAN 10)\n  Fa0/6 (Access VLAN 20)                       Fa0/6 (Access VLAN 20)\n        \\                                            /\n         +--- Fa0/24 [=== 802.1Q TRUNK ===] Fa0/24 ---+\n               (VLAN 10 + VLAN 20 Etiketli Trafik)"
+    },
+    {
+      "heading": "VTP (VLAN Trunking Protocol) ve vlan.dat Yönetimi",
+      "coreIdea": "Onlarca anahtarın bulunduğu büyük bir kurum ağında her anahtara tek tek girip aynı VLAN numaralarını ve isimlerini oluşturmak hem zaman kaybı yaratır hem de yazım hatalarına yol açar. VTP (VLAN Trunking Protocol), bir merkez sunucu anahtarda oluşturulan VLAN bilgilerini trunk hatları üzerinden aynı etki alanındaki diğer istemci anahtarlara otomatik olarak dağıtır. Ayrıca VLAN verileri startup-config dosyasında değil, flash bellekteki 'vlan.dat' dosyasında saklanır.",
+      "bulletPoints": [
+        "VTP aktarımı için tüm anahtarların aynı 'vtp domain' adına, aynı 'vtp password' parolasına ve aralarında aktif bir Trunk bağlantısına sahip olması gerekir.",
+        "VTP Server rolündeki anahtar VLAN oluşturabilir, silebilir ve diğer anahtarlara dağıtır; VTP Client rolündeki anahtar yalnızca gelen VLAN listesini alır, yerel değişiklik yapamaz.",
+        "VLAN yapılandırması NVRAM'deki startup-config dosyasına yazılmaz; Flash bellekteki 'vlan.dat' dosyasında tutulur.",
+        "Anahtarı sıfırlarken eski VLAN'ları silmek için 'delete flash:vlan.dat' komutu çalıştırılıp ardından 'reload' ile cihaz yeniden başlatılmalıdır."
+      ],
+      "examTip": "Yazılılarda 'Anahtarın NVRAM'ini (erase startup-config) sildiğimiz hâlde eski VLAN'lar neden hâlâ duruyor?' sorusu sorulur; çünkü VLAN'lar Flash bellekteki vlan.dat dosyasında saklanır.",
+      "commonMistake": "VTP Client modundaki bir anahtarda yeni VLAN oluşturmaya çalışmak veya anahtarlar arası bağlantıyı Trunk yapmadan VTP güncellemesi beklemek.",
+      "codeExample": "VTP Server ve Client Yapılandırması:\n! Anahtar 1 (VTP Server)\nAnahtar1(config)# vtp domain okul.local\nAnahtar1(config)# vtp password 123456\nAnahtar1(config)# vtp mode server\n\n! Anahtar 2 (VTP Client)\nAnahtar2(config)# vtp domain okul.local\nAnahtar2(config)# vtp password 123456\nAnahtar2(config)# vtp mode client\n\n! VLAN Veri Tabanını Tamamen Silme\nAnahtar1# delete flash:vlan.dat\nAnahtar1# reload",
+      "textDiagram": "[Anahtar 1: VTP Server]                         [Anahtar 2: VTP Client]\n Domain: okul.local                              Domain: okul.local\n VLAN 10, 20, 30 oluşturuldu  ===(Trunk)===>    VLAN 10, 20, 30 otomatik alındı\n (Flash: vlan.dat)                               (Flash: vlan.dat)"
+    },
+    {
+      "heading": "VLAN'lar Arası Yönlendirme (Inter-VLAN Routing)",
+      "coreIdea": "Farklı VLAN'lar birbirinden tamamen yalıtılmış ayrı mantıksal ağlar ve ayrı IP alt ağlarıdır; bu yüzden 2. katman anahtar kendi başına bir VLAN'dan diğerine veri aktaramaz. Farklı VLAN'lardaki cihazların haberleşebilmesi için 3. katman yönlendirme (Inter-VLAN Routing) yapılmalıdır. Geleneksel yöntemde her VLAN için yönlendiriciye ayrı bir fiziksel kablo çekilirken, modern 'Router-on-a-Stick' yönteminde tek bir fiziksel trunk kablo üzerinde sanal alt arayüzler (subinterface) oluşturularak maliyet ve port tasarrufu sağlanır.",
+      "bulletPoints": [
+        "Fiziksel Arayüz Yöntemi: Her VLAN için yönlendiricinin ayrı bir Ethernet portu kullanılır; VLAN sayısı arttıkça yönlendiricide port yetersizliği doğar.",
+        "Trunk ile Alt Arayüz Yöntemi (Router-on-a-Stick): Anahtarın yönlendiriciye giden portu 'switchport mode trunk' yapılır; yönlendiricide g0/0.10, g0/0.20 gibi alt arayüzler açılır.",
+        "Her alt arayüzde 'encapsulation dot1q <vlan_id>' komutuyla 802.1Q etiketleme tanımlanır ve o VLAN'ın ağ geçidi IP adresi atanır.",
+        "Alt arayüzlerin çalışabilmesi için ana fiziksel arayüzün (ör. interface g0/0) üzerinde mutlaka 'no shutdown' komutu uygulanmalıdır."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda 'encapsulation dot1q 10' satırını yazmadan alt arayüze IP adresi girilemeyeceğini ve ana fiziksel portta 'no shutdown' gerektiğini mutlaka belirt.",
+      "commonMistake": "Yönlendirici alt arayüzünü oluştururken 'encapsulation dot1q' komutunu atlamak veya uç cihazların varsayılan ağ geçidine alt arayüz IP'sini yazmayı unutmak.",
+      "codeExample": "Trunk ile VLAN'lar Arası Yönlendirme (Router-on-a-Stick):\n! 1) Anahtar tarafında yönlendiriciye giden port Trunk yapılır\nSwitch(config)# interface fastEthernet 0/24\nSwitch(config-if)# switchport mode trunk\n\n! 2) Yönlendirici tarafında fiziksel port açılır ve alt arayüzler kurulur\nRouter(config)# interface gigabitEthernet 0/0\nRouter(config-if)# no shutdown\nRouter(config-if)# exit\nRouter(config)# interface gigabitEthernet 0/0.10\nRouter(config-subif)# encapsulation dot1q 10\nRouter(config-subif)# ip address 192.168.1.1 255.255.255.0\nRouter(config-subif)# exit\nRouter(config)# interface gigabitEthernet 0/0.20\nRouter(config-subif)# encapsulation dot1q 20\nRouter(config-subif)# ip address 192.168.2.1 255.255.255.0",
+      "textDiagram": "                   [ Router0 ]\n                 g0/0 (no shutdown)\n                  |  |- g0/0.10 (dot1q 10 -> 192.168.1.1)\n                  |  |- g0/0.20 (dot1q 20 -> 192.168.2.1)\n                  |\n            (802.1Q Trunk)\n                  |\n                Fa0/24\n               [Switch0]\n              /         \\\n         VLAN 10       VLAN 20\n    (192.168.1.2)   (192.168.2.2)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi bir yerel ağda VLAN kullanmanın sağladığı avantajlardan biri DEĞİLDİR?",
+      "options": [
+        "Yayın etki alanını (broadcast domain) küçülterek performansı artırmak",
+        "Farklı departmanları mantıksal olarak izole edip güvenliği artırmak",
+        "Aynı anahtarı bölerek yeni fiziksel anahtar alma maliyetini düşürmek",
+        "Ağdaki tüm bilgisayarlara otomatik olarak genel (public) IP adresi dağıtmak"
+      ],
+      "correctIndex": 3,
+      "explanation": "VLAN'lar yayın alanlarını bölerek güvenlik, performans ve maliyet avantajı sağlar; ancak IP dağıtımı VLAN'ın değil DHCP sunucusunun görevidir."
+    },
+    {
+      "question": "İki anahtar arasındaki bir bağlantının birden fazla VLAN trafiğini IEEE 802.1Q protokolü ile taşıyabilmesi için ilgili arayüzde hangi komut çalıştırılmalıdır?",
+      "options": [
+        "switchport mode access",
+        "switchport mode trunk",
+        "switchport access vlan 1",
+        "no shutdown"
+      ],
+      "correctIndex": 1,
+      "explanation": "Birden fazla VLAN'a ait etiketli (802.1Q) trafiğin aynı fiziksel kablo üzerinden taşınabilmesi için arayüz 'switchport mode trunk' komutuyla trunk durumuna getirilmelidir."
+    },
+    {
+      "question": "Anahtar cihazda oluşturulmuş olan VLAN yapılandırma bilgileri hangi bellekte ve hangi dosya adıyla saklanır?",
+      "options": [
+        "NVRAM içinde startup-config dosyasında",
+        "RAM içinde running-config dosyasında",
+        "Flash bellek içinde vlan.dat dosyasında",
+        "ROM bellek içinde ios.bin dosyasında"
+      ],
+      "correctIndex": 2,
+      "explanation": "VLAN veri tabanı startup-config içinde değil, anahtarın Flash belleğinde yer alan 'vlan.dat' dosyasında tutulur; bu nedenle VLAN'ları silmek için 'delete flash:vlan.dat' komutu kullanılır."
+    },
+    {
+      "question": "Bir yönlendiricinin tek bir fiziksel arayüzü üzerinden farklı VLAN'lar arasında yönlendirme yapılırken alt arayüzün (subinterface) 802.1Q trunk trafiğini anlayabilmesi için hangi komut girilmelidir?",
+      "options": [
+        "switchport trunk allowed vlan 10",
+        "encapsulation dot1q 10",
+        "vtp mode server",
+        "switchport mode dynamic desirable"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yönlendirici alt arayüzünde ('Router(config-subif)#') 'encapsulation dot1q <vlan_numarasi>' komutu girilerek o alt arayüzün hangi VLAN etiketli paketleri işleyeceği tanımlanır."
+    },
+    {
+      "question": "Aynı VTP etki alanındaki bir merkez anahtarda oluşturulan VLAN'ların trunk hattı üzerinden diğer anahtarlara otomatik aktarılabilmesi için alıcı anahtarların VTP modu ne olmalıdır?",
+      "options": [
+        "Client",
+        "Access",
+        "Native",
+        "Dynamic Auto"
+      ],
+      "correctIndex": 0,
+      "explanation": "VTP Server rolündeki anahtar VLAN oluşturup yayınlarken, VTP Client rolündeki anahtarlar aynı etki alanı adı ve parola ile bu VLAN bilgilerini otomatik olarak alır."
+    }
+  ]
+}

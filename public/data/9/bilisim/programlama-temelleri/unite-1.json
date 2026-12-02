@@ -1,0 +1,123 @@
+{
+  "id": "9-bilisim-pt-u1",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Programlama Temelleri",
+  "unitNumber": 1,
+  "title": "Algoritma, Akış Diyagramları ve Problem Çözme",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Problem Çözme Aşamaları ve Algoritma Özellikleri",
+      "coreIdea": "Bilgisayara bir iş yaptırmadan önce sorunu iyi anlamak ve çözüm adımlarını kağıt üzerinde planlamak gerekir. Problem çözme süreci şu sırayla ilerler: problemi tanımlama, girdi-işlem-çıktı (IPO) analizi yapma, algoritma tasarlama, programa dönüştürme ve test etme. İyi bir algoritmanın belirsizliğe yer bırakmayan kesin adımları olmalı, her adımda uygulanabilir (etkin) olmalı ve mutlaka sonlu sayıda adımda bitmelidir.",
+      "examTip": "Yazılılarda 'Algoritmanın temel özellikleri nelerdir?' sorusu sık çıkar: Başlangıcı ve sonu bellidir (sonluluk), her adım nettir (kesinlik), girdi alır ve çıktı üretir, adımlar uygulanabilir (etkin) olmalıdır.",
+      "textDiagram": "[ Problemi Anla ] --> [ Girdi / İşlem / Çıktı Analizi ]\n                               |\n                               v\n[ Test Et & Düzelt ] <-- [ Kodla ] <-- [ Algoritma & Akış Şeması ]",
+      "commonMistakes": [
+        "Hiç analiz yapmadan ve algoritmayı kurmadan doğrudan kod yazmaya başlayıp mantık hatalarına düşmek.",
+        "Sonsuz döngüye giren bir adım dizisini geçerli algoritma sanmak; her algoritma sonlu adımda durmalıdır.",
+        "Algoritma adımlarını yoruma açık yazmak (örneğin 'Sayıyı biraz büyüt' yerine 'Sayıya 5 ekle' yazılmalıdır)."
+      ]
+    },
+    {
+      "heading": "Sözde Kod (Pseudocode) ve İzleme Tablosu (Dry Run)",
+      "coreIdea": "Sözde kod, algoritmayı belirli bir programlama dilinin katı yazım kurallarına takılmadan ama yapılandırılmış bir mantıkla ifade etme yöntemidir. BAŞLA, OKU, HESAPLA, EĞER...İSE, YAZ ve BİTİR gibi anlaşılır ifadeler kullanılır. Yazılan algoritmanın doğru çalışıp çalışmadığını kodlamadan önce görmek için değişkenlerin aldığı değerler adım adım kağıt üzerinde bir izleme tablosuna (dry run) yazılır.",
+      "examTip": "Sınavda verilen bir sözde kodun belirli girdiler için ekrana ne yazdıracağını bulmak için mutlaka sütunları değişken adlarından oluşan bir izleme tablosu çiz; kafadan takip ederken satır atlama riskini sıfırlarsın.",
+      "codeExample": "ALGORİTMA IndirimliFiyatHesapla\n1. BAŞLA\n2. OKU etiket_fiyati\n3. EĞER etiket_fiyati >= 500 İSE\n     odenecek = etiket_fiyati * 0.85\n   DEĞİLSE\n     odenecek = etiket_fiyati\n4. YAZ odenecek\n5. BİTİR",
+      "commonMistakes": [
+        "Sözde kod yazarken girdi (OKU) adımını atlayıp değeri tanımlanmamış bir değişkenle işlem yapmaya çalışmak.",
+        "İzleme tablosunda bir değişkenin yeni değeri hesaplandığında eski değerinin üzerine yazıldığını unutmak.",
+        "EĞER koşulunun yanlış olduğu durumda DEĞİLSE dalını yazmayı ihmal edip çıktı değişkenini boş bırakmak."
+      ]
+    },
+    {
+      "heading": "Akış Diyagramı (Flowchart) Sembolleri ve Kuralları",
+      "coreIdea": "Akış diyagramı, algoritmadaki adımların ve karar noktalarının standart geometrik şekiller ve yön oklarıyla görselleştirilmiş halidir. Elips şekli algoritmanın başlangıç ve bitişini, paralelkenar kullanıcıdan veri almayı veya ekrana çıktı vermeyi, dikdörtgen matematiksel işlem ve atamaları, eşkenar dörtgen (baklava) ise evet/hayır şeklinde dallanan karar yapılarını temsil eder. Akış okları genel olarak yukarıdan aşağıya ve soldan sağa yönelir.",
+      "examTip": "Yazılı sınavlarında akış diyagramı sembollerini çizme veya boş bırakılan sembolü tamamlama sorusu neredeyse kesindir. Özellikle Paralelkenar (Girdi/Çıktı) ile Dikdörtgen (İşlem) şekillerini birbirine karıştırma.",
+      "textDiagram": "  ( BAŞLA )          --> Elips: Başlangıç / Bitiş\n      |\n      v\n / OKU not /         --> Paralelkenar: Girdi / Çıktı\n      |\n      v\n< not >= 50 ? >      --> Baklava: Karar (Evet / Hayır)\n  |        |\nEvet     Hayır\n  |        |\n  v        v\n[Geçti]  [Kaldı]     --> İşlem / Çıktı dalları\n  |        |\n  +---+----+\n      v\n  ( BİTİR )",
+      "commonMistakes": [
+        "Baklava (karar) sembolünün içine soru yerine doğrudan işlem ataması (`x = x + 1`) yazmak.",
+        "Karar sembolünden en az iki çıkış oku (Doğru/Yanlış veya Evet/Hayır) çıkarmayı unutmak.",
+        "Başla ve Bitir dışında kalan normal işlem adımlarını elips içine çizmek."
+      ]
+    },
+    {
+      "heading": "Üç Temel Algoritmik Akış Yapısı",
+      "coreIdea": "Bütün bilgisayar programları karmaşık görünse de temel olarak üç yapı taşından oluşur: Sıralı yapı (adımların yukarıdan aşağıya sırayla çalışması), Koşullu yapı (bir şarta göre farklı dallardan birinin seçilmesi) ve Tekrarlı yapı (belirli bir şart sağlandığı sürece veya belirli sayıda adımın döngü halinde yinelenmesi). Bir problemin çözümünde bu üç yapı ihtiyaca göre bir arada kullanılır.",
+      "examTip": "Sınavda verilen bir günlük hayat örneği ya da kod parçası için 'Hangi akış yapıları kullanılmıştır?' diye sorulursa: Veri okuma ve basit hesaplamalar Sıralı, şart kontrolleri Koşullu, tekrar eden toplama/sayma işlemleri Tekrarlı yapıdır.",
+      "codeExample": "# 3 Öğrencinin Notunu Okuyup Geçme Durumunu Gösteren Sözde Kod\n1. BAŞLA\n2. sayac = 1                           # Sıralı adım\n3. TEKRARLA (sayac <= 3)               # Tekrarlı (Döngü) yapı\n     OKU puan\n     EĞER puan >= 50 İSE               # Koşullu (Karar) yapı\n       YAZ \"Geçti\"\n     DEĞİLSE\n       YAZ \"Kaldı\"\n     sayac = sayac + 1\n4. BİTİR",
+      "commonMistakes": [
+        "Tekrarlı yapıda sayaç değişkenini artırmayı unutup algoritmayı sonsuz döngüde bırakmak.",
+        "Sıralı adımlarda mantıksal sırayı bozmak (örneğin ortalamayı hesapladıktan sonra sınav puanlarını okumaya çalışmak).",
+        "Koşullu yapıda iki ayrı şarta göre tek bir çıktı verilecekken iki dalı birleştirmeden akışı kopuk bırakmak."
+      ]
+    },
+    {
+      "heading": "Algoritmadan Python Koduna Geçiş",
+      "coreIdea": "Kağıt üzerinde doğrulanan algoritma ve akış diyagramı, programlama dilinin sözdizimine (syntax) uyarlanarak çalıştırılabilir koda dönüştürülür. Python dilinde kullanıcıdan veri almak için `input()`, sayıya çevirmek için `int()` veya `float()`, ekrana yazdırmak için ise `print()` fonksiyonu kullanılır. Kod yazarken açıklamalar için `#` yorum satırı eklemek ve blokları düzenli girintilemek okunabilirliği artırır.",
+      "examTip": "Uygulama ve yazılı sınavlarında kısa bir akış diyagramının Python karşılığını yazman istenebilir. `OKU` yerine `input()`, `YAZ` yerine `print()` yazıldığını ve sayısal işlem yapılacaksa `int()` dönüşümü gerektiğini unutma.",
+      "codeExample": "# Sözde kodun Python programlama diline aktarımı\n# Adım 1: Kullanıcıdan iki kenar uzunluğunu al\nkisa_kenar = float(input(\"Kısa kenarı girin: \"))\nuzun_kenar = float(input(\"Uzun kenarı girin: \"))\n\n# Adım 2: Çevre ve alanı hesapla\ncevre = 2 * (kisa_kenar + uzun_kenar)\nalan = kisa_kenar * uzun_kenar\n\n# Adım 3: Sonuçları ekrana yazdır\nprint(\"Dikdörtgenin Çevresi:\", cevre)\nprint(\"Dikdörtgenin Alanı:\", alan)",
+      "commonMistakes": [
+        "Python'da `input()` ile alınan sayıyı `int()` veya `float()` içine almadan çarpma/toplama yapmaya çalışmak.",
+        "Değişkenlere değer atarken matematikteki gibi sonucu sola değil sağa yazmak (`cevre = ...` yerine `2*(a+b) = cevre` yazmak).",
+        "Programda tek bir mantık hatası çıktığında tüm kodu silmek; adım adım çıktı kontrolüyle sorunlu satırı bulmak gerekir."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir problemin çözümü için geliştirilen algoritma adımlarının sonsuz bir döngüye girmeden belirli bir adımda durması, algoritmanın hangi temel özelliğini ifade eder?",
+      "options": [
+        "Sonluluk",
+        "Genellik",
+        "Gizlilik",
+        "Taşınabilirlik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sonluluk ilkesi, bir algoritmanın verilen geçerli girdiler için sonsuza kadar çalışmak yerine mutlaka sonlu sayıda adımda tamamlanıp bitmesi gerektiğini ifade eder."
+    },
+    {
+      "question": "Akış diyagramında kullanıcıdan bir sayı değerini almak (OKU) ve hesaplanan sonucu ekranda göstermek (YAZ) için hangi geometrik sembol kullanılır?",
+      "options": [
+        "Dikdörtgen",
+        "Eşkenar dörtgen (Baklava)",
+        "Paralelkenar",
+        "Elips"
+      ],
+      "correctIndex": 2,
+      "explanation": "Akış diyagramlarında girdi ve çıktı işlemleri paralelkenar ile, hesaplama/atama işlemleri dikdörtgen ile, kararlar baklava ile, başla/bitir ise elips ile gösterilir."
+    },
+    {
+      "question": "Aşağıdaki sözde kod çalıştırıldığında ve girdi olarak `a = 4`, `b = 7` verildiğinde ekrana hangi değer yazılır?\n1. BAŞLA\n2. OKU a, b\n3. a = a + b\n4. b = a - b\n5. a = a - b\n6. YAZ a, b\n7. BİTİR",
+      "options": [
+        "4, 7",
+        "11, 4",
+        "7, 4",
+        "7, 11"
+      ],
+      "correctIndex": 2,
+      "explanation": "İzleme tablosu yapalım: Başta a=4, b=7. Adım 3'te a=4+7=11. Adım 4'te b=11-7=4. Adım 5'te a=11-4=7. Sonuç olarak iki değişkenin değerleri yer değiştirir ve ekrana 7, 4 yazılır."
+    },
+    {
+      "question": "Bir bilişim öğrencisi okul kantini için sipariş tutarı hesaplayan bir program yazacaktır. İlk olarak yapması gereken en doğru adım hangisidir?",
+      "options": [
+        "Hemen Python editörünü açıp rastgele değişkenler oluşturmak",
+        "Problemi analiz ederek gerekli girdileri, hesaplama kurallarını ve beklenen çıktıyı belirlemek",
+        "Bilgisayarın RAM kapasitesini yükseltmek",
+        "Ekrana süslü başlık yazdıran print komutlarını yazmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Problem çözmenin ilk ve en önemli adımı problemi anlamak ve girdi-işlem-çıktı (IPO) analizini yaptıktan sonra algoritmayı kurmaktır."
+    },
+    {
+      "question": "Akış diyagramlarında karar verme (koşul sınama) sembolü olan eşkenar dörtgenle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "İçerisine yalnızca 'BAŞLA' veya 'BİTİR' yazılır",
+        "Yalnızca tek bir giriş ve tek bir çıkış okuna sahip olmalıdır",
+        "İçerisinde sonucu Doğru/Yanlış (Evet/Hayır) olan bir karşılaştırma yer alır ve iki farklı çıkış oku bulunur",
+        "Değişken tanımlamak için kullanılır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Karar sembolü bir koşulu sınar ve koşulun sağlanıp sağlanmamasına göre akışı Evet (Doğru) veya Hayır (Yanlış) kollarından birine yönlendirir."
+    }
+  ]
+}

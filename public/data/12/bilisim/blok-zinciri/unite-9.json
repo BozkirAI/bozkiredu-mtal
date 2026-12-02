@@ -1,0 +1,146 @@
+{
+  "id": "12-bilisim-bz-u9",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 9,
+  "title": "Merkeziyetsiz Organizasyonlar",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "DAO (Merkeziyetsiz Otonom Organizasyon) Kavramı",
+      "coreIdea": "DAO (Decentralized Autonomous Organization), herhangi bir yönetici, yönetim kurulu veya kontrol merkezine bağlı olmadan kendi kendini organize ederek işleyen blok zincir tabanlı topluluk ve kuruluş yapısıdır. Genel amaçlı programlanabilir blok zincir ağları üzerinde çalışan DAO'lar, karar alma ve kaynak yönetimi süreçlerini akıllı sözleşmelere devrederek insan hatasını ve yatırımcı fonlarının keyfî biçimde manipüle edilmesini ortadan kaldırır. Sistemdeki tüm kurallar açık kaynak kodlu olarak yayımlandığı için şeffaf ve özerk bir işleyiş sunar.",
+      "bulletPoints": [
+        "Merkezî bir otorite veya hiyerarşik yönetici kadrosu bulunmaz; yönetim doğrudan akıllı sözleşmelerle sağlanır.",
+        "Açık kaynak kodlu yapısı sayesinde organizasyonun çalışma kuralları herkes tarafından incelenebilir.",
+        "Otonom işleyiş, insan kaynaklı hataları ve fonların tek elden kötüye kullanılmasını engellemeyi hedefler.",
+        "Genel amaçlı programlanabilir blok zincir altyapısı üzerinde çalışarak kalıcı kayıt tutar."
+      ],
+      "examTip": "Yazılı sınavlarda DAO'nun açılımını (Merkeziyetsiz Otonom Organizasyon) ve temel amacının fon manipülasyonu ile insan hatasını ortadan kaldırmak olduğunu mutlaka yaz.",
+      "commonMistake": "DAO'ların arka planda mutlaka tek bir şirket müdürü veya gizli yönetim kurulu tarafından kontrol edildiğini sanmak.",
+      "textDiagram": "+--------------------+       +-------------------------+       +--------------------+\n|   TOPLULUK ÜYESİ   | ----> |    AKILLI SÖZLEŞMELER   | ----> |   OTONOM UYGULAMA  |\n| (Açık Kodu Görür)  |       | (Şeffaf ve Kurallı Kod) |       | (Aracısız İşlem)   |\n+--------------------+       +-------------------------+       +--------------------+"
+    },
+    {
+      "heading": "DAO Yönetişimi: Teklifler, Oylama ve Denetim",
+      "coreIdea": "Geleneksel şirketlerde kararlar üstten aşağıya hiyerarşik bir düzenle alınırken DAO yapılarda her bir üye işleyiş protokolünü doğrudan denetleyebilme hakkına sahiptir. Organizasyonun işleyiş protokolünü belirleyen kurallar blok zincire kaydedilir ve yeni kararlar topluluğa sunulan teklifler (proposal) aracılığıyla şekillenir. Bir teklif katılımcı üyelerin çoğunluğunun kabul oyunu aldığında veya ağ mutabakatında belirlenen onay eşiğini geçtiğinde başka bir onaya gerek kalmadan otomatik olarak uygulamaya konur ve zincire işlenir.",
+      "bulletPoints": [
+        "Hiyerarşik düzen yerine tüm üyelerin eşit erişimle protokolü denetleyebildiği yatay yapı benimsenir.",
+        "Karar süreçleri üyelere sunulan yazılı tekliflerin (proposal) oylanmasıyla yürütülür.",
+        "Çoğunluk oyu veya mutabakat kuralı sağlandığında karar akıllı sözleşme tarafından kendiliğinden uygulanır.",
+        "Alınan tüm kararlar ve oylama sonuçları blok zincir defterine değiştirilemez şekilde işlenir."
+      ],
+      "examTip": "Çoktan seçmeli sorularda 'DAO özelliklerinden hangileri doğrudur?' türü maddeli sorularda 'Yönetim merkezi vardır' ifadesinin kesinlikle yanlış olduğunu işaretle.",
+      "commonMistake": "DAO'da oylama bittikten sonra kararı uygulamak için ayrıca bir genel müdür imzası gerektiğini düşünmek.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract BasitDAO {\n    struct Teklif {\n        string baslik;\n        uint256 kabulOyu;\n        bool uygulandi;\n    }\n    mapping(uint256 => Teklif) public teklifler;\n    uint256 public uyeSayisi = 100;\n\n    function oylaVeUygula(uint256 id) public {\n        teklifler[id].kabulOyu += 1;\n        if (teklifler[id].kabulOyu > uyeSayisi / 2) {\n            teklifler[id].uygulandi = true;\n        }\n    }\n}"
+    },
+    {
+      "heading": "Merkeziyetsiz Uygulamalar (DApps) ve P2P Mimarisi",
+      "coreIdea": "Merkeziyetsiz uygulamalar (Decentralised Applications - DApps), tek bir kurumsal sunucuda barındırılmak yerine blok zincir ağındaki tüm düğümler üzerinde eşzamanlı çalışan açık kaynaklı yazılımlardır. Geleneksel uygulamalarda (Apps) kullanıcı verileri ve işlem onayları tek bir merkezî otoritenin sunucularından geçerken, DApp mimarisinde üçüncü taraf aracı bulunmaz ve ağ eşler arası (Peer-to-Peer / P2P) protokolle işler. Bu sayede uygulamanın kontrolü ve veri sahipliği tek bir şirkette değil sistemdeki kullanıcıların kendisinde toplanır.",
+      "bulletPoints": [
+        "DApp uygulamaları tek bir merkezî sunucu yerine dağıtık ağdaki tüm düğümlerde çalıştırılır.",
+        "Üçüncü taraf aracı ortadan kalktığı için iletişim eşler arası (P2P) ağ yapısıyla kurulur.",
+        "İşlemleri durdurabilecek veya sansürleyebilecek tekil bir merkezî otorite yoktur.",
+        "Veri kontrolü ve uygulama geleceği doğrudan ağ katılımcılarının elindedir."
+      ],
+      "examTip": "Sınavda 'Apps ile DApps arasındaki fark nedir?' sorusuna sunucu yapısı (tekil merkezî sunucu vs tüm düğümler), aracı varlığı ve P2P ağ mimarisi üzerinden net kıyaslama yaz.",
+      "commonMistake": "Mobil mağazalardan indirilen herhangi bir finans veya sohbet uygulamasının internet üzerinden çalıştığı için otomatik olarak DApp olduğunu sanmak.",
+      "textDiagram": "GELENEKSEL APP (Merkezî)              DApp (Merkeziyetsiz / P2P)\n+----------+     +-----------+        +-------+       +-------+\n| Kullanıcı| <-> | Tek Sunucu|        | Düğüm | <---> | Düğüm |\n+----------+     +-----------+        +-------+       +-------+\n                       ^                   ^               ^\n                 (Tek Otorite)             +-----> [Düğüm] <+"
+    },
+    {
+      "heading": "DApp’ların Dört Temel Özelliği ve Kullanım Alanları",
+      "coreIdea": "Bir yazılımın DApp olarak nitelendirilebilmesi için dört temel ilkeyi bir arada taşıması gerekir: kodu herkese açık (açık kaynak kodlu) olmalı ve değişiklikler kullanıcı çoğunluğunun fikir birliğiyle yapılmalıdır; tüm işlem kayıtları merkeziyetsiz ağdaki tüm düğümlerde yedekli depolanmalıdır; ağı doğrulayan katılımcılar belirlenmiş bir değerle ödüllendirilerek ağ teşvikleri sunulmalıdır; son olarak işlemin değerini kanıtlayan özel bir kriptografik algoritma üzerinde anlaşma sağlanmalıdır. Bu özellikler sayesinde DApps; merkeziyetsiz finans (DeFi), kripto para borsaları, oyunlar, tedarik takibi, sosyal medya ve pazar yeri uygulamalarında yaygın biçimde kullanılır.",
+      "bulletPoints": [
+        "Açık Kaynak Kodlu: Kodlar herkesçe incelenebilir; güncellemeler topluluk fikir birliğiyle yapılır.",
+        "Merkeziyetsiz: Tüm kayıtlar ağdaki bütün düğümlerde tutulur ve tek noktadan çökme riski önlenir.",
+        "Ağ Teşvikleri: Sistemi doğrulayan düğümler belirlenmiş token/değer ödülleriyle motive edilir.",
+        "Kriptografik Algoritma: Yapılan işlemler özel şifreleme ve mutabakat algoritmasıyla kanıtlanır."
+      ],
+      "examTip": "Test sorularında DApp kullanım alanları sorulduğunda DeFi, kripto para borsaları, blok zincir oyunları ve tedarik takibini doğru; klasik merkezî 'menkul kıymetler borsaları'nı ise DApp dışı örnek olarak ayır.",
+      "commonMistake": "Geleneksel menkul kıymet borsalarını merkezî denetim ve sunucu yapısına rağmen DApp uygulaması saymak.",
+      "textDiagram": "DApp TEMEL ÖZELLİKLERİ                 KULLANIM SEKTÖRLERİ\n1. Açık Kaynak Kod + Fikir Birliği  -->  * DeFi (Merkeziyetsiz Finans)\n2. Tüm Düğümlerde Dağıtık Kayıt     -->  * Kripto Para Borsaları\n3. Doğrulayıcılara Ağ Teşvikleri    -->  * Blok Zincir Oyunları\n4. Kriptografik Kanıt Algoritması   -->  * Sosyal Medya & Tedarik Takibi"
+    },
+    {
+      "heading": "Blok Zincir Hukuku ve Küresel Düzenleme Alanları",
+      "coreIdea": "TDK'ye göre toplumu düzenleyen ve devletin yaptırım gücünü belirleyen yasaların bütünü olan hukuk, blok zincir teknolojisinin günlük yaşama ve kurumsal dünyaya sağlıklı entegrasyonu için kritik öneme sahiptir. Ülkeler arasında farklı yaklaşımlar bulunsa da hukuki düzenlemeler genellikle blok zincir teknolojisinin kendisinden ziyade onun uygulama alanlarına odaklanır. Özellikle kripto varlıklar, müşteri tanıma (KYC), ödeme sistemleri, vergilendirme ve kara para aklamayla mücadele gibi konularda uluslararası uyumun sağlanması büyük önem taşır.",
+      "bulletPoints": [
+        "Devletler, teknolojinin kamusal ve ticari etkilerini yönetmek için yasal çerçeveler oluşturur.",
+        "Düzenlemeler en çok kripto para birimleri, ödeme sistemleri ve müşteri tanıma süreçlerini kapsar.",
+        "Merkeziyetsiz yapı; vergilendirme ve kara para aklamanın önlenmesi konularında yeni hukuki sorunlar doğurur.",
+        "Sınır ötesi işlem yapabilen ağların hedefine ulaşması için ülkeler arası hukuki uyum şarttır."
+      ],
+      "examTip": "Yazılı sınavda 'Blok zincir hukukunun odaklandığı başlıca konular nelerdir?' sorusuna kripto varlıklar, vergilendirme, müşteri tanıma, ödeme sistemleri ve kara para aklamayla mücadele başlıklarını yaz.",
+      "commonMistake": "Yasal düzenlemelerin doğrudan hash algoritmasını veya veri yapısını yasakladığını sanmak; oysa düzenlemeler kullanım ve finansal uygulama alanlarına yöneliktir.",
+      "textDiagram": "[Blok Zincir Uygulama Alanları]\n  |-- Kripto Varlıklar & Vergilendirme\n  |-- Ödeme Sistemleri\n  |-- Müşteri Tanıma (KYC)\n  |-- Kara Para Aklamayla Mücadele\n        |\n        v\n[Ulusal Yasalar + Uluslararası Hukuki Uyum İhtiyacı]"
+    },
+    {
+      "heading": "Türkiye’de Kripto Varlık Mevzuatı ve TCMB Yönetmeliği",
+      "coreIdea": "Türkiye Cumhuriyet Merkez Bankası (TCMB) tarafından 16 Nisan 2021 tarihli ve 31456 sayılı Resmî Gazete'de 'Ödemelerde Kripto Varlıkların Kullanılmamasına Dair Yönetmelik' yayımlanmıştır. Yönetmelikte kripto varlıklar; dağıtık defter teknolojisiyle sanal olarak oluşturulup dijital ağlardan dağıtılan, ancak itibari para, kaydi para, elektronik para, ödeme aracı, menkul kıymet veya diğer sermaye piyasası aracı sayılmayan gayri maddi varlıklar olarak tanımlanır. Bu düzenleme kripto varlıkların alınıp satılmasını tamamen yasaklamaz; yalnızca mal ve hizmet ödemelerinde doğrudan veya dolaylı olarak ödeme aracı şeklinde kullanılmasını yasaklar.",
+      "bulletPoints": [
+        "Yönetmelik tarihi ve kaynağı: 16 Nisan 2021, 31456 sayılı Resmî Gazete (TCMB).",
+        "Hukuki nitelik: Kripto varlıklar itibari para, elektronik para, ödeme aracı veya menkul kıymet değildir; gayri maddi varlıktır.",
+        "Temel hüküm: Kripto varlıklar alışveriş ve ödemelerde doğrudan ya da dolaylı biçimde kullanılamaz.",
+        "Sınır: Yönetmelik kripto varlığa sahip olmayı yasaklamaz, yalnızca ödeme aracı olarak kullanılmasını engeller."
+      ],
+      "examTip": "Sınavda 16 Nisan 2021 TCMB Yönetmeliği sorulduğunda iki kilit noktayı vurgula: kripto varlık 'gayri maddi varlık'tır ve ödemelerde doğrudan veya dolaylı olarak kullanılamaz.",
+      "commonMistake": "TCMB Yönetmeliği'nin kripto varlıkların alım satımını tamamen yasakladığını veya kripto varlıkları elektronik para saydığını düşünmek.",
+      "textDiagram": "+-------------------------------------------------------------------+\n| 16 Nisan 2021 - TCMB Yönetmeliği (31456 Sayılı Resmî Gazete)      |\n+-------------------------------------------------------------------+\n| Tanım   : Dağıtık defter tabanlı 'Gayri Maddi Varlık'             |\n| Değil   : İtibari para / Elektronik para / Menkul kıymet / Ödeme  |\n| Yasak   : Ödemelerde doğrudan veya dolaylı kullanım               |\n| Serbest : Varlık olarak bulundurma (Yönetmelik varlığı yasaklamaz)|\n+-------------------------------------------------------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Merkeziyetsiz Otonom Organizasyon (DAO) yapısıyla ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+      "options": [
+        "Genel amaçlı programlanabilir bir blok zincir ağı kullanır.",
+        "Herhangi bir kontrol ve yönetim merkezine bağlı olmadan çalışır.",
+        "Kararların alınması ve uygulanması için hiyerarşik bir yönetim merkezi bulunur.",
+        "Kurallar akıllı sözleşmelerle yürütülür ve açık kaynak kodludur."
+      ],
+      "correctIndex": 2,
+      "explanation": "DAO yapılarında hiyerarşik bir yönetim veya kontrol merkezi bulunmaz; kararlar üyelerin teklifleri oylamasıyla ve akıllı sözleşmelerle otonom olarak yürütülür."
+    },
+    {
+      "question": "Merkeziyetsiz uygulamaların (DApps) geleneksel merkezî uygulamalardan (Apps) ayrıldığı en temel ağ ve barındırma özelliği aşağıdakilerden hangisidir?",
+      "options": [
+        "Tek bir güçlü sunucuda barındırılmaları",
+        "Eşler arası (P2P) ağ üzerinde ve tüm düğümlerde çalışmaları",
+        "Kaynak kodlarının tamamen kapalı tutulması",
+        "Her işlemde mutlaka üçüncü taraf aracı gerektirmeleri"
+      ],
+      "correctIndex": 1,
+      "explanation": "DApps, tek bir merkezî sunucu yerine dağıtık blok zincir ağındaki tüm düğümlerde P2P mantığıyla çalışır, açık kaynaklıdır ve aracı gerektirmez."
+    },
+    {
+      "question": "Bir DApp ekosisteminde ağı doğrulayan katılımcıların sistemde kalmasını ve dürüst çalışmasını destekleyen mekanizma aşağıdakilerden hangisidir?",
+      "options": [
+        "Merkezî veritabanı kilidi",
+        "Ağ teşvikleri (ödüllendirme)",
+        "Kapalı kaynak lisanslama",
+        "Fiziksel noter onayı"
+      ],
+      "correctIndex": 1,
+      "explanation": "DApp'ın dört temel özelliğinden biri olan ağ teşvikleri, blok zincir doğrulayıcılarının belirlenmiş bir değerle ödüllendirilmesiyle sistemin sürekliliğini sağlar."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi merkeziyetsiz uygulamaların (DApps) yaygın kullanım alanları arasında yer almaz?",
+      "options": [
+        "Merkeziyetsiz finans (DeFi) uygulamaları",
+        "Merkeziyetsiz kripto para borsaları",
+        "Blok zincir tabanlı oyunlar",
+        "Merkezî denetimli geleneksel menkul kıymetler borsaları"
+      ],
+      "correctIndex": 3,
+      "explanation": "DeFi uygulamaları, kripto para borsaları, oyunlar, sosyal medya ve tedarik takip sistemleri DApp alanlarıdır; geleneksel menkul kıymetler borsaları ise merkezî kurumsal yapılardır."
+    },
+    {
+      "question": "TCMB tarafından 16 Nisan 2021 tarihinde yayımlanan 'Ödemelerde Kripto Varlıkların Kullanılmamasına Dair Yönetmelik' uyarınca kripto varlıklar hakkında hangisi söylenebilir?",
+      "options": [
+        "Alışverişlerde doğrudan veya dolaylı ödeme aracı olarak kullanılamazlar.",
+        "Resmî elektronik para ve menkul kıymet statüsündedirler.",
+        "Kredi kartı yerine geçerli bir ödeme aracı olarak tanımlanmışlardır.",
+        "İtibari para ile aynı yasal niteliğe sahiptirler."
+      ],
+      "correctIndex": 0,
+      "explanation": "Yönetmelik kripto varlıkları gayri maddi varlık olarak tanımlar ve itibari para, elektronik para veya menkul kıymet saymaz; ödemelerde doğrudan veya dolaylı olarak kullanılmalarını yasaklar."
+    }
+  ]
+}

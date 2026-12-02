@@ -1,0 +1,224 @@
+{
+  "id": "12-bilisim-sm-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sosyal Medya",
+  "unitNumber": 3,
+  "title": "Veri Analizi ve Grafikler",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Veri, Enformasyon, Bilgi Kavramları ve Bilgi Piramidi",
+      "coreIdea": "Günlük konuşmalarda eş anlamlı sanılsa da veri, enformasyon ve bilgi birbirinden farklı aşamaları temsil eder. Veri; henüz yorumlanmamış ham gerçekler, ölçümler ve sembollerdir (örneğin 'Emre sınavdan 95 aldı'). Bir veri kümesinin analiz edilip karşılaştırılması ve özetlenmesiyle 'kim, ne, nerede, ne zaman' sorularını yanıtlayan enformasyon ortaya çıkar ('Emre sınıfta en yüksek puanı aldı'). Bilgi ise kurallar, deneyim ve sentez yardımıyla örüntüleri ve eğilimleri açıklayarak 'nasıl' sorusunu yanıtlayan en değerli düzeydir.",
+      "bulletPoints": [
+        "Veri (Data): Gözlem veya deneyle toplanan ham ölçüm ve olgulardır; tek başına bağlam veya karşılaştırma sunmaz.",
+        "Enformasyon (Information): Bir veri kümesinin özetlenmesi ve kıyaslanmasıyla elde edilir; belirli bir bağlam içinde anlam taşır.",
+        "Bilgi (Knowledge): Veri içindeki desenleri ve geleceğe dönük eğilimleri yakalayıp karar vermeyi sağlayan zihinsel sentez ürünüdür.",
+        "Bilgi piramidinde alttan üste (Veri -> Enformasyon -> Bilgi) çıkıldıkça değer artar ve kurumlar için karar alma gücü yükselir."
+      ],
+      "examTip": "Yazılılarda üç kavram için birer örnek cümle verilip hangisinin veri, hangisinin enformasyon ve hangisinin bilgi olduğunu eşleştirmen istenir.",
+      "commonMistake": "Veri ile enformasyonu aynı sanmak; tek bir ölçüm sonucu ham veriyken, sınıf ortalamasıyla kıyaslanmış sonuç enformasyondur.",
+      "textDiagram": "BİLGİ PİRAMİDİ (ALTTAN ÜSTE DEĞER ARTIŞI)\n                  /\\\n                 /  \\      BİLGİ (Knowledge)\n                /    \\     Sentez, eğilim, 'Nasıl?' -> Karar verme\n               /------\\\n              /        \\   ENFORMASYON (Information)\n             /          \\  Analiz, özetleme -> 'Kim, ne, nerede, ne zaman?'\n            /------------\\\n           /              \\ VERİ (Data)\n          /________________\\ Ham gerçekler, ölçüm ve semboller"
+    },
+    {
+      "heading": "Veri Türleri: Nitel (Nominal, Ordinal) ve Nicel (Interval, Ratio)",
+      "coreIdea": "Veriler taşıdıkları bilgi ve üzerinde yapılabilecek matematiksel işlemlere göre nitel ve nicel olarak iki ana gruba ayrılır. Sayıyla ifade edilemeyen kategori ve sıralamalar nitel veriyi oluştururken; ölçüm veya sayma sonucu elde edilen sayısal değerler nicel veri sayılır. Sınıflanabilen (nominal) nitel veride yalnızca grup ayrımı yapılırken, sıralanabilen (ordinal) nitel veride büyüklük sırası kurulabilir; eşit aralıklı (interval) nicel veride fark alınabilir ancak kesin sıfır olmadığı için oranlanamazken, sürekli (ratio) nicel veride kesin sıfır noktası bulunduğu için hem fark hem oran hesaplanabilir.",
+      "bulletPoints": [
+        "Sınıflanabilen (Nominal) Nitel: Meslek ve plaka kodu gibi sıralanamayan kategorilerdir; medeni hâl veya PCR sonucu gibi iki seçenekli olanlara binominal denir.",
+        "Sıralanabilen (Ordinal) Nitel: Madalya (altın/gümüş/bronz), derece (1., 2., 3.), eğitim veya gelir düzeyi gibi sıralanabilen ama aradaki farkı ölçülemeyen veridir.",
+        "Eşit Aralıklı (Interval) Nicel: Sıcaklık (°C), sınav puanı ve IQ skoru gibi sıfırın yokluk anlamına gelmediği ve iki katı gibi oran kurulamadığı verilerdir.",
+        "Sürekli (Ratio) Nicel: Uzunluk (0 cm), ağırlık (0 g) ve kişi sayısı gibi sıfırın mutlak yokluğu gösterdiği, farkın da oranın da anlamlı olduğu verilerdir."
+      ],
+      "examTip": "Sınavda en kritik ayrım: Plaka kodu veya telefon numarası rakamlardan oluşsa bile matematiksel işlem yapılamadığı için nicel değil, nominal nitel veridir; sıcaklık (°C) ise interval veridir.",
+      "commonMistake": "Sınavdan 0 puan almayı veya 0 °C sıcaklığı mutlak yokluk sanıp Ratio veri kabul etmek; oysa 100 puan alan 50 puan alanın iki katı zeki değildir.",
+      "textDiagram": "VERİ TÜRLERİ VE YAPILABİLECEK İŞLEMLER\n+------------------------------+------------------------+---------------------+\n| Veri Türü                    | Yapılabilen İşlemler   | Örnekler            |\n+------------------------------+------------------------+---------------------+\n| Nitel - Sınıflanabilen       | Kategori ayırma        | Cinsiyet, Meslek,   |\n|         (Nominal/Binominal)  | (Sıralama/toplama yok) | Plaka Kodu (06, 07) |\n| Nitel - Sıralanabilen        | Sıralama, az-çok,      | Madalya, 1./2./3.,  |\n|         (Ordinal)            | küçük-büyük kıyaslama  | Eğitim Seviyesi     |\n| Nicel - Eşit Aralıklı        | Sıralama + Fark alma   | Sıcaklık (°C), IQ,  |\n|         (Interval)           | (Oranlama YAPILAMAZ)   | Sınav Puanları      |\n| Nicel - Sürekli              | Sıralama + Fark + Oran | Uzunluk, Ağırlık,   |\n|         (Ratio)              | (Kesin sıfır vardır)   | Kişi Sayısı         |\n+------------------------------+------------------------+---------------------+"
+    },
+    {
+      "heading": "Ölçme Biçimleri, Veri Toplama Yöntemleri ve Kaynakları",
+      "coreIdea": "Veri toplama sürecinde bir özelliğin kendi cinsinden birimle ölçülmesine doğrudan ölçme (örneğin uzunluğu metreyle ölçmek -> sürekli/ratio veri), başka bir araç üzerinden ölçülmesine ise dolaylı ölçme (örneğin başarıyı sınavla ölçmek -> eşit aralıklı/interval veri) denir. Araştırmacılar veri toplarken gözlem, deney, anket ve görüşme yöntemlerinden yararlanır. Verinin bizzat araştırmacı tarafından sahadan ilk elden toplanması birincil kaynak, daha önce TÜİK veya Meteoroloji Genel Müdürlüğü gibi kurumlarca derlenmiş arşivlerden alınması ise ikincil kaynak olarak adlandırılır.",
+      "bulletPoints": [
+        "Gözlem: Olay, kişi veya nesnedeki değişimleri doğal akışı içinde izleyerek veri kaydetme yöntemidir.",
+        "Deney: Bilimsel yöntemle bağımsız değişkenlerin (örneğin beslenme) bağımlı değişken (örneğin başarı/zekâ) üzerindeki etkisini test eder.",
+        "Anket ve Görüşme: Anket belirli sorularla geniş gruptan görüş toplarken, görüşme sosyal bilimlerde birey veya gruplarla doğrudan konuşarak veri sağlar.",
+        "Birincil kaynak: Mezura ile sınıftaki öğrencilerin boyunu ölçmek; İkincil kaynak: TÜİK veya bakanlık web sitesinden hazır istatistik indirmek."
+      ],
+      "examTip": "Bir örneğin birincil mi ikincil mi olduğunu soran sorularda 'bizzat ölçme/anket yapma = birincil', 'hazır kurum/web arşivinden alma = ikincil' kuralını uygula.",
+      "commonMistake": "Doğrudan kurum web sitesinden veri indirmeyi veriyi bizzat oluşturduğumuz için birincil kaynak sanmak; başkalarının topladığı veri ikincil kaynaktır.",
+      "textDiagram": "VERİ TOPLAMA YÖNTEMLERİ VE KAYNAK AYRIMI\n  ÖLÇME TÜRLERİ: Doğrudan (Ağırlık/Uzunluk -> Ratio) | Dolaylı (Sınav -> Interval)\n\n  TOPLAMA YÖNTEMLERİ : Gözlem | Deney | Anket | Görüşme\n\n  KAYNAK TÜRÜ\n   |- Birincil Kaynak -> Araştırmacının kendi ölçümü / anketi / deneyi\n   +- İkincil Kaynak  -> TÜİK, Meteoroloji, arşiv ve web kaynaklarından hazır veri"
+    },
+    {
+      "heading": "Veri Kümesi Dosya Formatları: CSV, JSON ve XML",
+      "coreIdea": "Toplanan verilerin dijital ortamda analiz edilebilmesi için yapılandırılmış veri kümeleri (data set) hâlinde saklanması gerekir. En yaygın üç metin tabanlı veri formatı CSV, JSON ve XML'dir. CSV (Virgülle Ayrılmış Değişkenler) tablo satırlarını virgül veya noktalı virgülle ayırarak sade bir yapı sunar. JSON (JavaScript Object Notation) verileri 'anahtar: değer' çiftleri ve süslü parantezlerle hafif bir hiyerarşide tutarken, XML (Genişletilebilir İşaretleme Dili) iç içe açılıp kapanan özel etiketlerden oluşan bir ağaç yapısı kullanır.",
+      "bulletPoints": [
+        "CSV dosyalarında ilk satır genellikle sütun başlıklarını taşır, sonraki her satır noktalı virgül (;) veya virgül (,) ile ayrılmış bir kaydı gösterir.",
+        "JSON yapısı köşeli parantez [] içinde nesne dizileri ve süslü parantez {} içinde 'isim: değer' çiftleri barındırır; web API'lerinde çok yaygındır.",
+        "XML dosyaları '<?xml version=\"1.0\" encoding=\"UTF-8\"?>' bildirimiyle başlar ve kök etiket (<root>) altında her kaydı (<row>) etiketler içinde saklar.",
+        "Üç format da çevrimiçi editörler veya ofis yazılımları aracılığıyla birbirine dönüştürülebilir."
+      ],
+      "examTip": "Sınavda bir veri kesiti verilip bunun CSV, JSON veya XML formatlarından hangisine ait olduğu sorulabilir; ';' ayırıcıysa CSV, '{\"Yil\":2020}' ise JSON, '<Yil>2020</Yil>' ise XML'dir.",
+      "commonMistake": "XML etiketlerinin HTML gibi sabit önceden tanımlı etiketler olduğunu sanmak; XML'de etiket adlarını (<Yil>, <DogumSayisi> gibi) kullanıcı kendi tanımlar.",
+      "codeExample": "/* 1) CSV (Noktalı virgül / virgül ayrımı) */\nYil;DogumSayisi\n2019;1186560\n2020;1112859\n\n/* 2) JSON (İsim / değer çiftleri) */\n[\n  { \"Yil\": 2019, \"DogumSayisi\": 1186560 },\n  { \"Yil\": 2020, \"DogumSayisi\": 1112859 }\n]\n\n<!-- 3) XML (İç içe ağaç etiketleri) -->\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root>\n  <row><Yil>2019</Yil><DogumSayisi>1186560</DogumSayisi></row>\n  <row><Yil>2020</Yil><DogumSayisi>1112859</DogumSayisi></row>\n</root>"
+    },
+    {
+      "heading": "Görselleştirmeye Uygun Veri Hazırlama ve Tablo Yapısı",
+      "coreIdea": "Karmaşık ham verilerin grafiğe dökülmeden önce temiz, tutarlı ve tablolaştırılmış biçime getirilmesi gerekir. Tablo yapısında her sütun incelenen değişkenin bir özelliğini (örneğin Yıl, Üretim, Tüketim), her satır ise tek bir gözlem veya kaydı temsil eder. Bir kayda ait tüm değerler mutlaka aynı satırda tutulmalıdır. Ayrıca tablo hazırlanırken bağımsız değişken (dönem/yıl) ile buna göre değişen bağımlı değişkenler (üretim/nüfus) net biçimde ayrılmalı, eksik veya tutarsız girişler düzeltilip dosya uygun biçimde (örneğin CSV) kaydedilmelidir.",
+      "bulletPoints": [
+        "Tablo kuralları: Sütunlar özellikleri (değişkenleri), satırlar ise tek tek kayıtları (gözlemleri) ifade eder.",
+        "Değişken ayrımı: Zaman veya kategori sütunu bağımsız değişkeni; buna bağlı ölçülen değerler ise bağımlı değişkeni oluşturur.",
+        "Excel gibi hesap tablolarında her sütuna anlaşılır başlık verilmeli, birimler (bin ton, adet, kişi) belirtilmeli ve satırlar eksiksiz doldurulmalıdır.",
+        "Hazırlanan temiz tablo 'Farklı Kaydet' yoluyla CSV formatında dışa aktarılarak diğer analiz araçlarına kolayca taşınabilir."
+      ],
+      "examTip": "Yazılılarda 'Tabloda satırlar ve sütunlar neyi ifade eder?' sorusuna net yanıt ver: Sütunlar özellikleri (değişkenleri), satırlar gözlemleri (kayıtları) gösterir.",
+      "commonMistake": "Tablodaki gözlem sayısının sütun sayısına eşit olduğunu sanmak; gözlemler satırlar boyunca alt alta sıralanır.",
+      "textDiagram": "VERİ TABLOSU MİMARİSİ (ÖZELLİKLER VE GÖZLEMLER)\n                 Özellik 1 (Sütun 1)    Özellik 2 (Sütun 2)   Özellik 3 (Sütun 3)\n                 [Bağımsız Değişken]    [Bağımlı Değişken]    [Bağımlı Değişken]\n  Sütun Adı  ->       Dönem               Üretim (bin ton)      Tüketim (bin ton)\n  1. Kayıt   ->     2018-2019                  20000                 18805\n  2. Kayıt   ->     2019-2020                  19000                 20070\n  (Her satır = Tek bir gözlem kaydı)"
+    },
+    {
+      "heading": "Sütun, Çubuk ve Çizgi Grafikler",
+      "coreIdea": "Kategorik değişkenlerin büyüklüklerini karşılaştırmak veya dönemler arasındaki değişimi göstermek için en sık sütun, çubuk ve çizgi grafikler kullanılır. Çubukların dikey çizildiği sütun grafikler ile yatay çizildiği çubuk grafikler kategoriler arasındaki sayısal farkları hızla kıyaslamayı sağlar. Çizgi grafikler ise özellikle zamana bağlı artış ve azalış eğilimlerini (trendleri) izlemede etkilidir; aynı çizgi grafiğe birden fazla seri (örneğin buğday üretimi ve tüketimi) eklenerek iki değişkenin yıllar içindeki hareketi birlikte görülebilir.",
+      "bulletPoints": [
+        "Sütun grafikte kategoriler yatay eksende, değerler dikey dikdörtgen sütunlar hâlinde gösterilir.",
+        "Çubuk grafik sütun grafiğin yatay hâlidir; uzun kategori adlarını veya sıralı yılları yukarıdan aşağıya okumayı kolaylaştırır.",
+        "Çizgi grafik zaman serilerinde (doğum, vefat, satış, üretim) çizginin eğimiyle artış veya düşüş yönünü hemen belli eder.",
+        "Çoklu çizgi grafikte her seri farklı renkle çizilerek değişkenlerin hem zamana göre hem birbirine göre durumu karşılaştırılır."
+      ],
+      "examTip": "Zamana bağlı değişim ve trend takibi sorulduğunda 'Çizgi Grafik', kategorik değerlerin büyüklük karşılaştırmasında ise 'Sütun / Çubuk Grafik' cevabını seç.",
+      "commonMistake": "Yatay çubuk grafik ile dikey sütun grafiğin tamamen farklı amaçlı olduğunu düşünmek; ikisi de kategorik değer karşılaştırır, yalnızca yönelimleri farklıdır.",
+      "textDiagram": "SÜTUN, ÇUBUK VE ÇİZGİ GRAFİK GÖRÜNÜMLERİ\n  SÜTUN (Dikey)          ÇUBUK (Yatay)               ÇİZGİ (Zaman Eğilimi)\n    |   █                  2020 |████████              |\n    | █ █   █              2019 |██████████            |   /\\      /\n    | █ █ █ █              2018 |████████████          |  /  \\____/\n    +---------             +----------------           +-----------------\n     A B C D                     Değer                  2016  2018  2020"
+    },
+    {
+      "heading": "Pasta, Halka ve Alan Grafikleri",
+      "coreIdea": "Bir bütün içindeki kategorik parçaların yüzdelik payını (oranını) göstermek gerektiğinde pasta ve halka grafikler tercih edilir. Pasta grafik bir daireyi değişkenin büyüklüğü oranında dilimlere bölerken, halka grafik ortası boş bir çember üzerinde aynı parça-bütün ilişkisini sergiler. Alan grafikleri ise çizgi grafiğin altında kalan bölgenin renk veya desenle doldurulmuş biçimidir; zamana göre değişimin hacimsel büyüklüğünü vurgular ve yığın (stacked) biçiminde kullanıldığında parçaların toplam içindeki payını da gösterir.",
+      "bulletPoints": [
+        "Pasta ve halka grafiklerde dilim ne kadar büyükse ilgili kategorinin bütün içindeki oranı o kadar yüksektir (örneğin cinsiyet dağılımı veya hayvan türleri).",
+        "Araç renk dağılımı gibi ham adet verileri pasta grafiğe dökülürken önce her kategorinin toplam içindeki yüzdelik payı hesaplanır.",
+        "Alan grafiği tek bir değişkenin (örneğin yanan orman alanı miktarının) yıllara göre değişim büyüklüğünü görsel olarak güçlendirir.",
+        "Yığın alan grafiği birden fazla seriyi üst üste ekleyerek hem toplam değişimi hem de alt grupların katkı oranını sunar."
+      ],
+      "examTip": "Sorularda 'parça-bütün ilişkisi' veya 'kategorilerin bütün içindeki oranı/yüzdesi' ifadesini gördüğünde doğru yanıt Pasta veya Halka grafiktir.",
+      "commonMistake": "Zaman içindeki pozitif ve negatif bakiye değişimlerini pasta grafikle göstermeye çalışmak; pasta grafik yalnızca pozitif payların toplam %100 oranını gösterir.",
+      "textDiagram": "PASTA, HALKA VE ALAN GRAFİK KULLANIMI\n  PASTA / HALKA (Parça-Bütün Oranı)         ALAN GRAFİĞİ (Hacimli Zaman Değişimi)\n        . - - .                                 |\n      /  %58   \\      ( (  %58  ) )             |        /\\       /\\\n     |  Koyun   |      (  Halka  )              |  /\\   /##\\____ /##\\\n      \\ %25|%17/        ( %25|%17 )             | /##\\_/##########\\###\\\n        ' - - '                                 +------------------------"
+    },
+    {
+      "heading": "XY (Dağılım), Kabarcık ve Hisse Senedi Grafikleri",
+      "coreIdea": "İki sayısal değişkenin bir kayıt üzerindeki kesişim ilişkisini incelemek için XY (Dağılım) grafiği kullanılır; her kayıt eksenlerde bir nokta olarak işaretlenir. Kabarcık grafiği, XY dağılım grafiğindeki noktaların boyutlandırılmış dairelere dönüştürülmüş hâlidir ve kabarcığın büyüklüğü aracılığıyla üçüncü bir değişkeni (örneğin X'te yıl, Y'de yangın sayısı, kabarcık çapında yanan alan) aynı grafikte gösterir. Hisse senedi grafiği ise finans ve ekonomi verilerinde açılış, en yüksek, en düşük, kapanış fiyatları ile işlem hacmini zamana göre izler.",
+      "bulletPoints": [
+        "XY Dağılım grafiği iki değişken arasındaki korelasyon ve dağılım kümesini noktalar hâlinde ortaya koyar.",
+        "Kabarcık grafiği aynı anda üç farklı özelliği (X konumu, Y konumu ve kabarcık büyüklüğü) görselleştirebilir.",
+        "Hisse senedi grafiği özellikle borsa analizlerinde günlük/dönemsel en yüksek-en düşük fiyat aralığını ve açılış-kapanış farkını gösterir.",
+        "Bu grafikler sayısal yoğunluk ve finansal dalgalanma analizlerinde sade sütun grafiklerden çok daha fazla bilgi taşır."
+      ],
+      "examTip": "Yazılılarda 'Kabarcık grafiği en fazla iki özelliği gösterir' gibi ifadeler YANLIŞTIR; X, Y ve kabarcık boyutu olmak üzere üç değişkeni aynı anda gösterir!",
+      "commonMistake": "Kabarcık grafiğini yalnızca iki değişkenli XY grafiğiyle aynı sanıp üçüncü boyut olan kabarcık büyüklüğünü unutmak.",
+      "textDiagram": "XY DAĞILIM, KABARCIK VE HİSSE SENEDİ GRAFİKLERİ\n  XY DAĞILIM (2 Değişken)    KABARCIK (3 Değişken)     HİSSE SENEDİ (Borsa)\n    |     *      *             |   (O)                 |  | (Yüksek)\n    |   *    *                 |       ( o )           | [█] Açılış/Kapanış\n    | *                        |  (   O   )            |  | (Düşük)\n    +----------------          +----------------       +------------------"
+    },
+    {
+      "heading": "Radar, Ağaç Haritası ve Güneş Işığı Grafikleri",
+      "coreIdea": "Birden çok nicel ölçütü aynı anda kıyaslamak için merkezden dışa uzanan eksenlere sahip Radar (örümcek/ağ/yıldız) grafiği kullanılır; örneğin öğrencilerin beş farklı dersteki sınav puanları tek bir ağ üzerinde karşılaştırılabilir. Hiyerarşik verileri görüntülemek için ise Ağaç Haritası ve Güneş Işığı grafikleri geliştirilmiştir. Ağaç Haritası (Treemap) ana dalları büyük dikdörtgenler, alt dalları ise iç içe daha küçük dikdörtgenler hâlinde renklendirerek sunarken; Güneş Işığı (Sunburst) grafiği hiyerarşiyi merkezden dışa doğru genişleyen iç içe halkalarla gösterir.",
+      "bulletPoints": [
+        "Radar grafiği çoklu değişkenleri merkez eksenlerde gösterir, ancak çok fazla kategori eklendiğinde okunabilirliği azaldığı için değer sayısı sınırlı tutulur.",
+        "Ağaç Haritası grafiği kategori ve alt kategorileri (örneğin İl > Ürün Grubu > Ürün Adı) alan büyüklüğü ve yakınlık yoluyla kompakt biçimde sunar.",
+        "Güneş Işığı grafiğinde en içteki daire hiyerarşinin en üst düzeyini, dış halkalar ise alt düzeylerin üst düzeyle bağlantısını temsil eder.",
+        "Hiyerarşisi tek düzeyli olan bir Güneş Işığı grafiği görünüm olarak standart halka grafiğe benzer."
+      ],
+      "examTip": "Sınavda 'hiyerarşik veriyi iç içe halkalar ve dilimlerle gösteren grafik' sorulursa Güneş Işığı; 'dikdörtgen dallarla gösteren' sorulursa Ağaç Haritası; 'örümcek/yıldız grafik' sorulursa Radar seçilir.",
+      "commonMistake": "Pasta/halka grafik ile Güneş Işığı grafiğini karıştırmak; çok katmanlı alt dalları (üretici -> meyve türü gibi) aynı anda yalnızca Güneş Işığı gösterebilir.",
+      "textDiagram": "RADAR, AĞAÇ HARİTASI VE GÜNEŞ IŞIĞI GRAFİKLERİ\n  RADAR (Örümcek)       AĞAÇ HARİTASI (Dikdörtgen)    GÜNEŞ IŞIĞI (İçten Dışa Halka)\n        Mat             +------------+-----------+        /   Alt Düzey   \\\n       / | \\            |  Mobilya   | Beyaz Eşya|       |  (  Üst Düzey  )  |\n    Trk--*--Bil         |  Gardırop  | Buzdolabı |        \\   Alt Düzey   /\n       \\ | /            +------------+-----------+       En iç: Kök | Dış: Alt Dal\n       Müzik"
+    },
+    {
+      "heading": "Histogram ve Kutu (Box) Grafikleri",
+      "coreIdea": "Sayısal verilerin belirli değer aralıklarına göre nasıl dağıldığını incelemek için Histogram ve Kutu grafikleri kullanılır. Histogram, verileri eşit aralıklara (örneğin 10-25, 25-40, 40-55 puan) bölerek her aralığa düşen gözlem sayısını (frekansı) bitişik sütunlar hâlinde gösterir; aralık genişliği değiştirildiğinde grafik görünümü de değişir. Kutu (Box) grafiği ise veriyi dörtte birlik dilimlere ayırarak kutu içindeki çizgiyle ortancayı (medyan), çarpı işaretiyle ortalamayı, üst ve alt T uzantılarıyla da aykırı uç değerleri vurgular.",
+      "bulletPoints": [
+        "Histogram bir tür sıklık (frekans) sütun grafiğidir; sınıf puanlarının başarı dağılımını (sola mı sağa mı yığıldığını) kolayca gösterir.",
+        "Kutu grafiğindeki ortanca (medyan), veriler küçükten büyüğe sıralandığında tam ortada yer alan değerdir ve aşırı uç değerlerden etkilenmez.",
+        "Kutu grafiğinde kutunun ve çizgilerin daha yüksek değerlerde konumlanması o grubun genel performansının diğerlerinden yüksek olduğunu gösterir.",
+        "Üstteki ve alttaki T şeklindeki çizgiler sırasıyla aykırı üst değerleri ve aykırı alt değerleri işaret eder."
+      ],
+      "examTip": "Yazılılarda 'verideki dağılımın gruplandırılmış frekansını gösteren sütun grafiği' Histogramdır; 'ortanca, ortalama ve aykırı değerleri dörtte birlik dilimde gösteren' ise Kutu grafiğidir.",
+      "commonMistake": "Standart sütun grafiği ile Histogramı aynı sanmak; standart sütun grafiği kategorileri kıyaslarken Histogram sayısal aralıkların frekansını gösterir.",
+      "textDiagram": "HİSTOGRAM VE KUTU GRAFİĞİ YAPISI\n  HİSTOGRAM (Frekans Aralıkları)           KUTU GRAFİĞİ (Dörtte Birlik Dağılım)\n    |        █                                  ---  <- Aykırı Üst Değer\n    |      █ █ █                                 |\n    |    █ █ █ █                             +-------+  <- %75 (Üst Çeyrek)\n    |  █ █ █ █ █                             |---x---|  <- Çizgi: Ortanca | x: Ortalama\n    +--------------------                    +-------+  <- %25 (Alt Çeyrek)\n     10-25 40-55 70-85                          ---\n     (Puan Aralıkları)                           ^ Aykırı Alt Değer"
+    },
+    {
+      "heading": "Şelale (Köprü), Huni ve Bileşik Grafikler",
+      "coreIdea": "Bir başlangıç değerinin pozitif eklemeler ve negatif çıkarmalar sonucunda nasıl netleştiğini göstermek için Şelale (köprü) grafiği kullanılır; gelirler bir renkle, giderler başka renkle gösterilerek bütçe etkisi hızla okunur. Huni grafiği ise işe alım başvuruları veya satış zinciri gibi aşamalı bir süreçte sayının adımdan adıma nasıl azaldığını huni biçiminde sunar ve aksayan aşamayı yakalamayı sağlar. Bileşik grafikler de farklı ölçeklerdeki iki veya daha fazla veri serisini (örneğin sol eksende alan grafiği, sağ eksende çizgi grafiği) tek grafikte birleştirir.",
+      "bulletPoints": [
+        "Şelale (Köprü) grafiği aylık gelir, ek gelir ve kira/mutfak gibi eksi gider kalemlerinin toplam bakiyeye etkisini adım adım izler.",
+        "Huni grafiği başvuru -> sınav -> mülakat -> işe alım gibi ardışık daralan aşamalardaki kayıp veya tıkanmaları açıkça ortaya koyar.",
+        "Bileşik grafiklerde birimler ve sayı aralıkları çok farklıysa (örneğin 0-25.000 hektar alan ve 0-4.000 yangın sayısı) sol ve sağ tarafta ayrı eksen ölçekleri kullanılır.",
+        "Uygun grafik türlerinin birleştirilmesi karmaşık ilişkileri tek bakışta anlaşılır kılar."
+      ],
+      "examTip": "Şelale grafiğinin diğer adının 'Köprü Grafik' olduğunu, Huni grafiğinin aşamalı süreç kayıplarını, Bileşik grafiğin ise birden fazla grafik türünü birleştirdiğini unutma.",
+      "commonMistake": "Ölçekleri çok farklı iki veriyi (örneğin 25.000 ve 400) ikincil eksen kullanmadan tek eksenli sıradan bir grafikte göstermeye çalışıp küçük seriyi görünmez hâle getirmek.",
+      "textDiagram": "ŞELALE, HUNİ VE BİLEŞİK GRAFİK KULLANIMI\n  ŞELALE (Köprü)             HUNİ (Süreç Daralması)       BİLEŞİK (Çift Eksen)\n   [+5300] Gelir             |████████████████| 2572       Sol      /\\      Sağ\n     [-1050] Kira              |██████████| 554            Eksen   /  \\     Eksen\n       [-1500] Mutfak            |██████| 257              (ha)  [████]   (Adet)\n         [+2000] Ek Gelir          |██| 90                 +------------------"
+    },
+    {
+      "heading": "Grafik Oluşturma Kuralları ve Elektronik Tabloda Uygulama",
+      "coreIdea": "Grafiklerin doğru yorumlanabilmesi için standart tasarım kurallarına uyulması şarttır. İki boyutlu grafiklerde yatay (X) eksene bağımsız değişken (örneğin yıl veya kategori), dikey (Y) eksene ise buna bağlı değişen bağımlı değişken (örneğin üretim miktarı) yerleştirilir. Her grafikte anlaşılır bir başlık, eksenlerin ölçü birimleri (bin ton, kişi, °C) ve renk/sembol açıklamaları (gösterge/lejant) bulunmalıdır. Excel gibi hesap tablolarında tablo alanı seçilip 'Ekle' menüsünden Önerilen Grafikler veya Tüm Grafikler yoluyla grafik oluşturulup biçimlendirilir.",
+      "bulletPoints": [
+        "Eksen kuralı: Yatay eksende bağımsız değişken, dikey eksende bağımlı değişken yer alır ve değer birimleri mutlaka belirtilir.",
+        "Excel uygulama adımları: Sütun ve satırları seç -> 'Ekle' sekmesine tıkla -> 'Önerilen Grafikler' veya 'Tüm Grafikler'den türü seç -> 'Tamam'a bas.",
+        "Grafik eklendikten sonra başlık metin kutusu çift tıklanarak düzenlenir, sağ tık menüsüyle eksen alt/üst sınırları ve veri serisi renkleri biçimlendirilir.",
+        "Aynı veri tablosu anlatılmak istenen mesaja göre birden fazla uygun grafik türüyle görselleştirilebilir."
+      ],
+      "examTip": "Yazılılarda Excel'de grafik eklemek için kullanılan menü yolunun 'Ekle / Grafik (Önerilen Grafikler)' olduğu ve yatay eksende bağımsız değişkenin bulunduğu sık sorulur.",
+      "commonMistake": "Grafiğe başlık, eksen birimi ve renk açıklaması eklemeyi unutmak veya bağımsız değişkeni dikey eksene yerleştirmek.",
+      "textDiagram": "GRAFİK OLUŞTURMA STANDARTLARI VE EXCEL İŞ AKIŞI\n  Dikey Eksen (Y): Bağımlı Değişken + Birim (Örn: Üretim - bin ton)\n        ^\n        |    [ Grafik Başlığı + Renk/Sembol Açıklaması ]\n        +-----------------------------------------------------> Yatay Eksen (X)\n                                                                Bağımsız Değişken (Dönem)\n\n  EXCEL ADIMLARI: [Veriyi Seç] -> [Ekle > Önerilen/Tüm Grafikler] -> [Başlık & Eksen Biçimlendir]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki ifadelerden hangisi Bilgi Piramidi basamaklarına göre ham 'veri' değil, karşılaştırma ve analiz sonucu elde edilmiş 'enformasyon' örneğidir?",
+      "options": [
+        "Hava sıcaklığı bugün 25 °C'dir.",
+        "Gökçe 18 yaşındadır.",
+        "Murat'ın ağırlığı sınıf ortalamasından fazladır.",
+        "Arabanın rengi sarıdır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Sıcaklık, yaş ve renk tekil ham verilerdir; Murat'ın ağırlığının sınıf ortalamasıyla kıyaslanıp özetlenmesi ise veri kümesi analizine dayalı bir enformasyon örneğidir."
+    },
+    {
+      "question": "Sıfırın mutlak yokluğu ifade ettiği, değerler arasındaki farkların hesaplanabildiği ve birbirine oranlanabildiği nicel veri türü aşağıdakilerden hangisidir?",
+      "options": [
+        "Sınıflanabilen (Nominal) veri",
+        "Sıralanabilen (Ordinal) veri",
+        "Eşit Aralıklı (Interval) veri",
+        "Sürekli (Ratio) veri"
+      ],
+      "correctIndex": 3,
+      "explanation": "Uzunluk, ağırlık ve kişi sayısı gibi kesin başlangıç sıfır noktasına sahip ve oranlama yapılabilen sayısal veriler Sürekli (Ratio) nicel veri türündedir."
+    },
+    {
+      "question": "Bir e-ticaret firması, ürünlerinin İl -> Kategori -> Alt Ürün şeklindeki hiyerarşik satış dağılımını iç içe geçmiş halkalar ve dilimler hâlinde göstermek isterse hangi grafik türünü seçmelidir?",
+      "options": [
+        "Güneş Işığı Grafiği",
+        "Histogram Grafiği",
+        "Hisse Senedi Grafiği",
+        "XY Dağılım Grafiği"
+      ],
+      "correctIndex": 0,
+      "explanation": "Güneş Işığı grafiği hiyerarşik verileri merkezde en üst düzey, dışa doğru genişleyen halkalarda ise alt düzeyler olacak şekilde görselleştirir."
+    },
+    {
+      "question": "Öğrencilerin bir dersten aldıkları sınav puanlarının 10-25, 25-40, 40-55 gibi puan aralıklarına göre kaçar kişiden oluştuğunu (frekansını) gösteren grafik türü hangisidir?",
+      "options": [
+        "Şelale (Köprü) Grafiği",
+        "Histogram Grafiği",
+        "Pasta Grafiği",
+        "Radar Grafiği"
+      ],
+      "correctIndex": 1,
+      "explanation": "Histogram, sayısal verideki dağılımın belirli değer aralıklarına düşen sıklık (frekans) miktarını gösteren özel bir sütun grafiği türüdür."
+    },
+    {
+      "question": "İki boyutlu bir grafik oluşturulurken eksenlere yerleştirilen değişkenler ve Microsoft Excel'de grafik ekleme menüsü ile ilgili doğru eşleştirme hangisidir?",
+      "options": [
+        "Yatay eksen: Bağımlı değişken | Menü: Veri / Grafik Ekle",
+        "Yatay eksen: Bağımsız değişken | Menü: Ekle / Grafik (Önerilen Grafikler)",
+        "Dikey eksen: Bağımsız değişken | Menü: Görünüm / Grafik Oluştur",
+        "Dikey eksen: Sabit kategori | Menü: Dosya / Yeni Grafik"
+      ],
+      "correctIndex": 1,
+      "explanation": "İki boyutlu grafiklerde yatay eksene bağımsız değişken, dikey eksene bağımlı değişken konur; Excel'de tablo seçildikten sonra 'Ekle' menüsünden grafik eklenir."
+    }
+  ]
+}

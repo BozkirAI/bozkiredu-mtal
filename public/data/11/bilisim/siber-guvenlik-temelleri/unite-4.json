@@ -1,0 +1,134 @@
+{
+  "id": "11-bilisim-sgt-u4",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 4,
+  "title": "Sniffing Yöntem ve Uygulamaları",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Sniffing (Ağ Dinleme) Kavramı ve Şifresiz Trafik Riski",
+      "coreIdea": "Sniffing, bir ağ üzerinden geçen veri paketlerinin yakalanıp protokol içeriklerinin okunmasıdır; ağ yöneticileri arıza ve iletişim doğrulaması için kullanırken, yetkisiz kişiler şifresiz trafikten hassas veri sızdırabilir.",
+      "bulletPoints": [
+        "Ağ yöneticileri bağlantı hatalarını, gecikmeleri ve protokol akışını denetlemek için paket dinleme araçlarından yararlanır.",
+        "HTTP protokolü verileri düz metin (şifresiz) taşıdığı için oturum açma formlarındaki kullanıcı adı ve parolalar ağ dinlemesinde açıkça görülebilir.",
+        "Wireshark gibi araçlarda 'Follow HTTP Stream' özelliği bir web isteği ile sunucu yanıtını baştan sona birleştirerek gösterir.",
+        "Bu riski ortadan kaldırmak için tüm oturum ve form işlemlerinde trafiği şifreleyen HTTPS (TLS) protokolü kullanılmalıdır."
+      ],
+      "examTip": "Yazılılarda HTTP ile HTTPS arasındaki güvenlik farkı sık sorulur: HTTP paketi dinlendiğinde kullanıcı adı/parola düz metin olarak okunur; HTTPS ise trafiği şifrelediği için içerik okunamaz.",
+      "commonMistake": "Ağ dinleme (sniffing) yazılımlarının yalnızca saldırı aracı olduğunu düşünmek yanlıştır; sistem ve ağ mühendislerinin sorun giderme için kullandığı temel teşhis araçlarıdır.",
+      "textDiagram": "[İstemci] ---- HTTP (Şifresiz: user=ali&pass=1234) ----> [Sunucu]\n                  ^\n                  |  (Sniffer okur: Düz metin görünür!)\n\n[İstemci] ---- HTTPS/TLS (Şifreli: 9fA3x#1pL...) ----> [Sunucu]\n                  ^\n                  |  (Sniffer okur: İçerik anlaşılmaz)"
+    },
+    {
+      "heading": "Wireshark Arayüzü ve Paket Filtreleme Kuralları",
+      "coreIdea": "Wireshark, grafik arayüzü sayesinde yakalanan binlerce ağ paketini protokol, IP adresi, MAC adresi, port veya içerik bazında filtreleyerek hızlı analiz yapılmasını sağlayan açık kaynaklı bir paket analizörüdür.",
+      "bulletPoints": [
+        "Wireshark arayüzü menü çubuğu, hızlı araç çubuğu, görüntüleme filtresi (display filter) alanı, paket listesi, paket detayı ve ağ kartı seçim alanlarından oluşur.",
+        "Sık kullanılan karmaşık filtreler '+' düğmesiyle özel filtre butonu olarak kaydedilebilir ve tek tıkla uygulanabilir.",
+        "Temel alan filtreleri: eth.addr (MAC), ip.addr / ip.src / ip.dst (IPv4), tcp.port / tcp.dstport / udp.port (port), arp.src.proto_ipv4 ve vlan.id.",
+        "Karşılaştırma ve mantık operatörleri: == (eq), != (ne), > (gt), < (lt), && (and), || (or), ! (not) ifadeleriyle karmaşık süzgeçler kurulur."
+      ],
+      "examTip": "Wireshark filtre sözdiziminde 'ip.addr == 192.168.1.1' hem kaynak hem hedefi süzerken, sadece kaynak için 'ip.src', sadece hedef için 'ip.dst' kullanıldığını unutma.",
+      "commonMistake": "Wireshark'ta yakalama filtresi ile görüntüleme filtresindeki '=' ve '==' operatörlerini karıştırmak veya tek '=' yazmak filtre kutusunun kırmızı uyarı vermesine yol açar.",
+      "codeExample": "# Pratik Wireshark Görüntüleme (Display) Filtre Örnekleri\nip.addr == 192.168.1.1 && ip.addr == 192.168.1.55   # İki cihaz arası tüm trafik\nhttp or dns                                         # Yalnızca HTTP ve DNS paketleri\ntcp.port == 3389                                    # RDP (3389) portu akışları\ntcp.flags.reset == 1                                # TCP RST (bağlantı sıfırlama) paketleri\ntcp.analysis.retransmission                         # Yeniden gönderilen (kayıplı) paketler"
+    },
+    {
+      "heading": "Tcpdump ile Komut Satırından Paket Analizi",
+      "coreIdea": "Tcpdump, grafik arayüzü bulunmayan sunucularda veya yüksek trafikli ağlarda doğrudan komut satırından paket yakalayıp .pcap dosyasına kaydedebilen güçlü bir Linux analiz aracıdır.",
+      "bulletPoints": [
+        "Ağ kartını dinleme moduna alabilmek için Kali veya Linux sistemlerde tcpdump komutunun root (sudo) yetkisiyle çalıştırılması gerekir.",
+        "-D dinlenebilir tüm ağ arayüzlerini listeler, -i ise dinlenecek belirli bir arayüzü (örneğin eth0) seçer.",
+        "-n DNS çözümlemesi yapmadan doğrudan IP ve port numarası yazdırır; -c yakalanacak paket sayısını sınırlar.",
+        "-v / -vv / -vvv detay düzeyini artırırken -q (quiet) yalnızca özet bilgi basar; -e Katman 2 MAC adreslerini gösterir, -p seçici olmayan (promiscuous) modu kapatır.",
+        "-w dosya.pcap yakalanan paketleri kaydeder; -r dosya.pcap ise kaydedilmiş paketi okuyarak Wireshark ile ortak incelemeye olanak tanır."
+      ],
+      "examTip": "Yazılı sınavlarda '-q' (sadece temel/kısa bilgi), '-e' (MAC adresleri), '-D' (arayüz listesi), '-w' (dosyaya yaz) ve '-r' (dosyadan oku) parametreleri sıkça sorulur.",
+      "commonMistake": "Tcpdump'ı normal yetkisiz kullanıcıyla çalıştırmaya çalışmak veya '-n' parametresini eklemeyi unutarak DNS ters sorguları yüzünden çıktıyı yavaşlatmak sık yapılan hatalardandır.",
+      "codeExample": "# Ağ Yöneticisi İçin Temel Tcpdump Komutları\nsudo tcpdump -D                          # Dinlenebilir arayüzleri listele\nsudo tcpdump -i eth0 -n -c 20            # eth0 üzerinden IP/port çözmeden 20 paket yakala\nsudo tcpdump -i eth0 -n -e arp           # ARP paketlerini MAC adresleriyle incele\nsudo tcpdump -i eth0 -q -w kayit.pcap    # Özet kipte yakala ve kayit.pcap olarak sakla\ntcpdump -r kayit.pcap tcp port 80        # Kayıtlı dosyadaki 80. port trafiğini oku"
+    },
+    {
+      "heading": "MAC Seli (MAC Flooding) Saldırısı, Tespiti ve Korunma",
+      "coreIdea": "MAC seli saldırısı, yerel ağ anahtarının (switch) sınırlı kapasiteye sahip MAC adres tablosunu çok sayıda sahte kaynak MAC adresiyle doldurarak cihazı tüm portlara yayın yapan bir hub gibi davranmaya zorlar.",
+      "bulletPoints": [
+        "Switch normalde çerçeveleri yalnızca hedef MAC adresinin bulunduğu porta iletir; ancak MAC tablosu taştığında çerçeveleri tüm portlara kopyalayarak gizliliği bozar ve ağı yavaşlatır.",
+        "Saldırı simülasyonlarında macof (-i arayüz, -n paket sayısı, -e hedef MAC) gibi araçların ürettiği yoğun rastgele trafik Wireshark'ta analiz edilir.",
+        "Wireshark'ta Statistics > I/O Graph üzerinden paket hızındaki ani sıçrama ve Statistics > Conversations ekranında sabit boyutlu sahte trafik kolayca fark edilir.",
+        "Korunmak için switch portlarında Port Security etkinleştirilmeli, port başına öğrenilecek maksimum MAC sayısı sınırlandırılmalı, statik MAC tanımlanmalı ve boş portlar kapatılmalıdır."
+      ],
+      "examTip": "MAC Flooding sonucunda switch'in hangi cihaza dönüştüğü yazılılarda klasik sorudur: MAC tablosu dolan switch 'Hub (çoklayıcı)' gibi davranarak trafiği tüm makinelere gönderir.",
+      "commonMistake": "Switch kullanılan bir yerel ağda başka portların trafiğinin hiçbir koşulda dinlenemeyeceğine güvenmek yanlıştır; Port Security kapalıysa MAC Flooding ile izlenebilir.",
+      "textDiagram": "[Normal Switch]                     [MAC Flooding Sonrası Switch (Hub Modu)]\nPC-A ---> [MAC Tablosu] ---> PC-B     Saldırgan (sahte MAC'ler) --> [Tablo Taşar!]\n(Sadece hedef porta iletir)           Trafik -> PC-A + PC-B + PC-C + Saldırgana gider!\n\nSavunma: Switch Port Security (max MAC=1) + Statik MAC + Boş Portları Shutdown Yap"
+    },
+    {
+      "heading": "ARP Zehirlenmesi (ARP Poisoning) ve Savunma Önlemleri",
+      "coreIdea": "ARP (Address Resolution Protocol), IP adreslerini MAC adreslerine eşleyen bir protokoldür; doğrulama mekanizması bulunmadığı için sahte ARP yanıtlarıyla önbellek zehirlenerek trafik saldırgana yönlendirilebilir.",
+      "bulletPoints": [
+        "Cihazlar öğrendikleri IP-MAC eşleşmelerini yerel ARP tablosunda tutar; bu tablo komut satırında 'arp -a' komutuyla görüntülenir.",
+        "ARP zehirlenmesi üç biçimde görülür: hedef bilgisayarın ARP tablosunu bozma, araya girme (MITM) ve paketleri başka hedefe/sahte sayfaya yönlendirme.",
+        "Saldırgan hem kurban cihaza kendini ağ geçidi gibi, hem de ağ geçidine kendini kurban gibi tanıtarak iki yönlü iletişimin ortasına yerleşebilir.",
+        "Korunmak için kritik sunucularda statik ARP kaydı girmek, kurumsal switchlerde Dynamic ARP Inspection (DAI) açmak ve şifreli protokoller (HTTPS/SSH) kullanmak gerekir."
+      ],
+      "examTip": "Sınavda 'arp -a' komutunun işlevi ile ARP protokolünün görevi (IP adresini MAC adresine çözümlemek) ve ARP Poisoning'in nasıl MITM'e zemin hazırladığı mutlaka bilinmelidir.",
+      "commonMistake": "ARP protokolünün IP adreslerini alan adlarına (domain) çevirdiğini sanmak yanlıştır; alan adını IP'ye çeviren DNS, IP'yi fiziksel MAC adresine çeviren ise ARP'tır.",
+      "codeExample": "# Yerel Ağda ARP Tablosunu Denetleme ve Statik Güvenlik Yaklaşımı\narp -a                           # Mevcut IP - MAC eşleşme tablosunu görüntüle\n# Şüpheli belirti: İki farklı IP adresinin aynı MAC adresine işaret etmesi (ağ geçidi taklidi)\n# Kurumsal Savunma: Switch üzerinde DHCP Snooping + DAI (Dynamic ARP Inspection) etkinleştirme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Wireshark ile yerel ağ trafiğini izleyen bir uzman, yalnızca 192.168.1.50 IP adresli cihaz ile HTTP veya DNS protokolü üzerinden yapılan iletişimi görmek isterse hangi filtreyi kullanmalıdır?",
+      "options": [
+        "ip.addr == 192.168.1.50 && (http || dns)",
+        "eth.src == 192.168.1.50 && tcp.port == 21",
+        "arp.dst.proto_ipv4 != 192.168.1.50",
+        "tcp.flags.reset == 1 && udp.port == 53"
+      ],
+      "correctIndex": 0,
+      "explanation": "'ip.addr == 192.168.1.50' ilgili IP'ye giden veya gelen paketleri seçer; '&& (http || dns)' ise bunları yalnızca HTTP veya DNS protokolleriyle sınırlar."
+    },
+    {
+      "question": "Komut satırında tcpdump kullanırken yakalanan paketlerin yalnızca temel özet bilgisini yazdırmak ve paketleri analiz amacıyla 'trafik.pcap' dosyasına kaydetmek için hangi iki parametre birlikte kullanılır?",
+      "options": [
+        "-D ve -r",
+        "-q ve -w",
+        "-e ve -p",
+        "-vvv ve -c"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tcpdump'da '-q' sadece temel paket bilgilerini ekrana yazdırır, '-w' ise yakalanan paketleri belirtilen dosyaya kaydeder."
+    },
+    {
+      "question": "Bir saldırganın ağdaki switch cihazına art arda binlerce sahte kaynak MAC adresi göndererek switch'in tüm portlara yayın yapan bir hub gibi davranmasına yol açtığı saldırı türü hangisidir?",
+      "options": [
+        "DNS Sahtekârlığı",
+        "MAC Flooding (MAC Seli)",
+        "SYN Taşması",
+        "SQL Injection"
+      ],
+      "correctIndex": 1,
+      "explanation": "MAC Flooding saldırısında switch'in MAC adres tablosu sahte adreslerle taşırılır; böylece switch gelen trafiği tüm portlara iletir."
+    },
+    {
+      "question": "Switch cihazlarını MAC Flooding saldırısına karşı korumak için aşağıdaki önlemlerden hangisi doğrudan etkilidir?",
+      "options": [
+        "Tüm portlarda HTTP kullanımını zorunlu kılmak",
+        "Port başına öğrenilebilecek MAC adresi sayısını sınırlayıp kullanılmayan portları kapatmak",
+        "Switch cihazının adını ve Wi-Fi SSID bilgisini gizlemek",
+        "İstemci bilgisayarlarda DNS önbelleğini temizlemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Switch portlarında MAC adresi sayısını sınırlamak (Port Security), statik MAC atamak ve boş portları kapatmak MAC tablosunun taşmasını engeller."
+    },
+    {
+      "question": "Bir bilgisayarda 'arp -a' komutu çalıştırıldığında varsayılan ağ geçidi (modem/yönlendirici) IP adresi ile ağdaki başka bir bilgisayarın IP adresinin aynı MAC adresini gösterdiği fark ediliyor. Bu durum hangi saldırının güçlü bir belirtisidir?",
+      "options": [
+        "ARP Zehirlenmesi (ARP Poisoning)",
+        "Kaba Kuvvet Parola Saldırısı",
+        "Slowloris Hizmet Reddi",
+        "Open Redirect Zafiyeti"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ağ geçidi IP'siyle başka bir cihazın IP'sinin aynı MAC adresine eşlenmesi, bir saldırganın sahte ARP yanıtlarıyla trafiği kendi üzerine çektiğini (ARP Poisoning) gösterir."
+    }
+  ]
+}

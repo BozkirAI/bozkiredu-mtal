@@ -1,0 +1,112 @@
+{
+  "id": "11-bilisim-mu-u4",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mobil Uygulamalar",
+  "unitNumber": 4,
+  "title": "Yerel Depolama, REST/JSON Bağlantısı ve Uygulama Paketleme",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Yerel Depolama: SharedPreferences ve Room (SQLite)",
+      "coreIdea": "Uygulama kapatılıp tekrar açıldığında verilerin silinmemesi için cihazda yerel depolama kullanılır. Küçük ayarlar, tema tercihi veya 'beni hatırla' gibi basit anahtar-değer çiftleri için SharedPreferences (veya modern DataStore) idealdir. Ancak öğrenci listesi, notlar veya çevrimdışı önbellek gibi ilişkisel ve çok satırlı veriler için SQLite tabanlı Room kütüphanesi kullanılır. Room; @Entity (tablo sınıfı), @Dao (SQL sorgularını tutan arayüz) ve @Database (veri tabanı yönetim sınıfı) olmak üzere üç parçadan oluşur ve SQL hatalarını daha derleme aşamasında yakalar.",
+      "examTip": "Yazılı sınavlarda 'Kullanıcı adı veya karanlık mod ayarını saklamak için Room mu yoksa SharedPreferences mı seçersiniz?' sorusu gelir. Basit ayarlar için SharedPreferences, tablo/liste şeklindeki yapısal veriler için Room (SQLite) cevabını ver.",
+      "codeExample": "// SharedPreferences ile basit ayar kaydetme ve okuma\nval prefs = getSharedPreferences(\"uygulama_ayarlari\", MODE_PRIVATE)\nprefs.edit().putBoolean(\"karanlik_mod\", true).apply()\nval karanlikMod = prefs.getBoolean(\"karanlik_mod\", false)\n\n// Room @Entity ve @Dao özeti\n@Entity(tableName = \"notlar\")\ndata class NotEntity(@PrimaryKey(autoGenerate = true) val id: Int = 0, val baslik: String)\n\n@Dao\ninterface NotDao {\n    @Query(\"SELECT * FROM notlar\")\n    suspend fun tumunuGetir(): List<NotEntity>\n}",
+      "commonMistakes": [
+        "SharedPreferences içinde parola veya hassas kimlik bilgilerini şifrelemeden düz metin olarak saklamak.",
+        "Room veri tabanı sorgularını ana arayüz iş parçacığında (Main Thread) çalıştırıp uygulamanın donmasına veya çökmesine neden olmak (Coroutine/suspend kullanılmalıdır).",
+        "Çok büyük ürün listelerini JSON metnine çevirip SharedPreferences içine kaydetmeye çalışmak."
+      ]
+    },
+    {
+      "heading": "REST API ve JSON Veri Formatı",
+      "coreIdea": "Mobil uygulamalar güncel haberleri, hava durumunu veya okul duyurularını uzak sunuculardan REST API üzerinden alır. İstemci (mobil uygulama) HTTP metotlarıyla sunucuya istek atar: veri okumak için GET, yeni kayıt göndermek için POST, güncellemek için PUT/PATCH, silmek için DELETE kullanılır. Sunucu cevabı genellikle hafif ve okunabilir bir format olan JSON (JavaScript Object Notation) ile döner. JSON'da süslü parantez { } bir nesneyi, köşeli parantez [ ] bir diziyi temsil eder. Android tarafında Retrofit kütüphanesi HTTP isteklerini yönetirken, Gson veya Moshi gelen JSON'u otomatik olarak Kotlin data class nesnelerine çevirir.",
+      "examTip": "Sınavda bir JSON örneği verilip Kotlin data class karşılığını yazman veya tam tersi istenebilir. JSON'daki [ ] yapısının List<...>, { } yapısının ise bir nesne (data class) olduğunu bilmek soruyu çözdürür.",
+      "codeExample": "// Örnek JSON yanıtı:\n// { \"okul\": \"MTAL\", \"ogrenciler\": [ { \"id\": 1, \"ad\": \"Zeynep\" } ] }\n\ndata class OgrenciDto(\n    val id: Int,\n    val ad: String\n)\n\ninterface OkulApi {\n    @GET(\"ogrenciler\")\n    suspend fun ogrencileriGetir(): List<OgrenciDto>\n}",
+      "commonMistakes": [
+        "AndroidManifest.xml içine INTERNET iznini eklemeden Retrofit ile ağ isteği yapmaya çalışmak.",
+        "JSON alan adlarıyla Kotlin data class özellik adlarını farklı yazıp @SerializedName kullanmayı unutmak (değerler null gelir).",
+        "HTTP 200 (Başarılı), 401 (Yetkisiz), 404 (Bulunamadı) ve 500 (Sunucu Hatası) durum kodlarını kontrol etmeden veriyi ekrana basmaya çalışmak."
+      ]
+    },
+    {
+      "heading": "Asenkron Çalışma (Coroutines) ve Hata Yönetimi",
+      "coreIdea": "Sunucudan veri çekmek veya yerel veri tabanına yazmak milisaniyeler değil bazen saniyeler sürer. Bu işlemler arayüzü çizen Ana İş Parçacığı (Main Thread) üzerinde yapılırsa kullanıcı ekrana dokunamaz ve sistem 'Uygulama Yanıt Vermiyor (ANR)' hatası verir. Bunu önlemek için Kotlin Coroutines kullanılır: lifecycleScope.launch içinde ağ veya disk işlemleri Dispatchers.IO üzerinde arka planda çalıştırılır, sonuç geldiğinde arayüz güncellemesi ana iş parçacığında güvenle yapılır. Ayrıca internet kesintisi ihtimaline karşı ağ çağrıları mutlaka try-catch bloğuyla sarılmalıdır.",
+      "examTip": "Yazılılarda 'ANR (Application Not Responding) hatası neden oluşur ve nasıl önlenir?' sorusuna: 'Ağır disk/ağ işlemlerinin Main Thread üzerinde yapılmasıyla oluşur; Coroutines (Dispatchers.IO) ile arka plana alınarak önlenir' şeklinde cevap ver.",
+      "textDiagram": "ASENKRON İŞLEM AKIŞI (COROUTINES)\n[Main Thread (Arayüz)] --(Yükleniyor göster)--> [Dispatchers.IO (Arka Plan)]\n         ^                                              |\n         |                                     (REST API / Room Sorgusu)\n         |                                              |\n  (try-catch ile sonuç / hata göster) <-----------------+",
+      "codeExample": "lifecycleScope.launch {\n    try {\n        val liste = withContext(Dispatchers.IO) { api.ogrencileriGetir() }\n        binding.txtDurum.text = \"${liste.size} kayıt yüklendi\"\n    } catch (e: Exception) {\n        binding.txtDurum.text = \"Bağlantı hatası: İnternetinizi kontrol edin\"\n    }\n}",
+      "commonMistakes": [
+        "İnternet kesildiğinde try-catch yazmadığı için uygulamanın aniden kapanmasına yol açmak.",
+        "Arka plan iş parçacığının (Dispatchers.IO) içinden doğrudan TextView güncellemeye çalışmak."
+      ]
+    },
+    {
+      "heading": "Uygulama Paketleme: APK, AAB ve İmzalama (Signing)",
+      "coreIdea": "Uygulama geliştirme ve test bittikten sonra cihazlara yüklenebilir hale getirilir. Android'de iki paket formatı vardır: APK (Android Package) doğrudan cihaza atılıp kurulabilen klasik pakettir; AAB (Android App Bundle) ise Google Play Store'un istediği modern yayın paketidir ve kullanıcının cihazına yalnızca kendi işlemcisine ve ekran yoğunluğuna uygun kaynakları indirerek boyutu küçültür. Yayınlanacak her paket geliştiriciye ait özel bir dijital anahtar deposuyla (.jks / keystore) imzalanmalıdır; aksi halde Android cihazlar ve mağazalar paketi kabul etmez.",
+      "examTip": "Sınavda 'APK ile AAB arasındaki fark nedir?' ve 'Keystore dosyası kaybolursa ne olur?' soruları çıkar. AAB mağaza için optimize dağıtımdır; keystore kaybolursa mevcut uygulamanın üzerine güncelleme yayınlanamaz.",
+      "textDiagram": "UYGULAMA PAKETLEME VE YAYIN SÜRECİ\n[Kaynak Kod + Kaynaklar] -> [Release Derleme (R8/ProGuard küçültme)]\n                                     |\n                           [Keystore (.jks) ile İmzalama]\n                            /                          \\\n                           v                            v\n              [.apk (Doğrudan Kurulum)]     [.aab (Google Play Yayın)]",
+      "commonMistakes": [
+        "Debug (test) imzalı APK dosyasını mağazaya yüklemeye çalışmak.",
+        "Uygulamayı imzalayan Keystore (.jks) dosyasını ve şifresini yedeklemeyi unutmak.",
+        "Yayın derlemesinde (Release) gereksiz test loglarını veya gizli API anahtarlarını kodda açık bırakmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir mobil uygulamada kullanıcının seçtiği 'Bildirimler Açık/Kapalı' ayarını uygulama kapansa bile saklamak için en pratik ve uygun yerel depolama yöntemi hangisidir?",
+      "options": [
+        "SharedPreferences",
+        "Retrofit",
+        "RecyclerView",
+        "AlertDialog"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tekil ve küçük anahtar-değer çiftleri (ayarlar, tercihler) için SharedPreferences en hafif ve uygun yerel depolama yöntemidir."
+    },
+    {
+      "question": "Android'de Room kütüphanesi kullanılırken SQL sorgularının tanımlandığı bileşen aşağıdakilerden hangisidir?",
+      "options": [
+        "@Entity sınıfı",
+        "@Dao (Data Access Object) arayüzü",
+        "AndroidManifest.xml",
+        "LinearLayoutManager"
+      ],
+      "correctIndex": 1,
+      "explanation": "Room mimarisinde @Entity tabloyu temsil eder, @Dao ise @Query, @Insert, @Delete gibi veri tabanı işlemlerini tanımlayan arayüzdür."
+    },
+    {
+      "question": "Bir REST API'ye yeni bir öğrenci kaydı göndermek isteyen mobil uygulama standart olarak hangi HTTP metodunu kullanmalıdır?",
+      "options": [
+        "GET",
+        "POST",
+        "HEAD",
+        "SELECT"
+      ],
+      "correctIndex": 1,
+      "explanation": "REST mimarisinde veri okumak için GET, sunucuda yeni kayıt oluşturmak için POST, güncellemek için PUT/PATCH ve silmek için DELETE kullanılır."
+    },
+    {
+      "question": "Ağ isteği veya büyük veri tabanı sorgusu ana arayüz iş parçacığı (Main Thread) üzerinde çalıştırıldığında ortaya çıkan donma sorunu aşağıdakilerden hangisiyle önlenir?",
+      "options": [
+        "Tüm butonları invisible yapmakla",
+        "İşlemi Kotlin Coroutines kullanarak Dispatchers.IO üzerinde arka planda yürütmekle",
+        "minSdk değerini yükseltmekle",
+        "Ekran parlaklığını artırmakla"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ağ ve disk işlemleri Main Thread'i kilitlememek için Coroutines (Dispatchers.IO) yardımıyla arka plan iş parçacığına alınmalıdır."
+    },
+    {
+      "question": "Google Play Store'a yeni bir uygulama sürümü yüklerken kullanılan ve kullanıcının yalnızca kendi cihazına uygun kaynakları indirmesini sağlayan paket formatı hangisidir?",
+      "options": [
+        "AAB (Android App Bundle)",
+        "XML",
+        "JSON",
+        "SQL"
+      ],
+      "correctIndex": 0,
+      "explanation": "AAB (Android App Bundle) Google Play'in kullandığı yayın formatıdır; cihaz yapılandırmasına göre özelleştirilmiş küçük APK'lar üretir."
+    }
+  ]
+}

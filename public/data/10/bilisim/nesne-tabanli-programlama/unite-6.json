@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-ntp-u6",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesne Tabanlı Programlama",
+  "unitNumber": 6,
+  "title": "Veri Tabanı İşlemleri",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "VTYS, Veri Tabanı Tasarımı ve Normalizasyon (1NF-3NF)",
+      "coreIdea": "Veri tabanı, birbiriyle ilişkili verileri düzenli tablolar içinde kalıcı olarak saklayan yapıdır; e-Okul, stok takibi veya kütüphane otomasyonu gibi yazılımların temelini oluşturur. Bu yapıları kurmak, sorgulamak, yedeklemek ve yetkilendirmek için MySQL, SQL Server veya PostgreSQL gibi Veri Tabanı Yönetim Sistemleri (VTYS / DBMS) ve yapılandırılmış sorgu dili SQL kullanılır. İyi bir veri tabanı tasarımında önce nesneler ayrı tablolara bölünür, ardından veri tekrarını ve ekleme-silme-güncelleme tutarsızlıklarını önlemek için normalizasyon uygulanır. İlk üç normal formun (1NF, 2NF, 3NF) sağlandığı tasarımlar veri bütünlüğü ve performans açısından sağlıklı kabul edilir.",
+      "bulletPoints": [
+        "1NF (Birinci Normal Form): Tekrarlayan sütunlar bulunmaz, her hücrede yalnızca tek bir değer yer alır ve her satır benzersiz anahtarla tanımlanır.",
+        "2NF (İkinci Normal Form): 1NF kurallarına ek olarak anahtar olmayan tüm sütunlar birincil anahtara tam bağımlı olmalıdır.",
+        "3NF (Üçüncü Normal Form): Anahtar olmayan bir sütun başka bir anahtar olmayan sütuna bağımlı olamaz; tekrar eden alt bilgiler ayrı tanım tablosuna taşınır.",
+        "Veri tipi seçerken gereksiz bellek harcamamak için metinlerde varchar(n), tam sayılarda int/tinyint, tarihlerde date/datetime ve hassas ondalıklarda decimal(M,D) tercih edilir."
+      ],
+      "examTip": "Yazılılarda verilen karmaşık bir tablonun 1NF, 2NF veya 3NF'ye neden uymadığını bulman ve hangi veri tipinin (örneğin CHAR vs VARCHAR) ne zaman seçileceğini açıklaman istenir.",
+      "commonMistake": "Sabit uzunluklu char(n) ile değişken uzunluklu varchar(n) farkını karıştırıp uzun metinlerde char kullanarak disk alanını boşluklarla doldurmak.",
+      "codeExample": "-- Veri tabanı ve tablo oluşturma örneği (MySQL)\nCREATE DATABASE kutuphane;\nUSE kutuphane;\n\nCREATE TABLE kitap_turleri (\n    tur_id INT AUTO_INCREMENT PRIMARY KEY,\n    tur_adi VARCHAR(40) NOT NULL UNIQUE\n);\n\nCREATE TABLE kitaplar (\n    kitap_id INT AUTO_INCREMENT PRIMARY KEY,\n    kitap_adi VARCHAR(100) NOT NULL,\n    sayfa_sayisi SMALLINT,\n    fiyat DECIMAL(6,2),\n    tur_id INT NOT NULL\n);",
+      "textDiagram": "Normalizasyon Adımları:\n[Normal Olmayan Tablo] -> Tek hücrede çok değer, tekrarlı sütunlar\n         |\n       (1NF) -> Atomik (tek) değerler + Primary Key\n         |\n       (2NF) -> Kısmi bağımlılıkları ayrı tabloya ayır\n         |\n       (3NF) -> Geçişli bağımlılıkları kaldır (örn. Şehir adı ayrı tabloya)"
+    },
+    {
+      "heading": "Anahtarlar (PK, FK, UQ), İlişki Türleri ve İndeksler",
+      "coreIdea": "İlişkisel veri tabanlarında tablolar arasındaki düzeni ve güvenilirliği anahtar kısıtlamaları sağlar. Birincil Anahtar (Primary Key - PK), tablodaki her satırı benzersiz biçimde tanımlar, tekrar edemez ve NULL (boş) bırakılamaz; genellikle AUTO_INCREMENT özellikli bir 'id' sütunudur. Yabancı Anahtar (Foreign Key - FK) ise bir tablodaki sütunun değerlerini başka bir tablonun PK değerleriyle sınırlandırarak yetkisiz veya geçersiz kayıt girilmesini önler. Benzersiz Anahtar (Unique Key - UQ) tekrar eden veriyi engeller ancak PK'dan farklı olarak NULL değer alabilir. Büyük tablolarda sık aranan sütunlara indeks eklemek sorgu hızını artırır; PK alanları ise otomatik indekslenir.",
+      "bulletPoints": [
+        "1:1 (Bire Bir) ilişkide iki tablodaki kayıtlar tekil eşleşir (örneğin personel ve özlük iletişim detayı).",
+        "1:n (Bire Çok) en yaygın ilişkidir; örneğin bir kitap türünde birden fazla kitap bulunabilir, kitaplar tablosunda tur_id FK olarak tutulur.",
+        "n:m (Çoka Çok) ilişki doğrudan kurulmaz; iki tabloyu birbirine bağlayan üçüncü bir ara (köprü) tablo oluşturulur.",
+        "FK ilişkisi varken başka tabloda kullanılan bir üst kaydı (örneğin ödünç kitabı olan öğrenciyi) doğrudan silmeye çalışmak bütünlük hatası verir."
+      ],
+      "examTip": "Sınavlarda Primary Key ile Unique Key arasındaki temel fark (NULL izni) ve kütüphane/okul senaryosundaki tablolar arası ilişki türünü (1:n, n:m) belirleme soruları çıkar.",
+      "commonMistake": "Foreign Key olan sütuna ana tabloda karşılığı bulunmayan bir ID değeri eklemeye çalışmak ya da çoka çok ilişkide ara tablo oluşturmayı unutmak.",
+      "codeExample": "-- İlişkili tablo tanımlama (1:n Öğrenci -> Ödünç Kitaplar)\nCREATE TABLE odunc_kitaplar (\n    odunc_id INT AUTO_INCREMENT PRIMARY KEY,\n    ogr_no INT NOT NULL,\n    kitap_id INT NOT NULL,\n    verilis_tarihi DATE NOT NULL,\n    teslim_tarihi DATE NULL,\n    FOREIGN KEY (ogr_no) REFERENCES ogrenciler(ogrenci_no),\n    FOREIGN KEY (kitap_id) REFERENCES kitaplar(kitap_id)\n);",
+      "textDiagram": "İlişkisel Şema (Kütüphane Örneği):\n\n[kitap_turleri]             [kitaplar]                  [odunc_kitaplar]\n  PK tur_id  <--- 1 : n ---   PK kitap_id  <--- 1 : n ---  PK odunc_id\n     tur_adi                  FK tur_id                    FK kitap_id\n                              kitap_adi                    FK ogr_no <--- 1:n [ogrenciler.ogrenci_no]"
+    },
+    {
+      "heading": "Temel SQL Komutları (CRUD), Filtreleme ve JOIN Sorguları",
+      "coreIdea": "SQL ile tablolardaki veriler üzerinde temel CRUD (Create, Read, Update, Delete) işlemleri gerçekleştirilir. Yeni satır eklemek için INSERT INTO, kayıtları okumak için SELECT, var olan veriyi değiştirmek için UPDATE ve satırları kaldırmak için DELETE kullanılır. Sorgularda WHERE koşulu ile filtreleme yapılır; aralık kontrolünde BETWEEN, küme eşleşmesinde IN, kalıp aramada LIKE ('A%' veya '%ornek%'), sıralamada ORDER BY (ASC/DESC) ve yinelenenleri gizlemede DISTINCT devreye girer. COUNT, SUM, AVG, MAX ve MIN hesaplama fonksiyonları özet istatistikler üretirken, INNER JOIN birden fazla ilişkili tabloyu ortak anahtar sütunları üzerinden birleştirerek anlamlı raporlar oluşturur.",
+      "bulletPoints": [
+        "UPDATE ve DELETE komutlarında WHERE şartı unutulursa tablodaki tüm kayıtlar güncellenir veya silinir; tekil işlemlerde koşul PK sütununa göre yazılmalıdır.",
+        "WHERE koşullarında AND her iki şartın, OR ise şartlardan en az birinin sağlanmasını kontrol eder.",
+        "INNER JOIN ... ON Tablo1.PK = Tablo2.FK yapısı alt sorgulara kıyasla birden çok tablodan sütunları aynı sonuç kümesinde birleştirmede daha okunaklıdır.",
+        "Tablo ve sütunlara okunabilir takma ad vermek için 'AS' anahtar sözcüğü kullanılır (örneğin COUNT(*) AS ToplamKayit)."
+      ],
+      "examTip": "Yazılıların en banko soruları verilen senaryoya uygun INSERT, UPDATE, DELETE, LIKE ve INNER JOIN SQL sorgularını hatasız yazmaktır.",
+      "commonMistake": "UPDATE veya DELETE sorgusunda WHERE koşulunu yazmayı unutarak bütün tabloyu etkilemek ya da metin değerlerini tırnak içine almayı atlamak.",
+      "codeExample": "-- CRUD ve INNER JOIN örnekleri\nINSERT INTO ogrenciler (ogrenci_no, ad, soyad, sinif) VALUES (105, 'Elif', 'Demir', 10);\n\nSELECT k.kitap_adi, t.tur_adi, k.sayfa_sayisi\nFROM kitaplar AS k\nINNER JOIN kitap_turleri AS t ON k.tur_id = t.tur_id\nWHERE k.kitap_adi LIKE '%Algoritma%'\nORDER BY k.sayfa_sayisi DESC;\n\nUPDATE ogrenciler SET sinif = 11 WHERE ogrenci_no = 105;\nDELETE FROM kitap_turleri WHERE tur_id = 4;",
+      "textDiagram": "SQL Sorgu Kategorileri:\n+-------------+-----------------------------------------+\n| İşlem       | Kullanılan Temel Komutlar               |\n+-------------+-----------------------------------------+\n| Yapı (DDL)  | CREATE DATABASE/TABLE, ALTER, DROP      |\n| Ekleme (C)  | INSERT INTO ... VALUES (...)            |\n| Okuma (R)   | SELECT ... FROM ... WHERE ... ORDER BY  |\n| Güncelle(U) | UPDATE ... SET ... WHERE ...            |\n| Silme (D)   | DELETE FROM ... WHERE ...               |\n+-------------+-----------------------------------------+"
+    },
+    {
+      "heading": "C# Uygulamalarında ADO.NET ile MySQL Bağlantısı",
+      "coreIdea": "Son kullanıcıların veri tabanı işlemleri için SQL ekranına girmesi beklenmez; bunun yerine C# Windows Forms arayüzü ile veri tabanı arasında ADO.NET teknolojisi köprü kurar. MySQL sunucusuna erişmek için projeye MySql.Data referansı eklenir ve bağlantı bilgileri (Server, Database, Uid, Pwd) mümkünse App.config dosyasındaki connectionStrings bölümünde tutulur. MySqlConnection bağlantıyı açıp kapatırken, MySqlCommand SQL sorgularını taşır ve işlemin türüne göre ExecuteNonQuery (ekle/sil/güncelle), ExecuteScalar (tek değer) veya ExecuteReader (satır okuma) ile çalıştırılır. Listeleme işlemlerinde ise MySqlDataAdapter sonuçları bağlantısız çalışabilen DataTable veya DataSet nesnesine doldurarak DataGridView'e aktarır.",
+      "bulletPoints": [
+        "MySqlConnection nesnesi her sayfada tekrar yazılmak yerine ayrı bir VeriTabaniIslemleri sınıfı veya bağlantı metodu içinde yönetilmelidir.",
+        "ExecuteNonQuery() etkilenen satır sayısını döndürür; INSERT, UPDATE ve DELETE sorgularında kullanılır.",
+        "MySqlDataAdapter.Fill(dataTable) bağlantıyı otomatik açıp kapatarak verileri tabloya doldurur; ardından dgv.DataSource = dataTable ile ekranda gösterilir.",
+        "Parametreli sorgular (@ad, @no) kullanmak hem tür hatalarını hem de SQL enjeksiyonu riskini ortadan kaldırır."
+      ],
+      "examTip": "Yazılılarda connectionString içindeki Server/Database/Uid/Pwd alanları ile ExecuteNonQuery, ExecuteScalar ve ExecuteReader farkları mutlaka sorulur.",
+      "commonMistake": "MySqlCommand.ExecuteNonQuery() çağırmadan önce connection.Open() ile bağlantıyı açmayı unutmak veya iş bitince bağlantıyı kapatmamak.",
+      "codeExample": "// ADO.NET ile MySQL'den DataGridView'e veri çekme ve kayıt ekleme\nstring connStr = ConfigurationManager.ConnectionStrings[\"KutuphaneBaglanti\"].ConnectionString;\nusing (MySqlConnection baglanti = new MySqlConnection(connStr))\n{\n    MySqlDataAdapter da = new MySqlDataAdapter(\"SELECT * FROM ogrenciler\", baglanti);\n    DataTable dt = new DataTable();\n    da.Fill(dt);\n    gridOgrenci.DataSource = dt;\n}\n\nusing (MySqlConnection baglanti = new MySqlConnection(connStr))\n{\n    baglanti.Open();\n    MySqlCommand cmd = new MySqlCommand(\"DELETE FROM ogrenciler WHERE ogrenci_no=@no\", baglanti);\n    cmd.Parameters.AddWithValue(\"@no\", seciliNo);\n    cmd.ExecuteNonQuery();\n}",
+      "textDiagram": "ADO.NET Mimari Akışı:\n\n[WinForms Arayüz] <---> [DataGridView / TextBox]\n                             ^\n                             | (DataSource)\n                        [DataTable / DataSet]\n                             ^\n                             | (Fill)\n[MySQL Sunucu] <--- [MySqlConnection + MySqlCommand / MySqlDataAdapter]"
+    },
+    {
+      "heading": "Entity Framework (ORM), LINQ ve Proje Kurulumu (Setup)",
+      "coreIdea": "Entity Framework, veri tabanı tablolarını C# sınıflarıyla, tablo sütunlarını ise sınıf özellikleriyle eşleştiren bir ORM (Object Relational Mapping) aracıdır. Klasik ADO.NET'te elle yazılan bağlantı ve SQL kodları yerine geliştirici nesneler üzerinden çalışır; sorgulama ise dile entegre LINQ ifadeleri ve Lambda gösterimiyle (p => p.personel_id == 7) yapılır. Üç temel yaklaşım vardır: var olan veri tabanından sınıfları üreten Database First, görsel modelden ilerleyen Model First ve önce sınıfları yazıp Migration ile tabloları oluşturan Code First. Proje tamamlandığında başka bilgisayarlara yüklenebilmesi için Installer Projects ile Setup paketi hazırlanır, veri tabanı Data Export/Import ile taşınır ve config dosyası hedef sunucuya göre güncellenir.",
+      "bulletPoints": [
+        "Database First yaklaşımında EF Designer from database seçilerek her tablo için varlık sınıfı ve yönetim için bir DbContext sınıfı otomatik üretilir.",
+        "Entity Framework'te ekleme (Add), silme (Remove) veya güncelleme işlemleri ancak context.SaveChanges() çağrıldığında veri tabanına işlenir.",
+        "LINQ sorguları derleme zamanında sözdizimi ve otomatik tamamlama denetimi sunar; ADO.NET'e göre geliştirme hızını artırırken biraz daha fazla bellek/işlem maliyeti taşır.",
+        "Setup projesi derlendiğinde oluşan kurulum dosyası başka bilgisayara kurulurken hedef sistemde MySQL Server'ın yüklü olması ve exe.config bağlantı dizesinin güncellenmesi gerekir."
+      ],
+      "examTip": "Yazılılarda ORM'in ne olduğu, Database First / Model First / Code First yaklaşımlarının farkı ve EF'de değişikliklerin kalıcı olması için SaveChanges() gerekliliği sorulur.",
+      "commonMistake": "Entity Framework ile yeni bir nesne ekleyip veya bir kaydı güncelleyip SaveChanges() metodunu çağırmayı unutarak değişikliğin veri tabanına yansımaması.",
+      "codeExample": "// Entity Framework (Database First) ve LINQ ile CRUD\nusing (sirketdbEntities db = new sirketdbEntities())\n{\n    // Listeleme ve Arama (LINQ + Lambda)\n    gridPersonel.DataSource = db.personel\n        .Where(p => p.ad_soyad.Contains(txtAra.Text))\n        .ToList();\n\n    // Güncelleme\n    var kayit = db.personel.FirstOrDefault(p => p.personel_id == seciliId);\n    if (kayit != null)\n    {\n        kayit.maas = 28500;\n        db.SaveChanges();\n    }\n}",
+      "textDiagram": "Entity Framework Yaklaşımları:\n\n1) Database First : [Hazır MySQL DB] -----> [Otomatik C# Sınıfları]\n2) Model First    : [Görsel Diyagram] ---> [DB Tabloları + C# Sınıfları]\n3) Code First     : [C# Sınıfları] ------> (Migration) ---> [MySQL DB]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir veri tabanı tablosundaki her satırı benzersiz olarak tanımlayan, tekrar edemeyen ve NULL değer alamayan anahtar türü aşağıdakilerden hangisidir?",
+      "options": [
+        "Foreign Key",
+        "Unique Key",
+        "Primary Key",
+        "Index"
+      ],
+      "correctIndex": 2,
+      "explanation": "Primary Key (Birincil Anahtar) her satırı tekil olarak tanımlar, yinelenemez ve boş (NULL) bırakılamaz. Unique Key de tekildir ancak NULL değer alabilir."
+    },
+    {
+      "question": "Aşağıdaki SQL sorgularından hangisi 'personel' tablosunda yalnızca 'id' değeri 12 olan kaydın maaşını güvenli biçimde 25000 olarak günceller?",
+      "options": [
+        "UPDATE personel SET maas = 25000",
+        "UPDATE personel SET maas = 25000 WHERE id = 12",
+        "UPDATE personel WHERE id = 12 SET maas = 25000",
+        "MODIFY personel SET maas = 25000 WHERE id = 12"
+      ],
+      "correctIndex": 1,
+      "explanation": "SQL güncelleme sözdizimi 'UPDATE tablo SET sutun = deger WHERE kosul' şeklindedir. WHERE yazılmazsa tablodaki tüm kayıtların maaşı değişir."
+    },
+    {
+      "question": "ADO.NET ile MySQL veri tabanında INSERT, UPDATE veya DELETE komutu çalıştırıp etkilenen kayıt sayısını almak için MySqlCommand nesnesinin hangi metodu kullanılır?",
+      "options": [
+        "ExecuteNonQuery()",
+        "ExecuteReader()",
+        "ExecuteScalar()",
+        "Fill()"
+      ],
+      "correctIndex": 0,
+      "explanation": "ExecuteNonQuery() geriye satır kümesi döndürmeyen ekleme, silme ve güncelleme sorgularını çalıştırır ve etkilenen satır sayısını int olarak verir."
+    },
+    {
+      "question": "Entity Framework'te önce C# sınıflarını ve özelliklerini kodlayıp ardından Migration yöntemiyle veri tabanı tablolarını otomatik oluşturan yaklaşım hangisidir?",
+      "options": [
+        "Database First",
+        "Model First",
+        "Code First",
+        "Reverse Engineer"
+      ],
+      "correctIndex": 2,
+      "explanation": "Code First yaklaşımında önce kod tarafında sınıflar yazılır, ardından Migration araçlarıyla veri tabanı şeması üretilir."
+    },
+    {
+      "question": "Geliştirilen C# + MySQL masaüstü uygulamasının Setup paketi başka bir bilgisayara kurulduğunda verilerin sorunsuz okunabilmesi için aşağıdakilerden hangisinin yapılması gerekir?",
+      "options": [
+        "Yalnızca masaüstü kısayolunu kopyalamak yeterlidir",
+        "Hedef bilgisayarda MySQL Server kurulu olmalı, veri tabanı içe aktarılmalı ve config dosyasındaki connectionString güncellenmelidir",
+        "Projeyi tekrar Visual Studio ile sıfırdan derlemek gerekir",
+        "DataGridView nesnesinin EditMode özelliği değiştirilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Setup dosyası yalnızca uygulama çıktısını kurar; veri tabanının çalışması için hedef makinede MySQL sunucusunun bulunması, verilerin Import edilmesi ve bağlantı cümlesinin o sunucuya göre güncellenmesi şarttır."
+    }
+  ]
+}

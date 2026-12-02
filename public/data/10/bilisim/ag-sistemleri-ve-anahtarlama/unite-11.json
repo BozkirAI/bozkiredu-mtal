@@ -1,0 +1,124 @@
+{
+  "id": "10-bilisim-asa-u11",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 11,
+  "title": "Geniş Alan Ağ Sistemleri",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Geniş Alan Ağları (WAN) ve Bağlantı Türleri",
+      "coreIdea": "Coğrafi olarak birbirinden uzak şehirler, ülkeler veya şubelerdeki yerel alan ağlarını (LAN) bir araya getiren geniş kapsamlı iletişim altyapısına Geniş Alan Ağı (WAN - Wide Area Network) denir. Yerel ağlardan farklı olarak WAN bağlantıları genellikle internet servis sağlayıcılarından (ISP) kiralanan hatlar, fiber optik omurgalar veya uydu bağlantıları üzerinden kurulur. Bağlantı durumuna göre WAN yapıları iki nokta arasında özel hat tahsis eden Noktadan Noktaya (Point-to-Point) bağlantılar ve paylaşımlı ISP bulut altyapısını kullanan Bulut (Cloud) bağlantılar olarak sınıflandırılır.",
+      "bulletPoints": [
+        "WAN teknolojileri arasında kiralık hatlar (E1/T1, E3/T3), Frame Relay, X.25, ISDN, ATM ve xDSL çözümleri yer alır.",
+        "Noktadan Noktaya (Point-to-Point) Bağlantı: İki merkez arasında ISP'den kiralanan özel hatla kurulur (ör. E1/T1); ücretlendirme mesafe ve bant genişliğine göre yapılır.",
+        "Bulut (Cloud) Bağlantı: X.25, ISDN ve Frame Relay gibi sanal devre temelli teknolojilerle ISP bulutu üzerinden daha az cihazla verimli ve esnek bağlantı sağlar.",
+        "WAN bağlantılarının uç noktalarında yerel ağları dış hatlara bağlayan yönlendiriciler (Router) veya modemler görev yapar."
+      ],
+      "examTip": "Yazılılarda LAN ile WAN arasındaki temel farklar (coğrafi kapsam, ISP aboneliği gereksinimi, kullanılan teknolojiler) ve Noktadan Noktaya vs Bulut bağlantı örnekleri sorulur.",
+      "commonMistake": "Evdeki veya okuldaki yerel Ethernet anahtarlarının doğrudan uzak şehirler arası WAN bağlantısı kurabildiğini sanmak; WAN için yönlendirici veya modem gerekir.",
+      "codeExample": "WAN Sınıflandırma Özeti:\n1) Bağlantı Durumuna Göre : Noktadan Noktaya (E1/T1, E3/T3) | Bulut (X.25, ISDN, Frame Relay)\n2) Anahtarlama Yöntemine   : Devre Anahtarlama | Paket Anahtarlama | Hücre Anahtarlama\n3) Topoloji Yapısına Göre  : Hiyerarşik Topoloji | Örgü (Mesh) Topoloji",
+      "textDiagram": "[Şube A: LAN] ---> [Router] ===(WAN: Fiber / Kiralık Hat / ISP Bulutu)===> [Router] ---> [Merkez: LAN]"
+    },
+    {
+      "heading": "WAN Anahtarlama Yöntemleri ve Topoloji Yapıları",
+      "coreIdea": "Geniş alan ağlarında verinin kaynaktan hedefe aktarılma biçimi üç anahtarlama yöntemine göre değişir: telefon şebekelerindeki gibi hattı tamamen tahsis eden Devre Anahtarlama, veriyi küçük parçalara bölüp farklı yollardan ileten Paket Anahtarlama ve sabit boyutlu hücrelerle sanal devre kullanan Hücre Anahtarlama. Topoloji açısından ise WAN ağları yönetim kolaylığı sunan düzenli Hiyerarşik yapı veya internet gibi yüksek dayanıklılığa sahip Örgü (Mesh) yapı şeklinde tasarlanır.",
+      "bulletPoints": [
+        "Devre Anahtarlama (Circuit Switching): İletişim öncesi iki düğüm arasında sabit bir yol kurulur ve hat oturum boyunca yalnızca aboneye ayrılır (ör. PSTN ses hatları); boşta kalsa bile hat meşgul edildiğinden verimsizdir.",
+        "Paket Anahtarlama (Packet Switching): Veriler hata kontrolü ve adresleme bilgisi eklenmiş küçük paketlere ayrılır; birden fazla abone aynı hattı paylaşabilir ve paketler farklı rotalardan ulaşabilir (ör. IP, X.25).",
+        "Hücre Anahtarlama (Cell Switching): Önce sanal bağlantı numarası atanır ve veriler hücrelerle (ör. ATM teknolojisi) çok hızlı taşınır; ses, veri ve video iletimine uygundur.",
+        "Hiyerarşik Topolojide merkez en tepededir ve yönetim kolaydır; Örgü (Mesh) topolojide ise düğümler çoklu yollarla bağlıdır, bir hat kopsa bile iletişim kesilmez (ör. İnternet)."
+      ],
+      "examTip": "Yazılılarda üç anahtarlama yönteminin karşılaştırması banko çıkar: Devre Anahtarlama -> PSTN telefon hattı, Paket Anahtarlama -> IP / X.25, Hücre Anahtarlama -> ATM örneğiyle eşleştirilir.",
+      "commonMistake": "Paket anahtarlamalı ağlarda aynı veriye ait tüm paketlerin her zaman aynı fiziksel kablodan ve sırayla gittiğini düşünmek.",
+      "codeExample": "Anahtarlama ve Topoloji Eşleştirmesi:\n- Devre Anahtarlama : Bağlantı süresince tek aboneye özel hat (PSTN)\n- Paket Anahtarlama : Paylaşımlı hat, yönlendirmeli paketler (IP, X.25)\n- Hücre Anahtarlama : Sanal devre numaralı hızlı hücreler (ATM)\n- Örgü Topoloji     : Merkezi yok, yedekli ağ yapısı (İnternet)",
+      "textDiagram": "Hiyerarşik Topoloji:          Örgü (Mesh) Topoloji:\n      [Merkez]                  [A] -------- [B]\n      /      \\                  |  \\      /  |\n  [Bölge1]  [Bölge2]            |    \\  /    |\n   /    \\                       [C] -------- [D]\n [Şube] [Şube]             (Bir hat kopsa bile alternatif yol var)"
+    },
+    {
+      "heading": "ADSL / VDSL / Fiber Modemler ve Yönlendirici Arayüzleri",
+      "coreIdea": "Geniş alan ağına çıkışta en yaygın kullanılan donanımlar xDSL/Fiber modemler ve yönlendiricilerdir (Router). Eski çevirmeli modemlerin aksine ADSL modemler veriyi dijital olarak işler ve telefon hattını modülasyon teknikleriyle ses, veri yükleme (upload) ve veri indirme (download) olmak üzere üç ayrı kanala böler. Kurumsal WAN bağlantılarında ise OSI 3. katmanında çalışan yönlendiriciler; OSPF, BGP ve RIP gibi protokollerle rotaları hesaplayarak seri veya Ethernet arayüzleri üzerinden ağları birbirine bağlar.",
+      "bulletPoints": [
+        "ADSL (Asimetrik Sayısal Abone Hattı): İndirme (download) hızı yükleme (upload) hızından yüksektir; aynı telefon hattından hem internet hem ses görüşmesi aynı anda yapılabilir.",
+        "Günümüzde daha yüksek bant genişliği için ADSL'in yanında VDSL ve Fiber optik modemler yaygın olarak kullanılmaktadır.",
+        "Yönlendiriciler (Router) uzak WAN bağlantılarında saat hızı/senkronizasyon sağlayan Seri Arayüz (Serial Se0/0) ve seri kablo ile birbirine bağlanır.",
+        "Yönlendiricinin Ethernet arayüzü (Fa0/0) başka bir yönlendiriciye bağlanacaksa Çapraz (Crossover) kablo, bir anahtara (Switch) bağlanacaksa Düz (Straight-Through) kablo seçilir."
+      ],
+      "examTip": "Yazılılarda 'ADSL neden asimetrik olarak adlandırılır?' (indirme ve yükleme hızlarının farklı olması) ve 'İki yönlendirici hangi arayüz ve kablolarla bağlanır?' soruları mutlaka gelir.",
+      "commonMistake": "ADSL bağlantısında internete bağlıyken telefon görüşmesi yapılamayacağını sanmak; modülasyon sayesinde ses ve veri kanalları birbirini kesmeden aynı anda çalışır.",
+      "codeExample": "Yönlendirici Fiziksel Bağlantı Kuralları:\n- Router (Se0/0) <=== Seri Kablo ===> Router (Se0/0)       [Uzak WAN hattı]\n- Router (Fa0/1) <=== Çapraz Kablo ==> Router (Fa0/1)       [Aynı tür cihaz]\n- Router (Fa0/0) <=== Düz Kablo =====> Switch (Fa0/24)      [Farklı tür cihaz]",
+      "textDiagram": "ADSL Telefon Hattı Kanal Ayrımı (Modülasyon):\n[ Ses Kanalı (Telefon) ] + [ Upload Kanalı ] + [ Download Kanalı (En Geniş) ]\n\nYönlendirici Bağlantısı:\n[Switch1] --(Düz)--> [Router1] ===(Seri Kablo: Se0/0)===> [Router2] <--(Düz)-- [Switch2]"
+    },
+    {
+      "heading": "ADSL Modem Kurulumu, PPPoE ve Kablosuz Ağ Güvenliği",
+      "coreIdea": "Yeni bir ADSL/VDSL modem ağa bağlandığında web tarayıcısı üzerinden modemin varsayılan yönetim IP adresine (genellikle 192.168.1.1 veya 192.168.2.1) erişilerek kurulum yapılır. Kurulum sırasında servis sağlayıcının (ISP) verdiği abone kullanıcı adı-şifresi PPPoE ayarlarına, VPI=8 ve VCI=35 değerleriyle birlikte girilir. İnternet erişimi sağlandıktan sonra ağ güvenliği için kablosuz ağ adı (SSID) düzenlenmeli, güçlü kablosuz şifreleme seçilmeli, varsayılan modem yönetim parolası değiştirilmeli ve gerekirse MAC filtreleme uygulanmalıdır.",
+      "bulletPoints": [
+        "Modem arayüzüne Ethernet kablosuyla bağlanıp tarayıcıya üreticinin belirlediği IP (örn. 192.168.1.1) yazılır ve varsayılan yönetici bilgileriyle oturum açılır.",
+        "WAN / PPPoE kurulumunda ISP'nin verdiği kullanıcı adı ve parola girilir; Türkiye'de standart ADSL VPI değeri 8, VCI değeri 35 olarak ayarlanır.",
+        "Wireless ayarlarından kablosuz ağın görünür adı (SSID) belirlenir, Security Mode kısmından güncel kablosuz şifreleme (WPA2/WPA3) ve güçlü Wi-Fi parolası tanımlanır.",
+        "Wireless MAC Filter özelliğiyle yalnızca izin verilen cihazların MAC adresleri eklenerek yabancıların kablosuz ağa bağlanması engellenir; ayrıca modem giriş parolası değiştirilir ve DHCP/DNS ayarları denetlenir."
+      ],
+      "examTip": "Atölye sınavlarında modem arayüzüne giriş adresi (192.168.1.1), PPPoE protokolü, VPI=8 / VCI=35 değerleri, SSID'nin kablosuz ağ adı olduğu ve MAC filtrelemenin amacı kesinlikle sorulur.",
+      "commonMistake": "Modem kurulumunu tamamladıktan sonra varsayılan yönetim paneli şifresini (admin/admin gibi) değiştirmeyi unutarak cihazı yerel ağdaki saldırılara açık bırakmak.",
+      "codeExample": "Modem Kurulum Kontrol Listesi:\n1. Erişim       : Tarayıcı -> http://192.168.1.1 (veya kılavuzdaki IP)\n2. WAN (PPPoE)  : ISP Kullanıcı Adı + Şifre | VPI: 8 | VCI: 35\n3. Kablosuz Ağ  : SSID -> BILISIMTEK | Güvenlik -> WPA2-PSK + Güçlü Şifre\n4. Ek Güvenlik  : Wireless MAC Filter (İzinli MAC adresleri) + Yönetim Parolası Değişimi\n5. Yerel Ağ     : DHCP Havuzu ve DNS Sunucu Ayarlarını Doğrula",
+      "textDiagram": "[PC Tarayıcı: 192.168.1.1] ---> [Modem Web Arayüzü]\n                                     |\n       +-----------------------------+-----------------------------+\n       v                             v                             v\n [WAN / PPPoE]               [Wireless Güvenlik]            [Yönetim & LAN]\n ISP User/Pass               SSID + WPA2 Şifre              Admin Şifre Değiştir\n VPI=8, VCI=35               MAC Adresi Filtreleme          DHCP & DNS Ayarla"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi geniş alan ağlarında (WAN) verilerin sabit boyutlu hücreler ve sanal devre numaraları kullanılarak taşındığı, ses-veri-video iletiminde kullanılan anahtarlama teknolojisine örnektir?",
+      "options": [
+        "PSTN Devre Anahtarlama",
+        "ATM Hücre Anahtarlama",
+        "Ethernet II Çerçeveleme",
+        "Loopback Adresleme"
+      ],
+      "correctIndex": 1,
+      "explanation": "ATM (Asynchronous Transfer Mode) teknolojisi, kurulan sanal bağlantılar üzerinden verileri hücreler hâlinde aktaran Hücre Anahtarlama (Cell Switching) yönteminin temel örneğidir."
+    },
+    {
+      "question": "ADSL bağlantısının isminde yer alan 'Asimetrik' kavramı aşağıdakilerden hangisini ifade eder?",
+      "options": [
+        "Veri indirme (download) ve veri yükleme (upload) hızlarının birbirinden farklı olmasını",
+        "Modemin yalnızca fiber optik kablolarla çalışabilmesini",
+        "İnternet açıkken telefon hattından ses görüşmesi yapılamamasını",
+        "Ağdaki tüm cihazlara aynı IP adresinin atanmasını"
+      ],
+      "correctIndex": 0,
+      "explanation": "ADSL (Asymmetric Digital Subscriber Line) teknolojisinde kullanıcının internetten veri indirme (download) hızı, veri yükleme (upload) hızından daha yüksek olacak şekilde asimetrik ayrılır."
+    },
+    {
+      "question": "Bir ADSL modemin kablosuz ağ ayarlarında cihazların çevrede tarama yaptığında gördüğü kablosuz ağ yayın adına ne ad verilir?",
+      "options": [
+        "PPPoE",
+        "VPI / VCI",
+        "SSID",
+        "MAC Filter"
+      ],
+      "correctIndex": 2,
+      "explanation": "SSID (Service Set Identifier), kablosuz modemin veya erişim noktasının etrafa yayın yaptığı kablosuz ağ adıdır."
+    },
+    {
+      "question": "Ağdaki istenmeyen yabancı cihazların kablosuz ağa bağlanmasını engellemek amacıyla modem arayüzünde izin verilen cihazların fiziksel adreslerinin tanımlandığı güvenlik yöntemi hangisidir?",
+      "options": [
+        "DNS yönlendirme",
+        "Wireless MAC Filter (MAC Filtreleme)",
+        "PPPoE kurulum sihirbazı",
+        "Devre anahtarlama"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wireless MAC Filter özelliği sayesinde yalnızca listede fiziksel (MAC) adresi kayıtlı olan cihazların kablosuz ağa katılmasına izin verilerek yetkisiz erişimler engellenir."
+    },
+    {
+      "question": "İki yönlendirici (Router) birbirine FastEthernet arayüzleri üzerinden doğrudan bağlanmak istendiğinde hangi kablo türü seçilmeli; uzak mesafede yönlendirici-yönlendirici WAN bağlantısı için hangi arayüz kullanılmalıdır?",
+      "options": [
+        "Düz kablo / Konsol arayüzü",
+        "Çapraz (Crossover) kablo / Seri arayüz (Serial)",
+        "Konsol kablosu / Koaksiyel arayüz",
+        "Düz kablo / Ses kanalı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aynı tür cihaz oldukları için iki yönlendiricinin Ethernet portları arasında Çapraz (Crossover) kablo kullanılır; uzak mesafeli yönlendirici WAN bağlantılarında ise Seri arayüz ve seri kablo tercih edilir."
+    }
+  ]
+}

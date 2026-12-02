@@ -1,0 +1,120 @@
+{
+  "id": "10-bilisim-wtug-u2",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 2,
+  "title": "CSS3 Kutu Modeli, Flexbox, Grid ve Duyarlı Tasarım",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "CSS Seçiciler, Öncelik (Specificity) ve Ölçü Birimleri",
+      "coreIdea": "CSS kuralları HTML öğelerini etiket adı ('p'), sınıf ('.kart'), kimlik ('#anaBaslik') veya durum sözde sınıfları (':hover', ':focus') ile hedefler. Aynı öğeye birden fazla kural çakıştığında tarayıcı özgüllük (specificity) puanına bakar: satır içi stil (inline) en güçlüdür, ardından kimlik (#id), sınıf (.class) ve etiket (p) gelir. Ölçülerde ise piksel (px) sabit iken 'rem' kök yazı boyutuna göre ölçeklendiği için esnek tasarımlarda daha güvenlidir.",
+      "examTip": "Yazılılarda çakışan CSS kuralları verilip metnin hangi renkte görüneceği sorulur; '#id > .class > etiket' sırasını kullanarak kesin sonuca ulaş.",
+      "codeExample": "/* Etiket < Sınıf < ID */\np { color: gray; }\n.uyari { color: orange; }\n#ozelMesaj { color: crimson; }\n\n.buton {\n  font-size: 1rem;\n  padding: 0.75rem 1.25rem;\n  transition: background-color 0.2s ease;\n}\n.buton:hover {\n  background-color: #1d4ed8;\n}",
+      "commonMistakes": [
+        "Sınıf seçicisi yazarken başına nokta (.) veya ID seçicisinde diyez (#) koymayı unutmak.",
+        "Küçük bir öncelik sorununu çözmek için gereksiz yere her yere '!important' yazarak stil bakımını zorlaştırmak."
+      ]
+    },
+    {
+      "heading": "CSS3 Kutu Modeli (Box Model) ve box-sizing",
+      "coreIdea": "Tarayıcı her HTML öğesini iç içe dört katmandan oluşan bir dikdörtgen kutu olarak çizer: en içte içerik (content), etrafında iç boşluk (padding), çerçeve (border) ve en dışta komşu öğelerle mesafe bırakan dış boşluk (margin). Varsayılan 'content-box' modelinde verilen width değerine padding ve border sonradan eklendiği için kutu büyür. 'box-sizing: border-box' kullanıldığında ise padding ve border genişliğin içine dahil edilir ve ölçüler şaşmaz.",
+      "examTip": "Kutu toplam genişliği hesaplama sorularında 'content-box' ve 'border-box' farkına çok dikkat et; toplam genişlik hesabı mutlaka sorulur.",
+      "codeExample": "* {\n  box-sizing: border-box;\n}\n\n.kutu {\n  width: 300px;\n  padding: 20px;\n  border: 5px solid #334155;\n  margin: 16px auto;\n  /* border-box sayesinde kutunun ekrandaki toplam genişliği tam 300px kalır */\n}",
+      "textDiagram": "+----------------- margin (dış boşluk) -----------------+\n|  +--------------- border (çerçeve) ----------------+  |\n|  |  +----------- padding (iç boşluk) -----------+  |  |\n|  |  |              content (içerik)             |  |  |\n|  |  +-------------------------------------------+  |  |\n|  +-------------------------------------------------+  |\n+-------------------------------------------------------+",
+      "commonMistakes": [
+        "Kutu içindeki yazıyı kenarlardan uzaklaştırmak için 'padding' yerine 'margin' kullanmak.",
+        "'box-sizing: border-box' eklemediği için yan yana iki '%50' genişlikli kutunun padding yüzünden alt satıra düşmesine şaşırmak."
+      ]
+    },
+    {
+      "heading": "Flexbox ile Tek Eksenli Hizalama ve Dağıtım",
+      "coreIdea": "Flexbox, bir kapsayıcı içindeki öğeleri tek bir eksen boyunca (yatay satır veya dikey sütun) esnek biçimde hizalamak için kullanılır. Kapsayıcıya 'display: flex' verildikten sonra yön 'flex-direction' ile seçilir. Ana eksendeki hizalama 'justify-content' (örneğin space-between veya center), çapraz eksendeki hizalama ise 'align-items' ile yapılır. Öğeler arası boşluk için 'gap', sığmayanların alt satıra geçmesi için 'flex-wrap: wrap' eklenir.",
+      "examTip": "Flexbox sorularında 'justify-content' ana ekseni, 'align-items' dikey/çapraz ekseni yönetir; 'flex-direction: column' olduğunda eksenlerin yer değiştirdiğini unutma.",
+      "codeExample": ".ust-cubuk {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n  flex-wrap: wrap;\n}\n\n.kart {\n  flex: 1 1 250px; /* Esneyebilir ama en az 250px taban genişliği ister */\n}",
+      "textDiagram": "flex-direction: row\n  [ Ana Eksen: justify-content ] ---> (soldan sağa)\n  |\n  v  Çapraz Eksen: align-items (yukarıdan aşağıya)",
+      "commonMistakes": [
+        "'display: flex' özelliğini kapsayıcı ebeveyn yerine yanlışlıkla içteki çocuk öğelere vermek.",
+        "Flex öğeleri taşarken 'flex-wrap: wrap' eklemeyi unutup sayfanın yatayda kaydırma çubuğu çıkarmasına neden olmak."
+      ]
+    },
+    {
+      "heading": "CSS Grid ile İki Boyutlu Izgara Yerleşimi",
+      "coreIdea": "Flexbox tek boyutlu satır veya sütun düzenlerinde güçlüdür; hem satırları hem sütunları aynı anda yöneten sayfa veya galeri düzenleri için ise CSS Grid kullanılır. Kapsayıcıya 'display: grid' verilip 'grid-template-columns' ile sütun yapısı kurulur. '1fr' birimi kalan boş alanı eşit parçalara böler. 'repeat(auto-fit, minmax(220px, 1fr))' kalıbı ise medya sorgusu bile yazmadan otomatik sığan duyarlı kart ızgarası üretir.",
+      "examTip": "Uygulama sınavında 3 eşit sütunlu bir yapı istendiğinde 'grid-template-columns: repeat(3, 1fr);' ve 'gap' ikilisi en temiz çözümdür.",
+      "codeExample": ".galeri {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 20px;\n}\n\n.one-cikan {\n  grid-column: span 2; /* İki sütunluk yer kaplar */\n}",
+      "commonMistakes": [
+        "Grid sütunlarında 'fr' yerine hep sabit piksel vererek küçük ekranlarda taşmaya yol açmak.",
+        "Flexbox ve Grid öğeleri arasına boşluk bırakmak için 'gap' varken her karta karmaşık margin hesapları yazmak."
+      ]
+    },
+    {
+      "heading": "Duyarlı Tasarım (Responsive) ve Media Queries",
+      "coreIdea": "Kullanıcılar web sitelerini telefon, tablet ve geniş masaüstü ekranlarda görüntüler. Duyarlı tasarımda sayfa, ekran genişliğine uyum sağlar. Mobil öncelikli (mobile-first) yaklaşımda önce küçük ekran stilleri yazılır, ardından '@media (min-width: 768px)' gibi kırılım noktalarıyla tablet ve masaüstü düzenleri eklenir. Görsellerin kapsayıcıdan taşmaması için 'max-width: 100%; height: auto;' kuralı uygulanır ve tema renkleri ':root' CSS değişkenlerinde tutulur.",
+      "examTip": "HTML içinde '<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">' etiketi yoksa CSS içindeki '@media' kurallarının mobilde doğru çalışmayacağını unutma.",
+      "codeExample": ":root {\n  --ana-renk: #0f766e;\n}\n\nimg { max-width: 100%; height: auto; }\n\n.duzen { display: grid; grid-template-columns: 1fr; gap: 16px; }\n\n@media (min-width: 768px) {\n  .duzen { grid-template-columns: 260px 1fr; }\n}",
+      "commonMistakes": [
+        "HTML belgesinde viewport meta etiketini unutup telefonlarda masaüstü ölçeğinin küçültülmüş halini görmek.",
+        "Kırılım noktalarında sabit piksel genişlikleri (width: 1200px) bırakarak mobilde yatay kaydırma oluşturmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aynı '<p class=\"not\" id=\"sonuc\">' elemanına hem 'p { color: blue; }', hem '.not { color: green; }' hem de '#sonuc { color: red; }' kuralları uygulanırsa metin hangi renkte görünür?",
+      "options": [
+        "Mavi (blue)",
+        "Yeşil (green)",
+        "Kırmızı (red)",
+        "Varsayılan siyah"
+      ],
+      "correctIndex": 2,
+      "explanation": "CSS özgüllük (specificity) sıralamasında kimlik seçicisi (#id), sınıf (.class) ve etiket (p) seçicilerinden daha yüksek önceliğe sahiptir; bu nedenle kırmızı renk uygulanır."
+    },
+    {
+      "question": "'width: 200px; padding: 15px; border: 5px solid black; box-sizing: border-box;' özelliklerine sahip bir kutunun tarayıcıdaki toplam görünür genişliği kaç pikseldir?",
+      "options": [
+        "200 px",
+        "220 px",
+        "230 px",
+        "240 px"
+      ],
+      "correctIndex": 0,
+      "explanation": "'box-sizing: border-box' kullanıldığında verilen padding ve border değerleri belirtilen 200px genişliğin içine dahil edilir; kutunun toplam genişliği 200px olarak kalır."
+    },
+    {
+      "question": "Varsayılan yatay düzende ('flex-direction: row') bir Flexbox kapsayıcısının öğelerini yatay ana eksen boyunca iki uca eşit aralıklarla dağıtmak için hangi özellik kullanılır?",
+      "options": [
+        "align-items: space-between",
+        "justify-content: space-between",
+        "flex-wrap: space-between",
+        "text-align: justify"
+      ],
+      "correctIndex": 1,
+      "explanation": "Flexbox içinde ana eksen hizalamasını 'justify-content' yönetir; 'space-between' ilk öğeyi başa, son öğeyi sona yaslar ve aradaki boşluğu eşit böler."
+    },
+    {
+      "question": "CSS Grid yapısında 'grid-template-columns: 1fr 2fr 1fr;' tanımı ne anlama gelir?",
+      "options": [
+        "Her biri 1 piksel olan üç sütun oluşturur",
+        "Ortadaki sütunu diğer iki sütunun iki katı genişlikte olan 3 esnek sütun oluşturur",
+        "Üç satırlı ve tek sütunlu bir tablo oluşturur",
+        "Öğeleri 1 saniye arayla ekrana getirir"
+      ],
+      "correctIndex": 1,
+      "explanation": "'fr' (fraction) birimi kullanılabilir boş alanın paylarını ifade eder. Toplam 4 payın 1'i birinci sütuna, 2'si ortadaki sütuna, 1'i son sütuna verilir."
+    },
+    {
+      "question": "Mobil öncelikli (mobile-first) bir tasarımda ekran genişliği en az 768 piksel olduğunda devreye girecek medya sorgusu nasıl yazılır?",
+      "options": [
+        "@media (max-width: 768px)",
+        "@media (min-width: 768px)",
+        "@media (device-width = 768px)",
+        "@screen (width >= 768)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mobil öncelikli tasarımda taban kurallar küçük ekranlar içindir; daha büyük ekranlara geçerken 'min-width' koşulu kullanılarak 768px ve üzeri ekranlar hedeflenir."
+    }
+  ]
+}

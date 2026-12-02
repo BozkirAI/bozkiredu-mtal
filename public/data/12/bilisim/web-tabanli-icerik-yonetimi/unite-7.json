@@ -1,0 +1,159 @@
+{
+  "id": "12-bilisim-wtiy-u7",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı İçerik Yönetimi",
+  "unitNumber": 7,
+  "title": "Yorum İşlemleri",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Yorumları Genel ve Yazı Bazında Etkinleştirme/Kapatma",
+      "coreIdea": "Yorumlar, ziyaretçilerin web sitesindeki içeriklere görüş ve geri bildirim bırakmasını sağlayan etkileşim araçlarıdır. WordPress'te yorum sistemi iki düzeyde kontrol edilebilir: tüm yeni yazılar için genel ayar üzerinden ya da tekil bir gönderi için yazı bazlı. Genel kontrol için Ayarlar -> Tartışma ekranındaki 'İnsanların yeni yazılara yorum yapmasına izin ver' kutucuğu işaretlenir veya kaldırılır; daha önce yayımlanmış belirli bir yazının yorum izni ise Yazılar -> Tüm Yazılar altındaki 'Hızlı Düzenle' penceresinden açılıp kapatılabilir.",
+      "bulletPoints": [
+        "Genel yorum ayarı: Ayarlar -> Tartışma -> 'İnsanların yeni yazılara yorum yapmasına izin ver' -> Değişiklikleri Kaydet.",
+        "Tekil gönderi ayarı: Yazılar -> Tüm Yazılar -> İlgili Yazı -> Hızlı Düzenle -> 'Yorumlara izin ver' -> Güncelle.",
+        "Genel yorum ayarı kapalı olsa bile daha önce yayımlanmış belirli yazıların yorum izni ayrı olarak yönetilebilir.",
+        "Yorumlar etkin olduğunda yazıların altında ziyaretçilerin doldurabileceği bir yorum formu otomatik olarak görünür."
+      ],
+      "examTip": "Sınavda 'Tüm yeni yazılar için yorumları nereden kapatırız?' (Ayarlar > Tartışma) ile 'Tek bir yazıda yorumları nasıl kapatırız?' (Tüm Yazılar > Hızlı Düzenle) ayrımını net bil.",
+      "commonMistake": "Ayarlar > Tartışma'dan yorumları kapattıktan sonra daha önce yayımlanmış eski yazıların da otomatik olarak yoruma kapandığını sanmak.",
+      "textDiagram": "YORUM KONTROL DÜZEYLERİ\n  [Genel Kontrol (Yeni Yazılar)] -> Ayarlar -> Tartışma -> Yeni yazılara yorum izni\n  [Tekil Kontrol (Eski/Tek Yazı)] -> Yazılar -> Tüm Yazılar -> Hızlı Düzenle -> Yorumlara izin ver"
+    },
+    {
+      "heading": "Tartışma Ayarları: Varsayılan Yazı ve Diğer Yorum Kuralları",
+      "coreIdea": "Ayarlar -> Tartışma ekranı, sitedeki yorum davranışlarının kurallarını ayrıntılı biçimde tanımlar. Varsayılan Yazı Ayarları bölümünde başka bloglara bağlantı bildirimi gönderme, diğer bloglardan geri bildirim/geri izleme (pingback/trackback) alma ve yeni yazılarda yorum izni seçenekleri yer alır. 'Diğer yorum ayarları' bölümünde ise yedi temel kural bulunur: isim ve e-posta zorunluluğu, kayıtlı kullanıcı şartı, belirli günden eski yazıları yoruma kapatma, yorum çerez onay kutusu, kademeli (yanıtlı) yorum derinliği, yorum sayfalama ve sıralama yönü.",
+      "bulletPoints": [
+        "Yorum yazanın isim ve e-posta girmesi veya yalnızca kayıtlı kullanıcıların yorum yapabilmesi buradan zorunlu kılınabilir.",
+        "'... günden daha eski yazıları yoruma kapat' ayarı eski içeriklere gelen istenmeyen yorum birikimini önler.",
+        "Kademeli yorum ayarı, bir yoruma verilebilecek iç içe yanıtların maksimum seviye derinliğini belirler.",
+        "Çok yorum alan sayfalarda uzamayı engellemek için yorumlar üst seviye sayısına göre sayfalara bölünüp eskiden yeniye ya da tersi sıralanabilir."
+      ],
+      "examTip": "Yalnızca üyelerin yorum yapmasını sağlama, eski yazıları otomatik yoruma kapatma ve kademeli yorum seviyesi ayarlarının tamamının 'Ayarlar > Tartışma' içinde olduğunu unutma.",
+      "commonMistake": "Kademeli yorum seviyesini veya sayfa başına düşen yorum sayısını Tema/Görünüm menüsünde aramak.",
+      "textDiagram": "AYARLAR > TARTIŞMA TEMEL BÖLÜMLERİ\n  1. Varsayılan Yazı Ayarları -> Bildirim gönder / Geri izleme al / Yorum izni\n  2. Diğer Yorum Ayarları     -> İsim-e-posta zorunlu, Üye şartı, Gün limiti,\n                                 Çerez kutusu, Kademeli seviye, Sayfalama, Sıralama"
+    },
+    {
+      "heading": "Yorum Bildirimleri, Manuel Onay ve Kelime/Bağlantı Denetimi",
+      "coreIdea": "Yöneticiler sitede bırakılan hiçbir yorumun kontrolsüz yayınlanmaması için Tartışma ekranındaki bildirim ve denetim filtrelerinden yararlanır. 'Şu durumlarda bana e-posta gönder' bölümü, her yorumda veya denetim sırasına alınan bir yorum olduğunda yöneticiye haber verir. 'Bir yorum görünmeden önce' kısmında tüm yorumların elle onaylanması veya yalnızca önceden onaylı yazarların doğrudan yayımlanması seçilir; 'Yorum denetimi' alanında ise belirli sayıda bağlantı içeren ya da zararlı kelime barındıran yorumlar beklemeye alınır.",
+      "bulletPoints": [
+        "Yorum el ile onaylanmalı seçeneği aktifse hiçbir yorum yönetici onayı olmadan sitede yayınlanmaz.",
+        "'Önceden onaylanmış bir yorumu olmalı' kuralı, daha önce onay almış güvenilir kullanıcıların yeni yorumlarını hızla yayımlar.",
+        "Spam yorumlar genelde çok link içerdiğinden 'X ve daha fazla bağlantı içeriyorsa beklemeye al' filtresi etkilidir.",
+        "Yorum denetimi kelime kutusuna her satıra bir kelime yazılarak yorum metni, yazar adı, URL, e-posta veya IP adresi filtrelenir."
+      ],
+      "examTip": "Sınavda spam yorumları eklenti kullanmadan önlemenin iki yerleşik yolu sorulabilir: 1) Bağlantı sayısına göre beklemeye alma, 2) Yorum denetimi kelime/IP listesi kullanma.",
+      "commonMistake": "Yorum denetimi kelime listesine kelimeleri yan yana virgülle ayırarak yazmak (WordPress her satıra tek bir kelime/ifade yazılmasını ister).",
+      "textDiagram": "YORUM DENETİM VE ONAY MEKANİZMASI\n  [Ziyaretçi Yorumu] --> (Link sayısı çok mu / Yasaklı kelime var mı?)\n                              |-- Evet --> [Denetim Sırası: Beklemede] + Yöneticiye E-posta\n                              +-- Hayır -> (El ile onay açık mı?)\n                                             |-- Evet  --> [Beklemede]\n                                             +-- Hayır --> [Onaylandı - Yayında]"
+    },
+    {
+      "heading": "İzin Verilmeyen Anahtarlar ve Yorumlar Ekranı Durumları",
+      "coreIdea": "Bazı istenmeyen e-posta adreslerinden, IP'lerden veya zararlı kelimelerden gelen yorumların denetim sırasında beklemeden doğrudan çöp kutusuna gönderilmesi istenebilir. Bunun için Tartışma ayarlarındaki 'İzin verilmeyen yorum anahtarları' kutusuna her satıra bir ifade (örneğin spam@zararli.com) gelecek şekilde kayıt eklenir. Yönetim panelindeki Yorumlar ekranında ise sitedeki tüm yorumlar dört farklı durumda izlenir: Beklemede, Onaylandı, Spam ve Çöp Kutusu; çöpe taşınan yorumlar 30 gün sonra otomatik olarak silinir.",
+      "bulletPoints": [
+        "İzin verilmeyen anahtarlar; içerik, yazar adı, URL, e-posta, IP ve tarayıcı kimlik bilgisinde eşleşirse yorumu doğrudan çöpe atar.",
+        "Beklemede: Yönetici onayı bekleyen ve henüz ziyaretçilere görünmeyen yorumlardır.",
+        "Onaylandı: Denetimden geçmiş ve yazı altında herkese açık görüntülenen yorumlardır.",
+        "Spam ve Çöp Kutusu: Sitede görünmez; çöp kutusundaki yorumlar 30 gün içinde 'Geri al' ile kurtarılabilir, sonra kalıcı silinir."
+      ],
+      "examTip": "Ünite değerlendirmesindeki kritik tuzak: Çöp kutusuna taşınan yorumlar 7 gün değil, '30 gün' sonra otomatik silinir. Ayrıca yorum denetimi beklemeye alır, izin verilmeyen anahtarlar doğrudan çöpe taşır!",
+      "commonMistake": "Yorum denetimi listesi ile İzin verilmeyen yorum anahtarları listesini karıştırmak ya da çöp kutusu süresini 7 gün sanmak.",
+      "textDiagram": "YORUMLAR EKRANI 4 TEMEL DURUM\n  +--------------+-------------------------------------------------------+\n  | Durum        | Açıklama                                              |\n  +--------------+-------------------------------------------------------+\n  | Beklemede    | Yönetici 'Onayla' diyene kadar sitede görünmez        |\n  | Onaylandı    | Web sitesinde yayımlanmış aktif yorumlardır           |\n  | Spam         | Eklenti/filtre tarafından istenmeyen işaretlenmiştir  |\n  | Çöp Kutusu   | Geçici silinmiştir; 30 gün sonra otomatik yok olur    |\n  +--------------+-------------------------------------------------------+"
+    },
+    {
+      "heading": "Yorum Eklentileri ve Avantaj-Dezavantaj Analizi",
+      "coreIdea": "Arama motorları sitelere verilen geri bağlantıları (backlink) sıralama kriteri olarak gördüğü için otomatik botlar bloglara reklam linkli spam yorumlar bırakır. Yüksek trafikli sitelerde bu yorumları elle ayıklamak imkânsız olduğundan Akismet Anti-Spam gibi yorum eklentileri kullanılır; Akismet güncel veri tabanıyla kelimeleri karşılaştırıp şüpheli yorumları otomatik filtreler. Ancak yorum eklentilerinin zaman tasarrufu sağlamasının yanında siteye ek komut dosyaları yükleyerek açılış süresini uzatması ve haricî sistemlerin yorum mülkiyetini kendi veri tabanına alabilmesi gibi dezavantajları da vardır.",
+      "bulletPoints": [
+        "Avantajları: Spam yorumları otomatik yakalar, yöneticinin elle kontrol iş yükünü azaltır ve site itibarını korur.",
+        "Dezavantaj 1 (Performans): Eklenen her yeni eklenti siteye ek betik dosyaları yüklediği için sayfa yüklenme süresini uzatır.",
+        "Dezavantaj 2 (Veri Mülkiyeti): Yorumları kendi sunucusunda tutan üçüncü parti eklentiler yorum verisinin mülkiyetini site sahibinden alabilir.",
+        "Akismet eklentisi WordPress ile kurulu gelir, her kullanıcının onaylı yorum sayısını gösterir ve ticari olmayan sitelerde ücretsiz API anahtarıyla çalışır."
+      ],
+      "examTip": "Yazılı sınavda 'Yorum eklentilerinin avantaj ve dezavantajları nelerdir?' sorusuna avantaj olarak zaman tasarrufu/itibar, dezavantaj olarak 'yüklenme süresinin uzaması' ve 'veri mülkiyeti' yanıtını ver.",
+      "commonMistake": "İstenmeyen yorumların yalnızca eklentilerle önlenebileceğini sanmak (yerleşik Tartışma ayarları da eklentisiz filtreleme yapar).",
+      "textDiagram": "YORUM EKLENTİLERİ: AVANTAJLAR VE DEZAVANTAJLAR\n  [+] Otomatik spam tespiti & zaman tasarrufu\n  [+] Yönetici iş yükünü azaltır, site itibarını korur\n  [-] Ek komut dosyaları nedeniyle site açılış hızını düşürebilir\n  [-] Bazı üçüncü parti eklentiler yorumları kendi veri tabanında tutarak mülkiyeti devralabilir"
+    },
+    {
+      "heading": "Ortam (Medya) Ayarları, Görsel Boyutları ve Kütüphane Ekleme",
+      "coreIdea": "Web sitelerinde kullanılan fotoğraf, ses ve belge gibi medya içeriklerinin sunucu diskini verimli kullanması için Ayarlar -> Ortam bölümünden görsel boyutlandırma kuralları belirlenir. Medya kütüphanesine yüklenen her resim, seçilen azami piksel sınırlarına göre Küçük, Orta ve Büyük olmak üzere üç farklı boyutta otomatik olarak saklanır. Siteye yeni medya dosyaları yüklemek içinse yönetim panelindeki Ortam -> Yeni Ekle yolu izlenerek cihazdan dosya seçilir veya Ortam -> Kütüphane alanına sürüklenip bırakılır.",
+      "bulletPoints": [
+        "Ortam ayarları yolu: Yönetim Paneli -> Ayarlar -> Ortam -> Görsel Boyutları.",
+        "Kütüphaneye eklenen görseller tema ve içerik ihtiyacına göre kullanılmak üzere üç farklı boyutta (Küçük, Orta, Büyük) üretilir.",
+        "Yeni dosya yükleme yolu: Ortam -> Yeni Ekle -> Dosya Seçin -> Aç.",
+        "Yüklenen tüm görsel ve medya içerikleri Ortam -> Kütüphane sayfasında merkezi olarak listelenir."
+      ],
+      "examTip": "Ortam kütüphanesine eklenen resimlerin 'üç farklı boyutta' saklandığını ve görsel boyut sınırlarının 'Ayarlar > Ortam' menüsünden düzenlendiğini bilmek sınavda işine yarar.",
+      "commonMistake": "Çok yüksek çözünürlüklü ham görselleri boyut ayarı yapmadan doğrudan yükleyip barındırma disk alanını hızla doldurmak.",
+      "textDiagram": "ORTAM AYARLARI VE GÖRSEL BOYUTLANDIRMA\n  [Ayarlar -> Ortam] ---> Yüklenen Resim İçin 3 Boyut Sınırı:\n                           1. Küçük Resim Boyutu (Thumbnail)\n                           2. Orta Boyut (Medium)\n                           3. Büyük Boyut (Large)\n\n  Dosya Yükleme: Ortam -> Yeni Ekle -> Dosya Seçin"
+    },
+    {
+      "heading": "Ortam Kütüphanesinde Arama, Toplu Silme ve Dışa Aktarma",
+      "coreIdea": "Zamanla büyüyen web sitelerinde yüzlerce medya dosyası birikir ve kullanılmayan dosyalar barındırma alanını gereksiz yere işgal eder. Ortam -> Kütüphane sayfasındaki Ara metin kutusu sayesinde istenen dosyaya adıyla hızlıca ulaşılır; gereksiz dosyaları temizlemek içinse 'Toplu Seçim' düğmesiyle birden çok medya işaretlenip 'Kalıcı Olarak Sil' komutuyla diskten kaldırılır. Mevcut ortamdaki medya kayıtlarını başka bir WordPress sitesine taşımak gerektiğinde ise haricî bir eklentiye ihtiyaç duymadan Araçlar -> Dışa Aktar menüsünden Ortam seçeneği seçilip tarih aralığına göre XML aktarım dosyası indirilir.",
+      "bulletPoints": [
+        "Dosya arama: Ortam -> Kütüphane -> sağ üstteki Ara metin kutusuna dosya adı yazılır.",
+        "Toplu silme: Ortam -> Kütüphane -> Toplu Seçim -> Dosyaları İşaretle -> Kalıcı Olarak Sil -> Tamam.",
+        "Dışa aktarma yolu: Araçlar -> Dışa Aktar -> Ortam radyo düğmesi -> Başlangıç/Bitiş Tarihi -> Dışa Aktarma Dosyasını İndir.",
+        "Ortam kütüphanesini dışa aktarmak için herhangi bir ek eklenti kurmak zorunlu değildir; WordPress bu aracı yerleşik olarak sunar."
+      ],
+      "examTip": "Ünite değerlendirmede çıkan kritik soru: 'Ortam kütüphanesini dışa aktarmak için eklenti zorunlu mudur?' -> HAYIR, Araçlar > Dışa Aktar menüsünde yerleşik Ortam seçeneği vardır.",
+      "commonMistake": "Ortam kütüphanesinden silinen dosyaların Çöp Kutusu'nda 30 gün bekleyeceğini sanmak (Toplu seçimde 'Kalıcı olarak sil' anında diskten kaldırır).",
+      "textDiagram": "ORTAM KÜTÜPHANESİ YÖNETİM İŞLEMLERİ\n  Arama        : Ortam -> Kütüphane -> [Ara] kutusu\n  Toplu Silme  : Ortam -> Kütüphane -> [Toplu Seçim] -> Seç -> [Kalıcı Olarak Sil]\n  Dışa Aktarma : Araçlar -> Dışa Aktar -> (o) Ortam -> Tarih Aralığı -> [Dosyayı İndir]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Daha önce yayımlanmış belirli bir yazının yorumlara açılıp kapatılması için yönetim panelinde izlenecek en pratik yol hangisidir?",
+      "options": [
+        "Ayarlar > Ortam > Görsel Boyutları",
+        "Yazılar > Tüm Yazılar > Hızlı Düzenle > Yorumlara izin ver",
+        "Görünüm > Menüler > Yorumları Kapat",
+        "Araçlar > Dışa Aktar > Yorumlar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Daha önce yayımlanmış tekil bir gönderide yorumları etkinleştirmek veya kapatmak için Yazılar > Tüm Yazılar ekranında yazının altındaki Hızlı Düzenle seçeneğinden 'Yorumlara izin ver' kutucuğu kullanılır."
+    },
+    {
+      "question": "Ayarlar > Tartışma ekranında yer alan 'İzin verilmeyen yorum anahtarları' kutusuna eklenen bir e-posta adresinden veya kelimeden gelen yorum doğrudan nereye gönderilir?",
+      "options": [
+        "Beklemede listesine alınır.",
+        "Otomatik olarak onaylanıp yayımlanır.",
+        "Denetim sırasına girmeden doğrudan Çöp Kutusuna taşınır.",
+        "Yazarın taslaklar klasörüne kaydedilir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Yorum denetimi kutusu yorumu beklemeye alırken, İzin verilmeyen yorum anahtarları kutusunda eşleşen ifadeler içeren yorumlar doğrudan çöp kutusuna taşınır."
+    },
+    {
+      "question": "WordPress Yorumlar ekranında Çöp Kutusuna taşınmış bir yorum, geri alınmazsa kaç gün sonra sistemden otomatik olarak silinir?",
+      "options": [
+        "7 gün",
+        "15 gün",
+        "30 gün",
+        "60 gün"
+      ],
+      "correctIndex": 2,
+      "explanation": "Çöp kutusuna taşınan yorumlar 30 gün boyunca geri yüklenebilir; 30 günün sonunda otomatik olarak kalıcı biçimde silinir."
+    },
+    {
+      "question": "Web sitesinde yorum eklentileri kullanmanın olası dezavantajlarından biri aşağıdakilerden hangisidir?",
+      "options": [
+        "Yöneticiye tüm yorumları tek tek onaylama zorunluluğu getirmesi",
+        "Siteye ek komut dosyaları ekleyerek sayfa yüklenme süresini uzatabilmesi",
+        "Yazıların arama motorlarında indekslenmesini tamamen engellemesi",
+        "Ortam kütüphanesindeki görselleri otomatik olarak silmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Her yeni eklenti siteye ek betik/komut dosyaları yüklediği için sayfanın yüklenme süresini artırabilir; ayrıca bazı dış eklentiler yorum verilerinin mülkiyetini kendi veri tabanında tutabilir."
+    },
+    {
+      "question": "Ortam Kütüphanesindeki medya bilgilerini belirli bir tarih aralığına göre dışa aktarmak için hangi WordPress menüsü kullanılır?",
+      "options": [
+        "Araçlar > Dışa Aktar > Ortam",
+        "Ayarlar > Ortam > Yedekle",
+        "Eklentiler > Yeni Ekle > Medya Aktar",
+        "Ortam > Kütüphane > Toplu Seçim"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ortam kütüphanesi verilerini dışa aktarmak için ek eklenti gerekmez; Araçlar > Dışa Aktar ekranından Ortam seçeneği ve tarih aralığı seçilerek dosya indirilir."
+    }
+  ]
+}

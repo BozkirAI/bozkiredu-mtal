@@ -1,0 +1,153 @@
+{
+  "id": "10-bilisim-ntp-u5",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesne Tabanlı Programlama",
+  "unitNumber": 5,
+  "title": "Form Uygulamaları",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Form ve Control Sınıfları ile Dinamik Arayüz Yönetimi",
+      "coreIdea": "C# Windows Forms projelerinde kullanıcının gördüğü her pencere System.Windows.Forms isim uzayındaki Form sınıfından türetilir ve uygulamanın başlangıç noktası Program.cs içindeki Main metodundaki Application.Run() çağrısıdır. Tasarım ekranında sürükleyip bıraktığımız Button, Label veya TextBox bileşenlerinin tümü Control sınıfından miras alır; bu bileşenlerin konum, renk ve boyut ayarları arka planda InitializeComponent() metoduyla otomatik yazılır. İhtiyaç duyduğumuzda aynı nesneleri çalışma anında da 'new' anahtar sözcüğüyle üretip formun Controls koleksiyonuna ekleyebiliriz. Birden fazla form arasında geçiş yaparken Show() metodu her iki pencereyi serbest bırakırken, ShowDialog() metodu açılan pencere kapanmadan ana forma dönüşü engeller.",
+      "bulletPoints": [
+        "AcceptButton özelliği Enter tuşuna, CancelButton özelliği ise Esc tuşuna basıldığında tetiklenecek varsayılan butonu belirler.",
+        "StartPosition = FormStartPosition.CenterScreen ayarı veya CenterToScreen() metodu formu ekranın tam ortasında açar.",
+        "Hide() metodu formu bellekten silmeden gizlerken, Close() metodu formu kapatır ve başlangıç formuysa uygulamayı sonlandırır.",
+        "Çalışma anında üretilen kontrollere '+=' operatörü ile Click veya KeyPress gibi olay metotları dinamik olarak bağlanabilir.",
+        "ControlBox, MinimizeBox ve MaximizeBox özellikleri pencerenin sağ üst köşesindeki sistem düğmelerini yönetir."
+      ],
+      "examTip": "Yazılılarda Show() ile ShowDialog() arasındaki fark ve bir formun Load, FormClosing ve FormClosed olaylarının çalışma sırası sıkça sorulur.",
+      "commonMistake": "Çalışma anında 'new Button()' ile oluşturulan kontrolü 'this.Controls.Add(...)' ile forma eklemeyi unutup ekranda görünmemesine neden olmak.",
+      "codeExample": "// İkinci formu diyalog olarak açma ve dinamik buton ekleme\nprivate void btnAyarlar_Click(object sender, EventArgs e)\n{\n    AyarFormu frm = new AyarFormu();\n    frm.ShowDialog(); // Kapanmadan ana forma dönülemez\n}\n\nprivate void Form1_Load(object sender, EventArgs e)\n{\n    Button btnDinamik = new Button();\n    btnDinamik.Text = \"Onayla\";\n    btnDinamik.Location = new Point(20, 40);\n    btnDinamik.Size = new Size(110, 32);\n    btnDinamik.Click += (s, args) => MessageBox.Show(\"Kaydedildi!\");\n    this.Controls.Add(btnDinamik);\n}",
+      "textDiagram": "Form Yaşam Döngüsü ve Çoklu Form Geçişi:\n\nProgram.Main() -> Application.Run(new AnaForm())\n                      |\n         +------------+------------+\n         |                         |\n   frm.Show()                frm.ShowDialog()\n(Bağımsız pencere;        (Modlu diyalog penceresi;\n iki form da aktif)        kapanmadan arkaya geçilmez)\n\nForm Olay Sırası: Load -> Kullanıcı Etkileşimi -> FormClosing -> FormClosed"
+    },
+    {
+      "heading": "Konteyner Kontrolleri ile Düzenli Form Tasarımı",
+      "coreIdea": "Çok sayıda giriş kutusu ve düğme barındıran masaüstü ekranlarında karmaşayı önlemek için diğer kontrolleri içinde gruplayan konteyner (taşıyıcı) kontrolleri kullanılır. GroupBox kenarlıklı ve başlıklı mantıksal bölümler oluşturarak özellikle RadioButton gruplarını birbirinden izole eder. Panel kontrolü başlıksız bir taşıyıcıdır ancak AutoScroll özelliği true yapıldığında taşan içerikler için otomatik kaydırma çubuğu çıkarır. TabControl ise kalabalık formları sekmeli sayfalara bölerek kullanıcının adım adım veri girmesini kolaylaştırır. Bir konteynerin Visible veya Enabled özelliği değiştirildiğinde içindeki tüm alt kontroller de aynı durumdan etkilenir.",
+      "bulletPoints": [
+        "GroupBox içine konulan RadioButton seçenekleri yalnızca kendi kutusu içinde tek seçim kuralına uyar.",
+        "Panel üzerinde AutoScroll = true ayarı uzun listelerde kaydırma çubuğu desteği sağlar; Dock özelliğiyle form kenarlarına yaslanabilir.",
+        "TabControl sekmelerine TabPages koleksiyonundan ulaşılır ve sekme değişimi SelectedIndexChanged olayıyla yakalanır.",
+        "FlowLayoutPanel, içine eklenen kontrolleri pencere genişliğine göre yatay veya dikey sırada otomatik hizalar."
+      ],
+      "examTip": "Uygulama sınavlarında iki farklı özellik grubundan (örneğin hem işlemci hem RAM) ayrı ayrı RadioButton seçtirebilmek için her grubu ayrı GroupBox içine alman beklenir.",
+      "commonMistake": "Farklı kategorilerdeki RadioButton kontrollerini ayrı GroupBox veya Panel içine koymadan doğrudan forma yerleştirip hepsinin tek bir grup gibi birbirini iptal etmesine yol açmak.",
+      "codeExample": "// TabControl sekme değişiminde özet hesaplama\nprivate void tabSiparis_SelectedIndexChanged(object sender, EventArgs e)\n{\n    if (tabSiparis.SelectedIndex == 2) // 3. sekme (Özet)\n    {\n        decimal toplam = nudAdet.Value * 45m;\n        lblOzet.Text = $\"Müşteri: {txtAd.Text}\\r\\nToplam: {toplam:C2}\";\n    }\n}\n\n// Konteyneri tek komutla kilitleme\ngrpOdemeBilgisi.Enabled = chkFaturaKes.Checked;",
+      "textDiagram": "+--------------------------------------------------+\n| Form1                                            |\n|  +--------------------+  +--------------------+  |\n|  | GroupBox: İşlemci  |  | GroupBox: Bellek   |  |\n|  |  (o) i5   ( ) i7   |  |  ( ) 8GB  (o) 16GB |  |\n|  +--------------------+  +--------------------+  |\n|  +--------------------------------------------+  |\n|  | TabControl: [Müşteri] [Sipariş] [Hesap]    |  |\n|  +--------------------------------------------+  |\n+--------------------------------------------------+"
+    },
+    {
+      "heading": "MenuStrip ve ContextMenuStrip ile Menü Sistemleri",
+      "coreIdea": "Masaüstü yazılımlarında benzer işlevleri düzenli biçimde sunmak için formun üst kenarına yerleştirilen MenuStrip kontrolü kullanılır. Tasarım aşamasında 'Type Here' kutucuklarından veya Items özelliğinden Dosya, Düzen gibi ana başlıklar ve altlarında açılır menü öğeleri (ToolStripMenuItem) oluşturulabilir; ayraç (Separator), açılır kutu veya metin kutusu da eklenebilir. Sık kullanılan işlemlere hızlı erişim sağlamak amacıyla ShortcutKeys özelliği ile Ctrl+S, Ctrl+O gibi klavye kısayolları tanımlanır. Fare ile bir kontrolün üzerine sağ tıklandığında açılan bağlamsal menüler için ise ContextMenuStrip eklenir ve hedef kontrolün ContextMenuStrip özelliğine bağlanır.",
+      "bulletPoints": [
+        "MenuStrip içindeki öğelerin tıklama olayları ortak kullanılarak menü ve sağ tık menüsünde kod tekrarı önlenebilir.",
+        "Enable özelliği false yapılan menü öğesi soluk görünür; örneğin kesme veya kopyalama yapılmadan Yapıştır pasif tutulabilir.",
+        "RichTextBox kontrolünün Cut(), Copy() ve Paste() metotları Düzen menüsü komutlarını tek satırda çalıştırır.",
+        "ContextMenuStrip formu değil yalnızca ilişkili kontrolü (örneğin bir metin editörünü veya tabloyu) hedef alır."
+      ],
+      "examTip": "Yazılılarda üst menü ile sağ tık menüsü arasındaki kontrol farkı (MenuStrip vs ContextMenuStrip) ve menü öğelerine kısayol atayan ShortcutKeys özelliği mutlaka sorulur.",
+      "commonMistake": "ContextMenuStrip bileşenini forma sürükledikten sonra ilgili kontrolün Properties penceresinden ContextMenuStrip özelliğine atamayı unutup sağ tıkta menünün açılmaması.",
+      "codeExample": "// Üst menü ve sağ tık menüsü aynı Click olayına bağlanabilir\nprivate void mnuKes_Click(object sender, EventArgs e)\n{\n    if (rtbBelge.SelectedText.Length > 0)\n    {\n        rtbBelge.Cut();\n        mnuYapistir.Enabled = true;\n    }\n}\n\nprivate void mnuCikis_Click(object sender, EventArgs e)\n{\n    Application.Exit();\n}",
+      "textDiagram": "[ MenuStrip (Üst Menü) ]\n  Dosya              Düzen\n  |- Yeni (Ctrl+N)   |- Kes   (Ctrl+X) <--+\n  |- Aç   (Ctrl+O)   |- Kopyala(Ctrl+C)   | Aynı Click olayını\n  |- Kaydet(Ctrl+S)  |- Yapıştır(Ctrl+V)  | paylaşabilir\n  |- Çıkış(Alt+F4)                        |\n                                          |\n[ ContextMenuStrip (Sağ Tık) ] -----------+"
+    },
+    {
+      "heading": "İletişim Kutuları (Dialog Boxes) ve DialogResult",
+      "coreIdea": "İletişim kutuları, kullanıcıyı bilgilendirmek, onay almak ya da dosya yolu, yazı tipi ve renk gibi seçimleri standart Windows pencereleriyle toplamak için kullanılan yeniden boyutlandırılamaz pencerelerdir. MessageBox.Show() metodu mesaj, başlık, düğme grubu (MessageBoxButtons) ve simge (MessageBoxIcon) parametreleriyle uyarı veya soru penceresi açar ve kullanıcının bastığı düğmeyi DialogResult olarak döndürür. OpenFileDialog ve SaveFileDialog doğrudan dosya okuyup yazmaz; yalnızca kullanıcının seçtiği dosya yolunu (FileName) güvenli biçimde elde etmemizi sağlar. Benzer şekilde FontDialog ve ColorDialog seçilen yazı tipini ve rengi, PrintDialog ise yazdırma onayını ve yazıcı ayarlarını uygulamaya taşır.",
+      "bulletPoints": [
+        "OpenFileDialog ve SaveFileDialog pencerelerinde Filter özelliği 'Metin Dosyası|*.txt|Tüm Dosyalar|*.*' biçiminde uzantı filtresi uygular.",
+        "ShowDialog() dönüş değerini DialogResult.OK veya DialogResult.Yes ile karşılaştırmadan işlem yapmak kullanıcının İptal kararını yok sayar.",
+        "RichTextBox bileşeninde SaveFile() ve LoadFile() metotları seçilen FileName yolunu kullanarak düz metin (.txt) veya zengin metin (.rtf) işler.",
+        "Yazdırma işleminde PrintDialog yazıcı seçimini alırken sayfa içeriğini e.Graphics.DrawString(...) ile PrintDocument bileşeni çizer."
+      ],
+      "examTip": "Sınav sorularında SaveFileDialog'un dosyayı kendisinin kaydetmediği, sadece dosya yolu ve adını döndürdüğü bilgisi ile MessageBox.Show() parametre sırası test edilir.",
+      "commonMistake": "Kullanıcı OpenFileDialog penceresinde 'İptal'e bastığında ShowDialog() == DialogResult.OK kontrolü yapmadığı için boş FileName değeriyle dosya açmaya çalışıp hata almak.",
+      "codeExample": "// Dosya açma ve onay alarak kaydetme\nOpenFileDialog ofd = new OpenFileDialog();\nofd.Filter = \"Metin Dosyaları|*.txt|Tüm Dosyalar|*.*\";\nif (ofd.ShowDialog() == DialogResult.OK)\n{\n    rtbBelge.LoadFile(ofd.FileName, RichTextBoxStreamType.PlainText);\n}\n\nDialogResult onay = MessageBox.Show(\"Değişiklikler silinsin mi?\", \"Onay\",\n    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);\nif (onay == DialogResult.Yes)\n{\n    rtbBelge.Clear();\n}",
+      "textDiagram": "İletişim Kutusu Akışı:\n\n[Uygulama] ---> ShowDialog() ---> [Kullanıcı Seçimi]\n                                     |\n             +-----------------------+-----------------------+\n             |                                               |\n     DialogResult.OK / Yes                           DialogResult.Cancel / No\n   (FileName, Font, Color al                          (İşlemi güvenle durdur)\n    ve işlemi uygula)"
+    },
+    {
+      "heading": "Veri Doğrulama (Validation), ToolTip, ErrorProvider ve MaskedTextBox",
+      "coreIdea": "Kullanıcıların form alanlarına eksik, hatalı türde veya sınır dışı veri girmesi uygulamanın çökmesine ya da yanlış hesaplamalara yol açar; bu yüzden giriş kontrolü form düzeyinde yapılmalıdır. Fare bir kontrolün üzerine geldiğinde rehberlik eden ToolTip nesnesi kullanıcıyı baştan doğru biçime yönlendirir. Hatalı girişleri yakalamada ise kontrol odaktan ayrılırken tetiklenen Validating olayı ile ErrorProvider bileşeni birlikte kullanılır; koşul sağlanmazsa e.Cancel = true ile odak o kutuda tutulur ve yanında yanıp sönen uyarı simgesi gösterilir. Telefon, T.C. kimlik numarası veya tarih gibi sabit şablona sahip verilerde ise MaskedTextBox kullanılarak izin verilen karakter türleri maske kodlarıyla kısıtlanır.",
+      "bulletPoints": [
+        "ErrorProvider.SetError(kontrol, \"Hata mesajı\") hata simgesini gösterir; hata giderildiğinde ikinci parametre \"\" verilerek simge temizlenir.",
+        "Sayısal dönüşümlerde int.TryParse() kullanmak, harf girildiğinde programın FormatException ile kapanmasını engeller.",
+        "MaskedTextBox maskeleme karakterlerinden '0' zorunlu rakamı, '9' isteğe bağlı rakamı, 'L' zorunlu harfi, '>' küçük harfe, '<' büyük harfe çevirmeyi ifade eder.",
+        "KeyPress olayında e.KeyChar veya e.Handled = true kullanılarak yalnızca rakam ya da yalnızca büyük harf girişine izin verilebilir."
+      ],
+      "examTip": "Yazılılarda MaskedTextBox maske karakterlerinin anlamları (özellikle 0, 9, L, A, <, >) ve Validating olayında e.Cancel = true satırının işlevi mutlaka sorulur.",
+      "commonMistake": "Validating olayında hata düzeltildikten sonra ep.SetError(kontrol, \"\") çağrısı yapmayı unuttuğu için kırmızı hata simgesinin ekranda takılı kalması.",
+      "codeExample": "// ErrorProvider ile 0-100 arası not doğrulama ve MaskedTextBox ayarları\nprivate void txtNot_Validating(object sender, CancelEventArgs e)\n{\n    if (!int.TryParse(txtNot.Text, out int not) || not < 0 || not > 100)\n    {\n        e.Cancel = true;\n        errorProvider1.SetError(txtNot, \"0 ile 100 arasında tam sayı giriniz.\");\n    }\n    else\n    {\n        errorProvider1.SetError(txtNot, \"\");\n    }\n}\n\n// Form Load içinde maske tanımlama\nmaskedTel.Mask = \"(999) 000 00 00\";\nmaskedTc.Mask = \"00000000000\";",
+      "textDiagram": "MaskedTextBox Temel Maske Karakterleri:\n+-------+------------------------------------------+\n| Kod   | Anlamı                                   |\n+-------+------------------------------------------+\n|   0   | Zorunlu rakam (0-9)                      |\n|   9   | İsteğe bağlı rakam veya boşluk           |\n|   L   | Zorunlu harf (A-Z, a-z)                  |\n|   A   | Zorunlu harf veya rakam                  |\n|  < / >| Sonraki karakterleri BÜYÜK / küçük yap   |\n+-------+------------------------------------------+"
+    },
+    {
+      "heading": "Basit ve Kompleks Veri Bağlama (Data Binding)",
+      "coreIdea": "Veri bağlama (Data Binding), bir veri kaynağındaki bilgilerin form kontrollerine doğrudan aktarılmasını ve iki yönlü senkronize edilmesini sağlayan mekanizmadır. Tek bir değerin bir kontrol özelliğine bağlanmasına basit veri bağlama denir ve kontrolün DataBindings.Add(propertyName, dataSource, dataMember) metodu veya Binding sınıfı ile yapılır. Dizi, List<T>, ArrayList veya DataTable gibi çoklu kayıt içeren kaynakların ListBox, ComboBox ya da DataGridView kontrollerine aktarılması ise kompleks veri bağlama olarak adlandırılır. Kompleks bağlamada kontrolün DataSource özelliğine kaynak atanır; liste kontrollerinde ekranda görünecek alan DisplayMember, arka planda taşınacak kimlik değeri ise ValueMember ile seçilir.",
+      "bulletPoints": [
+        "Basit veri bağlamada 'txtAd.DataBindings.Add(\"Text\", ogrenciNesnesi, \"AdSoyad\")' örneğinde Text hedef özelliği, AdSoyad kaynak özelliğini belirtir.",
+        "List<T> veya ArrayList koleksiyonuna yeni öğe eklendikten sonra ListBox/DataGridView güncellenirken önce DataSource = null yapıp tekrar atamak listeyi yeniler.",
+        "ComboBox'ta DisplayMember = \"SehirAdi\" ve ValueMember = \"Plaka\" ayarlandığında kullanıcı şehir adını görürken kod plakayı okuyabilir.",
+        "DataGridView hücrelerine çift tıklandığında (CellDoubleClick) CurrentRow.Cells[index].Value ile seçili satır bilgileri TextBox'lara taşınabilir."
+      ],
+      "examTip": "Yazılılarda basit ve kompleks veri bağlama arasındaki fark, DisplayMember/ValueMember görevleri ve DataSource = null sıfırlamasının neden yapıldığı sıkça sorulur.",
+      "commonMistake": "List<Ogrenci> koleksiyonuna yeni kayıt ekledikten sonra DataSource'u null'a çekmeden tekrar aynı listeyi atamaya çalışıp arayüzün güncellenmemesine şaşırmak.",
+      "codeExample": "// List<Ogrenci> ile DataGridView ve ComboBox kompleks veri bağlama\nclass Ogrenci\n{\n    public int Numara { get; set; }\n    public string AdSoyad { get; set; }\n}\n\nList<Ogrenci> liste = new List<Ogrenci>();\n\nprivate void ListeyiYenile()\n{\n    dgvOgrenciler.DataSource = null;\n    dgvOgrenciler.DataSource = liste;\n    cmbOgrenciler.DataSource = null;\n    cmbOgrenciler.DataSource = liste;\n    cmbOgrenciler.DisplayMember = \"AdSoyad\";\n    cmbOgrenciler.ValueMember = \"Numara\";\n}",
+      "textDiagram": "Veri Bağlama Türleri:\n\n1) Basit Veri Bağlama (1 Kontrol <-> 1 Değer):\n   [Ogrenci.AdSoyad] ---> DataBindings.Add(\"Text\", ogr, \"AdSoyad\") ---> [txtAd.Text]\n\n2) Kompleks Veri Bağlama (1 Kontrol <-> Çoklu Kayıt):\n   [List<Sehir> / DataTable] ---> DataSource ---> [ComboBox / ListBox / DataGridView]\n                                                    |- DisplayMember: Görünen ad\n                                                    |- ValueMember: Arka plan ID"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "C# Windows Forms uygulamasında ikinci bir pencereyi, o pencere kapatılmadan ana forma geri dönüşe izin vermeyecek şekilde açmak için hangi metot kullanılır?",
+      "options": [
+        "Show()",
+        "ShowDialog()",
+        "Activate()",
+        "CenterToScreen()"
+      ],
+      "correctIndex": 1,
+      "explanation": "ShowDialog() formu modlu (modal) diyalog penceresi olarak açar; kullanıcı bu pencereyi kapatmadan önceki forma odaklanamaz."
+    },
+    {
+      "question": "Aynı form üzerindeki iki farklı grubun (örneğin ödeme türü ve teslimat seçeneği) RadioButton kontrollerinin birbirinden bağımsız seçilebilmesi için hangi konteyner kontrolünün kullanılması en uygundur?",
+      "options": [
+        "MenuStrip",
+        "ToolTip",
+        "GroupBox",
+        "ErrorProvider"
+      ],
+      "correctIndex": 2,
+      "explanation": "GroupBox ilişkili kontrolleri başlık altında gruplar ve kendi içindeki RadioButton seçeneklerini formdaki diğer RadioButton'lardan ayırır."
+    },
+    {
+      "question": "OpenFileDialog ve SaveFileDialog iletişim kutularıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "SaveFileDialog seçilen dosyayı otomatik olarak diske yazar.",
+        "Filter özelliği seçilebilecek dosya uzantılarını sınırlar.",
+        "OpenFileDialog kullanıldığında DialogResult kontrolü yapılamaz.",
+        "Bu iletişim kutuları çalışma anında 'new' ile oluşturulamaz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Filter özelliği (örneğin 'Metin Dosyaları|*.txt') pencerede yalnızca belirlenen uzantıdaki dosyaların listelenmesini sağlar; dosya yazma/okuma işlemini ise geliştirici FileName üzerinden yapar."
+    },
+    {
+      "question": "Bir MaskedTextBox kontrolünün Mask özelliği \"00-LL-9\" olarak ayarlandığında kullanıcıdan beklenen veri girişi aşağıdakilerden hangisidir?",
+      "options": [
+        "İki zorunlu rakam, iki zorunlu harf ve bir isteğe bağlı rakam",
+        "İki isteğe bağlı rakam, iki zorunlu harf ve bir zorunlu rakam",
+        "İki zorunlu harf, iki zorunlu rakam ve bir zorunlu harf",
+        "Beş adet herhangi bir alfanümerik karakter"
+      ],
+      "correctIndex": 0,
+      "explanation": "Maskeleme kurallarına göre '0' girilmesi zorunlu rakamı, 'L' girilmesi zorunlu harfi, '9' ise girilmesi isteğe bağlı rakam veya boşluğu temsil eder."
+    },
+    {
+      "question": "Bir ComboBox kontrolüne List<Sehir> koleksiyonu bağlandığında ekranda şehir adlarının görünmesi, seçilen öğenin arka planda plaka kodunu döndürmesi için hangi özellikler sırasıyla kullanılmalıdır?",
+      "options": [
+        "DataSource ve Text",
+        "DisplayMember ve ValueMember",
+        "DataBindings ve SelectedIndex",
+        "Items ve Tag"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kompleks veri bağlamada DisplayMember kullanıcıya gösterilecek özellik adını, ValueMember ise SelectedValue üzerinden okunacak kimlik/değer alanını belirtir."
+    }
+  ]
+}

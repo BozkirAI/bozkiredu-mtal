@@ -1,0 +1,198 @@
+{
+  "id": "12-bilisim-yp-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Yazılım Projesi",
+  "unitNumber": 3,
+  "title": "Mobil Uygulama Projesi Hazırlama",
+  "estimatedMinutes": 60,
+  "summaryCards": [
+    {
+      "heading": "Mobil Uygulama Planlaması, Gereksinimler ve Maliyet Hesabı",
+      "coreIdea": "Mobil uygulama projeleri; sürekli güncellenen işletim sistemi sürümleri (API seviyeleri), iOS ve Android gibi birbirinden bağımsız platformlar (Cross-platform yazılmadıkça farklı cihazlarda çalışmama) ve telefon, tablet, TV, saat gibi çok çeşitli ekran boyutları yüzünden en baştan ayrıntılı planlama gerektirir. Ünitede geliştirilen 'Gezi Takımı' uygulaması; Android API-23 ve üzerinde çalışan, çoklu aygıt ve çift dil (Türkçe-İngilizce) desteği sunan, verileri anlık olarak Google Firebase bulut sunucusunda saklayan bir gezi rehberidir. Başlamadan önce donanım/yazılım gereksinimleri (Android Studio, güçlü işlemci/RAM, Google hesabı, görsel düzenleme/paketleme aracı) ve maliyet kalemleri çıkarılır.",
+      "bulletPoints": [
+        "Müşteri; açılışta logo, ardından gezilecek yerlerin listelendiği ana ekran, sağ üstte menü (Giriş Yap, Yer Ekle, Yer Sil, Dil Seçimi) ve en az 5 yıllık bakım anlaşması istemektedir.",
+        "Maliyet hesabında Android Studio ücretsizdir; Google Play geliştirici market hesabı 25$ tek seferlik ücret gerektirir.",
+        "Firebase başlangıçta küçük kotalarla ücretsizdir; veri çekme ve trafik büyüdükçe 'kullan-öde' modeline geçer ve ödemeyi müşteri üstlenir.",
+        "Kullanılacak görseller ticari amaçla markete çıkılacaksa telif hakları gözetilerek seçilmeli veya bütçelendirilmelidir."
+      ],
+      "examTip": "Mobil projeleri diğer yazılımlardan ayıran 3 zorluk (işletim sistemi güncellemeleri, platform farkı, ekran çeşitliliği) ve maliyet kalemleri sınavlarda sık sorulur.",
+      "commonMistake": "Müşterinin gerçekleştirmesi imkânsız veya belirsiz taleplerini baştan sınırlandırmadan sözleşmeye bağlayıp proje sonunda teslimat ve tazminat krizine girmek.",
+      "textDiagram": "GEZİ TAKIMI MOBİL PLANLAMA VE MALİYET ÖZETİ\n\n  Gereksinimler:\n   - Platform : Android (API-23+ ve çoklu aygıt uyumu), Java dili\n   - Araçlar  : Android Studio + Yüksek RAM/CPU + İnternet + Görsel Editörü\n   - Bulut    : Google Hesabı + Firebase (Authentication, Firestore, Storage)\n\n  Maliyet Kalemleri:\n   * Android Studio          -> Ücretsiz\n   * Firebase Bulut Servisi  -> Başlangıç ücretsiz -> Büyüdükçe Kullan-Öde\n   * Market Geliştirici Kaydı -> 25$ (Geliştirici hesabı)\n   * Telifli Görseller       -> Gerekirse ek kalem"
+    },
+    {
+      "heading": "Mobil Projede Takvim ve 7 Temel Risk Yönetim Kararı",
+      "coreIdea": "Mobil uygulama projesinde hem ekibin eşgüdümlü ilerlemesi hem de müşteriye teslimat tarihi güvencesi verilmesi için haftalık/aylık aşamaları gösteren bir Proje Takvimi oluşturulur. Risk analizi tarafında ise yedi somut risk olasılık ve etki düzeyine göre incelenir: müşteri taleplerinin değişmesi, ekip içi uyumsuzluk, internet/sunucu aksaklıkları, Android Studio emülatörünün yüksek donanım tüketimi, ödeme sorunları, müşteri tarafından beğenilmeme ve isteklerin koda eksik aktarılması. Her risk için somut ve uygulanabilir önlem kararları önceden belirlenir.",
+      "bulletPoints": [
+        "Müşteri taleplerinin değişimine karşı ilk istek listesi yazılı olarak müşteriye onaylatılır; sonraki ek talepler ayrı ücret/süre kapsamında değerlendirilir.",
+        "Ekip uyumsuzluğunu önlemek için ekibin en az %40-%50'sinin daha önce birlikte çalışmış uyumlu kişilerden seçilmesi önerilir.",
+        "Android Studio emülatörünün bilgisayarı zorlama riskine (yüksek olasılık/etki) karşı USB üzerinden gerçek Android telefon veya tabletle test yapılır.",
+        "Ödeme sorunlarına karşı yazılı sözleşme ve iş başlangıcında ön ödeme alınır; beğenilmeme riskine karşı ise ara sürümler müşteriye gösterilir."
+      ],
+      "examTip": "Emülatör donanım riskine karşı neden gerçek cihazla test yapıldığı ve ekip içi uyum için önerilen oran (%40-%50) yazılılarda sorulabilir.",
+      "commonMistake": "Tüm kodlama bitene kadar müşteriye hiçbir ara ekran göstermeyip proje sonunda tamamen reddedilme riskiyle karşılaşmak.",
+      "textDiagram": "MOBİL RİSK MATRİSİ VE ALINAN ÖNLEMLER\n\n  +---------------------------------------+----------+---------------------------+\n  | Risk                                  | Düzey    | Alınan Önlem              |\n  +---------------------------------------+----------+---------------------------+\n  | Emülatör / Geliştirme Ortamı Sorunu   | Yüksek   | Gerçek telefon/tablet test|\n  | Müşteri Taleplerinin Değişmesi        | Orta     | Yazılı onaylı istek listesi|\n  | Ekip Uyumsuzluğu                      | Orta     | %40-50 deneyimli ekip     |\n  | Ödeme Alma Problemleri                | Düşük    | Sözleşme + ön ödeme       |\n  | Müşterinin Beğenmemesi                | Düşük    | Düzenli ara sunumlar      |\n  | Sunucu / İnternet Arızası             | Düşük    | Google Firebase altyapısı |\n  +---------------------------------------+----------+---------------------------+"
+    },
+    {
+      "heading": "Mantıksal Tasarım: İlişkisel SQL vs Firebase Bulut Mimarisi",
+      "coreIdea": "Mobil projenin tasarımında fiziksel tasarım (kağıt eskizleri ve ekran akışları) ile mantıksal tasarım (veri ve sınıf altyapısı) birbirini tamamlar. Uygulama verileri ilişkisel SQL tablolarında tutulabileceği gibi, bu projede olduğu gibi Google Firebase bulut altyapısında da saklanabilir. SQL veri tabanında veriler birbirine bağlı tablolarda tutulurken, Firebase verileri JSON nesneleri ve dokümanlar hâlinde saklar; bu yapı hızlı ekleme-silme sağlar ancak çok büyük ve karmaşık ilişkisel sorgularda SQL kadar pratik değildir. Gezi Takımı projesinde Firebase'in üç servisi görev paylaşımı yapar.",
+      "bulletPoints": [
+        "Firebase Authentication: Uygulamaya yer ekleyip silecek yetkili kullanıcıların giriş ve hesap kayıtlarını yönetir.",
+        "Firebase Storage: Gezilecek yerlere ait fotoğraf dosyalarını saklar ve her görsel için benzersiz bir indirme adresi (URL) üretir.",
+        "Firebase Firestore Database: Yerlerin Türkçe/İngilizce metin bilgilerini, kayıt tarihini ve Storage'dan alınan görsel URL'sini doküman olarak tutar.",
+        "Fiziksel ekran akışı: 5 saniyelik Logo ekranı -> Ana liste -> Detay ekranı veya 'Yer Ekle' ile 3 adımlı Fragment sihirbazıdır."
+      ],
+      "examTip": "Firebase'in 3 ana servisinin (Authentication, Storage, Firestore Database) projede tam olarak hangi verileri tuttuğu yazılılarda kesin sorulur.",
+      "commonMistake": "Fotoğraf dosyalarının kendisini doğrudan Firestore metin koleksiyonuna kaydetmeye çalışmak; görseller Storage'a yüklenir, Firestore'a sadece URL yazılır.",
+      "textDiagram": "FİREBASE BULUT MİMARİSİ vs SQL İLİŞKİSEL YAPI\n\n  [SQL Yaklaşımı]      -> İlişkili Tablolar (PK / FK)\n  [Firebase Yaklaşımı] -> JSON / Doküman Tabanlı 3'lü Yapı:\n     1. Authentication     -> Yetkili kullanıcı hesapları\n     2. Storage            -> Gezi fotoğrafları (images/uuid.jpg) ---> URL döner\n     3. Firestore Database -> 'YerKayit' koleksiyonu (adi, ulkesi, placeName, gorselURL...)"
+    },
+    {
+      "heading": "Firebase Kurulumu, google-services.json Güvenliği ve Gradle/Manifest Ayarları",
+      "coreIdea": "Firebase bağlantısı için önce 'console.firebase.google.com' üzerinden proje oluşturulur ve Android uygulamasının paket adı ('MainActivity.java' başındaki paket) Firebase'e kaydedilir. İndirilen 'google-services.json' yapılandırma dosyası proje görünümünde 'app' klasörünün içine yerleştirilir; bu dosya veri tabanı erişim anahtarlarını barındırdığından üçüncü kişilerle kesinlikle paylaşılmamalıdır. Ardından Project ve Module düzeyindeki 'build.gradle' dosyalarına gerekli eklenti ve kütüphaneler (Firebase BoM, auth, storage, firestore, Picasso ve viewBinding) eklenip 'Sync Now' çalıştırılır.",
+      "bulletPoints": [
+        "Tüm Firebase kütüphanelerini tek seferde yüklemek uygulama boyutunu şişireceğinden yalnızca kullanılan hizmetler (auth, storage, firestore) Module Gradle'a eklenir.",
+        "Gradle senkronizasyonunda allprojects hatası alınırsa 'settings.gradle' içindeki dependencyResolutionManagement güncellenir veya Tools > Firebase asistanı kullanılır.",
+        "'build.gradle (Module)' içinde 'viewBinding true' açılarak XML bileşenlerine findViewById yükü olmadan güvenli erişim sağlanır.",
+        "'AndroidManifest.xml' içinde galeriye erişim için READ_EXTERNAL_STORAGE izni tanımlanır ve MAIN/LAUNCHER filtresiyle başlangıç ekranı LogoActivity yapılır."
+      ],
+      "examTip": "'google-services.json' dosyasının nereye atıldığı ve neden gizli tutulması gerektiği ile 'AndroidManifest.xml' içindeki LAUNCHER ayarı önemli sınav sorularıdır.",
+      "commonMistake": "google-services.json dosyasını GitHub veya herkese açık ortamda paylaşmak ya da AndroidManifest'te LAUNCHER etiketini yanlış Activity'de bırakmak.",
+      "codeExample": "<!-- AndroidManifest.xml: Galeri izni ve Başlangıç Activity ayarı -->\n<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" />\n<application ...>\n    <activity android:name=\".KayitActivity\" android:exported=\"false\" />\n    <activity android:name=\".MainActivity\" android:exported=\"false\" />\n    <activity android:name=\".GeziRehberiActivity\" android:exported=\"false\" />\n    <activity android:name=\".LogoActivity\" android:exported=\"true\">\n        <intent-filter>\n            <action android:name=\"android.intent.action.MAIN\" />\n            <category android:name=\"android.intent.category.LAUNCHER\" />\n        </intent-filter>\n    </activity>\n</application>"
+    },
+    {
+      "heading": "XML Arayüz Tasarımları: Activity, Fragment ve Menü Dosyaları",
+      "coreIdea": "Gezi Takımı uygulamasının görsel iskeleti XML layout ve menü dosyalarıyla kurulur. Dört ana ekran için 'activity_logo.xml' (ortalanmış logo ImageView), 'activity_main.xml' (kayıtlı yerler için ListView), 'activity_kayit.xml' (üstte fragmentlerin yerleştiği ConstraintLayout, altta İleri/Geri butonları) ve 'activity_gezi_rehberi.xml' (görsel ve çok satırlı metin alanları) hazırlanır. Veri girişini adım adım bölmek için 3 adet Fragment layout'u ('fragment_foto_kayit.xml', 'fragment_tr_bilgi.xml', 'fragment_eng_bilgi.xml') ve sağ üst köşedeki üç noktalı seçenek menüleri için 'gezi_menu.xml' ile 'dilsecimi_menu.xml' yazılır.",
+      "bulletPoints": [
+        "'drawable' klasörüne eklenen logo ve görseller eğitim/pratik dışında ticari markette kullanılacaksa telif izinleri alınmış olmalıdır.",
+        "'activity_kayit.xml' ekranında tek Activity içinde üç farklı Fragment dönüşümlü olarak gösterilir; bu sayede kullanıcı tek bir sihirbaz akışında ilerler.",
+        "'gezi_menu.xml' dosyasında Giriş Yap, Yer Ekle, Yer Sil ve Dil Seçimi (English/Türkçe) olmak üzere 4 menü ögesi bulunur.",
+        "'dilsecimi_menu.xml' dosyası ise detay ekranında dil değiştirme ve ana ekrana Geri dönme işlevlerini sunar."
+      ],
+      "examTip": "KayitActivity'de neden 3 ayrı Activity yerine 1 Activity + 3 Fragment kullanıldığını ve menü XML dosyalarının görevini bil.",
+      "commonMistake": "Menü XML dosyalarını 'res/layout' klasörü altında aramak; Android'de seçenek menüleri 'res/menu' klasöründe tanımlanır.",
+      "codeExample": "<!-- res/menu/gezi_menu.xml: Ana ekran sağ üst seçenek menüsü -->\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <item android:id=\"@+id/girisYap\" android:title=\"Giriş Yap\" />\n    <item android:id=\"@+id/geziEkle\" android:title=\"Yer Ekle\" />\n    <item android:id=\"@+id/geziSil\" android:title=\"Yer Sil\" />\n    <item android:id=\"@+id/dilSecimi\" android:title=\"English\" />\n</menu>"
+    },
+    {
+      "heading": "Açılış Ekranı (LogoActivity) ve Taşınabilir Veri Modeli (GeziRehberBilgileri)",
+      "coreIdea": "Uygulama açıldığında ilk çalışan 'LogoActivity.java', ViewBinding ile kendi layout'unu ekrana bağlar ve 'CountDownTimer' sınıfından türetilen bir zamanlayıcı ('new ZamanSayaci(5000, 1000)') başlatır. 5 saniye dolduğunda 'onFinish()' metodu tetiklenir ve 'Intent' nesnesiyle kullanıcıyı 'MainActivity' ekranına geçirir. Uygulama boyunca Firebase'den çekilen tüm Türkçe ve İngilizce yer alanları ile görsel URL'sini tek bir nesnede toplamak ve tıklanan yeri 'GeziRehberiActivity' ekranına tek paket hâlinde aktarmak için ise 'Serializable' arayüzünü uygulayan 'GeziRehberBilgileri.java' sınıfı yazılır.",
+      "bulletPoints": [
+        "CountDownTimer'daki 5000 milisaniye toplam bekleme süresini (5 sn), 1000 milisaniye ise her tik aralığını (1 sn) belirtir.",
+        "GeziRehberBilgileri sınıfı hem Türkçe (yerAdi, ulkeAdi, sehirAdi, tarihce, hakkinda) hem İngilizce (placeName, countryName, cityName, history, about) alanlar ile imageID'yi tutar.",
+        "'implements Serializable' özelliği sayesinde nesne 'intent.putExtra()' ile bir Activity'den diğerine doğrudan gönderilebilir.",
+        "ViewBinding kullanımı, her bileşen için ayrı ayrı findViewById yazma zahmetini ve yanlış ID kaynaklı hataları azaltır."
+      ],
+      "examTip": "CountDownTimer parametrelerinin biriminin milisaniye olduğu ve GeziRehberBilgileri sınıfının neden 'Serializable' uyguladığı sınavlarda sorulur.",
+      "commonMistake": "Bir Java model sınıfına 'implements Serializable' eklemeden Intent.putExtra() ile başka Activity'ye göndermeye çalışıp derleme hatası almak.",
+      "codeExample": "// LogoActivity içinde 5 saniye sonra MainActivity'ye geçiş\nclass ZamanSayaci extends CountDownTimer {\n    public ZamanSayaci(long millisInFuture, long countDownInterval) {\n        super(millisInFuture, countDownInterval);\n    }\n    @Override public void onTick(long l) { }\n    @Override public void onFinish() {\n        Intent intent = new Intent(LogoActivity.this, MainActivity.class);\n        startActivity(intent);\n    }\n}\n\n// Serializable veri paketi sınıfı\npublic class GeziRehberBilgileri implements Serializable {\n    String imageID, yerAdi, ulkeAdi, sehirAdi, tarihce, hakkinda;\n    String placeName, countryName, cityName, history, about;\n}"
+    },
+    {
+      "heading": "Fragment Yapısı: Galeri İzni Yönetimi ve Çift Dilli Bilgi Girişi",
+      "coreIdea": "Yeni yer ekleme sihirbazının ilk adımı olan 'FotoKayitFragment.java', kullanıcının galeriden fotoğraf seçebilmesi için çalışma zamanı izin kontrolü yapar. 'ContextCompat.checkSelfPermission' ile 'READ_EXTERNAL_STORAGE' izni yoksa ve kullanıcıya gerekçe göstermek gerekiyorsa 'Snackbar' üzerinden açıklama yapılıp izin istenir; izin verildiğinde ise 'ActivityResultLauncher' aracılığıyla galeri açılıp seçilen görselin 'Uri' adresi alınır. Sonraki iki adım olan 'TrBilgiFragment' ve 'EngBilgiFragment' ise Türkçe ve İngilizce metin girişlerini toplar; kullanıcı geri tuşuna bastığında yazdığı bilgilerin kaybolmaması için 'veriEkranaGetir()' metoduyla mevcut veriler kutulara geri yüklenir.",
+      "bulletPoints": [
+        "ActivityResultLauncher nesneleri Fragment'in 'onCreate' yaşam döngüsü metodunda 'registerForActivityResult' ile başlatılmalıdır.",
+        "Kullanıcı izin istemini reddederse Toast mesajıyla iznin gerekli olduğu bildirilir; onaylarsa galeri Intent'i çalışır.",
+        "TrBilgiFragment ve EngBilgiFragment içindeki EditText alanları KayitActivity'den okunarak Firebase'e toplu gönderim için hazırlanır.",
+        "Geri dönüşlerde veri kaybını önlemek için KayitActivity'deki static alanlarda tutulan önceki girişler kontrol edilip EditText'lere yeniden yazılır."
+      ],
+      "examTip": "Android'de çalışma zamanı izin akışını (checkSelfPermission -> rationale/Snackbar -> registerForActivityResult) adım adım bilmelisin.",
+      "commonMistake": "ActivityResultLauncher kaydını onCreate yerine butonun onClick olayı içinde yapmaya çalışıp çalışma zamanı hatası (IllegalStateException) almak.",
+      "codeExample": "// FotoKayitFragment içinde galeri izni kontrolü ve yönlendirme\nif (ContextCompat.checkSelfPermission(getContext(),\n        Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {\n    if (ActivityCompat.shouldShowRequestPermissionRationale(getActivity(),\n            Manifest.permission.READ_EXTERNAL_STORAGE)) {\n        Snackbar.make(view, \"Galeri için izin gerekli\", Snackbar.LENGTH_INDEFINITE)\n                .setAction(\"İzin Ver\", v -> permissionResultLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE))\n                .show();\n    } else {\n        permissionResultLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE);\n    }\n} else {\n    Intent intentToGallery = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);\n    activityResultLauncher.launch(intentToGallery);\n}"
+    },
+    {
+      "heading": "Kayıt Sihirbazı (KayitActivity): Fragment Geçişi ve Firebase'e Kayıt",
+      "coreIdea": "'KayitActivity.java', üç Fragment arasında ileri-geri geçişi 'pageNumber' (0, 1, 2) sayacı ve 'FragmentTransaction.replace' ile yönetir. İlk adımda fotoğraf seçilir, ikinci adımda Türkçe bilgiler alınır ve buton yazısı 'Kaydet' olur; üçüncü adımda İngilizce bilgiler de alınınca 'AlertDialog' ile kullanıcıdan kayıt onayı istenir. Onay verildiğinde asenkron bir zincir çalışır: önce 'UUID.randomUUID()' ile benzersiz bir dosya adı verilerek görsel 'FirebaseStorage'a yüklenir, başarıyla yüklenince 'getDownloadUrl()' ile indirme bağlantısı alınır ve tüm alanlar bir 'HashMap' + sunucu zaman damgasıyla ('FieldValue.serverTimestamp()') Firestore'daki 'YerKayit' koleksiyonuna kaydedilir.",
+      "bulletPoints": [
+        "Geri butonuna pageNumber > 0 iken basılırsa bir önceki Fragment'e dönülür; pageNumber == 0 iken basılırsa AlertDialog ile çıkış onayı sorulur.",
+        "Görsel adını UUID ile oluşturmak, farklı kullanıcıların aynı adlı dosyaları yükleyip birbirinin fotoğrafını ezmesini önler.",
+        "Firestore kaydı mutlaka Storage yüklemesi ve getDownloadUrl() başarılı olduktan sonra ('onSuccess' içinde) tetiklenir.",
+        "Başarılı kayıt sonrası Toast mesajı gösterilir, mevcut Activity 'finish()' ile kapatılıp MainActivity'ye dönülür; hata olursa 'onFailure' içinde mesaj basılır."
+      ],
+      "examTip": "KayitActivity'de neden önce Storage'a yükleme yapılıp sonra Firestore'a HashMap yazıldığı ve UUID kullanım amacı sınavlarda kritik sorudur.",
+      "commonMistake": "Storage yüklemesinin bitmesini beklemeden görsel URL'sini Firestore'a yazmaya çalışıp boş veya hatalı görsel bağlantısı kaydetmek.",
+      "codeExample": "// Storage -> Download URL -> Firestore HashMap kayıt zinciri\nUUID uuid = UUID.randomUUID();\nString imageName = \"images/\" + uuid + \".jpg\";\nstorageReference.child(imageName).putFile(fotoBilgi).addOnSuccessListener(taskSnapshot -> {\n    FirebaseStorage.getInstance().getReference(imageName).getDownloadUrl().addOnSuccessListener(uri -> {\n        HashMap<String, Object> yerData = new HashMap<>();\n        yerData.put(\"adi\", yerAdiBilgi);\n        yerData.put(\"placeName\", nameInfo);\n        yerData.put(\"gorselURL\", uri.toString());\n        yerData.put(\"kayitTarihi\", FieldValue.serverTimestamp());\n        firebaseFirestore.collection(\"YerKayit\").add(yerData);\n    });\n});"
+    },
+    {
+      "heading": "Ana Liste (MainActivity) ve Detay Ekranı (GeziRehberiActivity)",
+      "coreIdea": "'MainActivity.java', Firestore'daki 'YerKayit' koleksiyonunu 'addSnapshotListener' ile anlık dinler; yeni bir yer eklendiğinde liste otomatik güncellenir. Çekilen dokümanlar 'GeziRehberBilgileri' nesnelerine dönüştürülerek 'yerler' adlı ArrayList'e eklenir. Seçili dile ('dilSecimi': 0 Türkçe, 1 İngilizce) göre Java Stream ('map' ve 'Collectors.toList()') kullanılarak yalnızca yer adları 'ArrayAdapter' aracılığıyla ListView'a bağlanır. Kullanıcı listeden bir yere tıkladığında seçilen nesne ve aktif dil bilgisi 'GeziRehberiActivity'ye aktarılır; burada bilgiler ekrana yazdırılır ve fotoğraf 'Picasso' kütüphanesiyle internetten indirilip ImageView'da gösterilir.",
+      "bulletPoints": [
+        "SnapshotListener içinde her güncellemede eski verilerin iki kez görünmemesi için listenin başında 'yerler.clear()' çağrılır.",
+        "Sağ üst menüdeki dil seçeneği tıklandığında menü başlığı 'English' <-> 'Türkçe' arasında değişir ve liste seçilen dildeki isimlerle yenilenir.",
+        "GeziRehberiActivity açılışında 'intent.getSerializableExtra(\"geziYerleriDetay\")' ifadesi '(GeziRehberBilgileri)' tipine cast edilerek (dönüştürülerek) alınır.",
+        "Detay ekranında da dil değiştirilebilir ve 'Geri' butonuna basıldığında seçili dil bilgisi MainActivity'ye geri taşınır."
+      ],
+      "examTip": "Picasso kütüphanesinin projedeki görevi (URL'den görsel indirip ImageView'da gösterme) ve 'yerler.clear()' komutunun amacı yazılılarda sorulur.",
+      "commonMistake": "MainActivity'den GeziRehberiActivity'ye geçerken mevcut 'dilSecimi' değerini göndermeyi unutup detay ekranının her zaman varsayılan dilde açılmasına yol açmak.",
+      "codeExample": "// MainActivity'de seçili dile göre ListView doldurma ve detayda Picasso ile gösterim\nArrayAdapter arrayAdapter = new ArrayAdapter(\n    getApplicationContext(),\n    android.R.layout.simple_list_item_1,\n    yerler.stream().map(y -> dilSecimi == 0 ? y.yerAdi : y.placeName).collect(Collectors.toList())\n);\nactivityMainBinding.listViewYerler.setAdapter(arrayAdapter);\n\n// GeziRehberiActivity içinde Picasso ile görsel yükleme\nPicasso.get().load(geziRehberBilgileri.imageID).into(binding.imageViewGorsel);"
+    },
+    {
+      "heading": "Mobil Uygulamanın Testi, Yaşam Döngüsü Bakımı ve Raporlanması",
+      "coreIdea": "Kodlama tamamlandığında yazılımcı, hata çıkarmaya çalışan bir kullanıcı gibi davranarak tüm akışları test etmelidir. Gezi Takımı uygulamasının testinde fotoğraf seçilmeden veya bilgi alanları doldurulmadan 'İleri' ve 'Kaydet' butonlarının aktif kalmasının boş kayıt riski doğurduğu görülür. Bunu gidermek için 'KayitActivity' içinde hem 'onCreate' hem de ekran yeniden odaklandığında çalışan 'onResume' yaşam döngüsü metodunda fotoğraf ve metin kontrolü yapılarak butonların 'setEnabled(false/true)' durumu yönetilir. Son aşama olan raporda ise müşteriye ve kullanıcılara uygulamanın kullanımı, avantajları, sınırlılıkları ve çözülen sorunlar fotoğraf, video ve grafiklerle sunulur.",
+      "bulletPoints": [
+        "FotoKayitFragment'ten galeriye gidip geri dönüldüğünde KayitActivity'nin 'onResume()' metodu tetiklendiği için buton durumu burada yeniden kontrol edilir.",
+        "Aynı doğrulama mantığı TrBilgiFragment ve EngBilgiFragment'teki EditText alanları boş bırakıldığında da butonları pasif tutacak şekilde uygulanır.",
+        "Kullanıcı geri dönüp daha önce doldurduğu ekrana geldiğinde bilgiler hâlâ duruyorsa İleri butonu aktif kalmaya devam eder.",
+        "Mobil proje raporunda karşılaşılan sorunların nasıl çözüldüğünü belgelemek, müşterinin ürün güvenilirliğine dair endişelerini azaltır."
+      ],
+      "examTip": "Galeri seçiminden dönüşte butonun aktifleşmesi için neden sadece onCreate değil 'onResume()' yaşam döngüsü metodunun da kullanıldığı çok önemli bir sorudur.",
+      "commonMistake": "Buton aktiflik kontrolünü yalnızca onCreate içinde yazıp kullanıcı fotoğraf seçip geri döndüğünde butonun hâlâ pasif kilitli kalmasına sebep olmak.",
+      "codeExample": "// KayitActivity içinde yaşam döngüsü (onResume) buton kontrolü\n@Override\nprotected void onResume() {\n    super.onResume();\n    if (FotoKayitFragment.imageData == null && pageNumber == 0) {\n        kayitBinding.butonIleri1.setEnabled(false);\n    } else {\n        kayitBinding.butonIleri1.setEnabled(true);\n    }\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Gezi Takımı mobil uygulamasında gezilecek yerlere ait fotoğraf dosyaları ile bu yerlerin metin bilgileri Google Firebase üzerinde sırasıyla hangi servislerde tutulmaktadır?",
+      "options": [
+        "Fotoğraflar Firestore Database'de, metinler Authentication'da",
+        "Fotoğraflar Storage'da, metin bilgileri ve görsel URL'si Firestore Database'de",
+        "Fotoğraflar Authentication'da, metinler SQL Server'da",
+        "Fotoğraflar gradle dosyasında, metinler google-services.json içinde"
+      ],
+      "correctIndex": 1,
+      "explanation": "Firebase yapısında yetkili kullanıcılar Authentication'da, fotoğraf dosyaları Storage'da, metin verileri ile fotoğraf URL'leri ise Firestore Database'de saklanır."
+    },
+    {
+      "question": "Android Studio projesine Firebase bağlanırken indirilen 'google-services.json' dosyasının başka kişilerle paylaşılmamasının temel nedeni nedir?",
+      "options": [
+        "Dosya boyutunun çok büyük olması nedeniyle mesajlaşma uygulamalarından gönderilememesi",
+        "Üçüncü kişilerin bu bilgilerle projenin bulut veri tabanına yetkisiz erişebilme riski",
+        "Dosyanın yalnızca iOS cihazlarda çalışması",
+        "Paylaşılması hâlinde Android Studio emülatörünün açılmaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "google-services.json dosyası projeye ve veri tabanına ait hassas bağlantı bilgilerini içerdiğinden üçüncü kişilerle paylaşılmamalıdır."
+    },
+    {
+      "question": "MainActivity'den tıklanan bir gezi yerinin tüm Türkçe ve İngilizce detaylarını tek bir nesne olarak GeziRehberiActivity'ye gönderebilmek için 'GeziRehberBilgileri' sınıfı hangi arayüzü (interface) uygulamalıdır?",
+      "options": [
+        "CountDownTimer",
+        "ViewBinding",
+        "Serializable",
+        "ArrayAdapter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bir sınıf nesnesinin Intent.putExtra() ile Activity'ler arasında paket hâlinde taşınabilmesi için o sınıfın Serializable arayüzünü uygulaması gerekir."
+    },
+    {
+      "question": "Gezi Takımı uygulamasında kullanıcı 'FotoKayitFragment' içindeyken galeriden fotoğraf seçip döndüğünde 'İleri' butonunun durumunun güncellenmesi için kontrol kodu 'onCreate' dışında hangi Activity yaşam döngüsü metoduna yazılır?",
+      "options": [
+        "onDestroy()",
+        "onResume()",
+        "onFinish()",
+        "onOptionsItemSelected()"
+      ],
+      "correctIndex": 1,
+      "explanation": "Activity tekrar aktif hâle geldiğinde çalışan onResume() metodu içinde imageData kontrolü tekrar edilerek İleri butonu fotoğraf seçildiğinde aktif edilir."
+    },
+    {
+      "question": "GeziRehberiActivity içinde Firebase Storage'dan gelen indirme bağlantısı (URL) kullanılarak fotoğrafın ImageView bileşenine kolayca indirilip gösterilmesini sağlayan kütüphane hangisidir?",
+      "options": [
+        "Picasso",
+        "NuGet",
+        "Entity Framework",
+        "Snackbar"
+      ],
+      "correctIndex": 0,
+      "explanation": "build.gradle dosyasına eklenen Picasso kütüphanesi (Picasso.get().load(url).into(imageView)) uzaktaki görsel URL'lerini indirip ekranda gösterir."
+    }
+  ]
+}

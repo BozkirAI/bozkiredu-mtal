@@ -1,0 +1,146 @@
+{
+  "id": "12-bilisim-wtiy-u5",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı İçerik Yönetimi",
+  "unitNumber": 5,
+  "title": "Tema İşlemleri",
+  "estimatedMinutes": 20,
+  "summaryCards": [
+    {
+      "heading": "WordPress Temaları, Tema Seçim Kriterleri ve Mobil Uyumluluk",
+      "coreIdea": "Temalar, bir web sitesinin ziyaretçilere sunduğu görsel düzeni, renk paletini, yazı tiplerini ve sayfa yerleşimini belirleyen tasarım paketleridir. Sitenin amacına ve hedef kitlenin gezinme alışkanlıklarına uygun bir tema seçmek, ziyaretçi etkileşimini ve organik trafiği önemli ölçüde artırır. Tema sitelerinde hem ücretsiz hem de ücretli binlerce seçenek bulunur; ancak seçim yaparken tasarımın yalnızca masaüstünde değil, tablet ve akıllı telefon ekranlarında da sorunsuz (duyarlı/responsive) çalışmasına dikkat edilmelidir.",
+      "bulletPoints": [
+        "Tema sitelerinden veya resmi WordPress dizininden okul, blog, portföy ya da e-ticaret amacına uygun ücretsiz/ücretli temalar bulunabilir.",
+        "Seçilen temanın bilgisayar, tablet ve mobil cihazların tamamında bozulmadan görüntülenmesi temel kalite şartıdır.",
+        "Kullanıcı dostu ve estetik bir tema yapısı, ziyaretçilerin sitede kalma süresini ve organik ziyaretçi sayısını destekler.",
+        "Ücretli temaları lisanssız ve güvensiz sitelerden indirmek yerine güvenilir kaynakları kullanmak site güvenliği için kritik önem taşır."
+      ],
+      "examTip": "Yazılı sınavlarda tema seçiminde dikkat edilecek iki ana ölçüt sorulursa 'sitenin amacına uygunluk' ve 'bilgisayar, tablet, mobil cihazlarla tam uyumluluk' maddelerini mutlaka yaz.",
+      "commonMistake": "Temayı yalnızca büyük bilgisayar ekranında beğenip telefon veya tablet görünümünü hiç kontrol etmeden yayına almak.",
+      "textDiagram": "TEMA SEÇİM KRİTERLERİ\n  +----------------------------------------------------------------+\n  |                 BAŞARILI WORDPRESS TEMA SEÇİMİ                 |\n  +-----------------------+--------------------+-------------------+\n  | Amaca Uygunluk        | Çoklu Cihaz Uyumu  | Güvenilir Kaynak  |\n  | - Okul, Blog, Haber   | - Masaüstü (PC)    | - WordPress.org   |\n  | - Ziyaretçi alışkanlığı| - Tablet           | - Resmi tema      |\n  | - Organik trafik artışı| - Mobil (Telefon)  |   sağlayıcıları   |\n  +-----------------------+--------------------+-------------------+"
+    },
+    {
+      "heading": "Hazır Tema Arama, Canlı Ön İzleme, Yükleme ve Etkinleştirme",
+      "coreIdea": "WordPress yönetim panelinden çıkmadan resmi depodaki binlerce temaya erişmek ve bunları siteye kurmak oldukça basittir. Bunun için sol menüden Görünüm -> Temalar -> Yeni Ekle yolu izlenir ve sağ üstteki arama kutusuna sitenin konusuna uygun anahtar sözcükler (örneğin okul siteleri için 'Education') yazılır. Beğenilen bir temayı sitede aktif hale getirmeden önce 'Canlı Ön İzleme' seçeneğiyle gerçek içeriklerin yeni tasarımda nasıl durduğu test edilip ardından kurulum ve 'Etkinleştir' işlemi yapılır.",
+      "bulletPoints": [
+        "Tema yükleme menü yolu: Yönetim Paneli -> Görünüm -> Temalar -> Yeni Ekle şeklindedir.",
+        "Arama kutusuna İngilizce veya Türkçe kategori sözcükleri (ör. Education) yazılarak amaca uygun temalar filtrelenir.",
+        "Canlı Ön İzleme düğmesi, temayı ziyaretçilere açmadan önce sitenin kendi yazılarıyla nasıl görüneceğini görmeyi sağlar.",
+        "Kurulan tema doğrudan sitede görünmez; Görünüm -> Temalar ekranından 'Etkinleştir' düğmesine basılması gerekir."
+      ],
+      "examTip": "Ünite değerlendirmesinde sorulduğu gibi: Tema yükleme menü yolu 'Görünüm\\Temalar\\Yeni Ekle'dir; Eklentiler menüsüyle karıştırılmamalıdır.",
+      "commonMistake": "Temayı yalnızca 'Kur' butonuna basıp yükledikten sonra 'Etkinleştir' demeyi unutmak ya da Yeni Ekle ekranını Eklentiler altında aramak.",
+      "textDiagram": "HAZIR TEMA KURULUM VE ETKİNLEŞTİRME AKIŞI\n  [Görünüm -> Temalar -> Yeni Ekle]\n                 |\n                 v\n    Arama Kutusu (ör. 'Education')\n                 |\n                 v\n     [Kur] ---> [Canlı Ön İzleme] ---> [Etkinleştir] ---> (Siteye Uygulanır)"
+    },
+    {
+      "heading": "Temalar Arası Geçiş, Yedekleme ve Canlı Özelleştirici",
+      "coreIdea": "WordPress'te kurulu temalar arasında geçiş yapmak teknik olarak tek tık kadar kolay olsa da bazı tema ayarlarının, bileşenlerin veya düzenlerin geri döndürülemez biçimde değişmesine yol açabilir. Bu riski ortadan kaldırmak için tema değiştirmeden önce mutlaka yedekleme eklentileriyle tema dosyalarının, eklentilerin ve veri tabanının tam yedeği alınmalıdır. Tema değişimi Görünüm -> Temalar üzerinden 'Etkinleştir' ile yapılabildiği gibi, ön yüzden Siteyi Görüntüle -> Özelleştir -> Etkin Tema Değiştir yoluyla canlı olarak da yapılabilir.",
+      "bulletPoints": [
+        "Tema geçişinden önce alınan düzenli yedekler, olası bir çökme veya veri kaybında sitenin hızla eski haline dönmesini sağlar.",
+        "Yedekleme işlemi tema dosyalarını, kurulu eklentileri ve veri tabanı içeriğini güvence altına alır.",
+        "1. Geçiş Yolu: Yönetim Paneli -> Görünüm -> Temalar -> İstenilen Tema -> Etkinleştir.",
+        "2. Geçiş Yolu (Canlı): Siteyi Görüntüle -> Özelleştir -> Etkin Tema Değiştir -> Tema Seçimi -> Etkinleştir."
+      ],
+      "examTip": "Sınavda tema değiştirmeden önce yapılması gereken ilk güvenlik adımı ('web sitesinin yedeğini almak') ve canlı düzenleyici geçiş yolu ('Siteyi görüntüle\\Özelleştir\\Etkin Tema Değiştir') mutlaka sorulur.",
+      "commonMistake": "Yedek almadan aktif temayı değiştirip önceki temaya ait özel bileşen veya tasarım ayarlarını kaybetmek.",
+      "textDiagram": "TEMALAR ARASI GEÇİŞTE GÜVENLİ ADIMLAR\n  1. ADIM (Zorunlu Önlem): Yedekleme Eklentisi ile Tema + Eklenti + Veri Tabanı Yedeği Al\n  2. ADIM (Geçiş Seçenekleri):\n     * Panelden : Görünüm -> Temalar -> Tema Seç -> [Etkinleştir]\n     * Canlı    : Siteyi Görüntüle -> Özelleştir -> Etkin Tema Değiştir"
+    },
+    {
+      "heading": "Tema Kod Arayüzü ve PHP-Veritabanı İlişkisi",
+      "coreIdea": "Hazır tema seçeneklerinin yetersiz kaldığı durumlarda içerik geliştiriciler tema dosyaları üzerinde doğrudan kod düzenlemesi yaparak siteyi özelleştirebilir. Bu alana erişmek için yönetim panelinden Görünüm -> Tema Dosya Düzenleyici yolu kullanılır; sağ tarafta düzenlenebilecek tüm şablon dosyaları listelenir. Temalarda sayfa iskeleti HTML ile kurulurken, veri tabanında saklanan yazı ve ayarların sayfaya çekilmesi için PHP programlama dili kullanılır; bu nedenle kod değişikliği yapacak kişinin temel kod okuryazarlığına sahip olması gerekir.",
+      "bulletPoints": [
+        "Tema kod düzenleyicisi yolu: Yönetim Paneli -> Görünüm -> Tema Dosya Düzenleyici (sağda şablon dosyaları listelenir).",
+        "Sayfalarla veri tabanı arasındaki dinamik veri iletişimini PHP dili sağlar; görünüm katmanında HTML ve CSS yer alır.",
+        "Düzenleyici üstündeki 'Düzenlenecek temayı seçin' açılır menüsü, sitedeki aktif temayı değiştirmeden başka bir temanın kodunu açmaya yarar.",
+        "Kod okuryazarlığı olmadan yapılan rastgele eklemeler sitede kritik hatalara ve yönetim panelinin kilitlenmesine neden olabilir."
+      ],
+      "examTip": "Sınavda sorulan iki önemli bilgi: 1) Tema kod arayüzü yolu 'Görünüm\\Tema dosya düzenleyici'dir. 2) Tema sayfalarıyla veri tabanı arasındaki iletişimi 'PHP' dili sağlar.",
+      "commonMistake": "Tema dosya düzenleyicisinin açılır menüsünden başka bir tema seçince sitedeki aktif temanın da değiştiğini sanmak veya noktalı virgül/parantez hatası yapıp siteyi kilitlemek.",
+      "textDiagram": "TEMA KOD ARAYÜZÜ VE MİMARİ İLİŞKİ\n  [Veri Tabanı (MySQL)] <---(PHP İletişimi)---> [Tema Şablonları (HTML/PHP)]\n                                                        |\n                                          [CSS Stilleri (style.css)]\n                                                        |\n                                             [Ziyaretçi Tarayıcısı]"
+    },
+    {
+      "heading": "Temel Tema Şablon Dosyaları ve Görevleri",
+      "coreIdea": "Bir WordPress teması farklı sayfa bölümlerini yöneten modüler şablon dosyalarından oluşur; bu yüzden yapılacak değişikliğe göre doğru dosyayı seçmek şarttır. Sitenin en üst kısmındaki logo, başlık ve menü yapısında değişiklik yapmak için header.php dosyası düzenlenir. Yorum alanının görünüm ve yapısını değiştirmek için comments.php, sitenin renk ve yazı tipi gibi tüm görsel stillerini güncellemek için stylesheet.css (style.css), yeni işlevler eklemek için ise functions.php dosyası kullanılır.",
+      "bulletPoints": [
+        "header.php: Web sitesinin üst bölümünü (başlık, meta etiketleri, üst gezinme alanı) kontrol eden şablon dosyasıdır.",
+        "comments.php: Yazı ve sayfaların altındaki ziyaretçi yorumları bölümünü biçimlendiren dosyadır.",
+        "style.css (stylesheet.css): Temanın tüm renk, kenar boşluğu, font ve yerleşim stillerini barındıran CSS dosyasıdır.",
+        "functions.php: Temaya özel PHP fonksiyonları, kancalar ve ek yönetim paneli özellikleri eklemek için kullanılır."
+      ],
+      "examTip": "Dosya-görev eşleştirmesini ezbere bil: üst bölüm -> header.php, yorumlar -> comments.php, stiller -> stylesheet.css (style.css), özel fonksiyonlar -> functions.php!",
+      "commonMistake": "Görsel CSS stillerini değiştirmek için functions.php dosyasını açmak ya da üst menü kodlarını comments.php içinde aramak.",
+      "textDiagram": "TEMEL WORDPRESS TEMA DOSYALARI REHBERİ\n+--------------------+---------------------------------------------------+\n| Dosya Adı          | Sorumlu Olduğu Alan                               |\n+--------------------+---------------------------------------------------+\n| header.php         | Üst bölüm (başlık, <head>, üst menü alanı)        |\n| comments.php       | Ziyaretçi yorumları ve yorum formu şablonu        |\n| stylesheet.css     | Tüm görsel stiller (renk, yazı tipi, yerleşim)    |\n| functions.php      | Temaya özel PHP fonksiyonları ve davranışlar      |\n+--------------------+---------------------------------------------------+"
+    },
+    {
+      "heading": "Alt Tema (Child Theme) ve Fonksiyon Ekleme Uygulaması",
+      "coreIdea": "Ana tema üzerinde yapılan kod değişiklikleri, temaya yeni bir güncelleme geldiğinde üzerine yazılarak tamamen kaybolabilir. Bu durumu önlemek ve ana temayı bozmadan özelleştirme yapmak için Tema Dosya Düzenleyici üzerinden alt tema (child theme) aktif edilerek değişiklikler alt temanın functions.php dosyasına yazılır. Örneğin yönetim panelinin alt kısmında özel bir bilgilendirme mesajı göstermek için functions.php içine bir PHP fonksiyonu yazılıp 'Dosyayı Güncelle' düğmesine basılarak kaydedilir.",
+      "bulletPoints": [
+        "Alt tema kullanmak, ana tema güncellendiğinde yazdığınız özel PHP ve CSS kodlarının silinmesini engeller.",
+        "Tema düzenleyicide doğru alt tema seçildikten sonra sağ listeden functions.php dosyası açılarak kod eklenir.",
+        "Özel işlevler genellikle WordPress aksiyon veya filtre kancaları (ör. add_action veya add_filter) aracılığıyla panele/siteye bağlanır.",
+        "Kod yazımı tamamlandıktan sonra düzenleyicinin altındaki 'Dosyayı Güncelle' butonuna tıklanmadan değişiklik aktifleşmez."
+      ],
+      "examTip": "Uygulama sınavında alt tema seçilip functions.php içine özel fonksiyon eklendikten sonra 'Dosyayı güncelle' düğmesine tıklanması gerektiğini adım adım hatırla.",
+      "commonMistake": "Alt tema yerine doğrudan ana temanın functions.php dosyasını düzenleyip güncelleme sonrası kodları kaybetmek veya kodda sözdizimi hatası yapıp siteyi beyaz ekrana düşürmek.",
+      "codeExample": "<?php\n// Alt temanın functions.php dosyasına özel yönetici alt bilgisi ekleme örneği\nfunction okul_ozel_footer_mesaji() {\n    echo 'Bilişim Teknolojileri Alanı - Web Tabanlı İçerik Yönetimi';\n}\nadd_filter('admin_footer_text', 'okul_ozel_footer_mesaji');\n// Düzenleme sonrası: 'Dosyayı güncelle' butonuna tıklanır."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "WordPress yönetim panelinde yeni ve hazır bir web sitesi teması arayıp kurmak için izlenmesi gereken doğru menü yolu hangisidir?",
+      "options": [
+        "Görünüm > Eklentiler > Yeni Ekle",
+        "Görünüm > Temalar > Yeni Ekle",
+        "Araçlar > Temalar > Yeni Ekle",
+        "Ayarlar > Görünüm > Tema Yükle"
+      ],
+      "correctIndex": 1,
+      "explanation": "WordPress'te hazır tema arama ve yükleme işlemleri Görünüm > Temalar > Yeni Ekle menü yolu üzerinden yapılır."
+    },
+    {
+      "question": "Mevcut bir WordPress sitesinde temalar arasında geçiş yaparken geri alınamayacak düzenleme kayıplarını önlemek için ilk yapılması gereken işlem nedir?",
+      "options": [
+        "Tüm yazıları çöp kutusuna taşımak",
+        "Web sitesinin tam yedeğini almak",
+        "Tüm kullanıcıları abone rolüne düşürmek",
+        "phpMyAdmin üzerinden veri tabanını silmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tema değişikliği öncesinde tema dosyaları, eklentiler ve veri tabanının yedeğini almak, olası tasarım bozulmalarında veya çökmelerde siteyi geri döndürmeyi sağlar."
+    },
+    {
+      "question": "Tema dosyaları ile veri tabanı arasındaki iletişimi sağlayan ve tema şablonlarında dinamik veri çekmek için kullanılan programlama dili hangisidir?",
+      "options": [
+        "CSS",
+        "PHP",
+        "HTML",
+        "XML"
+      ],
+      "correctIndex": 1,
+      "explanation": "WordPress temalarında HTML iskeletini veri tabanından gelen içeriklerle buluşturan sunucu taraflı programlama dili PHP'dir."
+    },
+    {
+      "question": "Bir WordPress temasının üst bölümünde (başlık, logo alanı vb.) kod değişikliği yapmak ve sitenin genel görsel stillerini düzenlemek için sırasıyla hangi dosyalar seçilmelidir?",
+      "options": [
+        "comments.php ve functions.php",
+        "header.php ve stylesheet.css",
+        "functions.php ve comments.php",
+        "footer.php ve wp-config.php"
+      ],
+      "correctIndex": 1,
+      "explanation": "Temanın üst bölümü için header.php, görsel stilleri için stylesheet.css (style.css) dosyaları kullanılır; comments.php ise yorumlar bölümü içindir."
+    },
+    {
+      "question": "Site ön yüzündeyken canlı düzenleyici aracılığıyla etkin temayı değiştirmek isteyen bir yönetici hangi yolu izlemelidir?",
+      "options": [
+        "Siteyi görüntüle > Özelleştir > Etkin Tema Değiştir",
+        "Siteyi görüntüle > Araçlar > Tema Sıfırla",
+        "Ayarlar > Genel > Tema Değiştir",
+        "Kullanıcılar > Profil > Tema Seç"
+      ],
+      "correctIndex": 0,
+      "explanation": "Canlı düzenleyici üzerinden tema değiştirmek için Siteyi görüntüle > Özelleştir > Etkin Tema Değiştir yolu izlenir."
+    }
+  ]
+}

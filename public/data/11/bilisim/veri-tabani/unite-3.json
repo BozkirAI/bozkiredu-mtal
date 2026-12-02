@@ -1,0 +1,123 @@
+{
+  "id": "11-bilisim-vt-u3",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Veri Tabanı",
+  "unitNumber": 3,
+  "title": "SQL Sorgulama, Filtreleme ve Gruplama",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "SELECT Temelleri, Takma Adlar (AS) ve Sıralama (ORDER BY)",
+      "coreIdea": "Veri tabanından bilgi çekmek için SELECT komutu kullanılır. İhtiyaç duyulan sütunları tek tek yazmak (SELECT ad, fiyat) hem ağ trafiğini azaltır hem de okunabilirliği artırır; yıldız (*) işareti ise tüm sütunları getirir. Tekrar eden değerleri tekilleştirmek için DISTINCT, sütun başlıklarını okunaklı göstermek için AS takma adı kullanılır. Sonuçları artan (ASC) veya azalan (DESC) düzende sıralamak için ORDER BY, yalnızca ilk N kaydı almak için ise LIMIT (veya SQL Server'da TOP) tercih edilir.",
+      "examTip": "Yazılılarda 'En pahalı 3 ürünü listeleyen sorguyu yazınız' sorusu çok sık gelir. ORDER BY fiyat DESC LIMIT 3 kalıbını doğru sırada kurmayı unutma; ORDER BY her zaman SELECT ve WHERE'den sonra, LIMIT'ten önce gelir.",
+      "codeExample": "-- Benzersiz kategorileri listeleme\nSELECT DISTINCT kategori FROM urunler;\n\n-- KDV dahil fiyatı hesaplayıp en pahalı 5 ürünü sıralama\nSELECT urun_adi AS \"Ürün Adı\", fiyat * 1.20 AS kdvli_fiyat\nFROM urunler\nORDER BY fiyat DESC, urun_adi ASC\nLIMIT 5;",
+      "commonMistakes": [
+        "Birden fazla sütuna göre sıralama yaparken her sütunun yönünü (ASC/DESC) ayrı ayrı belirtmemek; yalnızca sonuncusuna DESC yazmanın hepsini ters çevireceğini sanmak.",
+        "Metin sütunlarında AS takma adını boşluklu yazarken tırnak işaretini unutmak.",
+        "Sıralama yapmadan LIMIT kullanıp 'en yüksek' veya 'en yeni' kaydı getirdiğini düşünmek."
+      ]
+    },
+    {
+      "heading": "WHERE ile Koşullu Filtreleme ve Özel Operatörler",
+      "coreIdea": "Tablodaki binlerce satırdan yalnızca kriterimize uyanları süzmek için WHERE yan tümcesi kullanılır. Karşılaştırma operatörlerinin (=, <>, >, <, >=, <=) yanında mantıksal bağlaçlar olan AND, OR ve NOT ile bileşik koşullar yazılır. Belirli bir aralık kontrolü için BETWEEN ... AND ... (sınırlar dahildir), birden çok olası değer için IN (...), metin içi kalıp arama için LIKE ('%' sıfır veya daha fazla karakter, '_' tek karakter) ve boş alan kontrolü için IS NULL / IS NOT NULL operatörleri kullanılır.",
+      "examTip": "Sınavda 'Fiyatı null olan kayıtları bulmak için WHERE fiyat = NULL yazılır mı?' şeklinde tuzak sorular sorulur. NULL bilinmeyen değer olduğu için = NULL değil, mutlaka IS NULL veya IS NOT NULL yazılmalıdır.",
+      "codeExample": "-- AND ve OR önceliğine dikkat: parantez kullanımı şarttır\nSELECT ad_soyad, sinif, ortalama\nFROM ogrenciler\nWHERE (sinif = 11 OR sinif = 12) AND ortalama BETWEEN 70 AND 100;\n\n-- Adı 'A' ile başlayan, telefon bilgisi girilmiş öğrenciler\nSELECT ad_soyad, telefon\nFROM ogrenciler\nWHERE ad_soyad LIKE 'A%' AND telefon IS NOT NULL;\n\n-- Belirli şehirlerdeki müşteriler\nSELECT * FROM musteriler WHERE sehir IN ('Ankara', 'İzmir', 'Bursa');",
+      "commonMistakes": [
+        "AND ve OR aynı sorguda geçtiğinde parantez koymamak (SQL'de AND, OR'dan önce çalışır).",
+        "Boş kayıtları ararken IS NULL yerine = NULL veya = '' yazmak.",
+        "LIKE kalıbında tek karakter yerine '%' kullanıp beklenenden fazla satır döndürmek."
+      ]
+    },
+    {
+      "heading": "Kümeleme Fonksiyonları (COUNT, SUM, AVG, MIN, MAX)",
+      "coreIdea": "Tek tek satırları listelemek yerine satırlar üzerinden özet istatistik çıkarmak için kümeleme (aggregate) fonksiyonları kullanılır. COUNT(*) tablodaki toplam satır sayısını verirken COUNT(sutun) o sütundaki NULL olmayan değerleri sayar. SUM sayısal değerleri toplar, AVG ortalamasını alır, MIN en küçük değeri ve MAX en büyük değeri bulur. Kümeleme fonksiyonları tek başına kullanıldığında genellikle tüm tabloyu ya da WHERE ile filtrelenmiş satırları tek bir özet satıra indirger.",
+      "examTip": "COUNT(*) ile COUNT(sutun_adi) arasındaki fark yazılıda sık sorulur: COUNT(*) NULL içeren satırları da sayar; COUNT(sutun_adi) ise o sütunu NULL olan satırları saymaz.",
+      "codeExample": "-- Bilişim bölümündeki öğrencilerin istatistikleri\nSELECT\n  COUNT(*) AS toplam_ogrenci,\n  COUNT(staj_yeri) AS staji_belli_olan,\n  ROUND(AVG(not_ort), 2) AS sinif_ortalamasi,\n  MAX(not_ort) AS en_yuksek_not,\n  MIN(not_ort) AS en_dusuk_not\nFROM ogrenciler\nWHERE bolum = 'Bilişim';",
+      "commonMistakes": [
+        "WHERE koşulunun içinde kümeleme fonksiyonu kullanmaya çalışmak (örneğin WHERE AVG(fiyat) > 100 geçersizdir).",
+        "Metin tipindeki bir sütuna SUM veya AVG uygulamaya çalışmak.",
+        "GROUP BY kullanmadan normal bir sütun ile COUNT(*) gibi bir kümeleme fonksiyonunu aynı SELECT içinde yazmak."
+      ]
+    },
+    {
+      "heading": "GROUP BY ve HAVING ile Gruplama",
+      "coreIdea": "İstatistikleri tüm tablo yerine her kategori, şehir veya sınıf için ayrı ayrı hesaplamak istediğimizde GROUP BY kullanılır. Örneğin 'Her sınıfta kaç öğrenci var?' sorusu sinif sütununa göre gruplama gerektirir. Gruplama öncesinde tekil satırları elemek için WHERE kullanılırken, gruplar oluşturulduktan sonra grup sonucuna (örneğin 'öğrenci sayısı 20'den fazla olan sınıflar') şart koymak için HAVING kullanılır. SQL motorunun sorguyu okuma sırası SELECT sırasından farklıdır: önce FROM ve WHERE ile satırlar süzülür, sonra GROUP BY ile gruplanır, ardından HAVING ile gruplar filtrelenir ve en son SELECT ile ORDER BY çalışır.",
+      "examTip": "Sınavların favori ikilisi WHERE ve HAVING farkıdır: WHERE satır bazında gruplamadan önce filtreler ve kümeleme fonksiyonu alamaz; HAVING ise GROUP BY sonrası grup bazında filtreler ve COUNT/SUM/AVG kullanabilir.",
+      "textDiagram": "SQL SORGUSU ÇALIŞMA SIRASI (Mantıksal Akış)\n1. FROM      -> Hangi tablodan?\n2. WHERE     -> Hangi satırlar süzülecek? (Gruplama öncesi)\n3. GROUP BY  -> Hangi sütuna göre gruplanacak?\n4. HAVING    -> Hangi gruplar kalacak? (Kümeleme şartı)\n5. SELECT    -> Hangi sütunlar / hesaplamalar gösterilecek?\n6. ORDER BY  -> Nasıl sıralanacak?\n7. LIMIT     -> Kaç satır döndürülecek?",
+      "codeExample": "-- Ortalama notu 50 üstü olan dersleri seçip öğrenci sayısı >= 10 olanları listele\nSELECT ders_kodu, COUNT(*) AS ogrenci_sayisi, AVG(puan) AS ders_ort\nFROM notlar\nWHERE puan >= 50\nGROUP BY ders_kodu\nHAVING COUNT(*) >= 10\nORDER BY ders_ort DESC;",
+      "commonMistakes": [
+        "SELECT kısmında yer alan kümeleme dışındaki bir sütunu GROUP BY listesine yazmayı unutmak.",
+        "Grup koşulunu HAVING yerine WHERE içine yazmaya çalışmak.",
+        "GROUP BY olmadan HAVING kullanıp tüm tabloda mantıksız sonuç almak."
+      ]
+    },
+    {
+      "heading": "Tarih ve Metin Fonksiyonlarıyla Pratik Raporlama",
+      "coreIdea": "Atölye ve yazılı sorularında veriyi sadece ham haliyle çekmek yetmez; metinleri düzenlemek ve tarihlerden parça almak da gerekir. UPPER ve LOWER harfleri büyütüp küçültür, LENGTH karakter uzunluğunu verir, CONCAT metinleri birleştirir, SUBSTRING metnin belirli bir parçasını keser. Tarih işlemlerinde YEAR(), MONTH(), DAY() fonksiyonlarıyla yıl veya aya göre gruplamalar kolayca yapılır; örneğin '2026 yılındaki aylık satış toplamları' bu fonksiyonlarla tek sorguda hazırlanır.",
+      "examTip": "Bir sorguda büyük-küçük harf duyarlılığından kaçınmak veya baş/son boşlukları temizlemek gerektiğinde LOWER(TRIM(sutun)) kalıbını kullanmak pratik sınavlarda ekstra puan kazandırır.",
+      "codeExample": "-- 2026 yılı satışlarını aya göre gruplama ve müşteri adını biçimlendirme\nSELECT\n  MONTH(satis_tarihi) AS ay,\n  COUNT(*) AS satis_adedi,\n  SUM(tutar) AS aylik_ciro\nFROM satislar\nWHERE YEAR(satis_tarihi) = 2026\nGROUP BY MONTH(satis_tarihi)\nORDER BY ay ASC;",
+      "commonMistakes": [
+        "Tarih sütununu metin gibi düşünüp LIKE '%2026%' ile aramaya çalışmak yerine YEAR() veya tarih aralığı kullanmamak.",
+        "SUBSTRING başlangıç indeksinin SQL'de genellikle 1'den başladığını (0 değil) unutmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki SQL sorgularından hangisi 'fiyat' sütunu boş bırakılmış (tanımlanmamış) ürünleri doğru şekilde listeler?",
+      "options": [
+        "SELECT * FROM urunler WHERE fiyat = NULL;",
+        "SELECT * FROM urunler WHERE fiyat == '';",
+        "SELECT * FROM urunler WHERE fiyat IS NULL;",
+        "SELECT * FROM urunler WHERE fiyat NOT IN (0);"
+      ],
+      "correctIndex": 2,
+      "explanation": "SQL'de NULL bilinmeyen bir durumu ifade ettiği için eşitlik (=) operatörüyle karşılaştırılamaz; boş değerler yalnızca IS NULL ile kontrol edilir."
+    },
+    {
+      "question": "Bir mağaza veri tabanında her kategorideki ürün sayısını bulup yalnızca 5'ten fazla ürünü olan kategorileri listelemek isteyen bir öğrenci hangi sorguyu yazmalıdır?",
+      "options": [
+        "SELECT kategori, COUNT(*) FROM urunler WHERE COUNT(*) > 5 GROUP BY kategori;",
+        "SELECT kategori, COUNT(*) FROM urunler GROUP BY kategori HAVING COUNT(*) > 5;",
+        "SELECT kategori, SUM(*) FROM urunler GROUP BY kategori HAVING SUM(*) > 5;",
+        "SELECT kategori, COUNT(*) FROM urunler HAVING COUNT(*) > 5 ORDER BY kategori;"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kümeleme fonksiyonuyla oluşan grupları filtrelemek için GROUP BY'dan sonra HAVING kullanılmalıdır; WHERE satır düzeyinde çalışır ve COUNT(*) alamaz."
+    },
+    {
+      "question": "SELECT * FROM ogrenciler WHERE ad LIKE '_a%'; sorgusu aşağıdakilerden hangisini döndürür?",
+      "options": [
+        "Adı 'a' harfiyle başlayan tüm öğrencileri",
+        "Adının ikinci harfi 'a' olan tüm öğrencileri",
+        "Adı yalnızca iki harften oluşan ve 'a' ile biten öğrencileri",
+        "Adının son harfi 'a' olan tüm öğrencileri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alt çizgi (_) tam olarak tek bir karakteri, yüzde (%) ise sıfır veya daha fazla karakteri temsil eder. Bu nedenle '_a%' ikinci harfi 'a' olan metinleri eşleştirir."
+    },
+    {
+      "question": "SQL sorgusunun mantıksal çalışma sırası dikkate alındığında aşağıdakilerden hangisi en doğru sıralamadır?",
+      "options": [
+        "SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY",
+        "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY",
+        "FROM -> GROUP BY -> WHERE -> SELECT -> HAVING -> ORDER BY",
+        "WHERE -> FROM -> SELECT -> GROUP BY -> ORDER BY -> HAVING"
+      ],
+      "correctIndex": 1,
+      "explanation": "SQL motoru önce FROM ile tabloyu seçer, WHERE ile satırları eler, GROUP BY ile gruplar, HAVING ile grupları süzer, SELECT ile çıktıyı üretir ve ORDER BY ile sıralar."
+    },
+    {
+      "question": "Bir sınıfta 30 öğrenci vardır; bunlardan 22'sinin 'staj_puani' sütununda sayısal değer, 8'inin ise NULL vardır. SELECT COUNT(*), COUNT(staj_puani) FROM ogrenciler; sorgusunun sonucu nedir?",
+      "options": [
+        "30 ve 30",
+        "22 ve 22",
+        "30 ve 22",
+        "22 ve 8"
+      ],
+      "correctIndex": 2,
+      "explanation": "COUNT(*) tablodaki toplam satır sayısını (30) verirken, COUNT(sutun_adi) ilgili sütundaki NULL olmayan kayıtların sayısını (22) döndürür."
+    }
+  ]
+}

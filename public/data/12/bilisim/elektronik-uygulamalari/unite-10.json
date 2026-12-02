@@ -1,0 +1,213 @@
+{
+  "id": "12-bilisim-eu-u10",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 10,
+  "title": "Flip-Floplar",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Osilatör Kavramı ve OPAMP'lı Kare Dalga Osilatör Devresi",
+      "coreIdea": "Osilatör, doğru akım (DC) güç kaynağından aldığı enerjiyi haricî bir giriş sinyali olmadan belirli frekansta alternatif (AC) veya periyodik kare dalga sinyaline dönüştüren pozitif geri beslemeli devredir. Osilatörler salınımı oluşturan elemanlara göre RC, LC, kristal ve multivibratör olarak gruplandırılır; dijital devrelerde saat sinyali üretmek için genellikle kristal osilatör ve multivibratörler kullanılır. İşlemsel yükselteçli (OPAMP) kare dalga osilatörde ise çıkış gerilimi (Vç) bir R direnci üzerinden C kondansatörüne aktarılır; kondansatörün şarj ve deşarj gerilimi referans eşiğini (Vref) aştıkça OPAMP çıkışı düzenli kare dalga üretir.",
+      "bulletPoints": [
+        "Osilatörün temel iki yapı taşı yükselteç bloğu ve pozitif geri besleme ağıdır.",
+        "OPAMP kare dalga osilatörde frekansı R direnci (veya potansiyometre) ile C kondansatörü belirler; R arttıkça frekans düşer.",
+        "OPAMP'ın besleme uçlarına simetrik kaynak (+12 V pin 7, -12 V pin 4) bağlandığında çıkış sinyali pozitif ve negatif tepe arasında salınır."
+      ],
+      "examTip": "Yazılı sınavlarda 'Osilatör hangi enerjiyi hangisine dönüştürür ve hangi geri besleme türünü kullanır?' sorusuna 'DC'yi AC'ye çevirir ve pozitif geri besleme kullanır' cevabını net yaz.",
+      "commonMistake": "Osilatör devrelerinin negatif geri beslemeyle çalıştığını yazmak veya dışarıdan sürekli bir giriş sinyaline ihtiyaç duyduğunu sanmak.",
+      "textDiagram": "OSİLATÖR BLOK YAPISI VE OPAMP KARE DALGA OSİLATÖR:\n                         +---[ R ]---+\n  +-------------+        |           |\n  |  Yükselteç  |---+--->+--- Vç     +---> Vç (Kare Dalga)\n  +-------------+   |    |    (-)    |\n         ^          |    +--[OPAMP]--+\n         |          |         (+)-----\n  +-------------+   |          |     |\n  |Pozitif Geri |<--+         [C]   [R1, R2 Gerilim Bölücü -> Vref]\n  |  Besleme    |              |     |\n  +-------------+             GND   GND"
+    },
+    {
+      "heading": "Multivibratörler ve Kararsız (Astable) Multivibratör",
+      "coreIdea": "Multivibratörler, kendi iç zamanlama elemanlarıyla veya dışarıdan gelen bir tetikleme palsiyle çıkış durumunu değiştiren ve kare dalga üreteci, zamanlayıcı ya da hafıza birimi olarak kullanılan devrelerdir. Kararsız (astable), çift kararlı (bistable) ve tek kararlı (monostable) olmak üzere üç türü vardır. Kararsız multivibratör devreye DC besleme verildiği anda haricî tetiklemeye gerek duymadan R1-C1 ve R2-C2 elemanlarının şarj/deşarj sürelerine bağlı olarak VO1 ve VO2 çıkışlarından sürekli birbirinin tersi kare dalga sinyalleri üretir.",
+      "bulletPoints": [
+        "Kararsız multivibratörde iki çıkış (VO1 ve VO2) daima zıt konumdadır; biri lojik 1 (+V) iken diğeri lojik 0 (0 V) seviyesindedir.",
+        "Q1 ve Q2 transistörleri kondansatörlerin deşarj sürelerine bağlı olarak sırayla kesime ve iletime geçer.",
+        "Simetrik olmayan direnç-kondansatör değerleri seçilerek darbe genişliği ayarlanabilir; periyot T = 0,7 × (R1·C1 + R2·C2) formülüyle hesaplanır."
+      ],
+      "examTip": "Sınavda kararsız multivibratör için periyot hesabı T = 0,7 × (R1·C1 + R2·C2) ve frekans f = 1/T formülleri mutlaka sorulur; birimleri Ohm ve Farad cinsine çevirmeyi unutma.",
+      "commonMistake": "Kararsız multivibratörün çalışmaya başlaması için butona basmak gibi haricî bir tetikleme sinyali gerektiğini düşünmek.",
+      "codeExample": "# Transistörlü Kararsız Multivibratör Periyot Hesabı\nFormül: T = 0,7 × (R1 × C1 + R2 × C2)\nÖrnek : R1 = R2 = 10 kΩ (10.000 Ω), C1 = C2 = 10 µF (10×10^-6 F)\n  R1 × C1 = 10.000 × 10×10^-6 = 0,1 s\n  T = 0,7 × (0,1 + 0,1) = 0,14 s\n  f = 1 / 0,14 ≈ 7,14 Hz"
+    },
+    {
+      "heading": "Çift Kararlı (Bistable) ve Tek Kararlı (Monostable) Multivibratörler",
+      "coreIdea": "Çift kararlı (bistable) multivibratörlerde iki kararlı durum vardır; devreye dışarıdan bir tetikleme sinyali uygulanmadığı sürece çıkışlar mevcut konumunu korur. İki transistörden hangisinin beyzine tetikleme (örneğin S1 veya S2 butonuyla 0 V) uygulanırsa o transistör kesime, diğeri doyuma geçer ve yeni tetikleme gelene kadar çıkış sabit kalır. Tek kararlı (monostable) multivibratör ise normalde tek bir kararlı durumda bekler; tetiklendiğinde geçici diğer duruma geçer ve RC zamanlama süresi dolduğunda otomatik olarak ilk durumuna geri döner.",
+      "bulletPoints": [
+        "Çift kararlı multivibratör her tetiklemede durum değiştirir ve bellek (1 bit saklama) hücresi gibi davranır.",
+        "Tek kararlı multivibratörde başlangıçta Q1 kesimde ve Q2 iletimdedir; S1 butonuna basıldığında durum terslenir.",
+        "Tek kararlı yapıda C1 kondansatörü şarj süresini tamamladığında Q2 tekrar iletime geçer ve devre kararlı konumuna döner."
+      ],
+      "examTip": "Multivibratör çeşitlerini ayıran anahtar kelimeler: 'Sürekli kendiliğinden kare dalga' = Kararsız, 'Tetiklenince dönen zamanlayıcı' = Tek kararlı, 'Yeni tetiklemeye kadar durum koruyan' = Çift kararlı.",
+      "commonMistake": "Tek kararlı (monostable) ile çift kararlı (bistable) multivibratörlerin tetikleme sonrası davranışlarını birbirine karıştırmak.",
+      "textDiagram": "ÜÇ MULTİVİBRATÖR TÜRÜNÜN ÇIKIŞ DAVRANIŞI:\n\nKararsız (Astable)      :  _   _   _   _   (Tetiksiz sürekli kare dalga)\n                         _| |_| |_| |_| |_\n\nTek Kararlı (Monostable):  Tetik -> +-------+   (Süre T sonunda ilk hâle döner)\n                         ___________|       |____________\n\nÇift Kararlı (Bistable) :  Tetik1-> +---------------+ <-Tetik2\n                         ___________|               |____"
+    },
+    {
+      "heading": "Kristal Osilatörler ve Piezoelektrik Özelliği",
+      "coreIdea": "Frekans kaymasının kesinlikle istenmediği mikroişlemci saat devreleri ve hassas haberleşme sistemlerinde kuvartz (quartz) kristalinden yararlanılan kristal osilatörler kullanılır. Piezoelektrik özelliğe sahip kuvartz kristali, üzerine alternatif gerilim uygulandığında fiziksel boyut ve kesitine bağlı çok kararlı bir frekansta mekanik titreşim üretir; mekanik titreşim uygulandığında ise uçlarında gerilim oluşturur. Eş değer devresi seri R-L-C koluna paralel bağlı bir Cm gövde kapasitesinden oluştuğu için hem seri hem paralel rezonansta çalıştırılabilir.",
+      "bulletPoints": [
+        "Transistörlü kristal osilatörde kristal genellikle paralel rezonans modunda çalışır ve rezonans frekansında maksimum empedans göstererek geri beslemeyi beyze aktarır.",
+        "OPAMP'lı kristal osilatörde kristal geri besleme hattına seri bağlanarak seri rezonans modunda çalışır; çıkışa bağlanan zener diyotlar genliği sabitler.",
+        "RC ve LC osilatörlere kıyasla sıcaklık ve zamanla frekans kararlılığı çok daha yüksektir."
+      ],
+      "examTip": "Yazılılarda 'Frekans kaymasının istenmediği hassas yüksek frekans devrelerinde hangi osilatör tercih edilir?' sorusunun cevabı daima 'Kristal osilatör'dür.",
+      "commonMistake": "Kristal eş değer devresinin yalnızca saf bir direnç veya tek bir bobinden oluştuğunu sanmak (gerçekte seri RLC + paralel Cm yapısındadır).",
+      "textDiagram": "KRİSTAL SEMBOLÜ VE EŞ DEĞER DEVRESİ:\n\n   Sembol:                Eş Değer Devre:\n                            +---[ R ]---[ L ]---[ C ]---+\n   ---|[]|---         ------+                           +------\n                            +-----------[ Cm ]----------+"
+    },
+    {
+      "heading": "555 Zamanlayıcı Entegresinin İç Yapısı ve Çalışma Prensibi",
+      "coreIdea": "555 entegresi; zamanlayıcı, kare dalga osilatörü ve PWM (darbe genişlik modülasyonu) üreteci olarak mikrosaniyelerden saatlere kadar geniş bir aralıkta çalışan çok amaçlı bir entegredir. İç yapısında besleme gerilimini (V) üç eşit parçaya bölen 3 adet eşit değerlikli (5 kΩ) gerilim bölücü direnç, iki adet OPAMP karşılaştırıcı, bir adet R-S flip-flop ve bir deşarj transistörü yer alır. Bu direnç ağı sayesinde üst karşılaştırıcı referansı 2V/3, alt karşılaştırıcı referansı ise V/3 seviyesinde sabitlenir.",
+      "bulletPoints": [
+        "Eşik (Threshold - Pin 6) girişi 2V/3 seviyesinin üzerine çıktığında üst karşılaştırıcı R-S flip-flobu sıfırlar ve çıkış (Pin 3) lojik 0 olur.",
+        "Tetikleme (Trigger - Pin 2) girişi V/3 seviyesinin altına düştüğünde alt karşılaştırıcı R-S flip-flobu kurar ve çıkış (Pin 3) lojik 1 olur.",
+        "İçindeki deşarj transistörü (Pin 7), haricî zamanlama kondansatörünü kontrollü biçimde toprağa boşaltır."
+      ],
+      "examTip": "Sınavlarda 555 entegresinin iç yapısındaki elemanlar (3 eşit direnç, 2 karşılaştırıcı, 1 R-S flip-flop, 1 deşarj transistörü) ile referans gerilimleri (V/3 ve 2V/3) mutlaka sorulur.",
+      "commonMistake": "555 entegresinin referans eşiklerini V/2 olarak sanmak; üç eşit direnç nedeniyle eşikler V/3 ve 2V/3'tür.",
+      "textDiagram": "555 ENTEGRESİ İÇ MİMARİ ÖZETİ:\n  +V (Pin 8)\n   |\n  [R] ---> 2V/3 ---> (-) Karşılaştırıcı 1 (Threshold / Pin 6 +) ---> R |\n  [R] ---> V/3  ---> (+) Karşılaştırıcı 2 (Trigger / Pin 2 -)   ---> S |--> RS Flip-Flop --> Çıkış (Pin 3)\n  [R]                                                                 |--> Deşarj Tr. (Pin 7)\n   |\n  GND (Pin 1)"
+    },
+    {
+      "heading": "555 Entegresi ile Tek Kararlı ve Çift Kararlı Çalışma",
+      "coreIdea": "555 entegresi haricî bağlantı biçimine göre hem tek kararlı (monostable) hem de çift kararlı (bistable) multivibratör olarak çalıştırılabilir. Tek kararlı modda Pin 2'deki tetikleme butonuna basılıp bırakıldığında Pin 3 çıkışı lojik 1'e çıkar ve C1 kondansatörü R1 üzerinden şarj olmaya başlar; kondansatör gerilimi 2V/3 değerine ulaştığında çıkış tekrar lojik 0'a düşer. Çift kararlı modda ise S1 (tetik) butonuna basılınca çıkış lojik 1 olur ve S2 (reset) butonuna basılana kadar bu konumunu korur.",
+      "bulletPoints": [
+        "555 tek kararlı devrede çıkışta lojik 1 kalma süresi T = 1,1 × R1 × C1 formülü ile hesaplanır.",
+        "Tek kararlı modda yeni bir tetikleme gelmediği sürece çıkış lojik 0'da beklemeye devam eder.",
+        "555 çift kararlı modda zamanlama kondansatörü gerekmez; tamamen iki buton (Set ve Reset) arasındaki kilitleme mantığıyla çalışır."
+      ],
+      "examTip": "555 tek kararlı devrenin periyot katsayısı olan '1,1' değerini (T = 1,1 · R1 · C1) kararsız devredeki '0,7' katsayısıyla karıştırma!",
+      "commonMistake": "555 tek kararlı devrede kondansatörün tam +V besleme gerilimine kadar şarj olduğunu sanmak (2V/3 eşiğinde çıkış sıfırlanır).",
+      "codeExample": "# 555 Tek Kararlı (Monostable) Süre Hesabı\nFormül: T = 1,1 × R1 × C1\nÖrnek : R1 = 100 kΩ (100.000 Ω), C1 = 10 µF (10×10^-6 F)\n  T = 1,1 × 100.000 × 10×10^-6 = 1,1 saniye\n(Butona basıldığında çıkış 1,1 sn boyunca lojik 1 kalır.)"
+    },
+    {
+      "heading": "555 Entegresi ile Kararsız (Astable) Multivibratör",
+      "coreIdea": "555 entegresi kararsız multivibratör olarak bağlandığında Pin 2 (tetik) ve Pin 6 (eşik) uçları zamanlama kondansatörü C1'e bağlanır. Devreye enerji verildiğinde kondansatör gerilimi V/3'ün altında olduğu için çıkış (Pin 3) lojik 1 olur; C1 kondansatörü R1 ve RV1 üzerinden 2V/3 seviyesine kadar şarj olur. 2V/3 eşiğine varıldığında çıkış lojik 0'a düşer ve C1, RV1 üzerinden deşarj olmaya başlar; gerilim V/3'e indiğinde döngü başa dönerek sürekli kare dalga üretilir.",
+      "bulletPoints": [
+        "555 kararsız devrenin ders kitabında verilen yaklaşık periyot bağıntısı T = 0,7 × (R1 + RV1) × C1 ve frekansı f = 1/T şeklindedir.",
+        "RV1 potansiyometresi ayarlanarak çıkış kare dalgasının frekansı ve periyodu değiştirilebilir.",
+        "Kondansatör gerilimi sürekli V/3 ile 2V/3 arasında testere dişi benzeri şarj-deşarj salınımı yapar."
+      ],
+      "examTip": "Simülasyon ve yazılı sınavlarında 555 kararsız devrenin kondansatör uçlarındaki salınımın alt sınırının V/3, üst sınırının 2V/3 olduğunu mutlaka belirt.",
+      "commonMistake": "555 kararsız devrede kondansatörün 0 V ile +V arasında şarj-deşarj olduğunu sanarak periyot yorumunu hatalı yapmak.",
+      "textDiagram": "555 KARARSIZ MULTİVİBRATÖR GERİLİM SALINIMI:\nVc (Pin 2 & 6)\n 2V/3 ---   /\\      /\\      /\\   (2V/3'e ulaşınca Çıkış=0, Deşarj başlar)\n  V/3 ---  /  \\    /  \\    /  \\\n          /    \\__/    \\__/    \\\n\nÇıkış (Pin 3)\n  +V  --- +--+    +--+    +--+\n   0  ---    +----+  +----+  +----"
+    },
+    {
+      "heading": "Flip-Flop Kavramı, Saat Sinyali (CLK) ve Kontrol Uçları",
+      "coreIdea": "Flip-floplar, mantıksal kapıların geri beslemeli bağlanmasıyla elde edilen ve tek seferde 1 bitlik bilgi saklayabilen çift kararlı temel hafıza elemanlarıdır. Giriş sinyalleri ve saat (Clock - CLK) darbesi gelmediği müddetçe son durumlarını korurlar. Her flip-flopta birbirinin tersi konumda çalışan Q ve Q' (Q değil) çıkışları yer alır; ayrıca birçok entegrede saat sinyalinden bağımsız anlık kurma (Preset / Set) ve silme (Clear / Reset) kontrol uçları da bulunur.",
+      "bulletPoints": [
+        "Saat sinyali (CLK), flip-flobun veri girişlerini okuyup çıkışa aktaracağı zamanı belirleyen kare dalga sinyalidir.",
+        "Flip-floplar temel olarak dört ana türde incelenir: RS, JK, D ve T flip-floplar.",
+        "Sayıcıların, kaydedicilerin ve statik bellek birimlerinin temel yapı taşını flip-floplar oluşturur."
+      ],
+      "examTip": "Yazılı sınavlarda 'Bir adet flip-flop kaç bitlik bilgi saklar?' ve 'Flip-floplarda bulunan iki temel çıkış ucu nedir?' sorularına '1 bit' ve 'Q ile Q değil (Q')' cevabını ver.",
+      "commonMistake": "Flip-flobun yalnızca saat sinyali süresince bilgiyi tutup saat sinyali kesilince veriyi hemen sıfırladığını sanmak.",
+      "textDiagram": "FLIP-FLOP GENEL SEMBOLÜ VE KONTROL UÇLARI:\n              +------+\n  Veri  ----->|  S   |-----> Q   (Asıl Çıkış)\n              |      |\n  Saat  ----->|> CLK |\n  (CLK)       |      |\n  Veri  ----->|  R   |-----> Q'  (Ters Çıkış)\n              +------+\n  (Bazı entegrelerde bağımsız Preset/Set ve Reset/Clear uçları bulunur)"
+    },
+    {
+      "heading": "RS Flip-Flop Yapısı ve Doğruluk Tablosu",
+      "coreIdea": "RS (Reset-Set) flip-flop, kurma (S) ve sıfırlama (R) girişleri ile Q ve Q' çıkışlarına sahip en temel bellek hücresidir; VEYA-DEĞİL (NOR) veya VE-DEĞİL (NAND) kapılarının çapraz geri beslemesiyle kurulabilir. NOR kapılı standart RS flip-flopta yalnızca S=1 yapıldığında çıkış Q=1 (Set), yalnızca R=1 yapıldığında Q=0 (Reset) olur. Her iki giriş 0 yapıldığında çıkış önceki konumunu korurken, R=1 ve S=1 aynı anda uygulanırsa her iki çıkış birbirinin tersi olma kuralını bozarak belirsiz (yasak) duruma düşer.",
+      "bulletPoints": [
+        "R=0, S=0 durumunda hafıza özelliği çalışır ve Q önceki değerini korur.",
+        "R=0, S=1 durumunda çıkış kurulur (Q = 1, Q' = 0).",
+        "R=1, S=0 durumunda çıkış sıfırlanır (Q = 0, Q' = 1).",
+        "R=1, S=1 durumu belirsiz (X) olduğundan tasarımda kaçınılması gereken yasak durumdur."
+      ],
+      "examTip": "Sınavda RS flip-flobun belirsiz (yasak) durumunun hangi girişlerde oluştuğu kesinlikle sorulur: Aktif yüksek NOR yapısında R=1 ve S=1 iken çıkış belirsizdir.",
+      "commonMistake": "RS flip-flopta R=0 ve S=0 verildiğinde çıkışın sıfırlandığını sanmak; 0-0 durumu sıfırlama değil 'mevcut durumu koruma' modudur.",
+      "textDiagram": "RS FLİP-FLOP (NOR YAPILI) DOĞRULUK TABLOSU:\n  R   S | Q    Q' | Açıklama\n -------+---------+-----------------------\n  0   0 | Q    Q' | Mevcut durum korunur\n  0   1 | 1    0  | Q = 1 (Kurma / Set)\n  1   0 | 0    1  | Q = 0 (Sıfırlama / Reset)\n  1   1 | X    X  | Belirsiz (Yasak) durum"
+    },
+    {
+      "heading": "JK Flip-Flop Yapısı ve 4027 Entegresi Uygulaması",
+      "coreIdea": "JK flip-flop, RS flip-flobun giriş kapıları ve saat sinyali (CLK) ile geliştirilmiş hâlidir; RS yapısındaki R=1, S=1 belirsizlik sorununu tamamen ortadan kaldırır. J girişi kurma (S), K girişi sıfırlama (R) işlevi görür. Saat darbesi geldiğinde J=0, K=0 ise çıkış değişmez; J=1, K=0 ise Q=1 olur; J=0, K=1 ise Q=0 olur; J=1, K=1 uygulandığında ise çıkış bir önceki durumunun tam tersine (toggle) geçer.",
+      "bulletPoints": [
+        "4027 entegresi içinde iki adet JK flip-flop barındıran yaygın bir CMOS tümleşik devredir.",
+        "J=1, K=1 durumunda her saat palsinde çıkışın terslenmesi özelliği sayıcı devrelerinin temelini oluşturur.",
+        "4027 uygulamasında Set ve Reset kontrol uçları önceliklidir; her ikisi 0 iken J, K ve CLK aktif olarak çıkışı belirler."
+      ],
+      "examTip": "Okul yazılılarında JK flip-flobu RS flip-floptan ayıran en büyük fark sorulduğunda 'J=1 ve K=1 durumunda belirsizlik oluşmaz, çıkış mevcut durumun tersini alır' diye açıkla.",
+      "commonMistake": "J=0, K=1 durumunda çıkışın 1 olduğunu sanmak; K girişi Reset (sıfırlama) işlevli olduğundan J=0, K=1 iken Q = 0 olur.",
+      "textDiagram": "JK FLİP-FLOP DOĞRULUK TABLOSU:\n  CLK  | J   K | Q+   Q'+ | Açıklama\n ------+-------+----------+-------------------------\n  Pals | 0   0 | Q    Q'  | Mevcut durum korunur\n  Pals | 0   1 | 0    1   | Sıfırlama (Q = 0)\n  Pals | 1   0 | 1    0   | Kurma (Q = 1)\n  Pals | 1   1 | Q'   Q   | Mevcut durumun tersi (Toggle)"
+    },
+    {
+      "heading": "D (Data) Flip-Flop Yapısı ve Veri Aktarımı",
+      "coreIdea": "D (Data - Veri) flip-flop, tek bir veri girişine (D) sahip olan ve saat sinyali (CLK) geldiğinde girişindeki lojik bilgiyi değiştirmeden doğrudan Q çıkışına aktaran bellek elemanıdır. Donanımsal olarak bir JK flip-flobun J girişine doğrudan D sinyali, K girişine ise bir DEĞİL kapısı üzerinden D' sinyali bağlanarak da elde edilebilir. Giriş verisini saat darbesiyle senkron biçimde çıkışta tuttuğu için kaydedicilerin (register) ve veri tamponlarının temel elemanıdır.",
+      "bulletPoints": [
+        "Saat darbesi geldiğinde D=0 ise Q=0 (Q'=1), D=1 ise Q=1 (Q'=0) olur.",
+        "J ve K birbirinin tersi olduğu için belirsiz durum veya istenmeyen tersleme oluşmaz.",
+        "Saat sinyali gelene kadar D girişindeki değişimler Q çıkışını etkilemez."
+      ],
+      "examTip": "Sınavda 'Kaydedici (register) devrelerinde en çok hangi flip-flop türü kullanılır?' sorusunun yanıtı 'D (Data) flip-flop'tur.",
+      "commonMistake": "D flip-flobun saat sinyali (CLK) gelmeden de D girişi değiştiği anda çıkışını değiştirdiğini düşünmek.",
+      "textDiagram": "D FLİP-FLOP (JK'DAN ELDE EDİLİŞİ) VE DOĞRULUK TABLOSU:\n              +-------+\n  D ---+----->| J   Q |---> Q          CLK  | D | Q+  Q'+ | Açıklama\n       |      |  CLK  |               ------+---+---------+---------\n      [NOT]-->| K   Q'|---> Q'         Pals | 0 | 0    1  | Q = D (0)\n              +-------+                Pals | 1 | 1    0  | Q = D (1)"
+    },
+    {
+      "heading": "T (Toggle) Flip-Flop Yapısı ve JK'dan T Elde Etme",
+      "coreIdea": "T (Toggle - Durum Değiştirici) flip-flop, tek veri girişli olup saat darbesiyle birlikte çıkışın sabit kalmasını ya da terslenmesini kontrol eden flip-floptur. Bir JK flip-flobun J ve K girişlerinin birbirine kısa devre edilip tek T ucu hâline getirilmesiyle kolayca elde edilir. Girişi T=0 iken saat darbesi gelse bile çıkış durumunu korur; T=1 iken her saat darbesinde çıkış önceki durumunun tersini (0 ise 1, 1 ise 0) alır.",
+      "bulletPoints": [
+        "T=1 konumunda tutulan bir T flip-flop, uygulanan saat sinyalinin frekansını tam ikiye böler (frekans bölücü).",
+        "4027 gibi JK flip-flop entegrelerinde J ve K pinleri birleştirilerek T flip-flop uygulaması yapılır.",
+        "Asenkron ve senkron sayıcı devrelerinde bitlerin sırayla terslenmesi için yaygın olarak kullanılır."
+      ],
+      "examTip": "Yazılılarda klasik soru: 'T=1 ve önceki çıkış Q=1 iken ilk saat sinyali uygulandığında yeni çıkış ne olur?' Cevap: Mevcut durumun tersi alınacağından Q = 0 olur.",
+      "commonMistake": "T=1 verildiğinde çıkışın her zaman 1'e sabitlendiğini sanmak; T=1 değeri çıkışı 1 yapmaz, mevcut çıkışın tersini alır.",
+      "textDiagram": "T FLİP-FLOP (JK'DAN ELDE EDİLİŞİ) VE DOĞRULUK TABLOSU:\n            +-------+\n  T ---+--->| J   Q |---> Q          CLK  | T | Q+  Q'+ | Açıklama\n       |    |  CLK  |               ------+---+---------+------------------\n       +--->| K   Q'|---> Q'         Pals | 0 | Q    Q' | Durum değişmez\n            +-------+                Pals | 1 | Q'   Q  | Durumun tersi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi yalnızca tek kararlı bir duruma sahip olup, girişine tetikleme sinyali uygulandığında durum değiştiren ve ayarlanan RC süresi sonunda ilk durumuna geri dönen devredir?",
+      "options": [
+        "Kararsız (Astable) multivibratör",
+        "Çift kararlı (Bistable) multivibratör",
+        "Tek kararlı (Monostable) multivibratör",
+        "Kristal osilatör"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tek kararlı (monostable) multivibratör tetiklendiğinde geçici duruma geçer ve zamanlama elemanlarının belirlediği süre bitince otomatik olarak ilk konumuna döner."
+    },
+    {
+      "question": "555 zamanlayıcı entegresinin içindeki üç eşit değerlikli gerilim bölücü direnç, üst ve alt karşılaştırıcılar için hangi referans gerilim seviyelerini oluşturur?",
+      "options": [
+        "V/4 ve 3V/4",
+        "V/3 ve 2V/3",
+        "V/2 ve V",
+        "V/5 ve 4V/5"
+      ],
+      "correctIndex": 1,
+      "explanation": "555 entegresindeki üç eşit direnç besleme gerilimini üç eşit parçaya böler; eşik (threshold) karşılaştırıcısı 2V/3, tetikleme (trigger) karşılaştırıcısı V/3 referansıyla çalışır."
+    },
+    {
+      "question": "NOR kapılarıyla kurulmuş standart bir RS flip-flopta R = 0 ve S = 1 girişleri uygulandığında çıkış durumu nasıl olur?",
+      "options": [
+        "Belirsiz durum oluşur",
+        "Mevcut durumunu korur",
+        "Q = 0, Q' = 1 olur",
+        "Q = 1, Q' = 0 olur"
+      ],
+      "correctIndex": 3,
+      "explanation": "S (Set - Kurma) girişi lojik 1 ve R (Reset) girişi lojik 0 yapıldığında flip-flop kurulur; yani Q = 1 ve Q' = 0 olur."
+    },
+    {
+      "question": "JK flip-flobun saat sinyali (CLK) uygulandığı anda çıkıştaki mevcut durumun tam tersini (toggle) alması için J ve K girişleri hangi değerlerde olmalıdır?",
+      "options": [
+        "J = 0, K = 0",
+        "J = 0, K = 1",
+        "J = 1, K = 0",
+        "J = 1, K = 1"
+      ],
+      "correctIndex": 3,
+      "explanation": "JK flip-flopta J = 1 ve K = 1 olduğunda RS flip-floptaki belirsizlik ortadan kalkar ve çıkış bir önceki değerinin tersine geçer."
+    },
+    {
+      "question": "Girişi T = 1 ve mevcut çıkışı Q = 1 olan bir T flip-floba bir adet saat sinyali (CLK) uygulandığında Q çıkışı aşağıdakilerden hangisi olur?",
+      "options": [
+        "0",
+        "1",
+        "Belirsiz",
+        "Yüksek empedans"
+      ],
+      "correctIndex": 0,
+      "explanation": "T flip-flopta T = 1 iken her saat darbesinde çıkış mevcut durumun tersini alır; önceki durum Q = 1 olduğundan yeni çıkış Q = 0 olur."
+    }
+  ]
+}

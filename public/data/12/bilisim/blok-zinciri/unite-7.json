@@ -1,0 +1,159 @@
+{
+  "id": "12-bilisim-bz-u7",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 7,
+  "title": "Akıllı Kontratlar",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Akıllı Kontrat Kavramı ve Temel Özellikleri",
+      "coreIdea": "Geleneksel bilgisayar programları yalnızca tanımlanan algoritmik görevleri yerine getirirken akıllı kontratlar (akıllı sözleşmeler), iş süreçlerinin güvenli ve tarafsız biçimde işlemesi için kuralları, kullanıcı rollerini, erişim sınırlarını ve işlem koşullarını kod içinde birleştirir. Koşullar sağlandığında kendiliğinden tetiklenen bu yapılar, avukat ya da komisyoncu gibi aracılara duyulan ihtiyacı ortadan kaldırır. Tüm işlemler kriptografik olarak mühürlenip değiştirilemez dijital deftere kaydedildiği için taraflar arası güven artar ve manuel hatalar en aza iner.",
+      "bulletPoints": [
+        "Otonom çalışma: Belirlenen kurallar sağlandığında insan müdahalesi olmadan işlemi kendi yürütür.",
+        "Yüksek güvenlik: Kayıtlar kriptografik imzalarla mühürlenir ve değiştirilemez dağıtık defterde tutulur.",
+        "Hız ve düşük maliyet: Aracı kurumlar devreden çıktığı için onay süreleri kısalır ve işlem giderleri düşer.",
+        "Doğruluk ve yedeklilik: İnsan kaynaklı önyargıları önler; tüm taraflar işlem kayıtlarının kopyasına sahip olur."
+      ],
+      "examTip": "Yazılı sınavlarda 'Akıllı sözleşmelerin geleneksel yazılımlardan farkı ve sağladığı avantajlar nelerdir?' sorusuna otonomluk, aracısız işlem, değiştirilemezlik, hız ve yedeklilik başlıklarını örnekleyerek yanıt ver.",
+      "commonMistake": "Akıllı kontratları yalnızca PDF veya Word belgesi hâlindeki hukuki metinlerin dijital taranmış kopyası sanmak yanlıştır.",
+      "textDiagram": "+-------------------------+        Koşul Sağlandığında        +-------------------------+\n|  GELENEKSEL SÖZLEŞME    |   (Aracı / Manuel Kontrol Var)    |    AKILLI KONTRAT       |\n|  - Avukat / Noter       | --------------------------------> |  - Otonom Kod           |\n|  - Yavaş onay süreci    |   Aracısız, Kriptografik,         |  - Değiştirilemez Kayıt |\n|  - Yüksek işlem ücreti  |   Tüm Düğümlerde Yedekli          |  - Hızlı ve Düşük Ücret |\n+-------------------------+                                   +-------------------------+"
+    },
+    {
+      "heading": "Solidity Programlama Dili ve Temel Sözleşme Yapısı",
+      "coreIdea": "Solidity, C++, Python ve JavaScript dillerinin söz dizimi alışkanlıklarından esinlenerek geliştirilmiş, genel amaçlı programlanabilir blok zincir sanal makinesi (EVM) üzerinde çalışmak üzere tasarlanmış bir akıllı sözleşme dilidir. Her Solidity kaynak dosyasının en üstünde kodun hangi açık kaynak lisansıyla paylaşıldığını gösteren `SPDX-License-Identifier` açıklaması ve uyumsuz derleyicilerle derlenmesini önleyen `pragma solidity` sürüm bildirimi bulunur. Ardından `contract` anahtar sözcüğüyle amacını yansıtan bir sözleşme tanımlanır; dışarıdan herkesin çağırabileceği işlevlere ise `public` erişim belirleyicisi eklenir.",
+      "bulletPoints": [
+        "`// SPDX-License-Identifier: GPL-3.0` satırı, kaynak kodun telif ve lisans türünü derleyiciye bildirir.",
+        "`pragma solidity ^0.8.1;` ifadesi, sözleşmenin hangi derleyici sürümleriyle uyumlu olduğunu sınırlar.",
+        "`contract SozlesmeAdi { ... }` bloğu, durum değişkenlerini ve fonksiyonları bir arada tutar.",
+        "`public` anahtar kelimesi, ilgili fonksiyonun hem dış kullanıcılar hem de diğer sözleşmeler tarafından çağrılabilmesini sağlar."
+      ],
+      "examTip": "Uygulamalı ve yazılı sınavlarda boş bir Solidity şablonu yazman istendiğinde en üstteki SPDX lisans yorumunu, `pragma solidity` sürümünü ve `contract Ad { }` yapısını sırasıyla eksiksiz yaz.",
+      "commonMistake": "`contract [isim] { }` şeklinde köşeli parantez yazmak veya `pragma` satırının sonuna noktalı virgül koymayı unutmak derleme hatasına yol açar.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract MerhabaBlokZincir {\n    string public mesaj = \"Akilli Sozlesme Hazir\";\n\n    function mesajiGuncelle(string memory yeniMesaj) public {\n        mesaj = yeniMesaj;\n    }\n}"
+    },
+    {
+      "heading": "Blok Zincir Test Mimarisi ve Performans Ölçümü",
+      "coreIdea": "Geliştirilen bir akıllı sözleşme ve blok zincir ağı gerçek ortama alınmadan önce mutlaka test mimarisi kurularak doğrulanmalıdır. Test sürecinde ağın işlem gecikmesi, birim zamanda üretebildiği iş miktarı, donanım kaynak tüketimi ve başarısız ya da gecikmiş işlem oranları ölçülür. Bu ölçüm için ağ ile iletişim kurabilen en az bir test düğümü kurulur ve test senaryolarını içeren bir yapılandırma (konfigürasyon) dosyası çalıştırılır. Yapılandırma dosyasında projenin kendi akıllı sözleşmesi veya varsayılan bir örnek sözleşme tanımlanarak sistem davranışı gözlemlenir.",
+      "bulletPoints": [
+        "Gecikme (latency), birim zamandaki işlem kapasitesi ve kaynak kullanımı temel performans ölçütleridir.",
+        "Test ortamında ağa bağlı en az bir adet test düğümü (test node) bulunması zorunludur.",
+        "Test düğümü, senaryo kapsamını ve yüklenecek sözleşmeyi belirleyen konfigürasyon dosyasını yürütür.",
+        "Başarısız veya zaman aşımına uğramış işlemler tespit edilerek canlı ağ (mainnet) öncesi hatalar giderilir."
+      ],
+      "examTip": "Yazılı sınavda 'Blok zincir test mimarisinde hangi metrikler ölçülür ve test düğümü ne işe yarar?' sorusu geldiğinde gecikme, iş hacmi, kaynak kullanımı, başarısız işlem sayısı ve konfigürasyon dosyasını mutlaka belirt.",
+      "commonMistake": "Test aşamasını yalnızca kodun derlenip derlenmediğine bakmaktan ibaret sanıp ağ gecikmesi ve kaynak ölçümünü göz ardı etmek.",
+      "textDiagram": "[Konfigürasyon Dosyası] ---> [Test Düğümü (Test Node)] ---> [Blok Zincir Test Ağı]\n  (Senaryo + Sözleşme)        (İşlemleri Yürütür)             |\n                                                              v\n                        Ölçülenler: Gecikme | İş Hacmi | Kaynak | Hata Oranı"
+    },
+    {
+      "heading": "Truffle ve Mocha ile Otomatik Sözleşme Testi",
+      "coreIdea": "Akıllı sözleşmeleri manuel tıklamalarla denemek büyük projelerde zaman alıcı olduğu için geliştiriciler otomatik test çerçevelerinden yararlanır. Truffle, genel amaçlı programlanabilir blok zincir uygulamaları geliştirmek ve otomatik testler koşmak için kullanılan kapsamlı bir geliştirme çatısıdır; sözleşmeler derlendikten sonra `truffle test` komutuyla test dosyaları çalıştırılır. Mocha ise Node.js ve tarayıcı ortamında çalışabilen esnek bir JavaScript test çerçevesidir; blok zincir doğrulama testleri yazarken yerel test ağı sağlayan Ganache ve ağ bağlantısı kuran Web3 kütüphanesi ile birlikte kullanılır.",
+      "bulletPoints": [
+        "Truffle testleri `truffle test` komutuyla yalnızca `.js`, `.ts`, `.es`, `.es6`, `.jsx` ve `.sol` uzantılı dosyalarda çalıştırılır.",
+        "Otomatik testler, sözleşmede yapılan her kod değişikliğinden sonra tüm senaryoların hızla doğrulanmasını sağlar.",
+        "Mocha ile yazılan blok zincir testlerinde işlem simülasyonu için Ganache yerel ağına ihtiyaç duyulur.",
+        "Web3 kütüphanesi, Mocha test betiklerinin Ganache üzerindeki hesaplara ve sözleşmelere erişmesini sağlar."
+      ],
+      "examTip": "Sınavda Truffle ile Mocha arasındaki ilişki sorulursa Truffle'ın `truffle test` ile otomatik test koşan bir framework olduğunu, Mocha'nın ise Ganache ve Web3 yardımıyla Node.js/tarayıcı üzerinde doğrulama yaptığını yaz.",
+      "commonMistake": "Mocha testlerini doğrudan tarayıcıda tek başına çalıştırıp yerel blok zincir ağı (Ganache) ve Web3 sağlayıcısı olmadan işlem onayı beklemek.",
+      "codeExample": "// Truffle + Mocha test yapısı örneği (test/DepoTest.js)\nconst DegerSaklama = artifacts.require(\"degerSaklama\");\n\ncontract(\"degerSaklama\", (accounts) => {\n  it(\"23 degerini kaydedip okuyabilmeli\", async () => {\n    const kontrat = await DegerSaklama.deployed();\n    await kontrat.depola(23, { from: accounts[0] });\n    const sonuc = await kontrat.degeriOku();\n    assert.equal(sonuc.toNumber(), 23, \"Kaydedilen deger 23 olmalidir\");\n  });\n});\n// Terminalde çalıştırma: truffle test"
+    },
+    {
+      "heading": "Remix IDE Çalışma Alanı, Dosya Gezgini ve Örnek Sözleşmeler",
+      "coreIdea": "Remix IDE (Integrated Development Environment), doğrudan tarayıcı üzerinden veya yerelde kullanılabilen, JavaScript tabanlı açık kaynaklı bir Solidity geliştirme ve test ortamıdır. Yerel bilgisayardaki dosyalara erişmek gerektiğinde NPM tabanlı `remixd` aracı WebSocket bağlantısı kurarak tarayıcıyı yerel dosya sistemine bağlar. Dosya Gezgini içindeki `Workspaces` bölümü projeleri düzenlemek için Create, Rename ve Delete seçeneklerini sunar; `Contracts` klasöründe ise öğrenme amaçlı hazır örnekler yer alır. Tarayıcıda oluşturulan dosyalar önbellekte tutulduğu için veri kaybını önlemek adına ZIP olarak yedek indirilebilir.",
+      "bulletPoints": [
+        "`Storage.sol`: Basit bir sayısal değerin blok zincirde saklanmasını ve okunmasını gösteren başlangıç örneğidir.",
+        "`Owner.sol`: Sözleşme sahibi kontrolü yaparak belirli işlemlere erişim kısıtlaması eklemeyi öğretir.",
+        "`Ballot.sol`: Katılımcıların oy kullanabildiği teklif onaylama (oylama) mantığını örnekler.",
+        "Dosyalar tarayıcı önbelleğinde saklandığından, kalıcı yerel arşiv için ana sayfadaki ZIP yedekleme seçeneği kullanılmalıdır."
+      ],
+      "examTip": "MTAL sınavlarında Remix IDE'deki üç hazır örnek sözleşmenin görevleri (`Storage.sol`, `Owner.sol`, `Ballot.sol`) ve yerel klasöre bağlanan `remixd` aracı sıkça eşleştirme sorusu olarak gelir.",
+      "commonMistake": "Remix IDE'de yazılan dosyaların otomatik olarak bilgisayardaki sabit diske kaydedildiğini sanıp tarayıcı önbelleğini temizleyince tüm kodları kaybetmek.",
+      "textDiagram": "REMIX IDE ÇALIŞMA YAPISI\n+-------------------------------------------------------------------+\n| Workspaces (Create / Rename / Delete)                             |\n|  +-- contracts/                                                   |\n|       |-- Storage.sol  (Sayı saklama & okuma)                     |\n|       |-- Owner.sol    (Erişim kısıtlama)                         |\n|       |-- Ballot.sol   (Teklif oylama)                            |\n+-------------------------------------------------------------------+\n         ^                                         |\n         | WebSocket (remixd + NPM)                v (Yedekleme)\n[Yerel Bilgisayar Klasörü]                 [Tüm Dosyaları ZIP İndir]"
+    },
+    {
+      "heading": "Remix IDE ile Derleme, Dağıtma ve Etkileşimli Sözleşme Testi",
+      "coreIdea": "Remix IDE üzerinde yazılan bir Solidity sözleşmesi önce `Solidity Compiler` sekmesinden derlenir; hata yoksa sekme simgesinde yeşil onay işareti belirir. Ardından `Deploy & Run Transactions` sekmesine geçilerek çalışma ortamı seçilir: `JavaScript VM` tarayıcı içi düğüm simülasyonu sunarken, `Injected Web3` tarayıcı cüzdanlarına, `Web3 Provider` ise bilgisayardaki Ganache, Geth veya Parity düğümlerine bağlanır. Bu ekranda `Account` ile gönderen hesap, `Gas Limit` ile işlemin azami yakıt sınırı ve `Value` ile sözleşmeye aktarılacak Ether miktarı ayarlanıp `Deploy` butonuna basılır; oluşan arayüzden `degerSaklama` veya `sayacim` gibi fonksiyonlar anında test edilir.",
+      "bulletPoints": [
+        "Ortam (Environment) seçenekleri: `JavaScript VM` (yerleşik simülasyon), `Injected Web3` (cüzdan bağlantısı), `Web3 Provider` (Ganache/Geth/Parity).",
+        "`Gas Limit` işlemin harcayabileceği üst gas sınırını belirler; `Value` ise sözleşmeye gönderilecek Ether değerini girer.",
+        "Derleme başarılı olduğunda yeşil tik görünür ve `Deploy` sonrası `Deployed Contracts` altında fonksiyon butonları açılır.",
+        "Durum değiştiren fonksiyonlar (`depola`, `arttir`, `azalt`) turuncu butonla işlem başlatırken, `view` fonksiyonlar (`degeriOku`, `oku`) mavi butonla ücretsiz okuma yapar."
+      ],
+      "examTip": "Uygulama sınavında bir sayıyı saklayıp okuyan veya sayacı artırıp azaltan sözleşmeyi Remix'te derleyip `JavaScript VM` ortamında deploy etmen istenir; `Gas Limit` kavramını karıştırma.",
+      "commonMistake": "Remix IDE'de her işlemin çalışması için belirlenen sınıra 'CoinLimit' demek; doğru terim `Gas Limit`'tir.",
+      "codeExample": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.1;\n\ncontract Sayacim {\n    uint256 private sayac = 0;\n\n    function arttir() public {\n        sayac += 1;\n    }\n\n    function azalt() public {\n        if (sayac > 0) {\n            sayac -= 1;\n        }\n    }\n\n    function oku() public view returns (uint256) {\n        return sayac;\n    }\n}"
+    },
+    {
+      "heading": "Infura Kurulumu ve Etherscan ile Ağ Gözlemi",
+      "coreIdea": "Geliştiricilerin kendi bilgisayarlarında tam bir blok zincir düğümü kurup senkronize etmesi yüksek disk alanı ve zaman gerektirdiğinde Infura devreye girer. `infura.io/register` üzerinden hesap oluşturularak elde edilen API desteği sayesinde akıllı sözleşmeler test ağlarına veya ana ağa (mainnet) kolayca dağıtılıp token işlemleri yürütülebilir. Sözleşme dağıtıldıktan sonra ağdaki verileri izlemek için ise Etherscan kullanılır; Etherscan, blok zincirdeki blokları, cüzdan bakiyelerini, işlem geçmişlerini ve kontrat dağıtımlarını ücretsiz arayüzle sunan merkezî bir blok gezginidir.",
+      "bulletPoints": [
+        "Infura, tam düğüm çalıştırma yükü olmadan test ve ana ağlara (mainnet) erişim sağlayan bir API altyapısıdır.",
+        "Infura kurulumu geliştirici portalına kayıt olup proje anahtarı (API key / endpoint) oluşturarak tamamlanır.",
+        "Etherscan (`etherscan.io`), blok zincir verilerini sorgulamayı kolaylaştıran ancak kendisi merkezî yapıda olan ücretsiz bir platformdur.",
+        "Etherscan üzerinden herhangi bir cüzdan adresinin bakiyesi, işlem geçmişi ve deploy edilen sözleşmenin durumu izlenebilir."
+      ],
+      "examTip": "Sınavlarda sık düşülen tuzak soru Etherscan'in merkezî olup olmadığıdır: Etherscan, merkeziyetsiz bir blok zincir ağını izlememizi sağlayan **merkezî** bir web platformudur.",
+      "commonMistake": "Etherscan'in blok zincir verisi gösterdiği için kendisinin de merkeziyetsiz bir blok zincir düğümü olduğunu düşünmek.",
+      "textDiagram": "[Geliştirici / DApp] --(API İsteği)--> [Infura Düğüm Servisi] ---> [Testnet / Mainnet]\n                                                                          |\n                                              (Blok & İşlem Sorgulama)    v\n[Kullanıcı Tarayıcısı] <----------------------------------------- [Etherscan (Merkezî Gezgin)]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Solidity dilinde bir akıllı sözleşmeyi tanımlarken ve tüm kullanıcıların çağırabileceği bir fonksiyon oluştururken kullanılması gereken doğru sözdizimi hangisidir?",
+      "options": [
+        "contract [Hesap] { function oku() external }",
+        "contract Hesap { function oku() public }",
+        "cont (Hesap) { func oku() public }",
+        "contract_Hesap { function oku() private }"
+      ],
+      "correctIndex": 1,
+      "explanation": "Solidity'de sözleşme `contract SozlesmeAdi { }` biçiminde köşeli veya yuvarlak parantez olmadan tanımlanır; herkesin erişebileceği fonksiyonlar için `public` anahtar kelimesi kullanılır."
+    },
+    {
+      "question": "Remix IDE'nin 'Deploy & Run Transactions' sekmesinde sözleşmeyi kendi bilgisayarımızda çalışan Ganache simülasyon düğümüne bağlamak için hangi 'Environment' seçeneği tercih edilmelidir?",
+      "options": [
+        "JavaScript VM",
+        "Injected Web3",
+        "Web3 Provider",
+        "Solidity Compiler"
+      ],
+      "correctIndex": 2,
+      "explanation": "Web3 Provider, bilgisayarda yerel olarak çalışan Ganache, Geth veya Parity gibi blok zincir düğümlerine ve simülasyon araçlarına bağlanmak için kullanılır."
+    },
+    {
+      "question": "Remix IDE içerisinde bir işlemin çalışması sırasında harcanabilecek azami hesaplama sınırını ifade eden ayar ve tarayıcı dışı yerel klasörlere bağlanmayı sağlayan yardımcı araç sırasıyla hangileridir?",
+      "options": [
+        "CoinLimit ve Truffle",
+        "Gas Limit ve Remixd",
+        "Value ve Mocha",
+        "Account ve Infura"
+      ],
+      "correctIndex": 1,
+      "explanation": "Remix IDE'de işlemlerin çalışması için belirlenen azami sınıra Gas Limit denir; tarayıcıdaki Remix IDE ile yerel dosya sistemi arasında WebSocket bağlantısı kuran araç ise Remixd'dir."
+    },
+    {
+      "question": "Otomatik test araçlarından Mocha ile blok zincir akıllı sözleşme doğrulama testleri çalıştırılmak istendiğinde aşağıdakilerden hangi iki bileşene birlikte ihtiyaç duyulur?",
+      "options": [
+        "Infura ve Etherscan",
+        "Ganache ve Web3",
+        "Remixd ve Ballot.sol",
+        "Storage.sol ve Owner.sol"
+      ],
+      "correctIndex": 1,
+      "explanation": "Node.js ve tarayıcı üzerinde çalışan Mocha test çerçevesi, blok zincir doğrulama testlerini gerçekleştirebilmek için yerel ağ simülasyonu sunan Ganache ve ağ erişimi sağlayan Web3 yapıcısına ihtiyaç duyar."
+    },
+    {
+      "question": "Infura ve Etherscan araçlarıyla ilgili aşağıdaki değerlendirmelerden hangisi doğrudur?",
+      "options": [
+        "Etherscan tamamen merkeziyetsiz bir blok zincir düğümüdür.",
+        "Infura yalnızca yerel dosyaları ZIP formatında yedeklemek için kullanılır.",
+        "Infura test veya ana ağlara API desteği sağlarken, Etherscan cüzdan bakiyesi ve işlem geçmişini izlemeye yarayan merkezî bir platformdur.",
+        "Etherscan kullanabilmek için her seferinde yeni bir Solidity derleyicisi kurmak zorunludur."
+      ],
+      "correctIndex": 2,
+      "explanation": "Infura, geliştirme aşamasında test ya da ana ağlara API üzerinden erişim sunar; Etherscan ise blok zincirdeki cüzdan bakiyelerini, işlemleri ve kontrat dağıtımlarını gözlemlemeyi sağlayan ücretsiz ve merkezî bir platformdur."
+    }
+  ]
+}

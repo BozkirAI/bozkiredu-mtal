@@ -1,0 +1,148 @@
+{
+  "id": "9-bilisim-btu-u2",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilgisayarlı Tasarım Uygulamaları",
+  "unitNumber": 2,
+  "title": "Üç Boyutlu Çizim Uygulamaları",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Çevrim İçi 3D Tasarım Arayüzü, Eksenler ve Seyir Kontrolü",
+      "coreIdea": "Çevrim içi üç boyutlu çizim programları kurulum gerektirmeden tarayıcı üzerinden çalışır ve projeleri bulutta saklayarak 3D Tasarım, Devreler ve Kod Blokları alanlarını bir arada sunar. Çalışma düzlemi üzerinde nesneler X (genişlik), Y (derinlik) ve Z (yükseklik) eksenlerine göre yerleştirilir. Modelin baskı öncesinde havada kalıp kalmadığını veya parçaların içine gömülüp gömülmediğini anlamak için Görünüm Küpü, sağ tuşla 360° döndürme ve Düz Görünüm modu birlikte kullanılır.",
+      "bulletPoints": [
+        "Çalışma düzleminin ölçüsü, üretim yapılacak 3D yazıcının baskı tablasıyla eşleşmelidir; cetvel aracı milimetrik kontrol sağlar.",
+        "Siyah koni simgesi nesneyi Z ekseninde yukarı-aşağı kaldırır; Shift tuşuna basılı tutularak yapılan boyutlandırma en-boy-yükseklik oranını korur.",
+        "Döndürme imleci daire içindeyken 22,5° adımlarla, daire dışındayken 1° hassasiyetle döndürür; F tuşu seçili nesneyi çerçeveye sığdırır.",
+        "Perspektif görünüm gerçekçi derinlik sunarken Düz (Orthographic) görünüm derinlik yanılsamasını kaldırarak hiza ve temas hatalarını yakalar."
+      ],
+      "examTip": "Yazılılarda 'Parçaların üst üste tam temas edip etmediğini ve havada kalmadığını kontrol etmek için hangi görünüm modu daha güvenilirdir?' sorusunun cevabı Düz Görünüm + sağ tuşla alt/yan kontrolüdür.",
+      "commonMistake": "Yalnızca tek bir üst açıdan bakıp nesnenin tabana oturduğunu sanmak veya fareyle sürüklerken Shift'e basmayıp orantıyı bozmak.",
+      "textDiagram": "3B KOORDİNAT EKSENLERİ VE FAREYLE SEYİR\n\n        +Z (Yükseklik - Siyah Koni)\n         |\n         |   +Y (Derinlik)\n         |  /\n         | /\n         +--------- +X (Genişlik)\n\nSağ Tuş Sürükle : 360° Döndür   |   Tekerlek Basılı : Ekranı Kaydır   |   F : Sığdır"
+    },
+    {
+      "heading": "Nesne Yönetimi, Gruplandırma, Hassas Kontrol ve Şekil Eksiltme",
+      "coreIdea": "Profesyonel 3D tasarımda tekrarlayan parçalar Akıllı Çoğaltma (Ctrl+D) ile üretilirken, parçaların milimetrik yerleşimi Hizalama (L), Aynalama (M) ve Seyir Modu (C/W) araçlarıyla sağlanır. Nesneleri bir arada tutarken düzenleme aşamasında renk ve özellikleri koruyan Paket Grubu (Ctrl+B), üretim öncesi parçaları tek katı gövdeye kaynaştıran ise Birlik Grubu (Ctrl+G) kullanılır. Bir katı cisimden parça oymak veya içini boşaltmak için çıkarılacak model ya da metin Delik (Hole) hâline getirilip gruplanır.",
+      "bulletPoints": [
+        "Ctrl+D nesneyi kopyaladıktan sonra yapılan taşıma veya döndürmeyi hafızaya alır; basamak veya dişli gibi örüntüleri otomatik tekrarlar.",
+        "Paket Grubu (Ctrl+B) parçaların bağımsız rengini korur; Birlik Grubu (Ctrl+G) tek katı nesne yapar; Ctrl+Shift+G grubu çözer.",
+        "Hizalama (L) eksen noktalarından merkezleme yapar; Aynalama (M) tam ters simetri oluşturur; Seyir Modu (C) nesneyi yüzeye sıfır temasla oturtur.",
+        "Şekil eksiltmede (ör. kalemlik haznesi) Delik nesnesi Z ekseninde taban kalınlığı kadar yukarı kaldırılmazsa nesnenin altı delinir."
+      ],
+      "examTip": "Sınavda Paket Grubu (Ctrl+B) ile Birlik Grubu (Ctrl+G) farkı ve şekil eksiltmede Delik + Ctrl+G sıralaması kesinlikle sorulur.",
+      "commonMistake": "Kupa veya kalemlik içini Delik silindirle boşaltırken silindiri Z ekseninde 3-4 mm yukarı kaldırmayı unutup ürünün tabanını tamamen delmek.",
+      "textDiagram": "GRUPLAMA VE ŞEKİL EKSİLTME MANTIĞI\n\n[Katı Gövde] + [Delik (Hole) Nesnesi]  --(Ctrl+G Birlik Grubu)-->  [Oyulmuş Tek Parça]\n\nPaket Grubu (Ctrl+B)  : Renkler ayrı kalır, birlikte taşınır (Düzenleme aşaması)\nBirlik Grubu (Ctrl+G) : Tek katı gövde olur, .stl baskıya hazır (Üretim aşaması)"
+    },
+    {
+      "heading": "İçe/Dışa Aktarma Formatları ve FDM 3D Yazıcı Mantığı",
+      "coreIdea": "Hazır modelleri veya vektör logoları tasarıma katmak için .stl, .obj ve .svg formatları içe aktarılır; tasarım bittiğinde ise 3D baskı yazılımlarının okuyabilmesi için model genellikle .stl olarak dışa aktarılır. Katmanlı Eritme Teknolojisi (FDM) ile çalışan 3D yazıcılar, talaşlı imalat gibi kütleyi yontmak yerine rulo hâlindeki termoplastik filamenti (örneğin mısır nişastası bazlı PLA) ısıtıp tabla üzerine katman katman örerek ürünü sıfırdan inşa eder.",
+      "bulletPoints": [
+        ".stl yalnızca dış yüzey geometrisini taşır ve 3D baskının temel dosya türüdür; .obj renk/doku içerir; .svg 2B vektörü 3B kabartmaya çevirir.",
+        "FDM bileşenleri: Filament (ham madde), Ekstrüder (itme motoru), Eritme Ucu/Nozzle (190-230°C eritir, örn. 0,4 mm) ve Isıtıcı Tabla (ilk katmanı tutar).",
+        "Yazdırma sürecinde nozzle X ve Y eksenlerinde o katmanı serer, ardından Z ekseninde katman yüksekliği kadar ilerleyip yeni katmanı termal kaynaştırır.",
+        "Fiziksel üretim üç aşamadan oluşur: Tasarım (.stl) -> Dilimleme (.gcode) -> USB veya SD kart üzerinden katmanlı baskı."
+      ],
+      "examTip": "Dosya uzantılarını karıştırma: Tasarım programından çıkan .stl dosyasını 3D yazıcı doğrudan okuyamaz; dilimleme yazılımının ürettiği .gcode dosyasını okur.",
+      "commonMistake": "Üç boyutlu yazıcıya doğrudan .stl dosyasını yükleyip baskı almaya çalışmak ya da başkasına ait hazır modeli kaynak göstermeden kullanmak.",
+      "textDiagram": "3B TASARIMDAN FİZİKSEL ÜRÜNE HATTI\n\n[.svg / .stl İçe Aktar] -> [3B Tasarım] -> [Dışa Aktar (.stl)]\n                                                 |\n                                                 v\n[Fiziksel Ürün] <--- [FDM Yazıcı] <--- [SD Kart / USB (.gcode)] <--- [Dilimleyici (Slicer)]"
+    },
+    {
+      "heading": "Dilimleme (Slicing), Yazıcı Ayarları ve Maliyet Hesaplama",
+      "coreIdea": "Dilimleme yazılımı (ör. CuraEngine), .stl dosyasını ince yatay katmanlara bölerek yazıcının motor yönünü, hızını ve sıcaklığını yöneten koordinat dizisine (G-Kod) dönüştürür. Yazıcı ayarlarında port, baud hızı, nozzle çapı ve tabla sınırları (X, Y, Z) doğru tanımlanmalıdır. Baskı ayarlarında ise katman yüksekliği, doluluk oranı (infill) ve havada kalan çıkıntılar için destek (support) seçilerek hem mekanik dayanım hem de filament-enerji maliyeti optimize edilir.",
+      "bulletPoints": [
+        "Katman yüksekliği düştükçe (ör. 0,1 mm) yüzey pürüzsüzleşir ancak baskı süresi ve enerji tüketimi artar; 0,3 mm ise hızlı prototip içindir.",
+        "Doluluk oranı (%0-%100) arttıkça parça sağlamlaşır fakat filament tüketimi ve baskı süresi yükselir; gereksiz yüksek dolgu israftır.",
+        "Destek (Support) yapıları yer çekimi nedeniyle havada sarkan çıkıntıların altına geçici temel örer; modeli uygun açıyla yatırmak desteği azaltır.",
+        "SD kart/USB bellekle bağımsız baskı, bilgisayardan USB kablosuyla seri baskıya göre bağlantı kopması riskini ortadan kaldırır."
+      ],
+      "examTip": "Maliyet hesabı sorularında iki kalemi mutlaka topla: Toplam Maliyet = Filament Maliyeti (metreye çevrilip kg/fiyat oranlanır) + Elektrik Maliyeti (Süre × kWh × Birim Fiyat).",
+      "commonMistake": "Yazıcı Şekli sekmesinde tabla boyutlarını gerçek cihazdan farklı girmek veya modelin tablaya oturan açısını ayarlamadan her yere gereksiz destek eklemek.",
+      "codeExample": "# Üretim Maliyeti Hesaplama Örneği (1 kg PLA = 330 m = 750 TL; Elektrik = 2,50 TL/kWh)\n# Yazılım Raporu: Gerekli Tel = 16500 mm, Baskı Süresi = 2 saat, Tüketim = 0,25 kWh/saat\n\nGerekli_Tel_m    = 16500 / 1000              # 16,5 metre\nMalzeme_Maliyeti = (16.5 / 330) * 750        # 37,50 TL\nEnerji_Maliyeti  = 2 * 0.25 * 2.50           # 1,25 TL\nToplam_Maliyet   = 37.50 + 1.25              # 38,75 TL",
+      "textDiagram": "DİLİMLEME KALİTE VE VERİMLİLİK DENGESİ\nKatman 0,1 mm + Dolgu %80  -->  Çok Pürüzsüz & Sağlam  (Uzun Süre + Yüksek Maliyet)\nKatman 0,3 mm + Dolgu %15  -->  Hızlı Prototip         (Düşük Süre + Malzeme Tasarrufu)"
+    },
+    {
+      "heading": "Baskıya Hazırlık, Kalibrasyon, Baskı Sonrası ve Arıza Giderme",
+      "coreIdea": "Kusursuz bir baskı, yalnızca iyi dilimlemeyle değil yazıcının mekanik hazırlığı ve kalibrasyonuyla mümkündür. Filament takılmaması için ucu 45° çapraz kesilerek beslenir, yağ ve tozdan temizlenen tabla üzerinde A4 kâğıdı yöntemiyle orta nokta, dört köşe ve 16 noktalı Z tesviye kalibrasyonu yapılır. Baskı sonrası parça soğumadan sökülmemeli, destekler dikkatle temizlenmeli ve baskı sırasında ortaya çıkan mekanik sesler ya da yüzey bozuklukları doğru teşhis edilmelidir.",
+      "bulletPoints": [
+        "PLA için genellikle nozzle 210°C ve tabla 60°C ayarlanır; ilk katmanın tablaya tutunması üretimin en kritik anıdır, kalkma olursa baskı durdurulur.",
+        "Soğuyan manyetik tabla hafifçe esnetilerek parça kolayca alınır; destekler yan keski/cımbızla temizlenip pürüzler ince zımparayla düzeltilir.",
+        "Yazıcıdan 'tık tık' sesi gelmesi nozzle'ın tablaya çok yakın veya tıkalı olduğunu, saçaklanma ise geri çekme (retraction) ayarının yetersizliğini gösterir.",
+        "Katman kayması veya eksen hareket durması gevşek kayışlardan, erimiş deformasyon ise aşırı yüksek nozzle sıcaklığından veya bozuk soğutma fanından kaynaklanır."
+      ],
+      "examTip": "Yazılılarda arıza-çözüm eşleştirmesi çok sorulur: 'Tık tık sesi -> Z mesafesi/tıkanıklık', 'Saçaklanma -> Retraction artır', 'Katman kayması -> Kayış gerginliği'.",
+      "commonMistake": "Baskı biter bitmez sıcak tabladan parçayı zorla sökmeye çalışıp modelin tabanını eğmek ya da ilk katman tutunmadığı hâlde baskıyı durdurmayıp filament israfına yol açmak.",
+      "textDiagram": "3D YAZICI ARIZA TEŞHİS REHBERİ\n- İlk katman tutunmuyor -> Tabla temizle, Z kalibrasyonu yap, ilk katman hızını düşür\n- Tık tık sesi geliyor    -> Nozzle tablaya çok yakın veya tıkalı (Z artır / iğne ile temizle)\n- Saçaklanma (iplenme)  -> Geri çekme (Retraction) hız ve mesafesini artır\n- Katman kayması        -> X / Y kayış gerginliğini ve motor akımını kontrol et"
+    },
+    {
+      "heading": "Yapay Zekâ ile 3D Tasarım: Prompt ve Görselden Model Üretme",
+      "coreIdea": "Üretken yapay zekâ platformları, metin komutlarından (Text-to-3D) veya iki boyutlu görsellerden (Image-to-3D) saniyeler içinde üç boyutlu modeller oluşturarak tasarım sürecini hızlandırır. Nitelikli bir sonuç almak için tek kelimelik istekler yerine Ana Özne, Geometrik Form, Teknik Detay ve Malzeme/Doku katmanlarından oluşan prompt mühendisliği uygulanır. Yapay zekâdan indirilen .stl dosyaları doğrudan son ürün değildir; çevrim içi 3D tasarım programına aktarılarak ölçeklendirilmeli, birleştirilmeli ve telif-etik süzgecinden geçirilmelidir.",
+      "bulletPoints": [
+        "Dört katmanlı prompt yapısı: Ana Özne (İHA gövdesi) + Geometrik Form (aerodinamik) + Teknik Detay (motor yuvaları) + Malzeme/Doku (karbon fiber).",
+        "Hafifletilmiş, iç boşluklu ve desteksiz basıma uygun parametreler istemek filament tasarrufu ve yeşil üretim bilinci sağlar.",
+        "Tek görselden modellemede yapay zekâ görünmeyen arka yüzeyi tahmin ettiği için hata oluşabilir; çoklu görsel (Ön-Arka-Sağ-Sol) doğruluğu artırır.",
+        "İndirilen .stl modeli 3D editörde ölçeklenip ek parçalarla (ör. anahtarlık halkası gövdeye hafifçe gömülüp Ctrl+G yapılarak) üretime hazır hâle getirilir."
+      ],
+      "examTip": "Sınavda 'Tek görselden (Single Image) 3D model üretmenin en büyük riski nedir?' sorusuna: 'Modelin görünmeyen arka ve yan kısımlarını yapay zekânın tahmin etmesi nedeniyle geometrik bozukluk oluşması' cevabını ver.",
+      "commonMistake": "Yapay zekâ platformundan indirilen modeli hiçbir ölçü kontrolü ve yüzey denetimi yapmadan doğrudan 3D yazıcıya göndermek.",
+      "codeExample": "# 4 Katmanlı 3D Tasarım Prompt Şablonu\nAna Özne      : bir İHA gövdesi\nGeometrik Form: aerodinamik hatlara ve pürüzsüz yüzeye sahip\nTeknik Detay  : iç boşluklu, motor yuvaları açılmış, desteksiz basıma uygun\nMalzeme/Doku  : karbon fiber dokulu endüstriyel prototip",
+      "textDiagram": "YAPAY ZEKÂ + 3B EDİTÖR KARMA İŞ AKIŞI\n[4 Katmanlı Prompt] veya [Çoklu Görsel (Ön/Arka/Sağ/Sol)]\n                         |\n                         v\n        [YZ Platformu -> .stl Dışa Aktar]\n                         |\n                         v\n[3B Editörde İçe Aktar -> Ölçekle / Parça Ekle -> Dilimle -> Baskı]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci çevrim içi 3D çizim programında altıgen prizmadan kalemlik tasarlamaktadır. İçini boşaltmak için oluşturduğu Delik (Hole) prizmasını Z ekseninde yukarı kaldırmayı unutursa nasıl bir sorun ortaya çıkar?",
+      "options": [
+        "Kalemliğin alt tabanı tamamen delinir ve kalemler içinden düşer",
+        "Nesne otomatik olarak Paket Grubu hâline gelir",
+        "Modelin yalnızca rengi siyaha döner",
+        "Delik nesnesi dışarı aktarılırken .svg formatına dönüşür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Katı gövde ile aynı Z=0 tabanından başlayan Delik nesnesi gruplandığında tabanı da eksiltir; kalemlik tabanının korunması için Delik nesnesi Z ekseninde 3-4 mm yukarı kaldırılmalıdır."
+    },
+    {
+      "question": "Çevrim içi tasarım programında birden fazla parçayı düzenlerken her parçanın kendi rengini korumasını isteyen, ancak baskı almadan önce tümünü tek bir katı cisim hâline getirmek isteyen öğrenci hangi iki grubu sırasıyla kullanmalıdır?",
+      "options": [
+        "Önce Aynalama (M), sonra Seyir Modu (C)",
+        "Önce Paket Grubu (Ctrl+B), baskı öncesi Birlik Grubu (Ctrl+G)",
+        "Önce Birlik Grubu (Ctrl+G), sonra Grubu Çöz (Ctrl+Shift+G)",
+        "Her iki aşamada da yalnızca Kopyala (Ctrl+C)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paket Grubu (Ctrl+B) parçaların renk ve özelliklerini koruyarak birlikte taşınmasını sağlar; Birlik Grubu (Ctrl+G) ise parçaları üretim için tek katı gövdeye kaynaştırır."
+    },
+    {
+      "question": "3D yazıcıda baskı alınırken eritme kafasından düzenli olarak 'tık tık' sesleri geldiği ve filamentin tabladan düzgün akmadığı gözlemlenmiştir. Bunun en olası nedeni ve çözümü nedir?",
+      "options": [
+        "Eritme ucu tablaya çok yakındır veya tıkalıdır; Z kalibrasyonu yapılmalı ve uç temizlenmelidir",
+        "Dilimleme dosyası .gcode yerine .png olarak kaydedilmiştir",
+        "Doluluk oranı %15 yerine %20 seçilmiştir",
+        "Yazıcı USB kablosu yerine SD karttan çalıştırılmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eritme ucu tablaya aşırı yakın olduğunda veya tıkandığında filament ilerleyemez ve besleme dişlisi sıyırarak 'tık tık' sesi çıkarır; Z ekseni mesafesi ayarlanmalı ve nozzle temizlenmelidir."
+    },
+    {
+      "question": "Dilimleme yazılımında katman yüksekliği 0,2 mm'den 0,1 mm'ye düşürüldüğünde baskı süreci nasıl etkilenir?",
+      "options": [
+        "Katman çizgileri belirginleşir ve baskı süresi yarıya iner",
+        "Yüzey kalitesi ve detay çözünürlüğü artar ancak katman sayısı çoğaldığı için baskı süresi uzar",
+        "Kullanılan filament tamamen sıfırlanır",
+        "Model otomatik olarak destek gerektirmez hâle gelir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Daha ince katman yüksekliği (0,1 mm) modeldeki katman izlerini azaltıp yüzeyi pürüzsüzleştirir, ancak aynı yüksekliği örmek için daha fazla katman gerekeceğinden baskı süresini uzatır."
+    },
+    {
+      "question": "Yapay zekâ platformunda bir ürünün yalnızca tek bir ön fotoğrafı yüklenerek 3D model oluşturulduğunda karşılaşılabilecek temel teknik risk aşağıdakilerden hangisidir?",
+      "options": [
+        "Platformun .stl formatında dışa aktarma yapamaması",
+        "Modelin görünmeyen arka ve yan kısımlarının tahmin yoluyla eksik ya da şekil bozukluğuyla üretilmesi",
+        "Yazıcının tabla sıcaklığının otomatik olarak 0°C'ye düşmesi",
+        "Çalışma düzleminde X ve Y eksenlerinin yer değiştirmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tek görselden modellemede yapay zekâ fotoğrafı görmediği arka yüzeyleri kendi veri setine göre tahmin ettiği için geometrik hatalar oluşabilir; çoklu açı görselleri bu riski azaltır."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "12-bilisim-opbp-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Oyun Programlama (Blueprint Kod Tabanlı)",
+  "unitNumber": 3,
+  "title": "Oyunda Animasyon",
+  "estimatedMinutes": 95,
+  "summaryCards": [
+    {
+      "heading": "1. Kaos Yıkım Sistemi ve Geometri Koleksiyonları",
+      "coreIdea": "Chaos Destruction sistemi, Geometri Koleksiyonları ve Kırılma Düzenleyicisi sayesinde Statik Mesh nesnelerinin fiziksel darbe ve yerçekimiyle gerçek zamanlı parçalanmasını sağlar.",
+      "bulletPoints": [
+        "Chaos Physics (Kaos Fiziği), eski fizik sisteminin yerini alan, asenkron simülasyon, Fizik Alanları ve kümeleme (clustering) destekli performanslı bir yıkım altyapısıdır.",
+        "Yıkım süreci, bir veya birden fazla Statik Mesh'in Kırılma Modu'nda (Fracture Mode - Shift+6) Geometri Koleksiyonu (Geometry Collection) varlığına dönüştürülmesiyle başlar.",
+        "Etkileşimli alan kuvvetleri için Edit > Plugins menüsünden Chaos Field System eklentisi etkinleştirilmelidir.",
+        "Fracture > Uniform ve Common Fracture > Fracture adımlarıyla kırılma çizgileri oluşturulur; Min/Max Voronoi Sites değerleri (ör. 200) artırılarak parça sayısı çoğaltılabilir.",
+        "Chaos Physics > Rest Collection ayarlarında Implicit Type seçenekleri farklı davranışlar sunar: Box (bütünsel parçalanma), Sphere (yarı göçük), Capsule (yok olma), Level Set (boylamasına parçalanma)."
+      ],
+      "examTip": "Fracture Mode kısayolunun Shift+6 olduğunu, Min/Max Voronoi Sites değerinin parça sayısını artırdığını ve Implicit Type türlerinin (Box, Sphere, Capsule, Level Set) farklarını unutma.",
+      "commonMistake": "Normal bir Statik Mesh aktörünü Geometri Koleksiyonu'na dönüştürmeden kırılmaya çalışmak veya Chaos Field System eklentisini açtıktan sonra motoru yeniden başlatmayı atlamak.",
+      "textDiagram": "Kaos Yıkım Akışı:\n  1. Edit > Plugins -> [x] Chaos Field System (Motoru Yeniden Başlat)\n  2. Statik Mesh Seç -> Fracture Mode (Shift+6)\n  3. Generate > New > Create Geometry Collection\n  4. Fracture > Uniform (Min/Max Voronoi Sites: 200) -> Fracture\n  5. Z ekseninde yukarı kaldır -> Play ile düşüş ve kırılımı izle"
+    },
+    {
+      "heading": "2. Sinematik Efektler, Level Sequencer ve Kamera Animasyonu",
+      "coreIdea": "Sequencer, oyun içi ara sahneleri ve zaman çizelgesine bağlı kamera/nesne animasyonlarını gerçek zamanlı işleyen doğrusal sinematik editörüdür.",
+      "bulletPoints": [
+        "Level Sequencer, sinematik sahneleri barındıran kapsayıcı aktördür; Content Browser'da Animation > Level Sequence ile oluşturulup sahneye bırakılır.",
+        "Sequencer Editörü yedi temel alandan oluşur: Araç Çubuğu, Sequence Breadcrumbs, Track Ekle/Filtre, Zaman Çizelgesi, Ağaç Görünümü, Track Alanı ve Yürütme Denetimleri.",
+        "Araç çubuğunda kaydetme, film/görüntü dizisi render alma, Otomatik Key, zaman tutturma ve anahtar kare eğrilerini ince ayarlayan Curve (Eğri) Editörü yer alır.",
+        "Zaman çizelgesi 30 fps yerine saniye cinsinden izlenmek istenirse Show Time As > Seconds seçilir; Play > End ile sahne süresi (ör. 20 sn) belirlenir.",
+        "Sinematik çekim için sahneye Cinematics > Cine Camera Actor eklenir, Sequencer'a sürüklenir ve Transform (Location, Rotation, Scale) kanallarına farklı zamanlarda KeyFrame eklenir.",
+        "Pilot kamera ile ön izleme yapılır; sahnedeki Level Sequence aktöründe Playback > AutoPlay işaretlenirse Play'e basıldığında ara sahne otomatik tam ekran oynar."
+      ],
+      "examTip": "Sequencer'daki animasyon anahtarlarını yumuşatan aracın Curve (Eğri) Editörü olduğunu, sinematik kameranın Cine Camera Actor ile eklendiğini ve AutoPlay özelliğini iyi bil.",
+      "commonMistake": "İlk ve son KeyFrame arasında zaman imlecini kaydırmadan kamera konumunu değiştirip iki karenin de aynı yerde kalmasına neden olmak veya AutoPlay'i işaretlemeyi unutmak.",
+      "textDiagram": "Sequencer Kamera Hareketi:\n  [Cine Camera Actor] ---> [Level Sequencer Track Alanı]\n                               |\n     t = 0 sn:  KeyFrame (+) --+-- Location (X=0)   [AutoPlay: ON]\n     t = 20 sn: KeyFrame (+) --+-- Location (X=+500)\n                               |\n                   [Pilot Kamera / Curve Editörü ile İnce Ayar]"
+    },
+    {
+      "heading": "3. Yeniden Hedeflenen Animasyonlar (Animation Retargeting)",
+      "coreIdea": "Animation Retargeting, kemik hiyerarşisini paylaşan ancak boy ve vücut oranları farklı olan karakterlerin aynı animasyonları bozulmadan kullanmasını sağlar.",
+      "bulletPoints": [
+        "Oranları farklı (ör. kısa ve geniş ya da uzun ve ince) iki karakter yeniden hedefleme yapılmadan aynı iskelet animasyonunu oynatırsa uzuvlarda gerilme veya sıkışma bozulmaları oluşur.",
+        "Yeniden hedefleme sistemi kemiğin dönüş (rotation) bilgisini animasyondan alır, ancak öteleme (translation) bileşenini hedef iskeletin oranlarına uyarlar.",
+        "Skeleton Editor içindeki Skeleton Tree panelinde Show Retargeting Options işaretlenerek kemik başına üç ayar seçilebilir: Animation (animasyondan gelir), Skeleton (hedef bağlama pozundan gelir), Animation Scaled (iskelet oranına göre ölçeklenir).",
+        "Farklı iskeletler arasında aktarım yapmak için her iki iskelette Retarget Manager > Set Up Rig bölümünden Humanoid Rig seçilir ve AutoMap ile kemikler eşleştirilir.",
+        "Kaynak ve hedef karakter aynı pozda (ör. kollar T-Pose açısında: upperarm_l 50, lowerarm_l 20, hand_l 10 derece düzeltilerek) hizalandıktan sonra Modify Pose > Use Current Pose ile kaydedilir."
+      ],
+      "examTip": "Retargeting'in özellikle kemiklerin öteleme bileşenini oranladığını, Viewport'ta Show > Non-Retargeted Animation ile yeşil/beyaz kemik farkının görüldüğünü ve üç Skeleton Tree ayarını hatırla.",
+      "commonMistake": "İki karakteri aynı T-Pose veya A-Pose hizasına getirip Use Current Pose demeden retarget yaparak kolların vücuda saplanmasına neden olmak.",
+      "textDiagram": "Retargeting İşlem Sırası:\n  [Kaynak İskelet] (Retarget Manager: Humanoid Rig + Poz Eşitleme)\n         |\n         v (Duplicate and Retarget Animation Blueprint / Assets)\n  [Hedef İskelet]  (Skeleton Tree: Animation / Skeleton / Animation Scaled)"
+    },
+    {
+      "heading": "4. Karakter Değiştirme, Anim Blueprint ve Blend Space 1D",
+      "coreIdea": "Varsayılan Mannequin karakteri yerine özel bir .fbx veya mağaza karakteri kullanmak için Mesh değişimi yapılır ve hareket hızına göre Blend Space 1D / Anim Class bağlanır.",
+      "bulletPoints": [
+        "Dışarıdan karakter (.fbx, T-Pose veya Idle ile skin ve Walk/Run animasyonları) içe aktarılırken Convert Scene Unit seçeneği işaretlenir ve materyal/dokular ayrı alt klasörde düzenlenir.",
+        "İskelet (Skeleton) üzerinde sağ tık > Create > Anim Blueprint (ör. CharAnimBP) ve Animation > Blend Space 1D (ör. CharBS) oluşturulur.",
+        "Blend Space 1D içinde Horizontal Axis Name 'speed', maksimum hız Mannequin ile uyumlu olacak şekilde 600.0 ayarlanır ve eksen üzerine sırasıyla Idle (0), Walk, Run animasyonları yerleştirilir.",
+        "CharAnimBP içinde AnimGraph'a CharBS sürüklenip speed değişkeni bağlanır; Event Graph'ta karakterin anlık hız vektörü uzunluğu hesaplanarak speed değişkenine yazılır.",
+        "Hazır mağaza paketlerinde (ör. Stylized Character Kid) Mannequins animasyonlarına sağ tıklayıp Duplicate and Retarget Animation Blueprint (SKM_Manny -> Yeni İskelet) ile tüm animasyon grafiği tek seferde kopyalanır.",
+        "Son adımda ThirdPersonCharacter Blueprint'inin Viewport'unda Mesh ve Details > Anim Class (ör. CharAnimBP veya yeni Abp_Manny) güncellenir."
+      ],
+      "examTip": "Karakteri değiştirdikten sonra hâlâ T-Pose'da kalıyorsa Details panelinden Anim Class (Animation Blueprint) seçiminin yapılmadığını hemen fark et.",
+      "commonMistake": "ThirdPersonCharacter Blueprint'inde sadece Skeletal Mesh'i değiştirip Anim Class alanını eski iskelete ait Blueprint'te bırakmak.",
+      "codeExample": "// Blend Space 1D (CharBS) Eksen Yapısı:\n// Yatay Eksen: speed (0.0  --->  600.0)\n//   [0.0: Idle] ---- [~250: Walk] ---- [600.0: Run]\n\n// CharAnimBP Event Graph Akışı:\n[Event Blueprint Update Animation]\n  --> [Try Get Pawn Owner] --> [Get Velocity] --> [Vector Length]\n  --> [SET speed (CharAnimBP)] --> (AnimGraph: CharBS'ye gider)"
+    },
+    {
+      "heading": "5. Niagara Parçacık Sistemleri ve Yayıcı Grupları",
+      "coreIdea": "Niagara; kar, yağmur, ateş, duman ve patlama gibi görsel efektleri yedi aşamalı modüler yayıcı (Emitter) yığınlarıyla üreten parçacık sistemidir.",
+      "bulletPoints": [
+        "Parçacıklar (Particles) yerçekimi veya sürükleme gibi kuvvetlerle hareket eden uzay noktalarıdır; genellikle Sprite (dörtlü çokgen) ya da Statik Mesh ile görüntülenir.",
+        "Yayıcı (Emitter) yığını yedi gruptan oluşur: Emitter Spawn (ilk kurulum), Emitter Update (her karede yayıcı üretimi), Particle Spawn (parçacık doğduğunda 1 kez), Particle Update (her karede renk/kuvvet değişimi), Add Event Handler, Add Simulation Stage ve Render.",
+        "Content Browser'da FX > Niagara Emitter veya FX > Niagara System seçilerek Fountain gibi hazır şablonlardan yeni efekt oluşturulabilir.",
+        "Kar ve yağmur efektinde Particle Spawn altında Shape Location (Sphere Radius: 500), Add Velocity (rüzgâr) ve Spawn Rate (ör. 2000) ayarlanır; yağmur damlası için Sprite Size Mode: Non-Uniform (x=1, y=50) ve Velocity Alignment seçilir.",
+        "Niagara Fluids eklentisi ile Grid 3D Gas Fire gibi hacimsel ateş/duman efektleri oluşturulur; Particle Spawn'da Initialize Mesh Reproduction Sprite ve Particle Update'te Update Mesh Reproduction Sprite eklenerek efekt doğrudan karakterin üzerine giydirilir."
+      ],
+      "examTip": "Parçacık doğarken bir kez çalışan grubun Particle Spawn, her karede renk/yerçekimi güncelleyen grubun Particle Update ve yoğunluğu belirleyen parametrenin Spawn Rate olduğunu bil.",
+      "commonMistake": "Niagara Fluids eklentisini aktifleştirmeden 3D gaz/ateş şablonlarını aramak veya yağmur damlalarında Velocity Alignment açmayı unutup damlaların dikey yönlenmemesine neden olmak.",
+      "textDiagram": "Niagara Yayıcı (Emitter) Yığını:\n  1. Emitter Spawn      (CPU'da yayıcı ilk açılış)\n  2. Emitter Update     (Her karede Spawn Rate üretimi)\n  3. Particle Spawn     (Parçacık doğumu: Konum, Boyut, Hız)\n  4. Particle Update    (Yaşlandıkça değişim: Yerçekimi, Renk, Sürüklenme)\n  5. Add Event Handler  (Olay dinleme/tetikleme)\n  6. Add Simulation Stage\n  7. Render             (Sprite / Mesh / Ribbon çizimi)"
+    },
+    {
+      "heading": "6. Çevre Aydınlatma, Atmosfer, Sis ve Su Sistemleri",
+      "coreIdea": "UE5 çevre bileşenleri; çok katmanlı sis, hacimsel bulutlar, fiziksel gökyüzü atmosferi ve Landscape ile etkileşen Water Plugin okyanus/göl sistemlerini bir araya getirir.",
+      "bulletPoints": [
+        "Çevresel aydınlatma bileşenleri (Directional Light, Sky Light, SkyAtmosphere, Volumetric Cloud ve Fog) büyük dünyalarda dinamik gün döngüsü oluşturmak için birlikte çalışır.",
+        "Sis efektleri (Fog Effects) derinlik ve atmosfer hissi yaratır; ışık şaftları ve yükseklik tabanlı sis katmanları sağlar.",
+        "SkyAtmosphere bileşeni gezegen eğriliğini ve hava perspektifini hesaplar; Atmosphere Height ve DirectionalLight Intensity (ör. 2 lux) düşürülerek kapalı/yağmurlu hava elde edilir.",
+        "Su eklemek için Edit > Plugins altından Water ve arazi katmanları için Landmass eklentileri etkinleştirilir.",
+        "Select > Landscape modunda Enable Edit Layers seçilerek arazi oluşturulur; sahneye bırakılan Water Body Ocean aktörü araziyi oyup kıyı şeridi ve dalgalar üretir.",
+        "Window > Quixel Bridge üzerinden yüksek kaliteli 'beach sand' gibi yüzey materyalleri indirilip adaya ve kıyıya kolayca uygulanabilir."
+      ],
+      "examTip": "Water Body Ocean aktörünün Landscape ile sorunsuz etkileşmesi için Landscape oluşturulurken Enable Edit Layers seçeneğinin işaretlenmesi gerektiğini unutma.",
+      "commonMistake": "Water ve Landmass eklentilerini açmadan ya da Landscape'te Enable Edit Layers seçmeden okyanus ekleyip arazi şekillendirmesinin çalışmamasını yaşamak.",
+      "textDiagram": "Sahil ve Atmosfer Kurulumu:\n  Edit > Plugins -> [x] Water  [x] Landmass\n       |\n       v\n  [Landscape (Enable Edit Layers: ON)] + [Water Body Ocean]\n       |\n       v\n  [Quixel Bridge: beach sand] + [SkyAtmosphere & Fog] (Sağ Ctrl+L ile güneş)"
+    },
+    {
+      "heading": "7. Şartlı Dallanma (Branch) ve Tetikleyici Aktörler",
+      "coreIdea": "Branch düğümü mantıksal koşullara göre akışı True veya False koluna yönlendirirken, Trigger ve Box Collision aktörleri alana giriş-çıkışta kapı veya ışık otomasyonu çalıştırır.",
+      "bulletPoints": [
+        "Programlamadaki if-else yapısının Blueprint karşılığı Branch düğümüdür; Boolean koşul değerine göre yürütme akışını True veya False çıkışına aktarır.",
+        "Trafik lambası örneğinde üç Point Light (kırmızı, sarı, yeşil) Rendering > Visible ayarıyla başta söndürülür; Event BeginPlay'den çıkan 5 saniyelik Delay zinciriyle sırayla yakılıp söndürülür.",
+        "Trigger aktörleri (Box, Capsule, Sphere) belirli bir etki alanında başka nesnelerin temasını algılar; Seviye Blueprint'inde OnActorBeginOverlap ve OnActorEndOverlap düğümleriyle ışık açılıp kapatılabilir.",
+        "Kapı açma uygulamasında Actor Blueprint içine SM_DoorFrame, alt bileşeni olarak SM_Door ve temas alanı olarak Box Collision eklenir.",
+        "On Component Begin Overlap (Box) olayında Other Actor 'Cast To ThirdPersonCharacter' ile doğrulanır, Enable Input ve Print String ('AÇMAK İÇİN F TUŞUNA BASINIZ') çalıştırılır; End Overlap'ta Disable Input verilir.",
+        "F Key olayı Branch düğümüyle karakterin alanda olup olmadığını (Box_a_girildi_mi Boolean) kontrol eder; True ise Flip Flop (A aç / B kapat) ve Timeline (0->0.5 sn içinde 0->-90 derece Float Track) ile kapı Add Relative Rotation (Yaw/Z) üzerinden döndürülür."
+      ],
+      "examTip": "Kapı uygulamasında Timeline + Add Relative Rotation (Yaw/Z ekseni) kullanımını, Cast To ile karakter doğrulamasını ve Flip Flop düğümünün sırayla A ve B çıkışlarını tetiklediğini bil.",
+      "commonMistake": "Box Collision alanına başka bir dekor veya düşman girdiğinde kapının açılmaması için Other Actor üzerinden ThirdPersonCharacter Cast kontrolü yapmayı unutmak ya da Enable Input bağlamamak.",
+      "codeExample": "// Etkileşimli Kapı (Actor Blueprint) Akışı:\n[On Component Begin Overlap (Box)] --> [Cast To ThirdPersonCharacter]\n  --> [SET AlandaMi = True] --> [Enable Input] --> [Print String (\"F'ye Bas\")]\n\n[F Key (Pressed)] --> [Branch (Condition: AlandaMi)]\n  |--(True)--> [Flip Flop]\n                 |--(A: Aç)--> [Timeline: Play]     --> [Add Relative Rotation (Yaw: -90)]\n                 |--(B: Kapat)--> [Timeline: Reverse] --> [Add Relative Rotation (Yaw: 0)]"
+    },
+    {
+      "heading": "8. Skor Sistemi ve UMG Widget ile Ekrana Yazdırma",
+      "coreIdea": "Jeton toplama mekaniğinde OverlapAllDynamic çarpışması, Cast To ile oyuncu değişkeni güncelleme ve UMG Widget veri bağlama (Binding) birlikte kullanılır.",
+      "bulletPoints": [
+        "Jeton aktörü (pozitif_puan / negatif_puan) Sphere bileşeni ve renkli materyalle hazırlanır; karakterin içinden geçebilmesi için Collision ayarı OverlapAllDynamic yapılır.",
+        "Puan değeri jetonun içinde kalırsa her jeton kendi sayacını tutar; bu yüzden Integer türündeki Puantaj değişkeni ThirdPersonCharacter Blueprint'i içinde tanımlanır.",
+        "Jetonun Event Graph'ında Begin Overlap olayı çalıştığında Get Player Character > Cast To ThirdPersonCharacter ile oyuncunun Puantaj değişkeni GET edilir, int+int (veya negatif jetonda int-int) ile güncellenip SET edilir.",
+        "Skoru oyuncuya göstermek için Content Browser'da User Interface > Widget Blueprint (ör. Puantajmesaj) oluşturulur ve ekrana bir Text bloğu yerleştirilir.",
+        "Widget içindeki Text'in Content > Bind > Create Binding fonksiyonunda Get Player Character > Cast To ThirdPersonCharacter üzerinden Puantaj değeri okunup Return Value pinine bağlanır.",
+        "Level Blueprint'inde Event BeginPlay > Create Widget (Puantajmesaj) > Add to Viewport düğümleriyle skor arayüzü oyun başında ekrana eklenir."
+      ],
+      "examTip": "Karakterin jetonun içinden duraksamadan geçebilmesi için Collision ön ayarının OverlapAllDynamic seçildiğini ve puan değişkeninin neden jetonda değil karakterde tutulduğunu unutma.",
+      "commonMistake": "Skor değişkenini her jeton aktörünün kendi içinde tanımlayıp puanın jetondan jetona artmamasını yaşamak veya Widget'ı Create Widget yaptıktan sonra Add to Viewport çağırmayı unutmak.",
+      "codeExample": "// Pozitif Jeton Event Graph:\n[OnActorBeginOverlap] --> [Cast To ThirdPersonCharacter (Obj: Get Player Character)]\n  --> [GET Puantaj] --> [int + int (+1)] --> [SET Puantaj]\n\n// Level Blueprint (Arayüzü Ekrana Basma):\n[Event BeginPlay] --> [Create Widget (Class: Puantajmesaj)] --> [Add to Viewport]"
+    },
+    {
+      "heading": "9. Oyun Motorunda Mimari Görselleştirme",
+      "coreIdea": "Unreal Engine gerçek zamanlı foto-gerçekçi işleme, Landscape peyzaj araçları ve Starter Content mimari bloklarıyla 3B bina planlarını gezilebilir mekânlara dönüştürür.",
+      "bulletPoints": [
+        "Oyun motoru mimari görselleştirmede dinamik gölgeler, ekran alanı yansımaları (SSR), ton eşleme, ortam kapatma (AO), alan derinliği ve renk derecelendirme araçlarıyla hızlı yüksek kaliteli çıktı verir.",
+        "Örnek bir ev planı (floor plan) referans alınarak önce Landscape moduyla çimen (Grass) kaplı arazi oluşturulur; Section Size ve Component sayısını aşırı artırmak bilgisayar yükünü yükseltir.",
+        "Third Person modunun çalışması için Maps & Modes içinde Default Game Mode olarak ThirdPersonGameMode seçilir ve evin tabanı için Shapes > Plane yerleştirilir.",
+        "Starter Content > Architecture klasöründeki Wall_400x400, pencere boşluklu duvarlar ve Door varlıkları Alt + sürükle yöntemiyle çoğaltılarak oda duvarları örülür.",
+        "Outliner veya Viewport'ta Shift ile seçilen tüm duvarlara M_Brick_Clay_Beveled gibi tuğla/sıva materyalleri toplu biçimde atanır."
+      ],
+      "examTip": "Landscape oluşturulurken Section Size ve Number of Component değerlerinin donanım yükünü doğrudan artırdığını ve Alt + sürükle kısayolunun aktörü kopyaladığını hatırla.",
+      "commonMistake": "Landscape üzerinde çok yüksek Section Size ve bileşen sayısı seçip sahneyi kasmak veya mevcut düz zemini silmeden Landscape ekleyip iç içe geçmesine (Z-fighting) yol açmak.",
+      "textDiagram": "3B Mimari Sahne Kurulumu:\n  1. Eski zemini sil -> Select Mode: Landscape (Grass Materyali)\n  2. Shapes > Plane ile ev tabanını yerleştir\n  3. StarterContent > Architecture: Wall_400x400 + Door (Alt + Sürükle ile çoğalt)\n  4. Shift ile tüm duvarları seç -> M_Brick_Clay_Beveled uygula"
+    },
+    {
+      "heading": "10. Sesle Çalışmak: Sound Wave, Attenuation, Sound Cue ve Taşıt Sesi",
+      "coreIdea": "UE5 ses sistemi; içe aktarılan .wav dosyalarını mesafeye bağlı zayıflama (Attenuation), Sound Cue mikseri ve Blueprint hız verisiyle dinamik ses perdesi değişimine bağlar.",
+      "bulletPoints": [
+        "Motor ses dosyası olarak 16-bit PCM/ADPCM/DVI ADPCM formatında, Mono'dan 7.1'e kadar kanal destekleyen .wav dosyalarını kabul eder.",
+        "Sound Wave içe aktarılan ham ses varlığıdır (döngü/Looping ve sıkıştırma buradan açılır); Ambient Sound Actor ise sahneye yerleştirilen ses kaynağıdır (Volume Multiplier, Pitch Multiplier, Is UISound).",
+        "Sound Attenuation (Ses Zayıflatılması) 3B uzayda oyuncunun ses kaynağına olan uzaklığına göre ses şiddetinin doğal biçimde düşmesini sağlar.",
+        "Sound Cue editörü birden fazla Sound Wave varlığını Mixer düğümüyle karıştırmaya, rastgele seçmeye (Random) ve modülasyon eklemeye olanak tanır.",
+        "Taşıt şablonunda (ChaosVehicleBlueprint / SportsCar_Pawn) motor sesi Looping yapılarak sürekli çalınır; Event Tick üzerinden aracın hız mutlak değeri (ABS) 800.0'a bölünür (Divide).",
+        "Elde edilen oran ClampFloat (Min: 0.5, Max: 3.0) ile sınırlandırılıp EngineSound bileşeninin Set Pitch düğümüne bağlanarak araç hızlandıkça motor sesinin tizleşmesi sağlanır."
+      ],
+      "examTip": "Aynı anda birden fazla sesi birleştiren Sound Cue düğümünün Mixer olduğunu, 3B mesafe düşüşünün Sound Attenuation ile yapıldığını ve araç motorunda Pitch'in hıza göre ClampFloat ile ayarlandığını bil.",
+      "commonMistake": "Araç motor sesinde Looping seçeneğini aktif etmeden kısa sürede sesin kesilmesine neden olmak veya Divide sonucunu ClampFloat ile sınırlamadan aşırı yüksek/sıfır perde (Pitch) değerleri üretmek.",
+      "codeExample": "// SportsCar_Pawn (Event Tick) Dinamik Motor Sesi Blueprint Akışı:\n[Event Tick] --> [Sequence]\n                   |--(Then 1)--> [Set Pitch Multiplier (Target: EngineSound)]\n                                     ^\n                                     | (Pitch)\n[Araç Hızı] --> [ABS] --> [/ 800.0] --> [ClampFloat (Min: 0.5, Max: 3.0)]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Unreal Engine 5'te bir Statik Mesh nesnesini fiziksel olarak parçalanabilir bir Geometri Koleksiyonu'na (Geometry Collection) dönüştürmek için hangi moda geçilir?",
+      "options": [
+        "Modeling Mode (Shift+5)",
+        "Fracture Mode (Shift+6)",
+        "Landscape Mode",
+        "Sequencer Editörü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chaos Destruction ile kırılabilir Geometri Koleksiyonları oluşturmak ve Uniform gibi kırılma şablonları uygulamak için Shift+6 kısayoluyla Fracture Mode (Kırılma Modu) kullanılır."
+    },
+    {
+      "question": "Niagara Parçacık Sistemi'nde parçacıklar doğduktan sonra her karede yerçekimi, kıvrılma veya zamanla renk değişimi gibi güncellemelerin tanımlandığı yayıcı grubu hangisidir?",
+      "options": [
+        "Emitter Spawn",
+        "Particle Spawn",
+        "Particle Update",
+        "Add Event Handler"
+      ],
+      "correctIndex": 2,
+      "explanation": "Particle Spawn parçacık doğduğunda bir kez çalışırken, Particle Update parçacıklar yaşlandıkça her karede (frame) gerçekleşen kuvvet ve renk değişimlerini yönetir."
+    },
+    {
+      "question": "Farklı vücut oranlarına sahip iki karakter arasında animasyonları uzuv bozulması olmadan paylaşmak (Animation Retargeting) için Skeleton Tree ayarlarından hangisi hedef kemik uzunluğu oranına göre ölçekleme yapar?",
+      "options": [
+        "Animation Scaled",
+        "Animation",
+        "Skeleton",
+        "Non-Retargeted"
+      ],
+      "correctIndex": 0,
+      "explanation": "Animation Scaled seçeneği kemik öteleme verisini animasyondan alır ancak kaynak ve hedef iskeletlerin kemik uzunluğu oranına göre ölçekleyerek bozulmaları önler."
+    },
+    {
+      "question": "Jeton toplama oyununda karakterin jetonun içinden durmadan geçip OnActorBeginOverlap olayını tetikleyebilmesi için jetonun Collision (Çarpışma) ön ayarı ne olmalıdır?",
+      "options": [
+        "BlockAll",
+        "NoCollision",
+        "OverlapAllDynamic",
+        "UseComplexAsSimple"
+      ],
+      "correctIndex": 2,
+      "explanation": "OverlapAllDynamic ayarı aktörün fiziksel olarak engellenmeden (Block olmadan) başka aktörlerin içinden geçmesini ve Begin Overlap olayını tetiklemesini sağlar."
+    },
+    {
+      "question": "Sound Cue Editörü içinde yağmur, rüzgâr ve kuş sesleri gibi birden fazla Sound Wave düğümünü aynı anda tek çıkışta birleştirmek için hangi düğüm kullanılır?",
+      "options": [
+        "Attenuation",
+        "Mixer",
+        "Branch",
+        "ClampFloat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sound Cue Editörü'nde birden çok ses kaynağını aynı anda çalıp tek bir ses çıkışında harmanlamak için Mixer (Karıştırıcı) düğümü kullanılır."
+    }
+  ]
+}

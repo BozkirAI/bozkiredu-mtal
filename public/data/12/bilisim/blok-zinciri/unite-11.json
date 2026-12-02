@@ -1,0 +1,159 @@
+{
+  "id": "12-bilisim-bz-u11",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 11,
+  "title": "Proje Örnekleri ve Dünyadan Girişimler",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Tedarik Zincirinde İzlenebilirlik ve Gıda Güvenliği Girişimleri",
+      "coreIdea": "Tedarik zinciri; bir ürünün ham madde aşamasından son tüketiciye ulaşana kadar geçtiği üretim, lojistik, bilgi ve kaynak süreçlerinin bütünüdür. OECD ve EUIPO verilerine göre sahte mal imalatının küresel ithalatın yaklaşık %2,5'ine ulaşması ve 2013'teki at eti skandalı gibi olaylar şeffaf köken takibini zorunlu kılmıştır. Blok zincir sayesinde ürünlerin işleme belgeleri, nakliye süreleri, saklama koşulları ve market raf günleri değiştirilemez biçimde kayıt altına alınır; müşteriler barkod okutarak ürünün kaynağını doğrulayabilir. Dünyada Avustralyalı bir otomobil üreticisinin tedarikçi ve müşteri ödemelerinde kripto para kullanması, madencilik ve elmas devlerinin taşları çıkarıldığı yerden satışa kadar izlemesi, geri dönüşümlü kobalt takibi ve ülkemizde bir market zincirinin logolu meyve-sebzeleri uçtan uca şifreli deftere kaydetmesi somut örneklerdir.",
+      "bulletPoints": [
+        "Gıda tedarikinde paketleme türü, nakliye süresi ve üretim şartları değiştirilemez defter üzerinden şeffafça izlenir.",
+        "Tüketiciler akıllı telefonla barkod okutarak satın aldıkları ürünün ham maddeden rafa tüm yolculuğunu görebilir.",
+        "Uluslararası otomotiv ve maden firmaları hem ödeme giderlerini düşürmek hem çevresel/etik tedarik doğrulaması yapmak için blok zincir kullanır.",
+        "Türkiye'deki bir market zinciri, logolu meyve ve sebzelerin tazelik ve üretim takibini geriye dönük değiştirilemez kayıt defterine taşımıştır."
+      ],
+      "examTip": "Yazılı sınavda tedarik zincirinde blok zincirin neden kullanıldığı sorulduğunda sahte ürünle mücadele (OECD %2,5 verisi), gıda güvenliği, köken takibi ve barkodla şeffaf doğrulama noktalarını yaz.",
+      "commonMistake": "Blok zincir tabanlı tedarik takip sistemine sonradan girilen hatalı bir nakliye bilgisinin geçmiş kayıt silinerek gizlenebileceğini düşünmek.",
+      "textDiagram": "[Ham Madde / Çiftlik] ---> [Fabrika / İşleme] ---> [Lojistik / Nakliye] ---> [Market / Müşteri]\n        |                          |                        |                      |\n        +--------------------------+------------------------+----------------------+\n                                   |\n                                   v\n        [Değiştirilemez Blok Zincir Defteri] <--- (Barkod Okutma ile Köken Takibi)"
+    },
+    {
+      "heading": "Sağlık Alanında Blok Zincir ve İlaç Takip Sistemi (İTS) Karşılaştırması",
+      "coreIdea": "Sağlık sektöründe blok zincir; elektronik sağlık kayıtlarının (EHR) yönetimi, uzaktan hasta takibi, reçete kontrolü, sigorta geri ödeme denetimi, klinik araştırmalar ve sahte ilaçla mücadele gibi alanlarda kullanılır. Türkiye'de Sağlık Bakanlığına bağlı merkezî İlaç Tedarik/Takip Sistemi (İTS) izlenebilirlik sağlasa da paydaşların tüm veriyi göremediği kapalı bir yapıya sahiptir. Buna karşılık blok zincir tabanlı ilaç takip sistemi merkeziyetsiz, yüksek güvenlikli, yüksek esnekliğe sahip ve şeffaftır; ancak teknik altyapı ihtiyacı yüksek, mevcut uygulanabilirliği ise daha düşüktür. Dünyada tıbbi faturalama ve EHR referans değişimi yapan BT çözümleri ile hastanın kendi verisine erişim iznini yönettiği Çin menşeli Healthcare Data Gateway projesi öne çıkar.",
+      "bulletPoints": [
+        "İTS (Türkiye): Merkezîdir, takip/izlenebilirlik sunar; ancak şeffaflığı ve esnekliği düşük, teknik altyapı ihtiyacı da düşüktür.",
+        "Blok Zincir İlaç Takibi: Merkeziyetsiz, yüksek şeffaf, güvenli ve esnektir; fakat kurulum için yüksek teknik altyapı gerektirir.",
+        "Hasta verilerinin blok zincirde doğrulanmış erişimle tutulması, kişiye özel ilaç ve tedavi geliştirilmesine katkı sağlar.",
+        "Healthcare Data Gateway gibi projelerde hangi doktor veya kurumun tıbbi kaydı görebileceğine doğrudan hasta izin verir."
+      ],
+      "examTip": "Sınavda Tablo 11.1 (İTS vs Blok Zincir İlaç Takip Sistemi) kıyaslaması çok değerlidir: İTS'nin uygulanabilirliği yüksek ama şeffaflık/güvenliği düşük; Blok Zincir sisteminin ise güvenliği/şeffaflığı yüksek ama altyapı ihtiyacı yüksektir.",
+      "commonMistake": "Blok zincir tabanlı ilaç takip sisteminin düşük güvenliğe sahip olduğunu veya Türkiye'de İTS'nin şimdiden tamamen blok zincirle çalıştığını sanmak.",
+      "textDiagram": "ÖZELLİK                  |  İTS (Merkezî)  |  BLOK ZİNCİR İLAÇ TAKİP\n-------------------------+-----------------+--------------------------\nMerkezî Olmama / Şeffaflık|     Hayır       |         Evet\nTakip ve İzlenebilirlik  |     Evet        |         Evet\nGüvenlik & Esneklik      |  Düşük / Hayır  |     Yüksek / Evet\nUygulanabilirlik         |     Yüksek      |         Düşük\nTeknik Altyapı İhtiyacı  |     Düşük       |         Yüksek"
+    },
+    {
+      "heading": "Enerji Sektöründe Blok Zincir: P2P Ticaret, YEK-G ve Küresel Projeler",
+      "coreIdea": "Artan enerji tüketimi ve iklim krizi karşısında blok zincir, Nesnelerin İnterneti (IoT) ve akıllı sayaçlarla birleşerek eşler arası (P2P) enerji ticaretini mümkün kılar; böylece kendi güneş panelinden fazla elektrik üreten bireyler fazlasını doğrudan komşularına satabilir. Türkiye'de EPİAŞ tarafından 1 Haziran 2021'de devreye alınan Yenilenebilir Enerji Kaynak Garanti Sistemi (YEK-G), enerji piyasalarının ilk yerli blok zincir ağı olarak yeşil enerjinin kaynağından tüketiciye takibini sağlar; ayrıca elektrikli araç şarj üniteleri (eşarj), İşimin Enerjisi ve fatura ödeme skorunu paylaşan Enerji Güven Endeksi uygulamaları öne çıkar. Dünyada ise AB onaylı Flexi_Grid, ilk toptan enerji ticareti ağı Enerchain ve akıllı sayaçlarla güneş enerjisi paylaşan Brooklyn Microgrid (BMG) başlıca projelerdir.",
+      "bulletPoints": [
+        "YEK-G (1 Haziran 2021): EPİAŞ tarafından kurulan Türkiye'nin enerji piyasalarındaki ilk yerli blok zincir tabanlı ağıdır.",
+        "Enerji Güven Endeksi ve İşimin Enerjisi: Türkiye'de serbest tüketici skor takibi, LED/güneş dönüşümü ve eşarj yönetimini destekler.",
+        "Brooklyn Microgrid (BMG): Güneş paneli sahiplerinin ürettiği fazla elektriği akıllı sayaçlar aracılığıyla mahalle sakinlerine satmasını sağlar.",
+        "Enerchain toptan enerji ticaretinde, Flexi_Grid (AB 2019) ise dağıtık rüzgâr/güneş ve elektrikli araç şebeke dengesinde kullanılır."
+      ],
+      "examTip": "Yazılı sınavlarda yerli ve yabancı enerji projelerini eşleştirmen istenebilir: EPİAŞ'ın YEK-G sistemi (yerli), elektrikli araç şarjı için 'eşarj', küresel toptan ticaret için Enerchain ve yerel güneş enerjisi paylaşımı için Brooklyn Microgrid isimlerini bil.",
+      "commonMistake": "YEK-G sisteminin yalnızca elektrikli otomobil bataryası üreten bir donanım projesi olduğunu sanmak; oysa yenilenebilir enerji kaynağını belgeleyen blok zincir ağıdır.",
+      "textDiagram": "[Üreten Tüketici (Güneş/Rüzgâr)] --(Akıllı Sayaç / IoT)--> [P2P Blok Zincir Ağı]\n                                                                   |\n     +-----------------------------+-------------------------------+\n     v                             v                               v\n[YEK-G (EPİAŞ - TR)]     [Brooklyn Microgrid (ABD)]      [Enerchain & Flexi_Grid]"
+    },
+    {
+      "heading": "Emlak Piyasasında Tokenizasyon ve Aracısız İşlemler",
+      "coreIdea": "Geleneksel gayrimenkul alım satımlarında aynı mülkün birden fazla kişiye satılması gibi dolandırıcılık riskleri, banka–noter–değerleme uzmanı kaynaklı yüksek aracı maliyetleri ve uluslararası yatırımlarda farklı ülke mevzuatları ciddi engeller oluşturur. Blok zincir tabanlı tokenizasyon işlemi, fiziksel bir taşınmazı dijital tokenlara bölerek kısmi mülkiyet, yüksek likidite ve düşük maliyetle alınıp satılmasını sağlar. Tüm sahiplik sertifikaları ve kritik veriler alıcı ile satıcının ortak görebildiği değişmez defterde tutulduğu için taraflar arası güven artar. Sektörde ATLANTA projesi ile gayrimenkul belgelerini ve alıcı-satıcı iletişimini DLT ağı üzerinden yürüten mesajlaşma tabanlı platformlar öne çıkmaktadır.",
+      "bulletPoints": [
+        "Tokenizasyon: Fiziksel gayrimenkul ve finansal varlıkların bölünebilir dijital varlıklara dönüştürülmesidir.",
+        "Kısmi mülkiyet sayesinde yatırımcılar bir mülkün tamamını almadan küçük paylarla emlak piyasasına girebilir.",
+        "Sahiplik sertifikasının blok zincirde herkesçe doğrulanabilmesi, aynı taşınmazın çifte satış dolandırıcılığını engeller.",
+        "ATLANTA projesi ve DLT tabanlı mesajlaşma çözümleri satış sırasındaki yoğun telefon/e-posta karmaşasını ortadan kaldırır."
+      ],
+      "examTip": "Sınavda 'Tokenizasyon nedir ve emlak piyasasına hangi avantajları getirir?' sorusuna fiziksel varlığın dijitalleştirilmesi, kısmi mülkiyet, likidite artışı, aracısız işlem ve sahtekârlığın önlenmesi maddelerini yaz.",
+      "commonMistake": "Tokenizasyonun gayrimenkulü yalnızca sanal oyun haritasında çizmekten ibaret olduğunu sanıp gerçek mülkiyet ve finansal araç dijitalleştirme boyutunu atlamak.",
+      "textDiagram": "[Fiziksel Gayrimenkul] ===(Tokenizasyon)===> [Bölünebilir Dijital Tokenlar (Kısmi Mülkiyet)]\n         |\n         +--> [DLT Sahiplik Sertifikası] --> Aracısız, Şeffaf ve Çifte Satışa Kapalı Tapu Kaydı"
+    },
+    {
+      "heading": "Sigortacılıkta Akıllı Poliçeler ve Etherisc Girişimi",
+      "coreIdea": "Sigorta şirketleri veri gizliliği, bilgi teknolojileri güvenliği, dijital kimlik doğrulama ve hatalı hasar bildirimleri nedeniyle yüksek maliyet ve güven sorunlarıyla karşılaşmaktadır. Blok zincir teknolojisi, çok taraflı verileri eş zamanlı ve otomatik biçimde paylaşarak suistimalleri azaltır ve tazminat süreçlerini hızlandırır. Bu alandaki öncü girişimlerden Etherisc, dünyanın ilk merkeziyetsiz uçuş gecikme sigortasını (Flight Delay Insurance) geliştirerek rötar veya iptal durumunda bilet ücretini dakikalar içinde yolcuya otomatik iade etmektedir. Etherisc ayrıca mahsul sigortası, kasırga koruması ve kripto destekli kredi teminatı üzerinde çalışırken; Singapur ve ABD merkezli girişimler de bankacılık dışındaki kesimlere ve çiftçilere sabit para birimleriyle parametrik iklim sigortası sunmaktadır.",
+      "bulletPoints": [
+        "Eş zamanlı veri paylaşımı ve akıllı sözleşmeler sayesinde hatalı hasar bildirimleri ve suistimaller azalır.",
+        "Etherisc Flight Delay Insurance: Kripto veya geleneksel parayla alınan poliçede uçuş gecikince ödemeyi dakikalar içinde otomatik yapar.",
+        "Etherisc ayrıca lisanslı mahsul sigortası, kasırga koruması ve kripto cüzdan/kredi sigortaları geliştirir.",
+        "ABD ve Singapur'daki girişimler cep telefonu ve sabit paralarla çiftçilere düşük maliyetli parametrik iklim sigortası ulaştırır."
+      ],
+      "examTip": "Yazılı sınavda sigortacılıkta blok zincir örneği istendiğinde mutlaka Etherisc ve 'Uçuş Gecikme Sigortası (Flight Delay Insurance)' örneğini nasıl otomatik tazminat ödediğiyle birlikte açıkla.",
+      "commonMistake": "Blok zincirli uçuş sigortasında yolcunun rötar sonrası şirkete gidip elle dilekçe vermesi gerektiğini düşünmek; süreç akıllı sözleşmeyle otonom işler.",
+      "textDiagram": "[Yolcu Poliçe Alır] --> [Uçuş Verisi Ağa Gelir] --> (Rötar / İptal Tespit Edildi mi?)\n                                                               |\n                                                              Evet\n                                                               v\n                                            [Akıllı Sözleşme Bilet Tutarını Dakikalar İçinde İade Eder]"
+    },
+    {
+      "heading": "Telif Haklarının Korunması, Fikrî Mülkiyet ve NFT",
+      "coreIdea": "Fikrî mülkiyet; bir eser sahibinin eseri üzerindeki maddi, manevi ve komşu haklarının tamamını kapsar. Dijital ortamdaki sanat eserlerinin kolayca kopyalanabilmesi, sahibinin belirsiz kalması ve telif tahsilatı zorlukları blok zincirin değiştirilemez sahiplik geçmişi ile çözülmektedir. Bu alanda öne çıkan NFT (Non-Fungible Token - Nitelikli Fikrî Tapu), kendi bağımsız blok zincirine sahip olmayan ancak resim, ses veya video gibi dijital eserlerin benzersiz ve değiştirilemez sahipliğini kanıtlayan varlıklardır. İki Türk girişimcinin noter olmadan eser delili üreten projesi, İtalyan Yazarlar ve Yayıncılar Derneği (SIAE) iş birliği ve bir dijital sanatçının 5.000 günlük çalışmasını 69 milyon dolara NFT olarak satması bu dönüşümün çarpıcı örnekleridir.",
+      "bulletPoints": [
+        "NFT (Nitelikli Fikrî Tapu): Altın veya dolar gibi birbirinin yerine geçebilen (fungible) varlıkların aksine benzersiz ve değiştirilemezdir.",
+        "NFT'ler eserin internetten kopyalanmasını engellemese de orijinal sahipliğin ve ilk üreticinin kanıtlanmasını sağlar.",
+        "Otomatik ödeme ve şeffaf lisanslama sayesinde sanatçıların telif ücreti tahsilatı kolaylaşır.",
+        "Türkiye'deki noter-bağımsız telif delili projesi ile İtalya'daki SIAE korsan yayıncılıkla mücadele sistemi öne çıkar."
+      ],
+      "examTip": "Doğru–Yanlış ve test sorularında 'NFT'ler değiştirilebilir bir yapıdadır' ifadesinin kesinlikle YANLIŞ olduğunu unutma; NFT 'değiştirilemez' (non-fungible) benzersiz varlık demektir.",
+      "commonMistake": "Bir NFT satın alındığında o resmin bilgisayarlara sağ tıklanıp kopyalanmasının teknik olarak imkânsız hâle geldiğini sanmak.",
+      "textDiagram": "DEĞİŞEBİLİR VARLIK (Fungible)          DEĞİŞTİRİLEMEZ VARLIK (NFT)\n- Dolar, Altın, Bitcoin                - Nitelikli Fikrî Tapu (Resim/Ses/Video)\n- 1 birim = Diğer 1 birim              - Her biri tek ve benzersizdir\n- Birebir takas edilebilir             - Eser sahibi geçmişi kalıcı mühürlenir"
+    },
+    {
+      "heading": "Kamu Yönetimi, E-Devlet ve Akıllı Şehir Girişimleri",
+      "coreIdea": "Devletlerin merkezî e-devlet veri tabanları zengin kişisel bilgiler içerdiğinden siber saldırıların bir numaralı hedefidir; blok zincir ise değiştirilemez dağıtık defter yapısıyla hem bu riski azaltır hem de bürokrasiyi hızlandırıp şeffaflık sağlar. Türkiye'de Sanayi ve Teknoloji Stratejisi 2023 raporu tapu, diploma ve gümrük gibi kamu uygulamalarını önceliklendirirken; 11. Kalkınma Planı enerji/yazılım altyapısı, gümrük–ulaşım ve Merkez Bankası Dijital Parası çalışmalarını hedeflemiştir. Ayrıca Ticaret Bakanlığı 2019'da Blockchain Türkiye Platformu'nun ilk kamu üyesi olarak ithalat–ihracat odaklı ilk resmî blok zincir birimini kurmuştur. Türkiye'de Karaman, Sakarya, Kayseri ve Gaziantep akıllı şehir projeleri yürütülürken dünyada Estonya blok zinciri ulusal düzeyde kullanan ilk ülke olmuş; Güney Kore, Avustralya, Birleşik Krallık ve İsrail öncü ülkeler arasında yer almıştır.",
+      "bulletPoints": [
+        "Sanayi ve Teknoloji Stratejisi 2023: Ulusal blok zincir altyapısında tapu kayıt, diploma ve gümrük uygulamaları önceliklidir.",
+        "11. Kalkınma Planı: Gümrük, ulaşım ve Merkez Bankası Dijital Para birimi çalışmalarına yatırım öngörür.",
+        "Ticaret Bakanlığı: Blockchain Türkiye Platformu'nun ilk kamu üyesi olup ithalat/ihracat için resmî blok zincir birimi kurmuştur.",
+        "Estonya, blok zincir teknolojisini ulusal düzeyde kullanan ilk ülkedir; Türkiye'de Karaman, Sakarya, Kayseri ve Gaziantep akıllı şehir projeleri vardır."
+      ],
+      "examTip": "Sınavda 'Blok zinciri ulusal düzeyde kullanan ilk ülke hangisidir?' sorusunun cevabı Estonya'dır; Türkiye'deki kamu planlarında ise tapu, diploma, gümrük ve Ticaret Bakanlığı birimini hatırla.",
+      "commonMistake": "Kamu yönetiminde blok zincirin yalnızca vergi toplamak için kullanıldığını sanıp tapu, diploma, gümrük, e-devlet ve akıllı şehir projelerini atlamak.",
+      "textDiagram": "TÜRKİYE KAMU VİZYONU                        DÜNYA ÖNCÜLERİ\n* Strateji 2023 -> Tapu, Diploma, Gümrük     * Estonya (İlk Ulusal Kullanım)\n* 11. Kalkınma  -> Merkez Bankası Dijital    * Kore Cumhuriyeti & Avustralya\n* Ticaret Bak.  -> İthalat/İhracat Birimi    * Birleşik Krallık & İsrail\n* Akıllı Şehir  -> Karaman, Sakarya, Kayseri, Gaziantep"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Türkiye'de Sağlık Bakanlığına bağlı merkezî İlaç Takip Sistemi (İTS) ile Blok Zincir tabanlı İlaç Takip Sistemi karşılaştırıldığında aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "Blok zincir ilaç takip sistemi İTS'ye göre daha düşük bir güvenliğe sahiptir.",
+        "Her iki sistem de tamamen merkeziyetsiz bir mimariyle çalışmaktadır.",
+        "Blok zincir tabanlı sistem daha yüksek şeffaflık ve esneklik sunarken, daha yüksek teknik altyapı ihtiyacı gerektirir.",
+        "İTS sisteminin şeffaflığı ve esnekliği blok zincir tabanlı sistemden daha yüksektir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Tablo 11.1'e göre Blok Zincir İlaç Takip Sistemi merkeziyetsiz, şeffaf, güvenli ve esnektir; ancak mevcut uygulanabilirliği düşük ve teknik altyapı ihtiyacı yüksektir."
+    },
+    {
+      "question": "1 Haziran 2021 tarihinde EPİAŞ tarafından devreye alınan ve yenilenebilir kaynaklardan üretilen elektriğin kaynaktan tüketiciye takibini sağlayan Türkiye'nin enerji piyasalarındaki ilk yerli blok zincir ağı hangisidir?",
+      "options": [
+        "Enerchain",
+        "YEK-G (Yenilenebilir Enerji Kaynak Garanti Sistemi)",
+        "Brooklyn Microgrid",
+        "Flexi_Grid"
+      ],
+      "correctIndex": 1,
+      "explanation": "YEK-G, EPİAŞ tarafından 1 Haziran 2021'de kullanıma sunulan enerji piyasalarının ilk yerli blok zincir tabanlı ağıdır."
+    },
+    {
+      "question": "Emlak piyasasında fiziksel bir gayrimenkulün dijital paylara bölünerek kısmi mülkiyet ve yüksek likidite ile alınıp satılabilmesini sağlayan süreç hangi kavramla adlandırılır?",
+      "options": [
+        "Tokenizasyon",
+        "Madencilik zorluğu",
+        "Sert çatallanma",
+        "Parametrik sigortalama"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tokenizasyon; fiziksel varlıkların veya finansal araçların dijital varlıklara (token) dönüştürülerek kısmi mülkiyet ve kolay alım satım imkânı sunmasıdır."
+    },
+    {
+      "question": "Telif hakları ve dijital sanat eserlerinin korunmasında kullanılan NFT (Nitelikli Fikrî Tapu) ile ilgili aşağıdaki yargılardan hangisi doğrudur?",
+      "options": [
+        "NFT'ler altın ve dolar gibi birbirinin yerine birebir takas edilebilen değiştirilebilir varlıklardır.",
+        "Her NFT mutlaka kendi bağımsız blok zincir ağına sahip olmak zorundadır.",
+        "NFT'ler benzersiz ve değiştirilemez varlıklar olup dijital eserin orijinalliğini ve sahiplik geçmişini kanıtlar.",
+        "Bir eser NFT olarak kaydedildiğinde kopya dosyalarının oluşturulması tamamen engellenir."
+      ],
+      "correctIndex": 2,
+      "explanation": "NFT'ler kendilerine ait bağımsız blok zincirleri olmayan, benzersiz ve değiştirilemez (non-fungible) varlıklardır; eserin diğer kopyalarından ayırt edilmesini ve sahipliğin kanıtlanmasını sağlar."
+    },
+    {
+      "question": "Kamu yönetiminde blok zincir teknolojisini ulusal düzeyde kullanan ilk ülke aşağıdakilerden hangisidir?",
+      "options": [
+        "İsrail",
+        "Estonya",
+        "Avustralya",
+        "Birleşik Krallık"
+      ],
+      "correctIndex": 1,
+      "explanation": "Estonya, blok zincir teknolojisini kamu yönetimi süreçlerinde ulusal düzeyde kullanan ilk ülke olarak öncü konumdadır."
+    }
+  ]
+}

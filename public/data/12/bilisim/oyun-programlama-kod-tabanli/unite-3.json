@@ -1,0 +1,292 @@
+{
+  "id": "12-bilisim-opkt-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Oyun Programlama (Kod Tabanlı)",
+  "unitNumber": 3,
+  "title": "Oyunda Animasyon",
+  "estimatedMinutes": 80,
+  "summaryCards": [
+    {
+      "heading": "Sinematik Oluşturma: Storyboard, Cinemachine ve Timeline",
+      "coreIdea": "Oyun başlangıcında hikâyeyi tanıtmak veya kritik sahneleri film tadında sunmak için sinematikler hazırlanır. Planlama aşamasında kameraların odaklanacağı anları sıralayan bir storyboard (hikâye panosu) çıkarılır. Gerçek zamanlı oyun içi sinematiklerde Package Manager üzerinden kurulan Cinemachine kullanılır: Main Camera'ya eklenen CinemachineBrain bileşeni sahnedeki sanal kameraları (CinemachineVirtualCamera) otomatik yönetir ve kameralar arası geçişlerde yumuşak harmanlama (Blend) sağlar. Ardından Timeline penceresinde (.playable) Activation Track ve Animation Track şeritleri dizilerek kamera hareketleri kaydedilir; Master Sequence ve Recorder Window (Image Sequence) yardımıyla kareler dışa aktarılıp video kurguya hazırlanır.",
+      "bulletPoints": [
+        "CinemachineBrain aktif olan sanal kamerayı takip eder; Live Camera alanından anlık yönetilen kamera izlenir ve Show Debug Text ile ekrana geçiş bilgisi yazdırılır.",
+        "Sanal kameralar etkinken ana kameranın Field of View ayarı kilitlenir; görüş açısı değişikliği CinemachineVirtualCamera > Lens Vertical FOV üzerinden yapılır.",
+        "Timeline üzerinde bir kameranın aktif olduğu zaman aralıkları Activation Track ile, konum/dönüş keyframe'leri ise Animation Track ile düzenlenir.",
+        "Recorder Window aracılığıyla sinematik kareler Image Sequence olarak diske kaydedilip müzik ve alt yazıyla birleştirilebilir."
+      ],
+      "examTip": "Yazılılarda sinematik öncesi storyboard hazırlanması, CinemachineBrain ile Virtual Camera ilişkisi ve Timeline'daki Activation/Animation Track görevleri sorulur.",
+      "commonMistake": "CinemachineBrain eklenmiş Main Camera üzerinde doğrudan Field of View değerini değiştirmeye çalışmak (bu ayar Virtual Camera altındaki Lens Vertical FOV'dan yönetilir).",
+      "codeExample": "// Cinemachine ve Timeline Sinematik Kurulum Adımları\n1. Package Manager -> Cinemachine ve Cinematic Studio kur\n2. Main Camera -> Add Component -> CinemachineBrain (Show Debug Text aç)\n3. Boş nesnelere CinemachineVirtualCamera ekle (SanalKamera1, SanalKamera2)\n4. Window > Sequencing > Timeline -> Create (.playable)\n5. Activation Track + Animation Track ile çekimleri sırala -> Recorder ile dışa aktar",
+      "textDiagram": "Cinemachine Sinematik Mimarisi:\n\n[SanalKamera1 (VirtualCam)] ---\\\n                                (Blend Geçişi) ---> [CinemachineBrain] ---> [Main Camera]\n[SanalKamera2 (VirtualCam)] ---/\n        ^\n        | (Activation & Animation Tracks)\n  [Timeline (.playable)]"
+    },
+    {
+      "heading": "Tekrarlı Animasyonlar: DOTween ile Tweening ve Yol Takibi",
+      "coreIdea": "Bulutların süzülmesi, butonların nefes alması veya ödül kürelerinin yukarı-aşağı salınması gibi durum geçişleri Tweening kütüphaneleriyle tek satırda kodlanır. Asset Store'dan kurulan DOTween (DG.Tweening) paketinde transform.DOMove, DOScale, DORotate ve DOLookAt metotlarıyla hedef değer ve süre belirtilir. Hareket karakteri SetEase(Ease.OutBounce / Linear / InOutQuad) ile ivmelendirilir, SetLoops(-1, LoopType.Yoyo) ile sonsuz ileri-geri döngüye sokulur ve OnComplete() bloğuyla bir hareket bitince sıradaki animasyon zincirlenir. Ayrıca birden fazla Transform noktası diziye verilerek DOPath() fonksiyonuyla Linear, CatmullRom veya CubicBezier eğrileri boyunca akıcı yol takibi yaptırılır.",
+      "bulletPoints": [
+        "Tween değişkeninde saklanan animasyonlar çalışma anında Pause() ile duraklatılıp Play() ile kaldığı yerden sürdürülebilir.",
+        "SetLoops parametresine -1 yazıldığında animasyon sonsuza dek tekrarlanır; pozitif tam sayı yazıldığında belirtilen adet kadar oynatılır.",
+        "Ease türlerinden In başlangıçta, Out bitişte, InOut her iki uçta ivme uygular; Linear ise sabit hızla ilerler.",
+        "DOPath üzerinde giden karakter veya aracın burnunun da gidiş yönüne dönmesi için zincire SetLookAt() eklenir."
+      ],
+      "examTip": "Sınavlarda DOMove/DOScale/DORotate metotları, SetLoops(-1, LoopType.Yoyo) mantığı ve DOPath'teki Linear, CatmullRom, CubicBezier yol tipleri sorulur.",
+      "commonMistake": "DOTween paketini projeye aktardıktan sonra Tools > Demigiant > DOTween Utility Panel üzerinden Setup DOTween işlemini yapmayı unutmak veya using DG.Tweening; satırını eklememek.",
+      "codeExample": "using UnityEngine;\nusing DG.Tweening;\n\npublic class TweenOrnegi : MonoBehaviour\n{\n    Tween hareket;\n    void Start()\n    {\n        hareket = transform.DOMove(new Vector3(10f, 0f, 0f), 1.5f)\n            .SetEase(Ease.OutBounce)\n            .SetLoops(-1, LoopType.Yoyo)\n            .OnComplete(() => Debug.Log(\"Tur bitti!\"));\n    }\n    void Update()\n    {\n        if (Input.GetKeyDown(KeyCode.D)) hareket.Pause();\n        if (Input.GetKeyDown(KeyCode.Y)) hareket.Play();\n    }\n}",
+      "textDiagram": "DOTween Zincirleme Animasyon Akışı:\n\ntransform.DOMove(hedef, sure)\n   |-- .SetEase(Ease.OutBounce)       --> Sona doğru zıplama ivmesi\n   |-- .SetLoops(-1, LoopType.Yoyo)   --> Sonsuz gidiş-dönüş döngüsü\n   |-- .OnComplete(() => ...)         --> Tamamlanınca tetiklenecek kod"
+    },
+    {
+      "heading": "Kodlama ile Animasyon Kontrolü ve Lerp Geçişleri",
+      "coreIdea": "C# scriptleri içinde doğrudan Transform özellikleri değiştirilerek esnek hareketler üretilebilir; ancak çok sayıda nesnenin her karede Update() içinde ağır hesaplama yapması kare hızını (FPS) düşürebilir. Doğrudan transform.localPosition += Vector3.forward * 10 veya Quaternion.Euler(0, 90, 0) gibi atamalar nesneyi aynı kare içinde anında sıçratırken, zamana yayılan yumuşak animasyonlar için Time.deltaTime çarpanı veya Vector3.Lerp() fonksiyonu kullanılır. Vector3.Lerp(baslangic, hedef, oran) metodu, başlangıç ve bitiş noktaları arasında 0 ile 1 arasında değişen zaman oranına göre doğrusal ara değer üreterek nesneyi hedefe akıcı biçimde yaklaştırır.",
+      "bulletPoints": [
+        "transform.position dünya (Global) koordinatlarına göre, transform.localPosition ise ebeveyn (Local) koordinatlarına göre konum değiştirir.",
+        "Hız değeri pozitif girildiğinde ileri/büyüme, negatif girildiğinde ters yönde hareket, sıfır girildiğinde durma gerçekleşir.",
+        "Vector3.Lerp işleminde üçüncü parametre 0 iken başlangıç noktası, 0.5 iken tam orta nokta, 1 ve üzerindeyken hedef konum elde edilir.",
+        "Sabit dönüş açısı atamak için Euler açılarını dörtlü rotasyon yapısına çeviren Quaternion.Euler(x, y, z) kullanılır."
+      ],
+      "examTip": "Yazılılarda global vs local Transform komutları, geri hareket (Vector3.back * 5f) yazımı ve Vector3.Lerp metodunun üç parametresi sorulur.",
+      "commonMistake": "Update() içinde Time.deltaTime kullanmadan doğrudan sabit sayı eklemek ya da Lerp'in üçüncü parametresini 0..1 aralığında artırmayı unutmak.",
+      "codeExample": "public Vector3 hedefPozisyon = new Vector3(5f, 0f, 0f);\npublic float animasyonHizi = 2f;\nprivate Vector3 ilkPozisyon;\nprivate float baslangicZamani;\n\nvoid Start()\n{\n    ilkPozisyon = transform.position;\n    baslangicZamani = Time.time;\n}\nvoid Update()\n{\n    float t = (Time.time - baslangicZamani) * animasyonHizi;\n    transform.position = Vector3.Lerp(ilkPozisyon, hedefPozisyon, t);\n}",
+      "textDiagram": "Doğrudan Atama vs Lerp İnterpolasyonu:\n\nAnında Sıçrama : [A] -------------------------> [B] (Tek karede)\nVector3.Lerp   : [A] --(t=0.25)-->(0.5)-->(0.75)--> [B] (Zamana yayılı)"
+    },
+    {
+      "heading": "Karakter Animasyonları ve Animator Controller Mimarisi",
+      "coreIdea": "İnsansı 3B karakterlerin durma (Idle), yürüme (Walking), koşma (Slow Run) ve zıplama (Jumping) hareketlerini yönetmek için Animator bileşeni ve Animator Controller durum makinesi kullanılır. Mixamo gibi kaynaklardan indirilen FBX dosyalarında gereksiz dosya boyutundan kaçınmak için ilk karakter dosyası With Skin, diğer yalnızca animasyon içeren dosyalar Without Skin indirilir. Projeye aktarılan tüm insansı animasyonların Rig sekmesinde Animation Type: Humanoid seçilir ve sürekli tekrar etmesi gereken kliplerde Loop Time açılır (zıplama gibi tek seferliklerde kapatılır). Animator penceresinde Entry varsayılan durumu (Set as Layer Default State), Any State ise hangi durumda olunursa olunsun tetiklenecek geçişleri yönetir; Float, Int, Bool ve Trigger parametreleriyle C# kodundan durum değişimi sağlanır.",
+      "bulletPoints": [
+        "İnsan karakter modelleri için Rig > Animation Type mutlaka Humanoid seçilmelidir; böylece farklı karakter iskeletleri aynı animasyonları paylaşabilir.",
+        "Animator penceresinde desteklenen dört parametre türü Float, Int, Bool ve Trigger'dır; String parametre türü bulunmaz.",
+        "Any State kutusundan çıkan geçiş okları (Make Transition) karakterin o an hangi animasyonda olduğuna bakmaksızın zıplama veya koşmaya geçmesini sağlar.",
+        "C# tarafında GetComponent<Animator>().SetTrigger(\"zipla\") çağrısı Animator içindeki tetikleyici parametreyi ateşler."
+      ],
+      "examTip": "Okul yazılılarında insan karakterler için Animation Type (Humanoid), Loop Time ayarı, Animator parametre türleri (Float, Int, Bool, Trigger - String yok!) ve SetTrigger kodu kesinlikle sorulur.",
+      "commonMistake": "Zıplama animasyonunda Loop Time'ı açık bırakıp karakterin havada sürekli zıplama döngüsüne girmesine yol açmak veya Türkçe karakterli parametre adları kullanmak.",
+      "codeExample": "using UnityEngine;\n\npublic class KarakterAnimasyon : MonoBehaviour\n{\n    private Animator animator;\n    void Start() { animator = GetComponent<Animator>(); }\n\n    void Update()\n    {\n        if (Input.GetKeyDown(KeyCode.W))         animator.SetTrigger(\"yuru\");\n        if (Input.GetKeyDown(KeyCode.Space))     animator.SetTrigger(\"zipla\");\n        if (Input.GetKeyDown(KeyCode.LeftShift)) animator.SetTrigger(\"kos\");\n    }\n}",
+      "textDiagram": "Animator Controller Durum Makinesi:\n\n[Entry] ---> [Idle (Default)] <---> [Walking]\n                  ^\n[Any State] ------+---> (Trigger: \"zipla\") ---> [Jumping] ---> [Exit]"
+    },
+    {
+      "heading": "Animation Penceresi ile Nesne Canlandırma ve Kök Konum Çözümü",
+      "coreIdea": "Kapı açılması, sandık kapağı hareketi veya sahnede kendi ekseninde dönüp alçalıp yükselen ödül kutuları oluşturmak için Window > Animation > Animation penceresinden .anim uzantılı klipler kaydedilir. Add Property ile Transform içindeki Position ve Rotation kanalları eklenir; zaman çizelgesi üzerinde elmas biçimli anahtar kareler (keyframe) yerleştirilerek başlangıç, orta ve bitiş değerleri belirlenir. Ancak sahnede pozisyon animasyonu taşıyan bir nesne çoğaltılıp farklı koordinatlara taşındığında, animasyon dünya koordinatını zorladığı için tüm kopyalar ilk kaydedilen noktaya toplanır. Bu hatayı çözmek için nesne Hierarchy'de boş bir ebeveyn içine alınır (Create Empty Parent), animasyon lokal (0,0,0) merkezine göre düzeltilir ve sahnedeki konumlandırma yalnızca ebeveyn nesne üzerinden yapılır.",
+      "bulletPoints": [
+        "Animation penceresinde kırmızı kayıt düğmesiyle etkileşimli veya zaman çizelgesine tıklayıp Add Keyframe ile manuel anahtar kare eklenir.",
+        "Elmas şeklindeki keyframe simgeleri zaman çizgisinde sağa kaydırıldıkça hareketin tamamlanma süresi uzar ve animasyon yavaşlar.",
+        "Starter Assets sahnelerinde pembe materyal sorunu görülürse Window > Rendering > Render Pipeline Converter ile malzemeler dönüştürülür.",
+        "Ödül nesnesi toplandığında OnCollisionEnter içinde Destroy(temas.transform.gameObject) ile sahneden kaldırılabilir."
+      ],
+      "examTip": "Uygulama ve yazılılarda çoğaltılan animasyonlu nesnelerin neden aynı noktaya toplandığı ve Create Empty Parent ile lokal (0,0,0) çözüm mantığı önemli bir sorudur.",
+      "commonMistake": "Position animasyonu kaydedilmiş bir ödül kutusunu doğrudan kopyalayıp sahneye dağıtmak; oyun başlayınca tüm kutular animasyonun kaydedildiği orijinal koordinata ışınlanır.",
+      "codeExample": "// Ödül Nesnesi Toplama Kodu (Oyuncu Üzerinde)\nusing UnityEngine;\n\npublic class OdulTopla : MonoBehaviour\n{\n    void OnCollisionEnter(Collision temas)\n    {\n        if (temas.gameObject.CompareTag(\"Odul\"))\n            Destroy(temas.transform.gameObject);\n    }\n}",
+      "textDiagram": "Çoğaltılan Animasyonlu Nesne Sorunu ve Çözümü:\n\nHatalı : [Odul1 (Anim: X=5)] ve [Odul2 (Anim: X=5)] --> İkisi de X=5'te üst üste biner!\nDoğru  : [OdulKapsayici1 (X=5)] ---> [Odul (Anim: Local X=0)]\n         [OdulKapsayici2 (X=12)] --> [Odul (Anim: Local X=0)] (Her biri kendi yerinde oynar)"
+    },
+    {
+      "heading": "Fizik Simülasyonları: Kumaş (Cloth), Kırılma ve Eklemler (Joints)",
+      "coreIdea": "Oyun motorunun gerçek zamanlı fizik motoru yalnızca çarpışma değil; araç, robotik, sağlık, şehir, uzay ve doğa simülasyonları üretmek için de kullanılır. Bayrak ve perde gibi esnek yüzeyler için düzleme Cloth bileşeni eklenir; Use Gravity yer çekimini, External Acceleration rüzgârı, Sphere Colliders çarpışan küreyi ve Edit Cloth Constraints kumaşın sabitlenen çivili noktalarını belirler. Nesne kırılma etkisinde ise Blender'daki Cell Fracture eklentisiyle parçalanmış hâli üretilen model prefab yapılır; sağlam kutuya tıklandığında (OnMouseDown) sağlam nesne Destroy edilip aynı konuma Convex Mesh Collider'lı kırık prefab Instantiate edilir. Kapı ve salıncak gibi menteşeli mekanizmalar ise Fixed, Spring ve Anchor/Axis/Limits ayarlı Hinge Joint bileşenleriyle kurulur.",
+      "bulletPoints": [
+        "Cloth simülasyonunda yüzeydeki nokta/üçgen sayısı arttıkça kumaş daha gerçekçi kıvrılır ancak işlemci hesaplama maliyeti yükselir.",
+        "Kırık nesne parçalarına Mesh Collider eklendiğinde fizik motorunun çarpışma hesaplayabilmesi için Convex seçeneği aktif edilmelidir.",
+        "Joint türleri üç gruptur: Sabit Eklem (Fixed), Menteşe Eklem (Hinge) ve Yay Eklem (Spring); çok oyunculu ağ oyunlarında hızlı çarpışma kararsızlığı nedeniyle dikkatli kullanılmalıdır.",
+        "Hinge Joint eklenen bir kapıda Anchor menteşe noktasını, Axis dönüş eksenini, Spring kendi kendine kapanmayı ve Edit Angular Limits açılma sınırını belirler."
+      ],
+      "examTip": "Yazılılarda Cloth bileşeni özellikleri (External Acceleration, Constraints), üç Joint çeşidi (Sabit, Menteşe, Yay) ve kırılma efektinin prefab değişim mantığı sorulur.",
+      "commonMistake": "Kumaş nesnesinde Edit Cloth Constraints ile sabit nokta belirlemeyi unutmak (kumaş yere düşüp sahneden kaybolur) veya kırık parçalarda Mesh Collider'ın Convex kutusunu işaretlememek.",
+      "codeExample": "// Tıklandığında Sağlam Nesneyi Kırık Prefab ile Değiştirme\nusing UnityEngine;\n\npublic class YokEdilebilir : MonoBehaviour\n{\n    public GameObject kirikPrefab;\n    void OnMouseDown()\n    {\n        Instantiate(kirikPrefab, transform.position, transform.rotation);\n        Destroy(gameObject);\n    }\n}",
+      "textDiagram": "Fiziksel Efekt Bileşenleri:\n\n[Cloth]       --> External Acceleration (Rüzgâr) + Constraints (Sabit uçlar)\n[Kırılma]     --> OnMouseDown: Instantiate(kirikPrefab) + Destroy(saglam)\n[Hinge Joint] --> Anchor (Menteşe) + Axis + Spring + Edit Angular Limits"
+    },
+    {
+      "heading": "Parçacık Sistemleri, Su Yüzeyi (Ocean) ve Ragdoll Simülasyonu",
+      "coreIdea": "Yağmur, kar, havai fişek, şelale ve patlama gibi doğa olayları Particle System bileşeniyle üretilir; burada Shape (örneğin geniş alandan kar yağdırmak için Rectangle), Start Speed, Max Particles, Size/Rotation/Color over Lifetime, Collision, Lights ve Trails modülleri kullanılır. HDRP (High Definition Render Pipeline) projelerinde GameObject > Water Surface > Ocean Sea or Lake ile gerçekçi dalga, gelgit, su altı kırılımı (Refraction/Scattering) ve Caustics ışık oyunları oluşturulabilir; suyun görünmesi için Sky and Fog Volume içine Water Rendering eklenmelidir. Karakterlerin bayılma veya devrilme anında fizik kurallarıyla yere serilmesi içinse 3D Object > Ragdoll sihirbazıyla kemikler eşleştirilir; normal oyunda kemik Rigidbody'leri isKinematic=true ve Animator açık tutulur, çarpma anında isKinematic=false yapılıp Animator kapatılarak AddForceAtPosition uygulanır.",
+      "bulletPoints": [
+        "Sis, yağmur veya görsel derinlik efektleri fizik motoru desteği gerektiren kırılma, kumaş ve ragdoll gibi sistemlerden farklı çalışır.",
+        "Mobil veya WebGL gibi sınırlı donanımlarda Particle System içindeki Max Particles değeri düşürülerek FPS korunur.",
+        "HDRP su sisteminde simülasyon dalga boyutu Simulation > Distant Wind Speed ayarıyla, ışık geçirgenliği Absorption Distance ile kontrol edilir.",
+        "Ragdoll aktifleştiğinde Animator devre dışı bırakılmazsa animasyon klibi fizik motorunun kemikleri düşürmesini engeller."
+      ],
+      "examTip": "Yazılılarda Particle System kullanım alanları (kar, yağmur, patlama), fizik desteği gerektirmeyen efektler (sis) ve Ragdoll etkisinde Animator'ın kapatılması gerektiği sorulur.",
+      "commonMistake": "Ragdoll kurulu karakteri fiziksel olarak düşürmek isterken Animator bileşenini açık bırakmak veya HDRP sahnesinde Water Rendering override'ını aktif etmeden su yüzeyinin görünmesini beklemek.",
+      "codeExample": "// Ragdoll Açma/Kapatma ve Tıklanan Noktaya Kuvvet Uygulama Mantığı\nvoid EnableRagdoll(Vector3 kuvvet, Vector3 vurusNoktasi, Rigidbody enYakinKemik)\n{\n    foreach (Rigidbody rb in ragdollKemikleri)\n        rb.isKinematic = false;   // Fizik motoru devralır\n    animator.enabled = false;     // Animasyon kapatılır\n    enYakinKemik.AddForceAtPosition(kuvvet, vurusNoktasi, ForceMode.Impulse);\n}",
+      "textDiagram": "Ragdoll Durum Geçişi:\n\n[Normal Oynanış] : Animator = AÇIK  | Kemik Rigidbodies isKinematic = true\n       |\n  (Vuruş / Raycast)\n       v\n[Ragdoll Modu]   : Animator = KAPALI | Kemik Rigidbodies isKinematic = false + AddForce"
+    },
+    {
+      "heading": "Işık Türleri, Özellikleri ve Gölge Yönetimi",
+      "coreIdea": "Sahnenin atmosferini, derinliğini ve zaman algısını belirleyen aydınlatma sistemi dört temel Light türüyle kurulur. Varsayılan sahnede güneş işlevi gören Directional Light tek yönde sonsuza ışık yayar; bu nedenle sahnedeki konumunu (Position) değiştirmek gölgelerin yönünü etkilemez, yalnızca döndürme açısı (Rotation) gündüz-gece güneş açısını ve gölgeleri değiştirir. Spot Light el feneri veya araç farı gibi koni biçiminde, Point Light oda ampulü gibi merkezden her yöne belirli çapta, Area Light (yalnızca Baked modda) ise tavan floresanı gibi dikdörtgen/disk yüzeyden ışık yayar. Light bileşeninde Color, Intensity, Mode (Realtime, Mixed, Baked), Shadow Type, Indirect Multiplier, sis halkası ekleyen Draw Halo ve mercek parlaması üreten Flare ayarlanır.",
+      "bulletPoints": [
+        "Directional Light'ta yalnızca Rotation değerleri güneşin açısını ve gölge yönünü belirler; Position değişikliği aydınlatmayı değiştirmez.",
+        "Mode seçeneğinde Realtime çalışma anında dinamik hesaplanır, Baked ise Window > Rendering > Lighting üzerinden önceden ışık haritasına fırınlanır.",
+        "Area Light gerçek zamanlı performans maliyeti yüksek olduğu için yalnızca Baked (fırınlanmış) modda çalışır.",
+        "Karmaşık sahnelerde uzun süren fırınlama beklemelerini önlemek için Lighting penceresindeki Auto Generate kapatılıp elle Bake alınır."
+      ],
+      "examTip": "Yazılılarda dört ışık türünün (Directional, Spot, Point, Area) karşılaştırması ve Directional Light'ın yerini değiştirmenin gölge yönünü etkilemeyeceği bilgisi klasik sorudur.",
+      "commonMistake": "Güneş ışığının (Directional Light) konumunu sağa-sola taşıyarak gölgelerin yönünü değiştirmeye çalışmak (güneş yönü yalnızca Rotation ile değişir).",
+      "codeExample": "// Güneş Işığını Kod ile Döndürme ve Şiddetini Ayarlama\npublic Light gunesIsigi;\nvoid Update()\n{\n    gunesIsigi.transform.Rotate(Vector3.right * 10f * Time.deltaTime);\n    gunesIsigi.intensity = 1.2f;\n}",
+      "textDiagram": "4 Temel Işık Türü:\n\nDirectional (Güneş) : Tüm sahneye paralel ışın  (Sadece Rotation etkiler)\nSpot (Fener)        : Koni açılı yönlü huzme    (Konum + Rotation etkiler)\nPoint (Ampul)       : Küresel çapta her yöne    (Konum + Range etkiler)\nArea (Floresan)     : Dikdörtgen/Disk yüzey     (Yalnızca Baked mode)"
+    },
+    {
+      "heading": "Çoklu Kamera Sistemi ve Ekran Geçiş (Fade) Efekti",
+      "coreIdea": "Oyunculara birinci şahıs (FPS), üçüncü şahıs (TPS) veya tepe kamerası gibi farklı bakış açıları arasında geçiş özgürlüğü sunmak oynanışı zenginleştirir. Bunun için karakterin altına yerleştirilen birden çok Camera nesnesi bir dizide tutulur ve başlangıçta yalnızca ilk kamera aktif bırakılır. Klavyeden bir tuşa (örneğin C tuşu) basıldığında keskin sıçrama yerine yumuşak göz kırpması efekti vermek için ekranı kaplayan (Stretch) siyah bir UI Image nesnesine Canvas Group eklenir. Coroutine içinde fadeCanvasGroup.alpha değeri Time.deltaTime / fadeSuresi hızında 0'dan 1'e çıkarılıp ekran karartılır, aktif kamera değiştirilir ve alpha tekrar 1'den 0'a indirilerek yeni kameraya pürüzsüz geçiş tamamlanır.",
+      "bulletPoints": [
+        "FPS oyunlarında imlecin ekranda taşmaması için Cursor.lockState = CursorLockMode.Locked ve Cursor.visible = false ayarlanır; OnDestroy() içinde serbest bırakılır.",
+        "Canvas Group bileşeni içindeki Alpha değeri altındaki tüm UI ögelerinin saydamlığını tek noktadan 0 ile 1 arasında kontrol eder.",
+        "Kamerayı karartan siyah Image'ın tıklamaları engellememesi için Interactable / Raycast Target seçenekleri kapalı tutulur.",
+        "Kamera dizisi indeksi son kamerayı geçtiğinde başa sararak (if (aktifKamera >= dizi.Length) aktifKamera = 0) döngüsel geçiş sağlanır."
+      ],
+      "examTip": "Sınavlarda FPS vs TPS kamera farkı, çoklu kamera geçişinde CanvasGroup Alpha ile Coroutine kullanımı ve Audio Listener çakışması sorulur.",
+      "commonMistake": "Sahneye birden çok kamera eklerken ekstra kameralardaki Audio Listener bileşenini açık bırakıp Console'da sürekli 'There are 2 audio listeners in the scene' uyarısı almak.",
+      "codeExample": "private IEnumerator SwitchCameraWithFade(int yeniIndeks)\n{\n    while (fadeCanvasGroup.alpha < 1f) {\n        fadeCanvasGroup.alpha += Time.deltaTime / fadeSuresi;\n        yield return null;\n    }\n    foreach (Camera cam in oyuncuKameralari) cam.gameObject.SetActive(false);\n    oyuncuKameralari[yeniIndeks].gameObject.SetActive(true);\n    while (fadeCanvasGroup.alpha > 0f) {\n        fadeCanvasGroup.alpha -= Time.deltaTime / fadeSuresi;\n        yield return null;\n    }\n}",
+      "textDiagram": "Çoklu Kamera Fade Geçiş Adımları:\n\n[Kamera 1 Aktif] --> (C Tuşu) --> [Alpha 0->1 Kararır] --> [Kamera 2 Aktif] --> [Alpha 1->0 Açılır]"
+    },
+    {
+      "heading": "Kuş Bakışı Mini Harita (Minimap) ve Katman Maskeleme",
+      "coreIdea": "Açık dünya ve platform oyunlarında oyuncunun çevresini ve konumunu hızlıca görmesi için ekran köşesine kuş bakışı mini harita yerleştirilir. Karakterin tepesinden aşağıya bakan ikinci bir kamera eklenip perspektif bozulmasını önlemek amacıyla Orthographic mod seçilir; ana kameranın Priority değeri 0, mini harita kamerasının Priority değeri -1 yapılarak oyun ekranını devralması önlenir ve Audio Listener bileşeni silinir. Assets içinde oluşturulan Render Texture dosyası mini harita kamerasının Output Texture alanına, aynı zamanda UI Canvas içindeki Raw Image bileşeninin Texture alanına bağlanır. Haritayı yuvarlak göstermek için Raw Image bir Mask (Source Image: Knob) bileşenli Image içine alınır; oyuncuyu temsil eden ok simgesi (Quad) ise Layer ve Culling Mask ayarlarıyla yalnızca mini haritada görünecek şekilde izole edilir.",
+      "bulletPoints": [
+        "Orthographic kamera derinlik perspektifini kaldırarak tüm nesneleri uzaklıktan bağımsız eşit ölçekte düz harita gibi görüntüler.",
+        "Sahnede her zaman yalnızca tek bir aktif Audio Listener bulunmalıdır; ek kameralardaki Audio Listener bileşeni silinmelidir.",
+        "Render Texture bir kameranın gördüğü canlı görüntüyü doku olarak saklayıp UI üzerindeki Raw Image bileşenine aktarır.",
+        "Culling Mask filtresi sayesinde oyuncu ok simgesi (minimap layer) mini harita kamerasında görünürken ana kameradan gizlenir."
+      ],
+      "examTip": "Yazılılarda mini harita kamerasının neden Orthographic seçildiği, Render Texture + Raw Image bağlantısı ve Culling Mask ile katman gizleme mantığı sorulur.",
+      "commonMistake": "UI Image içine doğrudan Render Texture atamaya çalışmak (Render Texture göstermek için Image değil Raw Image bileşeni kullanılmalıdır).",
+      "codeExample": "// Minimap Kurulum Özeti\n1. Player altına minimapCamera ekle -> Projection: Orthographic, Priority: -1, AudioListener SİL\n2. Assets > Create > Render Texture (MinimapRT)\n3. minimapCamera.Output Texture = MinimapRT  |  UI RawImage.Texture = MinimapRT\n4. Mask (Knob) ile yuvarlak çerçeve + Layer/Culling Mask ile simge izolasyonu",
+      "textDiagram": "Minimap Veri Akışı:\n\n[Oyuncu Tepesi] -> [minimapCamera (Orthographic, Culling Mask: minimap+cevre)]\n                          |\n                   (Output Texture)\n                          v\n                   [Render Texture] ---> [UI Raw Image] <--- [Parent Image + Mask(Knob)]"
+    },
+    {
+      "heading": "Gerçek Zamanlı Yansımalar ve HDRP Atmosfer Teknikleri",
+      "coreIdea": "Cam, su ve cilalı metal yüzeylerin gerçekçi ışık tepkisi vermesi için sahnede özel aydınlatma ve atmosfer nesneleri kullanılır. Reflection Probes çevredeki görüntüyü yakalayıp parlak yüzeylere yansıtırken, Light Probe hareketli nesnelerin üzerine düşen dolaylı ışığı hesaplar. Statik nesneler için önceden fırınlanan Lightmapping sonuçları Lightmap Textures dosyalarında saklanır; yüzeylerin birleşim köşelerindeki doğal koyulaşmalar Ambient Occlusion ile derinleştirilir. HDRP (High Definition Render Pipeline) şablonunda ise Global Volume üzerinden Volumetric Fog (hacimsel sis) yönetilir, yüzeylere leke/iz eklemek için Decals, el feneri halkası veya bulut gölgesi gibi desenli ışık projeksiyonları içinse Light Cookies kullanılır.",
+      "bulletPoints": [
+        "Reflection Probes su ve metal yüzeylerde gerçek zamanlı veya önceden hesaplanmış ayna yansıması kalitesini artırır.",
+        "Lightmapping statik ışıkların hesaplamasını geliştirme aşamasında (Bake) yaparak oyun çalışma anındaki GPU yükünü ciddi oranda azaltır.",
+        "Volumetric Fog ışık huzmelerinin sisli ortamdaki dağılımını simüle eder; Decals ise duvarlara grafiti, mermi izi veya çamur ekler.",
+        "Light Cookies bir ışık kaynağının önüne konan maske dokusu gibi davranarak zemine bulut veya pencere gölgesi desenleri düşürür."
+      ],
+      "examTip": "Sınavlarda Reflection Probe, Light Probe, Lightmapping, Ambient Occlusion, Volumetric Fog, Decals ve Light Cookies kavramlarının eşleştirilmesi sorulur.",
+      "commonMistake": "Hareketli nesnelerin statik Lightmapping dokularından otomatik aydınlanacağını sanmak; dinamik nesneler için sahneye Light Probe yerleştirilmelidir.",
+      "codeExample": "// HDRP Sahne Atmosfer ve Aydınlatma Bileşenleri\n// Global Volume   -> Volumetric Fog, Exposure, Ambient Occlusion\n// Reflection Probe-> Parlak/metal/su yüzey yansımaları\n// Light Probe     -> Dinamik karakterlerin sahne ışığını alması\n// Decal Projector -> Yüzeylere iz, kir, etiket basma",
+      "textDiagram": "Gelişmiş Aydınlatma ve Atmosfer Sözlüğü:\n\nReflection Probe  --> Yüzey yansımaları (cam, su, metal)\nLight Probe       --> Dinamik nesnelerin ışık/gölge uyumu\nLightmapping      --> Statik ışıkların önceden dokuya fırınlanması\nAmbient Occlusion --> Köşe ve girinti gölge derinliği\nDecals / Cookies  --> Yüzey çıkartmaları / Desenli ışık maskeleri"
+    },
+    {
+      "heading": "Doğa Tasarımı: Terrain Tools, Fırçalar ve Bitki Örtüsü",
+      "coreIdea": "Doğal açık dünya sahneleri oluştururken Package Manager'dan kurulan Terrain Tools ve örnek varlık paketi (Terrain Sample Assets) arazi şekillendirme yeteneklerini büyük ölçüde genişletir. Paint Terrain altında Stamp Terrain damga fırçalarıyla hazır tepe desenleri basılır; Erosion su ve rüzgâr aşınması ekler; Sculpt ve Set Height yükseklik düzenler; Transform (Twist, Pinch, Smudge) ve Effects (Slope Flatten, Sharpen Peaks) araziyi biçimlendirir. Mağara girişi veya tünel gibi geçitler açmak için Paint Holes kullanılır (Ctrl ile kapatılır); keskin yamaçlar Smooth Height ile yumuşatılır. Paint Texture ile doku katmanları boyandıktan sonra ağaç ve rüzgârda salınan çimen nesneleri tek tek yerleştirilmek yerine toplu boyama fırçasıyla araziye serpilir; Shift tuşu ise boyanan ağaç/çimenleri siler.",
+      "bulletPoints": [
+        "Küçük ve orta ölçekli projelerde GPU'yu yormamak için URP (Universal Render Pipeline), en yüksek görsel gerçekçilikte ise HDRP seçilir.",
+        "Paint Holes fırçası Terrain yüzeyinde şeffaf delikler açarak yer altı mağarası veya tünel girişi yapmaya imkân tanır.",
+        "Paint Texture katmanlarında eklenen ilk doku katmanı otomatik olarak tüm arazi zeminini kaplar; sonraki katmanlar fırçayla boyanır.",
+        "Yeni projeye çok büyük ve aşırı nesneli bir haritayla başlamak test ve performans iyileştirme sürecini zorlaştırır."
+      ],
+      "examTip": "Yazılılarda Terrain üzerinde delik açan araç (Paint Holes), aşınma ekleyen araç (Erosion), URP ile HDRP farkı ve Shift tuşunun silme/yumuşatma işlevi sorulur.",
+      "commonMistake": "Ağaç ve çimenleri Terrain üzerine tek tek GameObject olarak sürükleyip yüzlerce ayrı nesneyle sahneyi ağırlaştırmak yerine Terrain ağaç/detay fırçasını kullanmamak.",
+      "codeExample": "// Terrain Tools Araç Özeti\n// Stamp Terrain : Damga fırçasıyla hazır dağ/tepe şekli basar\n// Erosion       : Rüzgâr ve su aşınması uygular\n// Paint Holes   : Zeminde delik açar (Ctrl + Tık ile kapatır)\n// Smooth Height : Keskin köşeleri yumuşatır\n// Paint Trees   : Ağaç/çimen boyar (Shift + Tık ile siler)",
+      "textDiagram": "Terrain Tools İş Akışı:\n\n[Terrain Ekle] --> [Shape: Stamp / Sculpt / Erosion / Paint Holes]\n                          |\n                          v\n                   [Paint Texture: Çoklu Zemin Katmanları]\n                          |\n                          v\n                   [Ağaç & Çimen Fırçası (Rüzgâr Etkili)]"
+    },
+    {
+      "heading": "Bulut Veri Tabanı (Firestore) ile Sohbet ve Diyalog Sistemi",
+      "coreIdea": "Çok oyunculu projelerde oyuncuların birbirleriyle iletişim kurması için bulut tabanlı NoSQL veri tabanı Cloud Firestore kullanılır. Firebase Console'da proje ve Firestore veri tabanı oluşturulduktan sonra indirilen google-services.json ve Unity SDK paketi projeye eklenir. Canvas üzerinde kullanıcı adı, mesaj geçmişi (TextMeshProUGUI), mesaj kutusu (TMP_InputField) ve gönder butonu (Button) yerleştirilir. C# scriptinde StartChatListener() metodu chatTable koleksiyonunu timeStamp sırasıyla gerçek zamanlı dinleyerek (Listen) gelen yeni mesajları ekrana basar; SendChatMessage() metodu ise sunucu zaman damgasıyla (FieldValue.ServerTimestamp) mesajı AddAsync() üzerinden buluta yazar. İletişim sistemlerinde kişisel verilerin korunması ve istenmeyen/küfürlü kelimelerin filtrelenmesi güvenlik açısından zorunludur.",
+      "bulletPoints": [
+        "SDK (Software Development Kit) dış servislerin (Firebase gibi) oyun motoru içinde kullanılmasını sağlayan hazır kütüphane ve araç setidir.",
+        "Asenkron bulut çağrılarından dönen sonuçların Unity arayüzünü güvenli güncelleyebilmesi için ContinueWithOnMainThread() kullanılır.",
+        "Enter tuşuyla (KeyCode.Return veya KeypadEnter) hızlı mesaj gönderme ve gönderim sonrası InputField'ı temizleyip odaklama kullanıcı deneyimini artırır.",
+        "Sohbet pencerelerinde küfür/sakıncalı kelime temizleme ve hassas kullanıcı bilgilerini gizleme temel güvenlik önlemleridir."
+      ],
+      "examTip": "Yazılılarda SDK açılımı, Firestore gerçek zamanlı dinleme (Listen) ile veri ekleme (AddAsync) mantığı ve sohbet sisteminde alınması gereken güvenlik/filtreleme önlemleri sorulur.",
+      "commonMistake": "Arka plan thread'inde çalışan Firebase görevinden dönen metni doğrudan UI TextMeshPro nesnesine yazmaya çalışıp ContinueWithOnMainThread kullanmamak.",
+      "codeExample": "// Firestore'a Zaman Damgalı Mesaj Gönderme\nDictionary<string, object> yeniMesaj = new Dictionary<string, object>\n{\n    { \"timeStamp\", FieldValue.ServerTimestamp },\n    { \"name\", kullaniciAdi },\n    { \"message\", mesajMetni }\n};\ndb.Collection(\"chatTable\").AddAsync(yeniMesaj).ContinueWithOnMainThread(task => {\n    if (task.IsCompleted) messageInput.text = \"\";\n});",
+      "textDiagram": "Bulut Sohbet Veri Akışı:\n\n[Oyuncu A (TMP_InputField)] --(AddAsync)--> [Cloud Firestore: chatTable]\n                                                   |\n                                              (.Listen)\n                                                   v\n[Oyuncu B (TextMeshProUGUI)] <----(UpdateChatUI)---+"
+    },
+    {
+      "heading": "Gece-Gündüz Döngüsü ve Şehir İçi Araç Rota Sistemi",
+      "coreIdea": "Açık dünya oyunlarında zamanın geçtiğini hissettirmek için güneş (Sun) ve ay (Moon) ışık kaynakları 360 derecelik yörüngede döndürülür. gunZamani değişkeni her karede Time.deltaTime / gunSuresi kadar artırılıp 0..1 arasında döngüye alınır; Sun nesnesinin X rotasyonu gunZamani * 360f, tam zıttında duran Moon nesnesinin rotasyonu ise gunZamani * 360f + 180f olarak güncellenir ve gece aralığında (0.55..0.99) yıldız parçacık sistemi aktif edilir. Şehir ortamlarında trafik akışı kurmak içinse her biri bir sonraki hedefi gösteren (sonrakiHedef) düğüm noktaları yerleştirilir; araç FixedUpdate() içinde hedefe doğru yön vektörü hesaplar, Quaternion.Slerp ile yumuşak dönüş yapar ve Vector3.Distance < 2f olduğunda sıradaki hedefe geçer. OnDrawGizmos() ile sahne editöründe rota çizgileri renkli çizdirilir.",
+      "bulletPoints": [
+        "gunZamani %= 1.0f mod işlemi gün döngüsünün 1.0 değerine ulaştığında sıfırlanıp kesintisiz yeni güne başlamasını sağlar.",
+        "GameObject.Find(\"Sun\") ile isim üzerinden arama yapıldığı için Hierarchy'deki Sun ve Moon adlarının değişmemesi gerekir.",
+        "Araç yöneliminde Quaternion.LookRotation(yon) ile hedef açısı hesaplanır, Quaternion.Slerp() ile köşelerde ani kırılma yerine akıcı dönüş elde edilir.",
+        "OnDrawGizmos() metodu yalnızca geliştirme sırasında Scene görünümünde hata ayıklama çizgileri (Gizmos.DrawLine) çizdirir."
+      ],
+      "examTip": "Yazılılarda gece-gündüz kodunda Ay açısının neden +180 derece kaydırıldığı, Quaternion.Slerp görevi ve OnDrawGizmos() metodunun işlevi sorulur.",
+      "commonMistake": "Araç hedefe ulaştığında sonrakiHedef bileşeninin null olup olmadığını kontrol etmeden erişmeye çalışıp rota sonunda NullReferenceException hatası almak.",
+      "codeExample": "// Gece-Gündüz Döngüsü ve Hedef Takip Özeti\ngunZamani = (gunZamani + Time.deltaTime / gunSuresi) % 1.0f;\nsunTransform.rotation  = Quaternion.Euler(gunZamani * 360f, 0f, 0f);\nmoonTransform.rotation = Quaternion.Euler(gunZamani * 360f + 180f, 0f, 0f);\nyildizlar.SetActive(gunZamani > 0.55f && gunZamani < 0.99f);\n\n// Araç Hedefe Yönelme (FixedUpdate)\nVector3 yon = (hedef.position - transform.position).normalized;\nrb.velocity = yon * aracHizi;\ntransform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(yon), Time.deltaTime * donusHizi);",
+      "textDiagram": "Gece-Gündüz ve Şehir Waypoint Zinciri:\n\n[Güneş (0°)] <==== 180° Karşıt Yörünge ====> [Ay (180°)]\n\nŞehir Trafik Düğümleri:\n[Hedef 1] --(Kırmızı Gizmo)--> [Hedef 2] --(Kırmızı Gizmo)--> [Hedef 3]\n    ^ (Araç Distance < 2f olunca sonraki hedefe geçer)"
+    },
+    {
+      "heading": "Raycast ile Kara, Hava ve Su Araçlarına Geçiş Kontrolü",
+      "coreIdea": "Büyük haritalarda oyuncunun yürümekten çıkıp arabaya, pervaneli uçağa veya jet/tekne gibi araçlara binip sürebilmesi oynanışı çeşitlendirir. Karakterin önünden ileri doğru belirli mesafede (örneğin 5 birim) görünmez bir ışın fırlatan Physics.Raycast(isin, out RaycastHit hit, mesafe) komutu çarpılan nesnenin Tag bilgisini (\"araba\", \"ucak1\", \"ucak2\") kontrol eder. Oyuncu etkileşim tuşuna (KeyCode.E) bastığında karakterin ThirdPersonUserControl ve Animator bileşenleri kapatılır, binilen aracın kontrol bileşeni (CarUserControl veya AeroplaneUserControl) açılır ve kameranın SmoothFollow.target hedefi araca devredilir. Tekrar E tuşuna basıldığında tüm araç kontrolleri kapatılıp kontrol ve kamera tekrar karaktere geri verilir.",
+      "bulletPoints": [
+        "Physics.Raycast sanal bir ışın göndererek menzil içindeki ilk Collider temasını RaycastHit yapısında geri döndürür.",
+        "Işının yerin hemen dibinden değil karakterin gövde hizasından çıkması için başlangıç yüksekliğine +1 birim (transform.position.y + 1) eklenir.",
+        "Araç geçişinde hem hareket scriptinin hem de karakter Animator'ının kapatılması, karakterin araç içindeyken yürüme animasyonu oynatmasını önler.",
+        "SmoothFollow bileşeninin target özelliği değiştirildiğinde tek bir kamera tüm karakter ve araçları yumuşakça takip edebilir."
+      ],
+      "examTip": "Yazılılarda Physics.Raycast metodunun ne işe yaradığı, araç binme/inme sırasında neden kontrol scriptlerinin enabled=false/true yapıldığı sorulur.",
+      "commonMistake": "Araca binerken sadece aracın kontrol scriptini açıp oyuncunun ThirdPersonUserControl scriptini açık bırakmak (aynı anda hem karakter hem araç hareket eder).",
+      "codeExample": "Ray isin = new Ray(transform.position + Vector3.up, transform.forward);\nif (Physics.Raycast(isin, out RaycastHit hit, 5f) && Input.GetKeyDown(KeyCode.E))\n{\n    if (hit.transform.CompareTag(\"araba\"))\n    {\n        araclar[0].GetComponent<CarUserControl>().enabled = true;\n        GetComponent<ThirdPersonUserControl>().enabled = false;\n        GetComponent<Animator>().enabled = false;\n        kamera.target = araclar[0].transform;\n    }\n}",
+      "textDiagram": "Raycast Araç Geçiş Mantığı:\n\n[Oyuncu] --(Ray 5m + Tag:\"araba\" + E Tuşu)--> [CarUserControl = TRUE]\n                                              [ThirdPersonControl = FALSE]\n                                              [SmoothFollow.target = Araba]"
+    },
+    {
+      "heading": "Oyun Sesleri: Dosya Formatları, 3B Ses ve SoundManager",
+      "coreIdea": "Görsel geri bildirimleri tamamlayan ses efektleri ve müzikler için telifsiz CC0 (Public Domain) kaynaklardan yararlanılır. Oyun motorunda kayıpsız yüksek kaliteli efektler için WAV ve AIFF, uzun süreli sıkıştırılmış müzikler için MP3, mobil ve web projelerinde açık kaynak sıkıştırma avantajı sunan OGG formatları kullanılır. İçe aktarılan seslerde Force To Mono, Load in Background ve Ambisonic gibi ayarlar bellek/performans dengesini belirler. Sahnede Audio Source bileşeniyle tüm haritada duyulan genel müzik (Loop açık, Spatial Blend = 0) veya yalnızca yaklaşıldığında duyulan 3B bölgesel ses (Spatial Blend = 1, Max Distance, Logarithmic/Linear/Custom Rolloff) kurulur. Kod tarafında Play(), PlayDelayed(), önceki sesi kesmeden efekt çalan PlayOneShot() ve Stop() kullanılır; UI Slider/Toggle tercihleri PlayerPrefs ile saklanır ve sahneler arası kesintisiz müzik için DontDestroyOnLoad Singleton deseni uygulanır.",
+      "bulletPoints": [
+        "Spatial Blend değeri 0 (2B) iken ses her yerden eşit duyulur; 1 (3B) yapıldığında oyuncunun ses kaynağına uzaklığına göre ses şiddeti azalır.",
+        "Logarithmic Rolloff uzaklaştıkça doğal ve hızlı ses düşüşü sağlarken, Linear Rolloff mesafeyle doğru orantılı azalır.",
+        "Play() çalan mevcut sesi baştan başlatırken, PlayOneShot(AudioClip) arka plandaki sesi kesmeden kısa efekti üzerine bindirerek çalar.",
+        "Singleton yapısındaki SesYoneticisi sınıfı Awake() içinde DontDestroyOnLoad(gameObject) çağırarak sahne geçişlerinde müziğin kesilmesini engeller."
+      ],
+      "examTip": "Yazılılarda WAV/MP3/OGG/AIFF farkları, Play() ile PlayOneShot() farkı, Spatial Blend (2B/3B) ve DontDestroyOnLoad() işlevi sıkça sorulur.",
+      "commonMistake": "Zıplama veya ateş etme efektini arka plan müziğiyle aynı AudioSource'ta Play() ile çalıp müziği kesintiye uğratmak (bunun yerine PlayOneShot kullanılmalıdır).",
+      "codeExample": "// UI Slider & Toggle ile Ses Yönetimi ve Efekt Çalma\npublic void SesAcKapa(bool acikMi)\n{\n    audioSource.mute = !acikMi;\n    PlayerPrefs.SetInt(\"music\", acikMi ? 1 : 0);\n}\npublic void SesSeviyesi(float deger)\n{\n    audioSource.volume = deger;\n    PlayerPrefs.SetFloat(\"volume\", deger);\n}\n// Efekt çalarken: audioSource.PlayOneShot(ziplamaKlibi);",
+      "textDiagram": "Ses Dosyası ve Audio Source Seçenekleri:\n\nFormatlar : WAV/AIFF (Kayıpsız) | MP3 (Sıkıştırılmış) | OGG (Açık kaynak/Mobil)\n2B Ses    : Spatial Blend = 0 (Arka plan müziği + Loop)\n3B Ses    : Spatial Blend = 1 + Max Distance + Logarithmic Rolloff\nKodlama   : Play() [Baştan] | PlayOneShot() [Üstüne Efekt] | DontDestroyOnLoad()"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İnsan karakteri modelleri oyun motoruna aktarılırken farklı animasyon kliplerini aynı iskelet yapısında sorunsuz çalıştırabilmek için Rig sekmesindeki Animation Type seçeneği ne olmalıdır?",
+      "options": [
+        "Legacy",
+        "Humanoid",
+        "Generic",
+        "Sprite"
+      ],
+      "correctIndex": 1,
+      "explanation": "İnsansı karakterlerde kemik yapısını standartlaştıran Animation Type: Humanoid seçeneği tercih edilir; böylece Mixamo gibi platformlardan gelen farklı yürüme ve koşma animasyonları karakterle uyumlu çalışır."
+    },
+    {
+      "question": "Animator penceresinde durumlar arası geçiş şartlarını kontrol etmek amacıyla tanımlanan parametre türleri arasında aşağıdakilerden hangisi YER ALMAZ?",
+      "options": [
+        "Float",
+        "Bool",
+        "Trigger",
+        "String"
+      ],
+      "correctIndex": 3,
+      "explanation": "Animator Controller yalnızca Float, Int, Bool ve Trigger olmak üzere dört parametre türünü destekler; String veri türünde Animator parametresi tanımlanamaz."
+    },
+    {
+      "question": "Sahnedeki gölgelerin yönünü ve gündüz-gece güneş açısını değiştirmek isteyen bir geliştirici hangi ışık kaynağı üzerinde hangi işlemi yapmalıdır?",
+      "options": [
+        "Directional Light nesnesinin sahnedeki Position değerini değiştirmelidir.",
+        "Directional Light nesnesinin Rotation açı değerini değiştirmelidir.",
+        "Area Light nesnesinin Mode özelliğini Realtime yapmalıdır.",
+        "Point Light nesnesinin yalnızca Shadow Type özelliğini kapatmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Directional Light güneş gibi sonsuz mesafeden paralel ışınlar gönderdiği için sahnedeki konumunun (Position) değişmesi gölge yönünü etkilemez; gölge ve güneş açısı yalnızca Rotation ile değişir."
+    },
+    {
+      "question": "Kuş bakışı mini harita (Minimap) tasarımında mini harita kamerasının ürettiği görüntüyü kullanıcı arayüzünde (UI) göstermek için hangi iki varlık/bileşen doğrudan eşleştirilir?",
+      "options": [
+        "Render Texture ve Raw Image",
+        "Audio Source ve Slider",
+        "Mesh Filter ve Button",
+        "Hinge Joint ve Cloth"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mini harita kamerasının Output Texture özelliğine atanan Render Texture, Canvas üzerindeki Raw Image bileşeninin Texture alanına bağlanarak canlı üstten görüntüyü ekrana yansıtır."
+    },
+    {
+      "question": "Halihazırda çalmakta olan bir arka plan sesini kesintiye uğratmadan üzerine tek seferlik kısa bir etkileşim ses efekti çalmak için AudioSource üzerinde hangi metot kullanılmalıdır?",
+      "options": [
+        "Play()",
+        "Stop()",
+        "PlayOneShot(AudioClip)",
+        "LoadInBackground()"
+      ],
+      "correctIndex": 2,
+      "explanation": "Play() komutu mevcut çalan klibi durdurup baştan başlatırken, PlayOneShot(AudioClip) metodu çalan sesi kesmeden belirtilen ses efektini bir kez üzerine bindirerek oynatır."
+    }
+  ]
+}

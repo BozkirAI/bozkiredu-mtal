@@ -1,0 +1,172 @@
+{
+  "id": "9-ortak-mga-u7",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 7,
+  "title": "Teknolojik Gelişmeler ve Endüstriyel Dönüşüm",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Endüstri 1.0'dan Endüstri 4.0'a Tarihsel Gelişim",
+      "coreIdea": "Üretim biçimleri tarihsel süreçte buhar gücünden elektriğe, ardından bilgisayarlı otomasyona ve günümüzde nesnelerin interneti ile yapay zekânın birleştiği Endüstri 4.0 dönemine evrilmiştir.",
+      "bulletPoints": [
+        "Endüstri 1.0 (18. yy sonu): Buhar gücünün dokuma tezgâhları ve ulaşımda kullanılmasıyla el emeğinden mekanik fabrika üretimine geçildi.",
+        "Endüstri 2.0 (19. yy sonu): Elektrik enerjisi ve montaj hatları sayesinde hızlı, düzenli ve yüksek hacimli seri üretim yaygınlaştı.",
+        "Endüstri 3.0 (1970'ler): Elektronik devreler, bilgisayarlar, programlanabilir sistemler ve ağ altyapısıyla otomasyon dönemi başladı.",
+        "Endüstri 4.0 (2011 ve sonrası): Akıllı sensörler, büyük veri, yapay zekâ ve siber-fiziksel sistemlerle makineler birbirine bağlanarak veriye dayalı önleyici bakıma geçildi."
+      ],
+      "examTip": "Okul yazılılarında sanayi devrimlerini dönem ve temel teknolojiyle eşleştirmen istenir: 1.0 -> Buhar/Mekanikleşme, 2.0 -> Elektrik/Seri Üretim, 3.0 -> Elektronik/Bilgisayar/Otomasyon, 4.0 -> Yapay Zekâ/IoT/Akıllı Üretim.",
+      "commonMistake": "Otomasyonun tamamen Endüstri 4.0 ile başladığını sanmak yanlıştır; programlanabilir otomasyon Endüstri 3.0'da başlamış, Endüstri 4.0 ile akıllı ağ ve yapay zekâ bağlantısı kazanmıştır.",
+      "textDiagram": "[1.0: Buhar & Mekanik] --> [2.0: Elektrik & Seri Üretim] --> [3.0: Elektronik & Otomasyon] --> [4.0: IoT, Yapay Zekâ, Büyük Veri]\n                                                                                                     |\n                                                                       Sorun olmadan önce veriyi izle -> Önleyici Bakım"
+    },
+    {
+      "heading": "Toplum 5.0 (Endüstri 5.0) ve İnsan Odaklı Teknoloji",
+      "coreIdea": "Toplum 5.0 anlayışı, dijitalleşmeyi ve akıllı teknolojileri yalnızca üretim hızını artırmak için değil, insanın güvenliğini, yaşam kalitesini ve toplumsal refahını desteklemek için kullanmayı hedefler.",
+      "bulletPoints": [
+        "Endüstri 4.0 üretimde dijitalleşme ve verimliliği merkeze alırken, Toplum 5.0 teknolojiyi insan ve toplum yararıyla birleştirir.",
+        "İş birlikçi robotlar (cobotlar), atölyede ağır veya tehlikeli işleri üstlenerek çalışanın iş sağlığını korur ve üretkenliğini artırır.",
+        "Akıllı ulaşım sistemleri trafik yoğunluğunu azaltırken, dijital sağlık çözümleri hastaların uzaktan ve hızlı izlenmesine imkân tanır.",
+        "Millî Teknoloji Hamlesi bilinciyle yerli teknolojilerin geliştirilmesi, etik kurallar ve insan onuru gözetilerek toplumsal kalkınmayı destekler."
+      ],
+      "examTip": "Sınavlarda Endüstri 4.0 ile Toplum 5.0 farkı sorulduğunda şu ayrımı yaz: Endüstri 4.0 'akıllı üretim ve verimlilik' odaklıdır; Toplum 5.0 ise bu teknolojileri 'insan refahı ve toplumsal sorunların çözümü' için yönlendirir.",
+      "commonMistake": "Toplum 5.0'ın Endüstri 4.0 teknolojilerini reddettiğini düşünmek yanlıştır; Toplum 5.0 aynı dijital teknolojileri insanın yerini almak yerine insanı desteklemek için kullanır.",
+      "textDiagram": "+--------------------+----------------------------------+----------------------------------+\n| Yaklaşım           | Temel Odak                       | Örnek Uygulama                   |\n+--------------------+----------------------------------+----------------------------------+\n| Endüstri 4.0       | Üretim hızı, veri, otomasyon     | Sensörle makine arızasını izleme |\n| Toplum 5.0         | İnsan yararı, güvenlik, refah    | İş birlikçi robot, dijital sağlık|\n+--------------------+----------------------------------+----------------------------------+"
+    },
+    {
+      "heading": "Endüstriyel Dönüşümün Temel Teknolojileri",
+      "coreIdea": "Yapay zekâ, nesnelerin interneti, otomasyon, büyük veri, robotik, 3D yazıcılar, sanal/artırılmış gerçeklik ve dijital ikiz teknolojileri iş süreçlerini daha hızlı, güvenli ve ölçülebilir duruma getirir.",
+      "bulletPoints": [
+        "Nesnelerin İnterneti (IoT), makinelerin ve sensörlerin ağ üzerinden anlık veri paylaşmasıdır; soğuk hava deposundaki sıcaklık değişimini anında bildirmesi buna örnektir.",
+        "Yapay Zekâ kalite kontrol, üretim planlama ve karar destek süreçlerinde verileri işleyip öğrenirken; Otomasyon tekrarlayan standart işleri insan müdahalesini azaltarak yürütür.",
+        "Dijital İkiz, fiziksel bir ürünün veya sürecin gerçek verilerle güncellenen sanal kopyasıdır; 3D yazıcılar ise hızlı prototip ve parça üretimini sağlar.",
+        "Sanal Gerçeklik (VR) tehlikeli mesleki eğitimler için güvenli sanal ortam sunarken, Artırılmış Gerçeklik (AR) gerçek çalışma alanının üzerine dijital yönergeler yansıtır."
+      ],
+      "examTip": "Eşleştirme sorularında kavramları anahtar kelimelerle hatırla: Gerçek ortamın üzerine dijital katman -> Artırılmış Gerçeklik (AR); Tamamen sanal ortam -> Sanal Gerçeklik (VR); Fiziksel sistemin canlı sanal modeli -> Dijital İkiz.",
+      "commonMistake": "Artırılmış Gerçeklik (AR) ile Sanal Gerçekliği (VR) aynı teknoloji sanmak yanlıştır; VR kullanıcıyı tamamen yapay ortama alır, AR ise gerçek görüntüyü dijital bilgiyle destekler.",
+      "textDiagram": "[ Dönüşüm Teknolojileri Haritası ]\n  |-- IoT (Nesnelerin İnterneti) : Sensörlerle anlık veri toplama ve iletişim\n  |-- Yapay Zekâ & Büyük Veri    : Kalite kontrol, tahmin ve karar desteği\n  |-- Otomasyon & Robotik        : Tekrarlayan ve tehlikeli işlerin yürütülmesi\n  |-- Dijital İkiz & 3D Yazıcı   : Sanal test modeli ve katmanlı prototip\n  |-- AR / VR                    : Gerçeği bilgiyle zenginleştirme / Güvenli simülasyon"
+    },
+    {
+      "heading": "Geleneksel İş Rollerinden Yeni İş Rollerine Geçiş",
+      "coreIdea": "Teknolojik dönüşüm meslekleri yalnızca yok eden bir tehdit değildir; tekrarlayan el işlerini azaltırken veri okuryazarlığı, sistem izleme ve akıllı cihaz bakımı gibi yeni iş rolleri oluşturur.",
+      "bulletPoints": [
+        "Geleneksel iş rollerinde işlemler çoğunlukla elle yapılır, kayıtlar kâğıtta tutulur ve makine arızalarına ancak sorun çıktıktan sonra müdahale edilir.",
+        "Yeni ve dönüşen iş rollerinde çalışanlar dijital kayıt sistemlerini kullanır, sensör verilerini yorumlar ve sorunu oluşmadan önce fark etmeye odaklanır.",
+        "Rutin işlerin otomasyona geçmesi bazı görevlere duyulan ihtiyacı azaltsa da, yapay zekâ ve robotik sistemleri yönetebilen nitelikli çalışan talebini artırır.",
+        "Geleceğin meslek elemanlarından kendi teknik alan bilgilerini dijital yetkinlikler, siber güvenlik bilinci ve teknoloji etiğiyle birleştirmeleri beklenir."
+      ],
+      "examTip": "Yazılılarda bir senaryo verildiğinde değişim örüntüsünü şöyle kur: Yeni Teknoloji -> İş Sürecinde Değişim (kâğıttan dijitale) -> İş Rolünde Dönüşüm (operatörlük/veri izleme) -> Yeni Yetkinlik İhtiyacı.",
+      "commonMistake": "Teknolojik gelişmelerin gelecekte insan emeğine hiç ihtiyaç bırakmayacağını düşünmek hatalıdır; teknoloji karar veren, denetleyen ve etik değerlendirme yapan çalışanlara olan ihtiyacı artırır.",
+      "textDiagram": "+--------------------------+------------------------------------------+\n| Geleneksel İş Rolü       | Yeni / Dönüşen İş Rolü                   |\n+--------------------------+------------------------------------------+\n| İşlemi elle yapar        | Dijital ve otomatik sistemi izler        |\n| Kâğıt form doldurur      | Dijital kayıt ve takip sistemini kullanır|\n| Arıza çıkınca onarır     | Veriyi okuyarak önleyici bakım yapar     |\n| Tek araç kullanım becerisi| Alan bilgisi + veri okuryazarlığı        |\n+--------------------------+------------------------------------------+"
+    },
+    {
+      "heading": "Yeni Çalışma Modelleri: Uzaktan, Esnek ve Hibrit",
+      "coreIdea": "Bulut tabanlı sistemler, video konferans araçları ve dijital görev takip yazılımları sayesinde işlerin yürütüldüğü mekân ve zaman esnemiş; uzaktan, esnek ve hibrit çalışma modelleri yaygınlaşmıştır.",
+      "bulletPoints": [
+        "Uzaktan çalışma, görevin bilgi ve iletişim teknolojileri aracılığıyla iş yerinin fiziksel binası dışında (örneğin evden) yürütülmesidir.",
+        "Esnek çalışma, çalışanın görev ve hedeflerini aksatmamak koşuluyla çalışma saatlerini belirlenen sınırlar içinde kendi programına göre düzenlemesidir.",
+        "Hibrit çalışma, haftanın belirli günlerinde iş yerinde yüz yüze, diğer günlerde ise uzaktan çalışmanın bir arada uygulanmasıdır.",
+        "Bu modeller ulaşım süresini azaltıp odaklanmayı kolaylaştırabilir; ancak sosyal etkileşim eksikliği, evdeki dikkat dağıtıcılar ve görev takip sorunları doğurabilir."
+      ],
+      "examTip": "Sınavda uzaktan ve hibrit çalışma karıştırılabilir: Tamamen iş yeri dışında çalışmak 'uzaktan çalışma', yüz yüze iş yeri ile uzaktan çalışmayı karma uygulamak ise 'hibrit çalışma' modelidir.",
+      "commonMistake": "Esnek çalışmanın görev sorumluluğu olmadan istenilen saatte işi yarım bırakmak anlamına geldiğini düşünmek yanlıştır; teslim tarihleri ve ekip uyumu çerçevesinde planlı çalışma gerektirir.",
+      "textDiagram": "+-----------------+-------------------------+-------------------------+-------------------------+\n| Ölçüt           | Uzaktan Çalışma         | Esnek Çalışma           | Hibrit Çalışma          |\n+-----------------+-------------------------+-------------------------+-------------------------+\n| Çalışma Yeri    | İş yeri dışı            | İş yeri veya uygun alan | İş yeri + Uzaktan karma |\n| Çalışma Zamanı  | Kurum saatleri/anlaşma  | Sınırlar içinde esnek   | Günlere göre planlı     |\n| İletişim        | Dijital araçlar         | Yüz yüze veya dijital   | Yüz yüze + Dijital      |\n+-----------------+-------------------------+-------------------------+-------------------------+"
+    },
+    {
+      "heading": "Dijital İş Yaşamında İletişim ve İş-Yaşam Dengesi",
+      "coreIdea": "Yeni çalışma modellerinde dijital iletişim aracını doğru seçmek kadar, kesintisiz gelen bildirimlerin çalışma ve dinlenme sürelerini birbirine karıştırmasını önleyerek iş-yaşam dengesini korumak da önemlidir.",
+      "bulletPoints": [
+        "Kullanılacak iletişim aracı (e-posta, görüntülü görüşme veya kurumsal mesajlaşma), iletilecek bilginin ayrıntısına, aciliyetine ve kişi sayısına göre seçilmelidir.",
+        "Ev veya farklı ortamlarda çalışırken yol süresinden kazanılan zaman bireysel performansı yükseltebilir.",
+        "Buna karşılık ev ortamındaki gürültü, uygun çalışma masası olmaması ve mesai saatleri dışında ulaşılabilir olma baskısı tükenmişliğe yol açabilir.",
+        "Çalışma saatleri ile dinlenme zamanları arasına net sınırlar koymak sürdürülebilir performans için temel gerekliliktir."
+      ],
+      "examTip": "İş-yaşam dengesizliğiyle ilgili balık kılçığı veya neden-sonuç sorularında üç ana kaynağı belirt: Teknoloji (sürekli bildirimler), Çevre (evdeki dikkat dağıtıcılar) ve İnsan (öz yönetim eksikliği).",
+      "commonMistake": "Uzaktan çalışırken mesai dışında gelen her mesaja anında yanıt vermenin verimlilik göstergesi olduğunu sanmak yanlıştır; bu durum uzun vadede iş-yaşam dengesini bozar.",
+      "textDiagram": "[ İş-Yaşam Dengesizliğinin 3 Ana Kaynağı ]\n  |-- Teknoloji : Sürekli bildirimler, mesai dışı ulaşılabilir olma baskısı\n  |-- Çevre     : Evdeki gürültü, uygun çalışma alanının bulunmaması\n  |-- İnsan     : Zaman planlaması ve dijital öz yönetim eksikliği"
+    },
+    {
+      "heading": "Veri Gizliliği, Etik, Siber Güvenlik ve Dijital Öz Yönetim",
+      "coreIdea": "Dijital ortamda çalışmak mesleki etik ve gizlilik kurallarını ortadan kaldırmaz; güvenli ağ ve güçlü parola kullanmak, müşteri verilerini korumak ve işi dış denetim beklemeden yönetmek her çalışanın sorumluluğudur.",
+      "bulletPoints": [
+        "Veri gizliliği ve siber güvenlik gereği kurumsal belgeler, parolalar ve müşteri kayıtları asla şahsi e-postalara atılmamalı ve güvensiz ortak Wi-Fi ağlarından gönderilmemelidir.",
+        "Cihaz başından kalkıldığında ekran kilitlenmeli, yalnızca kurumun onayladığı iletişim ve dosya paylaşım yazılımları tercih edilmelidir.",
+        "Dijital vatandaşlık ve teknoloji etiği; dijital ortamda doğru bilgi vermeyi, başkalarının hakkına saygı duymayı ve kurumsal araçları amacına uygun kullanmayı içerir.",
+        "Dijital öz yönetim, öz disiplin ve zaman yönetimi; görevleri önem sırasına dizmeyi, teslim tarihlerini aksatmamayı ve dışarıdan uyarı beklemeden çalışmayı sağlar."
+      ],
+      "examTip": "Senaryo sorularında 'Kafede ortak Wi-Fi üzerinden gizli müşteri dosyası gönderme' gibi bir durum verildiğinde önce riski (veri ihlali/siber güvenlik) yaz, ardından güvenli çözüm (kurumsal VPN/güvenli mobil ağ, şifreli kanal) öner.",
+      "commonMistake": "Ofis dışında çalışırken kişisel bilgisayar veya herkese açık kafe interneti üzerinden şirket dosyalarını paylaşmanın zararsız olduğunu düşünmek ciddi veri ihlallerine yol açar.",
+      "textDiagram": "[ Dijital Çalışan Sorumluluk Üçgeni ]\n        ( Teknoloji Etiği & Dijital Vatandaşlık )\n                       /         \\\n                      /           \\\n  ( Veri Gizliliği & Siber ) --- ( Dijital Öz Yönetim & Zaman )\n  * Güçlü parola, ekran kilidi     * Görev önceliklendirme\n  * Güvenli ağ, onaylı yazılım     * Öz disiplin ve teslim takibi"
+    },
+    {
+      "heading": "Yenilikçi Model Tasarımı ve Etkilerini Değerlendirme",
+      "coreIdea": "Mesleki bir soruna yönelik yenilikçi ürün veya hizmet modeli tasarlamak için önce görünen belirtilerden kök nedenlere inilmeli, ardından önerilen model etik, siber güvenlik, iş gücü ve toplumsal refah boyutlarıyla sınanmalıdır.",
+      "bulletPoints": [
+        "Üretim yavaşlığı gibi bir belirtinin ardında düzensiz malzeme yerleşimi, bakım eksikliği veya görev belirsizliği gibi kök nedenler yatabilir; bunlar balık kılçığıyla (insan, makine, malzeme, yöntem, dijital altyapı, yönetim) ayrıştırılır.",
+        "Ürün modeli somut veya dijital bir aracı, hizmet modeli ise bir ihtiyacın belirli bir süreçle karşılanmasını tanımlar.",
+        "Bir modelin yenilikçi sayılması için yalnızca teknoloji barındırması yetmez; sorunun nedenini gidermesi, güvenli olması ve eldeki imkânlarla uygulanabilmesi gerekir.",
+        "Model değerlendirilirken (örneğin giyilebilir sensörlü güvenlik sistemi) çalışan verilerinin sürekli kaydedilmesinin yaratacağı veri gizliliği riski ve yeni görevler için eğitim ihtiyacı da mutlaka planlanmalıdır."
+      ],
+      "examTip": "Proje fikri kanvası hazırlama sorularında şu başlıkları eksiksiz yaz: Problem, Kök Neden, Hedef Kitle, Kullanılacak Teknoloji, Çözüm Fikri, Uygulanabilirlik Gerekçesi, Siber Güvenlik Önlemi, Etik Risk ve Toplumsal/İş Gücü Etkisi.",
+      "commonMistake": "Bir atölye sorununu çözmek için pahalı bir yapay zekâ veya robot önerip bu sistemin maliyetini, siber güvenlik risklerini ve çalışan üzerindeki gizlilik etkisini hiç değerlendirmemek önemli bir eksikliktir.",
+      "textDiagram": "[ Yenilikçi Model Tasarım Akışı ]\n  1. Kök Neden Analizi (Balık Kılçığı: İnsan, Makine, Malzeme, Yöntem, Altyapı, Yönetim)\n          |\n          v\n  2. Teknoloji & Çözüm Seçimi (Ürün veya Hizmet Modeli + Uygulanabilirlik)\n          |\n          v\n  3. 4 Boyutlu Etki Kontrolü\n     |-- Etik & Veri Gizliliği  |-- Siber Güvenlik\n     |-- İş Gücü & Eğitim       |-- Toplumsal Refah"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Endüstriyel dönüşüm sürecinde 1970'li yıllarda elektronik devrelerin, bilgisayarların ve programlanabilir otomasyon sistemlerinin sanayide kullanılmaya başlandığı evre aşağıdakilerden hangisidir?",
+      "options": [
+        "Birinci Sanayi Devrimi (Endüstri 1.0)",
+        "İkinci Sanayi Devrimi (Endüstri 2.0)",
+        "Üçüncü Sanayi Devrimi (Endüstri 3.0)",
+        "Dördüncü Sanayi Devrimi (Endüstri 4.0)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Üçüncü Sanayi Devrimi (Endüstri 3.0), 1970'lerde elektronik, bilgisayar ve programlanabilir otomasyon sistemlerinin üretimde yaygınlaşmasıyla ortaya çıkmıştır."
+    },
+    {
+      "question": "Aşağıdaki örneklerden hangisi teknolojinin insan ve toplum yararı odaklı kullanıldığı Toplum 5.0 yaklaşımını en iyi yansıtır?",
+      "options": [
+        "Yalnızca kârı artırmak amacıyla çalışanların dinlenme sürelerinin kısaltılması",
+        "Tehlikeli ve ağır atölye işlerini iş birlikçi robotların üstlenerek çalışanın iş sağlığını koruması",
+        "Müşteri verilerinin izinsiz olarak üçüncü taraf reklam şirketleriyle paylaşılması",
+        "Arıza oluştuktan sonra makinelerin geleneksel yöntemlerle tamir edilmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Toplum 5.0 anlayışında teknoloji insanın yerini almak için değil; çalışan güvenliğini, yaşam kalitesini ve toplumsal refahı desteklemek amacıyla kullanılır."
+    },
+    {
+      "question": "Bir bilişim çalışanının haftanın üç günü şirket ofisinde yüz yüze, iki günü ise evinden çevrim içi sistemler üzerinden görevlerini yürütmesi hangi yeni çalışma modeline girer?",
+      "options": [
+        "Tamamen geleneksel çalışma",
+        "Hibrit çalışma",
+        "Vardiyalı mekanik çalışma",
+        "Salt uzaktan çalışma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yüz yüze iş yeri çalışması ile uzaktan çalışmanın belirli günlerde bir arada uygulanmasına hibrit çalışma modeli denir."
+    },
+    {
+      "question": "Evden veya kafeden çalışan bir meslek elemanının kurum içi gizli proje dosyalarını işlerken veri gizliliği ve siber güvenlik açısından aşağıdakilerden hangisini yapması doğrudur?",
+      "options": [
+        "Dosyaları hızlı aktarmak için şahsi e-posta hesabına göndermek",
+        "Herkese açık ve şifresiz ortak Wi-Fi ağı üzerinden kurumsal sisteme girmek",
+        "Kurumun onayladığı güvenli bağlantıyı kullanmak ve masa başından kalkınca ekranı kilitlemek",
+        "Parolaları unutmamak için çalışma masasının üzerindeki kâğıda yazıp bırakmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Veri gizliliği için yalnızca kurumun onayladığı güvenli ağ ve araçlar kullanılmalı, cihaz kullanılmadığında ekran kilitlenmeli ve kurumsal veriler kişisel kanallara aktarılmamalıdır."
+    },
+    {
+      "question": "Bir fabrikada çalışanların güvenliğini sağlamak için giyilebilir algılayıcılar ve akıllı kameralar kuruluyor; sistem tehlikede makineyi durduruyor ancak çalışanların konum ve hız verilerini de sürekli kaydediyor. Bu yenilikçi model değerlendirilirken hangi önlemin alınması gerekir?",
+      "options": [
+        "Kişisel veri gizliliği sınırlarının belirlenmesi ve çalışanlara yeni sisteme uyum eğitimi verilmesi",
+        "Siber güvenlik risklerini düşünmeden tüm verilerin herkesin erişebileceği açık ağda saklanması",
+        "Çalışanların yeni görevlere hazırlanması için eğitim planı oluşturulmasından vazgeçilmesi",
+        "Görünen belirtileri çözmek için kök neden analizinin tamamen iptal edilmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yenilikçi bir model yalnızca güvenlik veya hız faydasıyla değil; veri gizliliği, etik sınırlar, siber güvenlik ve çalışanların yeni rollere yönelik eğitim ihtiyacıyla birlikte ele alınmalıdır."
+    }
+  ]
+}

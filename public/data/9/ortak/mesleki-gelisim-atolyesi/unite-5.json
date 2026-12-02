@@ -1,0 +1,172 @@
+{
+  "id": "9-ortak-mga-u5",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 5,
+  "title": "Girişimcilik: Fikirler, İş Kurma ve Yürütme",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Girişimcilik ve Temel Ekonomik Kavramlar",
+      "coreIdea": "Girişimcilik yalnızca dükkân açmak veya para kazanmak değil; çevredeki bir ihtiyacı ya da sorunu fark edip kaynakları bir araya getirerek ekonomik ve toplumsal değer oluşturma sürecidir.",
+      "bulletPoints": [
+        "İhtiyaç yaşamı sürdürmek veya kolaylaştırmak için duyulan gereksinimdir; bu ihtiyacı karşılayan fiziksel ürünler mal, fiziksel olmayan faaliyetler hizmettir.",
+        "Talep satın alma isteği ile satın alma gücünün birleşimidir; arz ise üreticilerin belirli bir fiyatta piyasaya sunmaya istekli olduğu miktardır.",
+        "Diğer koşullar sabitken talep artışı fiyatı yükseltebilir, arz artışı ise düşürebilir; ayrıca üretim maliyetleri ve rekabet de fiyatı etkiler.",
+        "Girişimcide değer oluşturma; zaman kaybını azaltmak, güvenliği artırmak veya erişimi kolaylaştırmak gibi somut faydalar sunmayı kapsar."
+      ],
+      "examTip": "Yazılılarda 'Her istek talep midir?' sorusu çıkabilir: Hayır, bir isteğin ekonomik anlamda talebe dönüşmesi için mutlaka satın alma gücüyle desteklenmesi gerekir.",
+      "commonMistake": "Mal ile hizmeti karıştırmak yaygındır; bisiklet veya masa fiziksel bir mal iken bisiklet tamiri veya yazılım bakım desteği bir hizmettir.",
+      "textDiagram": "[İHTİYAÇ / SORUN] ---> [TALEP (İstek + Güç)] ---> [ÜRETİM / HİZMET]\n                                                         |\n[EKONOMİK & TOPLUMSAL DEĞER] <--- [FİYAT & TİCARET] <--- [ARZ]"
+    },
+    {
+      "heading": "Girişimde Toplumsal Fayda ve Üç Temel Kaynak",
+      "coreIdea": "Başarılı ve kalıcı bir girişim yalnızca kâr amacı gütmez; toplumsal sorunlara çözüm üretirken finansal, fiziksel ve beşerî kaynaklarını birbiriyle uyumlu biçimde planlar.",
+      "bulletPoints": [
+        "Girişimin ayakta kalması için gelir elde etmesi şarttır; ancak müşteri, çalışan, çevre ve toplum yararı gözetilmeden kalıcı başarı sağlanamaz.",
+        "Finansal kaynaklar kuruluş ve işletme sermayesidir; fiziksel kaynaklar atölye alanı, makine, cihaz ve ham maddelerdir.",
+        "Beşerî kaynaklar işi yürütecek nitelikli, eğitimli ve uyumlu insan gücünü ifade eder.",
+        "Tek başına yüksek sermaye veya pahalı makineler yeterli değildir; nitelikli beşerî kaynak olmadan cihazlar arızalanır ve üretim durur."
+      ],
+      "examTip": "Sınavda 'Bir girişimci krediyle son model makineler alıp deneyimsiz personel çalıştırırsa ne olur?' sorusunda üç kaynak arasındaki bağı kur: Beşerî kaynak eksikliği fiziksel ekipmana zarar verir ve finansal krize yol açar.",
+      "commonMistake": "Girişimcinin tek hedefinin en kısa sürede en yüksek kârı elde etmek olduğunu savunmak yanlıştır; kâr ile toplumsal fayda birbirinin karşıtı değil tamamlayıcısıdır.",
+      "textDiagram": "+------------------+---------------------------------+-----------------------------------+\n| Kaynak Türü      | Somut Örnekleri                 | Uyumsuzluk Olursa Ne Olur?        |\n+------------------+---------------------------------+-----------------------------------+\n| Finansal Kaynak  | Sermaye, nakit akışı, kredi     | Ekipman alınamaz, ödemeler aksar  |\n| Fiziksel Kaynak  | Atölye, makine, yazılım, araç   | Kaliteli mal/hizmet üretilemez    |\n| Beşerî Kaynak    | Nitelikli usta, teknisyen, ekip | Makineler hatalı kullanılır, durur|\n+------------------+---------------------------------+-----------------------------------+"
+    },
+    {
+      "heading": "Başarılı İş Fikrinin Özellikleri: Fırsat, İnovasyon, Katma Değer",
+      "coreIdea": "Her ilginç düşünce başarılı bir iş fikri değildir; bir fikrin işe dönüşmesi için gerçek bir sorunu çözmesi, katma değer üretmesi ve pazar potansiyeli, yenilikçilik ile sürdürülebilirlik taşıması gerekir.",
+      "bulletPoints": [
+        "İcat daha önce olmayan bir şeyi ortaya çıkarmaktır; inovasyon ise yeni veya geliştirilmiş bir ürün/yöntemi ekonomik ve kullanışlı değere dönüştürmektir.",
+        "Katma değer, çözümün mevcut duruma göre sunduğu ek faydadır (örneğin nem sensörüyle su israfını önleyen akıllı sulama).",
+        "Pazar potansiyeli hedef kitlenin ürüne gerçek ihtiyaç ve satın alma isteği duyması; sürdürülebilirlik ise girişimin uzun vadede değişime uyum sağlamasıdır.",
+        "Liderlik ekibi ortak hedefe yönlendirirken, dürüst ve etik davranmak müşteri güvenini ve işletme itibarını uzun vadede korur."
+      ],
+      "examTip": "Yazılılarda 'icat' ile 'inovasyon' farkını mutlaka ayırt et: Her icat ticari değer üretmeyebilir; inovasyon ise mevcut bir ürünü daha hızlı, güvenli veya ekonomik hâle getirip değer oluşturmaktır.",
+      "commonMistake": "Yenilikçi olmak için mutlaka dünyada daha önce hiç görülmemiş bir buluş yapmanın şart olduğunu sanmak yanlıştır.",
+      "textDiagram": "  [ BAŞARILI İŞ FİKRİ ÜÇGENİ ]\n\n        Pazar Potansiyeli\n      (Gerçek talep & hedef kitle)\n            /          \\\n           /            \\\n  Yenilikçilik ------- Sürdürülebilirlik\n(Katma değer & fark)  (Uzun ömür & etik güven)"
+    },
+    {
+      "heading": "Tasarım Odaklı Düşünme: Ölçütler ve Beş Aşamalı Döngü",
+      "coreIdea": "Tasarım odaklı düşünme, girişimcinin kendi varsayımları yerine kullanıcıyı gözlemleyerek gerçek problemi bulmasını, basit prototiplerle test yapmasını ve hata maliyetini düşürmesini sağlayan insan merkezli yöntemdir.",
+      "bulletPoints": [
+        "Kullanıcı ihtiyaçlarına uygunluk, insan merkezlilik, özgünlük, probleme çözüm geliştirme ve hata maliyetini düşürme bu yaklaşımın beş ölçütüdür.",
+        "Empati kurma aşamasında kullanıcıların ne söylediğinin yanında ne yaptığı ve hangi güçlükleri yaşadığı veri toplanarak gözlemlenir.",
+        "Problemi tanımlama aşamasında yüzeydeki belirtinin altındaki asıl problem netleştirilir; fikir üretmede ise ilk fikirle yetinilmez, alternatifler geliştirilir.",
+        "Prototip oluşturma (kâğıt ekran taslağı, basit maket) ve test etme aşamaları büyük yatırım yapmadan önce eksikleri erken görmeyi sağlar."
+      ],
+      "examTip": "Tasarım odaklı düşünme döngüsünü sırasıyla yaz: Empati Kur -> Problemi Tanımla -> Fikir Üret -> Prototip Oluştur -> Test Et (ve geri bildirime göre önceki adımlara dön).",
+      "commonMistake": "Ürünü en başından mükemmel ve pahalı biçimde üretip pazara sürmenin prototip yapmaktan daha iyi olduğunu sanmak hata maliyetini katlar.",
+      "textDiagram": "(1) EMPATİ KUR  --->  (2) PROBLEMİ TANIMLA  --->  (3) FİKİR ÜRET\n       ^                                                  |\n       |_____ (Geri Bildirimle Yeniden Geliştir)          v\n  (5) TEST ET & ÖĞREN  <--------------------------  (4) PROTOTİP OLUŞTUR\n                                                    (Kâğıt taslak / Basit maket)"
+    },
+    {
+      "heading": "İhtiyaçtan Fırsata Geçiş ve İş Fikri Seçimi",
+      "coreIdea": "Çevredeki her aksaklık otomatik bir iş fırsatı değildir; ihtiyacın bir fırsata dönüşmesi için belirli bir hedef kitleye değer sunması ve yenilikçilik, fayda, risk, karar süzgecinden geçmesi gerekir.",
+      "bulletPoints": [
+        "Atölyede araçların kaybolması veya okul kantinindeki kuyruk gibi günlük aksaklıklar dikkatli gözlemle iş fikri kaynağına dönüşür.",
+        "Bir fikri seçerken şu dört açıdan değerlendirme yapılır: Yenilikçilik (farklı çözümü var mı?), Fayda (kimlere değer sağlıyor?), Risk (engeller neler?) ve Karar (uygulanabilir mi?).",
+        "Altı Şapkalı Düşünme tekniğinde Beyaz (veri), Kırmızı (duygu), Siyah (risk), Sarı (yarar), Yeşil (yaratıcı fikir) ve Mavi (karar) şapkalarla fikir çok yönlü incelenir.",
+        "Çözüm seçenekleri arasından yalnızca en gösterişli olan değil, eldeki kaynaklarla en gerçekçi uygulanabilen fikir seçilmelidir."
+      ],
+      "examTip": "Altı Şapkalı Düşünme soruları çıkarsa renkleri hatırla: Beyaz=Somut Bilgi, Kırmızı=Duygu, Siyah=Risk/Olumsuz, Sarı=Fayda/Olumlu, Yeşil=Yeni Fikir, Mavi=Yönetim/Nihai Karar.",
+      "commonMistake": "İlk akla gelen çözümü diğer alternatiflerle, risklerle ve uygulanabilirlik durumuyla karşılaştırmadan doğrudan seçmek başarısızlık riskini artırır.",
+      "textDiagram": "[Gözlemlenen Sorun] -> [4 Süzgeç: Yenilikçilik | Fayda | Risk | Karar]\n                            |\n                            v\n             [6 Şapkalı Değerlendirme]\n  Beyaz(Veri) | Kırmızı(Duygu) | Siyah(Risk) | Sarı(Fayda) | Yeşil(Özgün) | Mavi(Karar)"
+    },
+    {
+      "heading": "Özgün Bir İş Modelinin Yedi Temel Unsuru",
+      "coreIdea": "İş fikri ne üreteceğimizi anlatırken iş modeli bu fikrin kime, nasıl değer sunacağını, giderlerini nasıl karşılayıp nasıl gelir elde edeceğini gösteren bütünsel plandır.",
+      "bulletPoints": [
+        "İhtiyaç/sorun, hedef kitle, değer önerisi ve ürün/hizmet unsurları girişimin müşteriye ne sunduğunu tanımlar.",
+        "Maliyet yapısı, finansman kaynağı ve gelir modeli ise işletmenin ekonomik olarak nasıl ayakta kalacağını belirler.",
+        "İş modelinin tüm parçaları birbiriyle tutarlı olmalıdır; hedef kitle yanlış seçilirse değer önerisi karşılık bulmaz.",
+        "Gelir elde edilse bile maliyet yapısı doğru hesaplanmazsa işletme faaliyetlerini uzun vadede sürdüremez."
+      ],
+      "examTip": "Yazılılarda bir iş fikri verilip 'İş Modeli Kanvası' çıkarman istenebilir; 7 temel başlığı (Sorun, Hedef Kitle, Değer Önerisi, Ürün/Hizmet, Maliyet, Finansman, Gelir Modeli) eksiksiz doldur.",
+      "commonMistake": "İş fikri ile iş modelini aynı şey sanmak yanlıştır; iş fikri sadece ürün/hizmet düşüncesiyken, iş modeli bunun tüm ekonomik ve operasyonel mekanizmasıdır.",
+      "textDiagram": "+--------------------+-----------------------------------------------------+\n| İş Modeli Unsuru   | Cevap Aranan Temel Soru                             |\n+--------------------+-----------------------------------------------------+\n| İhtiyaç / Sorun    | Hangi gerçek problemi çözüyoruz?                    |\n| Hedef Kitle        | Ürün veya hizmeti kimler satın alıp kullanacak?     |\n| Değer Önerisi      | Müşteriye mevcutlardan farklı hangi faydayı sunuyor?|\n| Ürün / Hizmet      | Çözümü hangi somut ürün veya hizmetle veriyoruz?    |\n| Maliyet Yapısı     | Kuruluş ve aylık işletme giderlerimiz neler?        |\n| Finansman Kaynağı  | Başlangıç sermayesini hangi kaynaktan sağlıyoruz?   |\n| Gelir Modeli       | İşletme hangi yöntemle (satış, abonelik vb.) kazanır?|\n+--------------------+-----------------------------------------------------+"
+    },
+    {
+      "heading": "Basit Finansal Fizibilite ve Sürdürülebilir Planlama",
+      "coreIdea": "Bir iş fikrinin yenilikçi olması tek başına yetmez; kuruluş giderleri, aylık masraflar, satış fiyatı ve başa baş satış adedini içeren basit finansal fizibilite ile uygulanabilirliği sınanmalıdır.",
+      "bulletPoints": [
+        "Finansal fizibilitede başlangıç (kuruluş) maliyeti ile kira, malzeme, enerji ve personel gibi aylık düzenli giderler ayrı hesaplanır.",
+        "Tahminî satış fiyatı belirlenirken maliyetler, hedef kitlenin ödeme gücü ve piyasadaki rekabet koşulları göz önüne alınır.",
+        "Giderleri karşılamak için ayda en az kaç adet ürün veya hizmet satılması gerektiği hesaplanarak fikrin gerçekçiliği test edilir.",
+        "Talep düşüşü, hammadde zammı veya geciken ödemeler gibi ekonomik riskler önceden belirlenip yedek önlemler planlanmalıdır."
+      ],
+      "examTip": "Sınavda fizibilite yorumu sorulduğunda yalnızca 'Çok kâr ederiz' yazma; 'Kuruluş gideri, aylık sabit gider ve aylık tahmini satış hacmi karşılaştırıldığında maliyetler karşılanabiliyor' biçiminde gerekçelendir.",
+      "commonMistake": "Aylık kâr hesabında yalnızca ürün satış fiyatından malzeme maliyetini düşüp kira, fatura, vergi ve başlangıç giderlerini unutmak en sık yapılan finansal hatadır.",
+      "textDiagram": "[Başlangıç Maliyeti] + [Aylık Sabit/Değişken Giderler]\n                          vs\n[Birim Satış Fiyatı x Tahminî Aylık Satış Miktarı]\n  --> Maliyeti karşılayan satış adedine ulaşılabiliyor mu? (Fizibilite Testi)"
+    },
+    {
+      "heading": "İşletme Kurma, Yasal Yükümlülükler ve Yönetim",
+      "coreIdea": "İş fikrini gerçek bir işletmeye dönüştürmek ve uzun vadede ayakta tutmak; doğru teknik altyapı kurmayı, yasal yükümlülükleri eksiksiz yerine getirmeyi ve planlı yönetimi gerektirir.",
+      "bulletPoints": [
+        "Teknik altyapı faaliyet alanına uygun olmalıdır (örneğin otomotiv servisinde lift ve arıza cihazı, yazılım firmasında donanım ve güvenli ağ).",
+        "Vergi dairesine mükellefiyet kaydı, belge düzeni ve zamanında vergi ödemesi kamu hizmetlerinin finansmanı açısından hem yasal hem toplumsal görevdir.",
+        "Sigortalı çalışan istihdamında SGK üzerinden iş yeri bildirgesi ile işe giriş-ayrılış bildirimlerinin yapılması çalışanın hakkını ve sosyal güvenliğini korur.",
+        "Belediye veya yetkili idareden iş yeri açma ve çalışma ruhsatı alınmalı; işletme içinde açık görev dağılımı (işi ehline verme) ve düzenli nakit kontrolü sağlanmalıdır."
+      ],
+      "examTip": "Yasal yükümlülük tablosu sorularında üç temel kurumu unutma: Vergi Dairesi (mükellefiyet/vergi), SGK (çalışan sigorta bildirimleri) ve Belediye/Yetkili İdare (iş yeri açma ruhsatı).",
+      "commonMistake": "Ruhsat, vergi ve sigorta işlemlerini işletme tamamen büyüdükten sonra yapılacak ikincil işler sanmak yasal yaptırımlara ve çalışan haklarının ihlaline yol açar.",
+      "textDiagram": "+--------------------------+---------------------------------------------------+\n| Kuruluş / Yönetim Boyutu | Temel Gereklilik ve Sorumluluk                    |\n+--------------------------+---------------------------------------------------+\n| Vergi Dairesi            | Mükellefiyet kaydı, fatura/belge düzeni, vergi    |\n| Sosyal Güvenlik (SGK)    | İş yeri bildirgesi, sigortalı giriş-çıkış kaydı   |\n| Belediye / İlgili İdare  | İş yeri açma ve çalışma ruhsatı ile özel izinler  |\n| Teknik Altyapı           | İşe uygun mekân, makine, yazılım ve İSG donanımı  |\n| Yönetim & Finansman      | Açık görev dağılımı, nakit/borç ve ödeme planı    |\n+--------------------------+---------------------------------------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir bölgede sağlıklı beslenme alışkanlığının yaygınlaşmasıyla taze sandviçlere olan ilginin artması ve satın alma gücü bulunan kişilerin bu ürünü istemesi aşağıdaki ekonomik kavramlardan hangisini oluşturur?",
+      "options": [
+        "Arz",
+        "Talep",
+        "Fiziksel kaynak",
+        "Maliyet yapısı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tüketicilerin belirli bir zaman ve fiyatta satın alma gücüyle desteklenen satın alma isteği 'talep' olarak adlandırılır."
+    },
+    {
+      "question": "Girişimci Can, kredi çekerek çok pahalı CNC tezgâhları satın almış ancak bu cihazları kullanabilecek nitelikli operatörleri işe almayı ihmal etmiştir. Yaşanan arıza ve üretim durması öncelikle hangi kaynak türünün yanlış planlanmasından kaynaklanmıştır?",
+      "options": [
+        "Fiziksel kaynak",
+        "Finansal kaynak",
+        "Beşerî kaynak",
+        "Gelir modeli"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fiziksel ve finansal kaynaklar sağlansa bile makineleri işletecek nitelikli insan gücü (beşerî kaynak) planlanmadığında üretim sürdürülemez."
+    },
+    {
+      "question": "Bir okul kantinindeki bekleme süresini azaltmak isteyen öğrenciler, hemen kod yazmaya başlamak yerine önce teneffüste öğrencileri gözlemlemiş, ardından kâğıt üzerinde sipariş ekranı taslağı çizip arkadaşlarına denetmiştir. Bu süreç hangi yaklaşımı yansıtır?",
+      "options": [
+        "Doğrusal ekonomi yaklaşımı",
+        "Tasarım odaklı düşünme yaklaşımı",
+        "Bastırma stratejisi",
+        "Klasik seri üretim modeli"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce empati ve gözlemle kullanıcıyı anlamak, problemi tanımlamak, ardından basit kâğıt prototip hazırlayıp test etmek tasarım odaklı düşünmenin temel adımlarıdır."
+    },
+    {
+      "question": "Bir iş modeli kanvasında 'Müşteriye mevcut çözümlerden farklı olarak hangi somut yararı ve üstünlüğü sunuyoruz?' sorusuna yanıt veren temel unsur aşağıdakilerden hangisidir?",
+      "options": [
+        "Değer önerisi",
+        "Finansman kaynağı",
+        "Vergi mükellefiyeti",
+        "Maliyet yapısı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Değer önerisi, sunulan ürün veya hizmetin hedef kitleye hangi problemi çözdüğünü ve rakiplerinden farklı hangi yararı sağladığını açıklar."
+    },
+    {
+      "question": "Yeni bir teknik servis işletmesi kuracak girişimcinin yasal yükümlülükleri arasında yer alan 'çalışanların işe giriş ve sigortalılık bildirimlerini elektronik ortamda yapmak' hangi kurumla doğrudan ilişkilidir?",
+      "options": [
+        "Belediye İtfaiye Müdürlüğü",
+        "Sosyal Güvenlik Kurumu (SGK)",
+        "Türk Patent ve Marka Kurumu",
+        "Tüketici Hakem Heyeti"
+      ],
+      "correctIndex": 1,
+      "explanation": "İşverenler sigortalı çalışan istihdam ettiğinde iş yeri bildirgesi ile çalışanların işe giriş ve ayrılış bildirimlerini SGK üzerinden yürütmekle yükümlüdür."
+    }
+  ]
+}

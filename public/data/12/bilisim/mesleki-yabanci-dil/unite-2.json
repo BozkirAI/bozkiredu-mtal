@@ -1,0 +1,213 @@
+{
+  "id": "12-bilisim-myd-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mesleki Yabancı Dil",
+  "unitNumber": 2,
+  "title": "Software and Network Concepts",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Bilgisayar Ağları (Networks), Ağ Türleri ve Topolojiler",
+      "coreIdea": "Cihazların veri ve kaynak paylaşımı amacıyla kablolu veya kablosuz olarak birbirine bağlanmasına ağ (Network) denir. En bilinen küresel ağ İnternet'tir. Ağlar kapsadıkları coğrafi alana ve güvenlik gereksinimlerine göre çeşitlenir: kişisel cihazlar arasındaki kısa mesafeli bağlantılardan kıtalararası geniş alan ağlarına kadar farklı yapılar kullanılır. Ayrıca ağdaki düğümlerin (node) fiziksel veya mantıksal bağlanma biçimi ağ topolojisi (topology) kavramıyla açıklanır.",
+      "bulletPoints": [
+        "PAN (Personal Area Network): Kişisel cihazların birbirine bağlandığı en küçük kapsamlı ağdır.",
+        "LAN (Local Area Network): Ev, sınıf, laboratuvar veya ofis gibi sınırlı bir alandaki cihazları bağlayan yerel alan ağıdır; iki bilgisayarın merkezi kontrol olmadan doğrudan bağlandığı yapı ise Peer-to-Peer (P2P) olarak adlandırılır.",
+        "MAN (Metropolitan Area Network) bir şehir ya da büyük kampüsteki birden fazla LAN'ı birleştirirken, WAN (Wide Area Network) çok geniş coğrafi alanlardaki ağları birbirine bağlar.",
+        "VPN (Virtual Private Network): Bankalar veya kurumsal ağlar gibi yüksek güvenlik gerektiren uzaktan erişim bağlantılarında kullanılan sanal özel ağdır.",
+        "Topolojiler: Bus (tek kablo hattı), Ring (halka biçiminde uç uca), Star (merkezi switch/hub üzerinden), Mesh (tüm düğümler birbirine bağlı) ve Hybrid (iki veya daha fazla topolojinin birleşimi)."
+      ],
+      "examTip": "İngilizce tanımlarda 'without central control' görürsen Peer-to-Peer, 'city or large campus' görürsen MAN, 'remote access with high security' görürsen VPN cevabını seç.",
+      "commonMistake": "Okul laboratuvarı veya ofis gibi tek bir binadaki ağı WAN sanmak; sınırlı alanlardaki ağlar LAN'dır.",
+      "textDiagram": "AĞ TÜRLERİ VE TOPOLOJİ ÖZETİ\n  Kapsama Göre: PAN (Kişisel) < LAN (Bina/Ofis) < MAN (Şehir/Kampüs) < WAN (Geniş/İnternet)\n  Özel Amaçlı:  Peer-to-Peer (Merkezsiz doğrudan) | VPN (Güvenli uzaktan tünel)\n\n  Topolojiler:\n  * Bus (Yol)   : [PC1]---[PC2]---[PC3] (Tek omurga kablosu)\n  * Star (Yıldız): PC1/PC2/PC3 ---> [Switch/Hub] (Merkezi düğüm)\n  * Ring (Halka): PC1 -> PC2 -> PC3 -> PC1 (Dairesel iletim)\n  * Mesh (Örgü) : Tüm cihazlar birbirine doğrudan bağlı\n  * Hybrid      : Karma topoloji"
+    },
+    {
+      "heading": "Ağ Bağlantı Türleri ve Kablo Çeşitleri (Cables)",
+      "coreIdea": "Ağ bağlantıları kablolu (wired) veya kablosuz (wireless) olarak kurulabilir. Kablolu bağlantılarda aktarım hızı, mesafe ve ortamdaki elektromanyetik kirlilik (electromagnetic interference) düzeyine göre üç temel kablo türü tercih edilir: koaksiyel kablo (Coaxial), bükümlü çift kablo (Twisted-Pair) ve fiber optik kablo (Fiber Optic). Günümüz Ethernet yerel ağlarında en yaygın bakır kablo türü bükümlü çift kablolardır.",
+      "bulletPoints": [
+        "Coaxial Cable (Koaksiyel Kablo): Ses ve görüntü aktarımında, televizyon/uydu bağlantılarında ve elektromanyetik kirliliğin yoğun olduğu ortamlarda düşük güçlü sinyalleri iletmek için kullanılır.",
+        "Twisted-Pair (Bükümlü Çift): Ethernet ağlarında en yaygın kullanılan kablodur. Korumasız ve ekonomik olanı UTP (Unshielded Twisted Pair), dış kılıfı folyo kaplı olanı FTP (Foiled Twisted Pair), her çifti ayrı korumalı olanı ise STP (Shielded Twisted Pair) olarak adlandırılır.",
+        "Fiber Optic Cable (Fiber Optik Kablo): Veriyi ışık hızında (speed of light) ve uzun mesafelere, hatta kıtalararası hatlara kayıpsız yakın aktarmak için kullanılır.",
+        "Wireless (Kablosuz Bağlantı): Kablo çekmenin zor olduğu ev, okul ve ofis alanlarında esnek erişim sağlar."
+      ],
+      "examTip": "Kısaltmaların açılımlarını bilmek şarttır: UTP (Unshielded), STP (Shielded), FTP (Foiled). 'At the speed of light / long distances' ifadesi her zaman Fiber Optic kablosunu tanımlar.",
+      "commonMistake": "Veriyi ışık hızında ileten kablonun UTP olduğunu sanmak veya ses/uydu TV yayınları için STP kablo kullanıldığını yazmak.",
+      "textDiagram": "AĞ KABLO TÜRLERİ KARŞILAŞTIRMASI\n+---------------------+--------------------+----------------------------------+\n| Kablo Türü          | Yapısı             | Temel Kullanım Alanı             |\n+---------------------+--------------------+----------------------------------+\n| Coaxial             | Tek merkez iletken | Ses/görüntü (TV, uydu), EMI yoğun|\n| UTP (Twisted Pair)  | Korumasız bükümlü  | Ucuz, kolay kurulumlu Ethernet   |\n| FTP / STP           | Folyo / Zırhlı çift| Elektromanyetik parazite karşı   |\n| Fiber Optic         | Cam/plastik lif    | Işık hızında uzun mesafe iletimi |\n+---------------------+--------------------+----------------------------------+"
+    },
+    {
+      "heading": "Ağ Donanımları ve TCP/IP İletişim Protokolleri",
+      "coreIdea": "Bir ağın çalışabilmesi için istemci-sunucu rolleriyle birlikte çeşitli ağ aygıtlarına ve ortak iletişim kurallarına (protocols) ihtiyaç vardır. Kaynakları paylaşan ve ağı yöneten merkez bilgisayara Sunucu (Server), bu kaynakları kullanan bilgisayarlara ise İstemci (Client) denir. Bilgisayarların ağa katılması için bir Ağ Arayüz Kartına (NIC - Network Interface Card) ve bu kart üzerinde benzersiz bir 48-bit MAC adresi ile ağ katmanında benzersiz bir IP adresine sahip olmaları gerekir.",
+      "bulletPoints": [
+        "Hub eski bir ağ dağıtıcıdır ve ağ trafiğini gereksiz yere tıkadığı için yerini veriyi yalnızca hedef porta ileten Switch (Anahtar) cihazına bırakmıştır.",
+        "Access Point (Erişim Noktası) kablosuz sinyal gücünü artırır; kabloluyu kablosuza çevirebilir, Repeater (tekrarlayıcı) olarak menzili uzatabilir veya Bridge Mode ile iki ağı kablosuz bağlayabilir.",
+        "Router (Yönlendirici) iki veya daha fazla yerel ağı (LAN) birbirine bağlayarak yönlendirme yapar; Firewall (Güvenlik Duvarı) ise sahte veya yetkisiz trafiği engelleyerek ağı saldırılara karşı korur.",
+        "İnternet iletişiminde TCP/IP protokol ailesi kullanılır: TCP (Transmission Control Protocol) kayıpsız (lossless) veri aktarımı sağlarken, UDP (User Datagram Protocol) hızlı ama güvensiz/denetimsiz yapısıyla canlı ses ve video iletiminde tercih edilir."
+      ],
+      "examTip": "Sınavda 'Which device connects two or more LANs?' -> Router, '48-bit physical address on NIC' -> MAC address, 'lossless data transmission' -> TCP, 'audio and video transmission' -> UDP eşleştirmelerini hatırla.",
+      "commonMistake": "48-bit donanım adresini IP adresi sanmak (MAC adresidir) veya yerel ağları birbirine yönlendirmek için Hub kullanıldığını düşünmek (Router kullanılır).",
+      "textDiagram": "KURUMSAL AĞ CİHAZLARI VE PROTOKOL MİMARİSİ\n[Client PCs] ---> [Switch] ---> [Router] ---> [Firewall] ---> (Internet: TCP/IP)\n  (NIC: MAC+IP)      |                                            |\n              [Access Point]                                +-----+-----+\n             (Wireless / Bridge)                            |           |\n                                                          [TCP]       [UDP]\n                                                       (Kayıpsız)  (Ses/Video)"
+    },
+    {
+      "heading": "Yazılım Kavramı, Sistem ve Uygulama Yazılımları",
+      "coreIdea": "Bir bilgisayar sistemi donanım (hardware) ve yazılım (software) olmak üzere iki ana bölümden oluşur. Donanım kendi içinde kasa içindeki dahili (internal) ve gözle görülebilen harici (external) parçalar olarak ikiye ayrılırken; yazılım, bu donanımların belirli görevleri yerine getirmesi için kurulan programların genel adıdır. Yazılımlar temel olarak Sistem Yazılımları (System Software) ve Uygulama Yazılımları (Application Software) biçiminde sınıflandırılır; bu yazılımları üretmek için ise Programlama Yazılımları (Programming Software) kullanılır.",
+      "bulletPoints": [
+        "Operating System (İşletim Sistemi): Bilgisayar açıldığı andan kapanana kadar kesintisiz çalışan; donanım, uygulama yazılımı ve kullanıcı arasındaki iletişimi sağlayan en temel sistem yazılımıdır (Windows, Linux, Pardus, Android, iOS).",
+        "İşletim sistemi kurulmazsa veya hasar görürse bilgisayar donanımı çalışmaz.",
+        "Application Software (Uygulama Yazılımı): Kullanıcıların ihtiyaçlarına göre belirli sorunları çözmek için kurduğu programlardır (oyunlar, ofis araçları, antivirüsler).",
+        "İşletim sistemleri ve yazılımlar kaynak koduna göre ikiye ayrılır: ücretli ve kodu gizli olan Closed Source (Kapalı Kaynak / Ticari) ile ücretsiz değiştirilebilen Open-Source (Açık Kaynak) yazılımlar."
+      ],
+      "examTip": "İngilizce tanımlarda 'provides communication between hardware, application software and the user' ifadesi Operating System'i, 'written for the solution of problems according to user needs' ise Application Software'i tanımlar.",
+      "commonMistake": "Açık kaynak (open-source) yazılımların kullanıcı tarafından değiştirilemediğini sanmak; açık kaynağın temel özelliği kodunun incelenip değiştirilebilmesidir.",
+      "textDiagram": "YAZILIM SINIFLANDIRMA ŞEMASI\n                       [ SOFTWARE (YAZILIM) ]\n             /                   |                    \\\n   [System Software]    [Application Software]   [Programming Software]\n   - Operating System   - Oyunlar, Ofis          - Diğer yazılımları\n     (Linux, Pardus,    - Antivirüs, Tarayıcı      üreten diller/araçlar\n      Windows, iOS)     - Paket Programlar\n     /            \\\n[Open Source]  [Closed Source]"
+    },
+    {
+      "heading": "Lisanslama ve Kullanım Amacına Göre Yazılım Türleri",
+      "coreIdea": "Kullanıcıların karşılaştığı yazılımlar yalnızca teknik görevlerine göre değil, dağıtım ve lisanslama modellerine göre de farklı İngilizce terimlerle adlandırılır. Bir yazılımı satın almadan önce denemek, geliştirme sürecindeki hataları test etmek veya belgeleri güvenle arşivlemek için farklı yazılım kategorileri kullanılır. Ayrıca sistemlere zarar vermeye çalışan yazılımlar ile bunları engelleyen güvenlik araçları da mesleki literatürde önemli yer tutar.",
+      "bulletPoints": [
+        "Lisans Modelleri: Licensed Paid (ücretli lisans), Freeware (ücretsiz kullanım), Trial (süreli deneme sürümü), Demo (kısıtlı özelliklerle tanıtım sürümü) ve Beta (geliştirme aşamasında hata/deneyim testi için sunulan sürüm).",
+        "Sürüm Farkları: Home version basitleştirilmiş ve daha uygun fiyatlı sürümken, Professional version tüm gelişmiş özellikleri içerir.",
+        "Malware vs Security: Malware (malicious software) cihazlara zarar veren ve izinsiz bilgiye erişen kötü amaçlı yazılımdır; Security software (güvenlik yazılımı) ise bunları önler.",
+        "Verimlilik Araçları: Office Software (kelime işlemci, hesap tablosu, sunum paketi), File Compression Software (dosya sıkıştırma) ve Portable Document Software (PDF - cihazdan bağımsız belge okuma)."
+      ],
+      "examTip": "Sınavda Trial, Demo ve Freeware farkına dikkat et: Freeware tamamen ücretsizdir; Trial belirli bir süre ücretsiz denenip sonra lisans ücreti ister; Demo ise programın yalnızca belirli özelliklerini test ettirir.",
+      "commonMistake": "Belirli bir süre ücretsiz kullanılabilen yazılıma (Trial) 'open-source' veya 'freeware' demek.",
+      "textDiagram": "YAZILIM TÜRLERİ SÖZLÜĞÜ\n+--------------------+---------------------------------------------------+\n| İngilizce Terim    | Tanım ve Kullanım Amacı                           |\n+--------------------+---------------------------------------------------+\n| Freeware           | Geliştiricisi tarafından ücretsiz sunulan yazılım |\n| Trial Software     | Süreli ücretsiz deneme; devam için lisans gerekir |\n| Demo / Beta        | Kısıtlı tanıtım / Geliştirme testi sürümü         |\n| Malware / Security | Zararlı yazılım / Zararlı yazılımdan koruyan      |\n| File Compression   | Dosya boyutunu küçülten sıkıştırma programı       |\n| Portable Doc (PDF) | Her cihazda aynı formatta okunabilen belge türü   |\n+--------------------+---------------------------------------------------+"
+    },
+    {
+      "heading": "Web Sayfaları, HTTP/HTTPS ve Web Tasarım Komutları",
+      "coreIdea": "Web sayfaları kullanıcılara metin, görsel, video ve animasyon biçiminde bilgi ve hizmet sunar. Tarayıcılarda sayfalara erişirken adres satırında WWW (World Wide Web) ön ekinin öncesinde HTTP (HyperText Transfer Protocol) veya güvenli iletim sağlayan HTTPS (Secure Hypertext Transfer Protocol) protokolleri yer alır. Bir web sitesi hazırlanırken en önemli unsur içeriktir (content): tasarımı çok şık ama içeriği boş bir site ziyaretçi çekmezken, sade tasarımlı ama nitelikli içerikli siteler her zaman ilgi görür.",
+      "bulletPoints": [
+        "İyi bir web sitesinin özellikleri: sayfalar hızlı yüklenmeli (load fast), menü görünür olmalı, logodan ve her alt sayfadan ana sayfaya bağlantı bulunmalı, iletişim formu yer almalı ve yoğun içeriklerde arama kutusu (search box) eklenmelidir.",
+        "Web siteleri statik (static - tanıtım amaçlı sabit içerikli) veya dinamik (dynamic - kullanıcıya göre güncellenebilen) yapıda olabilir; e-ticaret sitelerine E-Commerce denir.",
+        "Verilerin düzenli saklandığı alanlara Database (veritabanı), verilerin kopyalanarak korunmasına Backup (yedekleme), dosyaların güvenli aktarım protokolüne ise FTP/SFTP denir.",
+        "Web editörü komutları: Source mode (kod yazım görünümü), Convert to Hyperlink (bağlantı verme), Align (hizalama: left/center/right/justify), Bullets and Numbering (madde imli/numaralı liste), Merge (tablo hücrelerini birleştirme)."
+      ],
+      "examTip": "Web editörü eşleştirme sorularında şu komutları bil: 'Align' -> hizalama, 'Merge' -> sütun/hücre birleştirme, 'Convert to Hyperlink' -> link bağlama, 'Source mode' -> yalnızca kod yazılan arayüz.",
+      "commonMistake": "Eğik yazı için 'Underline' (altı çizili) veya metni ortalamak için 'Right align' seçildiğini işaretlemek (Italic = eğik, Center = ortalı, Strikethrough = üstü çizili).",
+      "textDiagram": "WEB EDİTÖRÜ VE İNTERNET TERİMLERİ\n  URL Yapısı:  https://   www   .  ornek  .  com\n                 |        |         |        |\n             Protokol  Web Ön Eki  Alan   Uzantı\n\n  Metin Biçimlendirme: Bold (Kalın) | Italic (Eğik) | Underline (Altı Çizili)\n                       Overline (Üstü Çizili) | Strikethrough (Üzeri Çizili)\n  Tablo ve Kod:        Row (Satır) | Column (Sütun) | Cells (Hücreler)\n                       Merge (Birleştir) | Split (Böl) | Breakpoint (Hata Durdurma)"
+    },
+    {
+      "heading": "Alan Adı (Domain), Hosting ve Alan Adı Uzantıları",
+      "coreIdea": "İnternet üzerindeki web sayfalarına ulaşmak için karmaşık IP adreslerini ezberlemek yerine alan adları (Domain Names) kullanılır; DNS (Domain Name Server) sunucuları bu isimleri ilgili sunucunun IP adresine çevirir. Bir web sitesini yayınlamak için hem erişim adresi olan alan adına (Domain) hem de site dosyalarının barındırıldığı Hosting hizmetine ihtiyaç vardır. Alan adının sonundaki uzantı ise sitenin kurum türünü veya ülke kodunu gösterir.",
+      "bulletPoints": [
+        "Alan adı ve hosting alma adımları: güvenilir bir firma seçmek, domain checker aracıyla isim sorgulamak, uygun alan adını ve site hacmine (footprint) göre hosting paketini seçmek, kayıt/ödeme işlemini tamamlayıp adresi doğrulamak.",
+        "Yaygın kurum uzantıları: .com (ticari/genel), .net (ağ servis sağlayıcıları), .org (kuruluşlar/dernekler), .edu (üniversiteler), .gov (devlet kurumları), .mil (askeri kurumlar), .info (bilgi siteleri).",
+        "Diğer özel uzantılar: .biz (iş dünyası), .coop (kooperatifler), .int (uluslararası kuruluşlar), .jobs (iş ilanları), .mobi (mobil), .museum (müzeler), .name (kişisel), .pro (profesyoneller), .travel (seyahat).",
+        "Dosya paylaşımı amacıyla kurulan sunucuların adres başında genellikle 'ftp' ön eki bulunur."
+      ],
+      "examTip": "Alan adı uzantısı eşleştirmeleri mutlaka sorulur: .mil = military (askeri), .edu = university/college, .gov = government (devlet), .org = organization, .int = international. Dikkat: profesyoneller için '.job' değil '.pro' kullanılır!",
+      "commonMistake": "Uluslararası kuruluşlar için '.org' kullanıldığını sanmak ('.int' kullanılır) veya hosting ile domain kavramlarını birbirinin yerine yazmak.",
+      "textDiagram": "DOMAIN VE HOSTING KAYIT SÜRECİ + UZANTILAR\n  1. Select authority -> 2. Domain checker -> 3. Query name -> 4. Choose hosting\n  5. Complete registration -> 6. Payment -> 7. Verify domain\n\n  Uzantı Rehberi:\n  .com  -> Commercial       .edu  -> Educational (Üniversite)\n  .gov  -> Government       .mil  -> Military (Askerî)\n  .org  -> Organization     .int  -> International\n  .info -> Information      .pro  -> Professionals"
+    },
+    {
+      "heading": "Grafik Tasarım, Görüntü Düzenleme ve Animasyon Kavramları",
+      "coreIdea": "Bir olayın veya görüntünün yüzey üzerinde aktarılmasına grafik (Graphics), mesaj iletmek amacıyla iki ya da üç boyutlu düzlemde metin ve görsellerin düzenlenmesine ise grafik tasarım (Graphic Design) denir. Tasarım yazılımlarında çalışmalar katmanlardan (layers) oluşur; nesneleri hizalamak için ızgara (grid), cetvel (ruler) ve kılavuzlar (guides) kullanılır. Birden çok görüntünün ardışık ve hızlı biçimde oynatılmasıyla elde edilen hareketli görüntülere ise animasyon (Animation) adı verilir.",
+      "bulletPoints": [
+        "Çerçeve ve Dolgu: Görseller çerçeve (frame/stroke) ve iç boşluktan (padding) oluşur; kenar çizgileri Stroke Panel üzerinden ayarlanır.",
+        "Gradient (Renk Geçişi): İki veya daha fazla renk arasında yumuşak geçişler oluşturmak için kullanılan dolgu özelliğidir.",
+        "Işık ve Renk Ayarları: Brightness (parlaklık), Contrast (siyah-beyaz piksel ayrımını artırır), Highlights (parlak/koyu uçları ayarlar), Shadows (gölgedeki koyu detayları ortaya çıkarır) ve Saturation (renk doygunluğu; düşürülürse görüntü siyah-beyaz olur).",
+        "Kenar Yumuşatma ve Animasyon: Blur, feather veya soft at the edges araçları kenarları yumuşatır; animasyonlar ise zaman çizelgesinde karelerin (frames) değiştirilip oynatılmasıyla oluşturulur (örneğin hareketli GIF)."
+      ],
+      "examTip": "İngilizce tanımlarda 'transitions between two or more colors' -> Gradient, 'makes colors more prominent or black and white' -> Saturation, 'moving image by displaying frames in quick succession' -> Animation terimlerini seç.",
+      "commonMistake": "Kanvas (tuval) renginin yalnızca bir kez ayarlanabildiğini veya metinlerin görsel yazılımlarda yalnızca soldan sağa yazılabildiğini sanmak.",
+      "textDiagram": "GRAFİK VE ANİMASYON ARAÇLARI SÖZLÜĞÜ\n+--------------------+--------------------------------------------------+\n| İngilizce Terim    | Görevi                                           |\n+--------------------+--------------------------------------------------+\n| Layer / Grid       | Tasarım katmanı / Hizalama ızgarası              |\n| Stroke / Padding   | Dış çerçeve çizgisi / Çerçeve içi boşluk         |\n| Gradient           | İki veya daha fazla renk arasında geçiş          |\n| Brightness/Contrast| Parlaklık ayarı / Zıtlık (siyah-beyaz) dengesi   |\n| Saturation / Shadow| Renk doygunluğu / Karanlık gölge detayları       |\n| Animation / Frame  | Karelerin ardışık oynatılmasıyla hareketli resim |\n+--------------------+--------------------------------------------------+"
+    },
+    {
+      "heading": "Temel Grafik Kavramları: Piksel, Çözünürlük, Bitmap ve Vektör",
+      "coreIdea": "Dijital ekranlardaki görüntüler piksel (Pixel) adı verilen çok küçük kare noktalardan oluşur. Her piksel kırmızı, yeşil ve mavi (RGB) noktacıkların (dot) karışımıdır; piksel içindeki renkler arasındaki mesafeye ise nokta aralığı (Dot Pitch) denir. Dijital tasarımlar üretim teknolojisine göre Piksel Tabanlı (Bitmap/Raster) ve Vektör Tabanlı (Vector-Based) olarak iki ana gruba ayrılır.",
+      "bulletPoints": [
+        "Çözünürlük (Resolution): Bir inç karedeki (1 inch = 2.54 cm) piksel yoğunluğu PPI (Pixel Per Inches) ile ölçülür; baskı çıkış aygıtlarında inç başına nokta sayısı ise DPI (Dot Per Inches) olarak ifade edilir.",
+        "800 x 600 resolution ifadesi 800 piksel genişlik (width) ve 600 piksel yükseklik (height) anlamına gelir; piksel yoğunluğu arttıkça görüntü netleşir ancak dosya boyutu (file capacity) büyür.",
+        "Bitmap (Pixel-Based): Piksellerden oluşur (JPG, BMP, PNG, GIF); milyonlarca renk içerdiği için fotoğraf kalitesi sunar ancak çözünürlüğe bağımlıdır ve büyütüldüğünde pikselleşme (kalite kaybı) yaşanır.",
+        "Vector-Based (Vektör Tabanlı): Matematiksel fonksiyonlar ve eğrilerden oluşur (AI, CDR, PDF, EPS, SVG); büyütülüp küçültüldüğünde yeniden hesaplandığı için kalite kaybı olmaz. Şirket logoları ve teknik çizimler için idealdir."
+      ],
+      "examTip": "Bitmap vs Vector ayrımı yazılıda mutlaka çıkar: Fotoğraflar = Bitmap (büyüyünce bozulur), Logolar ve teknik çizimler = Vector (çözünürlükten bağımsızdır, kalite kaybetmez).",
+      "commonMistake": "Vektör tabanlı programların ölçü birimi olarak piksel kullandığını veya yüksek piksel yoğunluğunun dosya boyutunu küçülttüğünü düşünmek.",
+      "textDiagram": "BITMAP VS VEKTÖR GRAFİKLER VE ÖLÇÜ BİRİMLERİ\n+------------------+---------------------------+---------------------------+\n| Özellik          | Bitmap (Pixel-Based)      | Vector-Based              |\n+------------------+---------------------------+---------------------------+\n| Yapı Taşı        | RGB Pikseller (Dots)      | Matematiksel eğriler      |\n| Büyütme Etkisi   | Pikselleşir (kalite düşer)| Yeniden çizilir (kayıpsız)|\n| Kullanım Alanı   | Fotoğraflar, web görseli  | Logo, teknik çizim, yazı  |\n| Örnek Formatlar  | JPG, PNG, BMP, GIF        | SVG, AI, CDR, EPS, PDF    |\n+------------------+---------------------------+---------------------------+\nBirimler: PPI (Ekranda piksel yoğunluğu) | DPI (Baskıda inç başına nokta)"
+    },
+    {
+      "heading": "Görüntü ve Belge Dosya Formatları (Image Formats)",
+      "coreIdea": "Hazırlanan görsellerin ve belgelerin hangi ortamda kullanılacağına bağlı olarak farklı dosya uzantıları tercih edilir. Web sayfalarında hızlı yüklenme için sıkıştırılmış küçük boyutlu dosyalar gerekirken, matbaa veya arşivleme işlerinde sıkıştırmasız ve kayıpsız (lossless) formatlar öne çıkar. Her formatın renk derinliği, katman desteği ve sıkıştırma özelliği farklıdır.",
+      "bulletPoints": [
+        "PSD (Photoshop Document): Çok katmanlı (multi-layered) görüntü işleme formatıdır; düzenleme bittikten sonra diğer formatlara dönüştürülebilir.",
+        "JPG / JPEG: Gerçek renk (24-bit true color) desteği sunar ve dosya boyutunu %5 düzeyine kadar küçültebilir; ufak detay kayıplarına karşın küçük boyutuyla web fotoğraflarında en ideal formattır.",
+        "PNG (Portable Network Graphics): Sıkıştırma/kayıp olmadan yüksek kaliteli web grafiklerini destekler; GIF ve JPG'den daha yenidir.",
+        "GIF (Graphics Interchange Format): 1-8 bit az renkli görsellerde iyi sıkıştırma yapar ve web sayfalarında hareketli görseller (animated images) oluşturmak için yaygın kullanılır.",
+        "TIFF, BMP, EPS ve PDF: TIFF çok sayfalı ve kayıpsız arşivleme sağlar; BMP sıkıştırmasız piksel verisi tutar; EPS çizim ve sayfa düzenleme programlarınca desteklenir; PDF ise işletim sistemi ve yazı tipinden bağımsız taşınabilir belge formatıdır. (Not: AVI bir görüntü değil video formatıdır.)"
+      ],
+      "examTip": "Sorularda format-amaç eşleştirmesi yapılır: Hareketli web resmi -> GIF, Web fotoğrafı (küçük boyut) -> JPG, Kayıpsız web grafiği -> PNG, Katmanlı çalışma dosyası -> PSD, Taşınabilir belge -> PDF.",
+      "commonMistake": "PNG formatının hareketli resimler için kullanıldığını veya JPG'nin kayıpsız/sıkıştırmasız bir arşiv formatı olduğunu düşünmek.",
+      "textDiagram": "DOSYA FORMATLARI HIZLI REHBERİ\n  [PSD]  -> Çok katmanlı düzenleme dosyası\n  [JPG]  -> Web fotoğrafları (küçük boyut, kayıplı sıkıştırma)\n  [PNG]  -> Yüksek kaliteli kayıpsız web grafiği\n  [GIF]  -> 8-bit az renkli & hareketli (animated) web görseli\n  [TIFF] -> Kayıpsız, yüksek renk derinlikli arşiv formatı\n  [BMP]  -> Sıkıştırmasız ham piksel verisi\n  [EPS]  -> Metin ve vektör çizim içeren düzenleme formatı\n  [PDF]  -> Portable Document Format (cihaz bağımsız okuma)"
+    },
+    {
+      "heading": "Temel Programlama Kavramları, Python ve Yapay Zekâ",
+      "coreIdea": "Programlama, belirli bir problemi çözmek için bilgisayarın izleyeceği adımları tasarlama sürecidir. Çözüm adımlarının sıralı mantığına Algoritma (Algorithm), bu algoritmanın geometrik kutular ve oklarla görselleştirilmiş biçimine ise Akış Şeması (Flowchart) denir. Algoritma tüm dillerde aynı kalırken, her programlama dilinin kendine özgü yazım kuralları (Syntax) farklılık gösterir. Son yılların en popüler açık kaynak dillerinden Python (.py), kolay yazımı ve veri bilimi (Data Science) kütüphaneleriyle öne çıkar.",
+      "bulletPoints": [
+        "Code Editor vs IDE: Kod editörleri renkli yazım ve otomatik tamamlama (auto-completion) sunarak hızlı çalışırken; IDE (Integrated Development Environment) derleme (compilation), yorumlama ve hata ayıklama (debugging) gibi gelişmiş araçları bir arada barındırır.",
+        "Temel Kavramlar: Variable (kod içinde farklı değerler alabilen değişken), Compiler (kaynak kodu başka bir dile çeviren derleyici), Comment Line (Python'da '#' işaretiyle eklenen açıklama satırı) ve ekrana çıktı veren 'print()' komutu.",
+        "HTML ve CSS hatırlatması: HTML web sayfalarının iskeletini kurarken, CSS (Cascading Style Sheets) biçimlendirme yapar; veritabanına yeni kayıt ekleyen SQL komutu ise 'Insert' ifadesidir.",
+        "Yapay Zekâ Hiyerarşisi: En geniş kapsam Artificial Intelligence (Yapay Zekâ), onun alt kümesi Machine Learning (Makine Öğrenmesi) ve en içteki özelleşmiş alt alan ise Deep Learning (Derin Öğrenme) kavramıdır."
+      ],
+      "examTip": "Ünite sonundaki iç içe halka sorusunu unutma: En dış halka (1) Artificial Intelligence -> Orta halka (2) Machine Learning -> En iç halka (3) Deep Learning şeklindedir. Ayrıca '#' yorum satırı ve '.py' uzantısı sık sorulur.",
+      "commonMistake": "Her programlama dili için farklı bir algoritma kurmak gerektiğini sanmak; algoritma dilden bağımsızdır, değişen yalnızca söz dizimidir (syntax).",
+      "codeExample": "# Python ile Temel Programlama Terimleri Örneği (.py)\n# '#' isareti tek satirlik yorum (comment line) ekler.\n\ncourse_name = \"Mesleki Yabanci Dil\"   # Variable (Degisken)\nunit_number = 2\n\nif unit_number == 2:                  # Control Flow (Kontrol Akisi)\n    print(\"Topic:\", course_name)      # Output command (Ekrana yazdirma)\n\n# Yapay Zeka Kapsam Siralamasi:\n# Artificial Intelligence > Machine Learning > Deep Learning"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir üniversite kampüsü veya şehir içindeki birden fazla yerel alan ağının (LAN) birbirine bağlanmasıyla oluşturulan ağ türü aşağıdakilerden hangisidir?",
+      "options": [
+        "PAN (Personal Area Network)",
+        "MAN (Metropolitan Area Network)",
+        "Peer-to-Peer Network",
+        "VPN (Virtual Private Network)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Şehir veya büyük kampüs sınırları içinde birden fazla LAN'ın birleştirilmesiyle kurulan ağlara MAN (Metropolitan Area Network) adı verilir."
+    },
+    {
+      "question": "İnternet üzerinde canlı ses ve video aktarımı yapılırken hız önceliği nedeniyle tercih edilen, ancak veri kaybına karşı TCP kadar güvenli olmayan protokol hangisidir?",
+      "options": [
+        "UDP (User Datagram Protocol)",
+        "HTTP (HyperText Transfer Protocol)",
+        "MAC (Media Access Control)",
+        "FTP (File Transfer Protocol)"
+      ],
+      "correctIndex": 0,
+      "explanation": "TCP/IP ailesinde kayıpsız veri aktarımı TCP ile sağlanırken, ses ve video gibi gerçek zamanlı aktarımlarda hızı nedeniyle UDP (User Datagram Protocol) kullanılır."
+    },
+    {
+      "question": "Kullanıcılara belirli bir süre ücretsiz deneme hakkı tanıyan, ancak sürenin sonunda kullanıma devam edebilmek için lisans ücreti ödenmesini gerektiren yazılım türü hangisidir?",
+      "options": [
+        "Freeware Software",
+        "Open-Source Software",
+        "Trial Software",
+        "Portable Document Software"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trial (deneme) yazılımlar geçici bir süre ücretsiz test edilip beğenilirse lisans ücreti ödenerek satın alınan yazılımlardır."
+    },
+    {
+      "question": "Bir şirketin logosunu hem kartvizitte hem de dev bir reklam panosunda bozulma ve pikselleşme olmadan kullanmak isteyen bir tasarımcı aşağıdaki grafik türlerinden hangisini seçmelidir?",
+      "options": [
+        "Bitmap (Pixel-Based) grafikler",
+        "Vector-Based (Vektör tabanlı) grafikler",
+        "GIF animasyon dosyaları",
+        "Düşük DPI değerine sahip BMP dosyaları"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vektör tabanlı grafikler (SVG, AI, EPS vb.) matematiksel eğrilerden oluştuğu için boyut değiştirildiğinde yeniden hesaplanır ve kalite kaybına uğramaz."
+    },
+    {
+      "question": "Programlama kavramlarıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "Her programlama dili için tamamen farklı bir algoritma yazılması zorunludur.",
+        "Python dilinde tek satırlık yorum (comment line) eklemek için '#' işareti kullanılır.",
+        "Code editor araçları, IDE'lere göre her zaman daha fazla yer kaplar ve daha yavaş çalışır.",
+        "Deep Learning, Artificial Intelligence kavramını kapsayan en geniş üst alandır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Python'da '#' işareti yorum satırı eklemek için kullanılır. Algoritma dilden bağımsızdır, IDE'ler kod editörlerinden daha kapsamlıdır ve Artificial Intelligence, Machine Learning ile Deep Learning'i kapsar."
+    }
+  ]
+}

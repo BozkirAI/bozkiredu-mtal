@@ -1,0 +1,159 @@
+{
+  "id": "9-ortak-mga-u10",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 10,
+  "title": "Finansal Okuryazarlık",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Finansal Okuryazarlık, Gelir, Gider, Birikim ve Tasarruf",
+      "coreIdea": "Finansal okuryazarlık; geliri, gideri, birikimi ve borcu bilinçli biçimde yöneterek hem günlük ihtiyaçları karşılamak hem de beklenmedik durumlara ve mesleki hedeflere hazırlıklı olmaktır.",
+      "bulletPoints": [
+        "Gelir; belirli bir dönemde elde edilen maaş, ücret, prim, serbest kazanç ya da öğrenci için harçlık, burs ve mevzuata uygun yarı zamanlı çalışma kazancıdır.",
+        "Giderler zorunlu (kira, temel gıda, fatura, ulaşım, mesleki gelişim) ve isteğe bağlı (ertelenebilir sosyal harcama, lüks yenileme) olmak üzere ikiye ayrılır.",
+        "Birikim 'Toplam Gelir - Toplam Gider' formülüyle elde kalan ve geleceğe ayrılan paradır; düzenli küçük tutarlar bile zamanla mesleki araç veya eğitim kaynağına dönüşür.",
+        "Tasarruf yalnızca para saklamak değil; suyu, elektriği, zamanı, atölye malzemesini ve emeği gereksiz yere tüketmeden verimli kullanmaktır."
+      ],
+      "examTip": "Okul yazılılarında harcama sınıflandırması yaparken şu soruyu sor: 'Bu harcama yaşamı sürdürmek veya mesleki hedefime ulaşmak için zorunlu bir ihtiyaç mı, yoksa ertelenebilen bir istek mi?'",
+      "commonMistake": "Birikim yapabilmek için mutlaka çok yüksek maaş almak gerektiğini düşünmek veya tasarrufu sadece para harcamamak sanıp malzeme/enerji israfını göz ardı etmek yanlıştır.",
+      "textDiagram": "                   [ KİŞİSEL FİNANS DENGESİ ]\n  Toplam Gelir  -  (Zorunlu Giderler + İsteğe Bağlı Giderler)  =  Birikim\n        |                                                            |\n        v                                                            v\n  Maaş, Burs, Harçlık                                    Acil Durum + Mesleki Hedef\n  (Tasarruf: Para + Su + Elektrik + Zaman + Malzeme Verimliliği)"
+    },
+    {
+      "heading": "Borç Yönetimi ve Kişisel Finansal Yol Haritası",
+      "coreIdea": "Kişisel bütçe hazırlarken borçlanmanın ödeme gücüne uygun ve üretken amaçlı olmasına dikkat edilmeli; mesleki hedefler için birikim süresi ve acil durum önlemleri önceden planlanmalıdır.",
+      "bulletPoints": [
+        "Planlı borçlanma; ödeme gücünü aşmadan eğitim, mesleki sertifika veya üretken bir ekipman yatırımı için yapılan kontrollü borçlanmadır.",
+        "Riskli borçlanma; anlık istekler veya sosyal baskıyla geliri aşan harcamalar yapmak ve kredi kartı borcunun tamamını zamanında ödeyemeyip borç döngüsüne girmektir.",
+        "Finansal yol haritası; ulaşılacak mesleki hedefin toplam maliyetini, hedef süresini, aylık birikim tutarını ve uygulanacak tasarruf yöntemini içerir.",
+        "Sağlam bir finansal plan; gelirin düşmesi veya beklenmedik bir gider çıkması gibi senaryolara karşı alternatif önlemlerle önceden test edilmelidir."
+      ],
+      "examTip": "Sınavdaki bütçe hesaplama problemlerinde önce Aylık Birikimi bul (Gelir - Toplam Gider), sonra Hedef Maliyeti Aylık Birikime bölerek kaç ay gerektiğini hesapla; yetmiyorsa isteğe bağlı giderlerden kısma önerisi yaz.",
+      "commonMistake": "Kredi kartı limitini ekstra gelir gibi görüp taksitli alışverişlerin toplam faiz/fiyat farkını hesaplamadan bütçeyi zorlamak finansal dengeyi bozar.",
+      "textDiagram": "[ Kişisel Finansal Yol Haritası Şablonu ]\n  1. Mesleki Hedef    : Örn. CAD Kursu / Atölye Takım Seti (Maliyet: M TL)\n  2. Aylık Bütçe      : Gelir - (Zorunlu + İsteğe Bağlı Gider) = Aylık Birikim (B TL)\n  3. Süre & Tasarruf  : M / B = Hedef Ay Sayısı (İsteğe bağlı gider azaltılabilir)\n  4. Risk Önlemi      : Gelir düşerse veya ek masraf çıkarsa yedek birikim / erteleme planı"
+    },
+    {
+      "heading": "İş Fikrinin Finansal Uygulanabilirliği ve Maliyet Türleri",
+      "coreIdea": "Bir iş fikrinin yalnızca ilginç olması hayata geçirilmesi için yetmez; başlangıç sermayesi ile düzenli giderlerin gerçekçi biçimde hesaplanarak gelir-gider dengesinin sağlanabilir olup olmadığı test edilmelidir.",
+      "bulletPoints": [
+        "Finansal uygulanabilirlik, seçilen iş fikrinin gelirleri, maliyetleri ve pazar koşulları bakımından sürdürülebilir şekilde kurulup yürütülebilmesidir.",
+        "Yatırım maliyetleri (başlangıç sermayesi); işletme açılırken makine, tezgâh, ilk donanım ve kurulum için üretime başlamadan önce yapılan ilk harcamalardır.",
+        "İşletme giderleri; iş kurulduktan sonra her ay düzenli ödenen malzeme, kira, çalışan ücreti, fatura, vergi ve diğer gider kalemleridir.",
+        "Uygulanabilirlik kararı verilirken tek bir veriye değil; maliyet, satış hacmi, kârlılık ve riskler birlikte değerlendirilmelidir."
+      ],
+      "examTip": "Yazılılarda 'Yatırım Maliyeti' ile 'İşletme Gideri'ni ayır: Dükkanı açarken alınan makine ve tezgâh Yatırım Maliyetidir; her ay ödenen kira, elektrik, hammadde ve personel maaşı İşletme Gideridir.",
+      "commonMistake": "İlk kurulum sermayesini hesaplayıp aylık kira, malzeme ve vergi gibi düzenli işletme giderlerini gözden kaçırmak iş fikrinin daha ilk aylarda tıkanmasına yol açar.",
+      "textDiagram": "[ İş Fikri Maliyet Yapısı ]\n  |-- Başlangıç Yatırım Maliyeti (Tek Seferlik Kurulum Sermayesi)\n  |     * Makine, tezgâh, yazılım lisansı, ilk donanım kurulumu\n  |\n  +-- Aylık İşletme Giderleri (Sürekli Düzenli Giderler)\n        * Ham madde/malzeme, kira, çalışan ücreti, faturalar, vergi"
+    },
+    {
+      "heading": "Finansal Uygulanabilirliğin 3 Ölçütü ve Hesaplanması",
+      "coreIdea": "Bir iş fikrinin finansal açıdan güçlü olup olmadığı hedeflenen kâr marjı, yatırımın geri dönüş süresi ve pazar potansiyeli ölçütlerinin birlikte hesaplanıp yorumlanmasıyla belirlenir.",
+      "bulletPoints": [
+        "Yatırımın geri dönüş süresi; başlangıçta yatırılan sermayenin aylık net kârla kaç ayda veya yılda kendini karşılayacağını gösterir (Başlangıç Yatırımı / Aylık Net Kâr).",
+        "Hedeflenen kâr marjı; satış gelirinden (cirodan) üretim ve işletme giderleri çıkarıldıktan sonra kalan kârın satış gelirine oransal payıdır.",
+        "Pazar potansiyeli; sunulan ürün veya hizmeti kimlerin, ne sıklıkla ve hangi fiyattan satın alabileceğini gösteren talep büyüklüğüdür.",
+        "Kârlı görünen bir iş fikri çok dar bir hedef kitleye sahipse veya geniş pazarı olan bir fikir çok yüksek maliyetliyse uzun vadede sürdürülebilir olmayabilir."
+      ],
+      "examTip": "Sınavda sayısal fizibilite sorusu çıktığında adımları sırayla yaz: (1) Aylık Toplam Gider = Malzeme + Kira + Fatura + Diğer, (2) Aylık Kâr = Satış Geliri - Toplam Gider, (3) Geri Dönüş Süresi = Başlangıç Yatırımı / Aylık Kâr.",
+      "commonMistake": "Yatırımın geri dönüş süresini hesaplarken işletmenin aylık sabit giderlerini düşmeden doğrudan toplam satış gelirini (ciroyu) kullanmak çok büyük hesaplama hatasıdır.",
+      "textDiagram": "[ 3 Temel Finansal Uygulanabilirlik Ölçütü ]\n  1. Hedeflenen Kâr Marjı     : (Aylık Kâr / Aylık Satış Geliri) x 100\n  2. Geri Dönüş Süresi (Ay)   : Başlangıç Yatırım Maliyeti / Aylık Net Kâr\n  3. Pazar Potansiyeli        : Hedef Kitle Büyüklüğü x Satın Alma Sıklığı & Fiyat\n\n  Karar: Gelir >= Gider + Makul Kâr + Yeterli Pazar + Makul Geri Dönüş => Uygulanabilir"
+    },
+    {
+      "heading": "İşletmelerde Ciro, Kâr, Zarar ve Nakit Akışı",
+      "coreIdea": "Bir işletmenin ekonomik sağlığını anlamak için yalnızca satış toplamına (ciro) veya kâğıt üzerindeki kâra bakmak yetmez; paranın kasaya fiilen ne zaman girip çıktığını gösteren nakit akışı düzenli izlenmelidir.",
+      "bulletPoints": [
+        "Ciro, işletmenin belirli bir dönemde yaptığı toplam satış tutarıdır; yüksek ciro, giderler daha yüksekse işletmenin kâr ettiği anlamına gelmez.",
+        "Kâr 'Toplam Gelir - Toplam Gider' farkının artı olmasıdır; giderlerin gelirleri aşması durumunda ise 'Toplam Gider - Toplam Gelir' tutarı kadar zarar oluşur.",
+        "Nakit akışı, belirli bir sürede işletmenin kasasına giren nakitler ile kasadan çıkan ödemeler arasındaki hareket dengesidir.",
+        "Kâğıt üzerinde kâr eden bir işletme bile vadeli satış alacaklarını zamanında tahsil edemezse kira, maaş ve borç taksitlerini öderken ciddi nakit sıkıntısı yaşar."
+      ],
+      "examTip": "Okul yazılılarında en sık sorulan yorum sorusu: 'Çok müşterisi ve yüksek cirosu olan bir işletme neden nakit sıkıntısı yaşar?' Cevap: Peşin malzeme/gider ödemesine karşılık satışların vadeli yapılması ve alacakların geç tahsil edilmesidir.",
+      "commonMistake": "Ciro ile kârı aynı kavram sanmak veya işletme kâr ediyor görünüyorsa kasada her zaman yeterli nakit bulunacağını varsaymak işletmeyi ödeme krizine sürükler.",
+      "textDiagram": "+--------------------+---------------------------------------------------------------+\n| Gösterge           | Anlamı ve Kritik Uyarı                                        |\n+--------------------+---------------------------------------------------------------+\n| Ciro               | Toplam satış tutarı (Gider düşülmeden kârı göstermez!)        |\n| Kâr / Zarar        | Toplam Gelir - Toplam Gider (Kâğıt üzerindeki dönem sonucu)   |\n| Nakit Akışı        | Kasaya giren ve çıkan paranın zaman dengesi (Hayati gösterge) |\n+--------------------+---------------------------------------------------------------+"
+    },
+    {
+      "heading": "Finansal Riskler (İç ve Dış Riskler) ve Büyüme Kararları",
+      "coreIdea": "İşletmeler faaliyet sırasında hem kendi yönetim hatalarından doğan iç risklerle hem de piyasa koşullarından kaynaklanan dış risklerle karşılaşır; büyüme adımları bu riskler ve nakit kapasitesi dikkate alınarak atılmalıdır.",
+      "bulletPoints": [
+        "Finansal risk, beklenen gelir veya kazancın gerçekleşmeme olasılığıdır; bu riskler işletme içi ve işletme dışı kaynaklardan doğabilir.",
+        "İç riskler arasında plansız borçlanma, düzensiz stok/maliyet takibi, ürünlerin zararına fiyatlandırılması ve vadeli alacakların izlenmemesi yer alır.",
+        "Dış riskler arasında pazara yeni rakiplerin girmesi, ham madde maliyetlerinin aniden yükselmesi ve müşteri talebinin düşmesi bulunur.",
+        "Nakit sıkıntısı çeken ve kısa vadeli borcu kasasındaki paradan fazla olan bir işletme, kapasitesini aşan borçlanmayla yeni şube/istasyon açmak gibi riskli büyüme kararlarını ertelemelidir."
+      ],
+      "examTip": "Senaryo sorularında işletmeye büyüme (yeni şube/makine) kararı önerilirse önce 'kasa bakiyesi, kısa vadeli borç ve alacak dengesi'ni kontrol et; nakit açığı varsa 'önce nakit akışını düzelt, büyümeyi ertele' yorumu yap.",
+      "commonMistake": "Satış hacmi yüksek diye kasadaki nakit durumunu ve kısa vadeli borçları kontrol etmeden krediyle hızlı büyümeye kalkışmak işletmenin kapanma riskini artırır.",
+      "textDiagram": "[ Finansal Risk Kaynakları ]\n  |-- İç Riskler : Plansız borçlanma, tahsilat gecikmesi, maliyet/fiyat hatası\n  |-- Dış Riskler: Yeni rakipler, ham madde fiyat artışı, talep daralması\n\n[ Sağlıklı Büyüme Kuralı ]\n  Önce Nakit Dengesi & Acil Durum Fonu  -->  Sonra Net Kârdan Ölçülü Büyüme Yatırımı"
+    },
+    {
+      "heading": "Finansal Kurtarma Stratejileri ve Sürdürülebilirlik Planı",
+      "coreIdea": "Finansal zorluk yaşayan bir işletmeyi ayakta tutmak için maliyet yönetimi, verimlilik artışı ve risk yönetimi stratejileri birlikte değerlendirilip nakit akışını hızla güçlendirecek uygulanabilir bir plan kurulmalıdır.",
+      "bulletPoints": [
+        "Maliyet yönetimi; kira, maaş, fatura, ham madde, ulaşım ve diğer giderleri yakından izleyerek gereksiz harcamaları kısmak ve zararına satılan ürünleri düzeltmektir.",
+        "Verimlilik artırma; eldeki sermaye, zaman, makine ve iş gücünden fireyi azaltarak daha yüksek ve nitelikli çıktı elde etmektir.",
+        "Risk yönetimi; işletmeyi satış düşüşü veya ödeme gecikmesi gibi krizlerde en az birkaç ay ayakta tutabilecek bir acil durum fonu oluşturmak ve alacak-borç vadelerini dengelemektir.",
+        "Seçilen kurtarma stratejileri uygulanabilirlik, kârı artırma, nakit akışına katkı ve kısa/uzun vadeli sürdürülebilirlik ölçütlerine göre kıyaslanarak eyleme geçilir."
+      ],
+      "examTip": "Finansal kurtarma planı sorularında üç sütunu mutlaka kur: (1) Giderleri azalt (Maliyet Yönetimi), (2) Aynı kaynakla daha verimli üret (Verimlilik), (3) Tahsilatı hızlandırıp acil durum fonu ayır (Risk Yönetimi).",
+      "commonMistake": "Mali sıkıntı yaşayan bir işletmede yalnızca reklam vererek satışları artırmaya odaklanıp yüksek giderleri, zararına satışı ve tahsilat gecikmelerini düzeltmemek sorunu büyütür.",
+      "textDiagram": "[ Finansal Kurtarma & Sürdürülebilirlik Planı ]\n  1. Maliyet Yönetimi  -> Gereksiz giderleri kes, ürün fiyat/maliyet dengesini düzelt\n  2. Verimlilik Artışı -> Mevcut ekipman, zaman ve malzemeden maksimum çıktı al\n  3. Risk Yönetimi     -> Vadeli alacak tahsilatını hızlandır + Acil durum fonu kur\n     (Ölçütler: Uygulanabilirlik | Kâr Etkisi | Nakit Akışı | Uzun Vadeli Dayanıklılık)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Meslek lisesi öğrencisi Zeynep, 6 ay sonraki bilgisayar destekli tasarım kursunun 40.000 TL'lik ücretini biriktirmek istiyor. Aylık geliri 30.000 TL, aylık zorunlu giderleri 23.500 TL ve isteğe bağlı giderleri 2.500 TL ise mevcut bütçesiyle ayda kaç TL biriktirebilir ve 6 ay sonunda hedefe ulaşabilir mi?",
+      "options": [
+        "Ayda 6.500 TL biriktirir; 6 ayda 39.000 TL toplar ve az farkla ulaşamaz.",
+        "Ayda 4.000 TL biriktirir; 6 ayda 24.000 TL topladığı için yalnızca mevcut birikimle ulaşamaz.",
+        "Ayda 2.500 TL biriktirir; 6 ayda 15.000 TL topladığı için ulaşamaz.",
+        "Ayda 7.000 TL biriktirir; 6 ayda 42.000 TL toplayarak hedefe rahatça ulaşır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Toplam Gider = 23.500 + 2.500 = 26.000 TL'dir. Aylık Birikim = 30.000 - 26.000 = 4.000 TL olur. 6 ayda 24.000 TL birikeceği için 40.000 TL'lik kurs ücretine yalnızca bu tempoyla ulaşamaz."
+    },
+    {
+      "question": "Bir grup öğrenci kişiye özel ahşap süs eşyası üretmek için 30.000 TL başlangıç yatırım maliyeti hesaplamıştır. İşletmenin aylık tahminî satış geliri 24.000 TL, aylık toplam işletme gideri ise 16.000 TL ise bu yatırım kendini yaklaşık kaç ayda geri kazanır?",
+      "options": [
+        "1,25 ayda",
+        "3,75 ayda",
+        "1,87 ayda",
+        "8 ayda"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aylık Tahminî Net Kâr = 24.000 - 16.000 = 8.000 TL'dir. Yatırımın geri dönüş süresi = 30.000 / 8.000 = 3,75 ay olarak bulunur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi yeni bir iş kurarken 'yatırım maliyeti' ile 'işletme gideri' arasındaki farkı doğru örnekler?",
+      "options": [
+        "Atölyeye ilk kuruluşta alınan torna makinesi yatırım maliyeti; her ay ödenen kira ve elektrik faturası işletme gideridir.",
+        "Her ay ödenen çalışan ücretleri yatırım maliyeti; ilk gün alınan tezgâh ise işletme gideridir.",
+        "Ham madde alımı yatırım maliyeti; dükkânın açılış ruhsatı ve makine kurulumu işletme gideridir.",
+        "Aylık su faturası yatırım maliyeti; ürünün hedef kitlesi ise işletme gideridir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Yatırım maliyetleri işe başlamadan önce yapılan başlangıç harcamalarıdır; işletme giderleri ise faaliyet sürerken düzenli olarak ortaya çıkan kira, fatura, ücret ve malzeme ödemeleridir."
+    },
+    {
+      "question": "Bir elektronik tamir servisi ay boyunca 220.000 TL ciro yapmış ve toplam 225.000 TL gider (yedek parça, kira, ücret, fatura, kredi, diğer) ödemiştir. Üstelik müşterilerden alınacak 38.000 TL vadeli alacak henüz tahsil edilmemiştir. Bu işletmenin büyüme hedefi olan yeni bir tamir istasyonu kurma planı hakkında ne söylenebilir?",
+      "options": [
+        "Cirosu yüksek olduğu için hemen yeni kredi çekerek büyüme istasyonunu kurmalıdır.",
+        "Zarar ve nakit sıkıntısı yaşadığı için önce maliyetleri azaltıp alacak tahsilatını hızlandırmalı, büyüme planını ertelemelidir.",
+        "Kâğıt üzerinde büyük kâr ettiği için çalışan ücretlerini iki katına çıkarmalıdır.",
+        "Yalnızca kredi taksitini ödemeyi durdurarak yeni istasyonu açmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Toplam gider (225.000 TL) geliri aştığı için işletme 5.000 TL zarar etmiş ve vadeli alacaklar nedeniyle nakit sıkıntısına düşmüştür. Önce nakit akışı ve kârlılık düzeltilmeli, riskli büyüme ertelenmelidir."
+    },
+    {
+      "question": "Yüksek satış hacmine (ciroya) sahip bir işletmenin kira, maaş ve tedarikçi ödemelerinde zorlanmasının en yaygın nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Ciro ile kârın her zaman birbirine eşit olması",
+        "Vadeli alacakların zamanında tahsil edilememesi veya giderlerin geliri aşması nedeniyle nakit akışının bozulması",
+        "İşletmenin kasasında gereğinden fazla acil durum fonu biriktirmesi",
+        "Bütün müşterilerin ödemelerini peşin olarak kasaya teslim etmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Satış tutarı (ciro) yüksek görünse bile bedeller peşin tahsil edilemiyor ve giderler/borçlar ödenmek zorundaysa kasadaki nakit girişi çıkışını karşılayamaz ve nakit akışı bozulur."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "12-bilisim-eu-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 3,
+  "title": "Doğru Akım Devreleri",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Doğru Akım (DC) Kavramı, Kaynakları ve Kullanım Alanları",
+      "coreIdea": "Doğru akım (Direct Current - DC veya DA), elektrik yüklerinin zaman boyunca yönünü ve şiddetini değiştirmeden tek bir yönde sabit olarak hareket etmesidir. Alternatif akıma kıyasla uzun mesafelere üretilip iletilmesi daha maliyetli olsa da elektronik devrelerin beslenmesi için vazgeçilmezdir. Piller ve akümülatörler kimyasal enerjiden, dinamolar hareket enerjisinden, güneş pilleri ışık enerjisinden, doğrultmaç (redresör) devreleri ise alternatif akımı dönüştürerek doğru akım elde eder. Telekomünikasyon sistemleri, bilgisayarlar, elektrikli raylı taşıtlar, DC motorlar, elektromıknatıslar ve elektroliz/galvanoteknik işlemleri doğru akımın temel kullanım alanlarını oluşturur.",
+      "bulletPoints": [
+        "Piller kimyasal enerjiyi doğrudan DC elektrik enerjisine çevirirken, akümülatörler şarj edilip enerjiyi kimyasal olarak depolar.",
+        "Güneş pilleri (fotovoltaik hücreler) ışık enerjisini, dinamolar mekanik hareketi doğru akıma dönüştürür.",
+        "Doğrultmaç devreleri şebekeden gelen alternatif akımı (AC) elektronik cihazların çalışabileceği doğru akıma (DC) çevirir.",
+        "Telekomünikasyon, radyo-TV-bilgisayar devreleri, metro/tren sistemleri ve maden arıtma/kaplama başlıca DC uygulama alanlarıdır."
+      ],
+      "examTip": "Okul yazılısında doğru akımın tanımı (yönü ve şiddeti zamanla değişmeyen akım) ile DC kaynakları ve kullanım alanlarından en az dörder örnek yazman istenir; AC kaynak olan jeneratör veya termik santral şaşırtmacasına düşme.",
+      "commonMistake": "Şebeke elektriği üreten AC jeneratörleri veya termik santralleri doğru akım (DC) kaynağı sanmak.",
+      "textDiagram": "DOĞRU AKIM (DC) GRAFİĞİ VE KAYNAKLARI\n\n  Gerilim (V) / Akım (I)\n    ^ \n  + |-----------------------  (Zamana göre yön ve şiddet SABİT)\n    |                       \n  0 +----------------------> Zaman (t)\n\n  DC Kaynakları: Pil | Dinamolar | Akümülatör | Güneş Pili | Doğrultmaç\n  Kullanım:      Telekomünikasyon | Bilgisayar | DC Motor | Metro | Elektroliz"
+    },
+    {
+      "heading": "Simülasyonda DC Güç Kaynağı Devresi Kurulumu",
+      "coreIdea": "Tekniğe uygun doğru akım devresi kurulumunda elektronik tasarım ve simülasyon yazılımları kullanılarak devrenin davranışı kart basılmadan önce doğrulanır. Atölye uygulamasında kurulan regüleli DC güç kaynağı devresi için kütüphaneden `alternator` (AC kaynak), `bridge` (köprü diyot doğrultucu), `cap` ve `cap-elec` (filtre kondansatörleri), `7805` (+5 V sabit gerilim regülatörü), `res` (ön direnç) ve `led-birg` (gösterge LED'i) elemanları çağrılır. AC kaynaktan gelen gerilim köprü diyotla doğrultulur, elektrolitik ve seramik kondansatörlerle dalgalanması süzülür ve `7805` regülatör entegresinin çıkışında sabit +5 V DC gerilim elde edilir.",
+      "bulletPoints": [
+        "Simülasyonda devrede kullanılacak tüm malzemeler 'Devices' penceresi üzerinden arama yapılarak listeye eklenir.",
+        "Köprü diyot (bridge) AC alternatör çıkışını tam dalga doğrultulmuş DC sinyale çevirir.",
+        "Giriş ve çıkış kondansatörleri (cap-elec, cap) doğrultulmuş sinyalde kalan dalgalanmayı (ripple) filtreler.",
+        "7805 regülatör entegresi çıkışa bağlı LED ve yük için kararlı 5 V DC besleme üretir."
+      ],
+      "examTip": "Uygulama sınavında güç kaynağı blok sırasını (Alternatör -> Köprü Diyot -> Filtre Kondansatörleri -> 7805 Regülatör -> Çıkış LED'i) doğru sırayla kurup Play ile çalıştırman beklenir.",
+      "commonMistake": "7805 regülatör entegresinin giriş (IN), şase (GND) ve çıkış (OUT) bacaklarını karıştırarak ters bağlamak veya elektrolitik kondansatörün polaritesini ters koymak.",
+      "textDiagram": "DC GÜÇ KAYNAĞI SİMÜLASYON BLOK ŞEMASI (7805)\n\n  [Alternator] ---> [Bridge] ---> [cap-elec / cap] ---> [ 7805 ] ---> [res + led-birg]\n   (AC Kaynak)     (Doğrultma)      (Filtreleme)       (Regülasyon)    (+5V Çıkış)"
+    },
+    {
+      "heading": "Simülasyonda DC Ampermetre ve Voltmetre ile Ölçüm",
+      "coreIdea": "Kurulan doğru akım güç kaynağı devresinde akım ve gerilimin farklı noktalardaki değerlerini görmek için simülasyon programının sol menüsündeki 'Instruments' (Ölçü Aletleri) sekmesi kullanılır. Akım ölçümü için DC Ammeter, gerilim ölçümü için DC Voltmeter seçilir; alternatif akım ölçülecekse AC seçenekleri tercih edilir. Ampermetre devre hattına seri bağlanırken akımın giriş yaptığı uca eksi (-), devreden çıkış yaptığı uca artı (+) terminal bağlanır. Voltmetre ise gerilimi ölçülecek `7805` regülatörünün giriş veya çıkış uçlarına paralel bağlanarak regülasyon öncesi ve sonrası gerilim farkı tabloya kaydedilir.",
+      "bulletPoints": [
+        "Ampermetre analog ya da dijital olabilir ve akımı ölçeceği kola mutlaka seri olarak eklenir.",
+        "Ampermetrenin '-' ucu akımın girdiği tarafa, '+' ucu akımın çıktığı tarafa gelecek şekilde yönlendirilir.",
+        "Voltmetre gerilimi ölçülecek devre elemanına veya regülatör giriş/çıkışına şaseye göre paralel bağlanır.",
+        "7805 girişindeki filtrelenmiş DC gerilim (örn. >7 V) çıkışta sabit +5 V olarak okunur."
+      ],
+      "examTip": "Uygulama raporunda regülatör giriş ve çıkış akım-gerilim değerlerini ölçerken DC kademedeki ölçü aletlerini seçtiğinden emin ol; AC voltmetre seçilirse DC gerilim hatalı okunur.",
+      "commonMistake": "Simülasyonda DC devre ölçümü yaparken Instruments sekmesinden yanlışlıkla AC Voltmeter veya AC Ammeter seçmek.",
+      "textDiagram": "REGÜLATÖR GİRİŞ VE ÇIKIŞ ÖLÇÜM NOKTALARI\n\n  Doğrultucu ---> ( A_giriş ) ---> [ IN  7805  OUT ] ---> ( A_çıkış ) ---> Yük\n                       |                |                    |\n                  ( V_giriş )          GND              ( V_çıkış )\n                       |                |                    |\n  ---------------------+----------------+--------------------+---------- (GND)"
+    },
+    {
+      "heading": "Devre Çıkış Sinyalinin Osiloskop ile Ölçülmesi",
+      "coreIdea": "Osiloskop, elektrik geriliminin zamana bağlı değişimini grafiksel olarak ekrana çizen ve sinyalin dalga şeklini, genliğini ve frekansını aynı anda gözlemlemeyi sağlayan gelişmiş bir test cihazıdır. Simülasyon programındaki 'Instruments' sekmesinden eklenen osiloskop dört kanala (A, B, C, D) sahiptir ve ölçüm yapılacak noktalara şase referansıyla paralel bağlanır. Güç kaynağı devresinde örneğin A kanalı doğrultucu öncesi AC alternatör çıkışına, B kanalı ise `7805` regülatör çıkışına bağlanarak devre çalıştırıldığında açılan osiloskop panelinde iki sinyal kıyaslanır. Böylece girişteki sinüzoidal AC dalganın çıkışta düz ve sabit bir DC çizgiye dönüştüğü görsel olarak kanıtlanır.",
+      "bulletPoints": [
+        "Osiloskop sinyalin dalga biçimini, tepeden tepeye/tepe genliğini ve periyot üzerinden frekansını aynı anda gösterir.",
+        "Simülasyondaki dört kanallı osiloskop ölçülecek düğümlere her zaman paralel bağlanır.",
+        "Kanal ayarlarından AC/DC kuplaj, volt/div (genlik ölçeği) ve time/div (zaman ölçeği) ayarları yapılır.",
+        "Doğru akım çıkışında dalgasız yatay düz bir çizgi görülmesi filtreleme ve regülasyonun başarılı olduğunu gösterir."
+      ],
+      "examTip": "Yazılı sınavlarda osiloskobun üç temel ölçüm özelliğini (dalga şekli, genlik, frekans) ve devreye paralel bağlandığını belirtmek önemlidir.",
+      "commonMistake": "Osiloskop probunu devreye ampermetre gibi seri bağlamaya çalışmak veya DC çıkışta hâlâ sinüs dalgası beklemek.",
+      "textDiagram": "OSİLOSKOP İLE GİRİŞ-ÇIKIŞ SİNYAL KARŞILAŞTIRMASI\n\n  Kanal A (Trafo/Alternatör AC Giriş)    Kanal B (7805 DC Çıkış)\n      /\\      /\\      /\\                 _______________________ (+5V Sabit)\n  ---/  \\----/  \\----/  \\---             ----------------------- (0V Şase)\n         \\  /    \\  /\n          \\/      \\/                     (Dalgasız düz doğru akım hattı)"
+    },
+    {
+      "heading": "Multimetre Kademeleri ve Ölçüm Güvenliği Kuralları",
+      "coreIdea": "Multimetre, akım, gerilim, direnç ve yarı iletken kontrollerini tek bir gövdede toplayan analog veya dijital ölçü aletidir. Ölçüm yaparken siyah prob her zaman ortak şase soketi olan `COM`'a, kırmızı prob ise yapılacak ölçüme uygun sokete takılır; kademe anahtarı mutlaka ölçülecek büyüklüğün cinsine (AC/DC) ve beklenen değerin üzerindeki bir aralığa ayarlanır. Doğru akım ölçümlerinde '+' ve '-' probların ters bağlanması analog cihazda ibrenin ters sapmasına, dijital cihazda ise ekranda eksi (-) işareti çıkmasına neden olur. Hem devreyi hem kullanıcıyı korumak için enerji altında devreye ampermetre bağlanmamalı, kademe seçimi ölçüm öncesi yapılmalı ve ölçüm esnasında probun metal uçlarına kesinlikle dokunulmamalıdır.",
+      "bulletPoints": [
+        "Temel kademeler: OFF (kapalı), DCV (DC gerilim), DCA (DC akım), ACV (AC gerilim), Ω (direnç), t°C (sıcaklık).",
+        "Özel kademeler: hFE (transistör akım kazancı), NPN/PNP (transistör testi), Diyot sembolü (yarı iletken) ve Buzzer (süreklilik).",
+        "Ampermetre kademesinde devre enerjisi kesildikten sonra seri bağlantı yapılır; aksi hâlde cihaz sigortası atabilir veya arızalanır.",
+        "Ölçüm sınırı her zaman beklenen gerilim/akım değerinden büyük seçilir; yanlış kademede ölçüm cihaza zarar verir."
+      ],
+      "examTip": "Yazılılarda multimetre kademe sembollerinin görevleri (özellikle `hFE`, `DCV`, `ACV`, `Ω`, süreklilik) ile 'enerji altında ampermetre bağlanmaz' güvenlik kuralı sıkça sorulur.",
+      "commonMistake": "Voltaj ölçerken multimetreyi amper (DCA) kademesinde bırakıp kaynağa paralel dokunmak; bu durum doğrudan kısa devreye ve ölçü aleti hasarına yol açar.",
+      "textDiagram": "DİJİTAL MULTİMETRE KADEME REHBERİ\n+----------+---------------------------------------------------+\n| Kademe   | Ölçülen Büyüklük / Görev                          |\n+----------+---------------------------------------------------+\n| OFF      | Cihaz kapalı konumdadır                           |\n| DCV / ACV| Doğru / Alternatif gerilim (Devreye PARALEL)      |\n| DCA      | Doğru akım amperajı (Devreye SERİ, enerjisiz bağla)|\n| Ω        | Direnç ölçümü (Devre enerjisi kesik olmalı)       |\n| hFE      | Transistör doğru akım kazancı testi               |\n| Diyot/)))| Diyot sağlamlık testi ve sesli süreklilik kontrolü|\n| t°C      | Sıcaklık probu ile ortam/eleman sıcaklığı ölçümü  |\n+----------+---------------------------------------------------+"
+    },
+    {
+      "heading": "Multimetre ile Direnç ve Transformatör Kontrolü",
+      "coreIdea": "Doğru akım devresinde kullanılacak pasif elemanların montaj öncesinde multimetre ile sağlamlık ve değer testinden geçirilmesi arıza riskini ortadan kaldırır. Direnç ölçümünde multimetre `Ω` kademesine alınır ve siyah `COM` ile kırmızı prob direnç bacaklarına değdirilir; ölçüm süresince vücut direncinin sonucu bozmaması için parmaklar metal uçlara temas ettirilmez. Alçaltıcı bir transformatörün sağlamlık kontrolü ise yine direnç (`Ω`) kademesinde enerji kesikken gerçekleştirilir. Sağlam bir alçaltıcı trafoda çok sarımlı primer sargının direnci kalın telli sekonder sargının direncinden daha büyük çıkmalı, ayrıca primer ve sekonder sargılar arasında elektriksel yalıtım bulunduğundan hiçbir iletim (sonsuz direnç) görülmemelidir.",
+      "bulletPoints": [
+        "Direnç ölçülürken devre enerjisi tamamen kesilmeli ve elemanın en az bir bacağı devreden ayrılmalıdır.",
+        "Transformatör ölçümünde siyah prob COM soketine, kırmızı prob V/mA/Ω soketine bağlanır.",
+        "Alçaltıcı trafoda R_primer > R_sekonder olması sargıların doğru ve sağlam olduğunu gösterir.",
+        "Primer ile sekonder sargıları veya sargı ile metal nüve arasında direnç okunması sargılar arası kaçak/kısa devre arızasıdır."
+      ],
+      "examTip": "Yazılı sınavlarda 'Alçaltıcı transformatörün sağlamlık kontrolünde primer ve sekonder dirençleri nasıl olmalıdır?' sorusuna 'Primer direnci sekonderden büyük, iki sargı arası sonsuz direnç olmalıdır' yanıtını ver.",
+      "commonMistake": "Transformatörün sargı direncini ölçerken enerji altında ölçüm yapmaya çalışmak veya iki sargı arasında değer görmeyi normal sanmak.",
+      "textDiagram": "ALÇALTICI TRANSFORMATÖR SAĞLAMLIK ÖLÇÜMÜ (Ω KADEMESİ)\n\n  Primer (220V Tarafı)      Nüve      Sekonder (12V Tarafı)\n    o---((((---o             ||           o---((((---o\n    |  R_pri   |             ||           |  R_sek   |\n    +-( Ω )-  -+             ||           +-( Ω )----+\n\n  Sağlamlık Şartları:\n  1) R_primer > R_sekonder  (İnce tel, çok sarım -> Yüksek direnç)\n  2) Primer <-> Sekonder arası = Açık Devre (0L / Sonsuz direnç)"
+    },
+    {
+      "heading": "Multimetre ile Kondansatör ve Diyot Sağlamlık Testi",
+      "coreIdea": "Multimetre ile kondansatör testi yapılırken önce kondansatörün bacakları kısa devre edilerek içinde kalmış olabilecek elektrik yükü güvenli biçimde boşaltılır. Kapasite (`C`) kademesi varsa doğrudan değer okunur; daha hassas değer için ise LCR metre tercih edilir. Sağlamlık kontrolü `Ω` (ohm) kademesinde yapılacaksa problar kondansatöre değdirildiğinde ekrandaki direncin yavaşça artarak maksimuma (açık devreye) çıktığı görülür, problar ters çevrildiğinde ise önce negatif/sıfıra inip ardından tekrar yükselir; sürekli sıfır veya hiç değişmeyen değer arıza işaretidir. Diyot kontrolünde ise cihaz diyot kademesine getirilir: kırmızı prob anoda, siyah prob katoda değdiğinde iletim değeri okunurken ters bağlantıda sonsuz direnç (`1` veya `0L`) görülmelidir.",
+      "bulletPoints": [
+        "Kondansatör testinden önce bacakları kısa devre yapılmazsa içindeki artık gerilim multimetreye zarar verebilir.",
+        "Ohm kademesinde sağlam kondansatörün şarj olup direnci zamanla yükseltmesi beklenir; sabit 0 Ω kısa devredir.",
+        "Hiç değişmeyen sonsuz direnç gösteren büyük kapasiteli kondansatör açık devre (kurumuş/kopuk) olabilir.",
+        "Diyot testinde bir yönde değer, diğer yönde sonsuz direnç görülmelidir; iki yönde de değer varsa diyot bozuktur."
+      ],
+      "examTip": "Sınavda 'Kondansatör sağlamlık testinden önce neden uçları kısa devre edilir?' ve 'Ohm kademesinde sağlam kondansatör nasıl tepki verir?' (zamanla artan direnç / şarj) soruları çok sık sorulur.",
+      "commonMistake": "Yüksek gerilimle şarjlı kalmış büyük bir elektrolitik kondansatörü deşarj etmeden doğrudan multimetrenin Ω veya C kademesine bağlamak.",
+      "textDiagram": "KONDANSATÖR VE DİYOT TEST AKIŞI\n\n  [1] KONDANSATÖR (Ω Kademesi)\n      Önce uçları kısa devre et (Deşarj) -> Probları bağla\n      * Direnç 0'dan başlayıp zamanla yükselir (0L) ---> SAĞLAM\n      * Probları ters çevir: Önce düşer sonra 0L olur ---> SAĞLAM\n      * Sürekli 0 Ω veya sabit değer -------------------> BOZUK\n\n  [2] DİYOT (Diyot Kademesi)\n      * Kırmızı->Anot, Siyah->Katot : Eşik değer (500-800 mV)\n      * Kırmızı->Katot, Siyah->Anot : 0L / 1 (Sonsuz direnç) ---> SAĞLAM"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi zamana göre yönü ve şiddeti değişmeyen doğru akım (DC) kaynaklarından biri değildir?",
+      "options": [
+        "Akümülatör",
+        "Güneş pili",
+        "Alternatif akım (AC) jeneratörü",
+        "Doğrultmaç devresi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Piller, dinamolar, akümülatörler, güneş pilleri ve doğrultmaç devreleri DC kaynaklarıdır; AC jeneratörler ise alternatif akım üretir."
+    },
+    {
+      "question": "Multimetre ile doğru akım devresinde akım ve gerilim ölçümü yaparken uyulması gereken kurallarla ilgili hangisi doğrudur?",
+      "options": [
+        "Ampermetre devreye enerji altındayken paralel olarak bağlanır",
+        "DC gerilim ölçümünde problar ters bağlanırsa dijital ekranda değer önünde eksi (-) işareti görünür",
+        "Ölçüm sınırı her zaman ölçülecek değerden küçük seçilmelidir",
+        "Voltmetre devreye akım yolunu kesecek şekilde seri bağlanır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doğru akım ölçümünde '+' ve '-' uçlar ters bağlanırsa dijital multimetre ekranda negatif (-) değer gösterir, analogda ise ibre ters sapar."
+    },
+    {
+      "question": "Dijital multimetre üzerinde yer alan 'hFE' kademesi hangi elemanın hangi özelliğini test etmek için kullanılır?",
+      "options": [
+        "Dirençlerin tolerans oranını ölçmek için",
+        "Transformatörlerin frekansını ölçmek için",
+        "Transistörlerin doğru akım kazancını test etmek için",
+        "Kondansatörlerin kaçak akımını boşaltmak için"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multimetredeki hFE kademesi transistörlerin doğru akım kazancını (beta değerini) ölçmek ve sağlamlığını test etmek amacıyla kullanılır."
+    },
+    {
+      "question": "Alçaltıcı bir transformatörün multimetre ile direnç (Ω) kademesinde yapılan sağlamlık kontrolünde aşağıdakilerden hangisi gözlenmelidir?",
+      "options": [
+        "Primer sargı direnci sekonderden büyük olmalı ve iki sargı arasında direnç görülmemelidir",
+        "Sekonder sargı direnci primerden büyük olmalı ve iki sargı kısa devre olmalıdır",
+        "Primer ve sekonder sargılar arasında yaklaşık 500 Ω direnç okunmalıdır",
+        "Her iki sargı da sonsuz direnç (açık devre) göstermelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alçaltıcı trafoda primer sargı çok turlu ince telden oluştuğu için direnci sekonderden yüksektir; sargılar birbirinden yalıtılmış olduğundan aralarında direnç okunmaz."
+    },
+    {
+      "question": "Bir güç kaynağı devresinin giriş ve çıkış sinyallerinin dalga şeklini, genliğini ve frekansını aynı anda görüntülemek için devreye paralel bağlanan cihaz hangisidir?",
+      "options": [
+        "Ohmmetre",
+        "Osiloskop",
+        "Ampermetre",
+        "LCR metre"
+      ],
+      "correctIndex": 1,
+      "explanation": "Osiloskop, zamana bağlı gerilim değişimlerini görüntüleyerek sinyalin dalga şeklini, genliğini ve frekansını aynı anda incelemeye yarayan cihazdır ve ölçüm noktalarına paralel bağlanır."
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --reading-scale: 1;
+
+  --surface-page: #ffffff;
+  --surface-subtle: #f5f5f5;
+  --surface-elevated: #ebebeb;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --ink-primary: #000000;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #6e6e6e;
+  --border-hairline: #dcdcdc;
+  --border-strong: #000000;
+  --inv-bg: #000000;
+  --inv-ink: #ffffff;
+  --inv-muted: #c8c8c8;
+  --dot-color: rgba(0, 0, 0, 0.065);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(0, 0, 0, 0.05) 6px,
+    rgba(0, 0, 0, 0.05) 7px
+  );
+}
+
+/* Preset 1: Beyaz / Siyah (Saf Monokrom Aydınlık) */
+:root[data-preset="bw-light"],
+:root[data-theme="light"]:not([data-preset]) {
+  color-scheme: light;
+  --surface-page: #ffffff;
+  --surface-subtle: #f5f5f5;
+  --surface-elevated: #ebebeb;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --ink-primary: #000000;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #6e6e6e;
+  --border-hairline: #dcdcdc;
+  --border-strong: #000000;
+  --inv-bg: #000000;
+  --inv-ink: #ffffff;
+  --inv-muted: #c8c8c8;
+  --dot-color: rgba(0, 0, 0, 0.065);
+}
+
+/* Preset 2: Siyah / Beyaz (Saf Monokrom OLED Koyu) */
+:root[data-preset="bw-dark"],
+:root[data-theme="dark"]:not([data-preset]) {
+  color-scheme: dark;
+  --surface-page: #000000;
+  --surface-subtle: #141414;
+  --surface-elevated: #222222;
+  --surface-glass: rgba(0, 0, 0, 0.82);
+  --ink-primary: #ffffff;
+  --ink-secondary: #b0b0b0;
+  --ink-muted: #858585;
+  --border-hairline: #2b2b2b;
+  --border-strong: #ffffff;
+  --inv-bg: #ffffff;
+  --inv-ink: #000000;
+  --inv-muted: #454545;
+  --dot-color: rgba(255, 255, 255, 0.085);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.07) 6px,
+    rgba(255, 255, 255, 0.07) 7px
+  );
+}
+
+/* Preset 3: Sıcak Kâğıt (Göz Yormayan Defter) */
+:root[data-preset="paper"] {
+  color-scheme: light;
+  --surface-page: #f7f4ec;
+  --surface-subtle: #ede8dc;
+  --surface-elevated: #e2dbc9;
+  --surface-glass: rgba(247, 244, 236, 0.86);
+  --ink-primary: #171411;
+  --ink-secondary: #4a433a;
+  --ink-muted: #6f6659;
+  --border-hairline: #d4cbb8;
+  --border-strong: #171411;
+  --inv-bg: #171411;
+  --inv-ink: #f7f4ec;
+  --inv-muted: #bfb6a6;
+  --dot-color: rgba(23, 20, 17, 0.075);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(23, 20, 17, 0.055) 6px,
+    rgba(23, 20, 17, 0.055) 7px
+  );
+}
+
+/* Preset 4: Gece Mürekkebi (Derin Grafit-Lacivert) */
+:root[data-preset="midnight"] {
+  color-scheme: dark;
+  --surface-page: #0b0f17;
+  --surface-subtle: #121926;
+  --surface-elevated: #1c2638;
+  --surface-glass: rgba(11, 15, 23, 0.84);
+  --ink-primary: #f1f5fb;
+  --ink-secondary: #b0bdd1;
+  --ink-muted: #7f8fa8;
+  --border-hairline: #233047;
+  --border-strong: #dbe7fa;
+  --inv-bg: #e8f0fc;
+  --inv-ink: #0b0f17;
+  --inv-muted: #425470;
+  --dot-color: rgba(219, 231, 250, 0.08);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(219, 231, 250, 0.07) 6px,
+    rgba(219, 231, 250, 0.07) 7px
+  );
+}
+
+/* Preset 5: Bilişim Atölyesi (Terminal Koyu) */
+:root[data-preset="terminal"] {
+  color-scheme: dark;
+  --surface-page: #070c09;
+  --surface-subtle: #0e1712;
+  --surface-elevated: #17261e;
+  --surface-glass: rgba(7, 12, 9, 0.85);
+  --ink-primary: #e6faee;
+  --ink-secondary: #a1ccb2;
+  --ink-muted: #719c83;
+  --border-hairline: #1e3528;
+  --border-strong: #6ee7a8;
+  --inv-bg: #6ee7a8;
+  --inv-ink: #06100a;
+  --inv-muted: #214f36;
+  --dot-color: rgba(110, 231, 168, 0.09);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(110, 231, 168, 0.08) 6px,
+    rgba(110, 231, 168, 0.08) 7px
+  );
+}
+
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* Low-RAM / Animations Disabled mode */
+:root[data-animations="off"] *,
+:root[data-animations="off"] *::before,
+:root[data-animations="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Disable GPU blur & dot-grid when visual effects are turned off */
+:root[data-effects="off"] body {
+  background-image: none;
+}
+
+:root[data-effects="off"] .glass-header {
+  background-color: var(--surface-page);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5.5rem;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--surface-page);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--ink-primary);
+  line-height: 1.6;
+}
+
+.glass-header {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p,
+li {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background-color: var(--inv-bg);
+  color: var(--inv-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  background-color: var(--inv-bg);
+  color: var(--inv-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--border-strong);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+code,
+pre,
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.brand-light {
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+
+.brand-emphasis {
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+
+.reading-prose {
+  font-size: calc(0.96rem * var(--reading-scale));
+  line-height: 1.7;
+}
+
+.reading-prose-sm {
+  font-size: calc(0.88rem * var(--reading-scale));
+  line-height: 1.65;
+}
+
+/* Performance: offscreen summary cards skip layout/paint until scrolled near */
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+.pressable {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.pressable:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.surface-card {
+  background-color: var(--surface-page);
+  border: 1px solid var(--border-hairline);
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .surface-card-interactive:hover {
+    border-color: var(--border-strong);
+    background-color: var(--surface-subtle);
+    transform: translateY(-2px);
+  }
+
+  :root[data-animations="off"] .surface-card-interactive:hover {
+    transform: none;
+  }
+
+  .btn-subtle:hover:not(:disabled) {
+    background-color: var(--surface-elevated);
+    border-color: var(--border-strong);
+  }
+
+  .btn-ink:hover:not(:disabled) {
+    opacity: 0.88;
+  }
+}
+
+.surface-card-interactive:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.btn-ink {
+  background-color: var(--inv-bg);
+  color: var(--inv-ink);
+  border: 1px solid var(--inv-bg);
+  transition:
+    transform 150ms var(--ease-out),
+    opacity 150ms ease;
+}
+
+.btn-subtle {
+  background-color: var(--surface-subtle);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-outline {
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover:not(:disabled) {
+    background-color: var(--inv-bg);
+    color: var(--inv-ink);
+  }
+}
+
+.hatch-surface {
+  background-image: var(--pattern-hatch);
+}
+
+/* 3D Flashcard flip helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.prose-measure {
+  max-width: 70ch;
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+}
+
+.print-only-sheet {
+  display: none;
+}
+
+/* Clean photocopy / PDF print mode */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  :root[data-preset] {
+    color-scheme: light !important;
+    --surface-page: #ffffff !important;
+    --surface-subtle: #f5f5f5 !important;
+    --surface-elevated: #ececec !important;
+    --ink-primary: #000000 !important;
+    --ink-secondary: #222222 !important;
+    --ink-muted: #444444 !important;
+    --border-hairline: #bdbdbd !important;
+    --border-strong: #000000 !important;
+    --inv-bg: #000000 !important;
+    --inv-ink: #ffffff !important;
+  }
+
+  body {
+    background-image: none !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body[data-print-sheet="worksheet"] .app-shell {
+    display: none !important;
+  }
+
+  body[data-print-sheet="worksheet"] .print-only-sheet {
+    display: block !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .cv-card {
+    content-visibility: visible !important;
+  }
+
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #000000 !important;
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+}

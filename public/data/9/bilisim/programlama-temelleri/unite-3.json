@@ -1,0 +1,124 @@
+{
+  "id": "9-bilisim-pt-u3",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Programlama Temelleri",
+  "unitNumber": 3,
+  "title": "Kontrol Yapıları ve Döngüler",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Koşullu Yapılar: if, elif ve else",
+      "coreIdea": "Programların şartlara göre farklı kararlar verebilmesi için `if`, `elif` (else if) ve `else` blokları kullanılır. Python'da süslü parantez yerine satır sonundaki iki nokta (`:`) ve alt satırdaki girintileme (genellikle 4 boşluk) bloğun sınırlarını belirler. Bir `if-elif-else` zincirinde koşullar yukarıdan aşağıya test edilir; ilk doğru olan blok çalıştırılır ve diğer seçenekler atlanır.",
+      "examTip": "Yazılılarda ardışık üç ayrı `if` yazmak ile `if-elif-else` kullanmak arasındaki fark çok sorulur: `if-elif` yapısında en fazla tek bir dal çalışırken, peş peşe bağımsız `if` bloklarında şartı sağlayan birden fazla dal çalışabilir.",
+      "codeExample": "puan = int(input(\"Yazılı notunuzu girin (0-100): \"))\n\nif puan >= 85:\n    print(\"Pekiyi\")\nelif puan >= 70:\n    print(\"İyi\")\nelif puan >= 50:\n    print(\"Geçer\")\nelse:\n    print(\"Geliştirilmeli / Kaldı\")",
+      "commonMistakes": [
+        "`if` veya `else` satırlarının sonuna iki nokta (`:`) koymayı unutmak.",
+        "`else` bloğunun yanına şart yazmaya çalışmak (`else puan < 50:` sözdizimi hatasıdır; şartlı son seçenek için `elif` kullanılır).",
+        "Aynı bloktaki satırlarda farklı sayıda boşluk bırakarak `IndentationError` (girinti hatası) oluşturmak."
+      ]
+    },
+    {
+      "heading": "İç İçe Koşullar (Nested if) ve Çoklu Şartlar",
+      "coreIdea": "Bazı durumlarda bir şart sağlandıktan sonra ikinci bir alt koşulun kontrol edilmesi gerekir; buna iç içe koşul (nested if) denir. Örneğin öğrencinin dersten geçmesi için önce devamsızlık sınırını aşmaması, ardından notunun en az 50 olması kontrol edilebilir. Koşullar çok derinleştiğinde `and`/`or` operatörleriyle sadeleştirme yapmak kodu daha okunaklı kılar.",
+      "examTip": "Kağıt üzerinde kod takibi sorularında girintilere çok dikkat et! İçerideki `if` yalnızca dıştaki `if` doğru olduğunda çalışır; dış koşul yanlışsa içerideki blok tamamen atlanır.",
+      "codeExample": "devamsizlik = 6\nortalama = 62\n\nif devamsizlik <= 10:\n    if ortalama >= 50:\n        print(\"Sınıfı geçti\")\n    else:\n        print(\"Devamsızlık uygun ama ortalama yetersiz\")\nelse:\n    print(\"Devamsızlıktan kaldı\")",
+      "commonMistakes": [
+        "İçerideki `else` bloğunu yanlış hizalayıp dıştaki `if` ile eşleştirmek.",
+        "Gereksiz yere 4-5 katman iç içe `if` yazıp mantığı karmaşıklaştırmak (`and` ile birleştirilebilecek durumları sadeleştirmemek).",
+        "Sayı aralığı yazarken `0 <= puan <= 100` veya `puan >= 0 and puan <= 100` yerine `puan >= 0 and <= 100` şeklinde eksik yazmak."
+      ]
+    },
+    {
+      "heading": "Sayma Döngüleri: for ve range() Fonksiyonu",
+      "coreIdea": "Tekrar sayısı belirli olan işlemler için `for` döngüsü kullanılır. Python'da sayı aralığı üretmek için `range(baslangic, bitis, adim)` fonksiyonu tercih edilir; burada başlangıç dahil edilirken bitiş değeri hiçbir zaman aralığa dahil edilmez (bitiş - 1'e kadar gider). `for` döngüsü ayrıca bir metindeki her karakterin üzerinde tek tek gezinmek için de kullanılabilir.",
+      "examTip": "Sınavda `range(2, 11, 3)` ifadesinin hangi sayıları üreteceği kesin çıkar: 2'den başla, 3'er artır, 11'den küçük kaldıkça al -> 2, 5, 8!",
+      "textDiagram": "range(2, 10, 2) Üretim Adımları:\nBaşlangıç: 2  -->  +2: 4  -->  +2: 6  -->  +2: 8  -->  (10 bitiş olduğu için DUR!)",
+      "codeExample": "# 1'den 5'e kadar (5 dahil) sayıların toplamını bulma\ntoplam = 0\nfor sayi in range(1, 6):\n    toplam += sayi\nprint(\"1-5 Toplamı:\", toplam)   # Çıktı: 15\n\n# Geriye doğru sayma\nfor i in range(10, 0, -2):\n    print(i, end=\" \")             # Çıktı: 10 8 6 4 2",
+      "commonMistakes": [
+        "`range(1, 10)` yazdığında 10 sayısının da döngüye dahil olacağını sanmak (1'den 9'a kadar çalışır).",
+        "Azalan döngüde adım değerini negatif vermeyi unutmak (`range(10, 1)` boş kalır, `range(10, 1, -1)` yazılmalıdır).",
+        "Toplam değişkenini (`toplam = 0`) döngünün içine yazıp her turda sıfırlamak."
+      ]
+    },
+    {
+      "heading": "Koşullu Döngüler: while ve Nöbetçi Değer",
+      "coreIdea": "İşlemin kaç kez tekrarlanacağı başlangıçta belli değilse ve bir şart doğru olduğu sürece devam etmesi gerekiyorsa `while` döngüsü kullanılır. Örneğin kullanıcı doğru parolayı girene kadar sormak veya `0` girilene kadar sayıları toplamak `while` ile yapılır. Döngünün sonsuza girmemesi için gövde içinde koşulu değiştirecek bir güncelleme (sayaç artırma veya yeni girdi alma) mutlaka bulunmalıdır.",
+      "examTip": "Yazılılarda `while` döngüsünün kaç kez çalışacağını veya neden sonsuz döngüye girdiğini soran sorular sık gelir. Sayaç güncelleme satırının girintili olup olmadığını mutlaka kontrol et.",
+      "codeExample": "toplam = 0\nsayi = int(input(\"Sayı girin (bitirmek için 0): \"))\n\nwhile sayi != 0:\n    toplam += sayi\n    sayi = int(input(\"Sayı girin (bitirmek için 0): \"))\n\nprint(\"Girilen sayıların toplamı:\", toplam)",
+      "commonMistakes": [
+        "`while` döngüsü içinde sayacı güncellemeyi unutup bilgisayarın kilitlendiği sonsuz döngü oluşturmak.",
+        "`while` şartına en başta yanlış olacak bir koşul yazıp döngünün hiç çalışmamasına neden olmak.",
+        "Nöbetçi değer (sentinel) okumasını döngü sonunda tekrar istemeyi unutarak ilk girilen sayıyı sonsuza kadar toplamak."
+      ]
+    },
+    {
+      "heading": "Döngü Kontrolü (break, continue) ve İç İçe Döngüler",
+      "coreIdea": "Döngü akışını içeriden yönlendirmek için iki özel komut vardır: `break` komutu çalıştığı anda içinde bulunduğu döngüyü tamamen sonlandırır; `continue` komutu ise o turdaki geri kalan satırları atlayarak döngünün bir sonraki adımına geçer. Bir döngünün içine başka bir döngü yerleştirildiğinde (iç içe döngü), dıştaki döngünün her bir adımı için içteki döngü baştan sona tamamlanır (örneğin satır-sütun desenleri ve çarpım tablosu).",
+      "examTip": "Sınavda `break` ile `continue` farkı mutlaka sorulur: `break` döngüden tamamen çıkar, `continue` sadece o turu pas geçip döngünün başına döner.",
+      "codeExample": "# continue ve break örneği\nfor i in range(1, 8):\n    if i == 3:\n        continue      # 3'ü yazdırmadan sonraki tura geç\n    if i == 6:\n        break         # 6'ya gelince döngüyü tamamen bitir\n    print(i, end=\" \") # Çıktı: 1 2 4 5\n\nprint() # Yeni satır\n# İç içe döngü ile 3x4 yıldız dikdörtgeni\nfor satir in range(3):\n    for sutun in range(4):\n        print(\"*\", end=\" \")\n    print()",
+      "commonMistakes": [
+        "`while` döngüsünde sayacı artırmadan önce `continue` çağırıp sonsuz döngüye düşmek.",
+        "İç içe döngüde iç döngüdeki `break` komutunun dıştaki döngüyü de durduracağını sanmak (yalnızca kendi döngüsünü kırar).",
+        "İç içe döngülerde satır atlatan `print()` komutunu yanlış girintileyip tüm yıldızları tek satıra yazdırmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki Python kodu çalıştırıldığında `puan = 90` için ekrana hangi çıktı yazılır?\n```python\npuan = 90\nif puan >= 50:\n    print(\"Geçti\")\nelif puan >= 85:\n    print(\"Takdir\")\nelse:\n    print(\"Kaldı\")\n```",
+      "options": [
+        "Takdir",
+        "Geçti ve Takdir",
+        "Geçti",
+        "Kaldı"
+      ],
+      "correctIndex": 2,
+      "explanation": "`if-elif-else` zincirinde koşullar yukarıdan aşağıya sınanır. İlk koşul olan `puan >= 50` (90 >= 50) doğru olduğu için `'Geçti'` yazdırılır ve `elif` bloğuna hiç bakılmaz."
+    },
+    {
+      "question": "`for k in range(3, 15, 4):` döngüsü çalıştırıldığında `k` değişkeni sırasıyla hangi değerleri alır?",
+      "options": [
+        "3, 7, 11, 15",
+        "3, 7, 11",
+        "4, 8, 12",
+        "3, 6, 9, 12"
+      ],
+      "correctIndex": 1,
+      "explanation": "`range(3, 15, 4)` 3'ten başlar, 4'er artar ve 15 dahil olmadığı için 15'ten küçük olan 3, 7 ve 11 değerlerini üretir."
+    },
+    {
+      "question": "Döngülerde kullanılan `break` ve `continue` deyimleri arasındaki temel fark nedir?",
+      "options": [
+        "`break` yalnızca o turu atlar, `continue` döngüyü tamamen durdurur",
+        "`break` döngüyü tamamen sonlandırır, `continue` o turdaki kalan komutları atlayıp bir sonraki tura geçer",
+        "İkisi de yalnızca `for` döngüsünde kullanılabilir, `while` içinde hata verir",
+        "İkisi de programı tamamen kapatır"
+      ],
+      "correctIndex": 1,
+      "explanation": "`break` döngüden hemen çıkış yapar; `continue` ise mevcut iterasyonu yarım bırakıp döngünün bir sonraki adımını başlatır."
+    },
+    {
+      "question": "Aşağıdaki kod parçasında içteki `print(\"#\", end=\"\")` komutu toplamda kaç kez çalışır?\n```python\nfor i in range(4):\n    for j in range(3):\n        print(\"#\", end=\"\")\n```",
+      "options": [
+        "7",
+        "12",
+        "4",
+        "9"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dış döngü 4 kez döner; dış döngünün her adımında iç döngü 3 kez çalıştığı için toplam 4 x 3 = 12 kez `#` yazdırılır."
+    },
+    {
+      "question": "Kullanıcı doğru şifreyi (`\"mtal123\"`) girene kadar şifre sormaya devam eden bir program yazmak için en uygun döngü yapısı hangisidir?",
+      "options": [
+        "`for` döngüsü ve `range(5)`",
+        "Tek seferlik `if-else` yapısı",
+        "`while` döngüsü",
+        "Yalnızca `print()` fonksiyonu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kullanıcının şifreyi kaçıncı denemede doğru gireceği önceden bilinmediği için koşula bağlı tekrar yapan `while` döngüsü en uygun seçimdir."
+    }
+  ]
+}

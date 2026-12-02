@@ -1,0 +1,123 @@
+{
+  "id": "11-bilisim-gc-u5",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Grafik ve Canlandırma",
+  "unitNumber": 5,
+  "title": "Görüntü Efekti Oluşturma",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Efekt Ekleme, Effect Controls Paneli, Adjustment Layer ve Pluginler",
+      "coreIdea": "Görsel efekt yazılımında katmanlara Effect menüsü veya Effects & Presets paneli üzerinden çok sayıda efekt uygulanır; Effect Controls panelinden parametreler yönetilirken Adjustment Layer ile tek seferde tüm alt katmanlar etkilenebilir ve Pluginlerle ek yetenekler kazandırılır.",
+      "bulletPoints": [
+        "Seçili katmana üstteki Effect menüsünden veya Effects & Presets panelinde arama yapıp çift tıklayarak ya da sürükleyerek efekt eklenir.",
+        "Uygulanan efektlerin ayarları F3 kısayolu veya Window > Effect Controls ile açılan panelde alt alta sıralanır; sıralama görsel sonucun oluşma sırasını doğrudan etkiler.",
+        "Adjustment Layer (New > Adjustment Layer) şeffaf bir katmandır ve üzerine eklenen renk düzeltme, Tint veya blur efektlerini kendinden altta kalan tüm katmanlara yansıtır.",
+        "Pluginler yazılımın standartında bulunmayan gelişmiş efektleri ekleyen eklentilerdir; Video Copilot Saber ücretsiz ışıma eklentisine, Element 3D ise sahneye 3D CGI nesne ekleyen ücretli eklentiye örnektir."
+      ],
+      "examTip": "Okul yazılılarında Effect Controls panelinin kısayolu (F3) ve Adjustment Layer'ın hangi katmanları etkilediği (yalnızca kendinden altta yer alan katmanları) sıkça sorulur.",
+      "commonMistake": "Adjustment Layer'ı Timeline'da en alta yerleştirmek efektin görünmemesine yol açar; Adjustment Layer etkisini aşağı doğru verdiği için etkilemek istediği katmanların ÜSTÜNDE durmalıdır.",
+      "textDiagram": "[Adjustment Layer ve Effect Controls Yapısı]\n  Timeline Katman Sırası:\n  [1] Adjustment Layer  <-- Üzerindeki efektler (Curves, Tint, Radial Blur)\n        |                   kendinden AŞAĞIDAKİ katmanlara uygulanır!\n        v\n  [2] Video / Görsel Katmanı\n  [3] Arka Plan Solid\n\n  Panel Kısayolu: F3 -> Effect Controls (Efektler yukarıdan aşağı sırayla işlenir)"
+    },
+    {
+      "heading": "Expression (Komut Satırı) Kullanımı, Glitch ve 3D Camera Tracker",
+      "coreIdea": "Anahtar karelerle tek tek uğraşmak yerine Alt tuşuyla kronometreye basılarak açılan Expression alanına script yazılabilir; ayrıca 3D Camera Tracker videodaki kamera hareketini analiz edip sahneye sabit yazı veya efekt bağlamayı sağlar.",
+      "bulletPoints": [
+        "Timeline'da bir özelliğin (ör. Position veya Evolution) yanındaki kronometre simgesine Alt tuşuyla tıklandığında Expression komut satırı açılır.",
+        "wiggle(10,30) ifadesi katmanda saniyede 10 frekansında ve 30 birim genliğinde rastgele titreşim üretir; time*25 ise zaman ilerledikçe değerin sürekli artmasını sağlar.",
+        "Glitch geçişinde Fractal Noise + Displacement Map ile bozulma oluşturulur; Shift Channels ile katman Kırmızı-Yeşil-Mavi kanallara ayrılıp karışım modu Screen yapılarak wiggle ile ayrıştırılır.",
+        "3D Camera Tracker (veya Tracker > Track Camera) videoyu analiz ederek renkli Track Point noktaları çıkarır; seçilen noktalara sağ tıklanarak Create Text and Camera ya da Create Null and Camera eklenir.",
+        "3D sahnedeki bir Null Object koordinatını 2D bir efekt merkezine (örn. CC Radial Fast Blur Center) bağlamak için thisComp.layer(\"Track Null 1\").toComp([0,0,0]); scripti kullanılır."
+      ],
+      "examTip": "Sınavlarda Expression açma kısayolu (Alt + Kronometre tıklaması) ile wiggle(frekans, genlik) parametrelerinin anlamı mutlaka sorulur; ilk sayı hız/frekans, ikinci sayı hareket genişliğidir.",
+      "commonMistake": "3D Camera Tracker ekledikten sonra videonun fps değeri ile Composition fps'inin uyuşmaması analiz hatasına yol açar; en güvenli yol videoya sağ tıklayıp New Comp from Selection ile kompozisyon açmaktır.",
+      "codeExample": "// Görsel Efekt Yazılımı Expression Örnekleri (Alt + Kronometre ile açılır)\n\n// 1) Glitch / Titreşim efekti (Frekans: saniyede 10 kez, Genlik: 30 piksel)\nwiggle(10, 30)\n\n// 2) Sürekli ilerleyen Fractal Noise Evolution animasyonu\ntime * 25\n\n// 3) 3D Track Null konumunu 2D efekt Center parametresine aktarma\nthisComp.layer(\"Track Null 1\").toComp([0, 0, 0]);"
+    },
+    {
+      "heading": "Sahnede 3D Kamera: Kamera Türleri, Alan Derinliği ve Null Kontrolü",
+      "coreIdea": "Katmanların 3D özelliği açıldığında sahneye Z ekseni derinliği eklenir; sanal kameralar bu 3 boyutlu uzayda sinematik açılar, odak bulanıklığı (Bokeh) ve derinlikli kamera geçişleri oluşturur.",
+      "bulletPoints": [
+        "Sahneye Layer > New > Camera veya Timeline'a sağ tık > New > Camera ile Camera Settings penceresi açılarak kamera eklenir.",
+        "One Node Camera yalnızca tek bir konum noktasına sahipken, Two-Node Camera sabitlenmiş ikinci bir odak/hedef noktası içerir ve kamera hareketlerinde daha çok tercih edilir.",
+        "Preset menüsünden 28 mm, 50 mm gibi lens odak uzaklıkları seçilir; Enable Depth of Field açıldığında odak dışındaki nesnelerde gerçekçi Bokeh bulanıklığı oluşur.",
+        "Kamerayı doğrudan döndürmek yerine sahneye 3D bir Null Object ekleyip kamerayı buna Child olarak bağlamak Position (P) ve Orientation (R) ile çok daha akıcı kamera animasyonları sağlar.",
+        "1 View yerine 2 View görünümüne geçilerek katmanlar X-Y-Z uzayında dağıtılır; Color Emboss, Mesh Warp (Rows/Columns), Curves ve Trim Paths ile 3D harita veya dekupe edilmiş derinlik sahneleri kurulur."
+      ],
+      "examTip": "Yazılılarda One Node ve Two-Node kamera farkı ile Enable Depth of Field sorulur: Two-Node kamera ikinci bir hedef noktasına kilitlenir; Depth of Field ise odak dışı nesnelere bulanıklık (Bokeh) verir.",
+      "commonMistake": "Zemini oluşturacak katmanlar veya kamerayı yönetecek Null Object için 3D katman anahtarını açmayı unutmak, kamera hareket ettiğinde o katmanın sahnede sabit kalmasına neden olur.",
+      "textDiagram": "[3D Kamera ve Null Object Kontrol Şeması]\n  Katman Paneli:\n    [1] Camera (50mm Two-Node)  --(Parent: Child)--> [2] Null Object (3D Aktif)\n    [3] Katmanlar (3D Aktif)    <-- 2 View modunda Z ekseninde derinliğe dizilir\n    [4] Arka Plan Zemin (3D Kapalıysa daima sabit arka plan olarak kalır)\n\n  Camera Settings: Type (One/Two-Node) | Preset (28mm/50mm) | Enable Depth of Field"
+    },
+    {
+      "heading": "Sahnede Işık Türleri, Işık Ayarları ve Material Options",
+      "coreIdea": "3 boyutlu sahnelerde atmosfer oluşturmak, gölge düşürmek ve 3D/CGI nesneleri ortamla bütünleştirmek için sanal ışıklar kullanılır; ışık kaynağının ayarları kadar nesnelerin Material Options tepkileri de sonucu belirler.",
+      "bulletPoints": [
+        "Sahneye Layer > New > Light veya Timeline'a sağ tık > New > Light komutuyla Light Settings penceresi açılarak ışık eklenir.",
+        "Dört ışık türü vardır: Parallel (güneş gibi paralel ışınlar), Spot (koni şeklinde odaklı ışık), Point (ampul gibi her yöne yayılan nokta ışık) ve Ambient (gölgesiz genel ortam ışığı).",
+        "Light Settings içinde Color, Intensity (şiddet), Falloff (mesafeye bağlı ışık düşüşü), Casts Shadows, Shadow Darkness ve Shadow Diffusion ayarlanır; Cone Angle ve Cone Feather yalnızca Spot ışıkta aktiftir.",
+        "Katmanların ışığa nasıl tepki vereceği 3D katman altındaki Material Options bölümünden yönetilir: Casts Shadows (On, Only, Off) nesnenin gölge oluşturma biçimini belirler.",
+        "Light Transmission arttıkça ışık nesnenin kendi rengini gölgesine yansıtır; Accept Shadows gölge almayı, Accept Lights ise nesnenin sahne ışıklarından etkilenip etkilenmeyeceğini belirler."
+      ],
+      "examTip": "Sınavlarda iki tuzak soru sık gelir: 1) Cone Angle ve Cone Feather yalnızca 'Spot' ışık türünde aktiftir. 2) Bir nesne sahnede gölge düşürsün ama kendisi görünmesin isteniyorsa Material Options > Casts Shadows değeri 'Only' yapılır.",
+      "commonMistake": "Sahneye Casts Shadows açık bir ışık ekleyip neden gölge oluşmadığına şaşırmak yaygındır; gölge oluşması için hem ışık katmanında hem de gölgeyi verecek 3D nesnenin Material Options > Casts Shadows ayarında gölge açık olmalıdır.",
+      "textDiagram": "+----------------+------------------------------------------------------------+\n| Işık / Ayar    | İşlevi ve Önemli Kural                                     |\n+----------------+------------------------------------------------------------+\n| Parallel Light | Tek yönden paralel ışın (güneş ışığı etkisi)               |\n| Spot Light     | Koni biçimli ışık (Cone Angle & Cone Feather burada aktif) |\n| Point Light    | Merkezden her yöne yayılan noktasal ışık kaynağı           |\n| Ambient Light  | Tüm sahneyi eşit aydınlatan, gölge üretmeyen ortam ışığı   |\n+----------------+------------------------------------------------------------+\nMaterial Options (3D Katman): Casts Shadows (On/Only/Off) | Light Transmission | Accept Lights"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir kompozisyonda üzerine eklenen Tint veya Curves gibi renk efektlerini kendinden altta yer alan tüm katmanlara topluca uygulamak için kullanılan şeffaf katman türü hangisidir?",
+      "options": [
+        "Null Object",
+        "Adjustment Layer",
+        "Solid Layer",
+        "Camera Layer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adjustment Layer şeffaf bir katmandır ve üzerine uygulanan tüm efektleri Timeline'da kendisinden altta bulunan katmanlara yansıtır."
+    },
+    {
+      "question": "Bir katmanın Position özelliği yanındaki kronometre simgesine Alt tuşuyla basılıp Expression alanına 'wiggle(10,30)' yazıldığında parantez içindeki sayılar sırasıyla neyi ifade eder?",
+      "options": [
+        "10 saniye süre, 30 derece dönüş",
+        "Saniyede 10 frekansında, 30 birim genliğinde titreşim",
+        "10 piksel genişlik, 30 piksel yükseklik",
+        "10. kareden 30. kareye doğrusal kayma"
+      ],
+      "correctIndex": 1,
+      "explanation": "wiggle(frekans, genlik) ifadesinde ilk sayı saniyedeki titreşim sayısını (10), ikinci sayı ise hareketin maksimum genliğini (30) belirtir."
+    },
+    {
+      "question": "Light Settings penceresinde yalnızca ışık türü olarak 'Spot' seçildiğinde aktif hâle gelen iki parametre aşağıdakilerden hangisidir?",
+      "options": [
+        "Intensity ve Color",
+        "Cone Angle ve Cone Feather",
+        "Shadow Darkness ve Shadow Diffusion",
+        "Falloff ve Name"
+      ],
+      "correctIndex": 1,
+      "explanation": "Koni açısını ve koni kenar yumuşaklığını ayarlayan Cone Angle ile Cone Feather parametreleri yalnızca Spot ışık türünde düzenlenebilir."
+    },
+    {
+      "question": "3 boyutlu bir sahnede ışık kaynağı karşısında duran bir yazı katmanının sahnedeki zemine gölge düşürmesi ancak yazının kendisinin görünmeyip yalnızca gölgesinin kalması isteniyorsa Material Options içindeki Casts Shadows hangi değere getirilmelidir?",
+      "options": [
+        "On",
+        "Off",
+        "Only",
+        "Accept Lights"
+      ],
+      "correctIndex": 2,
+      "explanation": "Material Options altındaki Casts Shadows özelliği On, Only ve Off değerlerini alır; Only seçildiğinde nesnenin kendisi kaybolur, yalnızca gölgesi görünür."
+    },
+    {
+      "question": "Bir videonun içindeki kamera hareketini analiz edip ortaya çıkan renkli Track Point noktalarına sabitlenmiş yazı veya Null nesnesi eklemek için hangi efekt kullanılır?",
+      "options": [
+        "3D Camera Tracker",
+        "Color Emboss",
+        "Mesh Warp",
+        "Shift Channels"
+      ],
+      "correctIndex": 0,
+      "explanation": "3D Camera Tracker (veya Tracker > Track Camera) videoyu analiz ederek referans Track Point noktaları oluşturur ve sahneye sabitlenen Text/Null eklenmesini sağlar."
+    }
+  ]
+}

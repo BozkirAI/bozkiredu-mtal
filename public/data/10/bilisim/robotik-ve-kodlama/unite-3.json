@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-rvk-u3",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Robotik ve Kodlama",
+  "unitNumber": 3,
+  "title": "Robot Tabanlı Proje Geliştirme",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Eğitsel Robot Bileşenleri, Montaj ve Güç Dağıtımı",
+      "coreIdea": "Tam işlevli bir eğitsel robot projesi; 3B yazıcı ya da pleksiglas gövde, Arduino Uno mikrodenetleyici kartı, L298N motor sürücü, iki adet 6-12V redüktörlü DC motor, tekerlekler ve dengeyi sağlayan döner (sarhoş) tekerlekten oluşur. DC motorlarda hızı düşürüp döndürme kuvvetini (tork) artıran dişli kutusuna redüktör, dönme sayısını ölçen devreye enkoder, dakikadaki devir sayısına ise RPM denir. Montajda motor uçları lehimlendikten sonra gövdeye M3 vidalarla sabitlenir; kartları gövdeden yükseltmek kablolamayı kolaylaştırır. Güç dağıtımında 2 adet seri bağlı 3.7V 18650 Li-ion pilden gelen artı hat açma-kapama anahtarından geçerek hem mikrodenetleyicinin Vin ucuna hem de L298N sürücünün +12V girişine bağlanır; tüm GND hatları ortak birleştirilir.",
+      "bulletPoints": [
+        "Motor pinleri yetmediğinde kart üzerine Sensor Shield takılabilir; sensörlerin beslemesi kartın +5V ve GND hatlarından alınır.",
+        "L298N sürücüsünde sağ motor için D5-D6, sol motor için D9-D10 gibi PWM özellikli dijital pinler tercih edilerek hız kontrolü kazanılır.",
+        "Montajda döner tekerlek vida başlarının pil yatağına değip zarar vermemesi için vida başları gövdeye gömülebilir.",
+        "Motorlardan biri ters yönde dönüyorsa yazılımda pin numaraları veya sürücü klemensindeki motor kabloları yer değiştirilerek düzeltilir."
+      ],
+      "examTip": "Yazılılarda tork, redüktör, enkoder ve RPM kavramlarının tanımları ile pil-anahtar-L298N-mikrodenetleyici güç bağlantısının nasıl yapıldığı sorulur.",
+      "commonMistake": "Pil yatağının eksi (-) hattı ile mikrodenetleyici ve motor sürücünün GND pinlerini ortak birleştirmeyi unuttuğu için motorların düzensiz çalışması.",
+      "codeExample": "// Sağ (D5, D6) ve Sol (D9, D10) motor pinlerinin PWM hızıyla kurulumu\nint hiz = 150; // 0-255 arası PWM hız değeri\n\nvoid setup()\n{\n    pinMode(5, OUTPUT); pinMode(6, OUTPUT);   // Sağ motor\n    pinMode(9, OUTPUT); pinMode(10, OUTPUT);  // Sol motor\n}\n\nvoid ileri()\n{\n    analogWrite(5, hiz); analogWrite(6, 0);\n    analogWrite(9, hiz); analogWrite(10, 0);\n}",
+      "textDiagram": "Eğitsel Robot Güç ve Pin Haritası:\n\n[2x 3.7V Pil (+)] --> [Anahtar] --> [Arduino Vin] & [L298N +12V]\n[2x 3.7V Pil (-)] -----------------> [Arduino GND] & [L298N GND] (Ortak GND)\n\nMotor Kontrolü:  Sağ Motor -> D5(İleri), D6(Geri) | Sol Motor -> D9(İleri), D10(Geri)\nSensör Pinleri:  Çizgi(D2,D3,D4) | HC-SR04(D7,D8) | IR(D11) | Bluetooth(D12,D13)"
+    },
+    {
+      "heading": "Yön Fonksiyonları ve PWM ile Motor Hız Kontrolü",
+      "coreIdea": "İki tekerlekli bir diferansiyel sürüş robotunun ileri, geri, sağa, sola dönme ve durma hareketleri, sağ ve sol motor sürücü pinlerine gönderilen lojik veya PWM sinyallerinin kombinasyonuna bağlıdır. Her iki motor ileri döndüğünde robot düz ilerler; biri ileri diğeri geri döndüğünde ise robot kendi ekseni etrafında keskin dönüş yapar (veya biri durup diğeri dönerse sabit teker etrafında döner). Loop içinde aynı digitalWrite/analogWrite satırlarını tekrar tekrar yazmak yerine ileri(), geri(), sag(), sol() ve dur() gibi void fonksiyonlar tanımlanarak kod okunabilir hale getirilir. Pinler D5, D6, D9, D10 PWM çıkışlarına bağlı olduğunda digitalWrite(pin, 1) yerine analogWrite(pin, h) kullanılarak 0-255 aralığında hassas hız ayarı yapılabilir.",
+      "bulletPoints": [
+        "D5=1, D6=0 ve D9=1, D10=0 durumunda her iki motor ileri döner; tersi olan D5=0, D6=1 ve D9=0, D10=1 durumunda robot geri gider.",
+        "Aynı motorun iki kontrol pinine birden 1 (HIGH) veya 0 (LOW) gönderilirse o motor durur.",
+        "analogWrite(pin, 128) motora yaklaşık yarı hızda enerji verirken, 255 tam hız, 0 ise durma sağlar.",
+        "Fonksiyon kullanmak hem hata ayıklamayı kolaylaştırır hem de sonraki sensör ve kablosuz kontrol projelerinde aynı hareket altyapısını paylaşmayı sağlar."
+      ],
+      "examTip": "Yazılılarda verilen D5-D6 ve D9-D10 pin durumlarına (0/1) göre robotun hangi yöne gideceğini belirleme ve PWM ile hız değiştiren void fonksiyon yazma soruları çıkar.",
+      "commonMistake": "Bir motorun hem ileri hem geri pinine aynı anda HIGH (1) vererek motorun dönmesini beklemek (iki uç aynı seviyede kaldığından motor durur).",
+      "codeExample": "// Fonksiyonlar ile PWM motor yönlendirme\nint h = 140;\n\nvoid geri() { analogWrite(5, 0); analogWrite(6, h); analogWrite(9, 0); analogWrite(10, h); }\nvoid sol()  { analogWrite(5, h); analogWrite(6, 0); analogWrite(9, 0); analogWrite(10, h); }\nvoid sag()  { analogWrite(5, 0); analogWrite(6, h); analogWrite(9, h); analogWrite(10, 0); }\nvoid dur()  { analogWrite(5, 0); analogWrite(6, 0); analogWrite(9, 0); analogWrite(10, 0); }\n\nvoid loop()\n{\n    ileri(); delay(1500);\n    sag();   delay(600);\n    dur();   delay(1000);\n}",
+      "textDiagram": "Motor Yön ve Hareket Doğruluk Tablosu:\n+------------------+---------+---------+------------------+\n| Robot Hareketi   | Sağ(5,6)| Sol(9,10| Açıklama         |\n+------------------+---------+---------+------------------+\n| İleri            |  1 , 0  |  1 , 0  | İki motor ileri  |\n| Geri             |  0 , 1  |  0 , 1  | İki motor geri   |\n| Yerinde Sola Dön |  1 , 0  |  0 , 1  | Sağ ileri,Sol gr |\n| Yerinde Sağa Dön |  0 , 1  |  1 , 0  | Sağ geri,Sol ilr |\n| Dur              |  0 , 0  |  0 , 0  | İki motor kapalı |\n+------------------+---------+---------+------------------+"
+    },
+    {
+      "heading": "Uzaktan Kumanda (IR) ve Bluetooth ile Kablosuz Robot Kontrolü",
+      "coreIdea": "Robotu önceden yazılmış sabit sürelerle çalıştırmak yerine kullanıcı komutlarıyla yönlendirmek için kızılötesi (IR) veya Bluetooth haberleşmesi eklenir. IR kontrolünde VS1838 alıcı sensörünün Out ucu D11 pinine bağlanır ve IRremote.h kütüphanesiyle kumandanın ileri, geri, sağ, sol ve dur tuşlarının onaltılık (0x...) kodları Seri Port Ekranı'ndan tespit edilip long değişkenlerde saklanır. Daha uzun menzil ve telefon/tablet üzerinden kontrol için ise HC-05 veya HC-06 Bluetooth modülü kullanılır; Arduino'nun D12 (Tx) ve D13 (Rx) pinleri SoftwareSerial kütüphanesiyle sanal seri porta dönüştürülür. Mobil uygulama üzerinden gönderilen '1', '2', '3', '4', '5' gibi char karakterleri bluetooth1.read() ile okunarak robotun hareket fonksiyonları tetiklenir.",
+      "bulletPoints": [
+        "IR alıcıda kumandadan farklı bir tuşa basıldığında gelen veriyi işledikten sonra irrecv.resume() ile bir sonraki sinyal beklenir.",
+        "Bluetooth modülü telefonla ilk eşleştirilirken varsayılan PIN genellikle 0000 veya 1234 olarak girilir.",
+        "SoftwareSerial kullanıldığında kartın donanımsal D0/D1 seri portları boşta kalır; böylece USB üzerinden kod yükleme ve hata ayıklama çakışmaz.",
+        "Gelen Bluetooth verisi if(bluetooth1.available()) koşuluyla kontrol edildikten sonra okunmalıdır."
+      ],
+      "examTip": "Yazılılarda Bluetooth modülünün neden D0/D1 yerine SoftwareSerial ile D12/D13 pinlerine bağlandığı ve IR tuş kodlarının neden long tipinde 0x ön ekiyle tutulduğu sorulur.",
+      "commonMistake": "Bluetooth modülünün TX ucunu yazılımda tanımlanan TX ucuna bağlayıp RX/TX çapraz eşleşmesini ya da SoftwareSerial pin sırasını karıştırmak.",
+      "codeExample": "// Bluetooth (SoftwareSerial) ile robot yönlendirme\n#include <SoftwareSerial.h>\nSoftwareSerial bt(12, 13); // Rx/Tx pin tanımlaması\nchar komut;\n\nvoid setup()\n{\n    bt.begin(9600);\n    pinMode(5, OUTPUT); pinMode(6, OUTPUT);\n    pinMode(9, OUTPUT); pinMode(10, OUTPUT);\n}\n\nvoid loop()\n{\n    if (bt.available()) {\n        komut = bt.read();\n        if (komut == '1') ileri();\n        else if (komut == '2') geri();\n        else if (komut == '3') sol();\n        else if (komut == '4') sag();\n        else if (komut == '5') dur();\n    }\n}",
+      "textDiagram": "Kablosuz Kontrol Karşılaştırması:\n\n[IR Kumanda] --(38kHz Kızılötesi, Görüş Hattı)--> [VS1838 (D11)] -> HEX Kod (0x...)\n[Telefon App] --(Bluetooth RF, Duvar Arkası)-----> [HC-05 (D12,D13)] -> char ('1'..'5')"
+    },
+    {
+      "heading": "Engelden Kaçan ve Çizgi İzleyen Otonom Robotlar",
+      "coreIdea": "Otonom robotlar kullanıcı müdahalesi olmadan sensör verilerine göre kendi yolunu çizer. Engelden kaçan robotta ön kısma monte edilen HC-SR04 ultrasonik sensörün Trig (D7) ve Echo (D8) pinleriyle mesafe ölçülür; engel 30 cm'den yakınsa robot kısa süre geri gidip dönerek yeni bir yön arar, yol açıksa düz ilerler. Çizgi izleyen robotta ise gövde önüne takılan 3 adet TCRT5000 sensöründen (Sol D4, Orta D3, Sağ D2) yararlanılır; her sensördeki IR LED'in gönderdiği ışığı fototransistör algılar. Beyaz zemin ışığı yansıttığı için dijital sensör 1, ışığı emen siyah çizgi ise 0 üretir. Orta sensör 0 gördüğünde robot düz gider; sol sensör 0 gördüğünde sağ motor çalıştırılarak sola, sağ sensör 0 gördüğünde sol motor çalıştırılarak sağa düzeltme yapılır. İki sistem birleştirildiğinde engel görünce duran, engel yokken çizgiyi takip eden hibrit otonom robot elde edilir.",
+      "bulletPoints": [
+        "Çizgi izleyen sensörler üzerindeki trimpot ile ortam ışığına göre siyah/beyaz eşik kalibrasyonu yapılır.",
+        "Dijital çizgi sensörlerinde sinyal düzenleyici 7414, analog çıkışlılarda ise LM358 entegresi bulunur.",
+        "Çizgi takip algoritmasında dönüş yaparken tek tekeri sabit tutup diğerini ileri sürmek (örneğin sağ=h, sol=0) çizgiden taşmayı azaltır.",
+        "Kodlamaya geçmeden önce sensörlerin Seri Port Ekranı'ndan siyah çizgi üzerinde 0, beyaz zeminde 1 verdiğini doğrulamak atölye hatasını önler."
+      ],
+      "examTip": "Yazılılarda TCRT5000 sensörünün siyah çizgi ve beyaz zeminde hangi lojik değeri (0/1) ürettiği ve verilen sensör kombinasyonuna göre motorların nasıl döneceği sorulur.",
+      "commonMistake": "Ortam ışığı kalibrasyonu yapmadan veya siyah/beyaz lojik değerlerini (0 ve 1) ters yazarak robotun çizgi yerine beyaz zemini takip etmeye çalışması.",
+      "codeExample": "// Engeli görünce duran, yol açıksa 3 sensörle çizgi izleyen robot\nvoid loop()\n{\n    int mesafe = mesafeOlc(); // Trig D7, Echo D8\n    int sR = digitalRead(2), sC = digitalRead(3), sL = digitalRead(4);\n\n    if (mesafe < 30) {\n        dur();\n    } else {\n        if (sL == 1 && sC == 0 && sR == 1)      ileri(); // Orta çizgide\n        else if (sL == 0 && sC == 1 && sR == 1) sol();   // Sola kaydı, düzelt\n        else if (sL == 1 && sC == 1 && sR == 0) sag();   // Sağa kaydı, düzelt\n    }\n}",
+      "textDiagram": "3 Sensörlü Çizgi İzleme Karar Mantığı (Siyah=0, Beyaz=1):\n\n  [Sol:D4]  [Orta:D3]  [Sağ:D2]  | Karar\n  ------------------------------+----------------------------------\n     1         0          1     | Çizgi ortada -> İLERİ\n     0         1          1     | Çizgi solda  -> SOLA DÖN (Sağ mot.)\n     1         1          0     | Çizgi sağda  -> SAĞA DÖN (Sol mot.)"
+    },
+    {
+      "heading": "Servo Motor Kontrolü, Robot Kol ve Robotik Etik",
+      "coreIdea": "Yürüyen robotlarda (Otto gibi) ve eklemli robot kollarında standart DC motor yerine milini belirli bir açıya konumlandırabilen servo motorlar kullanılır. Servo motor içinde DC motor, redüktör dişli grubu, kontrol devresi ve açı geri bildirimi sağlayan potansiyometre/enkoder bulunur; kırmızı (+5V), kahverengi (GND) ve turuncu (PWM sinyal) olmak üzere üç kablosu vardır. 20 ms periyotluk PWM darbe genişliği 1 ms iken 0°, 1.5 ms iken 90°, 2 ms iken 180° açı elde edilir. Servo.h kütüphanesiyle servo1.attach(pin) ve servo1.write(aci) komutları kullanılır; potansiyometre ile robot kolu kontrol ederken analogRead(A0) değerleri map(pot, 0, 1023, 0, 180) ile açıya çevrilir. Robotik ve yapay zeka projeleri geliştirilirken insan güvenliği, gizlilik ve etik ilkelere bağlı kalmak temel mühendislik sorumluluğudur.",
+      "bulletPoints": [
+        "Servo motor açısını 0° ile 180° arasında yumuşak taramak için for döngüsü içinde 15 ms gecikmeyle 1° artış kullanılır.",
+        "4 eksenli robot kolu projesinde her servo (örneğin taban, omuz, dirsek, tutucu) ayrı bir analog potansiyometre ile eş zamanlı yönetilebilir.",
+        "Çok sayıda servo motor aynı anda çalıştırılacaksa kartın 5V hattını zorlamamak için harici güç kaynağı kullanılmalıdır.",
+        "Otonom sistem tasarımında toplum yararı, güvenlik önlemleri ve etik sınırlar mühendislik tasarımının ayrılmaz parçasıdır."
+      ],
+      "examTip": "Yazılılarda servo motorun 3 kablo rengi/görevi, PWM darbe genişliklerinin açı karşılıkları (1ms=0°, 1.5ms=90°, 2ms=180°) ve Servo.h kütüphane metotları sorulur.",
+      "commonMistake": "Servo.h kullanırken attach(pin) çağrısını setup() içinde yapmayı unutmak veya servo1.write() fonksiyonuna 0-180 açı yerine 0-1023 ham analog değeri göndermek.",
+      "codeExample": "// Potansiyometre ile servo motor açısı kontrolü\n#include <Servo.h>\nServo kolServo;\n\nvoid setup()\n{\n    kolServo.attach(2); // Turuncu sinyal kablosu D2 pininde\n}\n\nvoid loop()\n{\n    int potDeger = analogRead(A0);\n    int aci = map(potDeger, 0, 1023, 0, 180);\n    kolServo.write(aci);\n    delay(15); // Motorun hedef açıya ulaşması için kısa bekleme\n}",
+      "textDiagram": "Servo Motor PWM Darbe Genişliği -> Açı İlişkisi (Periyot = 20 ms):\n\n  [1.0 ms darbe]  --->   0 derece\n  [1.5 ms darbe]  --->  90 derece\n  [2.0 ms darbe]  ---> 180 derece\n\nKablolar: Kırmızı (+5V) | Kahverengi (GND) | Turuncu (Sinyal -> D2)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "DC motorlarda yüksek dönüş hızını belirli oranda düşürüp motorun yük taşıma ve döndürme kuvvetini (torkunu) artıran mekanik bileşen nedir?",
+      "options": [
+        "Enkoder",
+        "Redüktör",
+        "Stator",
+        "Potansiyometre"
+      ],
+      "correctIndex": 1,
+      "explanation": "Redüktör, motor milindeki dişli mekanizması sayesinde devir hızını (RPM) azaltırken çekiş ve döndürme kuvvetini (tork) yükseltir."
+    },
+    {
+      "question": "Sağ motoru D5-D6, sol motoru D9-D10 pinlerine bağlı olan eğitsel robotun olduğu yerde sola dönmesi için mikrodenetleyici pinlerine hangi sinyaller gönderilmelidir?",
+      "options": [
+        "D5=1, D6=0, D9=1, D10=0",
+        "D5=0, D6=1, D9=0, D10=1",
+        "D5=1, D6=0, D9=0, D10=1",
+        "D5=0, D6=0, D9=0, D10=0"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sağ motor ileri (D5=1, D6=0) ve sol motor geri (D9=0, D10=1) döndüğünde robot kendi ekseni etrafında sola döner."
+    },
+    {
+      "question": "Beyaz zemin üzerindeki siyah bandı izleyen 3 sensörlü bir çizgi izleyen robotta, dijital TCRT5000 sensörlerinden hangi durum okunduğunda robot düz ileri hareket etmelidir?",
+      "options": [
+        "Sol=0, Orta=1, Sağ=1",
+        "Sol=1, Orta=0, Sağ=1",
+        "Sol=1, Orta=1, Sağ=0",
+        "Sol=0, Orta=0, Sağ=0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dijital çizgi sensörleri siyah çizgi üzerinde 0, beyaz zeminde 1 üretir. Yalnızca orta sensör 0 okuduğunda çizgi tam ortadadır ve robot ileri gider."
+    },
+    {
+      "question": "Arduino'da HC-05 Bluetooth modülünü D12 ve D13 pinleri üzerinden haberleştirmek için hangi kütüphane projeye dahil edilir?",
+      "options": [
+        "IRremote.h",
+        "Servo.h",
+        "SoftwareSerial.h",
+        "LiquidCrystal.h"
+      ],
+      "correctIndex": 2,
+      "explanation": "SoftwareSerial.h kütüphanesi donanımsal seri port (D0/D1) dışında kalan dijital pinleri yazılımsal seri haberleşme pini olarak kullanmayı sağlar."
+    },
+    {
+      "question": "Standart bir servo motorda 20 ms periyotlu PWM sinyalinin pozitif darbe genişliği 1.5 milisaniye olduğunda motor mili hangi konuma döner?",
+      "options": [
+        "0°",
+        "45°",
+        "90°",
+        "180°"
+      ],
+      "correctIndex": 2,
+      "explanation": "Servo motorlarda 1 ms darbe 0°, 1.5 ms darbe orta konum olan 90° ve 2 ms darbe 180° açıya karşılık gelir."
+    }
+  ]
+}

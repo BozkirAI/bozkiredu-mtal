@@ -1,0 +1,134 @@
+{
+  "id": "9-bilisim-btt-u6",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilişim Teknolojilerinin Temelleri",
+  "unitNumber": 6,
+  "title": "Açık Kaynak Kodlu Ofis Programları",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Açık Kaynak Felsefesi ve LibreOffice Dosya Biçimleri",
+      "coreIdea": "Açık kaynak kodlu yazılımlar, kaynak kodlarının herkes tarafından incelenebildiği, geliştirilebildiği ve ücretsiz paylaşılabildiği özgür yazılım yaklaşımına dayanır. LibreOffice, hem açık hem kapalı kaynak işletim sistemlerinde çalışabilen güçlü bir ofis paketidir ve içerisinde kelime işlemci (Writer), hesap tablosu (Calc) ve sunum hazırlama (Impress) araçlarını barındırır. Kendi yerel uzantılarının yanı sıra kapalı kaynak ofis dosyalarını da açıp düzenleyebildiği için farklı platformlar arasında belge paylaşımını kolaylaştırır.",
+      "bulletPoints": [
+        "LibreOffice Writer belge dosyalarını .odt, Calc tablolarını .ods, Impress sunumlarını ise .odp uzantısıyla kaydeder.",
+        "Kapalı kaynak ofis yazılımlarının kullandığı .docx, .xlsx ve .pptx biçimleri LibreOffice içinde büyük ölçüde açılıp düzenlenebilir.",
+        "Hazırlanan resmî belgelerin farklı cihazlarda düzeni bozulmadan görüntülenmesi için PDF formatında dışa aktarım tercih edilir.",
+        "Resmî web sitesinden indirilen kurulum paketiyle ücret ödemeden okul ve ev bilgisayarlarında tam uyumlu çalışma ortamı kurulur."
+      ],
+      "examTip": "Yazılılarda dosya uzantısı eşleştirmesi çok çıkar: .odt = Writer (.docx karşılığı), .ods = Calc (.xlsx karşılığı), .odp = Impress (.pptx karşılığı).",
+      "commonMistake": "Bir dilekçe veya ödevi yalnızca düzenlenebilir .odt olarak paylaşıp karşı tarafta yazı tipi eksikliğinden dolayı sayfa düzeninin kaymasına yol açmak; son teslimde PDF dışa aktarım da kontrol edilmelidir.",
+      "textDiagram": "LİBREOFFİCE PAKETİ VE DOSYA UZANTILARI\n\n+-------------------+-------------------+-------------------+\n| Kelime İşlemci    | Hesap Tablosu     | Sunum Hazırlama   |\n| LibreOffice Writer| LibreOffice Calc  | LibreOffice Impress\n| Yerel  : .odt     | Yerel  : .ods     | Yerel  : .odp     |\n| Karşılık: .docx   | Karşılık: .xlsx   | Karşılık: .pptx   |\n+-------------------+-------------------+-------------------+\n                       |\n                       v  (Ctrl + Shift + E / Dışa Aktar)\n                 [ Evrensel .pdf ]"
+    },
+    {
+      "heading": "LibreOffice Writer: Arayüz, Kısayollar ve Belge Düzeni",
+      "coreIdea": "LibreOffice Writer; dilekçe, rapor, ödev ve kurumsal belgeleri standartlara uygun biçimde hazırlamak için kullanılan kelime işlemci yazılımıdır. Başlık çubuğu, menüler, standart ve biçimlendirme araç çubukları, yatay-dikey cetveller ve durum çubuğu çalışma alanını düzenli yönetmeyi sağlar. Paragraf ayarları, sayfa biçemleri ve klavye kısayolları birlikte kullanıldığında hem yazım hızı artar hem de tutarlı sayfa tasarımları oluşturulur.",
+      "bulletPoints": [
+        "Temel kısayollar: Ctrl+N (Yeni), Ctrl+O (Aç), Ctrl+S (Kaydet), Ctrl+P (Yazdır), Ctrl+Shift+E (PDF aktar), F7 (Yazım denetimi), Ctrl+F10 (Gizli işaretler).",
+        "Biçim > Sayfa Biçemi üzerinden kâğıt boyutu (A4), yönü (dikey/yatay), kenar boşlukları, üst/alt bilgi ve sayfa kenarlıkları ayarlanır.",
+        "Biçim > Paragraf ile satır aralığı (ör. 1,5 satır), girinti ve hizalama (sola, ortaya, sağa, iki yana yasla) düzenlenir; Biçim Boyacısı stili kopyalar.",
+        "Resmî dilekçe hazırlarken başlık ortalanır, ana gövde iki yana yaslanır, tarih-imza bölümü sağa hizalanır ve gereksiz boşluklar temizlenir."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarında 'Yazım denetimi (F7)', 'Biçimlendirmeyi Göster/Gizle (Ctrl+F10)' ve 'Doğrudan Biçimlendirmeyi Temizle' araçlarının görevleri sıkça sorulur.",
+      "commonMistake": "Metni hizalamak veya alt satıra itmek için onlarca kez boşluk (Space) ya da Enter tuşuna basmak; bunun yerine cetvel, hizalama araçları ve sayfa sonu kullanılmalıdır.",
+      "textDiagram": "LİBREOFFİCE WRİTER ARAYÜZ YAPISI\n+-------------------------------------------------------+\n| Başlık Çubuğu (Belge Adı - LibreOffice Writer)        |\n| Menü Çubuğu: Dosya | Düzenle | Görünüm | Ekle | Biçim |\n| Standart Araç Çubuğu: Yeni | Aç | Kaydet | PDF | Yazdır\n| Biçimlendirme: Yazı Tipi | Punto | K | E | A | Hizala |\n+-------------------------------------------------------+\n| [Cetvel]  Çalışma Alanı (Metin, Tablo, Resim)         |\n+-------------------------------------------------------+\n| Durum Çubuğu: Sayfa 1/3 | 245 Kelime | Yakınlaştırma  |\n+-------------------------------------------------------+"
+    },
+    {
+      "heading": "Writer'da Tablo, Grafik, Şekil ve Telif Bilinci",
+      "coreIdea": "Metin belgelerini yalnızca düz yazıyla sınırlamak yerine yapılandırılmış tablolar, sayısal veriyi özetleyen grafikler ve açıklayıcı şekillerle desteklemek okunabilirliği güçlendirir. Writer içerisindeki Tablo ve Ekle menüleri sayesinde satır-sütun düzenlemeleri, veri serisi renklendirmeleri ve şekil içi metin kutuları pratik biçimde uygulanabilir. Belgeye eklenen her görselde fikrî mülkiyet ve telif kurallarına uyulması, kaynağın mutlaka belirtilmesi temel dijital etik gereğidir.",
+      "bulletPoints": [
+        "Tablo > Ekle (Ctrl+F12) ile satır/sütun sayısı belirlenir; Tablo > Özellikler altından sütun genişliği, kenarlık ve başlık satırı arka planı düzenlenir.",
+        "Tablodaki sayısal aralık seçildikten sonra Ekle > Grafik ile sütun veya çizgi grafiği eklenir; grafiğe çift tıklanarak Veri Serileri ve başlıklar güncellenir.",
+        "Ekle > Şekil ile eklenen daire, dikdörtgen ve oklara çift tıklanarak doğrudan içerisine açıklama metni yazılabilir.",
+        "İnternetten alınan görsellerin kullanım izni kontrol edilmeli ve kaynak bilgisi belgenin altına eklenmelidir."
+      ],
+      "examTip": "Grafik üzerindeki renk veya eksen özelliklerini değiştirmek için grafiğe çift tıklayıp düzenleme moduna geçmek gerektiğini unutma.",
+      "commonMistake": "Tablo dışındaki sayfanın her yerine görsel ve şekil ekleyip kaynak göstermemek ya da tablodaki verileri seçmeden grafik eklemeye çalışmak.",
+      "textDiagram": "WRİTER'DA GÖRSEL VERİ AKIŞI\n\n[Tablo Verisi (Ctrl+F12)] ---> (Veriyi Seç) ---> [Ekle > Grafik]\n                                                      |\n       [Çift Tıkla: Veri Serileri / Başlık / Renk Düzenle]\n\n[Ekle > Resim (Ctrl+Alt+I)] ---> (Telif Kontrolü + Kaynakça Ekle)"
+    },
+    {
+      "heading": "LibreOffice Calc: Hücre Yapısı, Formüller ve Grafikler",
+      "coreIdea": "LibreOffice Calc, verilerin satır (sayılar) ve sütunların (harfler) kesişiminden oluşan hücrelerde tutulduğu açık kaynak hesap tablosu programıdır. Her hücrenin A1 veya C5 gibi benzersiz bir adresi vardır; bu adresler sayesinde veriler değiştiğinde sonuçları anında güncelleyen dinamik formüller yazılabilir. Calc ayrıca otomatik doldurma, sıralama, filtreleme, satır-sütun dondurma ve veriyi görselleştiren grafik araçlarıyla kapsamlı veri analizi imkânı sunar.",
+      "bulletPoints": [
+        "Tüm formüller eşittir (=) işaretiyle başlar; iki nokta (:) belirtilen hücre aralığını (B2:D2), noktalı virgül (;) ise tekil hücre veya parametreleri ayırır.",
+        "Temel fonksiyonlar: TOPLA, ORTALAMA, MAK (en büyük), MİN (en küçük), TODAY() (sistem tarihi) ve mantıksal EĞER(şart; doğruysa; yanlışsa).",
+        "Hücre köşesindeki doldurma tutamacı sürüklenerek hem ardışık diziler (Ocak, Şubat...) hem de formüller alt satırlara hızla kopyalanır.",
+        "Hücre düzenleme F2 tuşuyla veya formül çubuğundan yapılır; yazdırma öncesi kâğıt israfını önlemek için Dosya > Baskı Önizleme kontrol edilir."
+      ],
+      "examTip": "Yazılı sınavlarda formül yazım hataları çok sorulur: Formülün '=' ile başlaması, metinsel sonuçların çift tırnak içinde yazılması ve EĞER içindeki bölümlerin ';' ile ayrılması şarttır.",
+      "commonMistake": "Formül yazarken hücre adresi yerine hücredeki sayıyı doğrudan formüle gömmek (ör. =80+70); not güncellendiğinde sonuç otomatik yenilenmez.",
+      "codeExample": "# LibreOffice Calc Temel Formül Örnekleri (B2:D2 arası üç ders notu olsun)\n=TOPLA(B2:D2)                          # B2, C2 ve D2 hücrelerini toplar\n=ORTALAMA(B2:D2)                       # Üç notun aritmetik ortalamasını alır\n=MAK(B2:D2)                            # En yüksek notu bulur\n=MİN(B2:D2)                            # En düşük notu bulur\n=EĞER(F2>=70;\"Geçti\";\"Kaldı\")          # F2 ortalaması 70 ve üzeriyse Geçti yazar\n=TODAY()                               # Güncel sistem tarihini hücreye yazar",
+      "textDiagram": "CALC ÇALIŞMA ALANI VE ADRESLEME\nAd Kutusu: [ F2 ]   Formül Çubuğu: [ =ORTALAMA(B2:D2) ]\n      A           B           C           D          E          F\n1 | Öğrenci   | Mat       | Fen       | Türkçe   | Toplam   | Ortalama\n2 | Ayşe      | 80        | 70        | 90       | 240      | 80"
+    },
+    {
+      "heading": "LibreOffice Impress: Sunum Tasarımı ve Ana Kalıp",
+      "coreIdea": "LibreOffice Impress; metin, görsel, tablo, ses ve video ögelerini slaytlar üzerinde düzenleyerek etkili sunumlar hazırlamayı sağlayan araçtır. Başarılı bir sunum yalnızca doğru bilgiden değil, izleyicinin dikkatini önemli noktalara yönlendiren görsel hiyerarşiden ve sade yerleşimden oluşur. Slayt Ana Kalıbı (Master Slide) özelliği kullanıldığında okul logosu, arka plan ve başlık biçemi tüm slaytlara tek merkezden uygulanarak tutarlılık ve zaman tasarrufu sağlanır.",
+      "bulletPoints": [
+        "Başlık Slaytı, Başlık ve İçerik, İki İçerik, Yalnızca Başlık ve Boş Slayt düzenleri (Alt+1) içeriğe göre seçilir; Ctrl+M yeni slayt ekler.",
+        "Slayt geçiş efektleri Özellikler/Görev Bölmesi'nden (Alt+6) seçilir; sunum F5 tuşuyla başlatılır ve Izgara araçları nesneleri hizalamaya yardım eder.",
+        "Görünüm > Ana Kalıp üzerinden eklenen logo, renk paleti ve yazı tipi sunudaki tüm slaytlara otomatik olarak yansır.",
+        "Slaytlara uzun paragraflar yerine kısa maddeler konmalı, görsel ile metin dengeli dağıtılmalı ve son slaytta kaynakça belirtilmelidir."
+      ],
+      "examTip": "Sınavda 'Tüm slaytlara tek seferde logo ve ortak arka plan eklemek için ne kullanılır?' sorusunun cevabı Slayt Ana Kalıbı (Master Slide), yeni slayt kısayolu Ctrl+M, sunuyu başlatma F5'tir.",
+      "commonMistake": "Slaytları uzun düz metin paragraflarıyla doldurup her slayta farklı font ve dikkat dağıtıcı geçiş efekti koymak; bu durum görsel hiyerarşiyi bozar.",
+      "textDiagram": "ETKİLİ BİR 6 SLAYTLIK SUNUM AKIŞI\n[1. Kapak] --> [2. Tanıtım] --> [3. Ana Bilgiler] --> [4. Görsel/Örnek] --> [5. Sonuç] --> [6. Kaynakça]\n      ^              ^                 ^                    ^                 ^              ^\n      +--------------+-----------------+--------------------+-----------------+--------------+\n                                  [ Slayt Ana Kalıbı (Master Slide) ]\n                           (Ortak Logo, Yazı Tipi, Renk Teması, Arka Plan)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci LibreOffice Writer ile hazırladığı resmi dilekçeyi öğretmenine göndermeden önce hangi cihazda açılırsa açılsın sayfa düzeninin ve yazı tiplerinin bozulmamasını istemektedir. Hangi adımı uygulamalıdır?",
+      "options": [
+        "Dosyayı yalnızca .ods formatında kaydetmek",
+        "Belgeyi PDF olarak dışa aktarmak (Ctrl+Shift+E)",
+        "Tüm paragrafları gizli karakter moduna almak",
+        "Sayfa kenar boşluklarını sıfıra indirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "PDF biçimi belge düzenini, yazı tiplerini ve hizalamayı sabitlediği için farklı bilgisayar ve işletim sistemlerinde görünüm bozulmadan okunur."
+    },
+    {
+      "question": "LibreOffice Calc'te B2, C2 ve D2 hücrelerindeki sınav notlarının ortalaması F2 hücresinde hesaplanmaktadır. G2 hücresine ortalaması 60 ve üzerinde olanlar için 'Başarılı', altındakiler için 'Başarısız' yazdıracak doğru formül hangisidir?",
+      "options": [
+        "EĞER(F2>=60;Başarılı;Başarısız)",
+        "=EĞER(F2>=60;\"Başarılı\";\"Başarısız\")",
+        "=TOPLA(F2>=60:\"Başarılı\":\"Başarısız\")",
+        "=EĞER(F2>60,\"Başarılı\",\"Başarısız\")"
+      ],
+      "correctIndex": 1,
+      "explanation": "Calc'te tüm formüller '=' ile başlar, EĞER fonksiyonunun bölümleri noktalı virgül (;) ile ayrılır ve metin çıktıları çift tırnak içinde yazılır."
+    },
+    {
+      "question": "LibreOffice Calc'te yazılan =TOPLA(A1:A5) ile =TOPLA(A1;A5) formülleri arasındaki temel fark nedir?",
+      "options": [
+        "İkisi de yalnızca A1 ve A5 hücrelerini toplar",
+        "İlk formül A1'den A5'e kadar tüm aralığı, ikincisi yalnızca A1 ve A5 hücrelerini toplar",
+        "İlk formül çarpma, ikinci formül bölme işlemi yapar",
+        "Noktalı virgül yalnızca tarih hücrelerinde kullanılabilir"
+      ],
+      "correctIndex": 1,
+      "explanation": "İki nokta üst üste (:) aralıktaki tüm hücreleri (A1, A2, A3, A4, A5) kapsarken noktalı virgül (;) yalnızca belirtilen bağımsız hücreleri seçer."
+    },
+    {
+      "question": "Bir öğrenci LibreOffice Impress'te hazırladığı 15 slaytlık okul tanıtım sunumunun her sayfasında sağ üst köşede aynı okul logosunun ve başlık yazı tipinin görünmesini istemektedir. En pratik yöntem hangisidir?",
+      "options": [
+        "Logoyu 15 slayta tek tek kopyalayıp göz kararı yerleştirmek",
+        "Görünüm menüsünden Ana Kalıp (Master Slide) görünümünde düzenleme yapmak",
+        "Sunumu .odp yerine .odt olarak kaydetmek",
+        "Tüm metinleri tek bir başlık slaytının içine sığdırmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slayt Ana Kalıbı üzerinde yapılan logo, renk ve yazı tipi düzenlemeleri sunumdaki tüm slaytlara otomatik olarak uygulanır."
+    },
+    {
+      "question": "Açık kaynaklı LibreOffice programları ve varsayılan dosya uzantılarıyla ilgili aşağıdaki eşleştirmelerden hangisi doğrudur?",
+      "options": [
+        "Writer -> .ods | Calc -> .odp | Impress -> .odt",
+        "Writer -> .odt | Calc -> .ods | Impress -> .odp",
+        "Writer -> .pptx | Calc -> .odt | Impress -> .ods",
+        "Writer -> .odp | Calc -> .docx | Impress -> .xlsx"
+      ],
+      "correctIndex": 1,
+      "explanation": "LibreOffice Writer belge dosyalarında .odt, Calc hesap tablolarında .ods, Impress sunumlarında ise .odp yerel uzantılarını kullanır."
+    }
+  ]
+}

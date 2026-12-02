@@ -1,0 +1,146 @@
+{
+  "id": "11-bilisim-asy-u3",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Yönlendirme",
+  "unitNumber": 3,
+  "title": "Yönlendiriciler",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Yönlendirici Yapısı, Bileşenleri ve Fiziksel Bağlantılar",
+      "coreIdea": "Yönlendiriciler (Router), OSI modelinin 3. katmanı olan Ağ (Network) katmanında çalışan ve paketleri hedefe en iyi yoldan ileten programlanabilir ağ cihazlarıdır.",
+      "bulletPoints": [
+        "Yönlendirici; çalışan ayarları tutan geçici RAM, başlangıç ayarlarını saklayan NVRAM, IOS işletim sistemini barındıran Flash ve önyükleme kodunu tutan ROM'dan oluşur.",
+        "Fiziksel arayüzler Ethernet/FastEthernet/GigabitEthernet ve WAN bağlantıları için kullanılan Seri portlardan meydana gelir; gerektiğinde ek modüller takılır.",
+        "Komut arayüzüne Konsol portu (en yaygın fiziksel erişim), ağ üzerinden TELNET/SSH veya modem aracılığıyla AUX portu üzerinden bağlanılır.",
+        "İki yönlendirici seri kabloyla bağlanırken saat sinyalini (clock rate) üreten uç DCE, diğer uç ise DTE olarak bağlanır."
+      ],
+      "examTip": "Yazılılarda RAM, NVRAM, Flash ve ROM belleklerin görevleri ile saat sinyali üreten kablo ucunun DCE olduğu mutlaka sorulur.",
+      "commonMistake": "Elektrik kesildiğinde RAM üzerindeki çalışan yapılandırmanın korunduğunu sanmak; kaydedilmeyen ayarlar NVRAM'e aktarılmazsa silinir.",
+      "textDiagram": "Yönlendirici Bellek Birimleri:\n+--------+----------------------------------------------+\n| RAM    | Çalışan yapılandırma (running-config), rota  |\n| NVRAM  | Başlangıç yapılandırması (startup-config)    |\n| Flash  | Cisco IOS işletim sistemi dosyası            |\n| ROM    | POST donanım testi ve önyükleme yazılımı     |\n+--------+----------------------------------------------+\n\nSeri Kablo Bağlantısı: [R1 (DCE - Clock Rate)] <---Serial---> [R2 (DTE)]"
+    },
+    {
+      "heading": "Komut Satırı Modları (CLI) ve Yardım Komutları",
+      "coreIdea": "Cisco IOS komut satırı hiyerarşik modlardan oluşur ve her yapılandırma komutu yalnızca ait olduğu modda çalıştırılabilir.",
+      "bulletPoints": [
+        "Cihaza ilk bağlanıldığında yalnızca sınırlı izleme sunan Kullanıcı Moduna (Router>) girilir; enable komutuyla Ayrıcalıklı Moda (Router#) geçilir.",
+        "configure terminal (conf t) komutuyla Global Yapılandırma Moduna (Router(config)#) geçilir; buradan (config-if)#, (config-line)# ve (config-router)# alt modlarına inilir.",
+        "Herhangi bir modda '?' karakteri o modda yazılabilecek komutları listeler; exit bir üst moda, end ise doğrudan ayrıcalıklı moda döner.",
+        "show version (IOS ve donanım), show running-config (aktif ayarlar), show startup-config (kayıtlı ayarlar) ve show flash temel izleme komutlarıdır."
+      ],
+      "examTip": "Sınavlarda komut istemi simgelerini (>, #, (config)#, (config-if)#) görerek hangi modda bulunulduğunu ayırt etmen istenir.",
+      "commonMistake": "Router> veya Router# modunda interface ya da hostname yazmaya çalışmak; cihaz yapılandırma komutları yalnızca (config)# ve alt modlarında çalışır.",
+      "codeExample": "Router> enable\nRouter# show version\nRouter# show running-config\nRouter# configure terminal\nRouter(config)# interface GigabitEthernet0/0\nRouter(config-if)# exit\nRouter(config)# line vty 0 4\nRouter(config-line)# end\nRouter#"
+    },
+    {
+      "heading": "Temel Yönlendirici Tanımlamaları ve Güvenli Erişim",
+      "coreIdea": "Yönlendiricinin kolay yönetilmesi ve yetkisiz erişimlere karşı korunması için cihaz adı, parola şifreleme ve SSH erişimi yapılandırılmalıdır.",
+      "bulletPoints": [
+        "hostname komutu cihaza benzersiz bir isim atar ve komut istemindeki Router ifadesini belirlenen adla değiştirir.",
+        "enable password şifreyi açık metin tutarken enable secret güçlü kriptolama yapar; ikisi birden tanımlanırsa yönlendirici secret parolasını geçerli sayar.",
+        "service password-encryption komutu tüm açık metin parolaları (konsol ve VTY dahil) çalışan konfigürasyonda şifreli gösterir.",
+        "Güvensiz TELNET yerine SSH kullanmak için hostname, yerel kullanıcı (username ... password), ip domain-name ve crypto key generate rsa tanımlanır."
+      ],
+      "examTip": "Yazılılarda enable password ile enable secret arasındaki şifreleme farkı ve SSH kurulumundaki 4 temel adım (hostname, domain, rsa key, username) sık sorulur.",
+      "commonMistake": "Konsol veya VTY hattına password yazıp login komutunu eklemeyi unutmak; login yazılmazsa şifre sorulmaz.",
+      "codeExample": "Router(config)# hostname BILISIM\nBILISIM(config)# enable secret Meb2026!\nBILISIM(config)# service password-encryption\nBILISIM(config)# line console 0\nBILISIM(config-line)# password KonsolSifre\nBILISIM(config-line)# login\nBILISIM(config-line)# exit\nBILISIM(config)# ip domain-name okul.meb.k12.tr\nBILISIM(config)# username yonetici secret Ssh2026!\nBILISIM(config)# crypto key generate rsa"
+    },
+    {
+      "heading": "Seri ve Ethernet Arayüz Yapılandırma ve Kaydetme",
+      "coreIdea": "Yönlendirici üzerindeki Ethernet ve Seri arayüzlere IP adresi atanıp portlar açıldıktan sonra yapılan tüm değişiklikler NVRAM'e kaydedilmelidir.",
+      "bulletPoints": [
+        "Seri arayüz yapılandırılırken iki yönlendiriciden DCE kablosunun bağlı olduğu tarafta clock rate komutuyla saat hızı belirlenir.",
+        "Ethernet ve seri portlara ip address komutu ile IP ve alt ağ maskesi verilir, ardından no shutdown komutuyla arayüz aktif edilir.",
+        "Arayüzlere description komutuyla açıklayıcı etiket eklemek büyük topolojilerde kablo ve ağ takibini kolaylaştırır.",
+        "Çalışan ayarları kaybetmemek için ayrıcalıklı modda write veya copy running-config startup-config, global modda ise do write çalıştırılır."
+      ],
+      "examTip": "Uygulama sınavlarında konfigürasyonun sonunda write / copy running-config startup-config yapılmaması cihaz yeniden başladığında tüm emeğin silinmesine yol açar.",
+      "commonMistake": "Global yapılandırma modunda başında 'do' olmadan write veya show komutlarını çalıştırmaya çalışmak söz dizimi hatası verir.",
+      "codeExample": "BILISIM(config)# interface Serial0/0/0\nBILISIM(config-if)# description WAN_ANKARA_HATTI\nBILISIM(config-if)# ip address 10.10.10.1 255.255.255.252\nBILISIM(config-if)# clock rate 64000\nBILISIM(config-if)# no shutdown\nBILISIM(config-if)# exit\nBILISIM(config)# interface FastEthernet0/0\nBILISIM(config-if)# description YEREL_AG_LAN\nBILISIM(config-if)# ip address 192.168.1.1 255.255.255.0\nBILISIM(config-if)# no shutdown\nBILISIM(config-if)# do copy running-config startup-config"
+    },
+    {
+      "heading": "Arayüz Durum Mesajları, Açılış Uyarıları ve Host Tablosu",
+      "coreIdea": "Yönlendirici arayüz durum mesajları arızanın fiziksel mi yoksa protokol kaynaklı mı olduğunu gösterirken, banner ve host tablosu yönetim güvenliğini ve hızını artırır.",
+      "bulletPoints": [
+        "show interfaces çıktısında 'up, line protocol is up' sağlıklı çalışmayı; 'up, line protocol is down' ise saat sinyali veya kapsülleme gibi bağlantı sorununu gösterir.",
+        "'down, line protocol is down' fiziksel kablo/arayüz arızasını, 'administratively down, line protocol is down' ise portun kapatıldığını (shutdown) ifade eder.",
+        "banner motd #Yetkisiz erisim yasaktir# komutuyla konsol ve uzak bağlantılarda açılış güvenlik uyarısı gösterilir.",
+        "ip host komutuyla uzak cihaz IP'leri isimle eşleştirilir; show hosts çıktısında 'perm' elle girilen kaydı, 'temp' ise DNS çözümlemesini belirtir."
+      ],
+      "examTip": "Dört arayüz durum mesajının (up/up, up/down, down/down, administratively down/down) anlamlarını eşleştiren sorular yazılıların vazgeçilmezidir.",
+      "commonMistake": "'Serial0/0/0 is up, line protocol is down' uyarısını kablo kopukluğu sanmak; fiziksel sinyal vardır ancak karşı uçla clock rate veya kapsülleme uyuşmazlığı mevcuttur.",
+      "codeExample": "BILISIM(config)# banner motd #Dikkat: Yalnızca yetkili personel erisebilir!#\nBILISIM(config)# ip host ANKARA 10.10.10.2\nBILISIM(config)# exit\nBILISIM# show hosts\nBILISIM# show interfaces Serial0/0/0"
+    },
+    {
+      "heading": "Kullanıcı Yetki Seviyeleri ve TFTP Sunucuya Yedekleme",
+      "coreIdea": "Yönlendirici yönetimi 0–15 arası yetki seviyeleriyle sınırlandırılabilir ve yapılandırma dosyaları felaket kurtarma için TFTP sunucuya yedeklenebilir.",
+      "bulletPoints": [
+        "Seviye 0 temel çıkış komutlarını, Seviye 1 Kullanıcı Modunu, Seviye 15 ise tam yetkili Ayrıcalıklı Modu temsil eder.",
+        "2 ile 14 arasındaki özel seviyeler oluşturularak belirli kullanıcılara yalnızca show veya seçili privilege exec komutları atanabilir.",
+        "copy running-config tftp veya copy startup-config tftp komutlarıyla ayar dosyaları ağdaki TFTP sunucuya yüklenir.",
+        "Aynı şekilde copy tftp startup-config komutuyla yedeklenen dosya cihaza geri çekilip sistem önceki yapılandırmaya döndürülür."
+      ],
+      "examTip": "Yazılılarda kullanıcı yetki seviyelerinin 0–15 arası (toplam 16 seviye) olduğu, 1'in kullanıcı ve 15'in tam yönetici seviyesi olduğu bilinmelidir.",
+      "commonMistake": "TFTP yedeklemesinden önce yönlendirici ile TFTP sunucunun aynı ağda erişilebilir olduğunu ping ile test etmeden kopyalama başlatmak.",
+      "codeExample": "! Kullanıcı yetki seviyesi tanımlama (Seviye 8'e conf t yetkisi)\nBILISIM(config)# username teknisyen privilege 8 secret Tek2026\nBILISIM(config)# privilege exec level 8 configure terminal\n\n! Yapılandırmayı TFTP sunucuya yedekleme ve geri yükleme\nBILISIM# copy running-config tftp:\n! Remote host: 192.168.1.200 | Destination filename: meb1\nBILISIM# copy tftp: startup-config"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir yönlendiricide `show interfaces Serial0/0/0` komutu çalıştırıldığında `Serial0/0/0 is administratively down, line protocol is down` çıktısı görülüyorsa durumun nedeni nedir?",
+      "options": [
+        "Arayüz yönetici tarafından kapalı bırakılmış veya `no shutdown` komutu verilmemiştir.",
+        "Uzak uçtaki yönlendirici yalnızca DHCP sunucusu olarak yapılandırılmıştır.",
+        "Flash bellekteki IOS işletim sistemi dosyası tamamen silinmiştir.",
+        "Arayüz tam hızda ve hatasız şekilde veri iletimi yapmaktadır."
+      ],
+      "correctIndex": 0,
+      "explanation": "`administratively down` ifadesi portun yazılım/yönetici komutlarıyla kapalı tutulduğunu gösterir; portu açmak için arayüz modunda `no shutdown` yazılmalıdır."
+    },
+    {
+      "question": "Yönlendiricide hem `enable password okul` hem de `enable secret MEB123` komutları arka arkaya tanımlanırsa, ayrıcalıklı moda geçerken hangi parola geçerli olur ve `running-config` dosyasında nasıl görünür?",
+      "options": [
+        "`okul` parolası geçerli olur ve açık metin görünür.",
+        "`MEB123` parolası geçerli olur ve kriptolanmış şekilde görünür.",
+        "İki parola sırayla sorulur.",
+        "Cihaz parolaları iptal ederek şifresiz girişe geçer."
+      ],
+      "correctIndex": 1,
+      "explanation": "`enable secret` her zaman `enable password` komutuna göre önceliklidir ve yapılandırma dosyasında şifrelenmiş (kriptolu) olarak saklanır."
+    },
+    {
+      "question": "İki yönlendirici arasında seri kablo ile kurulan bağlantıda saat sinyalini (clock rate) yapılandırmamız gereken uç aşağıdakilerden hangisidir?",
+      "options": [
+        "DTE ucu",
+        "Console ucu",
+        "DCE ucu",
+        "AUX ucu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Seri bağlantılarda saat sinyalini (clock rate) üreten taraf DCE (Data Communications Equipment) ucudur; DTE tarafına clock rate yazılmaz."
+    },
+    {
+      "question": "Global yapılandırma modundayken (`BILISIM(config)#`) üst modlara çıkmadan çalışan ayarları başlangıç dosyasına kaydetmek isteyen bir öğrenci hangi komutu yazmalıdır?",
+      "options": [
+        "write",
+        "do write",
+        "show startup-config",
+        "enable secret"
+      ],
+      "correctIndex": 1,
+      "explanation": "`write` komutu normalde ayrıcalıklı mod (`#`) komutudur; global yapılandırma modundan doğrudan çalıştırmak için başına `do` eklenerek `do write` yazılır."
+    },
+    {
+      "question": "Bir yönlendiricinin başlangıç yapılandırma dosyasını (startup-config) ağdaki sunucuya yedeklemek ve elektrik kesintisinde kaybolmamasını sağlamak için aşağıdaki bellek/sunucu eşleştirmelerinden hangisi doğrudur?",
+      "options": [
+        "Startup-config RAM'de tutulur ve HTTP sunucuya yedeklenir.",
+        "Startup-config NVRAM'de tutulur ve TFTP sunucuya yedeklenir.",
+        "Startup-config ROM'da tutulur ve DHCP sunucuya yedeklenir.",
+        "Startup-config sadece CPU önbelleğinde tutulur."
+      ],
+      "correctIndex": 1,
+      "explanation": "Başlangıç yapılandırması kalıcı olarak NVRAM belleğinde saklanır ve uzak yedekleme işlemlerinde TFTP (Trivial File Transfer Protocol) sunucusu kullanılır."
+    }
+  ]
+}

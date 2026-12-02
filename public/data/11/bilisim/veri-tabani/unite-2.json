@@ -1,0 +1,122 @@
+{
+  "id": "11-bilisim-vt-u2",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Veri Tabanı",
+  "unitNumber": 2,
+  "title": "SQL DDL ve DML: Tablo Oluşturma ve Veri İşlemleri",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "SQL Komut Grupları: DDL ve DML Farkı",
+      "coreIdea": "SQL (Yapısal Sorgulama Dili) komutları görevlerine göre gruplanır. DDL (Veri Tanımlama Dili) veri tabanının ve tabloların iskeletini kurar, değiştirir veya tamamen kaldırır; yani CREATE, ALTER ve DROP komutları nesnenin yapısıyla ilgilenir. DML (Veri İşleme Dili) ise bu iskeletin içindeki satırlarla (verilerle) çalışır; tabloya yeni kayıt eklemek için INSERT, mevcut kaydı değiştirmek için UPDATE ve satır silmek için DELETE kullanılır. Yapı ile veriyi ayırmak çok önemlidir çünkü DROP bir tabloyu komple yok ederken DELETE yalnızca tablodaki satırları siler.",
+      "examTip": "Yazılı sınavlarda sıkça 'DROP TABLE ile DELETE FROM arasındaki fark nedir?' veya verilen 6 SQL komutunu DDL ve DML olarak iki gruba ayırman istenir. DDL'nin şema/yapı, DML'nin kayıt/veri üzerinde çalıştığını net yaz.",
+      "textDiagram": "SQL TEMEL GRUPLARI\n+----------------------------------+----------------------------------+\n|   DDL (Veri Tanımlama Dili)      |    DML (Veri İşleme Dili)        |\n|   -> Yapı / Şema ile ilgilenir   |    -> Satır / Veri ile ilgilenir |\n+----------------------------------+----------------------------------+\n|   CREATE : Oluşturur             |    INSERT : Kayıt ekler          |\n|   ALTER  : Yapıyı değiştirir     |    UPDATE : Kayıt günceller      |\n|   DROP   : Nesneyi siler         |    DELETE : Kayıt siler          |\n+----------------------------------+----------------------------------+",
+      "commonMistakes": [
+        "Tablodaki verileri temizlemek isterken DELETE yerine DROP TABLE yazıp tabloyu tamamen silmek.",
+        "CREATE ve ALTER komutlarını DML grubunun içine yazmak.",
+        "Tablo oluşturmadan INSERT komutuyla veri eklemeye çalışmak."
+      ]
+    },
+    {
+      "heading": "CREATE TABLE, Veri Tipleri ve Kısıtlamalar (Constraints)",
+      "coreIdea": "Bir tablo oluştururken her sütunun adını, alacağı veri tipini ve uyacağı kuralları (kısıtlamaları) belirleriz. Tam sayılar için INT, ondalıklı para veya puan değerleri için DECIMAL(p,s), değişken uzunluklu metinler için VARCHAR(n), tarihler için DATE ve mantıksal değerler için BOOLEAN en yaygın tiplerdir. Kısıtlamalar ise hatalı veriyi en baştan kapıda durdurur: PRIMARY KEY benzersiz kimlik belirler, NOT NULL boş geçilmesini önler, UNIQUE aynı değerin tekrarını engeller, CHECK koşul denetler (örneğin puan >= 0), DEFAULT ise değer girilmediğinde varsayılan değer atar. İki tablo arası bağ FOREIGN KEY ... REFERENCES ile kurulur.",
+      "examTip": "Uygulama sınavında verilen ER diyagramını CREATE TABLE komutlarına dönüştürmen beklenir. Yabancı anahtar içeren alt tabloyu oluşturmadan önce, referans verilen ana tablonun oluşturulmuş olmasına dikkat et.",
+      "codeExample": "CREATE TABLE bolumler (\n  bolum_id INT PRIMARY KEY AUTO_INCREMENT,\n  bolum_adi VARCHAR(60) NOT NULL UNIQUE\n);\n\nCREATE TABLE ogrenciler (\n  ogrenci_id INT PRIMARY KEY AUTO_INCREMENT,\n  okul_no CHAR(6) NOT NULL UNIQUE,\n  ad_soyad VARCHAR(80) NOT NULL,\n  sinif TINYINT DEFAULT 11 CHECK (sinif BETWEEN 9 AND 12),\n  kayit_tarihi DATE NOT NULL,\n  bolum_id INT NOT NULL,\n  CONSTRAINT fk_ogr_bolum FOREIGN KEY (bolum_id) REFERENCES bolumler(bolum_id)\n);",
+      "commonMistakes": [
+        "Ana tablo (bolumler) oluşturulmadan önce yabancı anahtar taşıyan alt tabloyu (ogrenciler) çalıştırmak.",
+        "Yabancı anahtar ile bağlanan iki sütunun veri tiplerini farklı tanımlamak (örneğin biri INT, diğeri VARCHAR).",
+        "Parantez ve virgül hataları yapmak, özellikle son sütun tanımından sonra fazladan virgül bırakmak."
+      ]
+    },
+    {
+      "heading": "ALTER TABLE ve DROP ile Şema Güncelleme",
+      "coreIdea": "Projeler geliştikçe mevcut tabloların yapısını bozmadan düzenlemek gerekir. ALTER TABLE komutuyla bir tabloya yeni sütun ekleyebilir (ADD), var olan sütunun veri tipini veya boyutunu değiştirebilir (MODIFY / ALTER COLUMN) ya da gereksiz bir sütunu kaldırabiliriz (DROP COLUMN). Ayrıca unutulmuş bir kısıtlama sonradan ADD CONSTRAINT ile eklenebilir. Bir tabloyu veya veri tabanını kalıcı olarak kaldırmak için ise DROP TABLE veya DROP DATABASE kullanılır; ancak başka bir tablonun yabancı anahtarla bağlı olduğu ana tabloyu doğrudan silmek referans bütünlüğü nedeniyle hata verir.",
+      "examTip": "Sınavda 'ogrenciler tablosuna eposta VARCHAR(100) sütununu ekleyen SQL cümlesini yazınız' gibi tek satırlık ALTER soruları çıkar. ADD, MODIFY ve DROP COLUMN anahtar kelimelerini ezberlemeden mantığıyla ayırt et.",
+      "codeExample": "-- Yeni sütun ekleme\nALTER TABLE ogrenciler ADD eposta VARCHAR(100) UNIQUE;\n\n-- Sütun uzunluğunu artırma (MySQL sözdizimi)\nALTER TABLE ogrenciler MODIFY ad_soyad VARCHAR(120) NOT NULL;\n\n-- Kullanılmayan sütunu kaldırma\nALTER TABLE ogrenciler DROP COLUMN eposta;\n\n-- Tabloyu güvenli şekilde silme (varsa sil)\nDROP TABLE IF EXISTS gecici_yedek;",
+      "commonMistakes": [
+        "Yeni sütun eklerken ALTER TABLE yerine yanlışlıkla UPDATE veya CREATE yazmak.",
+        "Veri dolu bir tablodaki sütunun boyutunu küçültüp (örneğin VARCHAR(100)'ü VARCHAR(10) yapıp) veri kaybı veya hata almak.",
+        "Alt tabloda kayıtlar dururken ana tabloyu DROP TABLE ile silmeye çalışmak."
+      ]
+    },
+    {
+      "heading": "INSERT, UPDATE ve DELETE ile Veri Yönetimi",
+      "coreIdea": "Tablolar hazır olduğunda satır düzeyinde işlemler DML komutlarıyla yapılır. INSERT INTO tablo_adi (sutunlar) VALUES (degerler) ile bir veya birden çok kayıt eklenir; sütun listesi yazmak tablo sırası değişse bile kodun bozulmamasını sağlar. UPDATE tablo_adi SET sutun = yeni_deger WHERE kosul komutu mevcut kayıtları günceller. DELETE FROM tablo_adi WHERE kosul ise şarta uyan satırları siler. Hem UPDATE hem de DELETE komutlarında WHERE koşulu unutulursa tablodaki TÜM satırlar etkilenir; bu durum gerçek projelerde en tehlikeli hatalardan biridir.",
+      "examTip": "Yazılılarda verilen bir UPDATE veya DELETE sorusunda WHERE şartını yazmayı asla unutma; koşulsuz yazılan UPDATE/DELETE puan kırılmasına yol açar. Metin değerleri tek tırnak ('...') içinde yaz.",
+      "codeExample": "-- Kayıt ekleme (tekli ve çoklu)\nINSERT INTO bolumler (bolum_adi) VALUES ('Bilişim Teknolojileri'), ('Elektrik Elektronik');\n\nINSERT INTO ogrenciler (okul_no, ad_soyad, sinif, kayit_tarihi, bolum_id)\nVALUES ('110425', 'Mert Yılmaz', 11, '2026-09-14', 1);\n\n-- Belirli bir kaydı güncelleme\nUPDATE ogrenciler\nSET sinif = 12\nWHERE okul_no = '110425';\n\n-- Belirli bir kaydı silme\nDELETE FROM ogrenciler\nWHERE okul_no = '110425';",
+      "commonMistakes": [
+        "UPDATE veya DELETE komutunda WHERE şartını yazmayı unutup tüm tabloyu güncellemek ya da boşaltmak.",
+        "INSERT cümlesinde yazdığı sütun sayısı ile VALUES içindeki değer sayısını eşleştirmemek.",
+        "Metin ve tarih değerlerini tırnaksız yazmak veya SQL'de çift tırnak yerine tek tırnak kullanılması gerektiğini atlamak."
+      ]
+    },
+    {
+      "heading": "TRUNCATE ve Güvenli İşlem Pratiği",
+      "coreIdea": "Bir tablodaki tüm kayıtları hızlıca sıfırlamak gerektiğinde TRUNCATE TABLE komutu kullanılabilir. DELETE FROM tablo_adi (koşulsuz) satırları tek tek silip işlem günlüğüne yazar ve otomatik artan sayacı (AUTO_INCREMENT) genellikle sıfırlamaz; oysa TRUNCATE TABLE tabloyu bir bütün olarak boşaltır, otomatik artan sayacı başa döndürür ve DDL kabul edilir. Atölye çalışmalarında büyük bir güncelleme veya silme yapmadan önce aynı WHERE koşuluyla bir SELECT çalıştırıp hangi satırların etkileneceğini görmek güvenli bir alışkanlıktır.",
+      "examTip": "Sınavlarda DELETE, TRUNCATE ve DROP farkı tablo şeklinde sorulabilir: DELETE belirli satırları silebilir ve geri alınabilir (ROLLBACK); TRUNCATE tüm satırları siler ve sayacı sıfırlar; DROP tabloyu yapısıyla birlikte yok eder.",
+      "textDiagram": "+----------------+--------------------+--------------------+-------------------+\n| Özellik        | DELETE (DML)       | TRUNCATE (DDL)     | DROP (DDL)        |\n+----------------+--------------------+--------------------+-------------------+\n| WHERE şartı    | Kullanılabilir     | Kullanılamaz       | Kullanılamaz      |\n| Tablo yapısı   | Kalır              | Kalır              | Tamamen silinir   |\n| Sayaç (ID)     | Kaldığı yerden     | Başa sıfırlanır    | Yok olur          |\n+----------------+--------------------+--------------------+-------------------+",
+      "commonMistakes": [
+        "TRUNCATE komutuna WHERE şartı eklemeye çalışmak.",
+        "Silme işleminden önce etkilenen satırları SELECT ile kontrol etmeden doğrudan DELETE çalıştırmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki SQL komutlarından hangisi tablo yapısını değiştirmek amacıyla kullanılan bir DDL (Veri Tanımlama Dili) komutudur?",
+      "options": [
+        "UPDATE ogrenciler SET ad = 'Can' WHERE id = 3;",
+        "INSERT INTO bolumler (bolum_adi) VALUES ('Bilişim');",
+        "ALTER TABLE ogrenciler ADD telefon VARCHAR(15);",
+        "DELETE FROM ogrenciler WHERE id = 5;"
+      ],
+      "correctIndex": 2,
+      "explanation": "ALTER TABLE mevcut tablonun yapısına sütun veya kısıtlama eklemek/değiştirmek için kullanılan bir DDL komutudur. Diğer üç seçenek satır verisi işleyen DML komutlarıdır."
+    },
+    {
+      "question": "Bir okul veri tabanında 'ogrenciler' tablosundaki 'bolum_id' sütununun yalnızca 'bolumler' tablosunda kayıtlı bir bölüm numarasını alabilmesi için hangi kısıtlama tanımlanmalıdır?",
+      "options": [
+        "DEFAULT",
+        "FOREIGN KEY",
+        "AUTO_INCREMENT",
+        "CHECK"
+      ],
+      "correctIndex": 1,
+      "explanation": "FOREIGN KEY (Yabancı Anahtar) kısıtlaması bir tablodaki sütun değerlerinin referans verilen ana tabloda mevcut olmasını zorunlu kılar."
+    },
+    {
+      "question": "Bir geliştirici yalnızca okul numarası '110205' olan öğrencinin soyadını değiştirmek isterken yanlışlıkla 'UPDATE ogrenciler SET soyad = \"Kaya\";' komutunu çalıştırmıştır. Bu durumun sonucu ne olur?",
+      "options": [
+        "Yalnızca ilk satırdaki öğrencinin soyadı değişir.",
+        "SQL sözdizimi hatası verir ve hiçbir satır güncellenmez.",
+        "WHERE koşulu olmadığı için tablodaki tüm öğrencilerin soyadı 'Kaya' olarak güncellenir.",
+        "Yalnızca soyadı boş (NULL) olan öğrenciler güncellenir."
+      ],
+      "correctIndex": 2,
+      "explanation": "UPDATE komutunda WHERE koşulu belirtilmezse güncelleme işlemi tablodaki bütün satırlara uygulanır."
+    },
+    {
+      "question": "Tablodaki tüm verileri temizleyip otomatik artan ID sayacını başa almak isteyen ama tablo sütunlarının silinmesini istemeyen bir öğrenci hangi komutu kullanmalıdır?",
+      "options": [
+        "DROP TABLE urunler;",
+        "TRUNCATE TABLE urunler;",
+        "ALTER TABLE urunler DROP COLUMN id;",
+        "CREATE TABLE urunler;"
+      ],
+      "correctIndex": 1,
+      "explanation": "TRUNCATE TABLE tablonun yapısını ve sütunlarını koruyarak tüm kayıtları boşaltır ve otomatik artan sayacı başlangıç değerine sıfırlar."
+    },
+    {
+      "question": "Aşağıdaki CREATE TABLE ifadesinde hangi satırda mantıksal veya söz dizimsel bir hata vardır?\n1: CREATE TABLE kitaplar (\n2:   kitap_id INT PRIMARY KEY,\n3:   baslik VARCHAR(100) NOT NULL,\n4:   sayfa INT CHECK (sayfa > 0),\n5:   yayin_yili INT,\n6: );",
+      "options": [
+        "2. satırda PRIMARY KEY yerine UNIQUE yazılmalıydı.",
+        "3. satırda VARCHAR yerine INT kullanılmalıydı.",
+        "4. satırda CHECK kısıtlaması parantez içinde yazılamaz.",
+        "5. satırın sonunda kapanış parantezinden önce fazladan virgül bırakılmıştır."
+      ],
+      "correctIndex": 3,
+      "explanation": "SQL'de CREATE TABLE içindeki son sütun veya kısıtlama tanımından sonra virgül konulmaz; 5. satırdaki virgül sözdizimi hatasına yol açar."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "9-ortak-mga-u1",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 1,
+  "title": "İletişimin Gücü",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "İletişim Süreci ve Yedi Temel Bileşeni",
+      "coreIdea": "İletişim, duygu, düşünce veya iş talimatlarının göndericiden alıcıya aktarılarak her iki tarafta ortak bir anlam oluşturduğu çift yönlü etkileşim sürecidir.",
+      "bulletPoints": [
+        "Kaynak (gönderici) bilgiyi anlaşılır biçimde kodlayıp aktarırken, alıcı (hedef) bu mesajı çözümler ve anlamlandırır.",
+        "Mesaj (ileti) aktarılan bilgi veya yönergedir; kanal (araç) ise bu mesajı taşıyan yüz yüze görüşme, e-posta veya duyuru panosu gibi yoldur.",
+        "Geri bildirim (dönüt), alıcının mesajı doğru anlayıp anlamadığını kaynağa bildirmesiyle iletişimi tek yönlü olmaktan çıkarır.",
+        "Gürültü mesajın anlaşılmasını zorlaştıran her türlü engelken, bağlam iletişimin gerçekleştiği fiziksel, sosyal ve psikolojik ortamdır."
+      ],
+      "examTip": "Okul yazılılarında atölyeden kısa bir senaryo verilip yedi bileşeni eşleştirmen istenir; özellikle gürültünün yalnızca ses olmadığını, stres veya internet kesintisini de kapsadığını unutma.",
+      "commonMistake": "Geri bildirimi yalnızca sözlü teşekkür veya onay sanmak hatalıdır; alıcının talimatı kendi cümleleriyle özetlemesi veya rapora yazdığı not da dönüttür.",
+      "textDiagram": "[KAYNAK (Gönderici)] ---> (Mesaj / İleti) ---> [KANAL (Araç)] ---> [ALICI (Hedef)]\n         ^                                                                 |\n         |___________________ (GERİ BİLDİRİM / DÖNÜT) _____________________|\n\n  * Çevreleyen Etkenler:\n    - BAĞLAM  : İletişimin gerçekleştiği atölye, toplantı veya servis ortamı\n    - GÜRÜLTÜ : Makine sesi, kopan ağ, mesleki terim karmaşası veya yoğun stres"
+    },
+    {
+      "heading": "Etkili İletişimin Dört Temel İlkesi",
+      "coreIdea": "Atölye ve iş yaşamında güvenli, verimli ve huzurlu bir çalışma ortamı kurmak için mesajların açıklık, doğruluk, saygı ve empati ilkelerine dayanması gerekir.",
+      "bulletPoints": [
+        "Açıklık, talimatı belirsizlik bırakmadan ve dinleyicinin anlayacağı sade sözcüklerle ifade etmektir.",
+        "Doğruluk, paylaşılan bilgilerin tahminlere değil gerçek verilere dayanmasını sağlayarak iş kazalarını ve güven kaybını önler.",
+        "Saygı (nezaket ve kabul), çalışanın konumuna bakmaksızın sözünü kesmeden dinlemeyi ve kişisel sınırlarını gözetmeyi gerektirir.",
+        "Empati, kendini karşındakinin yerine koyarak onun duygusunu ve beklentisini fark etmek ve bunu ona hissettirmektir."
+      ],
+      "examTip": "Yazılılarda 'Şu parçayı düzelt' yerine 'Kumpasla ölçüp 2 mm tıraşla' örneğindeki gibi somut ifadeler açıklık ilkesine, tahmin yerine kesin tarih vermek doğruluk ilkesine örnektir.",
+      "commonMistake": "Empati kurmayı karşındaki kişinin her davranışını haklı bulmak veya onunla aynı görüşe katılmakla karıştırmak yanlıştır.",
+      "textDiagram": "+-------------+---------------------------------+------------------------------------------+\n| İlke        | Temel Anlamı                    | Atölye / İş Yeri Örneği                  |\n+-------------+---------------------------------+------------------------------------------+\n| Açıklık     | Net, duru ve sade anlatım       | Ölçüyü milimetre vererek net söylemek    |\n| Doğruluk    | Gerçek ve eksiksiz bilgi        | Teslim süresini lojistik kayda göre demek|\n| Saygı       | Emeğe ve sınırlara özen         | Söz kesmeden dinlemek, izinle odaya girmek|\n| Empati      | Karşı tarafın duygusunu anlama  | Öfkeli müşteriye 'Sizi anlıyorum' demek  |\n+-------------+---------------------------------+------------------------------------------+"
+    },
+    {
+      "heading": "İş Yaşamında Dört İletişim Tarzı",
+      "coreIdea": "Bireyin kendini ifade etme biçimi olan iletişim tarzı; ekip uyumunu, sorumluluk paylaşımını ve mesleki itibarı doğrudan şekillendirir.",
+      "bulletPoints": [
+        "Pasif iletişimde kişi 'hayır' demekte zorlanır, göz temasından kaçınır ve kendi sınırlarını koruyamadığı için aşırı yük altında kalır.",
+        "Agresif iletişimde yüksek ses, suçlama ve baskı kullanılır; kısa sürede iş yaptırıyor gibi görünse de uzun vadede ekip güvenini yıkar.",
+        "Pasif-agresif iletişimde tepki doğrudan söylenmez; iğneleme, işi yavaşlatma, küsme veya sorumluluğu erteleme yoluyla gösterilir.",
+        "Atılgan iletişimde kişi hem kendi hak ve sınırlarını net biçimde savunur hem de karşısındakinin duygularına saygı gösterir."
+      ],
+      "examTip": "Sınavda verilen diyaloglarda suçu başkasına atan cümle agresif, imalı gülümseyip arkasından söylenen cümle pasif-agresif, hatayı kabullenip çözüm öneren cümle atılgan iletişimdir.",
+      "commonMistake": "Atılgan iletişimi her şeye boyun eğmekle ya da sert çıkış yaparak saldırgan davranmakla karıştırmak çok yaygın bir yanılgıdır.",
+      "textDiagram": "+----------------+----------------------+------------------------+------------------------+\n| İletişim Tarzı | Beden Dili / Ses     | Temel Tutum            | Uzun Vadeli Sonucu     |\n+----------------+----------------------+------------------------+------------------------+\n| Pasif          | Düşük ses, kaçak göz | Sınır koyamaz, çekinir | Stres, görünmez kalma  |\n| Agresif        | Yüksek ses, sert el  | Baskılar, suçlar       | Güven ve uyum kaybı    |\n| Pasif-Agresif  | İmalı yüz, mırıldanma| İşi yavaşlatır, taşlar | Belirsizlik, gerginlik |\n| Atılgan        | Dik duruş, net ses   | Kendine ve karşıya saygı| Güven ve çözüm odaklılık|\n+----------------+----------------------+------------------------+------------------------+"
+    },
+    {
+      "heading": "Sözsüz İletişim, Beden Dili ve Kültürel Bağlam",
+      "coreIdea": "Yüz yüze görüşmelerde sözcükler kadar ses tonu, beden duruşu, göz teması ve dış görünüş de mesaj taşır; sözlerle beden dili çeliştiğinde karşı taraf beden diline güvenir.",
+      "bulletPoints": [
+        "Dik ve dengeli beden duruşu öz güven ve ilgiyi yansıtırken, omuzların düşük olması isteksizlik veya yorgunluk izlenimi doğurur.",
+        "Uygun düzeyde göz teması dinlediğini ve değer verdiğini gösterir; sürekli kaçınmak güvensizlik algısı yaratabilir.",
+        "Temiz, düzenli ve İSG kurallarına uygun iş kıyafeti, mesleğe ve çalışma ortamına duyulan saygının göstergesidir.",
+        "Göz teması ve baş hareketleri kültürlere göre farklı anlam taşıyabildiği için sözsüz işaretler mutlaka ortam ve kültürel bağlamla yorumlanmalıdır."
+      ],
+      "examTip": "Yazılılarda 'Sana kızgın değilim' derken kollarını bağlayıp kaşlarını çatan bir çalışanın durumu sorulursa, bunun 'sözlü ve sözsüz mesaj tutarsızlığı' olduğunu belirt.",
+      "commonMistake": "Bir çalışanın göz teması kurmamasını her zaman saygısızlık veya yalan söyleme belirtisi saymak yanlıştır; kültürel alışkanlıklar ya da çekingenlik de etkili olabilir.",
+      "textDiagram": "[SÖZLÜ MESAJ]  +  [SÖZSÜZ MESAJ (Ses tonu, duruş, mimik, kıyafet)]\n       |\n       |-- Uyumluysa   --> Güven artar, mesaj net anlaşılır.\n       |-- Çelişirse   --> Alıcı beden diline inanır, kuşku doğar.\n\n  * Bağlam Kuralı: İşaretleri tek başına yargılama -> Ortam + Kültür + Duygu ile oku."
+    },
+    {
+      "heading": "İş Ortamındaki İletişim Engelleri ve Çözüm Adımları",
+      "coreIdea": "Mesajın kaynağından alıcıya doğru ulaşmasını bozan fiziksel, fizyolojik, psikolojik veya dilsel etkenler iletişim engellerini oluşturur.",
+      "bulletPoints": [
+        "Fiziksel gürültü atölyedeki yüksek makine sesi veya bağlantı kopukluğudur; fizyolojik gürültü ise açlık, yorgunluk ve hastalıktır.",
+        "Psikolojik gürültü stres, kaygı ve zihnin dağılmasıdır; ön yargılar ise kişiyi dinlemeden görünüşüne veya görevine göre etiketlemektir.",
+        "Mesleki jargon (teknik terimler) aynı alandaki uzmanlar arasında hız sağlasa da müşteriye veya yeni çırağa açıklanmazsa anlam kopukluğu yaratır.",
+        "Engelleri aşmak için empati kurulmalı, nezaketli dil seçilmeli, terimler sadeleştirilmeli ve alıcıdan geri bildirim istenmelidir."
+      ],
+      "examTip": "Atölye senaryolarında usta yüksek seste teknik terimlerle konuşup dönüt almıyorsa üç engel birden vardır: fiziksel (gürültü), dilsel (jargon) ve süreçsel (geri bildirim eksikliği).",
+      "commonMistake": "Mesleki jargon kullanmanın her durumda yanlış olduğunu düşünmek hatalıdır; meslektaşlar arasında pratiklik sağlar ama alıcının düzeyine göre sadeleştirilmelidir.",
+      "textDiagram": "ENGEL TÜRÜ              ÖRNEK DURUM                      ÇÖZÜM ADIMI\n-------------------------------------------------------------------------------\nFiziksel Gürültü  --->  Tezgâh makinesi gürültüsü  --->  Sessiz alana geç / yaz\nFizyolojik Engel  --->  Aşırı yorgunluk, baş ağrısı--->  Dinlenme / kısa mola\nPsikolojik Engel  --->  Ön yargı, öfke, telaş      --->  Empati ve duraksama\nDilsel Engel      --->  Açıklanmayan jargon        --->  Sade dil + 'Anlaşıldı mı?'"
+    },
+    {
+      "heading": "Paydaş Odaklı Yapıcı İletişim ve Mantıksal Çelişkiler",
+      "coreIdea": "Müşteri, yönetici, tedarikçi ve ekip arkadaşları gibi paydaşların yoğun duygularını yatıştırıp ortak çözüm üretmek için etkin dinleme, ben dili ve tutarlı akıl yürütme kullanılır.",
+      "bulletPoints": [
+        "Öfke, kaygı veya hayal kırıklığı yaşayan paydaşlara savunmaya geçmeden önce duygusunu anladığını göstermek gerginliği düşürür.",
+        "Etkin dinleme, cevap yetiştirmeye hazırlanmadan, söz kesmeden tüm dikkati konuşanın sözlerine ve duygularına vermektir.",
+        "Suçlayıcı 'sen dili' yerine durumun sendeki etkisini anlatan 'ben dili' kullanmak karşı tarafın savunma duvarını kaldırır.",
+        "Ekip içinde öne sürülen 'Bağırırsak ciddiye alırlar' gibi hatalı argümanlar, güven ve verimlilik üzerindeki olumsuz etkileri gösterilerek mantıksal olarak çürütülmelidir."
+      ],
+      "examTip": "Okul sınavında bir 'sen dili' cümlesini 'ben dili'ne çevirmen istenebilir: 'Hep sözümü kesiyorsun' yerine 'Sözüm kesildiğinde düşüncemi toparlamakta zorlanıyorum ve üzülüyorum' kalıbını kullan.",
+      "commonMistake": "Paydaşlarla yaşanan tartışmalarda amacı 'haklı çıkmak' sanmak hatadır; asıl hedef tarafların ortak yararda buluştuğu güven zemini kurmaktır.",
+      "textDiagram": "[Suçlayıcı SEN DİLİ]                       [Yapıcı BEN DİLİ]\n\"Sen zaten işleri hep geciktiriyorsun!\"     \"Teslimat geciktiğinde müşteriye karşı\n       |                                    mahcup oluyorum ve çözüm için kaygılanıyorum.\"\n       v                                           |\nSavunma + Öfke + Kriz Büyür                        v\n                                            Dinleme + İş Birliği + Çözüm Gelişir"
+    },
+    {
+      "heading": "Stres Yönetimi, Kişisel Değerler ve SMART Hedefler",
+      "coreIdea": "Zaman baskısı ve teknik arızalar altında iletişimi bozmamak için stresi yönetmek, kişisel değerlerden ödün vermemek ve gelişimi SMART hedeflerle planlamak gerekir.",
+      "bulletPoints": [
+        "Kontrolsüz stres ani öfke patlamalarına ya da içine kapanıp iletişimi kesmeye yol açarak iş ilişkilerini zedeler.",
+        "Kriz anlarında derin nefes almak, tepki vermeden önce kısa süre duraksamak ve görevleri zaman planına göre sıralamak sakinliği korur.",
+        "Stajyer, kalfa veya ekip lideri gibi sosyal roller değişse de nezaket, dürüstlük, adalet ve söz-davranış tutarlılığı güveni ayakta tutar.",
+        "İletişim performansını geliştirmek için konulan hedefler SMART (Spesifik, Ölçülebilir, Ulaşılabilir, Gerçekçi, Zaman Sınırlı) ölçütlerine uymalıdır."
+      ],
+      "examTip": "SMART'ın beş harfini Türkçe karşılıklarıyla ezbere bil ve yazılıda belirsiz bir cümleyi SMART hâline getir: 'Daha iyi dinleyeceğim' değil, 'Bir ay boyunca her gün müşteriyi sözünü kesmeden dinleyeceğim'.",
+      "commonMistake": "Stresi tamamen yok edilmesi gereken bir düşman sanmak yanlıştır; iş yaşamında stres doğaldır, önemli olan onu fark edip doğru yönetmektir.",
+      "textDiagram": "+---+---------------------+-------------------------------------------------------+\n| S | Spesifik (Belirli)  | Ne yapacağın net olsun ('Müşteriyi kesmeden dinle')   |\n| M | Ölçülebilir         | Sayı veya sıklıkla izle ('Haftada 1 öz değerlendirme')|\n| A | Ulaşılabilir        | İmkan ve becerine uygun olsun                         |\n| R | Gerçekçi / İlgili   | Mesleki gelişimine ve değerlerine katkı sağlasın      |\n| T | Zaman Sınırlı       | Başlangıç ve bitiş tarihi koy ('1 ay boyunca')        |\n+---+---------------------+-------------------------------------------------------+"
+    },
+    {
+      "heading": "Çatışma Yönetimi Stratejileri ve Yapıcı Eylem Planı",
+      "coreIdea": "Çatışma farklı görüş ve ihtiyaçların doğal bir sonucudur; doğru yönetildiğinde sorunları gün yüzüne çıkarır ve iş birliği (kazan-kazan) yoluyla kalıcı çözümler üretir.",
+      "bulletPoints": [
+        "Çatışmalar çoğunlukla iletişim engellerinden, amaç-çıkar farklılıklarından, rol-görev belirsizliğinden veya empati eksikliğinden doğar.",
+        "Kaçınma sorunları erteler, bastırma ise yetki gücüyle tek tarafı ezdiği için kazanan-kaybeden durumu yaratarak güveni bozar.",
+        "Uzlaşma iki tarafın orta noktada buluşmak için bazı isteklerinden vazgeçmesiyken, iş birliği (kazan-kazan) her iki tarafın da ihtiyacını karşılayan yeni çözüm üretir.",
+        "Yapıcı eylem planında önce empati ve etkin dinleme uygulanır, ardından gürültüsüz uygun yer/zaman seçilir, ben dili kullanılır ve esnek çözümler geliştirilir."
+      ],
+      "examTip": "Yazılılarda bir anlaşmazlık senaryosu için en yapıcı strateji sorulursa, uzun vadeli ekip çalışması gereken durumlarda 'İş Birliği (Kazan-Kazan)' yaklaşımını gerekçesiyle öner.",
+      "commonMistake": "Çatışmanın her zaman zararlı ve kaçınılması gereken bir kavga olduğunu düşünmek yanlıştır; yapıcı yönetilen çatışma aksayan süreçleri iyileştirir.",
+      "textDiagram": "Strateji       Tarafların Durumu              Uzun Vadeli Etkisi\n-----------------------------------------------------------------------------\nKaçınma    --> Sorun ertelenir                --> Çatışma büyüyerek geri döner\nBastırma   --> Biri kazanır, diğeri kaybeder  --> Kırgınlık ve güvensizlik\nUzlaşma    --> İki taraf da taviz verir       --> Orta yol bulunur ama tam tatmin az\nİş Birliği --> Ortak yeni çözüm (Kazan-Kazan) --> Güven ve ekip ruhu güçlenir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir mobilya atölyesinde üretim sorumlusu, yüksek makine gürültüsü altında çırağa teknik terimler içeren bir talimat veriyor ve çırak yanlış anlayıp parçayı hatalı kesiyor. İletişim sürecinde bu aksaklığa doğrudan yol açan bileşenler aşağıdakilerden hangisidir?",
+      "options": [
+        "Yalnızca kanal ve bağlamın uyumsuz olması",
+        "Fiziksel ve dilsel gürültü ile geri bildirim alınmaması",
+        "Alıcının mesajı hiç almamış olması",
+        "Kaynağın saygı ilkesini ihlal ederek aşırı empati kurması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yüksek makine sesi fiziksel gürültü, açıklanmayan teknik terimler dilsel engeldir; çırağa 'Anladın mı?' diye sorulmaması da geri bildirim eksikliğini gösterir."
+    },
+    {
+      "question": "Atölyede bir parça hatalı kesildiğinde usta 'Bu neden ölçü dışı kaldı?' diye sorar. Stajyer göz teması kurarak net bir sesle 'Çizimi yanlış yorumladığımı fark ettim, sorumluluğu alıyorum. Ölçüyü birlikte kontrol edebilir miyiz?' der. Stajyerin kullandığı iletişim tarzı hangisidir?",
+      "options": [
+        "Pasif iletişim",
+        "Agresif iletişim",
+        "Pasif-agresif iletişim",
+        "Atılgan iletişim"
+      ],
+      "correctIndex": 3,
+      "explanation": "Stajyer suçlayıcı veya çekingen davranmak yerine durumu açıkça kabul etmiş, saygılı bir dille çözüm ve iş birliği talep ederek atılgan iletişim kurmuştur."
+    },
+    {
+      "question": "Geciken bir sipariş nedeniyle öfkelenen müşteriye karşı ekip arkadaşı 'Biz de ona bağırırsak ciddiye alır' diyor. Bu hatalı yaklaşımı çürütüp yapıcı iletişim kurmak isteyen bir çalışan aşağıdakilerden hangisini yapmalıdır?",
+      "options": [
+        "Müşteriyi hiç konuşturmadan suçu diğer ekip arkadaşına atmalıdır.",
+        "Sakin kalıp müşteriyi etkin dinlemeli, empati kurarak açık ve gerçekçi yeni teslim bilgisi paylaşmalıdır.",
+        "Müşteri sakinleşene kadar hiçbir açıklama yapmadan odadan çıkmalıdır.",
+        "Sadece kendi haklılığını kanıtlamak için teknik raporları yüksek sesle okumalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Bağırmak gerginliği ve güven kaybını artırır. Paydaş odaklı yapıcı iletişim; etkin dinleme, empati, açıklık ve dürüst çözüm önerisi gerektirir."
+    },
+    {
+      "question": "Aşağıdaki gelişim hedeflerinden hangisi SMART ölçütlerinin tamamına en uygun biçimde yazılmıştır?",
+      "options": [
+        "Bundan sonra herkesle çok daha iyi anlaşacağım.",
+        "Stresli olduğum zamanlarda hiç kimseyle konuşmayacağım.",
+        "Önümüzdeki dört hafta boyunca atölye toplantılarında ekip arkadaşlarımı sözlerini kesmeden dinleyip her cuma kendimi değerlendireceğim.",
+        "İletişim becerilerimi hayatım boyunca en yüksek seviyeye çıkaracağım."
+      ],
+      "correctIndex": 2,
+      "explanation": "Dört hafta (zaman sınırlı), söz kesmeden dinleme (spesifik ve gerçekçi/ulaşılabilir) ve her cuma öz değerlendirme (ölçülebilir) tüm SMART ölçütlerini karşılar."
+    },
+    {
+      "question": "İki stajyer aynı anda tek ölçüm cihazını kullanmak istediği için tartışmaya başlıyor. Uzun süre birlikte çalışmaya devam edecek olan bu iki kişinin ekip güvenini güçlendiren en kalıcı çatışma yönetimi stratejisi hangisidir?",
+      "options": [
+        "Kaçınma stratejisiyle cihazı bırakıp işi ertelemek",
+        "Bastırma stratejisiyle yüksek ses çıkararak cihazı zorla almak",
+        "İş birliği (kazan-kazan) stratejisiyle aciliyet sırasına göre ortak kullanım planı yapmak",
+        "Birbirlerine küserek ustaya gizlice şikâyet etmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Birlikte çalışmayı sürdürecek taraflar için en yapıcı yol, her iki tarafın da ihtiyacını karşılayan ortak plan geliştirmeye dayalı iş birliği (kazan-kazan) stratejisidir."
+    }
+  ]
+}

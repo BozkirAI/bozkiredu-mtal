@@ -1,0 +1,146 @@
+{
+  "id": "12-bilisim-wtiy-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı İçerik Yönetimi",
+  "unitNumber": 4,
+  "title": "Menü ve Sayfa İşlemleri",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Site Menülerinin Önemi, Konumu ve Planlama",
+      "coreIdea": "Menüler, bir web sitesinin ziyaretçilerine sunduğu gezinme bağlantılarının düzenli listesidir ve sitenin en kritik tasarım unsurlarından biridir. İyi kurgulanmış ve doğru konumlandırılmış bir menü, kullanıcının aradığı bilgiye hızla ulaşmasını sağlayarak site içi etkileşimi ve ziyaret süresini doğrudan artırır. Bu nedenle uzmanlar, panele geçmeden önce sitenin amacına uygun menü, sayfa, kategori ve etiket yapısının öncelikle kâğıt üzerinde taslak olarak çizilmesini önerir.",
+      "bulletPoints": [
+        "Kurumsal web sitelerinde genellikle üst menüler tercih edilirken e-ticaret sitelerinde sayfa yapısına özel menüler kullanılır.",
+        "Blog ve haber sitelerinde ziyaretçi dolaşımını desteklemek için üst, alt ve yan menü alanları birlikte yer alabilir.",
+        "Tüm web siteleri aynı menü başlıklarına sahip değildir; menü içeriği sitenin amacına (kariyer, mağaza, okul vb.) göre değişir.",
+        "Kodlama veya panel aşamasından önce kâğıt üzerinde hiyerarşi çıkarmak menü karmaşasını önler."
+      ],
+      "examTip": "Yazılı sınavda menü tasarımında ilk adımın 'kâğıt üzerinde planlama yapmak' olduğu ve her sitenin amacına göre farklı menü konumları kullandığı mutlaka vurgulanmalıdır.",
+      "commonMistake": "Hiç planlama yapmadan sitedeki tüm yazı ve sayfaları tek bir uzun üst menüye yığarak kullanıcıyı karmaşaya sokmak.",
+      "textDiagram": "SİTE TÜRLERİNE GÖRE MENÜ KONUMLANDIRMASI\n  Kurumsal Site   -> Sade Üst Menü (Hakkımızda, Hizmetler, İletişim)\n  E-Ticaret Sitesi-> Kategori Odaklı Özel/Mega Menüler\n  Blog / Haber    -> Üst Menü + Yan Menü + Alt Bilgi (Footer) Menüsü\n\n  [Altın Kural] Panele geçmeden önce Menü & Sayfa şemasını KÂĞITTA tasarla!"
+    },
+    {
+      "heading": "Menü Oluşturma ve Menü Öğesi Ekleme",
+      "coreIdea": "WordPress'te yeni bir gezinme menüsü oluşturmak için yönetim panelinden Görünüm -> Menüler yolu izlenir. Menüye bir ad (örneğin Main Menu) verilip 'Menü Oluştur' düğmesine basıldıktan sonra sol tarafta Sayfalar, Yazılar, Kategoriler ve Özel Bağlantılar bölümleri aktifleşir. İstenen içerikler işaretlenerek 'Menüye Ekle' butonuyla menü listesine aktarılır; bağlantı yönlendirmesi yapmadan yalnızca açılır menü başlığı oluşturmak içinse Özel Bağlantılar kısmının URL alanına '#' işareti yazılır.",
+      "bulletPoints": [
+        "Sol panelde listelenen Sayfalar, Yazılar, Kategoriler ve Özel Bağlantılar alanları kullanılan temaya ve eklentilere göre çeşitlenebilir.",
+        "Birden fazla yazıyı veya sayfayı kutucuklarından işaretleyip tek seferde 'Menüye Ekle' diyerek sağdaki yapıya aktarabilirsin.",
+        "Özel Bağlantılar bölümünde URL kısmına '#' yazıp Bağlantı Metni vererek tıklanmayan ana başlık oluşturmak mümkündür.",
+        "Yeni eklenen her menü öğesi varsayılan olarak mevcut menü listesinin en alt sırasına yerleşir."
+      ],
+      "examTip": "Uygulama ve yazılı sorularında menü ekleme yolu (Görünüm > Menüler) ile yönlendirmesiz ana menü başlığı oluşturmak için URL kutusuna '#' işareti konduğu çok sık sorulur.",
+      "commonMistake": "Menü öğelerini ekledikten sonra sağ alttaki 'Menüyü Kaydet / Değişiklikleri Kaydet' butonuna basmadan sayfadan çıkmak.",
+      "textDiagram": "MENÜ OLUŞTURMA VE ÖĞE EKLEME ADIMLARI\n  Görünüm -> Menüler -> Menü Adı (ör. Main Menu) -> [Menü Oluştur]\n       |\n       +--> Sol Panelden Seçim Yap:\n            * Sayfalar / Yazılar / Kategoriler -> İşaretle -> [Menüye Ekle]\n            * Özel Bağlantılar -> URL: '#'  +  Metin: 'Bölümler' -> [Menüye Ekle]"
+    },
+    {
+      "heading": "Alt Menü Hiyerarşisi ve Konum Belirleme",
+      "coreIdea": "Ana başlıkların altında açılır alt menüler oluşturmak için WordPress menü editöründe sürükle-bırak yöntemi kullanılır. Eklenen bir menü öğesi fareyle tutulup üstündeki ana öğenin hemen altına ve hafifçe sağa doğru kaydırılarak bırakıldığında otomatik olarak alt öğeye dönüşür. Menü yapısı tamamlandıktan sonra ekranın altındaki Menü Ayarları bölümünden veya 'Konumları Düzenle' sekmesinden bu menünün sitenin üst, alt ya da mobil menü alanlarından hangisinde görüneceği seçilip kaydedilir.",
+      "bulletPoints": [
+        "Öğeyi ana öğenin hizasında bırakmak ana menü, bir basamak sağa girintili bırakmak alt menü oluşturur.",
+        "Herhangi bir sayfa da tıpkı özel bağlantı gibi ana menü başlığı olarak kullanılıp altına alt öğeler alabilir.",
+        "Temanın desteklediği menü konumları (Birincil/Üst Menü, Alt Menü vb.) Konumları Düzenle sekmesinden atanır.",
+        "Tüm sıralama ve konum seçimleri yapıldıktan sonra 'Değişiklikleri Kaydet' düğmesine basılarak menü yayına alınır."
+      ],
+      "examTip": "Alt menünün sürükle-bırak ile biraz sağa girintilenerek yapıldığını ve konum atamasının 'Menü Ayarları / Konumları Düzenle' alanından yapıldığını unutma.",
+      "commonMistake": "Menü öğelerini ekleyip kaydettiği halde 'Menü Ayarları'ndan görüntüleme konumunu işaretlemediği için menünün sitede neden çıkmadığını aramak.",
+      "textDiagram": "SÜRÜKLE-BIRAK İLE ALT MENÜ YAPISI\n  [Ana Menü Başlığı (ör. Kariyer veya #)]\n     |--> [Alt Menü 1]   (Sağa doğru girintili bırakılır)\n     |--> [Alt Menü 2]   (Sağa doğru girintili bırakılır)\n     |--> [Alt Menü 3]   (Sağa doğru girintili bırakılır)\n\n  Son Adım: Menü Ayarları / Konumları Düzenle -> Konum Seç -> [Değişiklikleri Kaydet]"
+    },
+    {
+      "heading": "Menü Güncelleme ve Menü Silme İşlemleri",
+      "coreIdea": "Menüde görünen bir başlık metnini değiştirmek için öğeyi silip yeniden eklemeye gerek yoktur; öğenin genişletilen ayar kutusundaki 'Dolaşım Etiketi' alanını düzenlemek yeterlidir. Bu işlem sayfanın gerçek adını veya URL adresini bozmadan yalnızca menüdeki görünen adı günceller. Menüden tek bir öğe 'Kaldır' ile çıkarıldığında ilgili sayfa siteden silinmez, yalnızca menü bağlantısı kalkar; ancak Özelleştir veya Menü ekranındaki 'Menüyü Sil' komutu kullanılırsa menü geri getirilemeyecek biçimde kalıcı olarak silinir.",
+      "bulletPoints": [
+        "Dolaşım etiketi değiştirildiğinde kullanıcının menüde gördüğü isim değişir, ancak yönlendiği sayfa ve URL aynı kalır.",
+        "Görünüm -> Özelleştir -> Menüler veya Menüler ekranında tekil öğe üzerindeki 'Kaldır' bağlantısı yalnızca o linki menüden düşürür.",
+        "Bir sayfanın menüden kaldırılması o sayfanın içeriklerini veya varlığını kesinlikle silmez.",
+        "'Menüyü sil' komutu tüm menü yapısını kalıcı olarak yok eder ve geri alınamaz; bu nedenle dikkatli kullanılmalıdır."
+      ],
+      "examTip": "Sınavda iki ayrımı net bil: 1) 'Dolaşım etiketi' menüdeki metni değiştirir ama URL'yi değiştirmez. 2) 'Menüden öğe kaldırınca sayfa silinmez', fakat 'Menüyü sil' geri alınamaz.",
+      "commonMistake": "Menüden bir sayfa bağlantısını kaldırdığında sayfanın da tamamen silindiğini zannetmek ya da geri dönüşü olmayan 'Menüyü sil' butonuna yanlışlıkla basmak.",
+      "textDiagram": "MENÜ GÜNCELLEME VE SİLME FARKLARI\n  Dolaşım Etiketi Değişikliği -> Menüdeki yazı değişir | Sayfa URL'si sabit kalır\n  Öğe Üzerinde [Kaldır]        -> Sadece menü linki kalkar | Sayfa sitede durur\n  [Menüyü Sil] Linki          -> Tüm menü kalıcı silinir | Geri getirilemez!"
+    },
+    {
+      "heading": "Statik Sayfa Ekleme, Taslak ve Yayımlama",
+      "coreIdea": "Web sitelerinde sürekli güncellenen blog yazılarının yanında İletişim, Hakkımızda veya Künye gibi daha durağan bilgiler için Sayfalar kullanılır. Yeni bir sayfa oluşturmak için yönetim panelinden Başlangıç -> Sayfalar -> Yeni Ekle yolu izlenir. Açılan düzenleyicide içerik oluşturulduktan sonra sayfa yayına alınmadan 'Taslak' olarak saklanabilir, arama motoru ve görünürlük ayarları yapılabilir ve hazır olduğunda 'Yayımla' düğmesiyle ziyaretçilerin erişimine açılır.",
+      "bulletPoints": [
+        "Sayfalar ihtiyaç duyuldukça güncellenen statik içerikler sunar; blog yazıları gibi tarih akışında kaybolmaz.",
+        "Yeni eklenen bir sayfa hiyerarşik yapı içinde ister bağımsız ana sayfa ister önceki bir sayfanın alt sayfası olarak tanımlanabilir.",
+        "Taslak olarak kaydedilen sayfalar yalnızca yetkili kullanıcılar tarafından görülür; arama motoru ayarları bu aşamada tamamlanabilir.",
+        "'Yayımla' butonuna basıldığında sayfa web ortamında herkesin erişebileceği duruma gelir."
+      ],
+      "examTip": "Sayfa ekleme menü yolu (Sayfalar -> Yeni Ekle) ile sayfaların taslak aşamasında yayına kapalı tutulup 'Yayımla' ile açıldığı süreç sınav sorularında sıkça yer alır.",
+      "commonMistake": "Sayfa içeriğini yazıp Taslak olarak kaydettikten sonra 'Yayımla' butonuna basmayı unuttuğu için ziyaretçilerin sayfayı görememesi.",
+      "textDiagram": "SAYFA OLUŞTURMA VE YAYINLAMA SÜRECİ\n  [Başlangıç -> Sayfalar -> Yeni Ekle]\n                 |\n                 v\n     İçerik + Üst/Alt Sayfa Hiyerarşisi\n                 |\n         +-------+-------+\n         v               v\n  [Taslak Kaydet]    [Yayımla]\n  (Sadece yönetici)  (Web ortamında erişilebilir)"
+    },
+    {
+      "heading": "Sayfa Güncelleme, Hızlı Düzenleme ve Çöp Kutusu",
+      "coreIdea": "Mevcut bir sayfanın içeriğini değiştirmek için Başlangıç -> Sayfalar -> Tüm Sayfalar ekranından ilgili sayfanın üzerine gelinerek 'Düzenle' seçeneği kullanılır. Başlık, kısa isim, tarih veya durum gibi temel bilgileri blok editörünü açmadan değiştirmek içinse 'Hızlı Düzenle' bağlantısı pratik bir kısayol sunar. Silinmek istenen bir sayfa 'Çöp' komutuyla geçici olarak çöp kutusuna gönderilir; çöp kutusundaki öğeler 30 gün boyunca geri yüklenebilir ancak 30 günün sonunda otomatik olarak kalıcı biçimde silinir.",
+      "bulletPoints": [
+        "Tüm Sayfalar -> Düzenle yolu sayfanın tüm blok içeriğini ve tasarımını günceller.",
+        "Hızlı Düzenle seçeneği ayrı bir sayfa yüklemeden başlık, tarih, şifre, üst sayfa ve durum (yayında/taslak) değişikliği yapar.",
+        "'Çöp' düğmesine basılan sayfa hemen yok olmaz; Çöp klasörüne taşınarak yayından kaldırılır.",
+        "Çöp kutusundaki sayfalar istenirse geri yüklenebilir veya 'Kalıcı Olarak Sil' seçeneğiyle 30 gün beklenmeden temizlenebilir."
+      ],
+      "examTip": "Ünite sonu değerlendirmede sorulduğu gibi: Sayfa güncelleme yolu 'Başlangıç\\Sayfalar\\Tüm Sayfalar\\Düzenle', silme yolu '...\\Çöp' ve çöp kutusu bekleme süresi '30 gün'dür.",
+      "commonMistake": "Çöpe gönderilen bir sayfanın anında geri dönülemez şekilde yok olduğunu sanmak veya 30 gün dolduktan sonra sayfayı geri kurtarmaya çalışmak.",
+      "textDiagram": "SAYFA GÜNCELLEME VE SİLME YAŞAM DÖNGÜSÜ\n  [Tüm Sayfalar]\n     |-- Düzenle       -> Tam içerik ve blok düzenleyici açılır\n     |-- Hızlı Düzenle -> Başlık, URL, üst sayfa, durum hızlıca değişir\n     +-- Çöp           -> Çöp Kutusu (30 gün içinde Geri Alınabilir)\n                              |\n                    [30 gün sonra veya Kalıcı Sil]\n                              v\n                      Tamamen Silinir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "WordPress yönetim panelinde web sitesine yeni bir gezinme menüsü oluşturmak için izlenmesi gereken doğru menü yolu aşağıdakilerden hangisidir?",
+      "options": [
+        "Yönetici paneli > Görünüm > Menüler",
+        "Yönetici paneli > Sayfalar > Yeni ekle",
+        "Yönetici paneli > Araçlar > Konumlar",
+        "Yönetici paneli > Eklentiler > Menü ekle"
+      ],
+      "correctIndex": 0,
+      "explanation": "WordPress'te menü ekleme, sıralama ve konum atama işlemleri Yönetici paneli > Görünüm > Menüler ekranından gerçekleştirilir."
+    },
+    {
+      "question": "Tıklandığında herhangi bir adrese gitmeyen, yalnızca altında açılır alt menüleri toplayan bir ana menü başlığı oluşturmak için Özel Bağlantılar'daki URL kutusuna hangi karakter yazılır?",
+      "options": [
+        "@",
+        "#",
+        "*",
+        "$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Özel Bağlantılar seçeneğinde URL alanına '#' işareti yazılıp Bağlantı Metni girildiğinde, sayfa yönlendirmesi yapmayan bir ana menü başlığı oluşturulur."
+    },
+    {
+      "question": "Menü öğesinin ayarlarında yer alan 'Dolaşım Etiketi' değiştirildiğinde sitede nasıl bir değişiklik gerçekleşir?",
+      "options": [
+        "Hedef sayfanın içeriği tamamen sıfırlanır.",
+        "Menüde görünen başlık adı değişir, ancak yönlendirilen sayfa URL'si aynı kalır.",
+        "İlgili sayfa otomatik olarak çöp kutusuna taşınır.",
+        "Sayfa tüm alt menülerden kalıcı olarak silinir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Dolaşım etiketi menüde görünen metni özelleştirir; sayfanın gerçek başlığını ve yönlendirdiği URL bağlantısını değiştirmez."
+    },
+    {
+      "question": "WordPress'te bir menü içerisinden bir sayfa bağlantısı 'Kaldır' seçeneğiyle çıkarıldığında aşağıdakilerden hangisi gerçekleşir?",
+      "options": [
+        "Sayfa web sitesinden kalıcı olarak silinir.",
+        "Sayfa çöp kutusuna taşınır ve 7 gün bekler.",
+        "Sayfa web sitesinden silinmez, yalnızca menüdeki bağlantısı kaldırılır.",
+        "Sitedeki tüm menüler sıfırlanır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Menüden bir öğeyi kaldırmak yalnızca o bağlantıyı menü listesinden çıkarır; sayfanın kendisi Sayfalar bölümünde yayında kalmaya devam eder."
+    },
+    {
+      "question": "Sayfalar > Tüm Sayfalar ekranından 'Çöp' bağlantısına tıklanarak silinen bir sayfa, herhangi bir müdahale yapılmazsa kaç gün sonra sistemden otomatik ve kalıcı olarak silinir?",
+      "options": [
+        "7 gün",
+        "14 gün",
+        "30 gün",
+        "90 gün"
+      ],
+      "correctIndex": 2,
+      "explanation": "WordPress çöp kutusuna taşınan sayfalar ve içerikler 30 gün boyunca geri yüklenebilir; 30 günün sonunda otomatik olarak kalıcı biçimde silinir."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "12-bilisim-wp-u7",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 7,
+  "title": "Dosya İşlemleri",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Klasör Oluşturma, Silme ve Tür Denetimi (mkdir, rmdir, is_dir)",
+      "coreIdea": "PHP sunucu tarafında çalışan bir dil olduğu için proje dizinindeki klasörleri otomatik oluşturabilir, düzenleyebilir ve silebilir. Yeni bir klasör açmak için mkdir(\"klasor_yolu\") fonksiyonu kullanılır; örneğin sisteme kaydolan her kullanıcı için ayrı profil fotoğrafı klasörü açılabilir. Bir klasörü silmek içinse rmdir(\"klasor_yolu\") çağrılır. Aynı isimde bir klasör zaten varken mkdir çağırmak ya da var olmayan bir klasörü rmdir ile silmeye çalışmak uyarı (warning) hatasına yol açar. Bu tür uyarıların önüne geçmek için işlem öncesinde parametre olarak verilen yolun gerçekten bir klasör olup olmadığını true/false biçiminde bildiren is_dir() fonksiyonuyla denetim yapılır.",
+      "bulletPoints": [
+        "mkdir(\"Resimler/uye01\") mevcut 'Resimler' dizini içinde 'uye01' klasörünü oluşturur; '../uye01' ise bir üst dizine yazar.",
+        "rmdir() komutu belirtilen dizini kaldırır; silinecek dizinin varlığını önceden is_dir() ile kontrol etmek güvenli kodlama sağlar.",
+        "is_dir($yol) fonksiyonu verilen yol gerçek bir klasör ise true, değilse false döndürür.",
+        "Döngüler (for) ve diziler birlikte kullanılarak tek seferde yıl/ay yapısında onlarca alt klasör üretilebilir."
+      ],
+      "examTip": "Yazılılarda mkdir, rmdir ve is_dir fonksiyonlarının görevleri ile var olan/olmayan klasörde neden uyarı verdikleri sıkça sorulur.",
+      "commonMistake": "is_dir() kontrolü yapmadan doğrudan mkdir() çalıştırmak; aynı klasör ikinci kez oluşturulmaya çalışıldığında sayfa uyarı üretir.",
+      "codeExample": "<?php\n$hedef = \"Resimler/2025\";\nif (!is_dir($hedef)) {\n    mkdir($hedef);\n    echo \"Klasör oluşturuldu.<br>\";\n}\n\n// Boş klasörü güvenli şekilde silme\nif (is_dir($hedef)) {\n    rmdir($hedef);\n    echo \"Klasör silindi.\";\n}\n?>"
+    },
+    {
+      "heading": "Klasör İçeriğini Açma ve Listeleme (opendir, readdir)",
+      "coreIdea": "Sunucudaki bir klasörün içinde hangi dosya ve alt klasörlerin bulunduğunu görüntülemek için önce dizinin açılması, ardından içindeki öğelerin tek tek okunması gerekir. PHP'de opendir($konum) fonksiyonu hedef dizini açar ve o dizini temsil eden bir kaynak işaretçisi döndürür. Ardından bu işaretçi readdir($klasor) fonksiyonuna verilerek bir while döngüsü içinde klasördeki tüm kayıtlar sırayla okunur. Listeleme sırasında alt klasörleri veya '.' ve '..' dizin girişlerini ayıklayıp yalnızca dosyaları göstermek için !is_dir($oge) koşulundan yararlanılır.",
+      "bulletPoints": [
+        "opendir($konum) parametresine açılmak istenen klasörün göreceli veya tam yolu yazılır.",
+        "readdir($klasor) her çağrıldığında dizindeki bir sonraki öğenin adını döndürür; öğe kalmadığında false olur.",
+        "if (!is_dir($dosya)) kontrolü klasörleri dışarıda bırakarak yalnızca dosyaların ekrana yazdırılmasını sağlar.",
+        "Listeleme işlemi bittiğinde dizin kaynağını closedir($klasor) ile kapatmak iyi bir alışkanlıktır."
+      ],
+      "examTip": "Klasör içindeki dosyaları listelemek için hangi iki fonksiyonun birlikte kullanıldığı (opendir ve readdir) sınavlarda banko sorudur.",
+      "commonMistake": "readdir() fonksiyonuna klasör adını string olarak doğrudan vermeye çalışmak; oysa parametre olarak opendir() tarafından döndürülen dizin kaynağı verilmelidir.",
+      "codeExample": "<?php\n$klasor = opendir(\"Dosyalarim\");\nif ($klasor) {\n    while (($oge = readdir($klasor)) !== false) {\n        if (!is_dir(\"Dosyalarim/\" . $oge)) {\n            echo $oge . \"<br>\";\n        }\n    }\n    closedir($klasor);\n}\n?>"
+    },
+    {
+      "heading": "Dosya İçe Aktarma (include, include_once, require, require_once)",
+      "coreIdea": "Büyük PHP projelerinde veri tabanı bağlantı ayarları, menü şablonları veya ortak fonksiyonlar her sayfada tekrar tekrar yazılmak yerine ayrı dosyalarda tutulur ve ihtiyaç duyulan sayfalara içe aktarılır. PHP bu amaçla dört benzer fonksiyon sunar: include(), include_once(), require() ve require_once(). Aralarındaki ilk ayrım hata davranışındadır: dosya yolu bulunamazsa include ve include_once yalnızca uyarı (warning) verir ve sayfanın kalan kodları çalışmaya devam eder; require ve require_once ise ölümcül (fatal) hata vererek sayfanın çalışmasını hemen durdurur. İkinci ayrım ise tekrar sayısındadır: '_once' ekli fonksiyonlar aynı dosyanın sayfaya yalnızca bir kez dahil edilmesini garanti eder.",
+      "bulletPoints": [
+        "include('icerik.php'): Aynı sayfada birden çok kez çağrılabilir; dosya yoksa uyarı verir, akış sürer.",
+        "include_once('ayar.php'): Dosyayı yalnızca bir kez aktarır; dosya yoksa uyarı verir.",
+        "require('sablon.php'): Birden çok kez çağrılabilir; dosya yoksa fatal error ile sayfayı durdurur.",
+        "require_once('db.php'): Kritik dosyayı bir kez aktarır ve tekrar tanımlama hatalarını önler; yoksa fatal error verir."
+      ],
+      "examTip": "require() ile require_once() arasındaki fark ve include ile require arasındaki hata düzeyi farkı (warning vs fatal) mutlaka yazılıda çıkar.",
+      "commonMistake": "İçinde fonksiyon tanımları bulunan bir yardımcı dosyayı require() ile birden fazla kez çağırıp 'Cannot redeclare function' ölümcül hatası almak.",
+      "textDiagram": "DOSYA İÇE AKTARMA FONKSİYONLARI KARŞILAŞTIRMASI\n+----------------+-------------------------+-----------------------------+\n| Fonksiyon      | Dosya Yoksa Hata Türü   | Aynı Sayfada Çağrı Sayısı   |\n+----------------+-------------------------+-----------------------------+\n| include()      | Warning (Devam eder)    | Birden fazla kez            |\n| include_once() | Warning (Devam eder)    | Yalnızca 1 kez              |\n| require()      | Fatal Error (Durur)     | Birden fazla kez            |\n| require_once() | Fatal Error (Durur)     | Yalnızca 1 kez              |\n+----------------+-------------------------+-----------------------------+"
+    },
+    {
+      "heading": "Dosya Oluşturma ve Varlık Kontrolü (touch, file_exists)",
+      "coreIdea": "PHP sadece .php dosyalarıyla değil; .txt, .xml, .css, .html ve .sql gibi pek çok farklı uzantıdaki dosyayla çalışabilir. Sunucu üzerinde yeni bir boş dosya oluşturmak için touch(\"klasor/dosya_adi.uzanti\") fonksiyonu kullanılır. Bir dizi veya döngü yardımıyla kısa sürede çok sayıda dosya üretmek mümkündür. İşlem yapmadan önce hedefte böyle bir dosyanın gerçekten bulunup bulunmadığını öğrenmek içinse file_exists($dosya_yolu) fonksiyonu çağrılır; bu fonksiyon dosya mevcutsa true, yoksa false döndürerek okuma veya silme öncesinde güvenli denetim imkanı verir.",
+      "bulletPoints": [
+        "touch(\"Dosyalarim/not.txt\") belirtilen dizinde 'not.txt' dosyasını oluşturur.",
+        "file_exists($yol) bir dosyanın ya da dizinin diskte mevcut olup olmadığını kontrol eder.",
+        "Dizi içindeki isimleri for döngüsüyle gezerek her eleman için otomatik dosya oluşturmak mümkündür.",
+        "Okuma veya silme yapmadan önce file_exists() ile doğrulama yapmak uyarı mesajlarını engeller."
+      ],
+      "examTip": "Boşluk doldurma ve eşleştirme sorularında 'touch()' için yeni dosya oluşturma, 'file_exists()' için dosya varlık kontrolü ifadelerini unutma.",
+      "commonMistake": "touch() ile oluşturulmak istenen dosyanın içindeki üst klasör (ör. 'Dosyalarim') henüz mevcut değilken doğrudan alt dosyayı oluşturmaya çalışmak.",
+      "codeExample": "<?php\n$adlar = [\"rapor1\", \"rapor2\", \"rapor3\"];\nfor ($i = 0; $i < count($adlar); $i++) {\n    $yol = \"Dosyalarim/\" . $adlar[$i] . \".txt\";\n    if (!file_exists($yol)) {\n        touch($yol);\n    }\n}\n?>"
+    },
+    {
+      "heading": "Dosya Açma Modları ve Kapatma (fopen, fclose)",
+      "coreIdea": "Bir dosyanın içeriğini okumak ya da içine veri yazmak için öncelikle fopen($dosya_yolu, $mod) fonksiyonu ile dosyanın açılması gerekir. İlk parametre dosya yolunu, ikinci parametre ise dosyanın hangi amaçla açılacağını belirleyen modu alır. Altı temel dosya açma modu vardır: 'r' (sadece okuma), 'w' (sadece yazma; önceki içeriği siler), 'a' (sadece ekleme; eski verinin devamına yazar) ve bunların hem okuma hem yazma yetkisi veren '+' uzantılı karşılıkları olan 'r+', 'w+', 'a+'. Açılan dosya üzerinde işlemler tamamlandığında belleği ve dosya kilidini serbest bırakmak için mutlaka fclose($dosya) çağrılmalıdır.",
+      "bulletPoints": [
+        "r: Yalnızca okuma modudur; dosya başından okumaya başlar.",
+        "w ve w+: Yazma öncesinde dosyadaki mevcut tüm içeriği sıfırlar.",
+        "a ve a+: Eski verileri silmez, yeni eklenen bilgileri dosyanın sonuna ekler.",
+        "r+: Dosyayı hem okuma hem yazma amacıyla açar; '+ ' ekli tüm modlar çift yönlü işlem sağlar.",
+        "fclose($dosya) ile açılan her dosya kaynağı işlem bitiminde kapatılmalıdır."
+      ],
+      "examTip": "Tablodaki 6 dosya açma modunun (r, w, a, r+, w+, a+) arasındaki farklar, özellikle 'w' ile 'a' arasındaki silme/ekleme farkı sınavda çok sık sorulur.",
+      "commonMistake": "Eski kayıtların korunması gereken bir günlük dosyasına 'a' yerine 'w' moduyla yazıp önceki tüm verileri yanlışlıkla silmek.",
+      "textDiagram": "PHP DOSYA AÇMA MODLARI (fopen)\n+------+--------------------+---------------------------------------------+\n| Mod  | Yetki              | Mevcut İçerik Davranışı                     |\n+------+--------------------+---------------------------------------------+\n| r    | Yalnızca Okuma     | İçeriğe dokunmaz                            |\n| w    | Yalnızca Yazma     | Yazmadan önce tüm içeriği siler             |\n| a    | Yalnızca Ekleme    | Eski veriyi korur, sonuna ekler             |\n| r+   | Okuma ve Yazma     | Mevcut dosya üzerinde okuma/yazma yapar     |\n| w+   | Okuma ve Yazma     | İşlem öncesi tüm içeriği siler              |\n| a+   | Okuma ve Ekleme    | Eski veriyi korur, yeni bilgiyi ekler       |\n+------+--------------------+---------------------------------------------+"
+    },
+    {
+      "heading": "Dosya İçeriğini Okuma (fread, filesize, fgets, feof)",
+      "coreIdea": "Açılmış bir dosyadan veri okumak için ihtiyaca göre iki farklı yöntem kullanılır. Dosyanın tamamını tek seferde okumak istiyorsak fread($dosya, $bayt_sayisi) fonksiyonundan yararlanırız; kaç bayt okunacağını elle tahmin etmek yerine filesize($dosya_yolu) fonksiyonu ile dosyanın gerçek bayt boyutu hesaplanıp ikinci parametreye verilir. Eğer dosya çok satırlı bir liste ise ve verileri satır satır işlemek gerekiyorsa fgets($dosya) fonksiyonu tercih edilir. fgets() her çağrıldığında bir sonraki satırı okur; dosyanın sonuna ulaşılıp ulaşılmadığını denetleyen feof($dosya) fonksiyonu ile birlikte while (!feof($dosya)) döngüsünde kullanılır.",
+      "bulletPoints": [
+        "fread($dosya, filesize($yol)) tüm dosya içeriğini tek bir metin olarak döndürür.",
+        "filesize($yol) parametredeki dosyanın boyutunu bayt cinsinden hesaplar.",
+        "fgets($dosya) dosyayı satır satır okur; her adımda imleç bir alt satıra ilerler.",
+        "feof($dosya) dosyanın sonuna (End of File) gelinmişse true, henüz okunacak veri varsa false döndürür."
+      ],
+      "examTip": "fread() + filesize() ikilisi ile while(!feof($dosya)) + fgets() ikilisinin kullanım amaçlarını birbirinden net şekilde ayırabilmelisin.",
+      "commonMistake": "filesize($yol) fonksiyonuna dosya yolu stringi yerine fopen() ile açılmış $dosya kaynağını verip hata almak.",
+      "codeExample": "<?php\n// 1. Yöntem: Tüm dosyayı tek seferde okuma\n$yol = \"Dosyalarim/mesaj.txt\";\n$f1 = fopen($yol, \"r\");\n$tumIcerik = fread($f1, filesize($yol));\necho $tumIcerik . \"<hr>\";\nfclose($f1);\n\n// 2. Yöntem: Satır satır okuma\n$f2 = fopen(\"Dosyalarim/liste.txt\", \"r\");\nwhile (!feof($f2)) {\n    $satir = fgets($f2);\n    echo \"<li>\" . $satir . \"</li>\";\n}\nfclose($f2);\n?>"
+    },
+    {
+      "heading": "Dosyaya Veri Yazma ve Dosya Silme (fwrite, unlink)",
+      "coreIdea": "Web formlarından alınan verileri veya sistem günlüklerini metin tabanlı dosyalara kaydetmek için fwrite($dosya, $metin) fonksiyonu kullanılır. Dosya öncelikle 'w', 'a', 'w+' veya 'a+' gibi yazmaya uygun bir modda fopen() ile açılır, ardından fwrite() ile içerik dosyaya yazdırılır ve fclose() ile kapatılır. Artık ihtiyaç duyulmayan veya taşınan bir dosyayı sunucudan kalıcı olarak kaldırmak içinse unlink(\"dosya_yolu\") fonksiyonu çağrılır. Silme işleminden önce file_exists() ile dosyanın varlığını denetlemek, olmayan bir dosyayı silmeye çalışırken oluşabilecek uyarıları engeller.",
+      "bulletPoints": [
+        "fwrite($dosya, $icerik) açılmış dosyaya ikinci parametredeki metni yazar.",
+        "HTML formundan GET veya POST ile gelen veriler isset() ile kontrol edildikten sonra dosyaya kaydedilmelidir.",
+        "unlink($yol) belirtilen dosyayı kalıcı olarak siler; klasör silen rmdir() ile karıştırılmamalıdır.",
+        "Öğrenci veya kayıt taşıma senaryolarında eski dosya unlink() ile silinip yeni konumda touch() ile oluşturulabilir."
+      ],
+      "examTip": "Fonksiyon eşleştirme sorularında dosya silme için 'unlink()', klasör silme için 'rmdir()' kullanıldığını karıştırmadan yaz.",
+      "commonMistake": "'r' (salt okuma) moduyla açılmış bir dosya kaynağına fwrite() ile veri yazmaya çalışıp yazma işleminin başarısız olması.",
+      "codeExample": "<?php\nif (isset($_POST[\"notlar\"])) {\n    $dosya = fopen(\"Dosyalarim/not.txt\", \"a\");\n    fwrite($dosya, $_POST[\"notlar\"] . \"\\n\");\n    fclose($dosya);\n}\n\n$eskiDosya = \"aktif/12A_03.txt\";\nif (file_exists($eskiDosya)) {\n    unlink($eskiDosya);\n    touch(\"mezun/2025_03.txt\");\n}\n?>"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "PHP'de içe aktarılmak istenen dosya bulunamadığında ölümcül (fatal) hata vererek sayfanın çalışmasını durduran ve aynı dosyanın sayfaya en fazla bir kez eklenmesini sağlayan fonksiyon hangisidir?",
+      "options": [
+        "include()",
+        "include_once()",
+        "require()",
+        "require_once()"
+      ],
+      "correctIndex": 3,
+      "explanation": "require_once() dosya bulunamazsa fatal error verip akışı durdurur ve '_once' özelliği sayesinde aynı dosyayı sayfaya yalnızca bir kez dahil eder."
+    },
+    {
+      "question": "fopen('kayitlar.txt', 'a') komutuyla açılan bir dosyaya fwrite() ile veri yazıldığında eski içerik hakkında ne söylenebilir?",
+      "options": [
+        "Eski içerik tamamen silinir ve yalnızca yeni veri kalır.",
+        "Eski içerik korunur ve yeni bilgiler dosyanın sonuna eklenir.",
+        "Dosya salt okunur açıldığı için yazma işlemi yapılmaz.",
+        "Dosya okunup ekrana yazdırıldıktan sonra otomatik silinir."
+      ],
+      "correctIndex": 1,
+      "explanation": "'a' (append) modu ekleme modudur; mevcut verileri silmeden yeni bilgileri dosyanın sonuna ekler. Eski içeriği silen mod 'w' modudur."
+    },
+    {
+      "question": "Bir metin dosyasını fgets() ile satır satır okuyan döngüde, dosyanın sonuna gelinip gelinmediğini kontrol etmek için hangi fonksiyon kullanılır?",
+      "options": [
+        "filesize()",
+        "file_exists()",
+        "feof()",
+        "fclose()"
+      ],
+      "correctIndex": 2,
+      "explanation": "feof($dosya) dosya sonu (End of File) belirtecini denetler; while (!feof($dosya)) döngüsüyle tüm satırlar sonuna kadar okunur."
+    },
+    {
+      "question": "Sunucuda bulunan bir klasör içindeki dosyaları listelemek ve yalnızca klasör olmayan öğeleri yazdırmak için sırasıyla hangi fonksiyonlardan yararlanılır?",
+      "options": [
+        "touch(), fread(), unlink()",
+        "opendir(), readdir(), is_dir()",
+        "mkdir(), rmdir(), fwrite()",
+        "fopen(), filesize(), fclose()"
+      ],
+      "correctIndex": 1,
+      "explanation": "opendir() klasörü açar, readdir() içindeki öğeleri tek tek okur, !is_dir() ise öğenin klasör olmadığını doğrulayarak dosyaları süzer."
+    },
+    {
+      "question": "PHP'de belirtilen yoldaki bir dosyayı diskten silmek için kullanılan fonksiyon aşağıdakilerden hangisidir?",
+      "options": [
+        "rmdir()",
+        "touch()",
+        "unlink()",
+        "unset()"
+      ],
+      "correctIndex": 2,
+      "explanation": "unlink() mevcut bir dosyayı siler. rmdir() klasör siler, touch() yeni dosya oluşturur, unset() ise değişken veya oturum anahtarını bellekten kaldırır."
+    }
+  ]
+}

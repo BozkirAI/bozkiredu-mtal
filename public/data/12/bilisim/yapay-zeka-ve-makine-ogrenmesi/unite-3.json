@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-yzmo-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Yapay Zekâ ve Makine Öğrenmesi",
+  "unitNumber": 3,
+  "title": "Yapay Sinir Ağları",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Biyolojik Nörondan Yapay Sinir Hücresine: Yapı ve Matematiksel Model",
+      "coreIdea": "Yapay Sinir Ağları (YSA), insan beynindeki biyolojik sinir hücrelerinin (nöronların) bilgi işleme, öğrenme ve genelleme biçimini matematiksel olarak modelleyen algoritmalardır. Biyolojik nöronlarda dentritler sinyali alır, hücre gövdesi sinyalleri toplar ve eşik aşılırsa akson ile sinaps üzerinden diğer hücreye iletir. Yapay sinir hücresinde ise bunun karşılığı şöyledir: dış dünyadan gelen sayısal girdiler ($x_i$) her bağlantının önemini gösteren ağırlıklarla ($w_i$) çarpılır, sapma değeri (`bias`, $b$) eklenerek toplama fonksiyonunda birleştirilir ve sonuç bir aktivasyon fonksiyonundan geçirilerek çıktı ($y$) üretilir.",
+      "bulletPoints": [
+        "Biyolojik dentrit -> Girdiler ($x$), Sinaps bağlantı gücü -> Ağırlıklar ($w$), Hücre gövdesi -> Toplama + Aktivasyon, Akson -> Çıktı ($y$).",
+        "Ağırlıklar eğitim süreci boyunca hata değerini azaltacak şekilde güncellenir; ağın öğrendiği bilgi bu ağırlıklarda saklanır.",
+        "Bias (sapma/eşik) değeri, tüm girdiler sıfır olsa bile nöronun çıktı üretebilmesini veya aktivasyon eğrisini kaydırmasını sağlar.",
+        "YSA'nın başlıca avantajı karmaşık ve doğrusal olmayan örüntüleri öğrenebilmesi, dezavantajı ise büyük veri/donanım istemesi ve karar mekanizmasının kara kutu gibi zor yorumlanmasıdır."
+      ],
+      "examTip": "Yazılılarda biyolojik sinir sistemi elemanlarının yapay sinir ağındaki karşılıklarını eşleştiren tablo sorusu sık gelir: Dentrit=Girdi, Sinaps=Ağırlık, Akson=Çıktı eşleşmesini kesinlikle karıştırma.",
+      "commonMistake": "Ağırlıkların başlangıçta sabitlenip hiç değişmediğini sanmak; oysa öğrenme tam olarak eğitim adımlarında ağırlıkların güncellenmesiyle gerçekleşir.",
+      "textDiagram": "YAPAY SİNİR HÜCRESİ (PERCEPTRON) MATEMATİKSEL MODELİ\n  Girdiler (x)      Ağırlıklar (w)\n    x1 -----(w1)-----\\\n    x2 -----(w2)------> [ Toplama: Σ(xi*wi) + b ] ---> [ Aktivasyon f(net) ] ---> Çıktı (y)\n    x3 -----(w3)-----/\n                      ^\n                   Bias (b)"
+    },
+    {
+      "heading": "Aktivasyon Fonksiyonları: Doğrusallığı Kırmak ve Çıktı Üretmek",
+      "coreIdea": "Bir sinir hücresi yalnızca girdileri ağırlıklarla çarpıp toplasaydı, kaç katman eklenirse eklensin bütün ağ tek bir doğrusal denklem gibi davranırdı ve görüntü veya ses gibi karmaşık ilişkileri öğrenemezdi. Aktivasyon fonksiyonları ağa doğrusal olmayan (non-linear) öğrenme gücü kazandırır ve nöronun çıktısını belirli bir aralığa sınırlar. Gizli katmanlarda hızlı hesaplaması ve gradyan sönümlemesini azaltması nedeniyle en yaygın `ReLU` ($\\max(0, x)$) tercih edilirken, çıktı katmanında ikili sınıflandırmada `Sigmoid` (0..1 arası olasılık), çok sınıflı sınıflandırmada ise tüm sınıfların olasılık toplamını 1 yapan `Softmax` seçilir.",
+      "bulletPoints": [
+        "`Basamak (Step)` fonksiyonu yalnızca 0 veya 1 üretir, türevi sıfır olduğu için çok katmanlı ağların geri yayılım eğitiminde kullanılmaz.",
+        "`Sigmoid` çıktıyı (0, 1) aralığına sıkıştırır; `Tanh` ise (-1, 1) aralığında sıfır merkezli çıktı verir.",
+        "`ReLU`, negatif değerleri sıfırlayıp pozitif değerleri olduğu gibi geçirerek derin ağların çok daha hızlı eğitilmesini sağlar.",
+        "Doğru aktivasyon seçimi problemin türüne ve katmanın gizli mi yoksa çıktı katmanı mı olduğuna göre belirlenir."
+      ],
+      "examTip": "Sınavda 'Çok sınıflı bir rakam tanıma (0..9) ağının son katmanında hangi aktivasyon fonksiyonu kullanılmalıdır?' sorusu sorulursa cevabın `Softmax` olduğunu ve olasılık dağılımı ürettiğini yaz.",
+      "commonMistake": "Çok sınıflı bir sınıflandırma modelinin çıktı katmanında `Softmax` yerine `ReLU` kullanıp sınıf olasılıkları yerine sınırsız sayılar elde etmek.",
+      "codeExample": "import numpy as np\n\ndef relu(x):\n    return np.maximum(0, x)\n\ndef sigmoid(x):\n    return 1 / (1 + np.exp(-x))\n\ndef softmax(z):\n    exp_z = np.exp(z - np.max(z))\n    return exp_z / np.sum(exp_z)"
+    },
+    {
+      "heading": "Ağ Mimarileri: Tek/Çok Katmanlı, İleri ve Geri Beslemeli Ağlar",
+      "coreIdea": "Yapay sinir ağları katman sayısı ve bilgi akış yönüne göre farklı mimarilere ayrılır. Tek Katmanlı Algılayıcı (Single-Layer Perceptron) yalnızca girdi ve çıktı katmanından oluşur; AND/OR gibi doğrusal ayrılabilen problemleri çözebilir ama XOR gibi doğrusal olmayan problemlerde başarısız olur. Araya bir veya daha fazla gizli katman eklenmesiyle oluşan Çok Katmanlı Algılayıcı (MLP) karmaşık sınırları öğrenebilir. Bilgi yalnızca girdiden çıktıya doğru tek yönde akıyorsa İleri Beslemeli (Feedforward), bir katmanın çıktısı tekrar önceki katmana veya kendisine girdi oluyorsa (zaman serisi ve metin işleme gibi ardışık verilerde) Geri Beslemeli (Recurrent / RNN) ağ yapısı oluşur.",
+      "bulletPoints": [
+        "Girdi katmanı veriyi ağa alır, gizli katmanlar soyut özellikleri öğrenir, çıktı katmanı nihai tahmini üretir.",
+        "Çok katmanlı ağlar eğitim sırasında hatayı çıktıdan geriye doğru dağıtarak ağırlıkları güncelleyen geri yayılım (backpropagation) algoritmasını kullanır.",
+        "İleri beslemeli ağlarda önceki girdilerin hafızası tutulmazken, geri beslemeli ağlar ardışık adımlar arasında bellek taşır.",
+        "Katman ve nöron sayısının artması ifade gücünü yükseltir ancak aşırı öğrenme riskini ve GPU hesaplama ihtiyacını da artırır."
+      ],
+      "examTip": "Yazılılarda 'Tek katmanlı algılayıcı neden XOR problemini çözemez?' sorusu gelebilir: XOR doğrusal olarak ayrılamayan bir problem olduğu için en az bir gizli katmanlı (MLP) yapı gerektirir.",
+      "commonMistake": "İleri beslemeli ağlardaki geri yayılım (backpropagation) eğitim adımını, mimari türü olan geri beslemeli (recurrent) ağlarla karıştırmak.",
+      "textDiagram": "ÇOK KATMANLI İLERİ BESLEMELİ SİNİR AĞI (MLP)\n  Girdi Katmanı       Gizli Katmanlar        Çıktı Katmanı\n     (x1) ---------> (h1) ------> (h4) ---------> (y1)\n        \\   \\      /    \\        /    \\        /\n     (x2) ---------> (h2) ------> (h5) ---------> (y2)\n        /   /      \\    /        \\    /        \\\n     (x3) ---------> (h3) ------> (h6) ---------> (y3)\n  [Veri akışı soldan sağa tek yönlü; eğitim hatası sağdan sola güncellenir]"
+    },
+    {
+      "heading": "Derin Öğrenme, Donanım İhtiyacı ve Programlama Ekosistemi",
+      "coreIdea": "Derin Öğrenme (Deep Learning), çok sayıda gizli katmana sahip yapay sinir ağlarını ifade eder. Geleneksel makine öğrenmesi algoritmalarında uzmanların görüntülerden kenar, doku veya köşe gibi özellikleri elle çıkarması gerekirken, derin öğrenme modelleri ham veriden bu özellikleri katmanlar boyunca otomatik olarak kendisi öğrenir ve büyük veri setlerinde çok daha yüksek başarı sağlar. Milyonlarca matris çarpımı içerdiğinden derin ağların eğitimi CPU yerine paralel işlem gücü yüksek `GPU` (Grafik İşlemci) veya `TPU` (Tensör İşlemci) donanımlarında yürütülür. Geliştirme tarafında ise zengin kütüphaneleri (`TensorFlow`, `Keras`, `PyTorch`, `OpenCV`) sayesinde `Python` açık ara en yaygın dildir; ayrıca `C++`, `Java`, `Lisp` ve `Prolog` gibi diller de özel senaryolarda yer alır.",
+      "bulletPoints": [
+        "Küçük ve tablo yapısındaki veri setlerinde klasik makine öğrenmesi yeterli olabilir; görüntü, video ve seste derin öğrenme öne çıkar.",
+        "Google Colab, kullanıcıya bulut üzerinden ücretsiz GPU/TPU tahsis ederek güçlü bilgisayar olmadan derin ağ eğitmeye olanak tanır.",
+        "Bir eğitim döngüsünde tüm eğitim verisinin ağdan bir kez geçirilmesine `epoch` (devir) adı verilir.",
+        "Python, okunabilir sözdizimi ve hazır derin öğrenme çatıları nedeniyle MTAL laboratuvarlarında ve sektörde standart dildir."
+      ],
+      "examTip": "Sınavda 'Derin öğrenmenin klasik makine öğrenmesinden en önemli iki farkı nedir?' sorusuna (1) öznitelik çıkarımını otomatik yapması ve (2) büyük veride performansının artması ile yüksek GPU donanımı gerektirmesi cevabını ver.",
+      "commonMistake": "Küçük boyutlu (örneğin 100 satırlık) basit bir tablo verisi için gereksiz yere onlarca katmanlı derin ağ kurup aşırı öğrenmeye ve uzun eğitim süresine yol açmak.",
+      "textDiagram": "KLASİK ML vs DERİN ÖĞRENME İŞ AKIŞI\nKlasik ML     : [Ham Veri] -> [Elle Öznitelik Çıkarımı] -> [Algoritma] -> [Çıktı]\nDerin Öğrenme : [Ham Veri] -> [Otomatik Öznitelik + Çok Katmanlı Ağ]   -> [Çıktı]"
+    },
+    {
+      "heading": "Evrişimsel Sinir Ağları (CNN) ve OpenCV ile Bilgisayarlı Görü",
+      "coreIdea": "Görüntü sınıflandırma ve nesne tanıma görevlerinde pikselleri düz bir vektöre çevirmek uzamsal komşuluk bilgisini bozar; bu nedenle görsel veriler için özel olarak `Evrişimsel Sinir Ağları (CNN)` geliştirilmiştir. CNN mimarisinde `Conv2D` (evrişim) katmanları filtrelerle kenar, şekil ve desenleri çıkarır; `MaxPooling2D` katmanı harita boyutunu küçülterek önemli özellikleri özetler; ardından `Flatten` katmanı çok boyutlu matrisi tek boyutlu vektöre çevirip tam bağlantılı (`Dense`) sınıflandırma katmanına bağlar. Gerçek zamanlı nesne tespitinde ise `OpenCV` görüntü işleme kütüphanesi ile önceden eğitilmiş `YOLO` gibi modeller birleştirilerek kamera akışındaki nesneler sınırlayıcı kutu ve güven skoruyla işaretlenir.",
+      "bulletPoints": [
+        "MNIST el yazısı rakam veri seti 28x28 piksellik 60.000 eğitim ve 10.000 test görüntüsünden oluşur; CNN girişinde tek renk kanalı `(28, 28, 1)` biçimine getirilir.",
+        "Piksel değerlerini `0-255` aralığından `0-1` aralığına normalize etmek (`x / 255.0`) eğitimi kararlı ve hızlı hale getirir.",
+        "`model.compile()` aşamasında optimizer (`adam`), kayıp fonksiyonu (`categorical_crossentropy` veya `sparse_categorical_crossentropy`) ve metrik (`accuracy`) tanımlanır.",
+        "OpenCV ile `cv2.rectangle()` nesne çevresine kutu çizer, `cv2.putText()` ise sınıf adını ve güven oranını görüntünün üzerine yazar."
+      ],
+      "examTip": "Yazılılarda CNN katman sırası sorulabilir: Görüntü -> `Conv2D` -> `MaxPooling2D` -> `Flatten` -> `Dense (Softmax)` sırasını ve her katmanın görevini tek cümleyle açıkla.",
+      "commonMistake": "CNN'de `Conv2D` sonrası `Flatten` eklemeden doğrudan tek boyutlu `Dense` katmanına bağlamaya çalışmak veya 28x28 piksel görüntüyü kanal boyutu olmadan verip boyut hatası almak.",
+      "codeExample": "import tensorflow as tf\nfrom tensorflow.keras import layers, models\n\nmodel = models.Sequential([\n    layers.Conv2D(32, (3, 3), activation=\"relu\", input_shape=(28, 28, 1)),\n    layers.MaxPooling2D((2, 2)),\n    layers.Flatten(),\n    layers.Dense(64, activation=\"relu\"),\n    layers.Dense(10, activation=\"softmax\")\n])\n\nmodel.compile(optimizer=\"adam\",\n              loss=\"sparse_categorical_crossentropy\",\n              metrics=[\"accuracy\"])"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Biyolojik bir sinir hücresindeki 'dentrit', 'sinaps' ve 'akson' yapılarının yapay sinir hücresindeki doğru karşılıkları sırasıyla hangi seçenekte verilmiştir?",
+      "options": [
+        "Çıktılar - Toplama fonksiyonu - Girdiler",
+        "Girdiler - Ağırlıklar - Çıktı",
+        "Aktivasyon - Bias - Gizli katman",
+        "Epoch - Öğrenme oranı - Hata matrisi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Biyolojik nöronda sinyali alan dentritler yapay nörondaki girdilere ($x$), bağlantı gücünü belirleyen sinapslar ağırlıklara ($w$), sinyali ileten akson ise çıktıya ($y$) karşılık gelir."
+    },
+    {
+      "question": "0 ile 9 arasındaki el yazısı rakamları (10 sınıf) sınıflandıran bir derin öğrenme modelinin son çıkış katmanında sınıf olasılıklarını üretmek için hangi aktivasyon fonksiyonu seçilmelidir?",
+      "options": [
+        "`Softmax`",
+        "`Step (Basamak)`",
+        "`Linear`",
+        "`Flatten`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`Softmax` fonksiyonu çok sınıflı problemlerde çıktı katmanı değerlerini toplamı 1 olan olasılık dağılımına dönüştürür."
+    },
+    {
+      "question": "Evrişimsel Sinir Ağı (CNN) mimarisinde `Conv2D` ve `MaxPooling2D` katmanlarından çıkan çok boyutlu özellik haritalarını `Dense` katmanına verebilmek için tek boyutlu vektöre çeviren katman hangisidir?",
+      "options": [
+        "`Flatten`",
+        "`Dropout`",
+        "`Relu`",
+        "`Reshape2D`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`Flatten` katmanı iki veya üç boyutlu tensör çıktısını tek boyutlu bir diziye düzleştirerek tam bağlantılı `Dense` katmanların girişine uygun hale getirir."
+    },
+    {
+      "question": "Yapay sinir ağlarının karmaşık ve doğrusal olmayan ilişkileri öğrenebilmesi için gizli katmanlarda mutlaka kullanılması gereken bileşen aşağıdakilerden hangisidir?",
+      "options": [
+        "Doğrusal olmayan aktivasyon fonksiyonları (örneğin `ReLU`, `Tanh`)",
+        "Yalnızca çıktı katmanında `print()` komutu",
+        "Ağırlıkların tamamını sıfıra eşitlemek",
+        "Tek katmanlı algılayıcı kullanmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aktivasyon fonksiyonları doğrusal olmayan dönüşüm sağlayarak çok katmanlı ağların karmaşık karar sınırlarını öğrenebilmesini mümkün kılar."
+    },
+    {
+      "question": "Derin öğrenme yöntemini klasik makine öğrenmesi yaklaşımlarından ayıran en temel özellik aşağıdakilerden hangisidir?",
+      "options": [
+        "Hiçbir zaman eğitim verisine ihtiyaç duymaması",
+        "Görüntü veya ses gibi ham verilerden öznitelik çıkarımını çoklu katmanlarla otomatik olarak öğrenmesi",
+        "Yalnızca 10 satırlık verilerde çalışabilmesi",
+        "Matris çarpımı yerine sadece `if-else` blokları kullanması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Klasik makine öğrenmesinde öznitelikler genellikle uzman tarafından hazırlanırken, derin öğrenmede evrişimli ve çok katmanlı ağlar öznitelikleri veriden otomatik öğrenir."
+    }
+  ]
+}

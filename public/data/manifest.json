@@ -1,0 +1,1534 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "Türkiye MTAL Bilişim Teknolojileri (Okul Yazılıları ve Mesleki Pratik)",
+  "grades": [
+    {
+      "grade": 9,
+      "label": "9. Sınıf",
+      "fields": [
+        {
+          "slug": "bilisim",
+          "name": "Bilişim Teknolojileri",
+          "subjects": [
+            {
+              "slug": "bilisim-teknolojileri-temelleri",
+              "name": "Bilişim Teknolojilerinin Temelleri",
+              "units": [
+                {
+                  "id": "9-bilisim-btt-u1",
+                  "unitNumber": 1,
+                  "title": "Bilgisayar Donanımı ve İç Bileşenler",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-1.json"
+                },
+                {
+                  "id": "9-bilisim-btt-u2",
+                  "unitNumber": 2,
+                  "title": "Çevre Birimleri, Bağlantı Portları ve Kurulum",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-2.json"
+                },
+                {
+                  "id": "9-bilisim-btt-u3",
+                  "unitNumber": 3,
+                  "title": "İşletim Sistemleri, Dosya Yönetimi ve Sanallaştırma",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-3.json"
+                },
+                {
+                  "id": "9-bilisim-btt-u4",
+                  "unitNumber": 4,
+                  "title": "Ağ Temelleri, İnternet Güvenliği ve Bakım",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-4.json"
+                },
+                {
+                  "id": "9-bilisim-btt-u5",
+                  "unitNumber": 5,
+                  "title": "Ağ Temelleri",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-5.json"
+                },
+                {
+                  "id": "9-bilisim-btt-u6",
+                  "unitNumber": 6,
+                  "title": "Açık Kaynak Kodlu Ofis Programları",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-6.json"
+                }
+              ]
+            },
+            {
+              "slug": "programlama-temelleri",
+              "name": "Programlama Temelleri",
+              "units": [
+                {
+                  "id": "9-bilisim-pt-u1",
+                  "unitNumber": 1,
+                  "title": "Algoritma, Akış Diyagramları ve Problem Çözme",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/9/bilisim/programlama-temelleri/unite-1.json"
+                },
+                {
+                  "id": "9-bilisim-pt-u2",
+                  "unitNumber": 2,
+                  "title": "Değişkenler, Veri Tipleri ve Operatörler",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/9/bilisim/programlama-temelleri/unite-2.json"
+                },
+                {
+                  "id": "9-bilisim-pt-u3",
+                  "unitNumber": 3,
+                  "title": "Kontrol Yapıları ve Döngüler",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/9/bilisim/programlama-temelleri/unite-3.json"
+                },
+                {
+                  "id": "9-bilisim-pt-u4",
+                  "unitNumber": 4,
+                  "title": "Listeler, Fonksiyonlar ve Hata Ayıklama",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/9/bilisim/programlama-temelleri/unite-4.json"
+                },
+                {
+                  "id": "9-bilisim-pt-u5",
+                  "unitNumber": 5,
+                  "title": "Veri Yönetimi ve Kalıcı Program Yapıları",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/9/bilisim/programlama-temelleri/unite-5.json"
+                },
+                {
+                  "id": "9-bilisim-pt-u6",
+                  "unitNumber": 6,
+                  "title": "Dayanıklılık, Etik ve Sunum",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/9/bilisim/programlama-temelleri/unite-6.json"
+                }
+              ]
+            },
+            {
+              "slug": "bilgisayarli-tasarim-uygulamalari",
+              "name": "Bilgisayarlı Tasarım Uygulamaları",
+              "units": [
+                {
+                  "id": "9-bilisim-btu-u1",
+                  "unitNumber": 1,
+                  "title": "Temel Teknik Resim Uygulamaları",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/9/bilisim/bilgisayarli-tasarim-uygulamalari/unite-1.json"
+                },
+                {
+                  "id": "9-bilisim-btu-u2",
+                  "unitNumber": 2,
+                  "title": "Üç Boyutlu Çizim Uygulamaları",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/9/bilisim/bilgisayarli-tasarim-uygulamalari/unite-2.json"
+                },
+                {
+                  "id": "9-bilisim-btu-u3",
+                  "unitNumber": 3,
+                  "title": "Temel Elektronik Uygulamaları",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/9/bilisim/bilgisayarli-tasarim-uygulamalari/unite-3.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "ortak",
+          "name": "Ortak Mesleki Dersler",
+          "subjects": [
+            {
+              "slug": "mesleki-gelisim-atolyesi",
+              "name": "Mesleki Gelişim Atölyesi",
+              "units": [
+                {
+                  "id": "9-ortak-mga-u1",
+                  "unitNumber": 1,
+                  "title": "İletişimin Gücü",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-1.json"
+                },
+                {
+                  "id": "9-ortak-mga-u2",
+                  "unitNumber": 2,
+                  "title": "Meslek Etiği ve Ahilik Kültürü",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-2.json"
+                },
+                {
+                  "id": "9-ortak-mga-u3",
+                  "unitNumber": 3,
+                  "title": "İş Sağlığı ve Güvenliği",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-3.json"
+                },
+                {
+                  "id": "9-ortak-mga-u4",
+                  "unitNumber": 4,
+                  "title": "Çevre Koruma",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-4.json"
+                },
+                {
+                  "id": "9-ortak-mga-u5",
+                  "unitNumber": 5,
+                  "title": "Girişimcilik: Fikirler, İş Kurma ve Yürütme",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-5.json"
+                },
+                {
+                  "id": "9-ortak-mga-u6",
+                  "unitNumber": 6,
+                  "title": "Fikrî ve Sınai Mülkiyet Hakları",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-6.json"
+                },
+                {
+                  "id": "9-ortak-mga-u7",
+                  "unitNumber": 7,
+                  "title": "Teknolojik Gelişmeler ve Endüstriyel Dönüşüm",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-7.json"
+                },
+                {
+                  "id": "9-ortak-mga-u8",
+                  "unitNumber": 8,
+                  "title": "İnovasyonla Öğrenme Alışkanlıklarını Dönüştürme",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-8.json"
+                },
+                {
+                  "id": "9-ortak-mga-u9",
+                  "unitNumber": 9,
+                  "title": "Yeşil Dönüşüm, Dijital Dönüşüm ve İkiz Dönüşüm",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-9.json"
+                },
+                {
+                  "id": "9-ortak-mga-u10",
+                  "unitNumber": 10,
+                  "title": "Finansal Okuryazarlık",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/9/ortak/mesleki-gelisim-atolyesi/unite-10.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "label": "10. Sınıf",
+      "fields": [
+        {
+          "slug": "bilisim",
+          "name": "Bilişim Teknolojileri",
+          "subjects": [
+            {
+              "slug": "nesne-tabanli-programlama",
+              "name": "Nesne Tabanlı Programlama",
+              "units": [
+                {
+                  "id": "10-bilisim-ntp-u1",
+                  "unitNumber": 1,
+                  "title": "Sınıf, Nesne ve Yapıcı Metotlar",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-1.json"
+                },
+                {
+                  "id": "10-bilisim-ntp-u2",
+                  "unitNumber": 2,
+                  "title": "Kapsülleme ve Erişim Belirleyiciler",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-2.json"
+                },
+                {
+                  "id": "10-bilisim-ntp-u3",
+                  "unitNumber": 3,
+                  "title": "Kalıtım, Çok Biçimlilik ve Arayüzler",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-3.json"
+                },
+                {
+                  "id": "10-bilisim-ntp-u4",
+                  "unitNumber": 4,
+                  "title": "Koleksiyonlar, Hata Yakalama ve Olay Güdümlü Programlama",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-4.json"
+                },
+                {
+                  "id": "10-bilisim-ntp-u5",
+                  "unitNumber": 5,
+                  "title": "Form Uygulamaları",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-5.json"
+                },
+                {
+                  "id": "10-bilisim-ntp-u6",
+                  "unitNumber": 6,
+                  "title": "Veri Tabanı İşlemleri",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-6.json"
+                }
+              ]
+            },
+            {
+              "slug": "web-tabanli-uygulama-gelistirme",
+              "name": "Web Tabanlı Uygulama Geliştirme",
+              "units": [
+                {
+                  "id": "10-bilisim-wtug-u1",
+                  "unitNumber": 1,
+                  "title": "HTML5 Semantik Yapı, Tablolar ve Formlar",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/10/bilisim/web-tabanli-uygulama-gelistirme/unite-1.json"
+                },
+                {
+                  "id": "10-bilisim-wtug-u2",
+                  "unitNumber": 2,
+                  "title": "CSS3 Kutu Modeli, Flexbox, Grid ve Duyarlı Tasarım",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/web-tabanli-uygulama-gelistirme/unite-2.json"
+                },
+                {
+                  "id": "10-bilisim-wtug-u3",
+                  "unitNumber": 3,
+                  "title": "JavaScript Temelleri ve DOM Manipülasyonu",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/web-tabanli-uygulama-gelistirme/unite-3.json"
+                },
+                {
+                  "id": "10-bilisim-wtug-u4",
+                  "unitNumber": 4,
+                  "title": "Web İstekleri, JSON ve İstemci Tarafı Veri Yönetimi",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/web-tabanli-uygulama-gelistirme/unite-4.json"
+                }
+              ]
+            },
+            {
+              "slug": "ag-sistemleri-ve-anahtarlama",
+              "name": "Ağ Sistemleri ve Anahtarlama",
+              "units": [
+                {
+                  "id": "10-bilisim-asa-u1",
+                  "unitNumber": 1,
+                  "title": "Ağlara Giriş",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-1.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u2",
+                  "unitNumber": 2,
+                  "title": "Yerel Ağ Sistemleri",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-2.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u3",
+                  "unitNumber": 3,
+                  "title": "Ağ Hizmetleri",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-3.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u4",
+                  "unitNumber": 4,
+                  "title": "Ağ Adresleme",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-4.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u5",
+                  "unitNumber": 5,
+                  "title": "Alt Ağlar",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-5.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u6",
+                  "unitNumber": 6,
+                  "title": "Anahtarlar",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-6.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u7",
+                  "unitNumber": 7,
+                  "title": "Sanal Yerel Alan Ağları (VLAN)",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-7.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u8",
+                  "unitNumber": 8,
+                  "title": "LAN Yedekliliği",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-8.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u9",
+                  "unitNumber": 9,
+                  "title": "Üçüncü Katman Anahtarlar",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-9.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u10",
+                  "unitNumber": 10,
+                  "title": "Anahtar Güvenliği",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-10.json"
+                },
+                {
+                  "id": "10-bilisim-asa-u11",
+                  "unitNumber": 11,
+                  "title": "Geniş Alan Ağ Sistemleri",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/10/bilisim/ag-sistemleri-ve-anahtarlama/unite-11.json"
+                }
+              ]
+            },
+            {
+              "slug": "robotik-ve-kodlama",
+              "name": "Robotik ve Kodlama",
+              "units": [
+                {
+                  "id": "10-bilisim-rvk-u1",
+                  "unitNumber": 1,
+                  "title": "Robotik İçin Mikrodenetleyici Kart",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/10/bilisim/robotik-ve-kodlama/unite-1.json"
+                },
+                {
+                  "id": "10-bilisim-rvk-u2",
+                  "unitNumber": 2,
+                  "title": "Mikrodenetleyici Kart Programlama",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/10/bilisim/robotik-ve-kodlama/unite-2.json"
+                },
+                {
+                  "id": "10-bilisim-rvk-u3",
+                  "unitNumber": 3,
+                  "title": "Robot Tabanlı Proje Geliştirme",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/10/bilisim/robotik-ve-kodlama/unite-3.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "label": "11. Sınıf",
+      "fields": [
+        {
+          "slug": "bilisim",
+          "name": "Bilişim Teknolojileri",
+          "subjects": [
+            {
+              "slug": "veri-tabani",
+              "name": "Veri Tabanı",
+              "units": [
+                {
+                  "id": "11-bilisim-vt-u1",
+                  "unitNumber": 1,
+                  "title": "İlişkisel Veri Tabanı Tasarımı, Anahtarlar ve Normalizasyon",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/11/bilisim/veri-tabani/unite-1.json"
+                },
+                {
+                  "id": "11-bilisim-vt-u2",
+                  "unitNumber": 2,
+                  "title": "SQL DDL ve DML: Tablo Oluşturma ve Veri İşlemleri",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/11/bilisim/veri-tabani/unite-2.json"
+                },
+                {
+                  "id": "11-bilisim-vt-u3",
+                  "unitNumber": 3,
+                  "title": "SQL Sorgulama, Filtreleme ve Gruplama",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/11/bilisim/veri-tabani/unite-3.json"
+                },
+                {
+                  "id": "11-bilisim-vt-u4",
+                  "unitNumber": 4,
+                  "title": "Tablo Birleştirme (JOIN), Alt Sorgular ve Veri Güvenliği",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/veri-tabani/unite-4.json"
+                }
+              ]
+            },
+            {
+              "slug": "mobil-uygulamalar",
+              "name": "Mobil Uygulamalar",
+              "units": [
+                {
+                  "id": "11-bilisim-mu-u1",
+                  "unitNumber": 1,
+                  "title": "Mobil Ekosistem, Proje Yapısı ve Yaşam Döngüsü",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-1.json"
+                },
+                {
+                  "id": "11-bilisim-mu-u2",
+                  "unitNumber": 2,
+                  "title": "Mobil Arayüz Tasarımı, Yerleşim ve Bileşenler",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-2.json"
+                },
+                {
+                  "id": "11-bilisim-mu-u3",
+                  "unitNumber": 3,
+                  "title": "Ekranlar Arası Geçiş, Durum Yönetimi ve Etkileşim",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-3.json"
+                },
+                {
+                  "id": "11-bilisim-mu-u4",
+                  "unitNumber": 4,
+                  "title": "Yerel Depolama, REST/JSON Bağlantısı ve Uygulama Paketleme",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-4.json"
+                },
+                {
+                  "id": "11-bilisim-mu-u5",
+                  "unitNumber": 5,
+                  "title": "Gelişmiş Komutlar",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-5.json"
+                },
+                {
+                  "id": "11-bilisim-mu-u6",
+                  "unitNumber": 6,
+                  "title": "Uygulama Tasarımı",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-6.json"
+                },
+                {
+                  "id": "11-bilisim-mu-u7",
+                  "unitNumber": 7,
+                  "title": "Veri Tabanı İşlemleri",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-7.json"
+                },
+                {
+                  "id": "11-bilisim-mu-u8",
+                  "unitNumber": 8,
+                  "title": "Gelişmiş Uygulama Tasarlama",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-8.json"
+                },
+                {
+                  "id": "11-bilisim-mu-u9",
+                  "unitNumber": 9,
+                  "title": "Uygulama Yayımlama",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/11/bilisim/mobil-uygulamalar/unite-9.json"
+                }
+              ]
+            },
+            {
+              "slug": "ag-sistemleri-ve-yonlendirme",
+              "name": "Ağ Sistemleri ve Yönlendirme",
+              "units": [
+                {
+                  "id": "11-bilisim-asy-u1",
+                  "unitNumber": 1,
+                  "title": "Ağ Simülasyonu",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/11/bilisim/ag-sistemleri-ve-yonlendirme/unite-1.json"
+                },
+                {
+                  "id": "11-bilisim-asy-u2",
+                  "unitNumber": 2,
+                  "title": "Kablosuz Ağlar",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/ag-sistemleri-ve-yonlendirme/unite-2.json"
+                },
+                {
+                  "id": "11-bilisim-asy-u3",
+                  "unitNumber": 3,
+                  "title": "Yönlendiriciler",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/ag-sistemleri-ve-yonlendirme/unite-3.json"
+                },
+                {
+                  "id": "11-bilisim-asy-u4",
+                  "unitNumber": 4,
+                  "title": "Yönlendirme Temelleri ve Statik Yönlendirme",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/ag-sistemleri-ve-yonlendirme/unite-4.json"
+                },
+                {
+                  "id": "11-bilisim-asy-u5",
+                  "unitNumber": 5,
+                  "title": "Dinamik Yönlendirme İşlemleri",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/11/bilisim/ag-sistemleri-ve-yonlendirme/unite-5.json"
+                },
+                {
+                  "id": "11-bilisim-asy-u6",
+                  "unitNumber": 6,
+                  "title": "WAN Konsepti",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/ag-sistemleri-ve-yonlendirme/unite-6.json"
+                },
+                {
+                  "id": "11-bilisim-asy-u7",
+                  "unitNumber": 7,
+                  "title": "Güvenlik Duvarı Teknolojileri",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/11/bilisim/ag-sistemleri-ve-yonlendirme/unite-7.json"
+                }
+              ]
+            },
+            {
+              "slug": "siber-guvenlik-temelleri",
+              "name": "Siber Güvenlik Temelleri",
+              "units": [
+                {
+                  "id": "11-bilisim-sgt-u1",
+                  "unitNumber": 1,
+                  "title": "Siber Güvenliğe Giriş",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-1.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u2",
+                  "unitNumber": 2,
+                  "title": "Bilgi Toplama Teknikleri",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-2.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u3",
+                  "unitNumber": 3,
+                  "title": "Sızma Testi Teknikleri",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-3.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u4",
+                  "unitNumber": 4,
+                  "title": "Sniffing Yöntem ve Uygulamaları",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-4.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u5",
+                  "unitNumber": 5,
+                  "title": "Şifreleme Teknikleri",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-5.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u6",
+                  "unitNumber": 6,
+                  "title": "Parola Atakları",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-6.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u7",
+                  "unitNumber": 7,
+                  "title": "DoS ve DDoS Atakları",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-7.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u8",
+                  "unitNumber": 8,
+                  "title": "SQL Injection ve Man in the Middle (MITM)",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-8.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u9",
+                  "unitNumber": 9,
+                  "title": "Kablosuz Ağ Güvenliği",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-9.json"
+                },
+                {
+                  "id": "11-bilisim-sgt-u10",
+                  "unitNumber": 10,
+                  "title": "Web Güvenliği",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/11/bilisim/siber-guvenlik-temelleri/unite-10.json"
+                }
+              ]
+            },
+            {
+              "slug": "web-tabanli-uygulama-gelistirme",
+              "name": "Web Tabanlı Uygulama Geliştirme",
+              "units": [
+                {
+                  "id": "11-bilisim-wtug-u1",
+                  "unitNumber": 1,
+                  "title": "Temel Kavramlar",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/11/bilisim/web-tabanli-uygulama-gelistirme/unite-1.json"
+                },
+                {
+                  "id": "11-bilisim-wtug-u2",
+                  "unitNumber": 2,
+                  "title": "Web Tasarım İlkeleri",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/11/bilisim/web-tabanli-uygulama-gelistirme/unite-2.json"
+                },
+                {
+                  "id": "11-bilisim-wtug-u3",
+                  "unitNumber": 3,
+                  "title": "HTML5",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/web-tabanli-uygulama-gelistirme/unite-3.json"
+                },
+                {
+                  "id": "11-bilisim-wtug-u4",
+                  "unitNumber": 4,
+                  "title": "Basamaklı Stil Şablonu (CSS)",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/web-tabanli-uygulama-gelistirme/unite-4.json"
+                },
+                {
+                  "id": "11-bilisim-wtug-u5",
+                  "unitNumber": 5,
+                  "title": "Etkileşim (JavaScript)",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/11/bilisim/web-tabanli-uygulama-gelistirme/unite-5.json"
+                },
+                {
+                  "id": "11-bilisim-wtug-u6",
+                  "unitNumber": 6,
+                  "title": "Arka Uç Yazılım Geliştirme",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/11/bilisim/web-tabanli-uygulama-gelistirme/unite-6.json"
+                }
+              ]
+            },
+            {
+              "slug": "grafik-ve-canlandirma",
+              "name": "Grafik ve Canlandırma",
+              "units": [
+                {
+                  "id": "11-bilisim-gc-u1",
+                  "unitNumber": 1,
+                  "title": "Görüntü İşleme",
+                  "estimatedMinutes": 70,
+                  "path": "public/data/11/bilisim/grafik-ve-canlandirma/unite-1.json"
+                },
+                {
+                  "id": "11-bilisim-gc-u2",
+                  "unitNumber": 2,
+                  "title": "Görsel Efekt Yazılımında Temel Düzenlemeler",
+                  "estimatedMinutes": 55,
+                  "path": "public/data/11/bilisim/grafik-ve-canlandirma/unite-2.json"
+                },
+                {
+                  "id": "11-bilisim-gc-u3",
+                  "unitNumber": 3,
+                  "title": "Hareketli Görüntüler",
+                  "estimatedMinutes": 65,
+                  "path": "public/data/11/bilisim/grafik-ve-canlandirma/unite-3.json"
+                },
+                {
+                  "id": "11-bilisim-gc-u4",
+                  "unitNumber": 4,
+                  "title": "Maskeleme Teknikleri",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/11/bilisim/grafik-ve-canlandirma/unite-4.json"
+                },
+                {
+                  "id": "11-bilisim-gc-u5",
+                  "unitNumber": 5,
+                  "title": "Görüntü Efekti Oluşturma",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/11/bilisim/grafik-ve-canlandirma/unite-5.json"
+                }
+              ]
+            },
+            {
+              "slug": "sunucu-isletim-sistemleri",
+              "name": "Sunucu İşletim Sistemleri",
+              "units": [
+                {
+                  "id": "11-bilisim-sis-u1",
+                  "unitNumber": 1,
+                  "title": "Sunucu İşletim Sistemleri Kurulumu",
+                  "estimatedMinutes": 65,
+                  "path": "public/data/11/bilisim/sunucu-isletim-sistemleri/unite-1.json"
+                },
+                {
+                  "id": "11-bilisim-sis-u2",
+                  "unitNumber": 2,
+                  "title": "Sanallaştırma",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/11/bilisim/sunucu-isletim-sistemleri/unite-2.json"
+                },
+                {
+                  "id": "11-bilisim-sis-u3",
+                  "unitNumber": 3,
+                  "title": "Sunucu Ağ Mimarisi",
+                  "estimatedMinutes": 60,
+                  "path": "public/data/11/bilisim/sunucu-isletim-sistemleri/unite-3.json"
+                },
+                {
+                  "id": "11-bilisim-sis-u4",
+                  "unitNumber": 4,
+                  "title": "Sunucu Dizin Hizmeti (Active Directory) Yapısı",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/11/bilisim/sunucu-isletim-sistemleri/unite-4.json"
+                },
+                {
+                  "id": "11-bilisim-sis-u5",
+                  "unitNumber": 5,
+                  "title": "Sunucu Rolleri",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/11/bilisim/sunucu-isletim-sistemleri/unite-5.json"
+                },
+                {
+                  "id": "11-bilisim-sis-u6",
+                  "unitNumber": 6,
+                  "title": "Sunucu Hizmetleri",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/11/bilisim/sunucu-isletim-sistemleri/unite-6.json"
+                },
+                {
+                  "id": "11-bilisim-sis-u7",
+                  "unitNumber": 7,
+                  "title": "Sunucu Performansını İzleme",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/11/bilisim/sunucu-isletim-sistemleri/unite-7.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "label": "12. Sınıf",
+      "fields": [
+        {
+          "slug": "bilisim",
+          "name": "Bilişim Teknolojileri",
+          "subjects": [
+            {
+              "slug": "acik-kaynak-isletim-sistemi",
+              "name": "Açık Kaynak İşletim Sistemi",
+              "units": [
+                {
+                  "id": "12-bilisim-akis-u1",
+                  "unitNumber": 1,
+                  "title": "Açık Kaynak Kodlu İşletim Sisteminin Kurulumu ve Temel Ayarları",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/acik-kaynak-isletim-sistemi/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-akis-u2",
+                  "unitNumber": 2,
+                  "title": "Açık Kaynak İşletim Sistemi Yönetimi",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/acik-kaynak-isletim-sistemi/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-akis-u3",
+                  "unitNumber": 3,
+                  "title": "Açık Kaynak Kodlu İşletim Sistemi Temel Araçları ve Uygulamaları",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/acik-kaynak-isletim-sistemi/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-akis-u4",
+                  "unitNumber": 4,
+                  "title": "Açık Kaynak Kodlu İşletim Sisteminde Temel Komut Satırı İşlemleri",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/acik-kaynak-isletim-sistemi/unite-4.json"
+                }
+              ]
+            },
+            {
+              "slug": "nesnelerin-interneti",
+              "name": "Nesnelerin İnterneti",
+              "units": [
+                {
+                  "id": "12-bilisim-iot-u1",
+                  "unitNumber": 1,
+                  "title": "Nesneler ve Bağlantılar",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/nesnelerin-interneti/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-iot-u2",
+                  "unitNumber": 2,
+                  "title": "Devre Elemanları, Mikrodenetleyiciler ve Sensörler",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/nesnelerin-interneti/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-iot-u3",
+                  "unitNumber": 3,
+                  "title": "Nesnelerin İnternetinde Programlama",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/nesnelerin-interneti/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-iot-u4",
+                  "unitNumber": 4,
+                  "title": "Bilgisayar Ağları, Sis ve Bulut Bilişim",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/nesnelerin-interneti/unite-4.json"
+                },
+                {
+                  "id": "12-bilisim-iot-u5",
+                  "unitNumber": 5,
+                  "title": "Nesnelerin İnternetinde Güvenlik",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/nesnelerin-interneti/unite-5.json"
+                },
+                {
+                  "id": "12-bilisim-iot-u6",
+                  "unitNumber": 6,
+                  "title": "IoT Uygulamaları",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/nesnelerin-interneti/unite-6.json"
+                },
+                {
+                  "id": "12-bilisim-iot-u7",
+                  "unitNumber": 7,
+                  "title": "IoT Çözümleri Geliştirme",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/nesnelerin-interneti/unite-7.json"
+                }
+              ]
+            },
+            {
+              "slug": "yapay-zeka-ve-makine-ogrenmesi",
+              "name": "Yapay Zekâ ve Makine Öğrenmesi",
+              "units": [
+                {
+                  "id": "12-bilisim-yzmo-u1",
+                  "unitNumber": 1,
+                  "title": "Yapay Zekâya Giriş",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/yapay-zeka-ve-makine-ogrenmesi/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-yzmo-u2",
+                  "unitNumber": 2,
+                  "title": "Makine Öğrenmesi",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/yapay-zeka-ve-makine-ogrenmesi/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-yzmo-u3",
+                  "unitNumber": 3,
+                  "title": "Yapay Sinir Ağları",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/yapay-zeka-ve-makine-ogrenmesi/unite-3.json"
+                }
+              ]
+            },
+            {
+              "slug": "ag-projesi",
+              "name": "Ağ Projesi",
+              "units": [
+                {
+                  "id": "12-bilisim-ap-u1",
+                  "unitNumber": 1,
+                  "title": "Proje Hazırlık",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/12/bilisim/ag-projesi/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-ap-u2",
+                  "unitNumber": 2,
+                  "title": "Ağ Sistemleri Projesi Hazırlama",
+                  "estimatedMinutes": 55,
+                  "path": "public/data/12/bilisim/ag-projesi/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-ap-u3",
+                  "unitNumber": 3,
+                  "title": "Ağ Cihazları Yapılandırma Projesi",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/ag-projesi/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-ap-u4",
+                  "unitNumber": 4,
+                  "title": "Sunucu Projesi Hazırlama",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/ag-projesi/unite-4.json"
+                }
+              ]
+            },
+            {
+              "slug": "blok-zinciri",
+              "name": "Blok Zinciri",
+              "units": [
+                {
+                  "id": "12-bilisim-bz-u1",
+                  "unitNumber": 1,
+                  "title": "Blok Zincir Teknolojisi",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u2",
+                  "unitNumber": 2,
+                  "title": "Finansal Teknolojiler ve Kripto Ekonomi",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u3",
+                  "unitNumber": 3,
+                  "title": "Mutabakat Protokolleri",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u4",
+                  "unitNumber": 4,
+                  "title": "Blok Zincir 1.0 Mimarisi",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-4.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u5",
+                  "unitNumber": 5,
+                  "title": "Blok Zincir 2.0 Mimarisi",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-5.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u6",
+                  "unitNumber": 6,
+                  "title": "Blok Zincir Yazılım Geliştirme",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-6.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u7",
+                  "unitNumber": 7,
+                  "title": "Akıllı Kontratlar",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-7.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u8",
+                  "unitNumber": 8,
+                  "title": "İleri Düzey Akıllı Kontratlar",
+                  "estimatedMinutes": 75,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-8.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u9",
+                  "unitNumber": 9,
+                  "title": "Merkeziyetsiz Organizasyonlar",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-9.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u10",
+                  "unitNumber": 10,
+                  "title": "Blok Zincir Girişimciliği",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-10.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u11",
+                  "unitNumber": 11,
+                  "title": "Proje Örnekleri ve Dünyadan Girişimler",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-11.json"
+                },
+                {
+                  "id": "12-bilisim-bz-u12",
+                  "unitNumber": 12,
+                  "title": "Yeni Nesil Blok Zincir Platformları",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/blok-zinciri/unite-12.json"
+                }
+              ]
+            },
+            {
+              "slug": "dijital-tasarim",
+              "name": "Dijital Tasarım",
+              "units": [
+                {
+                  "id": "12-bilisim-dt-u1",
+                  "unitNumber": 1,
+                  "title": "Dijital Tasarım",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/dijital-tasarim/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-dt-u2",
+                  "unitNumber": 2,
+                  "title": "İçerik Yönetim Sistemi",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/dijital-tasarim/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-dt-u3",
+                  "unitNumber": 3,
+                  "title": "Animasyon Hazırlama",
+                  "estimatedMinutes": 55,
+                  "path": "public/data/12/bilisim/dijital-tasarim/unite-3.json"
+                }
+              ]
+            },
+            {
+              "slug": "elektronik-uygulamalari",
+              "name": "Elektronik Uygulamaları",
+              "units": [
+                {
+                  "id": "12-bilisim-eu-u1",
+                  "unitNumber": 1,
+                  "title": "Analog Devre Elemanları",
+                  "estimatedMinutes": 60,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u2",
+                  "unitNumber": 2,
+                  "title": "Temel Devre Uygulamaları",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u3",
+                  "unitNumber": 3,
+                  "title": "Doğru Akım Devreleri",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u4",
+                  "unitNumber": 4,
+                  "title": "Lehimleme",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-4.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u5",
+                  "unitNumber": 5,
+                  "title": "Baskı Devre",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-5.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u6",
+                  "unitNumber": 6,
+                  "title": "Güç Kaynağı",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-6.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u7",
+                  "unitNumber": 7,
+                  "title": "SMD Elemanlar ve Çipsetler",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-7.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u8",
+                  "unitNumber": 8,
+                  "title": "Temel Mantık Devreleri",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-8.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u9",
+                  "unitNumber": 9,
+                  "title": "Tümleşik Devreler",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-9.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u10",
+                  "unitNumber": 10,
+                  "title": "Flip-Floplar",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-10.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u11",
+                  "unitNumber": 11,
+                  "title": "Sayıcılar",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-11.json"
+                },
+                {
+                  "id": "12-bilisim-eu-u12",
+                  "unitNumber": 12,
+                  "title": "Kaydediciler",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/elektronik-uygulamalari/unite-12.json"
+                }
+              ]
+            },
+            {
+              "slug": "mesleki-yabanci-dil",
+              "name": "Mesleki Yabancı Dil",
+              "units": [
+                {
+                  "id": "12-bilisim-myd-u1",
+                  "unitNumber": 1,
+                  "title": "Hardware Concepts in a Foreign Language",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/mesleki-yabanci-dil/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-myd-u2",
+                  "unitNumber": 2,
+                  "title": "Software and Network Concepts",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/12/bilisim/mesleki-yabanci-dil/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-myd-u3",
+                  "unitNumber": 3,
+                  "title": "Preparing CV and Job Application",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/mesleki-yabanci-dil/unite-3.json"
+                }
+              ]
+            },
+            {
+              "slug": "mikrodenetleyici",
+              "name": "Mikrodenetleyici",
+              "units": [
+                {
+                  "id": "12-bilisim-md-u1",
+                  "unitNumber": 1,
+                  "title": "Sayısal İşlemler",
+                  "estimatedMinutes": 65,
+                  "path": "public/data/12/bilisim/mikrodenetleyici/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-md-u2",
+                  "unitNumber": 2,
+                  "title": "Mikrodenetleyici Programlama",
+                  "estimatedMinutes": 75,
+                  "path": "public/data/12/bilisim/mikrodenetleyici/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-md-u3",
+                  "unitNumber": 3,
+                  "title": "Mikrodenetleyici ile Çevre Birimleri Bağlama",
+                  "estimatedMinutes": 95,
+                  "path": "public/data/12/bilisim/mikrodenetleyici/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-md-u4",
+                  "unitNumber": 4,
+                  "title": "Mikrodenetleyici ile Analog İşlemler",
+                  "estimatedMinutes": 90,
+                  "path": "public/data/12/bilisim/mikrodenetleyici/unite-4.json"
+                }
+              ]
+            },
+            {
+              "slug": "oyun-programlama-blueprint",
+              "name": "Oyun Programlama (Blueprint Kod Tabanlı)",
+              "units": [
+                {
+                  "id": "12-bilisim-opbp-u1",
+                  "unitNumber": 1,
+                  "title": "Oyun Programlama Temelleri",
+                  "estimatedMinutes": 95,
+                  "path": "public/data/12/bilisim/oyun-programlama-blueprint/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-opbp-u2",
+                  "unitNumber": 2,
+                  "title": "Karakter ve Çevre Düzenleme",
+                  "estimatedMinutes": 70,
+                  "path": "public/data/12/bilisim/oyun-programlama-blueprint/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-opbp-u3",
+                  "unitNumber": 3,
+                  "title": "Oyunda Animasyon",
+                  "estimatedMinutes": 95,
+                  "path": "public/data/12/bilisim/oyun-programlama-blueprint/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-opbp-u4",
+                  "unitNumber": 4,
+                  "title": "Oyun Oluşturma ve Yayımlama",
+                  "estimatedMinutes": 65,
+                  "path": "public/data/12/bilisim/oyun-programlama-blueprint/unite-4.json"
+                }
+              ]
+            },
+            {
+              "slug": "oyun-programlama-kod-tabanli",
+              "name": "Oyun Programlama (Kod Tabanlı)",
+              "units": [
+                {
+                  "id": "12-bilisim-opkt-u1",
+                  "unitNumber": 1,
+                  "title": "Oyun Programlama Temelleri",
+                  "estimatedMinutes": 90,
+                  "path": "public/data/12/bilisim/oyun-programlama-kod-tabanli/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-opkt-u2",
+                  "unitNumber": 2,
+                  "title": "Karakter ve Çevre Düzenleme",
+                  "estimatedMinutes": 55,
+                  "path": "public/data/12/bilisim/oyun-programlama-kod-tabanli/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-opkt-u3",
+                  "unitNumber": 3,
+                  "title": "Oyunda Animasyon",
+                  "estimatedMinutes": 80,
+                  "path": "public/data/12/bilisim/oyun-programlama-kod-tabanli/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-opkt-u4",
+                  "unitNumber": 4,
+                  "title": "Oyun Oluşturma ve Yayınlama",
+                  "estimatedMinutes": 75,
+                  "path": "public/data/12/bilisim/oyun-programlama-kod-tabanli/unite-4.json"
+                }
+              ]
+            },
+            {
+              "slug": "programlama",
+              "name": "Programlama",
+              "units": [
+                {
+                  "id": "12-bilisim-prog-u1",
+                  "unitNumber": 1,
+                  "title": "Blok Tabanlı Programlama",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/programlama/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-prog-u2",
+                  "unitNumber": 2,
+                  "title": "Nesnelerin İnterneti",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/programlama/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-prog-u3",
+                  "unitNumber": 3,
+                  "title": "Oyun Programlama",
+                  "estimatedMinutes": 60,
+                  "path": "public/data/12/bilisim/programlama/unite-3.json"
+                }
+              ]
+            },
+            {
+              "slug": "sosyal-medya",
+              "name": "Sosyal Medya",
+              "units": [
+                {
+                  "id": "12-bilisim-sm-u1",
+                  "unitNumber": 1,
+                  "title": "E-Ticaret",
+                  "estimatedMinutes": 55,
+                  "path": "public/data/12/bilisim/sosyal-medya/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-sm-u2",
+                  "unitNumber": 2,
+                  "title": "Sosyal Medya",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/sosyal-medya/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-sm-u3",
+                  "unitNumber": 3,
+                  "title": "Veri Analizi ve Grafikler",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/sosyal-medya/unite-3.json"
+                }
+              ]
+            },
+            {
+              "slug": "web-programciligi",
+              "name": "Web Programcılığı",
+              "units": [
+                {
+                  "id": "12-bilisim-wp-u1",
+                  "unitNumber": 1,
+                  "title": "Web Programlamaya Giriş",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-wp-u2",
+                  "unitNumber": 2,
+                  "title": "Karar ve Döngü Yapıları",
+                  "estimatedMinutes": 60,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-wp-u3",
+                  "unitNumber": 3,
+                  "title": "Dizi Yapıları",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-wp-u4",
+                  "unitNumber": 4,
+                  "title": "Fonksiyonlar",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-4.json"
+                },
+                {
+                  "id": "12-bilisim-wp-u5",
+                  "unitNumber": 5,
+                  "title": "Form İşlemleri",
+                  "estimatedMinutes": 50,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-5.json"
+                },
+                {
+                  "id": "12-bilisim-wp-u6",
+                  "unitNumber": 6,
+                  "title": "Hata Yakalama İşlemleri",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-6.json"
+                },
+                {
+                  "id": "12-bilisim-wp-u7",
+                  "unitNumber": 7,
+                  "title": "Dosya İşlemleri",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-7.json"
+                },
+                {
+                  "id": "12-bilisim-wp-u8",
+                  "unitNumber": 8,
+                  "title": "Oturum Yönetimi",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-8.json"
+                },
+                {
+                  "id": "12-bilisim-wp-u9",
+                  "unitNumber": 9,
+                  "title": "MySQL Veri Tabanı Kullanımı",
+                  "estimatedMinutes": 60,
+                  "path": "public/data/12/bilisim/web-programciligi/unite-9.json"
+                }
+              ]
+            },
+            {
+              "slug": "web-tabanli-icerik-yonetimi",
+              "name": "Web Tabanlı İçerik Yönetimi",
+              "units": [
+                {
+                  "id": "12-bilisim-wtiy-u1",
+                  "unitNumber": 1,
+                  "title": "Hosting Yönetimi",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/12/bilisim/web-tabanli-icerik-yonetimi/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-wtiy-u2",
+                  "unitNumber": 2,
+                  "title": "Yönetim Paneli",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/web-tabanli-icerik-yonetimi/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-wtiy-u3",
+                  "unitNumber": 3,
+                  "title": "İçerik ve Kategori İşlemleri",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/web-tabanli-icerik-yonetimi/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-wtiy-u4",
+                  "unitNumber": 4,
+                  "title": "Menü ve Sayfa İşlemleri",
+                  "estimatedMinutes": 25,
+                  "path": "public/data/12/bilisim/web-tabanli-icerik-yonetimi/unite-4.json"
+                },
+                {
+                  "id": "12-bilisim-wtiy-u5",
+                  "unitNumber": 5,
+                  "title": "Tema İşlemleri",
+                  "estimatedMinutes": 20,
+                  "path": "public/data/12/bilisim/web-tabanli-icerik-yonetimi/unite-5.json"
+                },
+                {
+                  "id": "12-bilisim-wtiy-u6",
+                  "unitNumber": 6,
+                  "title": "Eklentiler",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/12/bilisim/web-tabanli-icerik-yonetimi/unite-6.json"
+                },
+                {
+                  "id": "12-bilisim-wtiy-u7",
+                  "unitNumber": 7,
+                  "title": "Yorum İşlemleri",
+                  "estimatedMinutes": 30,
+                  "path": "public/data/12/bilisim/web-tabanli-icerik-yonetimi/unite-7.json"
+                },
+                {
+                  "id": "12-bilisim-wtiy-u8",
+                  "unitNumber": 8,
+                  "title": "Güvenlik İşlemleri",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/web-tabanli-icerik-yonetimi/unite-8.json"
+                }
+              ]
+            },
+            {
+              "slug": "yazilim-projesi",
+              "name": "Yazılım Projesi",
+              "units": [
+                {
+                  "id": "12-bilisim-yp-u1",
+                  "unitNumber": 1,
+                  "title": "Proje Hazırlık",
+                  "estimatedMinutes": 45,
+                  "path": "public/data/12/bilisim/yazilim-projesi/unite-1.json"
+                },
+                {
+                  "id": "12-bilisim-yp-u2",
+                  "unitNumber": 2,
+                  "title": "Nesne Tabanlı Programlama Projesi Hazırlama",
+                  "estimatedMinutes": 60,
+                  "path": "public/data/12/bilisim/yazilim-projesi/unite-2.json"
+                },
+                {
+                  "id": "12-bilisim-yp-u3",
+                  "unitNumber": 3,
+                  "title": "Mobil Uygulama Projesi Hazırlama",
+                  "estimatedMinutes": 60,
+                  "path": "public/data/12/bilisim/yazilim-projesi/unite-3.json"
+                },
+                {
+                  "id": "12-bilisim-yp-u4",
+                  "unitNumber": 4,
+                  "title": "Web Tabanlı Uygulama Projesi Hazırlama",
+                  "estimatedMinutes": 55,
+                  "path": "public/data/12/bilisim/yazilim-projesi/unite-4.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

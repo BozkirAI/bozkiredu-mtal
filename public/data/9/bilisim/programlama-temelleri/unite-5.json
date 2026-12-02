@@ -1,0 +1,138 @@
+{
+  "id": "9-bilisim-pt-u5",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Programlama Temelleri",
+  "unitNumber": 5,
+  "title": "Veri Yönetimi ve Kalıcı Program Yapıları",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Sözlük (Dictionary) Mimarisi ve Güvenli Veri Erişimi",
+      "coreIdea": "Listeler verileri 0, 1, 2 gibi sayısal sıra numaralarıyla tutarken gerçek projelerde bir öğrencinin adı, sınıfı ve ortalaması gibi ilişkili bilgilere anlamlı etiketlerle erişmek daha okunaklı ve pratiktir. Python'da süslü parantezlerle ({}) tanımlanan sözlük (dictionary) veri yapısı, verileri benzersiz anahtar-değer (key-value) çiftleri hâlinde saklar. Köşeli parantezle yapılan doğrudan çağrılar anahtar yoksa KeyError fırlatıp programı durdurduğundan, emin olunmayan anahtarlarda .get() metoduyla güvenli sorgulama yapılır.",
+      "bulletPoints": [
+        "Sözlüklerde her anahtar benzersiz olmalıdır; aynı anahtar iki kez yazılırsa son yazılan değer geçerli olur.",
+        "Değer (value) kısmında metin, sayı, mantıksal değer, liste veya başka bir sözlük saklanabilir.",
+        "sozluk[\"anahtar\"] çağrısı anahtar bulunmadığında KeyError çalışma zamanı hatası üreterek programı aniden kapatır.",
+        "sozluk.get(\"anahtar\", \"Varsayılan\") kullanımı, anahtar yoksa hata vermek yerine None ya da belirtilen varsayılan değeri döndürür."
+      ],
+      "examTip": "Yazılılarda klasik 'KeyError nasıl önlenir?' sorusuna cevap olarak .get(anahtar, varsayilan_deger) metodunu kısa bir kod örneğiyle göster.",
+      "commonMistake": "Kullanıcı profilinden veya dış veriden gelen isteğe bağlı bir alanı doğrudan profil[\"telefon\"] şeklinde okumaya çalışıp KeyError ile programı çökertmek.",
+      "codeExample": "ogrenci = {\n    \"numara\": 214,\n    \"ad\": \"Zeynep\",\n    \"sinif\": \"9-B\"\n}\n\nprint(ogrenci[\"ad\"])  # Çıktı: Zeynep\n# print(ogrenci[\"eposta\"])  -> Anahtar yoksa KeyError verir!\n\n# Güvenli erişim (.get() ile program çökmez)\neposta = ogrenci.get(\"eposta\", \"E-posta kayıtlı değil\")\nprint(eposta)  # Çıktı: E-posta kayıtlı değil",
+      "textDiagram": "LİSTE vs SÖZLÜK ERİŞİM MANTIĞI\nListe  : [ \"Zeynep\", \"9-B\", 88.5 ]   ---> İndeksle erişim: liste[0]\nSözlük : { \"ad\": \"Zeynep\", \"sinif\": \"9-B\" } ---> Anahtarla erişim: ogrenci.get(\"ad\")"
+    },
+    {
+      "heading": "Sözlüklerde Ekleme, Güncelleme, Silme ve Analiz",
+      "coreIdea": "Sözlükler program çalışırken dinamik olarak değiştirilebilen (mutable) yapılardır. Mevcut olmayan bir anahtara atama yapıldığında yeni kayıt eklenir, var olan bir anahtara atama yapıldığında ise eski değerin üzerine yazılır. Kayıt temizleme işlemlerinde del anahtar kelimesi, silinen değeri geri döndüren .pop() metodu veya değişkeni koruyup içini boşaltan .clear() metodu kullanılır; toplu raporlama içinse .keys(), .values() ve .items() metotları for döngüsüyle birleştirilir.",
+      "bulletPoints": [
+        "sozluk[yeni_anahtar] = deger yeni çift ekler; anahtar zaten varsa eski veriyi günceller (overwriting).",
+        "del sozluk[anahtar] kaydı doğrudan siler (anahtar yoksa KeyError verir); .pop(anahtar) ise silmeden önce değeri değişkene döndürür.",
+        ".clear() sözlüğün yalnızca içindeki tüm kayıtları silerek boş {} bırakır; del sozluk ise değişkeni tamamen kaldırıp NameError riskine yol açar.",
+        "for anahtar, deger in sozluk.items(): kalıbı hem anahtarı hem değeri aynı anda işleyerek temiz raporlar üretir."
+      ],
+      "examTip": "Sınavda .pop() ile del arasındaki farkı sorarlarsa: 'del yalnızca siler; .pop() silinen değeri döndürdüğü için log veya değişkende saklanabilir' yanıtını ver.",
+      "commonMistake": "Silinmiş veya hiç var olmamış bir anahtarı ikinci kez del veya .pop(anahtar) ile silmeye çalışıp KeyError almak; .pop(anahtar, None) güvenli alternatif sunar.",
+      "codeExample": "stok = {\"Klavye\": 25, \"Fare\": 40}\nstok[\"Monitör\"] = 12          # Yeni anahtar ekleme\nstok[\"Klavye\"] = 20           # Mevcut değeri güncelleme\n\nsilinen = stok.pop(\"Fare\")    # Siler ve 40 değerini 'silinen' değişkenine verir\nprint(f\"Silinen stok: {silinen}\")\n\nfor urun, adet in stok.items():\n    print(f\"{urun}: {adet} adet\")",
+      "textDiagram": "SÖZLÜK METOTLARI ÖZETİ\n.keys()   -> Tüm anahtarlar (dict_keys)\n.values() -> Tüm değerler (dict_values)\n.items()  -> (anahtar, değer) ikilileri\n.pop(k)   -> k'yi siler, değerini geri döndürür\n.clear()  -> Tüm içeriği siler, {} bırakır"
+    },
+    {
+      "heading": "İç İçe Veri Yapıları: Listeler ve Sözlükler",
+      "coreIdea": "Gerçek yazılımlarda bir kütüphanedeki yüzlerce kitap ya da bir uygulamadaki çok sayıda kullanıcı ayarı tek boyutlu yapılara sığmaz. Python'da liste içinde sözlükler veya sözlük içinde alt sözlük ve listeler tutularak hiyerarşik veri modelleri (nested structures) kurulur. Bu yapılarda hedef veriye ulaşmak için indeks ve anahtarların ardışık yazıldığı zincirleme erişim kullanılır; alt anahtarların eksik olma ihtimaline karşı son adımda yine .get() tercih edilir.",
+      "bulletPoints": [
+        "Liste içinde sözlük mimarisi (ör. katalog = [{...}, {...}]), aynı şablona sahip birden fazla kaydı sıralı tutmak için idealdir.",
+        "Sözlük içinde sözlük mimarisi, her kayda benzersiz bir anahtar (ör. eser adı veya kullanıcı kodu) üzerinden doğrudan erişim sağlar.",
+        "Zincirleme erişimde önce dış yapıdaki indeks/anahtar, hemen ardından iç yapıdaki köşeli parantez veya .get() yazılır.",
+        "Çok boyutlu yapılarda veri eklemeden önce yapının kağıt üzerinde şemasını planlamak mantık hatalarını önler."
+      ],
+      "examTip": "Kod izleme sorularında kitaplar[1][\"yazar\"] gibi zincirleme ifadelerde Python indeksinin 0'dan başladığını unutma: [1] ikinci elemanı seçer.",
+      "commonMistake": "İç içe sözlükte üst anahtar bulunmadığında doğrudan veri[ust][alt] yazmak; önce veri.get(ust, {}).get(alt, \"Yok\") biçiminde güvenli zincir kurulmalıdır.",
+      "codeExample": "katalog = {\n    \"Mesnevi\": {\"yazar\": \"Mevlana\", \"tur\": \"Tasavvuf\"},\n    \"Divan\": {\"yazar\": \"Yunus Emre\"}\n}\n\n# Zincirleme erişim ve dinamik alt anahtar ekleme\nprint(katalog[\"Mesnevi\"][\"yazar\"])       # Mevlana\nkatalog[\"Divan\"][\"tur\"] = \"Şiir\"\n\n# Eksik olabilecek alt anahtara .get() ile güvenli erişim\nbasim = katalog[\"Divan\"].get(\"yil\", \"Basım yılı belirtilmemiş\")\nprint(basim)",
+      "textDiagram": "İÇ İÇE SÖZLÜK HİYERARŞİSİ\nkatalog (Ana Sözlük)\n  ├── \"Mesnevi\" ──> { \"yazar\": \"Mevlana\", \"tur\": \"Tasavvuf\" }\n  └── \"Divan\"   ──> { \"yazar\": \"Yunus Emre\", \"tur\": \"Şiir\" }\n                      └─ katalog[\"Divan\"].get(\"yil\", \"Yok\")"
+    },
+    {
+      "heading": "Dosya İşlemleri (I/O), Dosya Yolları ve with open()",
+      "coreIdea": "Değişkenlerde tutulan veriler geçici bellekte (RAM) yaşar ve program kapandığında kaybolur; verilerin kalıcı olması (persistence) için diskteki dosyalara yazılması gerekir. Python'da open() fonksiyonuyla dosya açılırken yazma ('w'), ekleme ('a') veya okuma ('r') modu seçilir ve Türkçe karakterlerin bozulmaması için encoding=\"utf-8\" belirtilir. Dosyayı manuel close() ile kapatmak hata anında dosyayı kilitli bırakabileceğinden kurumsal kodlarda dosyayı otomatik kapatan with open() bağlam yöneticisi kullanılır.",
+      "bulletPoints": [
+        "'w' modu dosya yoksa oluşturur, varsa eski içeriği tamamen silip üzerine yazar; 'a' (append) modu ise eski veriyi koruyarak sona ekler (log kayıtları).",
+        "'r' modu yalnızca okuma yapar; dosya diskte yoksa FileNotFoundError fırlatır, bu yüzden try-except ile korunmalıdır.",
+        "read() tüm metni tek string olarak alır, readline() her çağrıda tek satır okur (büyük dosyalarda RAM dostudur), readlines() satırları listeye aktarır.",
+        "C:\\... gibi mutlak yollar başka bilgisayarda bozulur; proje klasörüne göre tanımlanan 'veriler/profil.txt' gibi göreceli (relative) yollar taşınabilirlik sağlar."
+      ],
+      "examTip": "Yazılılarda en çok karıştırılan ikili 'w' ile 'a' modudur: 'w' önceki içeriği sıfırlar, 'a' önceki kayıtların sonuna yeni satır ekler.",
+      "commonMistake": "Göreceli yol yerine kendi bilgisayarındaki C:\\Users\\... mutlak yolunu koda gömmek ve Türkçe karakterli dosyalarda encoding=\"utf-8\" yazmayı unutmak.",
+      "codeExample": "# 'a' modu ile eski kayıtları silmeden log ekleme\nwith open(\"veriler/gunluk.txt\", \"a\", encoding=\"utf-8\") as dosya:\n    dosya.write(\"Sistem başarıyla başlatıldı.\\n\")\n\n# 'r' modu ile okuma ve dosya yoksa çökmeden yönetme\ntry:\n    with open(\"veriler/gunluk.txt\", \"r\", encoding=\"utf-8\") as dosya:\n        for i, satir in enumerate(dosya, 1):\n            print(f\"{i}. Kayıt: {satir.strip()}\")\nexcept FileNotFoundError:\n    print(\"Günlük dosyası henüz oluşturulmamış.\")",
+      "textDiagram": "DOSYA AÇMA MODLARI VE YOL MANTIĞI\n'w' (Write)  : Sıfırdan yazar (ESKİ VERİYİ SİLER!)\n'a' (Append) : Eski veriyi korur, SONUNA EKLER (Log)\n'r' (Read)   : Sadece okur (Dosya yoksa FileNotFoundError)\n\nGöreceli Yol : \"veriler/profil.json\"  (Her bilgisayarda taşınır)"
+    },
+    {
+      "heading": "JSON Veri Formatı, Git Sürüm Kontrolü ve .gitignore",
+      "coreIdea": "Düz metin (.txt) dosyaları iç içe sözlük ve liste hiyerarşisini koruyamadığı için yapılandırılmış veriler diskte genellikle JSON (JavaScript Object Notation) formatında saklanır. Python'un standart json modülündeki json.dump() veriyi dosyaya kaydeder, json.load() ise tekrar kullanılabilir sözlük/liste olarak belleğe geri yükler. Projeler VS Code üzerinden Git ile bulut deposuna aktarılırken kişisel veri veya log içeren dosyaların sızmasını önlemek için .gitignore dosyasıyla izleme dışı kurallar tanımlanır.",
+      "bulletPoints": [
+        "JSON sözdiziminde anahtarlar çift tırnakla yazılır; Python'daki True/False/None değerleri JSON dosyasında true/false/null olarak saklanır.",
+        "json.dump(veri, dosya, ensure_ascii=False, indent=4) Türkçe karakterleri korur ve 4 boşluklu okunabilir girinti oluşturur.",
+        "VS Code Source Control panelinde Initialize Repository ile yerel depo açılır; Stage (+), Commit mesajı ve Push/Sync ile uzak depoya gönderilir.",
+        ".gitignore dosyası henüz Git'e eklenmemiş dosyaları takip dışı tutar (ör. veriler/, *.json); daha önce commit edilmiş dosyalar için Git indeksinden çıkarılmalıdır."
+      ],
+      "examTip": "JSON ile yapay zekâ dönüşümü (ör. CSV'den JSON'a) yaparken kişisel verileri paylaşma ve çıktıyı mutlaka Python'da json.load() ile doğrulamayı unutma.",
+      "commonMistake": "Hassas ayar veya log dosyalarını önce Git deposuna Push edip ardından .gitignore'a eklemenin geçmiş kayıtları gizleyeceğini sanmak.",
+      "codeExample": "import json\n\nayarlar = {\"tema\": \"Koyu\", \"dil\": \"Türkçe\", \"bildirim\": True}\n\n# Sözlüğü JSON dosyasına kaydetme\nwith open(\"ayarlar.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(ayarlar, f, ensure_ascii=False, indent=4)\n\n# JSON dosyasını Python sözlüğü olarak geri yükleme\nwith open(\"ayarlar.json\", \"r\", encoding=\"utf-8\") as f:\n    yuklenen = json.load(f)\nprint(yuklenen[\"tema\"])  # Koyu",
+      "textDiagram": "VERİ KALICILIĞI VE SÜRÜM KONTROLÜ AKIŞI\nPython Sözlük ---> [json.dump()] ---> ayarlar.json ---> (.gitignore ile hariç tut)\n      ^                                   |\n      +----------- [json.load()] <--------+\n\nGit Akışı: Çalışma Klasörü --(+) Stage--> Hazırlama --(Commit)--> Yerel Depo --(Push)--> Bulut"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci aşağıdaki Python kodunu yazdığında ürün sözlüğünde 'fiyat' anahtarı bulunmadığı için program KeyError verip kapanmıştır. Programın çökmeden 'Fiyat girilmedi' yazması için hangi ifade kullanılmalıdır?",
+      "options": [
+        "urun.keys(\"fiyat\", \"Fiyat girilmedi\")",
+        "urun.get(\"fiyat\", \"Fiyat girilmedi\")",
+        "urun.pop(\"fiyat\")",
+        "urun.clear(\"Fiyat girilmedi\")"
+      ],
+      "correctIndex": 1,
+      "explanation": ".get(anahtar, varsayilan) metodu, aranan anahtar sözlükte yoksa KeyError üretmek yerine ikinci parametredeki varsayılan değeri döndürür."
+    },
+    {
+      "question": "Kod-Asistan uygulamasında kullanıcıların girdiği komutları eski kayıtları silmeden asistan_log.txt dosyasının sonuna eklemek isteyen bir geliştirici, with open() içinde hangi dosya açma modunu kullanmalıdır?",
+      "options": [
+        "\"r\"",
+        "\"w\"",
+        "\"a\"",
+        "\"x\""
+      ],
+      "correctIndex": 2,
+      "explanation": "\"a\" (append) modu dosya varsa mevcut içeriği silmez ve yeni yazılan veriyi dosyanın en sonuna ekler; \"w\" modu ise eski içeriği tamamen siler."
+    },
+    {
+      "question": "Bir Python sözlüğünü json.dump() ile dosyaya yazarken Türkçe karakterlerin \\u00fc gibi kodlara dönüşmeden okunabilir biçimde kaydedilmesini sağlayan parametre hangisidir?",
+      "options": [
+        "indent=4",
+        "ensure_ascii=False",
+        "encoding=\"ascii\"",
+        "sort_keys=True"
+      ],
+      "correctIndex": 1,
+      "explanation": "ensure_ascii=False parametresi, UTF-8 ile açılan JSON dosyasında ç, ğ, ı, ö, ş, ü gibi Türkçe karakterlerin doğrudan okunabilir yazılmasını sağlar."
+    },
+    {
+      "question": "Projede veriler alt klasöründeki profil.json dosyasını açmak için \"C:\\Users\\Ogrenci\\Desktop\\proje\\veriler\\profil.json\" yerine \"veriler/profil.json\" yazılmasının temel nedeni nedir?",
+      "options": [
+        "Göreceli yolun daha az disk alanı kaplaması",
+        "Mutlak yolların JSON formatında yasak olması",
+        "Proje başka bir bilgisayara taşındığında da dosya yolu hatası vermeden çalışması",
+        "Göreceli yolun dosyayı otomatik olarak şifrelemesi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Göreceli (relative) dosya yolları çalışılan proje klasörünü referans aldığı için farklı kullanıcı adlarına ve işletim sistemlerine sahip bilgisayarlarda da sorunsuz çalışır."
+    },
+    {
+      "question": "VS Code ile GitHub'a yüklenen bir Python projesinde yerel log dosyalarının ve hassas kullanıcı JSON dosyalarının sürüm takibine eklenmesini önlemek için proje ana dizininde hangi dosya oluşturulmalıdır?",
+      "options": [
+        "README.md",
+        ".gitignore",
+        "settings.py",
+        "requirements.txt"
+      ],
+      "correctIndex": 1,
+      "explanation": ".gitignore dosyası içine yazılan dosya adları, uzantılar (*.json) veya klasörler (veriler/), izlenmeyen dosyaların Git commit kapsamı dışında bırakılmasını sağlar."
+    }
+  ]
+}

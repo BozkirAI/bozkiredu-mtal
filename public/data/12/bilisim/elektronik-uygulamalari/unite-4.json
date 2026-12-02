@@ -1,0 +1,172 @@
+{
+  "id": "12-bilisim-eu-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 4,
+  "title": "Lehimleme",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Lehimleme Kavramı ve Devreye Uygun Lehim Teli Seçimi",
+      "coreIdea": "Lehimleme, iki veya daha fazla metal yüzeyi eritmeden, yalnızca aralarına konulan daha düşük erime noktalı bir dolgu metalini (lehimi) eriterek elektriksel ve mekanik olarak birleştirme işlemidir. Elektronikte en yaygın kullanılan lehim telleri kalay (Sn) ve kurşun (Pb) alaşımından oluşur; tel içindeki kalay oranı arttıkça alaşımın erime sıcaklığı düşer ve lehimleme kalitesi artar. Elektronik kartlarda çoğunlukla 0,75 mm veya 1,2 mm çapında %63 Sn - %37 Pb ya da %60 Sn - %40 Pb tellerin yanı sıra çevre dostu kurşunsuz ve krem lehimler de kullanılır. Ergime ısısı 500 °C'nin altında kalan işlemler yumuşak lehimleme, 500 °C üzerindeki işlemler ise sert lehimleme olarak sınıflandırılır.",
+      "bulletPoints": [
+        "%63 Sn - %37 Pb alaşımı 183 °C ergime ve 220-230 °C lehimleme sıcaklığıyla hassas elektronik gereçlerde tercih edilir.",
+        "%60 Sn - %40 Pb alaşımı 190 °C ergime ve 240-250 °C lehimleme sıcaklığıyla standart elektronik devrelerde en yaygın tiptir.",
+        "%50 Sn - %50 Pb ince iletkenlerde (215 °C), %40 Sn - %60 Pb ise kalın iletkenlerde orta sert lehimlemede (238 °C) kullanılır.",
+        "Sert lehimleme (%40 Ag, %20 Cd, %19 Cu, %21 Zn) 620 °C ergime ısısıyla bakır, nikel ve çelik birleştirmede uygulanır."
+      ],
+      "examTip": "Yazılı sınavlarda lehim telinde kalay oranı arttıkça erime sıcaklığının düştüğünü, yumuşak ve sert lehimleme sınırının 500 °C olduğunu ve %60/%63 kalay oranlarını bilmen gerekir.",
+      "commonMistake": "Lehimleme sırasında bakır yolların ve eleman bacaklarının da eritildiğini sanmak; oysa yalnızca dolgu malzemesi olan lehim teli erir.",
+      "textDiagram": "LEHİM TELİ ALAŞIMLARI VE ERİME SICAKLIKLARI\n+--------------------+-------------+-----------------+------------------------+\n| Alaşım Oranı       | Ergime Isısı| Lehim Sıcaklığı | Kullanım / Tür         |\n+--------------------+-------------+-----------------+------------------------+\n| %63 Sn - %37 Pb    | 183 °C      | 220 - 230 °C    | Hassas elektronik      |\n| %60 Sn - %40 Pb    | 190 °C      | 240 - 250 °C    | Standart PCB (Yumuşak) |\n| %50 Sn - %50 Pb    | 215 °C      | 260 - 280 °C    | İnce iletkenler        |\n| %40 Sn - %60 Pb    | 238 °C      | 280 - 300 °C    | Kalın iletken (Orta)   |\n| %40Ag-%20Cd-%19Cu..| 620 °C      | 700 - 750 °C    | Metal alaşım (Sert)    |\n+--------------------+-------------+-----------------+------------------------+"
+    },
+    {
+      "heading": "Havya Seçimi ve Güçlerine Göre Kullanım Alanları",
+      "coreIdea": "Lehimleme için gereken ısı enerjisini üreterek lehimi eriten el aletine havya denir. Gövdeleri kullanıcıyı yakmamak için ısıya karşı yalıtılmış olan havyalar genellikle 200 °C ile 500 °C arasında çalışır ve güçleri 5 W ile 500 W arasında değişebilir. Elektronik atölyelerinde baskı devre elemanlarını lehimlemek için en yaygın olarak 30 W ve 40 W gücündeki havyalar tercih edilir. Küçük diyot ve transistörler ile çok ince baskı devre yollarında düşük güçlü (<30 W) havyalar yarı iletkenleri aşırı ısıdan korurken, kalın iletkenler ve büyük metallerin lehimlenmesinde 60 W ve üzeri yüksek güçlü havyalara ihtiyaç duyulur.",
+      "bulletPoints": [
+        "Düşük güçlü havyalar (15-25 W): Çok ince baskı devre yolları, küçük diyot ve hassas transistörler için uygundur.",
+        "Orta güçlü havyalar (30-40 W): Direnç, kondansatör, diyot ve transistörlerin standart PCB lehimlemesinde en yaygın güçtür.",
+        "40-60 W aralığı: Küçük terminallerin ve yüksek güçlü taş dirençlerin lehimlenmesinde kullanılır.",
+        "60 W ve üstü havyalar: Kalın kesitli kabloların, şase bağlantılarının ve büyük boyutlu parçaların lehimlenmesini sağlar."
+      ],
+      "examTip": "Okul yazılısında 'Baskı devrede standart direnç ve kondansatör lehimlemek için kaç watt havya seçilmelidir?' sorusuna 30-40 W yanıtını ver; kalın iletkenlerde 60 W üstü seçildiğini unutma.",
+      "commonMistake": "Küçük yarı iletken elemanları 100 W gibi yüksek güçlü havyayla lehimlemeye çalışıp elemanı ısıdan yakmak veya kalın kabloyu 20 W havyayla soğuk lehim yapmak.",
+      "textDiagram": "HAVYA GÜCÜNE GÖRE KULLANIM REHBERİ\n+---------------+--------------------------------------------------+\n| Güç (Watt)    | Uygun Kullanım Alanı                             |\n+---------------+--------------------------------------------------+\n| 15 - 25 W     | Çok ince PCB yolları, hassas diyot/transistör    |\n| 30 - 40 W     | Standart PCB direnç, kondansatör, diyot (Yaygın) |\n| 40 - 60 W     | Küçük terminaller, yüksek güçlü dirençler        |\n| 60 W ve üstü  | Kalın iletkenler, büyük boyutlu metal parçalar   |\n+---------------+--------------------------------------------------+"
+    },
+    {
+      "heading": "Havya Çeşitleri: Kalem, Tabanca ve Gazlı Havyalar",
+      "coreIdea": "Havyalar ısı üretme yöntemlerine ve çalışma alanlarına göre kalem (rezistanslı), tabanca (transformatörlü) ve gazlı havyalar olmak üzere üç ana gruba ayrılır. Kalem havyalar nikel-krom telden sarılı bir rezistans sayesinde ısınır; istasyonsuz modelleri atölye ve tamir işlerinde, gerilim ve ısı ayarı yapılabilen istasyonlu modelleri ise seri üretim ve hassas kartlarda kullanılır. Tabanca havyalar içindeki transformatör sayesinde yüksek güç üreterek kalın iletkenlerin lehimlenmesini sağlar. Elektrik enerjisinin bulunmadığı saha çalışmalarında ise güç kablosu taşımayan ve yanıcı gaz ile çalışan taşınabilir gazlı havyalar tercih edilir.",
+      "bulletPoints": [
+        "Kalem havya; havya ucu, tutma sapı ve enerji kablosu olmak üzere üç temel kısımdan oluşur.",
+        "Kalem havya uçları (3-3,5 cm) değiştirilebilir; vida gevşetilip uç kısaltılırsa daha çok, uzatılırsa daha az ısınır (soğukken ayarlanır).",
+        "İstasyonlu kalem havyalarda sıcaklık kontrolü yapılabildiği için hassas elektronik komponentler güvenle lehimlenir.",
+        "Tabanca (transformatörlü) havya kalın kablolar içindir; gazlı havya ise elektrik olmayan yerde bütan/yanıcı gazla çalışır."
+      ],
+      "examTip": "Yazılı sınavlarda havyanın ısıtılma şekline göre 3 çeşidini (kalem/rezistanslı, tabanca/transformatörlü, gazlı) ve 'Enerji olmayan yerde gazlı havya kullanılır' bilgisini mutlaka yaz.",
+      "commonMistake": "Kalem havyanın uç uzunluğunu değiştirirken havyanın fişini çekip soğumasını beklememek veya uç kısaltıldığında daha az ısınacağını sanmak.",
+      "textDiagram": "HAVYA ÇEŞİTLERİ VE ÖZELLİKLERİ\n\n  1) KALEM (REZİSTANSLI) HAVYA  ---> Nikel-krom rezistans; 30-40W yaygın\n     * İstasyonsuz: Atölye/bakım   |  * İstasyonlu: Isı ayarlı, güvenli\n     * Uç ayarı: Uç KISALIRSA daha sıcak, UZATILIRSA daha az ısınır.\n  2) TABANCA (TRAFOLU) HAVYA    ---> İçinde trafo var; yüksek güç, kalın kablo\n  3) GAZLI HAVYA                ---> Yanıcı gaz ile çalışır; kablosuz/taşınabilir"
+    },
+    {
+      "heading": "Lehimlemede İş Sağlığı, Güvenliği ve Kalaylama",
+      "coreIdea": "Havyalar 500 °C'ye kadar çıkabilen yüksek sıcaklıklarla çalıştığı ve lehim teli zehirli kurşun ile duman üretebildiği için iş sağlığı ve güvenliği kurallarına eksiksiz uyulmalıdır. Havya prize takılıyken sıcak ucun kabloya veya eşyalara değmesini önlemek için mutlaka havya altlığına yerleştirilmeli, etrafa sıcak lehim sıçramaması için havya ucu hiçbir yere vurulmamalıdır. Lehim dumanını solumamak için iyi havalandırılan ortamda koruyucu gözlük ve maske takılmalı, çalışma bitince eller kurşun kalıntısına karşı hemen yıkanmalıdır. Yeni takılan veya oksitlenip matlaşan bir havya ucunun ısı transferini artırmak ve ömrünü uzatmak için ucu nemli süngerle silip lehimle kaplama işlemine ise kalaylama denir.",
+      "bulletPoints": [
+        "Olası yanıkta bölge yalnızca basınçsız soğuk su altında tutulur; kesinlikle krem/ilaç sürülmez, ağır yanıkta sağlık merkezine gidilir.",
+        "Havya ucu sıcakken güç kablosuna dokundurulmaz; kablo izolasyonu eriyerek kısa devre ve elektrik çarpması riski doğurur.",
+        "Kalaylama işlemi her lehimden önce değil, yalnızca havya ucu matlaştığında veya yeni uç takıldığında yapılır.",
+        "İş bitiminde uç nemli süngerde temizlenir, havya altlığa konup fişi prizden çekilerek soğumaya bırakılır."
+      ],
+      "examTip": "Uygulama sınavında değerlendirme çizelgesindeki ilk madde iş güvenliğidir: gözlüğü/maskeyi takmak, havyayı altlık dışında masaya koymamak ve kalaylamada nemli sünger kullanmak zorunludur.",
+      "commonMistake": "Havyanın ucundaki fazla lehimi temizlemek için havyayı masaya/altlığa vurarak sıcak lehim sıçratmak veya el yanığına diş macunu/krem sürmek.",
+      "textDiagram": "KALAYLAMA (HAVYA UCUNU HAZIRLAMA) ADIMLARI\n\n  [1] Gözlük & Maske tak -> [2] Havyayı altlıkta ısıt\n           |\n           v\n  [3] Isınan ucu NEMLİ sünger üzerinde döndürerek temizle\n           |\n           v\n  [4] Uca lehim teli değdirip erit -> Parlak gümüş tabaka (Kalaylama)\n           |\n           v\n  [5] Tekrar nemli süngerle sil -> Kullanıma hazır (Oksidasyonu önler)"
+    },
+    {
+      "heading": "Lehim Yapma ve Sökme Yardımcı Malzemeleri",
+      "coreIdea": "Kusursuz bir lehimleme ve hasarsız eleman sökme işlemi için havya ile lehim telinin yanında özel yardımcı el aletleri ve kimyasallar kullanılır. Lehim pastası ve flux, lehimlenecek yüzeydeki oksit tabakasını temizleyerek ısı iletimini ve lehimin akışkanlığını artırır; ancak baskı devrede lehim pastası kalıntısı kısa devre veya korozyon yapabildiğinden devre elemanları doğrudan pastayla lehimlenmez, temizlik için izopropil alkol kullanılır. Havya ucundaki partikülleri temizlemek için nemli sünger (aşırı ıslak olursa ısıyı düşürür) ya da yüzey gerilimini azaltan bakır havya ucu temizleme teli tercih edilir. SMD ve çok bacaklı entegrelerde ise sıcak havalı havya, IR-DA (kızılötesi) ve rework istasyonları devreye girer.",
+      "bulletPoints": [
+        "Lehim pompası eritilen lehimi vakumla çeker; MAS teli (lehim sökme fitili) ise örgü bakır yapısıyla düz yüzeylerden lehimi emer (tek kullanımlıktır).",
+        "Yan keski tel kesme ve bacak fazlalığı almada, kablo soyma pensesi izolasyon soymada, kargaburnu bacak bükme ve tutmada kullanılır.",
+        "Cımbız küçük elemanları yerleştirmede ve transistör bacağında ısı dağıtıcı olarak, mikroskop ise kısa devre/çatlak incelemede kullanılır.",
+        "İzopropil alkol (isopropanol), lehimleme sonrası PCB üzerindeki flux ve kir kalıntılarını güvenle temizler."
+      ],
+      "examTip": "Yazılı testlerde 'Lehim bölgesinde oksitlenmeyi önleyen malzeme' (lehim pastası/flux), 'Havya ucunda yüzey gerilimini azaltan tel' (havya ucu temizleme teli) ve 'Kızılötesi lehimleme cihazı' (IR-DA istasyonu) sıkça sorulur.",
+      "commonMistake": "Havya süngerini aşırı suyla ıslatıp sıcak uca değdirerek termal şok ve ani sıcaklık düşüşü oluşturmak ya da kullanılmış MAS telini tekrar kullanmaya çalışmak.",
+      "textDiagram": "LEHİMLEME EKİPMANLARI SINIFLAMASI\n+--------------------------+---------------------------------------------+\n| Malzeme / Cihaz          | Temel İşlevi                                |\n+--------------------------+---------------------------------------------+\n| Lehim Pastası / Flux     | Oksit temizler, ısı iletimini kolaylaştırır |\n| Nemli Sünger / Bakır Tel | Havya ucu temizliği & yüzey gerilimi azaltma|\n| Sıcak Hava / IR-DA / Rew.| SMD ve kart ön ısıtmalı sökme/takma        |\n| Lehim Pompası / MAS Teli | Erimiş lehimi vakumlama veya emerek sökme  |\n| Kargaburnu / Cımbız      | Bacak 90° bükme ve lehimlerken ısı dağıtma  |\n| İzopropil Alkol          | Lehim sonrası kart yüzeyi temizliği         |\n+--------------------------+---------------------------------------------+"
+    },
+    {
+      "heading": "Tekniğe Uygun Lehimleme ve Soğuk Lehim Hataları",
+      "coreIdea": "Kaliteli bir lehim bağlantısı yalnızca elektriksel iletkenlik değil, aynı zamanda mekanik sağlamlık ve uzun ömürlü bir temas sunmalıdır. İşleme başlamadan önce hem baskı devre bakır pedleri hem de eleman bacakları oksit ve kirden arındırılmış olmalıdır. Lehimleme sırasında havya ucu aynı anda hem bakır pede hem de eleman bacağına değdirilerek ikisi birden ısıtılır, ardından lehim teli doğrudan havya ucuna değil ısınmış eleman bacağı ile pedin birleşim noktasına dokundurulur. Lehim eriyip konik biçimde yayıldıktan sonra önce lehim teli, ardından havya çekilir ve lehim katılaşana kadar eleman kesinlikle oynatılmaz; aksi hâlde mat, pürüzlü ve kırılgan 'soğuk lehim' oluşur.",
+      "bulletPoints": [
+        "Doğru lehimleme yüzeyi parlak, pürüzsüz, deliksiz ve konik (yanardağ biçimli) görünümdedir.",
+        "Yanlış (soğuk) lehim mat, topaklanmış veya çatlak görünümlüdür ve devrede temassızlık arızalarına yol açar.",
+        "Lehimi doğrudan havya ucunun üstüne eritip taşımak, reçinenin erken yanmasına ve oksitlenmeye neden olur.",
+        "Aşırı sıcak veya gereğinden uzun tutulan havya, bakır yolların plaketten kalkmasına ve yarı iletkenin bozulmasına yol açar."
+      ],
+      "examTip": "Yazılılarda iyi bir lehim ile soğuk lehimin görsel/yapısal farklarını (parlak-konik vs mat-oksitli) ve 'lehim telinin havya ucuna değil ısıtılmış bağlantı noktasına değdirilmesi gerektiğini' yaz.",
+      "commonMistake": "Lehim telini doğrudan havya ucunun üzerinde eritip damlatmaya çalışmak veya lehim donarken elemanı hareket ettirip soğuk lehim oluşturmak.",
+      "textDiagram": "DOĞRU LEHİMLEME vs SOĞUK LEHİM\n\n       Doğru (Parlak, Konik)             Yanlış (Mat, Soğuk Lehim)\n               |                                    |\n              /|\\   <-- Pürüzsüz, içbükey         (###) <-- Topak, mat, boşluklu\n        _____/_|_\\_____                      _____(___)_____\n        [ Bakır Ped   ]                      [ Bakır Ped   ]\n\n  Kural: Havya ucu + Ped + Bacak ısınır ---> Lehim teli birleşim yerine verilir!"
+    },
+    {
+      "heading": "Eleman Türüne Göre PCB Lehimleme ve Ön Lehimleme",
+      "coreIdea": "Baskı devre (PCB) veya delikli pertinaks üzerine birden fazla eleman dizilirken hem ısı hassasiyetine hem de fiziksel yerleşim sırasına dikkat edilir. Montaja boyu en alçak olan direnç ve diyotlarla başlanır; bacaklar delik aralığına uygun olarak kargaburnuyla 90° bükülür, yazı ve renk kodları okunacak şekilde yerleştirilir ve bacaklar arası en az 2 mm mesafe korunur. Isınmaya veya yüksekliğe göre 1 W altı dirençler plakete sıfır yerleştirilirken, kondansatör ve transistörler plaketten 3-6 mm yukarıda bırakılır; transistör bacakları lehimlenirken ısıyı emmesi için cımbız veya kargaburnuyla tutulur. Entegreler ise ısı ve statik elektrikten korumak için doğrudan plakete değil entegre soketine takılır; çok telli kablolar da 5 mm soyulup büküldükten sonra ön lehimleme ile tek tel hâline getirilerek birleştirilir.",
+      "bulletPoints": [
+        "1 W altı direnç ve diyotlar plakete temas edecek biçimde, kondansatör ve transistörler ise 3-6 mm boşlukla lehimlenir.",
+        "Diyotların Anot-Katot yönü ve transistörlerin B-C-E bacak sırası kontrol edilir; transistör bacakları asla çapraz lehimlenmez.",
+        "Entegreler için mutlaka entegre soketi lehimlenir; entegreye statik elektrik (ESD) koruması için çıplak elle dokunulmaz.",
+        "Çok telli kabloda yalıtkan 5 mm sıyrılır, teller saçaklanmaması için bir tur bükülür, ön lehimleme yapılır ve fazlalık 2,5 mm kalacak şekilde kesilir."
+      ],
+      "examTip": "Atölye sınavında montaj sırasının alçaktan yükseğe (direnç/diyot -> kondansatör/transistör -> soket) olması, bacak fazlalıklarının yan keskiyle lehime zarar vermeden kesilmesi ve ön lehimleme adımları puanlanır.",
+      "commonMistake": "Entegreyi doğrudan plakete lehimleyip bacakları ısıdan bozmak veya çok telli kabloya ön lehimleme yapmadan deliğe sokup saçaklanan tek bir telin kısa devre yapmasına neden olmak.",
+      "textDiagram": "ELEMAN YERLEŞİM MESAFELERİ & ÖN LEHİMLEME\n\n  [Direnç <1W / Diyot]: Plakete SIFIR (temaslı), bacak 90° bükülü\n  [Kondansatör / BJT] : Plaketten 3 - 6 mm YUKARIDA, BJT cımbızla tutulur\n  [Entegre (IC)]      : Doğrudan lehimlenmez -> ENTEGRE SOKETİ kullanılır\n\n  Çok Telli Kablo Ön Lehimleme:\n  [Yalıtkan]=====(5mm sıyır)=====(1 tur bük)=====(Altından ısıt, üstten lehimle)"
+    },
+    {
+      "heading": "Lehim Sökme Teknikleri (Pompa ve MAS Teli)",
+      "coreIdea": "Arızalı bir elemanı değiştirmek veya hatalı bağlantıyı düzeltmek gerektiğinde, baskı devrenin bakır yollarına zarar vermeden mevcut lehimin tamamen uzaklaştırılması gerekir. Lehim sökme işleminde iki temel araç kullanılır: mekanik vakumlu lehim pompası ve örgü bakır yapılı lehim sökme fitili (MAS teli / solder wick). Lehim pompası kullanılırken havya ile eritilen lehim noktasına pompanın ucu yaklaştırılıp tetiğe basılarak sıvı lehim anında içeri çekilir. MAS teli yönteminde ise fitil, lehimli nokta ile sıcak havya ucu arasına yerleştirilir; eriyen lehim kılcal etkiyle bakır örgüye emilir, ardından bacaklar kargaburnuyla düzeltilip eleman karttan çekilerek çıkarılır.",
+      "bulletPoints": [
+        "Lehim sökmeden önce devrede kesinlikle enerji bulunmamalı, iş gözlüğü ve maske takılmalıdır.",
+        "Lehim pompası özellikle delikli (THT) elemanların bacak yuvalarındaki yoğun lehimi tek hamlede çekmede etkilidir.",
+        "MAS teli (solder wick) düz yüzeylerdeki ve entegre pedlerindeki ince lehim kalıntılarını temizlemek için idealdir; kullanılan kısım kesilip atılır.",
+        "Lehim tamamen çekilmeden eleman zorlanırsa PCB üzerindeki bakır ped ve yollar kopar."
+      ],
+      "examTip": "Yazılılarda 'lehim pompası' ve 'MAS teli (lehim sökme fitili)' kullanım farkı ile 'lehim çekildikten sonra kıvrık bacakların kargaburnuyla düzeltilip çıkarılması' adımları sorulur.",
+      "commonMistake": "Lehim tamamen eriyip çekilmeden elemanı penseyle çekip PCB bakır yollarını karttan koparmak.",
+      "textDiagram": "LEHİM SÖKME YÖNTEMLERİ\n\n  Yöntem A: LEHİM POMPASI (Delikli Kart / Ped)\n    1. Pompa pistonunu kur -> 2. Lehimi havyayla erit -> 3. Pompa ucunu dayayıp tetikle\n\n  Yöntem B: MAS TELİ / LEHİM SÖKME FİTİLİ (Düz Yüzey / Kalıntı)\n    [Havya Ucu] ---> [MAS Teli (Bakır Örgü)] ---> [Eski Lehim / Ped]\n    Isı ile eriyen lehim örgü tele emilir; kullanılan uç yan keskiyle kesilir."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Lehim telinin içeriğindeki kalay (Sn) oranı artırıldığında aşağıdakilerden hangisi gerçekleşir?",
+      "options": [
+        "Erime sıcaklığı yükselir ve sert lehimleme gerekir",
+        "Erime sıcaklığı düşer ve lehimleme kalitesi artar",
+        "Lehim teli elektriksel iletkenliğini tamamen kaybeder",
+        "Lehimleme yapmak için mutlaka gazlı havya zorunlu olur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lehim telinde kalay oranı yükseldikçe (örneğin %63 Sn - %37 Pb) erime sıcaklığı 183 °C'ye kadar düşer ve daha sağlıklı, parlak bir lehimleme elde edilir."
+    },
+    {
+      "question": "Kalem (rezistanslı) havyalarla ilgili aşağıdaki bilgilerden hangisi doğrudur?",
+      "options": [
+        "Isı oluşumu içindeki transformatör sargıları üzerinden sağlanır",
+        "Elektrik enerjisi olmayan ortamlarda yanıcı gaz ile çalışır",
+        "Havya ucu kısaltıldığında daha çok, uzatıldığında daha az ısınır",
+        "Uç değiştirme işlemi havya sıcakken ve fişi prizdeyken yapılır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kalem havyalarda nikel-krom rezistans ısı üretir; vida gevşetilerek (havya soğuk ve fişten çekiliyken) uç kısaltıldığında daha çok, uzatıldığında daha az ısınır."
+    },
+    {
+      "question": "Havya ucunu lehim teli ile kaplayarak gümüş rengini almasını sağlayan ve oksidasyonu önleyen işlem aşağıdakilerden hangisidir?",
+      "options": [
+        "Ön lehimleme",
+        "Kalaylama",
+        "Soğuk lehim",
+        "Eritme (Aşındırma)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yeni takılan veya matlaşan havya ucunu nemli süngerle temizleyip lehim teliyle kaplayarak oksidasyonu önleme ve ısı iletimini artırma işlemine kalaylama denir."
+    },
+    {
+      "question": "Baskı devre plaketi üzerine elemanları yerleştirip lehimlerken aşağıdakilerden hangisine dikkat edilmesi yanlıştır?",
+      "options": [
+        "Lehimlemeye direnç ve diyot gibi boyu alçak elemanlardan başlanır",
+        "Entegreler aşırı ısı ve statik elektrikten korumak için entegre soketiyle takılır",
+        "Lehim teli doğrudan sıcak havya ucuna değdirilip eritilerek damlatılır",
+        "Kondansatör ve transistörler plaketten 3-6 mm mesafe kalacak şekilde lehimlenir"
+      ],
+      "correctIndex": 2,
+      "explanation": "Doğru lehimlemede önce havya ucu ile bakır ped ve eleman bacağı ısıtılır, ardından lehim teli ısınmış bağlantı noktasına değdirilir; doğrudan havya ucuna değdirilmez."
+    },
+    {
+      "question": "Düz yüzeylerdeki eski lehimleri ve ped üzerindeki kalıntıları emerek temizlemek için kullanılan tek kullanımlık örgü bakır malzeme hangisidir?",
+      "options": [
+        "Havya ucu temizleme teli",
+        "MAS teli (Lehim sökme fitili)",
+        "Lehim pastası",
+        "İzopropil alkol"
+      ],
+      "correctIndex": 1,
+      "explanation": "MAS teli (Solder Wick / Lehim sökme fitili), eritilen lehimi içine emerek düz yüzeylerden sökmeye yarayan örgü teldir ve kullanılan kısmı bir daha kullanılmaz."
+    }
+  ]
+}

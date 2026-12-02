@@ -1,0 +1,168 @@
+{
+  "id": "12-bilisim-wp-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 1,
+  "title": "Web Programlamaya Giriş",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "PHP Dili Nedir? Temel Özellikleri ve Söz Dizimi Kuralları",
+      "coreIdea": "PHP, 1995 yılında Rasmus Lerdorf tarafından geliştirilmeye başlanan, açık kaynak kodlu ve ücretsiz bir sunucu taraflı betik programlama dilidir. Başlangıçta 'Personal Home Page' olarak adlandırılan dil, günümüzde 'PHP: Hypertext Preprocessor' (Üstün Yazı Ön İşlemcisi) adıyla anılır. C diline benzeyen sade söz dizimi sayesinde öğrenilmesi kolaydır; Windows, macOS, Linux ve Unix sistemlerinde Apache veya IIS gibi web sunucularıyla sorunsuz çalışır. HTML, JavaScript ve XML ile iç içe yazılabilen PHP, nesne yönelimli programlamayı destekler ve MySQL başta olmak üzere pek çok veri tabanıyla uyumludur.",
+      "bulletPoints": [
+        "Açık kaynak kodludur, ücretsiz indirilir ve geniş bir geliştirici topluluğunun ürettiği belgelere kolayca ulaşılır.",
+        "Değişken adlarında büyük/küçük harf duyarlıdır ($ad ile $AD farklıdır); ancak if, else, echo gibi anahtar kelimelerde, fonksiyon ve sınıf adlarında harf duyarlılığı yoktur.",
+        "Hata yakalama ve uyarı görüntüleme mekanizmaları sayesinde geliştiricinin hataları erken fark etmesini sağlar.",
+        "Çoklu güvenlik katmanları sunar ve veri tabanı bağlantılarıyla dinamik web projeleri geliştirilmesine olanak tanır."
+      ],
+      "examTip": "Yazılılarda PHP'nin istemci değil sunucu taraflı çalıştığını ve yalnızca değişken adlarında büyük/küçük harf duyarlılığı olduğunu mutlaka vurgula.",
+      "commonMistake": "PHP'deki echo, if, while gibi komutların da değişkenler gibi büyük/küçük harfe duyarlı olduğunu sanmak veya dosya uzantısını .html bırakmak.",
+      "codeExample": "<!DOCTYPE html>\n<html lang=\"tr\">\n<body>\n  <h1>Merhaba PHP</h1>\n  <?php\n    // PHP blokları <?php ile başlar ve ?> ile biter\n    $dersAdi = \"Web Programcılığı\";\n    ECHO \"Ders: \" . $dersAdi; // Anahtar sözcükte büyük harf çalışır\n  ?>\n</body>\n</html>",
+      "textDiagram": "PHP Harf Duyarlılığı Özeti:\n  - Değişkenler ($sayi vs $Sayi)   --> DUYARLI (Farklı iki değişken)\n  - Komutlar (echo vs ECHO)         --> DUYARSIZ (Aynı işlev)\n  - Fonksiyon/Sınıf Adları          --> DUYARSIZ"
+    },
+    {
+      "heading": "PHP Kullanım Alanları ve İstemci–Sunucu İletişim Modeli",
+      "coreIdea": "PHP, tarayıcıda değil doğrudan sunucu üzerinde çalıştırılan bir betik dilidir. Bir kullanıcı tarayıcıdan 'index.php' gibi bir sayfa istediğinde istek önce web sunucusuna (örneğin Apache veya IIS) ulaşır. Sunucu dosyanın .php uzantılı olduğunu görünce onu PHP yorumlayıcısına aktarır. Yorumlayıcı kodları okuyup çalıştırdıktan sonra ürettiği sonucu saf HTML çıktısı hâlinde web sunucusuna geri verir; tarayıcıya yalnızca bu HTML yanıtı ulaşır. Bu mimari sayesinde dinamik web sitelerinden e-ticaret ve içerik yönetim sistemlerine (CMS) kadar çok geniş bir alanda kullanılır.",
+      "bulletPoints": [
+        "Dinamik web sayfaları hazırlama, kullanıcıya özel içerik sunma ve e-ticaret platformları geliştirme başlıca kullanım alanlarıdır.",
+        "Sunucu üzerinde klasör ve dosya oluşturma, okuma, güncelleme ve silme işlemlerini doğrudan gerçekleştirebilir.",
+        "Veri tabanları üzerinde CRUD (Oluştur, Oku, Güncelle, Sil) işlemleri yaparak verileri kalıcı biçimde yönetir.",
+        "GD ve ImageMagick gibi kütüphanelerle görselleri kesme, boyutlandırma, döndürme, ayrıca çizgi veya pasta grafikleri üretme ve CMS/GUI uygulamaları geliştirme imkânı sunar."
+      ],
+      "examTip": "Sınavda tarayıcıda 'Sayfa Kaynağını Görüntüle' yapıldığında neden PHP kodlarının görünmediğini sorarlarsa, sunucuda yorumlanıp yalnızca HTML çıktısı gönderildiğini yaz.",
+      "commonMistake": "Tarayıcının PHP kodlarını doğrudan yorumladığını düşünmek; oysa tarayıcı yalnızca sunucudan gelen HTML/CSS/JS çıktısını işler.",
+      "codeExample": "<?php\n// Sunucuda çalışan PHP kodu:\n$saat = 14;\necho \"<p>Şu an saat bilgisi: \" . $saat . \":00</p>\";\n\n/* Tarayıcıya gönderilen saf HTML çıktısı:\n   <p>Şu an saat bilgisi: 14:00</p>\n*/\n?>",
+      "textDiagram": "İstemci - Sunucu İletişim Akışı:\n\n[Tarayıcı (İstemci)] --(1. HTTP İsteği: index.php)--> [Web Sunucusu (Apache)]\n                                                               |\n                                                     (2. PHP Yorumlayıcıya İlet)\n                                                               v\n[Tarayıcı (İstemci)] <--(4. Saf HTML Yanıtı)--------- [PHP Motoru Çıktı Üretir]"
+    },
+    {
+      "heading": "Bileşenleri Ayrı Kurma: PHP, Apache ve MySQL Yapılandırması",
+      "coreIdea": "PHP ile yerel ortamda geliştirme yapabilmek için PHP yorumlayıcısı, web sunucusu (Apache) ve veri tabanı sunucusu (MySQL) olmak üzere üç temel yazılıma ihtiyaç vardır. Bu yazılımlar ayrı ayrı kurulup birbirine bağlanabilir. PHP dosyaları C:\\php dizinine çıkarıldıktan sonra 'php.ini-development' dosyasının adı 'php.ini' yapılır, 'extension_dir' yolu ayarlanır ve Windows Path ortam değişkenine C:\\php eklenerek komut satırında 'php -v' ile doğrulanır. Apache tarafında ise 'httpd.conf' içinde sunucu adı, varsayılan açılış sayfası ve PHP modül satırları tanımlanıp 'httpd -t' ile söz dizimi denetlenir.",
+      "bulletPoints": [
+        "PHP kurulumunda IIS kullanılacaksa Non Thread Safe, Apache kullanılacaksa Thread Safe sürüm tercih edilir ve php.ini içinde extension_dir = \"C:\\php\\ext\" etkinleştirilir.",
+        "Windows Sistem Özellikleri > Ortam Değişkenleri > Path alanına C:\\php eklenerek her klasörden php komutunun çalışması sağlanır.",
+        "Apache'nin C:\\Apache24\\conf\\httpd.conf dosyasında ServerName localhost yapılır ve DirectoryIndex satırına index.php eklenir.",
+        "Apache'nin PHP ile konuşması için httpd.conf sonuna PHPIniDir, LoadModule php_module ve AddType application/x-httpd-php .php satırları eklenir; httpd -t komutu 'Syntax OK' vermelidir.",
+        "MySQL Installer kurulumunda Server Only seçilip root kullanıcısı için güçlü bir parola belirlenir ve MySQL servisi başlatılır."
+      ],
+      "examTip": "Atölye uygulamalarında httpd.conf dosyasındaki PHPIniDir, LoadModule ve AddType satırlarının ne işe yaradığı sıkça sorulur; üçünü görevleriyle ezberle.",
+      "commonMistake": "php.ini içindeki ';extension_dir' satırının başındaki noktalı virgülü (yorum işaretini) kaldırmayı unutmak veya Apache'de .php tanıtımını yapmadan dosyayı tarayıcıda açmaya çalışmak.",
+      "codeExample": "# Apache httpd.conf içindeki temel PHP bağlantı ayarları:\nServerName localhost\n\n<IfModule dir_module>\n    DirectoryIndex index.php index.html\n</IfModule>\n\nPHPIniDir \"C:\\php\"\nLoadModule php_module \"C:\\php\\php8apache2_4.dll\"\nAddType application/x-httpd-php .php",
+      "textDiagram": "Ayrı Kurulum Bağlantı Yapısı:\n\n[Windows Path: C:\\php] ---> php -v (Sürüm Doğrulama)\n         |\n         v\n[Apache (httpd.conf)] --(LoadModule + PHPIniDir + AddType)--> [PHP Yorumlayıcı]\n         |\n         +--> http://localhost üzerinden .php dosyalarını sunar\n[MySQL80 Servisi] <---> PHP+Apache+MySQL üçlüsüyle yüksek performans"
+    },
+    {
+      "heading": "XAMPP ile Hızlı Kurulum ve İlk PHP Sayfasını Çalıştırma",
+      "coreIdea": "PHP, Apache ve MySQL'i tek tek kurup yapılandırmak yerine XAMPP veya WampServer gibi hepsi bir arada paket yazılımlar kullanılabilir. XAMPP kurulumunda Apache ve PHP zorunlu bileşenlerken MySQL ve phpMyAdmin de geliştirme için seçilmelidir. Kurulum sonrası XAMPP Control Panel üzerinden Apache başlatılır; eğer 80 numaralı port başka bir program tarafından kullanılıyorsa Apache 'Config > httpd.conf' dosyasından port 8080 olarak güncellenir. Hazırlanan .php dosyaları doğrudan masaüstünden değil, XAMPP içindeki 'htdocs' klasörüne kaydedilerek tarayıcıda 'http://localhost/klasorAdi' adresiyle çalıştırılır.",
+      "bulletPoints": [
+        "XAMPP, yerel bilgisayarda test sunucusu ortamı oluşturarak Apache, PHP, MySQL ve phpMyAdmin'i tek panelden yönetmeyi sağlar.",
+        "Port çakışması yaşandığında httpd.conf içinde 'Listen 80' satırı 'Listen 8080', 'ServerName localhost:80' satırı ise 'ServerName localhost:8080' yapılır.",
+        "PHP kodlarını yazmak için Not Defteri yerine renklendirme ve hata uyarısı sunan Visual Studio Code gibi gelişmiş editörler tercih edilir.",
+        "XAMPP kurulu dizindeki htdocs klasörüne proje klasörü (örneğin WebSitem) açılıp içine index.php kaydedildikten sonra tarayıcıdan localhost/WebSitem adresi çağrılır."
+      ],
+      "examTip": "Bir PHP dosyası tarayıcıda kod olarak görünüyorsa ya dosya 'htdocs' dışındadır (file:// ile açılmıştır) ya da XAMPP Apache servisi başlatılmamıştır.",
+      "commonMistake": "index.php dosyasını tarayıcıya sürükleyip file:///C:/... yoluyla açmak; bu durumda Apache çalışmadığı için PHP kodu yorumlanmaz.",
+      "codeExample": "<!-- Dosya Yolu: C:\\xampp\\htdocs\\websitem\\index.php -->\n<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>İlk PHP Sayfam</title>\n</head>\n<body>\n  <h1>Hoş Geldiniz</h1>\n  <?php\n    echo \"<p>Merhaba Dünya! XAMPP çalışıyor.</p>\";\n  ?>\n</body>\n</html>\n<!-- Tarayıcı Adresi: http://localhost/websitem veya http://localhost:8080/websitem -->",
+      "textDiagram": "XAMPP Çalışma Dizini ve Port Mantığı:\n\nC:\\xampp\\htdocs\\websitem\\index.php\n         |\n         +--> Apache (Port 80)   --> http://localhost/websitem\n         +--> Apache (Port 8080) --> http://localhost:8080/websitem"
+    },
+    {
+      "heading": "Değişken Tanımlama Kuralları, Atama ve Birleştirme",
+      "coreIdea": "Değişkenler program içinde verileri geçici olarak saklayan kapsayıcılardır. PHP'de her değişken '$' işaretiyle başlar ve ardından harf ya da alt çizgi ('_') gelir; değişken adı kesinlikle rakamla veya boşlukla başlayamaz ve yalnızca A-z, 0-9 ile '_' karakterlerini içerebilir. Değişken oluştururken C veya Java'daki gibi önceden int, string gibi tür bildirmeye gerek yoktur; '=' atama operatörüyle sağdaki değer soldaki değişkene aktarılır ve değişken her zaman en son atanan değeri taşır. İki metni veya değişkeni yan yana birleştirmek için nokta ('.') operatörü kullanılır.",
+      "bulletPoints": [
+        "Geçerli örnekler: $sayi, $_ad, $ogrenci1; geçersiz örnekler: $1sayi (rakamla başlar), $ad soyad (boşluk içerir), $echo (ayrılmış komut riski/hatalı kullanım).",
+        "Değişken isimleri büyük/küçük harf duyarlıdır; $not ve $Not bellekte iki ayrı değişken olarak tutulur.",
+        "Değer atama sağdan sola işler: $x = 10; sonrasında $x = 25; yazılırsa $x'in güncel değeri 25 olur.",
+        "Metin birleştirmede '+' yerine '.' kullanılır; aritmetik işlemler (+, -, *, /) ise sayısal değer taşıyan değişkenlerle gerçekleştirilir."
+      ],
+      "examTip": "Yazılılarda çıktı sorularında '.' (birleştirme) ile '+' (toplama) operatörlerini karıştırma; print $a . \"+\" . $b ifadesi toplama yapmaz, metin olarak '5+10' yazar.",
+      "commonMistake": "Metinleri birleştirmek için JavaScript veya C# alışkanlığıyla '+' operatörü kullanmak ya da değişken adında boşluk bırakmak ($ad soyad).",
+      "codeExample": "<?php\n$ad = \"Bilişim\";\n$alan = \"Teknolojileri\";\necho $ad . \" \" . $alan . \"<br>\"; // Çıktı: Bilişim Teknolojileri\n\n$sayi1 = 10;\n$sayi2 = 5;\necho \"Toplam: \" . ($sayi1 + $sayi2) . \"<br>\"; // Çıktı: Toplam: 15\necho \"Fark: \" . ($sayi1 - $sayi2) . \"<br>\";   // Çıktı: Fark: 5\necho \"Çarpım: \" . ($sayi1 * $sayi2) . \"<br>\"; // Çıktı: Çarpım: 50\necho \"Bölüm: \" . ($sayi1 / $sayi2);           // Çıktı: Bölüm: 2\n?>",
+      "textDiagram": "Değişken İsimlendirme Kontrolü:\n  [DOĞRU]  $ogrenci_no, $_gecici, $toplam2\n  [YANLIŞ] $2ogrenci (rakamla başlar), $ogrenci no (boşluk var), ogrenci (başında $ yok)"
+    },
+    {
+      "heading": "PHP Veri Tipleri: Temel, Bileşik ve Özel Türler",
+      "coreIdea": "PHP esnek tipli bir dil olsa da değişkenlerin taşıdığı veriler yedi temel tipe ayrılır: String (metin), Integer (tam sayı), Float (ondalıklı sayı), Boolean (mantıksal), Array (dizi), Object (nesne) ve NULL. Metinsel veriler tek veya çift tırnak içine yazılır; ondalıklı sayılarda ayraç olarak virgül değil nokta ('.') kullanılır. Boolean türü yalnızca true veya false değerini alır. Array tek bir değişkende birden çok veriyi listelerken, Object sınıflardan türetilen nesneleri ve '$this->' ile kendi özellik/metotlarına erişimi sağlar. NULL ise değişkene henüz değer atanmadığını veya değerinin bilerek boşaltıldığını gösterir.",
+      "bulletPoints": [
+        "String: Tek ('...') veya çift (\"...\") tırnak içindeki karakter dizileridir (çift tırnak içinde değişken değeri doğrudan okunabilir).",
+        "Integer ve Float: Integer ondalıksız tam sayıları (10, -5), Float ise nokta ile ayrılmış ondalıklı sayıları (10.5) saklar.",
+        "Boolean: Karşılaştırma ve koşullarda kullanılan true (doğru) veya false (yanlış) değerlerini tutar.",
+        "Array ve Object: Array birden fazla değeri tek yapıda tutar; Object ise class şablonundan 'new' ile üretilen nesneleri barındırır.",
+        "NULL: Değer atanmamış veya $x = null; ile içeriği sıfırlanmış değişkenin sahip olduğu özel boş değerdir."
+      ],
+      "examTip": "Ondalıklı sayı yazımında 10,5 yerine mutlaka 10.5 (nokta) kullanılması gerektiğini ve class içinde özelliklere '$this->ozellik' ile erişildiğini unutma.",
+      "commonMistake": "Float veri tipinde ondalık ayıracı olarak virgül ($fiyat = 12,5;) yazmak; bu durum PHP'de sözdizimi hatasına yol açar.",
+      "codeExample": "<?php\n$metin = \"Web Programcılığı\"; // String\n$yil = 2025;                    // Integer\n$oran = 10.5;                   // Float\n$aktif = true;                  // Boolean\n$dersler = array(\"PHP\", \"HTML\", \"MySQL\"); // Array\n$bos = null;                    // NULL\n\nclass Ogrenci {\n  public $ad;\n  public function yazdir() {\n    echo \"Öğrenci: \" . $this->ad;\n  }\n}\n$ogr = new Ogrenci();           // Object\n$ogr->ad = \"Zeynep\";\n$ogr->yazdir();\n?>",
+      "textDiagram": "PHP 7 Temel Veri Tipi:\n  Skaler (Tekil) : String, Integer, Float, Boolean\n  Bileşik        : Array (Dizi), Object (Nesne)\n  Özel           : NULL (Değersiz / Boş)"
+    },
+    {
+      "heading": "Sabit Tanımlama: define() ve const Kullanımı",
+      "coreIdea": "Uygulama çalışırken değerinin hiç değişmemesi gereken veriler (örneğin kurum adı, KDV oranı veya Pi sayısı) değişken yerine sabit (constant) olarak tanımlanır. Sabitler bir kez tanımlandıktan sonra değiştirilemez ve bu yönüyle program güvenliğini artırır. Sabit isimlendirilirken değişken kuralları geçerlidir ancak başına kesinlikle '$' işareti konmaz ve okunabilirlik için geleneksel olarak tamamen BÜYÜK HARF ile yazılır. PHP'de sabit tanımlamak için define() fonksiyonu veya const anahtar kelimesi kullanılır; const her zaman dosyanın en üst düzeyinde tanımlanmalıdır, koşul ya da döngü içinde kullanılamaz.",
+      "bulletPoints": [
+        "define(\"SABIT_ADI\", deger) biçiminde kullanılır; sabit içinde metin, sayı, mantıksal değer veya dizi saklanabilir.",
+        "Modern PHP (8+) sürümlerinde define()'ın 3. parametresi (büyük/küçük harf duyarsızlığı) kaldırıldığı için sabitler her zaman harf duyarlı tanımlanmalıdır.",
+        "const SABIT_ADI = deger; biçimi daha sadedir ancak fonksiyon, if/else veya döngü bloklarının içinde yazılamaz.",
+        "Bir sabit ile aynı isimde değişken ($sayi ile sayi) aynı programda bulunsa bile ikisi tamamen farklı yapılardır; değişkenin güncellenmesi sabiti değiştirmez."
+      ],
+      "examTip": "Yazılılarda 'define() ile const farkı nedir?' sorusu gelirse: const'un dosya başında/üst düzeyde tanımlanması gerektiğini, if veya fonksiyon içinde çalışmayacağını belirt.",
+      "commonMistake": "Sabiti yazdırırken veya tanımlarken başına '$' koymak ($PI) ya da sonradan $PI = 3; gibi yeni değer atamaya çalışmak.",
+      "codeExample": "<?php\n// 1. Yöntem: define() ile sabit tanımlama\ndefine(\"KURUM\", \"Millî Eğitim Bakanlığı\");\ndefine(\"PI\", 3.14);\ndefine(\"MEYVELER\", array(\"Elma\", \"Muz\", \"Portakal\"));\n\necho KURUM . \"<br>\";\necho \"Daire Çevresi: \" . (2 * PI * 10) . \"<br>\";\necho MEYVELER[1] . \"<br>\"; // Çıktı: Muz\n\n// 2. Yöntem: const ile sabit tanımlama (dosya başında)\nconst KDV_ORANI = 0.20;\necho \"KDV: \" . (100 * KDV_ORANI);\n?>",
+      "textDiagram": "Değişken vs Sabit Karşılaştırması:\n  Özellik          | Değişken ($ad)          | Sabit (KURUM)\n  -----------------|-------------------------|------------------------\n  Başlangıç İşareti| $ işareti zorunlu       | $ işareti KULLANILMAZ\n  Değer Değişimi   | İstenildiği kadar       | Tanımlandıktan sonra DEĞİŞMEZ\n  Tanım Yöntemi    | $x = değer;             | define() veya const"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "PHP kodlarının sunucu ve tarayıcı arasındaki çalışma biçimiyle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "PHP kodları doğrudan kullanıcının tarayıcısı tarafından yorumlanır.",
+        "Sunucu .php dosyasını PHP yorumlayıcısında işler ve tarayıcıya saf HTML çıktısı gönderir.",
+        "PHP dosyaları çalıştırılmadan önce mutlaka .exe dosyasına derlenir.",
+        "PHP yalnızca Windows işletim sistemi ve IIS sunucusu üzerinde çalışır."
+      ],
+      "correctIndex": 1,
+      "explanation": "PHP sunucu taraflı bir betik dilidir. Web sunucusu isteği PHP yorumlayıcısına aktarır; üretilen HTML sonucu istemcinin tarayıcısına yanıt olarak döner."
+    },
+    {
+      "question": "Aşağıdaki PHP değişken tanımlamalarından hangisi söz dizimi kurallarına göre GEÇERSİZDİR?",
+      "options": [
+        "$_ogrenciNotu = 85;",
+        "$ders_adi = \"Web Programcılığı\";",
+        "$2sinif = \"12-A\";",
+        "$ToplamPuan = 100;"
+      ],
+      "correctIndex": 2,
+      "explanation": "PHP'de değişken adları $ işaretinden sonra harf veya alt çizgi (_) ile başlamalıdır; rakamla başlayamaz. Bu nedenle $2sinif geçersizdir."
+    },
+    {
+      "question": "XAMPP kullanarak yerel bilgisayarda hazırlanan bir 'index.php' dosyasının Apache üzerinden çalıştırılabilmesi için dosya hangi klasörün içine yerleştirilmelidir?",
+      "options": [
+        "C:\\xampp\\mysql",
+        "C:\\xampp\\htdocs",
+        "C:\\xampp\\php\\ext",
+        "C:\\Windows\\System32"
+      ],
+      "correctIndex": 1,
+      "explanation": "XAMPP'ta Apache web sunucusu projeleri varsayılan olarak kurulum dizini içindeki 'htdocs' klasöründen yayınlar."
+    },
+    {
+      "question": "Aşağıdaki PHP kod bloğu çalıştırıldığında tarayıcı ekranında hangi çıktı görüntülenir?\n<?php\n$a = 4;\n$b = 8;\necho $a . \"+\" . $b;\n?>",
+      "options": [
+        "12",
+        "4+8",
+        "48",
+        "Hata verir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nokta (.) operatörü PHP'de toplama değil metin birleştirme işlemi yapar. Bu yüzden $a değeri, '+' karakteri ve $b değeri yan yana birleştirilerek '4+8' yazdırılır."
+    },
+    {
+      "question": "Aşağıdaki PHP kod parçası çalıştırıldığında ekrana hangi değer yazdırılır?\n<?php\ndefine(\"PUAN\", 20);\n$PUAN = PUAN + 10;\necho PUAN;\n?>",
+      "options": [
+        "30",
+        "10",
+        "20",
+        "PUAN"
+      ],
+      "correctIndex": 2,
+      "explanation": "PUAN bir sabittir ve başında $ işareti yoktur. $PUAN ise ayrı bir değişkendir. Değişkenin değerinin artması PUAN sabitini etkilemez; echo PUAN çıktısı 20 olur."
+    }
+  ]
+}

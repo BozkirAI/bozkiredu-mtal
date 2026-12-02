@@ -1,0 +1,146 @@
+{
+  "id": "12-bilisim-wtiy-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı İçerik Yönetimi",
+  "unitNumber": 1,
+  "title": "Hosting Yönetimi",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Alan Adı (Domain), IP Adresi ve DNS Çözümleme",
+      "coreIdea": "İnternete bağlı her web sunucusu ağ üzerinde benzersiz bir sayısal IP adresiyle tanımlanır; ancak ziyaretçilerin bu karmaşık rakam dizilerini ezberlemesi pratik değildir. Alan adı (domain), bir web sitesinin insanlar tarafından kolayca okunup hatırlanabilen metin tabanlı internet kimliğidir. DNS (Alan Adı Sistemi) ise tıpkı bir telefon rehberinin kişileri numaralarla eşleştirmesi gibi tarayıcıya yazılan alan adını ilgili sunucunun IP adresine çevirerek doğru siteye ulaşılmasını sağlar.",
+      "bulletPoints": [
+        "Alan adı ve barındırma hizmeti olmadan bir web sitesinin World Wide Web ortamında yayınlanması mümkün değildir.",
+        "IP adresleri bilgisayarların ağ iletişiminde kullandığı sayısal kimlikler, alan adları ise kullanıcı dostu adres etiketleridir.",
+        "Tarayıcı adres çubuğuna bir alan adı yazıldığında DNS sunucuları bu ismi saniyeler içinde hedef IP adresine yönlendirir.",
+        "Kurumsal kimliği yansıtan, kısa ve yazımı kolay bir alan adı seçmek ziyaretçilerin siteye tekrar erişimini hızlandırır."
+      ],
+      "examTip": "Yazılı sınavlarda DNS'in görevi sıkça sorulur: 'Alan adını IP adresine çeviren telefon rehberi mantığındaki sistemdir' açıklamasını ve domain-hosting ikilisinin zorunluluğunu net yaz.",
+      "commonMistake": "Alan adını satın alınca sitenin otomatik olarak yayına gireceğini sanmak ya da DNS çözümlemesinin sadece görsel tasarım ayarı olduğunu düşünmek.",
+      "textDiagram": "ALAN ADI VE DNS ÇÖZÜMLEME SÜRECİ\n  [Kullanıcı Tarayıcısı]\n     |\n     | 1. https://ornekokul.k12.tr yazar\n     v\n  [DNS Sunucusu (Telefon Rehberi)]\n     | 2. Alan adını IP adresine çevirir (ör. 192.0.2.45)\n     v\n  [Web Sunucusu (Hosting)]\n     | 3. İstenen web dosyalarını tarayıcıya gönderir"
+    },
+    {
+      "heading": "Alan Adı Uzantıları ve Tescil Süreci (TRABİS)",
+      "coreIdea": "Alan adları, web sitesini işleten kurumun faaliyet alanını ve coğrafi konumunu belli eden standart uzantılara sahiptir. Örneğin ticari işletmeler .com veya .biz, kamu kurumları .gov, üniversiteler .edu, ilk ve ortaöğretim okulları ise .k12 uzantısını kullanır. Alan adı tescili, seçilen adresin yetkili kayıt kuruluşu üzerinden belirli bir süre için kiralanarak başkalarının aynı ismi almasının önlenmesi işlemidir; Türkiye'de .tr uzantılı başvurular TRABİS altyapısı üzerinden yürütülür.",
+      "bulletPoints": [
+        ".com ve .biz ticari şirketler, .org kâr amacı gütmeyen topluluklar, .net ise ağ ve servis sağlayıcıları için kullanılır.",
+        "Devlet daireleri .gov, askerî birimler .mil, bilgi paylaşım platformları ise .info uzantısını tercih eder.",
+        "Eğitim alanında .edu yükseköğretimi, .k12 ise okul öncesi, ilkokul, ortaokul ve lise kurumlarını temsil eder.",
+        "Tescil işleminden önce kayıt portalından alan adının boşta olup olmadığı mutlaka sorgulanmalı, doluysa alternatif ad belirlenmelidir."
+      ],
+      "examTip": "Sınavda uzantı eşleştirme soruları mutlaka çıkar; özellikle .edu (üniversite) ile .k12 (temel eğitim ve ortaöğretim) ayrımını ve .mil (askerî) uzantısını karıştırmamaya dikkat et.",
+      "commonMistake": "Lise web siteleri için .edu uzantısının kullanıldığını düşünmek veya alan adı tescilini ömür boyu mülkiyet sanıp süre yenilemesini unutmak.",
+      "textDiagram": "YAYGIN ALAN ADI UZANTILARI TABLOSU\n+--------+----------------------------------+--------------------------+\n| Uzantı | İngilizce Açılımı                | Kullanım Alanı           |\n+--------+----------------------------------+--------------------------+\n| .com   | Company / Commercial             | Ticari kuruluşlar        |\n| .org   | Organization                     | Ticari olmayan dernekler |\n| .gov   | Government                       | Devlet kurumları         |\n| .edu   | Education                        | Üniversiteler            |\n| .k12   | Kindergarten - 12                | Okul öncesi - Lise       |\n| .net   | Network                          | Ağ ve servis sunucuları  |\n| .mil   | Military                         | Askerî kurumlar          |\n| .info  | Information                      | Bilgi içerikli siteler   |\n| .biz   | Business                         | İş ve ticaret siteleri   |\n+--------+----------------------------------+--------------------------+"
+    },
+    {
+      "heading": "Web Barındırma (Hosting) Hizmeti ve Türleri",
+      "coreIdea": "Bir web sitesinin metinlerini, görsellerini, veri tabanını ve yazılım dosyalarını 7 gün 24 saat internet erişimine açık tutabilmek için kesintisiz çalışan sunucu bilgisayarlarda depolamak gerekir. Bu sunucu üzerinde disk alanı, işlemci gücü ve ağ trafiği kiralama hizmetine hosting (web barındırma) adı verilir. Hizmet sağlayıcılar sitenin ziyaretçi yoğunluğuna ve teknik gereksinimlerine göre paylaşımlı hosting, WordPress hosting, VPS sanal sunucu veya kiralık fiziksel sunucu gibi farklı paketler sunar.",
+      "bulletPoints": [
+        "Alan adı tescil edildikten sonra sitenin çalışabilmesi için uygun bir hosting paketiyle DNS üzerinden eşleştirilmesi şarttır.",
+        "Hosting yalnızca dosya depolama alanı vermez; trafik yönetimi, e-posta servisi, güvenlik duvarı ve SEO araçları da sağlayabilir.",
+        "Paylaşımlı hosting başlangıç projeleri için ekonomikken, yüksek trafikli sitelerde VPS veya kiralık sunucu tercih edilir.",
+        "WordPress hosting paketleri, içerik yönetim sisteminin ihtiyaç duyduğu PHP ve MySQL yapılandırmalarına göre optimize edilir."
+      ],
+      "examTip": "Atölye ve yazılı sorularında hosting türlerini (Paylaşımlı, WordPress, VPS, Kiralık Sunucu) sıralayabilmeli ve domain-hosting bağlantısının nasıl kurulduğunu anlatabilmelisin.",
+      "commonMistake": "Hosting hizmetini yalnızca hard disk alanı kiralama olarak görmek; bant genişliği, sunucu yazılımı ve veri tabanı desteğini göz ardı etmek.",
+      "textDiagram": "HOSTİNG TÜRLERİ VE ÖLÇEK YAPISI\n  [Paylaşımlı Hosting]  -> Aynı sunucu kaynaklarını birden çok site paylaşır\n           |\n  [WordPress Hosting]   -> WordPress hız ve güvenliği için özelleştirilmiştir\n           |\n  [VPS Sanal Sunucu]    -> Fiziksel sunucunun sanallaştırılmış bağımsız bölümü\n           |\n  [Kiralık Sunucu]      -> Tüm donanım kaynakları tek bir projeye ayrılır"
+    },
+    {
+      "heading": "Hosting Yönetim Panelleri (cPanel/Plesk) ve Temel İşlemler",
+      "coreIdea": "Sunucu tarafındaki karmaşık komut satırı işlemlerini görsel bir web arayüzüne dönüştüren araçlara hosting yönetim paneli (kontrol paneli) denir. Yönetici, servis sağlayıcının verdiği erişim bilgileriyle bu panele giriş yaparak teknik sunucu bilgisine gerek duymadan alan adı e-postalarını açabilir, dosya aktarımı yapabilir ve veri tabanlarını düzenleyebilir. Piyasada açık kaynak veya ticari lisanslı cPanel, Plesk gibi pek çok kontrol paneli yaygın biçimde kullanılır.",
+      "bulletPoints": [
+        "E-posta yönetimi sekmesinden alan adına bağlı kurumsal posta hesapları oluşturulur, silinir ve webmail üzerinden okunur.",
+        "Dosya ve FTP (Dosya Transfer Protokolü) hesaplarıyla web dosyaları sunucudaki kök klasöre yüklenir veya düzenlenir.",
+        "Veri tabanı bölümünden MySQL veri tabanları ile kullanıcıları oluşturulup phpMyAdmin aracına erişim sağlanır.",
+        "Güvenlik, SSL sertifikası tanımlama, DNS kayıt düzenleme, yedekleme ve ziyaretçi metrik takibi aynı panelden yürütülür."
+      ],
+      "examTip": "FTP açılımını (File Transfer Protocol) ve kontrol panelinde yapılabilen en az dört temel işlemi (e-posta, FTP, veri tabanı, yedekleme/SSL) eksiksiz sayabilmek sınavda tam puan getirir.",
+      "commonMistake": "Hosting kontrol paneli şifresi ile WordPress yönetici paneli şifresinin aynı olduğunu sanmak.",
+      "textDiagram": "HOSTİNG KONTROL PANELİ BİLEŞENLERİ\n+------------------------------------------------------------------+\n|                  HOSTİNG YÖNETİM PANELİ (cPanel/Plesk)           |\n+-------------------+--------------------+-------------------------+\n| Dosya & FTP       | Veri Tabanı        | E-posta & Güvenlik      |\n| - Dosya Yöneticisi| - MySQL Oluşturma  | - Kurumsal E-posta      |\n| - FTP Hesapları   | - phpMyAdmin       | - SSL & DNS Ayarları    |\n| - Yedekleme       | - Kullanıcı Yetki  | - Metrikler & Loglar    |\n+-------------------+--------------------+-------------------------+"
+    },
+    {
+      "heading": "Yerel Sunucu Kurulumu ve WordPress Kurulum Adımları",
+      "coreIdea": "Açık kaynak kodlu bir içerik yönetim sistemi olan WordPress, doğrudan hosting sağlayıcısından kurulabileceği gibi geliştirme ve öğrenme amacıyla yerel bilgisayara da kurulabilir. Bunun için önce bilgisayara Apache web sunucusu ile MySQL veri tabanı servisini barındıran yerel sunucu yazılımı yüklenir ve ilgili modüller başlatılır. Ardından indirilen WordPress dosyaları htdocs altındaki proje klasörüne çıkarılır, phpMyAdmin üzerinden veri tabanı oluşturulur ve tarayıcıdaki kurulum sihirbazı tamamlanır.",
+      "bulletPoints": [
+        "Yerel sunucu kontrol panelinde Apache ve MySQL modülleri çalıştırıldığında yeşil gösterge hata olmadığını doğrular.",
+        "tr.wordpress.org adresinden indirilen arşiv, yerel sunucunun htdocs dizini içinde açılan wordpress klasörüne çıkarılır.",
+        "localhost/phpmyadmin adresine girilerek WordPress dosyalarının verilerini tutacak yeni bir veri tabanı tanımlanır.",
+        "localhost/wordpress üzerinden veri tabanı adı, kullanıcı adı, site başlığı, yönetici hesabı ve arama motoru görünürlüğü girilerek kurulum bitirilir."
+      ],
+      "examTip": "Uygulama sınavında kurulum sırası çok önemlidir: 1) Apache+MySQL başlat, 2) htdocs/wordpress klasörüne dosyaları aç, 3) phpMyAdmin'den veri tabanı oluştur, 4) Tarayıcıdan kurulum sihirbazını tamamla.",
+      "commonMistake": "phpMyAdmin'de boş bir veri tabanı oluşturmadan WordPress kurulum sihirbazını çalıştırmaya çalışmak veya Apache/MySQL modüllerini başlatmayı unutmak.",
+      "textDiagram": "YEREL BİLGİSAYARDA WORDPRESS KURULUM AKIŞI\n  1. Yerel Sunucu (XAMPP/WAMP) -> Apache & MySQL [Start -> Yeşil]\n  2. İndirilen WordPress arşivi -> htdocs/wordpress içine çıkarılır\n  3. http://localhost/phpmyadmin -> 'wordpress' veri tabanı oluşturulur\n  4. http://localhost/wordpress  -> Veri tabanı bağlantı bilgileri girilir\n  5. Yönetici Bilgileri -> Site başlığı, kullanıcı adı, parola -> Kurulum Biter"
+    },
+    {
+      "heading": "WordPress Eklenti Kurulum Yöntemleri",
+      "coreIdea": "Kurulum tamamlandıktan sonra web sitesine iletişim formu, güvenlik duvarı, önbellek veya SEO gibi yeni yetenekler kazandırmak için eklentilerden yararlanılır. WordPress yönetim panelindeki Eklentiler menüsü altında bulunan Yeni Ekle ekranından resmi eklenti deposunda anahtar kelime aratarak tek tıkla kurulum yapmak en hızlı yöntemdir. Bunun dışında bilgisayardaki hazır .zip paketleri panelden yüklenebilir ya da eklenti klasörü doğrudan FTP üzerinden sunucuya aktarılabilir.",
+      "bulletPoints": [
+        "Arama yöntemi: wp-admin panelinde Eklentiler -> Yeni Ekle yolundan anahtar kelime yazılır, 'Şimdi Kur' ve ardından 'Etkinleştir' tıklanır.",
+        "ZIP yükleme yöntemi: Aynı ekrandaki 'Eklenti Yükle' düğmesi seçilerek bilgisayardaki sıkıştırılmış eklenti paketi doğrudan sisteme aktarılır.",
+        "FTP yöntemi: Sıkıştırılmış paketten çıkarılan eklenti klasörü sunucudaki wp-content/plugins dizinine gönderilir.",
+        "Bir eklentinin kurulmuş olması çalışması için tek başına yetmez; kullanılabilmesi için mutlaka etkinleştirilmesi gerekir."
+      ],
+      "examTip": "Sınavda 'WordPress'te eklenti kurmanın üç yolu nedir?' sorusuna 1) Panelden arama yöntemi, 2) .zip dosyası yükleme, 3) FTP ile yükleme cevabını ver ve en pratiğinin arama yöntemi olduğunu belirt.",
+      "commonMistake": "Eklentiyi 'Şimdi Kur' ile indirdikten sonra 'Etkinleştir' butonuna basmayı unutup eklentinin neden çalışmadığını aramak.",
+      "codeExample": "Yönetici Paneli Yolu:\n  localhost/wp-admin -> Eklentiler -> Yeni Ekle\n\n3 Eklenti Kurulum Yöntemi:\n  1. Arama Yöntemi : Anahtar kelime -> Şimdi Kur -> Etkinleştir\n  2. ZIP Yöntemi   : Eklenti Yükle -> .zip Dosyası Seç -> Şimdi Kur -> Etkinleştir\n  3. FTP Yöntemi   : Klasörü wp-content/plugins/ dizinine yükle -> Panelden Etkinleştir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İnternet kullanıcılarının sayısal IP adreslerini ezberlemek zorunda kalmadan alan adları üzerinden web sitelerine ulaşmasını sağlayan temel sistem aşağıdakilerden hangisidir?",
+      "options": [
+        "FTP (File Transfer Protocol)",
+        "DNS (Domain Name System)",
+        "PHP (Hypertext Preprocessor)",
+        "SSL (Secure Sockets Layer)"
+      ],
+      "correctIndex": 1,
+      "explanation": "DNS (Alan Adı Sistemi), tıpkı bir telefon rehberi gibi kullanıcıların yazdığı alan adlarını web sunucularının sayısal IP adreslerine çevirerek sitelere erişim sağlar."
+    },
+    {
+      "question": "Bir meslek lisesi veya ilköğretim kurumunun resmi web sitesi için kullanılması gereken en uygun alan adı uzantısı hangisidir?",
+      "options": [
+        ".edu",
+        ".mil",
+        ".k12",
+        ".biz"
+      ],
+      "correctIndex": 2,
+      "explanation": ".edu uzantısı üniversiteler için kullanılırken .k12 uzantısı okul öncesi, ilkokul, ortaokul ve lise düzeyindeki eğitim kurumları için ayrılmıştır."
+    },
+    {
+      "question": "Yerel bilgisayarda WordPress kurulumu yapan bir öğrenci, dosyaları htdocs/wordpress klasörüne çıkardıktan sonra tarayıcıda veri tabanı oluşturmak için hangi adrese girmelidir?",
+      "options": [
+        "http://localhost/wp-admin",
+        "http://localhost/phpmyadmin",
+        "http://localhost/cpanel",
+        "http://localhost/htdocs"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yerel sunucuda MySQL veri tabanı oluşturma işlemi tarayıcı üzerinden http://localhost/phpmyadmin adresindeki phpMyAdmin arayüzüyle yapılır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi cPanel veya Plesk gibi hosting yönetim panelleriyle doğrudan yapılan işlemlerden biri değildir?",
+      "options": [
+        "Kurumsal e-posta hesapları açma ve yönetme",
+        "FTP hesapları ve sunucu dosyalarını yönetme",
+        "Veri tabanı oluşturma ve yedekleme yapma",
+        "Gutenberg blok editöründe blog yazısı yayınlama"
+      ],
+      "correctIndex": 3,
+      "explanation": "Blog yazısı hazırlama ve yayımlama işlemi hosting kontrol panelinden değil, WordPress yönetici paneli (wp-admin) içerisindeki Gutenberg editöründen yapılır."
+    },
+    {
+      "question": "WordPress yönetim panelinde arama yöntemiyle bulunan bir eklentinin sitede aktif olarak çalışmaya başlaması için 'Şimdi Kur' işleminden sonra yapılması gereken zorunlu adım nedir?",
+      "options": [
+        "Etkinleştir düğmesine tıklamak",
+        "Bilgisayarı yeniden başlatmak",
+        "phpMyAdmin üzerinden tabloları silmek",
+        "Alan adını yeniden tescil etmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "WordPress'te kurulan her eklenti pasif durumda bekler; işlevinin siteye yansıması için mutlaka 'Etkinleştir' butonuna tıklanmalıdır."
+    }
+  ]
+}

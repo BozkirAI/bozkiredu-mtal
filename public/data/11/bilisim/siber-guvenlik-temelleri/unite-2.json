@@ -1,0 +1,136 @@
+{
+  "id": "11-bilisim-sgt-u2",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 2,
+  "title": "Bilgi Toplama Teknikleri",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Pasif Bilgi Toplama ve IP Tabanlı Keşif Yöntemleri",
+      "coreIdea": "Pasif bilgi toplama, hedef sistemle doğrudan ağ bağlantısı kurmadan kamuya açık veri tabanları ve arama motorları üzerinden bilgi derleme tekniğidir; bu nedenle hedef sunucuda iz veya log kaydı bırakmaz.",
+      "bulletPoints": [
+        "ICANN küresel IP ve alan adı tahsisini koordine ederken, RIPE NCC Avrupa, Orta Doğu ve Orta Asya bölgesindeki IP kayıtlarını yönetir.",
+        "Whois sorguları bir IP bloğunun veya alan adının kayıtlı olduğu kurumu, iletişim bilgilerini ve tarihçesini gösterir.",
+        "SHODAN CLI terminal üzerinden açık kaynak istihbarat (OSINT) sorguları yaparak hedef IP'nin açık port ve servis özetlerini getirir.",
+        "Bing arama motorunda 'ip:' operatörü aynı IP adresinde barındırılan diğer alan adlarını görmeye, IP Location ise yaklaşık coğrafi konumu bulmaya yarar."
+      ],
+      "examTip": "Yazılı sınavda pasif ve aktif bilgi toplama arasındaki temel fark sorulur: Pasif yöntemde hedefle doğrudan paket alışverişi yapılmaz ve hedef sistemde erişim kaydı (log) oluşmaz.",
+      "commonMistake": "Whois veya Shodan.io üzerinden yapılan sorguların hedef sunucuya doğrudan tarama paketi gönderdiğini düşünmek yanlıştır; bu sorgular aracı veri tabanlarından okunur.",
+      "codeExample": "# Yetkili Kurumsal OSINT Denetimi Örnekleri\nwhois ornek-kurum.edu.tr            # Alan adı kayıt ve yetkili DNS bilgilerini gör\nshodan host 203.0.113.10            # Shodan indeksindeki açık port ve servis özetini al\n# Tarayıcı / Web Kaynağı: https://www.ripe.net üzerinden IP bloğu sahibini sorgula"
+    },
+    {
+      "heading": "Alan Adları (Domain) Üzerinden Pasif Keşif Araçları",
+      "coreIdea": "Alan adları üzerinden yapılan pasif analizler, bir kurumun dışa açık dijital varlıklarını, alt alan adlarını, e-posta adreslerini ve DNS altyapısını haritalamak için kullanılır.",
+      "bulletPoints": [
+        "NS.TOOLS web arayüzü DNS kayıtlarını, mail sunucularını ve alan adı sağlık bilgilerini hızlıca denetlemeye imkân tanır.",
+        "theHarvester (-d hedef, -b kaynak) arama motorları ve veri kaynaklarından kurumsal e-posta adresleri ile alt alan adlarını toplar; XML/JSON çıktı üretebilir.",
+        "Sublist3r (-d hedef) arama motorlarını kullanarak bir alan adına bağlı alt alan adlarını (subdomain) keşfeder.",
+        "Dnsenum ve Dnsrecon (-t tarama tipi, -d alan adı) DNS sunucularını, MX mail kayıtlarını ve IP eşleşmelerini çıkarır.",
+        "LBD (Load Balancing Detector) bir alan adının DNS veya HTTP yük dengeleme kullanıp kullanmadığını tespit eder; Maltego ise tüm varlıklar arası ilişkileri görsel şemaya döker."
+      ],
+      "examTip": "Sınavda araç eşleştirmelerine dikkat et: E-posta + alt alan adı için theHarvester, yük dengeleme tespiti için LBD, görsel varlık grafiği için Maltego, DNS kayıt taraması için dnsenum/dnsrecon kullanılır.",
+      "commonMistake": "LBD aracının e-posta adreslerini veya parolaları topladığını sanmak yanlıştır; LBD yalnızca hedefte DNS/HTTP yük dengeleme (load balancing) bulunup bulunmadığını kontrol eder.",
+      "codeExample": "# Kurumun Kendi Dış Yüzeyini Denetleme Komutları (Kali Linux)\ntheHarvester -d ornek-okul.edu.tr -b duckduckgo -f rapor\nsublist3r -d ornek-okul.edu.tr\ndnsrecon -d ornek-okul.edu.tr -t yand --json dns_rapor.json\nlbd ornek-okul.edu.tr"
+    },
+    {
+      "heading": "Web Kaynakları, Shodan.io, Google Dorking ve OSINT Framework",
+      "coreIdea": "Arama motorlarının gelişmiş filtreleme operatörleri ve internet arşivleri, kurumların farkında olmadan dışarıya açtığı hassas dosya, eski sayfa ve yönetim panellerini tespit etmede kritik rol oynar.",
+      "bulletPoints": [
+        "Viewdns.info HTTP başlıklarını inceleme, ters IP sorgusu ve çevrimiçi ağ kontrolleri için kullanılır; Archive.org ise sitelerin geçmiş yıllardaki anlık görüntülerini saklar.",
+        "Shodan.io cihaz arama motorudur; country, city, port, os, product ve isp filtreleriyle internete açık servisler ve varsayılan parolalı cihazlar denetlenebilir.",
+        "Google Dorking, özel arama operatörleriyle indeksleme hatalarını (açık dizin listeleme, unutulmuş yapılandırma dosyaları) bulmayı sağlar.",
+        "Google Hacking Database (GHDB / Exploit-DB) bilinen riskli arama kalıplarını arşivler; savunma ekipleri kendi alan adlarını bu dorklarla tarayarak sızıntıları kapatır.",
+        "OSINT Framework yüzlerce açık kaynak istihbarat aracını kategorik bir ağaç yapısında sunarak araştırmacıyı doğru araca yönlendirir."
+      ],
+      "examTip": "Shodan filtrelerinde işletim sistemi için 'os:', ülke için 'country:', şehir için 'city:', port için 'port:', ürün için 'product:' yazıldığı yazılı sorularında sıkça yoklanır.",
+      "commonMistake": "Google Dorking'in yalnızca saldırı amaçlı kullanıldığını düşünmek yanlıştır; kurumlar kendi domainlerinde 'site:kurum.com filetype:pdf' gibi sorgularla yanlışlıkla paylaşılmış belgeleri tespit eder.",
+      "codeExample": "# Savunma Amaçlı Kendi Kurumunu Denetleme Sorguları\n# Shodan arama filtresi (kurum IP bloğunda açık eski servis kontrolü):\ncountry:TR city:Istanbul port:23\n\n# Google Dork ile kendi web sunucusunda unutulan dizin listelemelerini bulma:\nsite:ornek-kurum.com intitle:\"index of\"\nsite:ornek-kurum.com filetype:log OR filetype:sql"
+    },
+    {
+      "heading": "Aktif Bilgi Toplama ve Nmap Parametreleriyle Ağ Haritalama",
+      "coreIdea": "Aktif bilgi toplama, hedef ağdaki cihazlara doğrudan test paketleri göndererek erişilebilir sunucuları, açık portları, çalışan servis sürümlerini ve ağ topolojisini doğrulama sürecidir.",
+      "bulletPoints": [
+        "Nmap (Network Mapper) açık kaynaklı en yaygın ağ haritalama aracıdır; gönderdiği paketler hedef güvenlik duvarı ve IDS tarafından loglanabilir.",
+        "Hedef belirlemede dosya girişi (-iL dosya.txt), hariç tutma (--exclude) ve rastgele hedef (-iR) parametreleri esneklik sağlar.",
+        "Keşif ve görünürlük için TCP SYN ping (-PS), ping atlamadan tarama (-Pn), yalnızca canlı cihaz bulma (-sn), detaylı çıktı (-v/-vv), neden gösterme (--reason) ve yalnızca açık portları listeleme (--open) kullanılır.",
+        "Kapsamlı analizlerde tüm 0-65535 port aralığını tarayan -p-, agresif tarama -A ve hız/zamanlama şablonları -T0..-T5 tercih edilir."
+      ],
+      "examTip": "Yazılılarda Nmap parametreleri çok sorulur: '-Pn' hostu canlı varsayıp ping atmadan tarar, '-sn' ise port taramayıp sadece ağdaki aktif cihazları bulur; ikisini sakın karıştırma!",
+      "commonMistake": "Aktif taramanın da pasif keşif gibi hedef sistemde iz bırakmadığını sanmak büyük bir hatadır; Nmap paketleri hedef ağdaki firewall ve IDS kayıtlarına doğrudan yansır.",
+      "textDiagram": "[Aktif Bilgi Toplama Süreci (Nmap)]\n  1. Canlı Cihaz Tespiti (-sn / -PS)\n         |\n  2. Port Durumu Analizi (open | closed | filtered)\n         |\n  3. Servis ve Sürüm Tespiti (-sV)\n         |\n  4. İşletim Sistemi ve Zafiyet Betikleri (-O / --script)"
+    },
+    {
+      "heading": "Nmap Tarama Teknikleri ve Çevrimiçi Port Denetimi",
+      "coreIdea": "Nmap tarama teknikleri IP keşfi, port tarama ve servis/zafiyet betik taraması olarak üçe ayrılır; bu testler mutlaka yetkili olunan ağlarda veya izole laboratuvarlarda yürütülmelidir.",
+      "bulletPoints": [
+        "IP taramalarında tek IP, IP aralığı (192.168.56.101-110), CIDR alt ağ adresi (192.168.56.0/24), alan adı veya -iL ile metin dosyası taranabilir.",
+        "Port taramada -sS (TCP SYN / yarı-açık tarama) üç yollu el sıkışmayı tamamlamadan açık portları hızlıca belirlerken, -sT tam TCP bağlantısı kurar.",
+        "Belirli portları denetlemek için -p 22,23 veya -p 20-30, en yaygın portlar için --top-ports, tüm portlar için -p- kullanılır.",
+        "Servis taramalarında -sV çalışan yazılımın sürümünü saptar; --script parametresi ise NSE betikleriyle zafiyet kontrolü yapar.",
+        "Dışarıdan bir sunucunun hangi portlarının internete açık kaldığını hızlıca görmek için viewdns.info/portscan gibi çevrimiçi araçlar da kullanılabilir."
+      ],
+      "examTip": "Nmap'te '-sS' parametresinin varsayılan ve en hızlı yöntem olan TCP SYN taraması, '-sV' parametresinin ise portlardaki servis ve versiyon bilgisini tespit ettiği sınavda klasik sorudur.",
+      "commonMistake": "Virgülle birden fazla port verirken boşluk bırakmak veya '-sn' ile port sonucu beklemek hatalıdır; örneğin iki port için 'nmap -p 22,23 192.168.56.101' yazılmalıdır.",
+      "codeExample": "# İzole Laboratuvar Ağında (192.168.56.0/24) Nmap Doğrulama Komutları\nnmap -sn 192.168.56.0/24                 # Port taramadan canlı cihazları listele\nnmap -sS -p 20-30 --open 192.168.56.101    # 20-30 arası açık portlara SYN taraması\nnmap -sT -p 443 192.168.56.101             # 443 portuna TCP Connect taraması\nnmap -sV -p 21 --script=ftp-anon 192.168.56.101  # FTP sürüm ve anonim erişim kontrolü"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Hedef sistemle doğrudan iletişim kurmadığı için hedef ağda erişim veya log kaydı oluşturmayan bilgi toplama yöntemi aşağıdakilerden hangisidir?",
+      "options": [
+        "TCP SYN port taraması",
+        "Pasif bilgi toplama",
+        "Agresif Nmap servis taraması",
+        "Aktif ağ haritalama"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pasif bilgi toplama kamuya açık veri tabanları ve arama motorları üzerinden yürütüldüğü için hedef sistemle doğrudan paket alışverişi yapmaz ve log bırakmaz."
+    },
+    {
+      "question": "Aşağıdaki pasif keşif araçlarından hangisi hedef alan adının DNS veya HTTP yük dengeleme (load balancing) kullanıp kullanmadığını test etmek için kullanılır?",
+      "options": [
+        "LBD",
+        "Sublist3r",
+        "Archive.org",
+        "theHarvester"
+      ],
+      "correctIndex": 0,
+      "explanation": "LBD (Load Balancing Detector), belirtilen alan adında DNS veya HTTP tabanlı yük dengeleme yapısının bulunup bulunmadığını kontrol eder."
+    },
+    {
+      "question": "Shodan arama motorunda yalnızca Türkiye'deki, Windows işletim sistemine sahip ve 443 numaralı portu açık sistemleri listelemek isteyen bir güvenlik uzmanı hangi filtre grubunu kullanmalıdır?",
+      "options": [
+        "country:TR os:Windows port:443",
+        "city:TR product:Windows geo:443",
+        "isp:TR hostname:Windows port:443",
+        "region:TR version:Windows tcp:443"
+      ],
+      "correctIndex": 0,
+      "explanation": "Shodan'da ülke için 'country:', işletim sistemi için 'os:' ve port numarası için 'port:' filtre anahtar sözcükleri kullanılır."
+    },
+    {
+      "question": "Bir ağ yöneticisi ping isteklerini (ICMP) engelleyen bir güvenlik duvarının arkasındaki sunucuyu, Nmap'in ping kontrolünü atlayarak taramak istediğinde hangi parametreyi kullanmalıdır?",
+      "options": [
+        "-sn",
+        "-Pn",
+        "-iR",
+        "--top-ports"
+      ],
+      "correctIndex": 1,
+      "explanation": "'-Pn' parametresi Nmap'in hedefi canlı kabul ederek ilk ping keşif aşamasını atlamasını ve doğrudan port taramasına geçmesini sağlar."
+    },
+    {
+      "question": "Nmap ile hedef cihazın portlarında çalışan servislerin yazılım adlarını ve sürüm numaralarını öğrenmek için aşağıdaki parametrelerden hangisi tercih edilir?",
+      "options": [
+        "-sS",
+        "-sV",
+        "-iL",
+        "-T4"
+      ],
+      "correctIndex": 1,
+      "explanation": "'-sV' parametresi açık olduğu belirlenen portlarla iletişim kurarak çalışan servislerin uygulama adını ve sürüm bilgisini saptar."
+    }
+  ]
+}

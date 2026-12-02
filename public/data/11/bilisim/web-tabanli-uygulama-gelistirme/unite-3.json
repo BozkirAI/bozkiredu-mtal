@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-wtug-u3",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 3,
+  "title": "HTML5",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "HTML5 Belge Yapısı, DOCTYPE ve Temel <head> Etiketleri",
+      "coreIdea": "HTML5 belgesi, tarayıcıya dokümanın güncel HTML5 standardında yazıldığını bildiren <!DOCTYPE html> bildirimiyle başlar; bu satır yazılmazsa tarayıcı uyumluluk (Quirks) moduna geçerek stil ve etiketleri hatalı yorumlayabilir. Kök etiket olan <html lang=\"tr\"> iki ana bölümü kapsar: <head> ve <body>. <head> bölümünde kullanıcıya doğrudan görünmeyen fakat sayfanın doğru çalışmasını sağlayan karakter kodlaması (<meta charset=\"utf-8\">), mobil ekran ölçeklemesi (viewport), sekme başlığı (<title>), haricî stil bağlantısı (<link>) ve açıklamalar yer alır; görünür tüm içerik ise <body> içine yazılır.",
+      "bulletPoints": [
+        "<!DOCTYPE html> bildirimi belgenin ilk satırında yer alır ve kapanış etiketi yoktur.",
+        "<meta charset=\"utf-8\"> Türkçe karakterlerin (ç, ğ, ı, ö, ş, ü) bozulmadan görüntülenmesini sağlar.",
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> mobil cihazlarda sayfanın ekran genişliğine oturmasını sağlar.",
+        "HTML dosya adlarında boşluk ve Türkçe karakter kullanmamak (örneğin hakkimda.html, iletisim.html) sunucu hatalarını önler."
+      ],
+      "examTip": "Yazılılarda boş bir HTML5 temel iskeleti yazmanız sıkça istenir: <!DOCTYPE html>, <html lang=\"tr\">, <head> içinde charset='utf-8' ve <title>, ardından <body> yapısını eksiksiz yaz.",
+      "commonMistake": "<head> ile <header> etiketlerini birbirine karıştırmak ve <meta charset=\"utf-8\"> satırını unutup Türkçe karakterlerin bozulmasına yol açmak.",
+      "codeExample": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"MTAL Web Geliştirme Dersi\">\n  <title>Anasayfa</title>\n  <link rel=\"stylesheet\" href=\"stil.css\">\n</head>\n<body>\n  <!-- Tarayıcıda görünecek içerikler buraya yazılır -->\n  <h1>Merhaba HTML5</h1>\n</body>\n</html>"
+    },
+    {
+      "heading": "Başlıklar, Metin Biçimlendirme, Listeler ve Tablolar",
+      "coreIdea": "İçeriği düzenli sunmak için <h1> ile <h6> arasında altı seviyeli başlık etiketleri ve <p> paragraf etiketi kullanılır. HTML5'te yalnızca görsel vurgu yerine anlam taşıyan etiketler öne çıkar: kalınlık için <b> yerine <strong>, eğik yazı için <i> yerine <em>, eklenen metin için <ins>, silinen metin için <del>, alt ve üst simge için <sub> ve <sup> tercih edilir. Maddeli veriler için sıralı (<ol>), sırasız (<ul>) ve tanım (<dl>, <dt>, <dd>) listeleri; düzenli satır-sütun verileri içinse <table> (<thead>, <tbody>, <tfoot>, <tr>, <th>, <td>) kullanılır.",
+      "bulletPoints": [
+        "<h1> en önemli ana başlığı temsil eder; başlık seviyeleri yalnızca yazı boyutunu küçültmek için değil hiyerarşi için seçilmelidir.",
+        "Listelerde type niteliği ile madde işareti/numaralandırma şekli (square, circle, disc, 1, A, a, I) ayarlanabilir.",
+        "Tablolarda satırları birleştirmek için rowspan, sütunları yan yana birleştirmek için colspan özelliği kullanılır.",
+        "HTML5'te tablolar sayfa yerleşimi (tasarım iskeleti) kurmak için değil, yalnızca tablosal veri göstermek için kullanılmalıdır."
+      ],
+      "examTip": "Uygulama sınavlarında 'rowspan' (dikey/satır birleştirme) ile 'colspan' (yatay/sütun birleştirme) farkı ve <b> vs <strong> anlamsal farkı mutlaka sorulur.",
+      "commonMistake": "Tabloda satır (rowspan) ile sütun (colspan) birleştirmeyi karıştırmak ve hücreleri birleştirdikten sonra fazladan <td> hücresi bırakarak tabloyu kaydırmak.",
+      "codeExample": "<h3>Ders Programı Özeti</h3>\n<table border=\"1\" cellpadding=\"6\">\n  <thead>\n    <tr>\n      <th>Saat</th>\n      <th colspan=\"2\">Pazartesi - Salı Dersleri</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td rowspan=\"2\">09:00</td>\n      <td>HTML5</td>\n      <td>CSS3</td>\n    </tr>\n    <tr>\n      <td colspan=\"2\">Atölye Uygulaması</td>\n    </tr>\n  </tbody>\n</table>"
+    },
+    {
+      "heading": "Yerleşim Elemanları: div, span ve HTML5 Anlamsal Etiketler",
+      "coreIdea": "HTML elemanları görüntüleme davranışına göre blok düzeyinde (satırın tüm genişliğini kaplayıp yeni satıra geçiren) ve satır içi (yalnızca içeriği kadar yer kaplayan) olarak ikiye ayrılır. Eski yapılarda tüm bölümler anlamsal olmayan <div> (blok) ve <span> (satır içi) etiketleriyle kurulurdu. HTML5 ile birlikte arama motorlarının ve ekran okuyucuların sayfa yapısını doğrudan anlayabilmesi için anlamsal (semantic) yerleşim etiketleri getirildi: <header>, <nav>, <main>, <section>, <article>, <aside>, <figure>/<figcaption> ve <footer>.",
+      "bulletPoints": [
+        "<div> ve <span> kendi başlarına içerik türü hakkında anlam taşımaz; genellikle CSS veya JavaScript ile gruplama için kullanılır.",
+        "<header> sayfa/bölüm başlığını, <nav> gezinme menülerini, <footer> ise alt bilgi alanını tanımlar.",
+        "<article> kendi başına bağımsız anlamlı bir makale/haberi, <section> ise tematik bir bölümü kapsar.",
+        "<aside> ana içerikle ilişkili yan bilgi kutularını, <figure> ile <figcaption> ise görsel ve altyazısını bir arada tutar."
+      ],
+      "examTip": "Yazılıda 'Anlamsal (semantic) ve anlamsal olmayan etiketlere örnek veriniz' sorusunda <div> ve <span>'ı anlamsal olmayan; <header>, <nav>, <article>, <section>, <footer>'ı anlamsal tarafa yaz.",
+      "commonMistake": "Metnin yalnızca bir kelimesini renklendirmek isterken satır içi <span> yerine blok düzeyindeki <div> kullanarak paragrafı alt satıra kırmak.",
+      "textDiagram": "HTML5 ANLAMSAL SAYFA ŞABLONU\n+---------------------------------------------------+\n| <header>  Site Başlığı ve Logo                    |\n+---------------------------------------------------+\n| <nav>     Anasayfa | Dersler | İletişim           |\n+----------------------------------+----------------+\n| <section>                        | <aside>        |\n|   <article>                      |   Yan Menü /   |\n|     Bağımsız İçerik & <figure>   |   Duyurular    |\n|   </article>                     |                |\n| </section>                       |                |\n+----------------------------------+----------------+\n| <footer>  Telif Hakkı ve Adres Bilgileri          |\n+---------------------------------------------------+"
+    },
+    {
+      "heading": "Medya Etiketleri (img, video, audio) ve Bağlantı (a) Yapısı",
+      "coreIdea": "HTML5 haricî eklentilere ihtiyaç duymadan <img>, <video> ve <audio> etiketleriyle görsel, video ve ses dosyalarını doğrudan tarayıcıda oynatabilir. Görsellerde dosya yolunu belirten src ile görsel yüklenemediğinde veya ekran okuyucularda okunan alt niteliği temel önem taşır. Video ve ses etiketlerinde controls oynatma çubuğunu gösterir; loop tekrar oynatmayı, muted sessiz başlatmayı, poster ise video başlamadan görünen kapak resmini belirler. Sayfa içi (#id), sayfalar arası, dış site, e-posta (mailto:) ve dosya indirme bağlantıları ise <a href=\"...\"> etiketiyle kurulur.",
+      "bulletPoints": [
+        "Bir üst klasördeki dosyaya erişmek için '../', alt klasördeki dosyaya erişmek için 'klasor/dosya' yolu yazılır.",
+        "<video> ve <audio> içinde birden fazla <source> etiketi (mp4, webm, ogg, mp3) tanımlanarak tarayıcı uyumu artırılır.",
+        "<a href=\"...\" target=\"_blank\"> bağlantıyı yeni sekmede açar; <a href=\"#bolum\"> aynı sayfa içindeki id'li konuma gider.",
+        "<a href=\"mailto:bilgi@okul.k12.tr\"> e-posta istemcisini, <a> içine yerleştirilen <img> ise tıklanabilir görsel köprüsü oluşturur."
+      ],
+      "examTip": "Klasör yolu sorularında '../resimler/logo.png' ifadesindeki '../' yapısının bir üst klasöre çıkmak anlamına geldiğini ve target='_blank' özelliğinin yeni sekme açtığını unutma.",
+      "commonMistake": "<img> etiketinde alt özelliğini boş bırakmak veya üst klasöre çıkarken '../' yerine '/' yazıp dosya yolunu bozmak.",
+      "codeExample": "<!-- Medya ve bağlantı örnekleri -->\n<a href=\"https://mtegm.meb.gov.tr\" target=\"_blank\">\n  <img src=\"../gorseller/meb-logo.png\" alt=\"MEB Logosu\" width=\"120\">\n</a>\n\n<video width=\"480\" controls poster=\"kapak.jpg\" preload=\"metadata\">\n  <source src=\"tanitim.mp4\" type=\"video/mp4\">\n  <source src=\"tanitim.webm\" type=\"video/webm\">\n  Tarayıcınız video etiketini desteklemiyor.\n</video>\n\n<a href=\"#yukari\">Sayfa Başına Dön</a> | <a href=\"mailto:info@ornek.com\">Bize Yazın</a>"
+    },
+    {
+      "heading": "HTML5 Form Elemanları ve Doğrulama Özellikleri",
+      "coreIdea": "Kullanıcıdan veri toplamak için tüm giriş kontrolleri <form action=\"hedef\" method=\"post\"> etiketi içine yerleştirilir. action verinin gönderileceği sunucu adresini, method ise aktarım biçimini (URL üzerinden gönderen GET veya gövde içinde gizli gönderen POST) belirler. En yaygın kontrol olan <input>, type niteliğine göre metin (text), parola (password), e-posta (email), sayı (number), tarih (date), onay kutusu (checkbox), tekli seçim (radio), dosya (file), gönder (submit) ve temizle (reset) alanlarına dönüşür. Çok satırlı metin için <textarea>, açılır liste için <select>/<option>/<optgroup> kullanılır.",
+      "bulletPoints": [
+        "Sunucuda veya betikte hangi alanın hangi veriyi taşıdığını ayırt etmek için her form elemanına name niteliği verilmelidir.",
+        "Dosya yükleme (<input type=\"file\">) içeren formlarda method mutlaka 'post' ve enctype='multipart/form-data' olmalıdır.",
+        "<fieldset> ilgili form alanlarını gruplar, <legend> ise bu gruba başlık ekler; tabindex ise Tab tuşu geçiş sırasını ayarlar.",
+        "required, placeholder, minlength, maxlength, min, max, readonly ve disabled özellikleri form girişlerini kontrol altında tutar."
+      ],
+      "examTip": "Yazılıda GET ile POST farkı (adres çubuğunda görünme, dosya yüklemede POST zorunluluğu), aynı gruptaki radio butonların aynı 'name' değerini alması ve <select> yapısı çok sık sorulur.",
+      "commonMistake": "Birden fazla seçenekten sadece birinin seçilmesi gereken radio butonlara farklı 'name' değerleri vererek hepsinin aynı anda işaretlenebilmesine neden olmak.",
+      "codeExample": "<form action=\"kayit.html\" method=\"post\">\n  <fieldset>\n    <legend>Öğrenci Kayıt Formu</legend>\n    <label for=\"ad\">Ad Soyad:</label>\n    <input type=\"text\" id=\"ad\" name=\"adSoyad\" placeholder=\"Adınızı yazın\" required tabindex=\"1\"><br>\n    <label>Sınıf:</label>\n    <input type=\"radio\" name=\"sinif\" value=\"11\" checked> 11\n    <input type=\"radio\" name=\"sinif\" value=\"12\"> 12<br>\n    <label for=\"alan\">Dal:</label>\n    <select id=\"alan\" name=\"dal\">\n      <option value=\"web\">Web Programcılığı</option>\n      <option value=\"ag\">Ağ İşletmenliği</option>\n    </select><br>\n    <textarea name=\"not\" rows=\"3\" cols=\"30\" placeholder=\"Açıklama...\"></textarea><br>\n    <input type=\"submit\" value=\"Kaydet\">\n    <input type=\"reset\" value=\"Temizle\">\n  </fieldset>\n</form>"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir HTML5 belgesinin en üst satırında yer alan '<!DOCTYPE html>' bildirimi yazılmazsa tarayıcıda hangi durum ortaya çıkabilir?",
+      "options": [
+        "Belge otomatik olarak PDF dosyasına dönüştürülür.",
+        "Tarayıcı Quirks Mode (uyumluluk modu) ile çalışarak bazı HTML5 etiketlerini ve CSS stillerini hatalı yorumlayabilir.",
+        "JavaScript kodları sunucuda çalışmaya başlar.",
+        "Tüm Türkçe karakterler İngilizce harflere çevrilir."
+      ],
+      "correctIndex": 1,
+      "explanation": "<!DOCTYPE html> bildirimi tarayıcıya güncel HTML5 standart modunda (Standards Mode) render yapmasını söyler; eksik olduğunda Quirks Mode devreye girip görünüm bozukluklarına yol açabilir."
+    },
+    {
+      "question": "HTML5'te bir web sayfasının üst gezinme menü bağlantılarını kapsamak için en uygun anlamsal (semantic) etiket aşağıdakilerden hangisidir?",
+      "options": [
+        "<div>",
+        "<span>",
+        "<nav>",
+        "<aside>"
+      ],
+      "correctIndex": 2,
+      "explanation": "<nav> etiketi, sayfa içi veya sayfalar arası gezinme bağlantılarını (menüleri) tanımlamak için kullanılan HTML5 anlamsal etiketidir."
+    },
+    {
+      "question": "'sayfalar/iletisim.html' dosyası içinden bir üst klasörde yer alan 'resimler/okul.jpg' görseline ulaşmak için <img> etiketinin src özelliği nasıl yazılmalıdır?",
+      "options": [
+        "src=\"resimler/okul.jpg\"",
+        "src=\"../resimler/okul.jpg\"",
+        "src=\"./sayfalar/okul.jpg\"",
+        "src=\"../../okul.jpg\""
+      ],
+      "correctIndex": 1,
+      "explanation": "Bulunulan 'sayfalar' klasöründen bir üst ana dizine çıkmak için '../' kullanılır, ardından 'resimler/okul.jpg' yolu eklenir."
+    },
+    {
+      "question": "HTML tablosunda bir hücrenin yatay olarak yanındaki iki sütunun genişliğini tek başına kaplamasını sağlamak için hangi özellik kullanılmalıdır?",
+      "options": [
+        "rowspan=\"2\"",
+        "colspan=\"2\"",
+        "cellpadding=\"2\"",
+        "border=\"2\""
+      ],
+      "correctIndex": 1,
+      "explanation": "colspan özelliği yatayda sütunları birleştirmek için, rowspan özelliği ise dikeyde satırları birleştirmek için kullanılır."
+    },
+    {
+      "question": "Kullanıcının fotoğraf yükleyeceği bir HTML5 formunda, verilerin adres çubuğunda görünmemesi ve dosya aktarımının çalışması için <form> etiketinde hangi ayar kullanılmalıdır?",
+      "options": [
+        "method=\"get\"",
+        "method=\"post\" ve enctype=\"multipart/form-data\"",
+        "target=\"_blank\" ve method=\"get\"",
+        "tabindex=\"1\" ve type=\"reset\""
+      ],
+      "correctIndex": 1,
+      "explanation": "Dosya yükleme işleminde GET metodu kullanılmaz; verilerin gövde içinde güvenle taşınması için POST metodu ve multipart/form-data kodlaması gerekir."
+    }
+  ]
+}

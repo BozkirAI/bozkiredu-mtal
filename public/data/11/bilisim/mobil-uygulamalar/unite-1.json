@@ -1,0 +1,112 @@
+{
+  "id": "11-bilisim-mu-u1",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mobil Uygulamalar",
+  "unitNumber": 1,
+  "title": "Mobil Ekosistem, Proje Yapısı ve Yaşam Döngüsü",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Mobil Platformlar: Yerel (Native), Çapraz (Cross-Platform) ve Hibrit",
+      "coreIdea": "Mobil uygulama geliştirirken üç temel yaklaşım vardır. Yerel (Native) geliştirme, Android için Kotlin/Java ve iOS için Swift kullanarak doğrudan işletim sisteminin sunduğu SDK'lara erişir; en yüksek performansı ve kamera/sensör uyumunu sağlar. Çapraz platform (Cross-Platform) yaklaşımlarda ise Flutter (Dart) veya React Native (JavaScript/TypeScript) ile tek kod tabanından hem Android hem iOS çıktı alınır. Hibrit veya PWA yapıları web teknolojilerini bir kabuk içinde çalıştırır. Küçük ekip ve hızlı teslim hedefleniyorsa çapraz platform, donanıma yakın oyun veya yoğun arka plan servisi gerekiyorsa yerel geliştirme seçilir.",
+      "examTip": "Yazılı sınavlarda 'Native ve Cross-Platform uygulama geliştirme arasındaki 2 avantaj ve 2 dezavantajı karşılaştırınız' sorusu sıkça gelir. Performans/donanım erişimi ile tek kod tabanı/maliyet dengesini net yaz.",
+      "textDiagram": "MOBİL GELİŞTİRME YAKLAŞIMLARI\n+-----------------------+-------------------------+-------------------------+\n| Özellik               | Yerel (Native)          | Çapraz (Cross-Platform) |\n+-----------------------+-------------------------+-------------------------+\n| Dil / Araç            | Kotlin (Android), Swift | Dart (Flutter), JS (RN) |\n| Kod Tabanı            | Her platforma ayrı kod  | Tek ortak kod tabanı    |\n| Performans & Donanım  | En yüksek, doğrudan API | Yüksek, köprü/motor ile |\n+-----------------------+-------------------------+-------------------------+",
+      "commonMistakes": [
+        "Flutter veya React Native ile yazılan uygulamanın hiçbir şekilde donanıma erişemeyeceğini sanmak (platform kanallarıyla erişebilir).",
+        "Kotlin'in hem iOS hem Android'de doğrudan aynı XML arayüzünü çalıştırdığını düşünmek.",
+        "Web sitesini tarayıcıda açmayı yerel mobil uygulama sanmak."
+      ]
+    },
+    {
+      "heading": "Android Studio Proje Klasör Yapısı ve Gradle",
+      "coreIdea": "Bir Android (Kotlin) projesi açıldığında dosyalar düzenli bir hiyerarşide yer alır. AndroidManifest.xml dosyası uygulamanın kimlik kartıdır; uygulama adını, ikonunu, başlangıç ekranını (launcher activity) ve kamera/internet gibi izinleri (uses-permission) burada bildiririz. 'java/kotlin' klasöründe ekran mantığını yöneten .kt sınıfları bulunur. 'res' (kaynaklar) klasörü altında arayüz tasarımları (layout/*.xml), görseller (drawable) ve çoklu dil metinleri (values/strings.xml) saklanır. Tüm bu parçaları derleyip dış kütüphaneleri projeye bağlayan yapılandırma sistemi ise Gradle'dır (build.gradle.kts).",
+      "examTip": "Uygulama ve yazılılarda 'İnternet izni nereye yazılır?' veya 'Çoklu dil desteği için metinler hangi klasörde tutulur?' soruları çıkar. İzinler için AndroidManifest.xml, metinler için res/values/strings.xml cevabını unutma.",
+      "textDiagram": "ANDROID PROJE HİYERARŞİSİ\napp/\n ├── manifests/\n │    └── AndroidManifest.xml   (İzinler, Activity tanımları, uygulama adı)\n ├── java/com.okul.uygulama/\n │    └── MainActivity.kt       (Ekran davranışları ve Kotlin kodları)\n ├── res/\n │    ├── layout/activity_main.xml (Görsel ekran tasarımı)\n │    ├── drawable/             (İkonlar, görseller, şekiller)\n │    └── values/strings.xml    (Sabit metinler, renkler, temalar)\n └── build.gradle.kts           (SDK sürümleri ve bağımlılıklar)",
+      "commonMistakes": [
+        "Metinleri doğrudan Kotlin kodu içine gömüp strings.xml kullanmamak (dil desteğini zorlaştırır).",
+        "Yeni bir Activity sınıfı oluşturup AndroidManifest.xml içine kaydetmeyi unutmak.",
+        "res klasöründeki dosya adlarında büyük harf, Türkçe karakter veya boşluk kullanmak (derleme hatası verir)."
+      ]
+    },
+    {
+      "heading": "AndroidManifest.xml, İzinler ve SDK Sürümleri",
+      "coreIdea": "Android'de uygulama güvenliği izin modeline dayanır. Normal izinler (örneğin INTERNET) manifest dosyasında tanımlandığında kurulumda otomatik kabul edilir. Ancak kamera, konum veya rehber gibi hassas (tehlikeli) izinler hem manifeste yazılmalı hem de uygulama çalışırken kullanıcıdan onay penceresiyle istenmelidir. Ayrıca Gradle dosyasında üç kritik sürüm yer alır: minSdk uygulamanın çalışabileceği en eski Android sürümünü, targetSdk uygulamanın test edildiği ve davranış kurallarını esas aldığı hedef sürümü, compileSdk ise derleyicinin kullandığı SDK sürümünü belirler.",
+      "examTip": "Sınavda minSdk ile targetSdk farkı sorulduğunda: 'minSdk uygulamanın kurulabileceği en alt sınırı, targetSdk ise uygulamanın uyumlu tasarlandığı hedef sürümü gösterir' şeklinde açıkla.",
+      "codeExample": "<!-- AndroidManifest.xml içinde izin ve ana ekran tanımı -->\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <uses-permission android:name=\"android.permission.INTERNET\" />\n    <uses-permission android:name=\"android.permission.CAMERA\" />\n\n    <application android:label=\"@string/app_name\">\n        <activity android:name=\".MainActivity\" android:exported=\"true\">\n            <intent-filter>\n                <action android:name=\"android.intent.action.MAIN\" />\n                <category android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>",
+      "commonMistakes": [
+        "Android 12 ve sonrasında LAUNCHER intent-filter'ına sahip Activity'de android:exported=\"true\" özelliğini unutmak.",
+        "Kamera iznini sadece manifeste yazmanın yeni Android sürümlerinde yeterli olacağını sanmak (çalışma zamanı izni de gerekir)."
+      ]
+    },
+    {
+      "heading": "Activity Yaşam Döngüsü (Lifecycle)",
+      "coreIdea": "Mobil cihazlarda kullanıcı bir uygulamayı kullanırken telefon çalabilir, başka uygulamaya geçebilir veya ekranı döndürebilir. Bu durumlarda işletim sistemi ekranı (Activity) farklı durumlardan geçirir. İlk açılışta onCreate() çalışır ve arayüz bağlanır; ardından onStart() ile ekran görünür olur, onResume() ile kullanıcıyla etkileşime geçer. Başka bir pencere öne geldiğinde onPause(), ekran tamamen arka plana düştüğünde onStop(), uygulama kapatılırken veya ekran yönü değişip yeniden kurulurken onDestroy() çağrılır. Örneğin video oynatıcı onPause() içinde duraklatılmazsa ekran kapansa bile ses çalmaya devam eder.",
+      "examTip": "Yazılıların değişmez sorusu Activity yaşam döngüsü sırasıdır: Açılışta onCreate -> onStart -> onResume; arka plana alınırken onPause -> onStop; kapanırken onDestroy sırasını ezberlemek yerine mantığıyla çiz.",
+      "textDiagram": "ACTIVITY YAŞAM DÖNGÜSÜ AKIŞI\n[Başlat] -> onCreate() -> onStart() -> onResume() -> [EKRAN AKTİF]\n                                                          |\n   +------------------ onRestart() <----------------------+ (Kullanıcı geri dönerse)\n   |                                                      v\n   +------------------ onStop() <---- onPause() <---------+ (Başka uygulama açılırsa)\n                          |\n                          v\n                     onDestroy() -> [Ekran Yok Edildi]",
+      "codeExample": "class MainActivity : AppCompatActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n        Log.d(\"YasamDongusu\", \"onCreate: Arayüz oluşturuldu\")\n    }\n\n    override fun onPause() {\n        super.onPause()\n        Log.d(\"YasamDongusu\", \"onPause: Animasyon veya video duraklatılabilir\")\n    }\n\n    override fun onDestroy() {\n        super.onDestroy()\n        Log.d(\"YasamDongusu\", \"onDestroy: Kaynaklar temizlendi\")\n    }\n}",
+      "commonMistakes": [
+        "setContentView() çağrısını onCreate yerine onResume içine yazıp her geri dönüşte arayüzü sıfırlamak.",
+        "Yaşam döngüsü metotlarını override ederken super.onCreate() / super.onPause() satırını silmek.",
+        "Ağır veritabanı veya ağ işlemlerini yaşam döngüsünün ana arayüz iş parçacığında (Main Thread) çalıştırıp ekranı dondurmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir Android projesinde internet erişim izni ve uygulamanın başlangıç Activity tanımı hangi dosyada yer alır?",
+      "options": [
+        "res/values/strings.xml",
+        "AndroidManifest.xml",
+        "res/layout/activity_main.xml",
+        "gradle-wrapper.properties"
+      ],
+      "correctIndex": 1,
+      "explanation": "AndroidManifest.xml uygulamanın temel yapılandırma dosyasıdır; izinler (<uses-permission>), Activity bildirimleri ve başlangıç ekranı burada tanımlanır."
+    },
+    {
+      "question": "Kullanıcı bir mobil uygulamayı kullanırken gelen telefon araması nedeniyle uygulama ekranı kısmen veya tamamen görünmez hale geldiğinde, çalan müziği veya sayacı durdurmak için en uygun yaşam döngüsü metodu hangisidir?",
+      "options": [
+        "onCreate()",
+        "onStart()",
+        "onPause()",
+        "onRestart()"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ekran odak kaybettiğinde veya başka bir ekran öne çıktığında ilk olarak onPause() tetiklenir; medya ve sensör duraklatmaları burada yapılır."
+    },
+    {
+      "question": "build.gradle.kts dosyasında tanımlanan 'minSdk = 24' ayarı neyi ifade eder?",
+      "options": [
+        "Uygulamanın dosya boyutunun en fazla 24 MB olabileceğini",
+        "Uygulamanın en az API Level 24 (Android 7.0) ve üzeri cihazlara kurulabileceğini",
+        "Projede en fazla 24 adet ekran (Activity) bulunabileceğini",
+        "Uygulamanın yalnızca 24 saniye arka planda kalabileceğini"
+      ],
+      "correctIndex": 1,
+      "explanation": "minSdk, uygulamanın çalışması için cihazda bulunması gereken en düşük Android API seviyesini belirtir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi Android projesindeki 'res/drawable' klasöründe dosya adlandırırken derleme hatasına yol açar?",
+      "options": [
+        "okul_logosu.png",
+        "btn_giris_arka_plan.xml",
+        "Ogrenci Kartı.png",
+        "ikon_01.webp"
+      ],
+      "correctIndex": 2,
+      "explanation": "Android kaynak (res) dosya adları yalnızca küçük İngilizce harfler (a-z), rakamlar (0-9) ve alt çizgi (_) içerebilir; büyük harf, boşluk ve Türkçe karakter derleme hatası üretir."
+    },
+    {
+      "question": "Tek bir kod tabanı yazarak hem Android hem iOS için uygulama çıktısı almak isteyen bir MTAL proje ekibinin tercih edeceği teknoloji aşağıdakilerden hangisidir?",
+      "options": [
+        "Yalnızca Swift ile Xcode",
+        "Flutter (Dart)",
+        "Yalnızca XML Layout",
+        "SQLite Veritabanı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Flutter (Dart), tek kod tabanından hem Android hem iOS (ve diğer platformlar) için derleme yapabilen çapraz platform (cross-platform) bir araç kitidir."
+    }
+  ]
+}

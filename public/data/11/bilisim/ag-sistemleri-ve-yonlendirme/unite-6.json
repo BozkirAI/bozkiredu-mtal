@@ -1,0 +1,146 @@
+{
+  "id": "11-bilisim-asy-u6",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Yönlendirme",
+  "unitNumber": 6,
+  "title": "WAN Konsepti",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Point-to-Point (PPP) Bağlantılar ve Katman Yapısı",
+      "coreIdea": "Point-to-Point Protokolü (PPP), seri hatlar üzerinden iki nokta arasında tam çift yönlü (full-duplex) veri çerçevesi taşınmasını ve kimlik doğrulama yapılmasını sağlayan Katman 2 WAN protokolüdür.",
+      "bulletPoints": [
+        "PPP, senkron ve asenkron hatlarda çalışabilir; HDLC çerçeveleme yapısını temel alarak kapsülleme (encapsulation) gerçekleştirir.",
+        "Bağlantı Kontrol Protokolü (LCP) fiziksel katmanda bağlantıyı kurar, test eder, hata algılar ve sıkıştırma/kimlik doğrulama seçeneklerini belirler.",
+        "Ağ Kontrol Protokolü (NCP) ise aynı seri hat üzerinden IP, IPX gibi birden çok Katman 3 ağ protokolünün paralel çalışmasını koordine eder.",
+        "Yönlendiricinin seri arayüzünde 'encapsulation ppp' komutu girilerek varsayılan HDLC yerine PPP aktif hale getirilir."
+      ],
+      "examTip": "Yazılılarda LCP (fiziksel bağlantıyı kurma/yönetme) ile NCP (Katman 3 protokollerini destekleme) görev farkı ve encapsulation ppp komutu sık sorulur.",
+      "commonMistake": "Seri hattın yalnızca tek ucunda encapsulation ppp yazıp karşı ucu HDLC bırakmak bağlantının line protocol down durumuna düşmesine yol açar.",
+      "textDiagram": "PPP Mimari Katmanları:\n+--------------------------------------------------+\n| Ağ Katmanı (Katman 3): IP, IPX                   |\n+--------------------------------------------------+\n| NCP (Ağ Kontrol Protokolü): Katman 3 uyumu       |\n| LCP (Bağlantı Kontrol Protokolü): Kurulum & Test |\n| HDLC Benzeri Çerçeveleme (Kapsülleme)            |\n+--------------------------------------------------+\n| Fiziksel Hat (Senkron / Asenkron Seri Bağlantı)  |\n+--------------------------------------------------+"
+    },
+    {
+      "heading": "PPP Kimlik Doğrulama: PAP ve CHAP Karşılaştırması",
+      "coreIdea": "PPP bağlantılarında karşı tarafın yetkili olduğunu kanıtlamak için iki yönlü açık metin gönderen PAP veya üç yönlü MD5 özetli doğrulama yapan CHAP kullanılır.",
+      "bulletPoints": [
+        "PAP (Parola Doğrulama Protokolü) iki yönlü el sıkışma yapar, kullanıcı adı ve parolayı açık metin (şifresiz) gönderir ve bağlantı kurulduktan sonra tekrar kontrol etmez.",
+        "CHAP (Karşılıklı Tokalaşma Kimlik Doğrulaması) üç yönlü el sıkışma kullanır, parolayı MD5 ile şifreleyerek iletir ve oturum boyunca belirli aralıklarla yeniden sorgular.",
+        "PAP'ta iki yönlendiricinin parolalarının aynı olması şart değilken, CHAP doğrulamasında her iki uçta tanımlanan parolaların birebir eşleşmesi zorunludur.",
+        "Yapılandırmada global modda 'username <ad> password <parola>', seri arayüzde ise 'ppp authentication pap|chap' ve gerekiyorsa 'ppp sent-username' kullanılır."
+      ],
+      "examTip": "Okul sınavlarında PAP ve CHAP'ı karşılaştıran 4 temel özellik (2/3 yönlü el sıkışma, açık/MD5 şifre, periyodik tekrar, parola eşitliği) mutlaka sorulur.",
+      "commonMistake": "CHAP kurarken iki yönlendiricideki kullanıcı adı ve parolaları farklı tanımlamak kimlik doğrulamanın başarısız olmasına neden olur.",
+      "codeExample": "! İki yönlendirici arasında PPP ve CHAP kimlik doğrulama örneği\nAnkara(config)# username Erzurum password Cumhuriyeti\nAnkara(config)# interface Serial0/0/0\nAnkara(config-if)# ip address 23.4.192.1 255.255.255.0\nAnkara(config-if)# encapsulation ppp\nAnkara(config-if)# ppp authentication chap\nAnkara(config-if)# no shutdown"
+    },
+    {
+      "heading": "Standart ve Genişletilmiş Erişim Kontrol Listeleri (ACL)",
+      "coreIdea": "Erişim Kontrol Listeleri (ACL), yönlendirici arayüzlerinden giren (in) veya çıkan (out) paketleri permit/deny kurallarına göre süzerek ağ güvenliği ve trafik kontrolü sağlar.",
+      "bulletPoints": [
+        "Standart ACL (numara aralığı 1–99) yalnızca paketin kaynak IP adresine bakar ve genellikle hedef ağa en yakın arayüze uygulanır.",
+        "Genişletilmiş ACL (numara aralığı 100–199) kaynak/hedef IP'ye ek olarak TCP/UDP/ICMP protokollerini ve eq, gt, lt gibi port operatörlerini denetler.",
+        "Her ACL'nin sonunda görünmez bir 'deny any' kuralı vardır; bu yüzden yalnızca engelleme yazılırsa diğer tüm trafik de engellenir.",
+        "Oluşturulan liste 'ip access-group <no> in|out' ile arayüze bağlanmadıkça paketleri filtrelemeye başlamaz."
+      ],
+      "examTip": "Yazılılarda Standart ACL (1-99, sadece kaynak IP) ve Genişletilmiş ACL (100-199, kaynak+hedef+protokol+port) farkı ile örtük deny any kuralı çok sorulur.",
+      "commonMistake": "ACL satırlarını sadece oluşturup arayüze 'ip access-group ... in|out' komutuyla bağlamayı unutmak listenin etkisiz kalmasına sebep olur.",
+      "codeExample": "! Standart ACL (1-99): Yalnızca kaynak IP kontrolü\nAnkara(config)# access-list 1 permit 29.10.19.24\nAnkara(config)# interface Serial0/0/0\nAnkara(config-if)# ip access-group 1 in\n\n! Genişletilmiş ACL (100-199): FTP engelle, HTTP (80) izin ver\nSamsun(config)# access-list 110 permit tcp host 29.10.19.24 host 192.168.1.254 eq 21\nSamsun(config)# access-list 110 deny tcp 29.10.19.0 0.0.0.255 host 192.168.1.254 eq ftp\nSamsun(config)# access-list 110 permit tcp 29.10.19.0 0.0.0.255 host 192.168.1.254 eq 80"
+    },
+    {
+      "heading": "İsimli Erişim Kontrol Listeleri (Named ACL)",
+      "coreIdea": "İsimli ACL'ler numara yerine anlamlı adlar kullanır ve tüm listeyi silmeden satır numarası yardımıyla tekil kural eklemeye veya çıkarmaya olanak tanır.",
+      "bulletPoints": [
+        "Numaralı ACL'lerde tek bir kuralı düzenlemek zorken, İsimli ACL'de 'no <satir_no>' ile yalnızca istenen satır silinebilir veya araya kural eklenebilir.",
+        "'ip access-list standard <ISIM>' ve 'ip access-list extended <ISIM>' komutlarıyla standart ya da genişletilmiş isimli listeler oluşturulur.",
+        "show access-lists komutu mevcut kuralların sıra numaralarını (10, 20, 30...) gösterir; boş numaraya (ör. 25) yeni kural yerleştirilebilir.",
+        "İsimli listeler de numaralı listeler gibi arayüz modunda 'ip access-group <ISIM> in|out' komutuyla etkinleştirilir."
+      ],
+      "examTip": "Sınavlarda İsimli ACL kullanmanın en büyük avantajının tüm listeyi silmeden satır bazlı ekleme ve silme yapılabilmesi olduğunu vurgula.",
+      "commonMistake": "Numaralı ACL'de olduğu gibi tek satırı düzeltmeye çalışırken yanlışlıkla 'no access-list 110' yazmak listenin tamamını siler.",
+      "codeExample": "! İsimli genişletilmiş ACL oluşturma ve satır numaralı düzenleme\nSamsun(config)# ip access-list extended ENGEL\nSamsun(config-ext-nacl)# 10 permit tcp host 29.10.19.24 host 192.168.1.254 eq 21\nSamsun(config-ext-nacl)# 20 deny tcp 29.10.19.0 0.0.0.255 host 192.168.1.254 eq ftp\nSamsun(config-ext-nacl)# 25 deny tcp host 19.5.19.20 host 192.168.1.254 eq 80\nSamsun(config-ext-nacl)# no 20\nSamsun(config)# interface GigabitEthernet0/1\nSamsun(config-if)# ip access-group ENGEL in\nSamsun# show access-lists"
+    },
+    {
+      "heading": "Ağ İzleme Yazılımları ve Servis Kalitesi (QoS)",
+      "coreIdea": "Wireshark gibi paket analiz araçları ağ trafiğini ayrıntılı incelerken, Servis Kalitesi (QoS) mekanizmaları kritik ve zaman duyarlı trafiğe öncelik vererek tıkanıklığı önler.",
+      "bulletPoints": [
+        "Wireshark, Sguil ve Kibana ağ trafiğini yakalar; Wireshark'ta filtre çubuğu, paket listesi, protokol başlık ağacı ve ham veri alanları yer alır.",
+        "Wireshark'ta Follow > HTTP Stream özelliğiyle istemcinin gönderdiği istekler ile sunucunun 200 OK gibi yanıtları ve olası SQL injection denemeleri izlenir.",
+        "Web ve dosya aktarımlarında kayıp telafisi yapan TCP kullanılırken; ses ve canlı video akışında gecikmeye duyarlı UDP tercih edilir.",
+        "QoS bant genişliğini eşit dağıtmak yerine ses/video gibi kritik uygulamalara öncelik tanıyarak ağ kaynaklarının verimli kullanılmasını sağlar."
+      ],
+      "examTip": "Yazılılarda QoS'in bant genişliğini tüm uygulamalara eşit bölmek için değil, kritik/zaman hassas trafiğe öncelik vermek için kullanıldığı sık sorulur.",
+      "commonMistake": "UDP paketlerinde kayıp olduğunda yeniden iletim yapıldığını sanmak; canlı ses/görüntüde gecikme olmaması için kayıp paketler tekrar istenmez.",
+      "textDiagram": "QoS Trafik Önceliklendirme Akışı:\n[Ses/VoIP (UDP) - Yüksek Öncelik] ----\\ \n[Video Akışı (UDP) - Orta Öncelik] ----+--> [QoS Kuyruk Yönetimi] ---> [WAN Hattı]\n[Dosya İndirme (TCP) - Normal Öncelik]--/"
+    },
+    {
+      "heading": "WAN Ağ Sorunlarının Tespiti ve Giderilmesi",
+      "coreIdea": "WAN bağlantılarında yaşanan erişim kesintileri; fiziksel bağlantı testi, alan adı çözümleme kontrolü ve yönlendirici rota/ACL incelemesiyle adım adım çözülür.",
+      "bulletPoints": [
+        "ping komutu hedefe veya yerel ağ geçidine erişimi test eder; ancak bazı sunucu ve yönlendiricilerin ICMP paketlerini engelleyebileceği unutulmamalıdır.",
+        "tracert (yönlendiricide traceroute) komutu paketin hedefe giderken geçtiği her yönlendirici sekmesini ve gecikme süresini göstererek kopma noktasını bulur.",
+        "Bir web sitesinin IP adresine ping atılabiliyor ancak alan adına erişilemiyorsa sorun DNS sunucu yapılandırmasındadır.",
+        "Yönlendirici sorunlarında yönlendirme tablosunda eksik rota (Rota Hatası) veya yanlış arayüz/yönde uygulanmış engelleme kuralı (ACL Güvenlik Hatası) aranır."
+      ],
+      "examTip": "Senaryo sorularında 'IP'ye ping gidiyor ama alan adına gitmiyor -> DNS hatası' ile 'belirli servise/porta ulaşılamıyor -> ACL hatası' çıkarımları doğrudan sorulur.",
+      "commonMistake": "Ping başarısız olduğunda doğrudan kablonun koptuğunu düşünmek; ICMP güvenlik duvarı veya ACL tarafından engellenmiş de olabilir.",
+      "codeExample": "REM Adım adım WAN arıza tespit komutları (Windows & Router)\nC:\\> ping 192.168.1.1        ! 1. Varsayılan ağ geçidini test et\nC:\\> ping 8.8.8.8            ! 2. Dış IP erişimini test et\nC:\\> ping www.meb.gov.tr     ! 3. DNS çözümlemesini test et\nC:\\> tracert 192.168.2.50    ! 4. Kesintinin olduğu yönlendiriciyi bul\n\n! Yönlendiricide rota ve ACL kontrolü\nAnkara# show ip route\nAnkara# show access-lists"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "PPP bağlantısında seri hat üzerinde fiziksel bağlantıyı kuran, yapılandıran, hata algılayan ve kimlik doğrulama seçeneklerini belirleyen alt protokol hangisidir?",
+      "options": [
+        "NCP (Network Control Protocol)",
+        "LCP (Link Control Protocol)",
+        "ARP (Address Resolution Protocol)",
+        "DHCP (Dynamic Host Configuration Protocol)"
+      ],
+      "correctIndex": 1,
+      "explanation": "LCP (Bağlantı Kontrol Protokolü), PPP bağlantısının fiziksel katmanda kurulması, sürdürülmesi, test edilmesi ve doğrulama parametrelerinin anlaşılmasından sorumludur."
+    },
+    {
+      "question": "PPP kimlik doğrulamasında kullanılan PAP ve CHAP protokolleri karşılaştırıldığında aşağıdaki ifadelerden hangisi yalnızca CHAP'a özgüdür?",
+      "options": [
+        "İki yönlü el sıkışma ile yalnızca bağlantı başında kontrol yapar.",
+        "Kullanıcı adı ve parolayı ağ üzerinden açık metin olarak gönderir.",
+        "Üç yönlü el sıkışma yapar, MD5 şifrelemesi kullanır ve doğrulamayı periyodik olarak tekrarlar.",
+        "Karşılıklı iki yönlendiricide parolaların birbirinden farklı olmasına izin verir."
+      ],
+      "correctIndex": 2,
+      "explanation": "CHAP üç yönlü el sıkışma (challenge-response) ile çalışır, parolayı MD5 özetiyle korur ve bağlantı açıkken belirli aralıklarla kimlik kontrolünü yineler."
+    },
+    {
+      "question": "Bir öğrenci, yalnızca `29.10.19.0/24` ağının `192.168.1.254` sunucusunun HTTP (port 80) servisine erişip FTP servisine (port 21) erişememesini istiyor. Bu kuralı yazmak için hangi ACL türünü seçmelidir?",
+      "options": [
+        "Standart Erişim Kontrol Listesi (1-99)",
+        "Genişletilmiş Erişim Kontrol Listesi (100-199)",
+        "LCP Erişim Kontrol Listesi",
+        "Statik NAT Havuz Listesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Standart ACL yalnızca kaynak IP adresini denetler; hedef IP, TCP/UDP protokolü ve port numarası (21, 80) bazlı filtreleme için Genişletilmiş ACL (100-199) gerekir."
+    },
+    {
+      "question": "Bir bilişim laboratuvarındaki bilgisayardan bir web sunucusunun IP adresine `ping` atılabiliyor ancak alan adı yazıldığında erişim sağlanamıyorsa olası arıza kaynağı nedir?",
+      "options": [
+        "Ağ kablosu fiziksel olarak kopmuştur.",
+        "Bilgisayarın DNS sunucu adresi yanlış yapılandırılmıştır veya DNS sunucuya ulaşılamamaktadır.",
+        "Switch üzerindeki tüm Ethernet portları shutdown durumundadır.",
+        "QoS politikası yalnızca UDP paketlerini engellemektedir."
+      ],
+      "correctIndex": 1,
+      "explanation": "IP adresiyle erişim sağlanıp alan adıyla erişilememesi, isim çözümleme görevini yürüten DNS ayarlarında sorun olduğunu gösterir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi Servis Kalitesi (QoS) yapılandırmasının ağa sağladığı temel faydalardan biri DEĞİLDİR?",
+      "options": [
+        "Ses ve canlı video gibi zaman duyarlı uygulamalara öncelik tanımak",
+        "Bant genişliğini tüm trafik türlerine ve indirmelere körü körüne eşit dağıtmak",
+        "Ağ kaynaklarının daha kontrollü ve verimli kullanılmasını sağlamak",
+        "Yoğun trafik anlarında paket kuyruklama ile tıkanıklık etkisini azaltmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "QoS'in amacı bant genişliğini eşit dağıtmak değil, kritik ve gerçek zamanlı (ses/video) trafik türlerine öncelik vererek kaliteyi korumaktır."
+    }
+  ]
+}

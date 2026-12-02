@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-wtug-u2",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 2,
+  "title": "Web Tasarım İlkeleri",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "İçerik Planlaması, SEO ve Sayfa Taslak (Wireframe) Çalışması",
+      "coreIdea": "Başarılı bir web sitesinin temelinde görsel süslemelerden önce doğru planlanmış içerik yer alır. İçerik; hedef kitleye uygun, sade, dil bilgisi kurallarına özen gösteren metinler ile sayfa hızını yavaşlatmayacak optimize edilmiş görsel ve videolardan oluşmalıdır. Kodlamaya geçmeden önce kağıt üzerinde veya dijital tasarım araçlarıyla bileşenlerin (logo, menü, içerik, alt bilgi) yerleşim taslağı (wireframe) hazırlanır. Böylece hem ekip içi iletişim kolaylaşır hem de eksik veya dağınık bileşen yüzünden oluşacak zaman kaybı önlenir.",
+      "bulletPoints": [
+        "İçerikler metin, resim ve video blokları halinde gruplandırılmalı; gereksiz öğelerle sayfa boğulmamalıdır.",
+        "SEO (Arama Motoru Optimizasyonu) uyumu için özgün başlıklar, konuyla ilgili anahtar kelimeler ve hızlı açılan medya formatları seçilmelidir.",
+        "Üst bilgi (header) alanında genellikle logo, site başlığı ve ana menü; alt bilgi (footer) alanında ise iletişim, telif hakkı ve site haritası yer alır.",
+        "Ziyaretçi alışkanlıklarına uygun yerleşim (örneğin üstte veya solda menü, kolay ulaşılır iletişim bağlantısı) güven duygusunu artırır."
+      ],
+      "examTip": "Yazılı sınavlarda bir web sayfasının temel bölümleri (Header, Navigation/Menü, Banner, Content, Sidebar, Footer) boş bir şema üzerinde verilip yerleştirmemiz istenebilir.",
+      "commonMistake": "Hiç içerik planlaması ve yerleşim taslağı yapmadan doğrudan renk ve animasyon kodlamasına başlamak.",
+      "textDiagram": "STANDART WEB SAYFASI YERLEŞİM TASLAĞI (WIREFRAME)\n+-------------------------------------------------------+\n| [LOGO]      Üst Bilgi (Header) / Banner               |\n+-------------------------------------------------------+\n|  Ana Sayfa  |  Hakkımızda  |  Projeler  |  İletişim   | <- Menü (Nav)\n+-------------+-----------------------------------------+\n| Yan Menü    | Ana İçerik Alanı (Content)              |\n| (Sidebar)   | - Başlık ve gruplanmış metin blokları   |\n| - Kategoriler| - Optimize edilmiş görseller            |\n| - Duyurular |                                         |\n+-------------+-----------------------------------------+\n| Alt Bilgi (Footer): Adres, Telif Hakkı, Site Haritası |\n+-------------------------------------------------------+"
+    },
+    {
+      "heading": "Biçimsellik: Tipografi, Hizalama ve Okunabilirlik",
+      "coreIdea": "Tipografi, yazılı içeriğin ekranda en rahat okunacağı ve estetik görüneceği biçimde düzenlenmesidir. Dijital ekranlarda piksel yapısı nedeniyle tırnaklı (Serif) yazı tipleri yerine köşeleri sade olan tırnaksız (Sans-Serif) yazı tipleri çok daha net okunur. Sayfa genelinde tek tip ve tek boyut yazı kullanmak monotonluk yaratırken aşırı fazla font çeşidi karmaşa doğurur; bu nedenle ana başlık, alt başlık ve gövde metni arasında iki veya üç basamaklı net bir boyut hiyerarşisi kurulmalıdır.",
+      "bulletPoints": [
+        "Ekran okunabilirliği için Arial, Roboto, Open Sans gibi Sans-Serif (tırnaksız) yazı tipleri tercih edilmelidir.",
+        "Gövde metinlerinde ideal boyut genellikle 12–16 px aralığındadır; satır aralığı ve paragraf boşlukları dengeli ayarlanmalıdır.",
+        "Uzun paragraflar sola yaslı veya iki yana yaslı yazılmalı; ortalı hizalama yalnızca kısa başlıklar için kullanılmalıdır.",
+        "Kullanılan yazı tipi ziyaretçinin farklı cihaz ve tarayıcılarında da düzgün görüntülenecek yapıda olmalıdır."
+      ],
+      "examTip": "Sınavda 'Neden web sitelerinde çoğunlukla Sans-Serif yazı tipleri tercih edilir ve uzun metinler neden ortalanmaz?' sorusuna ekran netliği ve göz takibi kolaylığıyla yanıt ver.",
+      "commonMistake": "Uzun açıklama paragraflarını ortalı hizalamak ve ekranda göz yoran süslü veya tırnaklı yazı tipleri kullanmak.",
+      "textDiagram": "TİPOGRAFİ VE HİZALAMA KURALLARI\n  Yazı Tipi Ailesi:\n    [Serif (Tırnaklı)]      -> Times New Roman (Basılı kitap/gazete için ideal)\n    [Sans-Serif (Tırnaksız)] -> Arial, Verdana, Inter (Ekran okumada en net)\n\n  Görsel Hiyerarşi & Hizalama:\n    H1 Başlık (28-32px, Kalın)   -> Ortalanabilir veya sola yaslı\n    H2 Alt Başlık (20-24px)       -> Sola yaslı\n    Paragraf (14-16px, Normal)    -> Daima sola (veya iki yana) yaslı"
+    },
+    {
+      "heading": "Renk Düzeni, Psikolojik Etkiler ve Kontrast",
+      "coreIdea": "Renk seçimi sitenin amacını yansıtırken metinlerin kolay okunmasını da sağlamalıdır. Kırmızı, turuncu ve sarı gibi sıcak renkler enerji, hareket ve dikkat çekicilik uyandırırken; mavi, yeşil ve mor gibi soğuk renkler güven, sakinlik ve profesyonellik hissi verir. Okunabilirliğin altın kuralı ise metin ile zemin arasında yüksek kontrast (zıtlık) oluşturmaktır. Nötr arka planlar (beyaz, açık gri, koyu antrasit) üzerine zıt tonda yazı kullanmak uzun süreli okumayı kolaylaştırır.",
+      "bulletPoints": [
+        "Renk çemberinde birbirinin tam karşısındaki renkler tamamlayıcı (zıt) uyum sağlar; üçgen veya komşu renk şemalarıyla denge kurulur.",
+        "Açık zemin üzerine koyu yazı veya koyu zemin üzerine açık yazı seçimi kontrastı artırır.",
+        "Mavi güven ve teknoloji, yeşil doğa ve huzur, kırmızı ise aciliyet ve dikkat vurgusu gerektiren alanlarda öne çıkar.",
+        "Bir sayfada çok sayıda parlak rengi aynı anda kullanmak yerine 1 ana renk, 1–2 yardımcı renk ve nötr zemin tercih edilmelidir."
+      ],
+      "examTip": "Sıcak renkler (kırmızı, turuncu, sarı), soğuk renkler (mavi, yeşil, mor) ve nötr renkler (siyah, beyaz, gri) sınıflandırmasını karşıtlık/kontrast ilkesiyle birlikte bilmelisin.",
+      "commonMistake": "Sarı zemin üzerine beyaz yazı veya koyu lacivert zemin üzerine siyah yazı gibi düşük kontrastlı renk ikilileri seçmek.",
+      "textDiagram": "RENK GRUPLARI VE KONTRAST DENGESİ\n  Sıcak Renkler : Kırmızı, Turuncu, Sarı  -> Dikkat, enerji, harekete geçirme\n  Soğuk Renkler : Mavi, Yeşil, Mor        -> Güven, denge, kurumsallık\n  Nötr Renkler  : Beyaz, Gri, Siyah       -> Okunabilir arka plan zemini\n\n  Doğru Kontrast:\n    [Beyaz / Açık Gri Zemin] + [Koyu Lacivert / Siyah Yazı]  (Yüksek okunabilirlik)\n    [Koyu Zemin]             + [Açık Gri / Beyaz Yazı]       (Düşük göz yorgunluğu)"
+    },
+    {
+      "heading": "İşlevsellik, Kullanılabilirlik, Güncellik ve Güvenilirlik",
+      "coreIdea": "Bir web sitesi ne kadar şık görünürse görünsün ziyaretçi aradığı bilgiye hızlı ulaşamıyorsa amacına ulaşamaz. İşlevsellik sayfalara sorunsuz erişimi, kullanılabilirlik ise sitenin herkes tarafından kolay anlaşılmasını ifade eder. Geniş içerikli sitelerde site içi arama kutusu, site haritası ve belirgin bir iletişim bölümü bulunmalıdır. Ayrıca özel gereksinimli bireyler, yaşlılar ve farklı kullanıcı gruplarını kapsayan Evrensel Tasarım İlkeleri gözetilmelidir. Güncel tutulan içerikler, hatasız bağlantılar ve imla kurallarına uygun dil kullanımı siteye duyulan güveni pekiştirir.",
+      "bulletPoints": [
+        "Kullanıcı ana sayfadan iç sayfalara en az tıklama sayısıyla erişebilmeli; eski duyurular arşiv bölümüne ayrılmalıdır.",
+        "Site haritası, tüm alt sayfaların düzenli bir özetini sunarak kaybolmayı ve derin tıklama sorunlarını önler.",
+        "Isı haritaları (heatmap) ve ziyaretçi analiz araçları, kullanıcıların en çok nereye tıkladığını ölçerek siteyi güncel tutmaya yardım eder.",
+        "Kırık bağlantılar (404), yazım hataları ve rahatsız edici açılır reklamlar sitenin güvenilirliğini hızla düşürür."
+      ],
+      "examTip": "Yazılıda kullanıcı dostu bir web sitesinde bulunması gereken özellikler sorulduğunda; hızlı yüklenme, site haritası, arama kutusu, iletişim bölümü, mobil uyum ve güncellik maddelerini say.",
+      "commonMistake": "Eski tarihli haber ve duyuruları ana sayfada biriktirerek sitenin güncel kalmadığı izlenimini vermek.",
+      "textDiagram": "KULLANILABİLİR VE GÜVENİLİR SİTE KONTROL LİSTESİ\n  [1] Hızlı yüklenen optimize medya  [2] En fazla 2-3 tıkla hedef içerik\n  [3] Site haritası & site içi arama [4] Görünür iletişim & hakkımızda\n  [5] Yazım hatasız, özgün Türkçe    [6] Kırık link yok, güncel arşiv\n  [7] Isı haritası ile kullanıcı etkileşim analizi"
+    },
+    {
+      "heading": "Tarayıcı Uyumluluğu, Duyarlı (Responsive) Tasarım ve Çıktı Testi",
+      "coreIdea": "Ziyaretçiler web sitelerine masaüstü bilgisayar, dizüstü, tablet ve akıllı telefonlarda farklı işletim sistemleri ve tarayıcılar (Chrome, Firefox, Edge, Safari) üzerinden bağlanır. Bir tarayıcıda sorunsuz görünen tasarım başka bir tarayıcıda kayabilir; bunu önlemek için çapraz tarayıcı testi (cross-browser testing) yapılır. Farklı ekran genişliklerine otomatik uyum sağlayan tasarıma duyarlı (responsive) tasarım denir. CSS3 Medya Sorguları (Media Queries) sayesinde ekran çözünürlüğü düştüğünde menüler ve sütunlar yeni genişliğe göre yeniden şekillenir.",
+      "bulletPoints": [
+        "Duyarlı tasarım yatay kaydırma çubuğu çıkmasını engeller ve arama motorlarında sitenin sıralamasına olumlu katkı sağlar.",
+        "CSS çatıları (framework) hazır duyarlı ızgara sistemleri sunarak farklı ekran boyutları için kod yazımını hızlandırır.",
+        "Masaüstü veya tarayıcı geliştirici araçlarıyla simüle edilen görünümler, gerçek telefon ve tabletlerde de test edilmelidir.",
+        "Kullanıcıların web sayfasını yazıcıdan yazdırma ihtimaline karşı sayfa düzeni, kenar boşlukları ve kâğıt boyutu çıktısı da kontrol edilmelidir."
+      ],
+      "examTip": "Responsive tasarımın tanımını, CSS'teki temel aracının '@media' (Medya Sorguları) olduğunu ve tarayıcı farklılıklarını yakalamak için 'Cross-Browser Testing' yapıldığını mutlaka bil.",
+      "commonMistake": "Web sitesini yalnızca tek bir tarayıcıda ve kendi bilgisayar ekranında test edip mobil cihazlarda ve yazıcı çıktısında bozulmayacağını varsaymak.",
+      "codeExample": "/* CSS3 Medya Sorgusu (Media Query) ile duyarlı yerleşim örneği */\n.kapsayici {\n  width: 1140px;\n  margin: 0 auto;\n  display: flex;\n  gap: 20px;\n}\n\n/* Ekran genişliği 768px ve altına düştüğünde (tablet / telefon) */\n@media screen and (max-width: 768px) {\n  .kapsayici {\n    width: 100%;\n    flex-direction: column;\n    padding: 12px;\n  }\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir web projesine kod yazmaya başlamadan önce sayfa üzerindeki logo, menü, içerik ve alt bilgi konumlarını belirlemek için kağıt üzerinde veya dijital araçlarla yapılan hazırlık çalışması neyi önler?",
+      "options": [
+        "Alan adı tescil ücretinin artmasını",
+        "Eksik bileşen ve yanlış yerleşim nedeniyle yaşanacak zaman kaybını",
+        "Kullanıcının tarayıcı sürümünü güncellemesini",
+        "Sunucudaki işletim sisteminin değişmesini"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tasarım aşamasında yapılan taslak (wireframe) çalışması, sayfa bileşenlerinin yerini önceden netleştirerek sonradan çıkabilecek eksiklikleri ve zaman kaybını engeller."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi web sayfasında tipografi ve okunabilirlik ilkelerine uygun bir uygulamadır?",
+      "options": [
+        "Tüm gövde paragraflarını ekranda ortalı hizalamak",
+        "Dijital ekranlarda daha net göründüğü için Sans-Serif (tırnaksız) yazı tipi seçmek",
+        "Sayfadaki tüm metinlerde tek bir küçük punto (8px) kullanmak",
+        "Koyu mavi arka plan üzerine siyah renkli yazı yazmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sans-Serif yazı tipleri ekran piksel yapısında Serif yazı tiplerine göre daha kolay okunur. Uzun metinler sola yaslı olmalı, başlık ve metinler arasında boyut hiyerarşisi ile yüksek kontrast bulunmalıdır."
+    },
+    {
+      "question": "Çok sayıda alt sayfası bulunan bir kurumsal web sitesinde, ziyaretçilerin aradığı sayfaya fazla tıklama yapmadan tüm bağlantıları tek liste halinde görüp ulaşabilmesini sağlayan bileşen hangisidir?",
+      "options": [
+        "Isı haritası (Heatmap)",
+        "Site haritası (Sitemap)",
+        "Banner reklam alanı",
+        "Sunucu bellek paketi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Site haritası, sitedeki sayfaların bağlantılarını düzenli bir hiyerarşi veya liste halinde sunarak işlevselliği ve gezinme kolaylığını artırır."
+    },
+    {
+      "question": "Bir web sitesinin Google Chrome'da düzgün açılmasına rağmen Safari veya farklı bir tarayıcıda menülerin kaydığı görülüyor. Bu sorunu tasarım sürecinde önceden tespit etmek için hangi test yöntemi uygulanmalıdır?",
+      "options": [
+        "Çapraz tarayıcı testi (Cross-Browser Testing)",
+        "Veri tabanı yedekleme testi",
+        "Alan adı sorgulama testi",
+        "E-posta barındırma testi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çapraz tarayıcı testi, sitenin farklı tarayıcılarda ve farklı sürümlerde tutarlı görünüm ve çalışma sergileyip sergilemediğini denetler."
+    },
+    {
+      "question": "Akıllı telefon, tablet ve masaüstü bilgisayar ekranlarının çözünürlüğüne göre sayfa sütunlarının otomatik yeniden düzenlenmesini sağlayan CSS3 özelliği aşağıdakilerden hangisidir?",
+      "options": [
+        "WYSIWYG Editör",
+        "CSS Media Query (Medya Sorguları)",
+        "HyperText Bağlantısı",
+        "Name Server Kaydı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Duyarlı (responsive) tasarımın temelini oluşturan CSS3 Medya Sorguları (@media), ekran genişliğine göre farklı stil kuralları uygulanmasını sağlar."
+    }
+  ]
+}

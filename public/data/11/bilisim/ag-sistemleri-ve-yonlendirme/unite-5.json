@@ -1,0 +1,146 @@
+{
+  "id": "11-bilisim-asy-u5",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Yönlendirme",
+  "unitNumber": 5,
+  "title": "Dinamik Yönlendirme İşlemleri",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Dinamik Yönlendirme Kavramı ve Protokol Grupları",
+      "coreIdea": "Dinamik yönlendirme protokolleri, ağ topolojisi büyüdüğünde veya bağlantılar koptuğunda yönlendirme tablolarını algoritmalar yardımıyla otomatik güncelleyerek en uygun rotayı seçer.",
+      "bulletPoints": [
+        "Yönlendirme seçiminde sekme sayısı (hop count), bant genişliği, gecikme, yük ve güvenilirlik parametreleri metrik hesabında kullanılır.",
+        "Aynı otonom sistem içinde IGP (RIP, OSPF, EIGRP), farklı otonom sistemler arasında ise EGP (BGP) protokolleri çalışır.",
+        "İşleyişe göre Uzaklık Vektörü (RIP), Bağlantı Durumu (OSPF), Gelişmiş Uzaklık Vektörü/Hibrit (EIGRP) ve Yol Vektörü (BGP) grupları vardır.",
+        "Yönlendirme tablosunda R (RIP), O (OSPF), D (EIGRP) ve B (BGP) harfleri rotanın hangi dinamik protokolle öğrenildiğini gösterir."
+      ],
+      "examTip": "Yazılılarda IGP/EGP ayrımı ile Uzaklık Vektörü (RIP) ve Bağlantı Durumu (OSPF) protokollerinin tablo harflerini ve karşılaştırmasını bilmek gerekir.",
+      "commonMistake": "RIPv1 gibi sınıflı (classful) bir protokolün VLSM/alt ağ maskesi bilgisini taşıdığını varsaymak; sınıfsız (classless) yapı RIPv2, OSPF ve EIGRP'de bulunur.",
+      "textDiagram": "Dinamik Yönlendirme Protokol Sınıflandırması:\n+-----------------------------+-----------------------------+\n|  İç Ağ Geçidi (IGP)         |  Dış Ağ Geçidi (EGP)        |\n|  (Aynı Otonom Sistem - AS)  |  (Otonom Sistemler Arası)   |\n+--------------+--------------+-----------------------------+\n| Uzaklık Vek. | Bağlantı Dur.| Yol Vektörü (Path Vector)   |\n| RIPv1/v2     | OSPF         | BGP (eBGP / iBGP)           |\n| EIGRP (Gelişmiş Uzaklık V.) |                             |\n+--------------+--------------+-----------------------------+"
+    },
+    {
+      "heading": "RIP ve RIPv2 Yapılandırması ve Özellikleri",
+      "coreIdea": "RIP, hedef ağa giden en iyi yolu yalnızca yönlendirici sekme sayısına (hop count) bakarak belirleyen uzaklık vektörü protokolüdür.",
+      "bulletPoints": [
+        "RIP yönetimsel uzaklık değeri 120'dir, en fazla 15 sekmeyi destekler ve 16. sekme ulaşılamaz kabul edilir.",
+        "RIPv1 sınıflı çalışır ve güncellemeleri yayın (broadcast) ile gönderir; RIPv2 sınıfsızdır (VLSM destekler) ve 224.0.0.9 çoklu yayın adresini kullanır.",
+        "RIPv2'de 'version 2' ve 'no auto-summary' komutlarıyla alt ağ maskeleri özetlenmeden komşulara doğru biçimde iletilir.",
+        "Varsayılan rotayı dağıtmak için 'default-information originate', iç ağlara gereksiz RIP paketi göndermemek için 'passive-interface' kullanılır."
+      ],
+      "examTip": "Sınavlarda RIPv1 ve RIPv2 arasındaki 3 temel farkı (sınıflı/sınıfsız, broadcast/224.0.0.9 multicast, VLSM desteği) ve passive-interface amacını mutlaka yaz.",
+      "commonMistake": "RIPv2 yapılandırırken 'no auto-summary' yazmayı unutmak, bölünmüş (subnetted) ağların sınıf sınırında özetlenip paketlerin kaybolmasına yol açar.",
+      "codeExample": "Yonetim(config)# router rip\nYonetim(config-router)# version 2\nYonetim(config-router)# no auto-summary\nYonetim(config-router)# network 172.16.1.0\nYonetim(config-router)# network 192.168.1.0\nYonetim(config-router)# passive-interface GigabitEthernet0/0\nYonetim(config-router)# default-information originate\nYonetim# show ip protocols"
+    },
+    {
+      "heading": "OSPF Yapısı, Alan Türleri ve Maliyet Hesabı",
+      "coreIdea": "OSPF, yönlendiricilerin birbirine LSA paketleriyle topoloji haritası gönderdiği ve SPF (Dijkstra) algoritmasıyla en düşük maliyetli yolu hesapladığı bağlantı durum protokolüdür.",
+      "bulletPoints": [
+        "OSPF yönetimsel uzaklığı 110'dur; çoklu yayın için 224.0.0.5 adresini kullanır ve büyük ağlarda hızlı yakınsama (convergence) sağlar.",
+        "Area 0 omurga alanıdır; tek alanda çalışanlar İç Yönlendirici, farklı OSPF alanlarını bağlayanlar ABR, başka protokole bağlananlar ASBR adını alır.",
+        "network komutunda alt ağ maskesi yerine Wildcard maske (255.255.255.255'ten alt ağ maskesi çıkarılarak bulunur) ve 'area' numarası yazılır.",
+        "OSPF rota maliyeti (Cost = 10^8 / Bant Genişliği) formülüyle hesaplanır; arayüzde 'bandwidth' veya 'ip ospf cost' ile maliyet değiştirilebilir."
+      ],
+      "examTip": "Yazılılarda Wildcard maske hesaplama (/24 -> 0.0.0.255, /25 -> 0.0.0.127), ABR/ASBR tanımları ve OSPF maliyet formülü mutlaka sorulur.",
+      "commonMistake": "OSPF network satırına wildcard yerine normal alt ağ maskesi (ör. 255.255.255.0) yazmak komşuluğun kurulmasını engeller.",
+      "codeExample": "Ege(config)# router ospf 1\nEge(config-router)# network 192.168.10.0 0.0.0.127 area 0\nEge(config-router)# network 85.0.0.0 0.255.255.255 area 0\nEge(config-router)# passive-interface GigabitEthernet0/0\n\n! Arayüz maliyeti veya bant genişliği düzenleme\nEge(config)# interface Serial0/0/1\nEge(config-if)# bandwidth 20000\nEge# show ip route ospf"
+    },
+    {
+      "heading": "Yayın Ağlarında OSPF, Router ID ve Kimlik Doğrulama",
+      "coreIdea": "Çoklu erişimli yayın ağlarında LSA trafiğini azaltmak için DR/BDR seçimi yapılır ve her yönlendirici benzersiz bir Router ID ile kimliklendirilir.",
+      "bulletPoints": [
+        "Yayın ağlarında tüm yönlendiriciler yerine Merkezi Yönlendirici (DR) ve Yedek Merkezi Yönlendirici (BDR) LSA dağıtımını yönetir.",
+        "Router ID belirleme önceliği: 1) Manuel 'router-id' komutu, 2) En yüksek Loopback arayüz IP'si, 3) En yüksek aktif fiziksel arayüz IP'sidir.",
+        "'show ip ospf neighbor' çıktısında DR/BDR ile tam komşuluk 'FULL', diğer yönlendiriciler arasındaki komşuluk ise '2WAY' olarak görünür.",
+        "Güvenlik için alan düzeyinde 'area 0 authentication message-digest' ve arayüz düzeyinde 'ip ospf message-digest-key 1 md5 <anahtar>' tanımlanır."
+      ],
+      "examTip": "Router ID seçim sırası (manuel > loopback > fiziksel IP) ve FULL ile 2WAY durumlarının anlamı okul sınavlarının favori sorularıdır.",
+      "commonMistake": "Loopback arayüzü veya yeni router-id tanımladıktan sonra OSPF sürecini veya yönlendiriciyi yeniden başlatmadan ID'nin hemen değişeceğini sanmak.",
+      "codeExample": "! OSPF Router ID ve MD5 Kimlik Doğrulama\nSube1(config)# router ospf 1\nSube1(config-router)# router-id 1.1.1.1\nSube1(config-router)# area 0 authentication message-digest\nSube1(config-router)# exit\nSube1(config)# interface GigabitEthernet0/0\nSube1(config-if)# ip ospf message-digest-key 1 md5 T29101923C\nSube1# show ip ospf neighbor"
+    },
+    {
+      "heading": "EIGRP Yapısı, K Değerleri ve Paket Türleri",
+      "coreIdea": "EIGRP, hızlı yakınsama sunan, yalnızca ağ değişikliklerinde güncelleme gönderen ve bileşik metrik kullanan gelişmiş bir uzaklık vektörü protokolüdür.",
+      "bulletPoints": [
+        "EIGRP, 255 yönlendirici sekmesine kadar ölçeklenebilir, yönetimsel uzaklığı 90'dır ve yönlendirme tablosunda 'D' ön ekiyle görünür.",
+        "Komşuluk ve rota takibinde Hello, Update, Query, Reply ve ACK olmak üzere beş temel paket türü kullanır.",
+        "Metrik hesaplamasında Bant Genişliği (K1), Yük (K2), Gecikme (K3), Güvenilirlik (K4) ve MTU (K5) ağırlıkları kullanılır; varsayılanlar K1=1, K3=1, diğerleri 0'dır.",
+        "EIGRP komşuluğunun kurulması için aynı otonom sistem (AS) numarasına sahip olmak ve eşit/uygun K değerlerini kullanmak gerekir."
+      ],
+      "examTip": "Yazılılarda EIGRP'nin yalnızca değişiklik olduğunda güncelleme göndermesi, K1 ve K3'ün varsayılan 1 olması ve show ip eigrp topology komutu sorulur.",
+      "commonMistake": "Farklı yönlendiricilerde 'router eigrp <AS>' numarasını farklı yazmak; AS numaraları eşleşmezse komşuluk kurulmaz.",
+      "codeExample": "Afrika(config)# router eigrp 10\nAfrika(config-router)# network 192.168.1.0\nAfrika(config-router)# network 20.0.0.0\nAfrika(config-router)# passive-interface GigabitEthernet0/0\n! Varsayılan K ağırlıkları: K1=1, K2=0, K3=1, K4=0, K5=0\nAfrika(config-router)# metric weight 0 1 0 1 0 0\nAfrika# show ip eigrp topology\nAfrika# show ip route eigrp"
+    },
+    {
+      "heading": "Sınır Ağ Geçidi Protokolü (BGP) ve Otonom Sistemler",
+      "coreIdea": "BGP, internet omurgasında farklı otonom sistemleri (AS) birbirine bağlayan ve yol vektörü (Path Vector) mantığıyla çalışan tek Dış Ağ Geçidi Protokolüdür (EGP).",
+      "bulletPoints": [
+        "Her otonom sistem benzersiz bir AS numarası taşır ve bir yönlendirici üzerinde yalnızca bir BGP AS numarası yapılandırılabilir.",
+        "BGP mesaj türleri; komşuluk başlatan Open, bağlantıyı canlı tutan Keepalive, rota aktaran Update ve hata durumunda sonlandıran Notification'dır.",
+        "Farklı AS'ler arasındaki komşuluğa eBGP, aynı AS içindeki yönlendiriciler arasındaki komşuluğa ise iBGP adı verilir.",
+        "Yapılandırmada 'router bgp <AS>' altında 'neighbor <komsu_IP> remote-as <komsu_AS>' ve duyurulacak ağ için 'network' komutu girilir."
+      ],
+      "examTip": "Sınavlarda BGP'nin internetin temel dış yönlendirme protokolü olduğu, Open/Keepalive/Update/Notification mesajları ve eBGP-iBGP farkı öne çıkar.",
+      "commonMistake": "BGP komşularının OSPF/RIP gibi otomatik keşfedildiğini düşünmek; BGP'de her komşu 'neighbor ... remote-as ...' komutuyla tek tek tanımlanmalıdır.",
+      "codeExample": "! Farklı iki otonom sistem arasında eBGP komşuluk örneği\nR1(config)# router bgp 65001\nR1(config-router)# neighbor 10.1.1.2 remote-as 65002\nR1(config-router)# network 192.168.10.0 mask 255.255.255.0\nR1# show ip bgp summary"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir okul laboratuvarında `192.168.10.0/25` alt ağını OSPF içerisine eklemek isteyen öğrenci, `network` komutunda hangi Wildcard (joker) maskesini kullanmalıdır?",
+      "options": [
+        "0.0.0.255",
+        "0.0.0.127",
+        "255.255.255.128",
+        "0.0.255.255"
+      ],
+      "correctIndex": 1,
+      "explanation": "`/25` alt ağ maskesi `255.255.255.128` değerine karşılık gelir. `255.255.255.255` değerinden çıkarıldığında `0.0.0.127` wildcard maskesi elde edilir."
+    },
+    {
+      "question": "RIP protokolünün 1. ve 2. sürümleri karşılaştırıldığında aşağıdakilerden hangisi yalnızca RIPv2 için doğrudur?",
+      "options": [
+        "Güncellemeleri tüm ağa broadcast (255.255.255.255) ile gönderir.",
+        "Alt ağ maskesi bilgisini güncelleme paketlerinde taşır ve 224.0.0.9 çoklu yayın adresini kullanır.",
+        "En fazla 255 sekme (hop) uzaklıktaki ağlara ulaşabilir.",
+        "Yönetimsel uzaklık değeri 110 olarak tanımlanmıştır."
+      ],
+      "correctIndex": 1,
+      "explanation": "RIPv2 sınıfsız (classless) yönlendirmeyi destekler, alt ağ maskesi bilgisini paketlerde taşır ve güncellemeleri `224.0.0.9` multicast adresine gönderir."
+    },
+    {
+      "question": "Üzerinde hem `192.168.1.1` fiziksel arayüz IP'si hem de `10.10.10.1` Loopback arayüz IP'si bulunan bir yönlendiricide manuel `router-id` tanımlanmamışsa OSPF hangi adresi Router ID olarak seçer?",
+      "options": [
+        "192.168.1.1",
+        "10.10.10.1",
+        "224.0.0.5",
+        "0.0.0.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "OSPF'te manuel `router-id` komutu girilmemişse yönlendirici öncelikle aktif Loopback arayüzlerinin en yüksek IP adresini (`10.10.10.1`) Router ID olarak seçer."
+    },
+    {
+      "question": "Aşağıdaki yönlendirme protokolü ve yönlendirme tablosu ön eki eşleştirmelerinden hangisi yanlıştır?",
+      "options": [
+        "RIP -> R",
+        "OSPF -> O",
+        "EIGRP -> E",
+        "BGP -> B"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yönlendirme tablosunda EIGRP protokolü ile öğrenilen rotalar `E` harfiyle değil `D` (DUAL) ön ekiyle gösterilir."
+    },
+    {
+      "question": "BGP komşuluğunda yönlendiricilerin rota bilgilerini ve otonom sistem yol numaralarını komşularına iletmek için kullandığı mesaj türü aşağıdakilerden hangisidir?",
+      "options": [
+        "Open",
+        "Keepalive",
+        "Update",
+        "Notification"
+      ],
+      "correctIndex": 2,
+      "explanation": "BGP'de komşuluk kurulduktan sonra ağ öneklerini ve AS-Path bilgilerini komşu yönlendiricilere taşıyan mesaj türü `Update` mesajıdır."
+    }
+  ]
+}

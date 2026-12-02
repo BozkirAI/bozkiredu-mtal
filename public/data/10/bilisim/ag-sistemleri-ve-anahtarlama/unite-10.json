@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-asa-u10",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 10,
+  "title": "Anahtar Güvenliği",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Port Güvenliği (Switchport Security) ve Parametreleri",
+      "coreIdea": "Yerel ağda anahtar portlarına yetkisiz yabancı cihazların takılmasını veya MAC taşması saldırılarını engellemek için Port Güvenliği (Switchport Security) uygulanır. Bu özellik sayesinde bir porta yalnızca belirli MAC adreslerinin bağlanmasına izin verilir ve bağlanabilecek en fazla cihaz sayısı sınırlandırılır. Port güvenliğini devreye alabilmek için ilgili arayüzün mutlaka statik Access modunda bulunması gerekir; dinamik modda kalan bir portta port güvenliği komutu hata verir.",
+      "bulletPoints": [
+        "Portta önce 'switchport mode access', ardından 'switchport port-security' komutu çalıştırılmalıdır.",
+        "mac-address: İzin verilen MAC adresi elle (statik) girilebilir veya 'sticky' parametresiyle ilk takılan cihazın MAC adresi dinamik olarak öğrenilip yapılandırmaya sabitlenir.",
+        "maximum: Bir porta aynı anda bağlanabilecek en fazla MAC adresi sayısını 1 ile 132 arasında belirler (varsayılan değer 1'dir).",
+        "aging time: Öğrenilen MAC adreslerinin hafızada ne kadar süre (1-1440 dakika) saklanacağını ayarlar."
+      ],
+      "examTip": "Atölye ve yazılı sınavlarda 'switchport port-security' komutunu yazmadan önce 'switchport mode access' yazmanın zorunlu olduğu ve 'sticky' parametresinin görevi kesinlikle sorulur.",
+      "commonMistake": "Portu Access moduna almadan doğrudan 'switchport port-security' yazmaya çalışıp hata mesajı almak veya maximum sınırını varsayılan 1 bırakıp hub/telefon üzerinden ikinci cihaz bağlamaya çalışmak.",
+      "codeExample": "Port Güvenliği Yapılandırma Örnekleri:\n! Statik MAC tanımlama\nSwitch(config)# interface fastEthernet 0/1\nSwitch(config-if)# switchport mode access\nSwitch(config-if)# switchport port-security\nSwitch(config-if)# switchport port-security mac-address 00E0.B000.B04D\n\n! İlk bağlanan 2 cihazı dinamik (sticky) öğrenme\nSwitch(config)# interface fastEthernet 0/2\nSwitch(config-if)# switchport mode access\nSwitch(config-if)# switchport port-security\nSwitch(config-if)# switchport port-security maximum 2\nSwitch(config-if)# switchport port-security mac-address sticky\nSwitch(config-if)# switchport port-security aging time 60",
+      "textDiagram": "[PC (MAC: 00E0.B000.B04D)] ---> Fa0/1 (Access + Port-Security)\n                                   |\n  Kayıtlı MAC geldi ---> İletim Açık (OK)\n  Yabancı MAC geldi ---> İhlal (Violation) Kuralı Tetiklenir!"
+    },
+    {
+      "heading": "Port Güvenliği İhlal Modları: Shutdown, Restrict ve Protect",
+      "coreIdea": "İzin verilen MAC sınırını aşan veya yetkisiz bir MAC adresinden çerçeve gönderen bir cihaz porta bağlandığında anahtar bir güvenlik ihlali (violation) algılar. Anahtarın bu ihlal anında vereceği tepki yöneticinin seçtiği üç moddan biriyle belirlenir. Varsayılan mod olan Shutdown portu tamamen kapatarak en sert korumayı sağlarken, Restrict ve Protect modları portu kapatmadan yalnızca yetkisiz trafiği düşürür.",
+      "bulletPoints": [
+        "Shutdown (Varsayılan): İhlal anında portu err-disabled durumuna alıp tamamen kapatır, ihlal sayacını artırır. Yetkili cihaz takılsa bile yönetici portu 'shutdown' + 'no shutdown' ile açana kadar çalışmaz.",
+        "Restrict: Portu kapatmaz ancak yetkisiz paketi geçirmez; yöneticiye Syslog uyarı mesajı gönderir ve violation sayacını 1 artırır. Doğru cihaz takılınca iletişim otomatik sürer.",
+        "Protect: Portu kapatmaz ve yetkisiz trafiği engeller; ancak Restrict'ten farklı olarak Syslog kaydı üretmez ve ihlal sayacını artırmaz.",
+        "İhlal durumlarını ve sayaçları kontrol etmek için 'show port-security interface fa0/1' komutu kullanılır."
+      ],
+      "examTip": "Yazılılarda üç ihlal modunu karşılaştıran tablo sorusu sık gelir: 'Port kapanmaz, trafik kesilir, yöneticiye Syslog uyarısı gider ve sayaç artar' tanımı Restrict moduna aittir.",
+      "commonMistake": "Shutdown modunda ihlal oluştuktan sonra yabancı bilgisayarı çıkarıp doğru bilgisayarı takınca portun kendiliğinden açılacağını sanmak; yönetici müdahalesi şarttır.",
+      "codeExample": "İhlal Modlarını Ayarlama ve İzleme:\nSwitch(config-if)# switchport port-security violation shutdown  ! Varsayılan\nSwitch(config-if)# switchport port-security violation restrict  ! Syslog + Sayaç\nSwitch(config-if)# switchport port-security violation protect   ! Sessiz engelleme\n\n! Shutdown sonrası portu yeniden ayağa kaldırma\nSwitch(config-if)# shutdown\nSwitch(config-if)# no shutdown\nSwitch# show port-security interface fastEthernet 0/1",
+      "textDiagram": "İhlal Modu  | Port Kapanır mı? | Syslog Uyarısı | İhlal Sayacı | Doğru Cihazda Açılır mı?\n------------+------------------+----------------+--------------+-------------------------\nShutdown    | Evet (err-dis)   | Evet           | Artar        | Hayır (no shut gerekir)\nRestrict    | Hayır            | Evet           | Artar        | Evet (Otomatik)\nProtect     | Hayır            | Hayır          | Artmaz       | Evet (Otomatik)"
+    },
+    {
+      "heading": "DHCP Snooping, Dinamik ARP Denetimi (DAI) ve IP Source Guard",
+      "coreIdea": "Yerel ağda saldırganlar sahte DHCP sunucusu kurarak istemcilere sahte ağ geçidi dağıtarak (ortadaki adam saldırısı), sahte ARP yanıtlarıyla MAC-IP eşleşmesini zehirleyerek (ARP Spoofing) veya kaynak IP adresini taklit ederek tüm trafiği kendi üzerlerinden geçirebilir. Bu 2. ve 3. katman saldırılarını durdurmak için anahtar üzerinde birbirini tamamlayan üç savunma katmanı birlikte yapılandırılır: DHCP Snooping, Dinamik ARP Denetimi (DAI) ve IP Source Guard.",
+      "bulletPoints": [
+        "DHCP Snooping: 'ip dhcp snooping' ile açılır; yalnızca gerçek DHCP sunucusunun bağlı olduğu porta 'ip dhcp snooping trust' verilir. Güvenilmeyen (untrusted) portlardan gelen DHCP Offer/Ack yanıtları engellenir.",
+        "DHCP Snooping Binding Tablosu: Gerçek sunucudan dağıtılan IP, MAC, VLAN ve port bilgilerini güvenli bir veri tabanında toplar.",
+        "Dinamik ARP Denetimi (DAI): 'ip arp inspection vlan <id>' ile etkinleştirilir; gelen ARP paketlerini DHCP Snooping tablosuyla karşılaştırır ve sahte ARP zehirlenmesini engeller.",
+        "IP Source Guard: Arayüzde 'ip verify source' komutuyla çalışır; DHCP Snooping Binding tablosunda kayıtlı olmayan sahte kaynak IP'li paketlerin geçişini yasaklar."
+      ],
+      "examTip": "Sınavda 'Sahte DHCP sunucusunu önlemek için gerçek sunucu portuna hangi komut yazılır?' sorusuna 'ip dhcp snooping trust' cevabını ver ve DAI ile IP Source Guard'ın DHCP Snooping tablosuna dayandığını unutma.",
+      "commonMistake": "DHCP Snooping özelliğini açtıktan sonra gerçek DHCP sunucusunun bulunduğu uplink portunu 'trust' yapmayı unutup ağdaki hiçbir cihazın IP alamamasına neden olmak.",
+      "codeExample": "DHCP Snooping, DAI ve IP Source Guard Yapılandırması:\n! 1) DHCP Snooping ve Güvenilir Sunucu Portu\nSwitch(config)# ip dhcp snooping\nSwitch(config)# ip dhcp snooping vlan 1\nSwitch(config)# interface fastEthernet 0/4\nSwitch(config-if)# ip dhcp snooping trust\n\n! 2) Dinamik ARP Denetimi (DAI)\nSwitch(config)# ip arp inspection vlan 1\nSwitch(config)# interface fastEthernet 0/4\nSwitch(config-if)# ip arp inspection trust\n\n! 3) İstemci Portunda IP Source Guard\nSwitch(config)# interface fastEthernet 0/1\nSwitch(config-if)# ip verify source\nSwitch# show ip dhcp snooping\nSwitch# show ip source binding",
+      "textDiagram": "[Gerçek DHCP Sunucusu] --(Fa0/4: TRUSTED)--> [ Anahtar ] <--(Fa0/2: UNTRUSTED)-- [Sahte DHCP / Saldırgan]\n                                                |\n                 +------------------------------+------------------------------+\n                 v                              v                              v\n         [DHCP Snooping]                 [DAI (ARP Denetimi)]          [IP Source Guard]\n      Sahte Offer/Ack kesilir         Sahte ARP cevabı kesilir      Sahte kaynak IP kesilir"
+    },
+    {
+      "heading": "VLAN Atlama (VLAN Hopping) Saldırıları ve Önlemleri",
+      "coreIdea": "Normal şartlarda farklı VLAN'lardaki cihazlar yönlendirici olmadan doğrudan görüşemez; ancak hatalı yapılandırılmış anahtar portları üzerinden saldırganlar başka VLAN'lara sızabilir. VLAN Atlama (VLAN Hopping) adı verilen bu saldırılar iki yöntemle yapılır: DTP protokolünü kandırıp portu Trunk hâline getiren Anahtar Sahtekârlığı (Switch Spoofing) ve 802.1Q çerçevesine çift VLAN etiketi koyan Çift Etiketleme (Double Tagging). Her iki saldırı da son kullanıcı portlarının sabitlenmesi ve Native VLAN'ın değiştirilmesiyle tamamen önlenir.",
+      "bulletPoints": [
+        "Switch Spoofing Saldırısı: Dinamik (dynamic auto/desirable) modda kalan bir son kullanıcı portuna saldırgan DTP paketleri göndererek portu Trunk yapar ve tüm VLAN trafiğini dinler.",
+        "Önlem 1 (Access + DTP Kapatma): Tüm son kullanıcı portları 'switchport mode access' yapılmalı, Trunk portlarda ise 'switchport nonegotiate' ile DTP anlaşması kapatılmalıdır.",
+        "Double Tagging Saldırısı: Saldırgan çerçevenin dışına varsayılan Native VLAN (VLAN 1) etiketini, içine hedef VLAN etiketini koyar; ilk anahtar dış etiketi soyup paketi ikinci anahtardan hedef VLAN'a geçirir.",
+        "Önlem 2 (Native VLAN Değiştirme): Trunk hatlarındaki Native VLAN numarası varsayılan VLAN 1'den kullanılmayan özel bir VLAN'a (ör. 'switchport trunk native vlan 99') taşınmalıdır."
+      ],
+      "examTip": "Yazılılarda VLAN Hopping saldırısının iki türünü (Switch Spoofing ve Double Tagging) ve bunlara karşı kullanılan 'switchport nonegotiate' ile 'switchport trunk native vlan 99' komutlarını mutlaka yaz.",
+      "commonMistake": "Kullanıcı bilgisayarlarının takılı olduğu portları 'dynamic auto' hâlinde bırakıp DTP üzerinden yetkisiz trunk kurulmasına kapı aralamak.",
+      "codeExample": "VLAN Hopping Karşıtı Güvenli Yapılandırma:\n! Son kullanıcı portlarını Access yap ve DTP'yi kapat\nSwitch1(config)# interface range fastEthernet 0/1-23\nSwitch1(config-if-range)# switchport mode access\nSwitch1(config-if-range)# switchport nonegotiate\nSwitch1(config-if-range)# exit\n\n! Trunk portta Native VLAN'ı VLAN 99 yap ve DTP'yi kapat\nSwitch1(config)# vlan 99\nSwitch1(config-vlan)# name Native_Guvenli\nSwitch1(config-vlan)# exit\nSwitch1(config)# interface fastEthernet 0/24\nSwitch1(config-if)# switchport mode trunk\nSwitch1(config-if)# switchport trunk native vlan 99\nSwitch1(config-if)# switchport nonegotiate",
+      "textDiagram": "Çift Etiketleme (Double Tagging) Saldırısı:\n[Saldırgan] --(Dış: VLAN 1 | İç: VLAN 20)--> [Switch 1 (Native=1)] --(VLAN 20)--> [Switch 2] --> Hedef VLAN 20\n\nÇözüm: Native VLAN'ı kullanılmayan VLAN 99'a al + Uç portları Access yap + DTP kapat (nonegotiate)."
+    },
+    {
+      "heading": "Hata Yönetiminin Denetlenmesi (Debug Komutları)",
+      "coreIdea": "Güvenlik ve ağ kuralları yapılandırıldıktan sonra beklenmeyen bir bağlantı kesintisi veya paket düşürme sorunu yaşandığında gerçek zamanlı olarak arka planda neler olduğunu izlemek gerekir. Anahtarın Ayrıcalıklı Kullanıcı Modunda (Switch#) çalıştırılan 'debug' komutları, DHCP Snooping kararlarını, ICMP ping olaylarını ve VLAN paket hareketlerini anlık olarak konsola yansıtır. Böylece arızanın hangi aşamada oluştuğu hızlıca tespit edilir; ancak işlemci yükü oluşturduğu için inceleme bittikten sonra debug mutlaka kapatılmalıdır.",
+      "bulletPoints": [
+        "'debug ip dhcp snooping': İstemcilerin DHCP üzerinden IP alma sürecindeki paketleri ve güvenilmeyen port engellemelerini gerçek zamanlı izler.",
+        "'debug ip icmp events': Ağdaki ping istek ve yanıtlarında oluşan hataları ve zaman aşımı olaylarını denetler.",
+        "'debug sw-vlan packet': VLAN paketlerinin anahtar içindeki iletim ve etiketleme süreçlerindeki sorunları görüntüler.",
+        "İnceleme tamamlandığında anahtar işlemcisini yormamak için 'undebug all' (veya 'no debug all') komutuyla hata ayıklama çıktıları kapatılmalıdır."
+      ],
+      "examTip": "Yazılılarda 'debug ?' veya alt parametrelerden 'debug ip dhcp snooping', 'debug ip icmp events' ve 'debug sw-vlan packet' komutlarının hangi modda (Switch#) yazıldığı ve görevleri sorulur.",
+      "commonMistake": "Debug komutunu Global Konfigürasyon Modunda yazmaya çalışmak veya yoğun çalışan bir anahtarda debug'ı açık unutup cihaz işlemcisini kilitlemek.",
+      "codeExample": "Ayrıcalıklı Modda Hata Ayıklama (Debug) Komutları:\nSwitch# debug ip dhcp snooping    ! DHCP Snooping süreç hatalarını izle\nSwitch# debug ip icmp events      ! ICMP (ping) olaylarını denetle\nSwitch# debug sw-vlan packet      ! VLAN paket hatalarını görüntüle\nSwitch# show debugging            ! Aktif debug oturumlarını gör\nSwitch# undebug all               ! Tüm hata ayıklamaları kapat",
+      "textDiagram": "Arıza Tanılama Döngüsü:\nSorun Tespit Edildi -> Switch# debug <protokol> -> Canlı Log İncele -> Hatayı Düzelt -> Switch# undebug all"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Port güvenliği (Switchport Security) uygulanan bir anahtar arayüzünde kural ihlali gerçekleştiğinde portun tamamen kapatılmayıp yalnızca yetkisiz trafiğin engellenmesi, yöneticiye Syslog uyarısı gönderilmesi ve ihlal sayacının artırılması için hangi mod seçilmelidir?",
+      "options": [
+        "Shutdown",
+        "Restrict",
+        "Protect",
+        "Access"
+      ],
+      "correctIndex": 1,
+      "explanation": "Restrict modunda ihlal tespit edildiğinde port kapatılmaz, ancak yetkisiz paketler engellenir, Syslog mesajı üretilir ve violation sayacı 1 artırılır. Protect modu ise Syslog üretmez ve sayacı artırmaz."
+    },
+    {
+      "question": "Bir anahtar portuna 'switchport port-security' komutu girildiğinde hata alınmasının en yaygın nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Portun öncesinde 'switchport mode access' ile erişim moduna alınmamış olması",
+        "Anahtarda DHCP sunucusunun kurulu olmaması",
+        "Portun 'no shutdown' ile açık konuma getirilmemiş olması",
+        "Anahtarın flash belleğinde vlan.dat dosyasının bulunması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Port güvenliği varsayılan 'dynamic auto' veya 'trunk' modundaki arayüzlerde aktif edilemez; öncelikle arayüzün 'switchport mode access' komutuyla erişim moduna alınması şarttır."
+    },
+    {
+      "question": "Yerel ağda sahte bir DHCP sunucusunun istemcilere hatalı ağ geçidi dağıtarak trafiği kendi üzerine çekmesini engellemek için gerçek DHCP sunucusunun bağlı olduğu anahtar portunda hangi komut uygulanmalıdır?",
+      "options": [
+        "ip arp inspection vlan 1",
+        "ip dhcp snooping trust",
+        "switchport nonegotiate",
+        "spanning-tree bpduguard enable"
+      ],
+      "correctIndex": 1,
+      "explanation": "DHCP Snooping etkinleştirildikten sonra tüm portlar varsayılan olarak güvensiz (untrusted) sayılır; yalnızca gerçek DHCP sunucusunun takılı olduğu port 'ip dhcp snooping trust' ile güvenli ilan edilir."
+    },
+    {
+      "question": "Saldırganın sahte çerçevelere iki adet 802.1Q VLAN etiketi ekleyerek başka bir VLAN'a sızdığı Çift Etiketleme (Double Tagging) saldırısını önlemek için alınması gereken temel önlemlerden biri hangisidir?",
+      "options": [
+        "Tüm bilgisayarlara statik IP yerine dinamik IP vermek",
+        "Trunk portlardaki Native VLAN numarasını varsayılan VLAN 1'den başka kullanılmayan bir VLAN'a değiştirmek",
+        "Anahtar üzerinde 'debug ip icmp events' komutunu sürekli açık tutmak",
+        "Tüm portları 'dynamic desirable' moduna getirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Double Tagging saldırısı varsayılan Native VLAN (VLAN 1) etiketinin trunk üzerinden etiketsiz geçirilmesini istismar eder; Native VLAN'ı kullanılmayan bir numaraya (ör. VLAN 99) taşımak ve uç portları Access yapmak bu saldırıyı engeller."
+    },
+    {
+      "question": "Anahtarlama cihazında istemcilerin DHCP Snooping sürecinde IP alma adımlarında oluşan hataları gerçek zamanlı izlemek için ayrıcalıklı modda hangi komut çalıştırılır?",
+      "options": [
+        "debug ip dhcp snooping",
+        "debug ip icmp events",
+        "show mac-address-table",
+        "switchport port-security aging"
+      ],
+      "correctIndex": 0,
+      "explanation": "DHCP Snooping paket alışverişini ve port bazlı izin/engelleme olaylarını gerçek zamanlı denetlemek için 'Switch# debug ip dhcp snooping' komutu kullanılır."
+    }
+  ]
+}

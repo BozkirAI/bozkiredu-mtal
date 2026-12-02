@@ -1,0 +1,158 @@
+{
+  "id": "12-bilisim-bz-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 3,
+  "title": "Mutabakat Protokolleri",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Bizans Hata Toleransı (BFT / PBFT) ve İşlem Onay Süreci",
+      "coreIdea": "Bizans Hata Toleransı (Practical Byzantine Fault Tolerance - PBFT), adını tarihteki Bizans generallerinin imparatordan gelen emrin doğruluğunu elçilerin çoğunluğu üzerinden teyit etme yönteminden alır. Elçilerin çoğunluğu aynı mesajı doğruluyorsa emir geçerli kabul edilir, aksi hâlde reddedilir. Blok zincir ağlarında da her cihaz kendi açık-gizli anahtar ikilisine ve diğer düğümlerin açık anahtarlarına sahiptir. Bir işlem yayınlandığında düğümler işlemi kontrol edip imzalayarak ağa duyurur; yeterli çoğunluk sağlandığında (örneğin 2n cihazlı bir ağda en az n+1 onay alındığında) mutabakat kurulur ve işlem zincire eklenir.",
+      "bulletPoints": [
+        "Kötü niyetli veya arızalı düğümlerin bulunduğu ortamlarda bile çoğunluk onayıyla doğru karara varılmasını sağlar.",
+        "Bir işlemin geçerli sayılması için ağdaki katılımcı cihazların belirli bir çoğunluk eşiğinin onayı gerekir.",
+        "2n cihazdan oluşan bir ağ yapısında kararın geçerliliği için n + 1 cihazın işlemi onaylaması örneklenir.",
+        "Onaylanan blok tüm sunuculara yayınlanarak önceki blokları içeren zincirin sonuna eklenir."
+      ],
+      "examTip": "Yazılı sınavda Bizans Generalleri Probleminin blok zincire nasıl uyarlandığı sorulursa, 'güvenilmeyen veya hatalı düğümlere rağmen ağın çoğunluk oyuyla ortak doğruda uzlaşması' şeklinde açıkla.",
+      "commonMistake": "PBFT mekanizmasında tek bir ana sunucunun onay vermesinin tüm ağı bağladığını sanmak.",
+      "textDiagram": "[Arzu -> Ahmet İşlemi] ---> [Tüm Ağ Düğümlerine Yayın]\n                                   |\n           +-----------------------+-----------------------+\n           v                       v                       v\n      [Düğüm 1: Onay]        [Düğüm 2: Onay]       [Düğüm 3: Hatalı/Ret]\n           \\                       |                       /\n            +-----> (Çoğunluk Sağlandı: n+1) -----> [Blok Zincire Eklendi]"
+    },
+    {
+      "heading": "İş Kanıtı (Proof of Work - PoW) Mutabakat Mekanizması",
+      "coreIdea": "Mutabakat (uzlaşma), birbirine güvenmeyen dağıtık tarafların verinin son durumu üzerinde fikir birliğine varmasıdır. İş Kanıtı (PoW) mekanizmasında ağa yeni bir blok eklemek isteyen madencilerin, çözümü yüksek işlem gücü gerektiren ancak doğruluğu diğer düğümler tarafından saniyeler içinde kontrol edilebilen kriptografik bir bulmacayı çözmesi beklenir. Madenciler blok başlığı bilgilerini değiştirmeden geçerli özeti yakalayabilmek için sayaç niteliğindeki Nonce değerini sürekli artırarak denemeler yapar. En uzun zincir kuralı ve yüksek hesaplama maliyeti sayesinde çift harcamayı, %51 ve Genesis saldırılarını zorlaştırır; buna karşın çok yüksek elektrik tüketimi ve donanım maliyeti çevre açısından ciddi dezavantaj oluşturur.",
+      "bulletPoints": [
+        "Çözümü zor, doğrulaması kolay kriptografik problem üzerine kuruludur.",
+        "Her blokta ortalama 250 byte boyutunda 500'den fazla işlem ve 80 byte boyutunda blok başlığı bulunur.",
+        "Madenciler blok verilerini bozmadan hedef özeti bulmak için Nonce sayacını değiştirerek hesaplama yapar.",
+        "Çift harcama sorununu çözer ancak yüksek elektrik enerjisi tüketimi çevreye zarar verir."
+      ],
+      "examTip": "Sınavlarda PoW kullanan blok yapısının detayları çıkabilir: 80 byte blok başlığı, ortalama 250 byte işlem boyutu, blok başı 500+ işlem ve Nonce sayacının işlevini aklında tut.",
+      "commonMistake": "İş Kanıtı algoritmasının az enerji harcadığını veya her düğümün rastgele blok seçerek onayladığını düşünmek.",
+      "textDiagram": "+----------------------------------------------------------+\n| Block GFG1           <--Prev Hash-- Block GFG2           |\n| - Block Header (80B)                - Block Header (80B) |\n| - Nonce (Sayaç)                     - Nonce (Sayaç)      |\n| - Tx Counter (500+)                 - Tx Counter (500+)  |\n| - [Tx1, Tx2, ... TxN]               - [Tx1, Tx2, ... TxN]|\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Hisse Kanıtı (Proof of Stake - PoS) ve PoW Karşılaştırması",
+      "coreIdea": "Hisse Kanıtı (PoS) mekanizmasında madencilik yarışı ve özel madencilik ekipmanı yoktur; bunun yerine ağda 'doğrulayıcı' (validator) adı verilen katılımcılar görev alır. Doğrulayıcı olabilmek için kullanıcıların sistemde belirli miktarda kripto parayı hisse (stake) olarak kilitlemesi gerekir. Blok üretimi karşılığında yeni basılan blok ödülü yerine, bloktaki işlemlerden toplanan işlem ücretleri doğrulayıcılara sahip oldukları hisse oranında dağıtılır. PoS yüksek elektrik tüketimini ortadan kaldırdığı için çevre dostudur ve madencilik havuzlarında görülen merkezileşme riskini azaltarak kullanıcıların kendi varlıkları üzerindeki kontrolünü korur.",
+      "bulletPoints": [
+        "Madenci yerine doğrulayıcılar (validator) çalışır ve özel ASIC/GPU madencilik donanımı gerekmez.",
+        "Blok ödülü yerine doğrulanan işlemlerin ücretleri, kilitlenen hisse miktarı oranında paylaştırılır.",
+        "Güç tüketimi PoW'a kıyasla çok düşüktür ve çevreye verdiği zarar oldukça azdır.",
+        "PoW'da güvenlik kanıtlanmış yüksek düzeyde kabul edilirken, PoS'un güvenliği ders kitabında henüz tam test edilmemiş olarak değerlendirilir."
+      ],
+      "examTip": "Tablo 3.1 karşılaştırması yazılıların favori sorusudur: PoW'da güç tüketimi yüksek, ekipman gerekli, merkezileşme eğilimi yüksek; PoS'ta güç tüketimi düşük, ekipman gereksiz, varlık kontrolü kullanıcıdadır.",
+      "commonMistake": "Hisse Kanıtı (PoS) algoritmasında da tıpkı PoW'da olduğu gibi ASIC cihazlarıyla hash kazımı yapıldığını sanmak.",
+      "textDiagram": "+-------------------------+----------------------+-----------------------------+\n| ÖZELLİK                 | PROOF OF WORK (PoW)  | PROOF OF STAKE (PoS)        |\n+-------------------------+----------------------+-----------------------------+\n| Güç Tüketimi            | Yüksek               | Düşük                       |\n| Ekipman Gereksinimi     | Madencilik Ekipmanı  | Gerekli Değil               |\n| Görevli Aktör           | Madenci (Miner)      | Doğrulayıcı (Validator)     |\n| Merkezileşme Riski      | Yüksek Eğilim        | Kullanıcı Kontrolü Sürer    |\n| Ödül Mekanizması        | Blok Ödülü + Ücret   | İşlem Ücretleri (Hisse Oranı|\n+-------------------------+----------------------+-----------------------------+"
+    },
+    {
+      "heading": "Otorite Kanıtı (Proof of Authority - PoA) Mutabakat Mekanizması",
+      "coreIdea": "Otorite Kanıtı (PoA), Hisse Kanıtı mekanizmasının kurumsal ve izinli ağlara uyarlanmış özel bir biçimidir. Genellikle özel ve izin gerektiren blok zincir ağlarında tercih edilen PoA'da yeni blok üretmek için yüksek işlemci gücüne ya da finansal hisse kilitlemeye gerek duyulmaz. Bunun yerine blok doğrulama ve zincire ekleme işlemleri, ağ içinde önceden yetkilendirilmiş güvenilir doğrulayıcılar arasından rastgele seçilen makamlarca gerçekleştirilir. Madencilik yarışı olmadığı için yüksek performans ve ölçeklenebilirlik sunar; ancak güvenilirliğin korunması için yetkili doğrulayıcıların titizlikle seçilmesi ve düzenli denetlenmesi şarttır.",
+      "bulletPoints": [
+        "Özel ve izinli (permissioned) kurumsal blok zincir ağlarında kullanılır.",
+        "Ekonomik varlık kilitleme veya yüksek enerji harcayan donanım gerektirmez.",
+        "Onayları yetkili doğrulayıcılar verir ve kararları ağın tamamı tarafından doğrudan kabul edilir.",
+        "Yüksek hız ve ölçeklenebilirlik avantajına karşılık yetkili kurumların güvenilirliği kritik önem taşır."
+      ],
+      "examTip": "Sınavda 'Hem işlem gücü hem de finansal hisse gerektirmeyen, özel ve izinli ağlarda kullanılan mutabakat hangisidir?' sorusunun cevabı kesinlikle Otorite Kanıtı (PoA) olacaktır.",
+      "commonMistake": "Otorite Kanıtı (PoA) mekanizmasının herkese açık halka arz edilmiş ağlarda herhangi bir doğrulama olmadan kullanıldığını düşünmek.",
+      "textDiagram": "[Özel / İzinli Ağ] --> [Güvenilir Yetkili Makamlar (Seçilmiş & Denetlenen)]\n                                 |\n                     (Rastgele Doğrulayıcı Seçimi)\n                                 |\n                                 v\n       [Hızlı Blok Onayı] ---> [Ağın Tamamı Tarafından Otomatik Kabul]"
+    },
+    {
+      "heading": "Geciktirilmiş İspat (Delayed Proof of Work - dPoW)",
+      "coreIdea": "Geciktirilmiş İspat (Delayed Proof of Work - dPoW), kendi başına bağımsız bir uzlaşma algoritmasından ziyade İş Kanıtı (PoW) kurallarını güçlendiren ek bir güvenlik mekanizmasıdır. Bu yöntemde ağın durumu belirli aralıklarla ana bir PoW blok zincirine yedeklenir ve onaylanmış blokların sonradan tekrar düzenlenmesine izin verilmez. Bir saldırganın sistemi çökertebilmesi veya %51 saldırısı gerçekleştirebilmesi için yalnızca hedef ağı değil, o ağın yedeklenmiş tüm anlık görüntülerini de yok etmesi gerekir. Ayrıca sistem hatası ya da saldırı anında en güncel yedekler sayesinde verilerin hızlıca kurtarılmasını sağlar.",
+      "bulletPoints": [
+        "PoW'un farklılaştırılmış ve güvenliği artırılmış bir destek katmanıdır.",
+        "Onaylanan eski blokların değiştirilmesini engelleyerek %51 saldırılarına karşı ek koruma sağlar.",
+        "Ağın anlık görüntüleri düzenli olarak başka bir güvenli PoW zincirine yedeklenir.",
+        "Hata veya saldırı durumunda doğru kayıtları bulmak için yedeklenen blok zincir kayıtlarına başvurulur."
+      ],
+      "examTip": "Yazılılarda dPoW'un ayrı bir madencilik yarışından ziyade 'PoW'u destekleyen ve anlık görüntü yedeklemesiyle %51 saldırısını zorlaştıran bir güvenlik mekanizması' olduğunu vurgula.",
+      "commonMistake": "Geciktirilmiş İspat (dPoW) mekanizmasını madenciliği tamamen kaldıran bir sistem sanmak.",
+      "textDiagram": "[Ana Ağ Blokları] ===(Anlık Görüntü Yedekleme)===> [Güçlü PoW Zincirinde Noter Kaydı]\n        |\n        +--> Saldırı / Arıza Durumunda: Yedeklenmiş Kayıtlardan Hızlı Kurtarma"
+    },
+    {
+      "heading": "Hibrit Mutabakat Algoritmaları",
+      "coreIdea": "Tek bir mutabakat algoritmasının tüm ihtiyaçlara kusursuz yanıt veremediği senaryolarda Hibrit Mutabakat Algoritmaları tercih edilir. Bu yaklaşımda genellikle İş Kanıtı (PoW) ve Hisse Kanıtı (PoS) mekanizmaları aynı blok zincir mimarisi içinde bir arada çalıştırılır. Amaç, her iki algoritmanın güçlü yanlarından faydalanırken tek başlarına yarattıkları zafiyetleri diğer mekanizma ile dengelemektir. Örneğin yeni blokların üretimi PoW ile güvenlik altına alınırken, blokların kesinleştirilmesi ve yönetim oylamaları PoS doğrulayıcıları üzerinden yürütülerek hem enerji verimliliği hem de saldırı direnci artırılabilir.",
+      "bulletPoints": [
+        "Birden fazla mutabakat protokolünü (çoğunlukla PoW + PoS) tek bir ağda birleştirir.",
+        "PoW'un kanıtlanmış güvenliği ile PoS'un düşük enerji ve hız avantajını bir araya getirmeyi amaçlar.",
+        "Bir algoritmanın tek başına oluşturduğu merkezileşme veya güvenlik zayıflıklarını diğeriyle dengeler."
+      ],
+      "examTip": "Sınavda 'Hem PoW hem PoS'un olumlu yönlerini alıp eksikliklerini birbirleriyle dengeleyen yapı hangisidir?' sorusu geldiğinde Hibrit Mutabakat cevabını ver.",
+      "commonMistake": "Hibrit algoritmaların her iki mekanizmayı aynı anda çalıştırdığı için iki kat elektrik tükettiğini düşünmek.",
+      "textDiagram": "+-----------------------+       +-----------------------+\n|   İş Kanıtı (PoW)     |  <+>  |  Hisse Kanıtı (PoS)   |\n| (Güçlü Saldırı Direnci)|       | (Düşük Enerji & Hız)  |\n+-----------------------+       +-----------------------+\n                   \\                 /\n                    v               v\n            [ HİBRİT MUTABAKAT ALGORİTMASI ]"
+    },
+    {
+      "heading": "Yeni Nesil Mutabakat Mekanizmaları ve DAG Yapısı",
+      "coreIdea": "Geleneksel blok zincirlerde işlemler sırayla tek bir çizgi boyunca bloklara yazıldığı için işlem hızı sınırlı kalabilir. Yeni nesil mutabakat mekanizmaları ise 'Yönlü Düz Ağaç' (Directed Acyclic Graph - DAG) protokolünü kullanarak ağa bağlı tüm cihazların işlemleri doğrulamasına ve bunları paralel şekilde işlemesine olanak tanır. Bu yapılarda doğrulayıcılar yeni bir işlemin geçerli olup olmadığına karar verirken ağdaki tüm düğümleri tek tek beklemek yerine rastgele seçilen diğer doğrulayıcıları sorgular. Alt örnekleme yoluyla yapılan bu rastgele sorgulamalar, hatalı veya sahte bir işlemin istatistiksel olarak hızlı biçimde kanıtlanıp elenmesini sağlar.",
+      "bulletPoints": [
+        "DAG (Yönlü Düz Ağaç) protokolü, işlemlerin art arda tek sıra yerine paralel işlenmesini mümkün kılar.",
+        "Ağdaki tüm bağlı cihazlar işlem işleme ve doğrulama sürecine aktif katkı sağlar.",
+        "Doğrulayıcılar geçerlilik kontrolü için rastgele seçilmiş diğer doğrulayıcılara alt örnekleme sorgusu yapar.",
+        "Yanlış işlemlerin tespiti istatistiksel olasılık üzerinden çok kısa sürede gerçekleştirilir."
+      ],
+      "examTip": "Yazılılarda DAG açılımının 'Yönlü Düz Ağaç' olduğunu ve en büyük farkının işlemleri 'paralel' işleyerek hız kazandırması olduğunu mutlaka belirt.",
+      "commonMistake": "DAG tabanlı yeni nesil mutabakatın da tıpkı klasik zincirler gibi işlemleri yalnızca tek sıra hâlinde 10 dakikalık bloklarda topladığını sanmak.",
+      "textDiagram": "KLASİK ZİNCİR:  [Blok 1] ---> [Blok 2] ---> [Blok 3]  (Sıralı İşlem)\n\nDAG (PARALEL):    [Tx A] ---> [Tx C] ---> [Tx F]\n                     \\       /       \\    /\n                  [Tx B] ---> [Tx D] ---> [Tx E]  (Paralel & Rastgele Alt Örnekleme)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "2n adet cihazdan oluşan ve Bizans Hata Toleransı (BFT) mantığıyla çalışan bir blok zincir ağında, bir işlemin mutabakatla geçerli sayılması için en az kaç cihazın onayı gerekir?",
+      "options": [
+        "n - 1 cihaz",
+        "n + 1 cihaz",
+        "Yalnızca 1 ana sunucu",
+        "Tüm 2n cihazın tamamı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bizans Hata Toleransı yaklaşımında çoğunluk onayı esastır; ders materyalindeki örneğe göre 2n cihazlık bir ağda mutabakat için en az n + 1 cihazın onayı gerekir."
+    },
+    {
+      "question": "İş Kanıtı (PoW) mekanizmasını kullanan Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde bir blok başlığı (block header) ve ortalama işlem boyutu sırasıyla hangi büyüklüklere sahiptir?",
+      "options": [
+        "80 byte blok başlığı - ortalama 250 byte işlem",
+        "256 byte blok başlığı - ortalama 10 byte işlem",
+        "1 MB blok başlığı - ortalama 80 byte işlem",
+        "4 byte blok başlığı - ortalama 500 byte işlem"
+      ],
+      "correctIndex": 0,
+      "explanation": "PoW yapısında bir blok 500'den fazla işlem taşır; ortalama bir işlem 250 byte iken blok başlığı 80 byte veri içerir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi Hisse Kanıtı (Proof of Stake - PoS) mutabakat mekanizmasının özelliklerinden biri değildir?",
+      "options": [
+        "Güç tüketimi PoW'a göre düşüktür.",
+        "Özel madencilik ekipmanlarına ihtiyaç duyulmaz.",
+        "Güvenliği PoW kadar uzun süredir kesin olarak test edilmiştir.",
+        "Kullanıcılar kendi varlıklarının kontrolünü sürdürebilir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Karşılaştırma tablosunda PoW yüksek ve kanıtlanmış güvenlik olarak tanımlanırken, PoS'un güvenliği henüz tam test edilmemiş olarak değerlendirilir."
+    },
+    {
+      "question": "Ağdaki yüksek enerji tüketimi veya özel stake yatırımı olmadan, önceden güvenilen yetkili doğrulayıcıların rastgele seçilerek blok onayladığı izinli ağ mutabakatı hangisidir?",
+      "options": [
+        "Otorite Kanıtı (Proof of Authority - PoA)",
+        "İş Kanıtı (Proof of Work - PoW)",
+        "Geciktirilmiş İspat (dPoW)",
+        "Yönlü Düz Ağaç (DAG)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Otorite Kanıtı (PoA), özel ve izin gerektiren ağlarda ekonomik varlık ya da işlem gücü aramadan yetkili doğrulayıcılarla hızlı onay sağlayan mekanizmadır."
+    },
+    {
+      "question": "Yeni nesil mutabakat mekanizmalarında işlemlerin tek sıra beklemek yerine paralel olarak işlenmesine imkân veren yapı aşağıdakilerden hangisidir?",
+      "options": [
+        "Genesis Zinciri",
+        "Yönlü Düz Ağaç (DAG)",
+        "Nonce Sayacı",
+        "Kriptografik Tuzak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yönlü Düz Ağaç (DAG) protokolü, ağa bağlı tüm cihazların paralel doğrulama yapmasına ve rastgele alt örnekleme ile hatalı işlemleri hızla tespit etmesine olanak tanır."
+    }
+  ]
+}

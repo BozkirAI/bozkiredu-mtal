@@ -1,0 +1,120 @@
+{
+  "id": "10-bilisim-ntp-u3",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesne Tabanlı Programlama",
+  "unitNumber": 3,
+  "title": "Kalıtım, Çok Biçimlilik ve Arayüzler",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Kalıtım (Inheritance) ve 'base' Anahtar Sözcüğü",
+      "coreIdea": "Kalıtım, var olan bir temel sınıfın (base class) ortak özellik ve metotlarını yeni bir alt sınıfa (derived class) iki nokta ':' işaretiyle aktararak kod tekrarını önleme yöntemidir. Alt sınıf, üst sınıfın 'public' ve 'protected' üyelerini doğrudan devralır; 'private' üyelere ise doğrudan erişemez. Alt sınıftan nesne üretildiğinde önce üst sınıfın yapıcı metodu çalışır; parametreli üst sınıf yapıcısına veri göndermek için 'base(...)' kullanılır.",
+      "examTip": "Kalıtım zincirinde yapıcı metotların çalışma sırası (önce temel sınıf, sonra alt sınıf) klasik yazılılarda sıkça sorulur.",
+      "codeExample": "class Kisi\n{\n    public string Ad { get; set; }\n    public Kisi(string ad)\n    {\n        Ad = ad;\n    }\n}\n\nclass Ogretmen : Kisi\n{\n    public string Brans { get; set; }\n    public Ogretmen(string ad, string brans) : base(ad)\n    {\n        Brans = brans;\n    }\n}",
+      "textDiagram": "  [ Kisi (Temel Sınıf) ]\n    + Ad : string\n           ^\n           | (kalıtım alır: \":\")\n  [ Ogretmen (Alt Sınıf) ]\n    + Brans : string",
+      "commonMistakes": [
+        "C# dilinde bir sınıfın virgülle ayırarak birden fazla sınıftan kalıtım alabileceğini sanmak (tek sınıftan kalıtım desteklenir).",
+        "Üst sınıfta yalnızca parametreli yapıcı metot varken alt sınıfta ': base(...)' çağrısını yazmayı unutmak."
+      ]
+    },
+    {
+      "heading": "Çok Biçimlilik (Polymorphism): virtual ve override",
+      "coreIdea": "Çok biçimlilik, aynı metot çağrısının farklı alt sınıf nesnelerinde farklı davranışlar sergilemesidir. Bunu sağlamak için temel sınıftaki metot 'virtual' ile işaretlenir; alt sınıflar ise bu metodu kendi ihtiyacına göre 'override' anahtar sözcüğüyle yeniden yazar. Böylece temel sınıf tipindeki bir listede farklı alt sınıf nesneleri tutulup aynı metot çağrıldığında her nesne kendi sürümünü çalıştırır.",
+      "examTip": "Temel sınıf referansı üzerinden alt sınıf nesnesi tutulduğunda 'override' yapılmışsa alt sınıfın, 'new' ile gizlenmişse temel sınıfın metodu çalışır; bu ayrımı mutlaka bil.",
+      "codeExample": "class Sekil\n{\n    public virtual double AlanHesapla() => 0;\n}\n\nclass Kare : Sekil\n{\n    public double Kenar { get; set; }\n    public override double AlanHesapla() => Kenar * Kenar;\n}\n\n// Çok biçimli kullanım:\nSekil s = new Kare { Kenar = 5 };\nConsole.WriteLine(s.AlanHesapla()); // Çıktı: 25",
+      "commonMistakes": [
+        "Temel sınıfa 'virtual' yazmadan alt sınıfta 'override' yapmaya çalışıp derleme hatası almak.",
+        "Metodun adını aynı yazıp 'override' anahtar sözcüğünü unutmak (metot ezme yerine metot gizleme gerçekleşir)."
+      ]
+    },
+    {
+      "heading": "Soyut Sınıflar (abstract) ve Mühürlü Sınıflar (sealed)",
+      "coreIdea": "Bazı temel sınıflar sadece diğer sınıflara ortak çatı olmak için tasarlanır ve tek başına nesnesi üretilmez; bunlar 'abstract class' olarak tanımlanır. Soyut sınıf içindeki 'abstract' metotların gövdesi (kod bloğu) yoktur, ancak kalıtım alan somut alt sınıflar bu metotları 'override' etmek zorundadır. Tam tersi olarak kalıtım alınmasını istemediğimiz sınıfları ise 'sealed' anahtar sözcüğüyle mühürleriz.",
+      "examTip": "Yazılılarda 'abstract' bir sınıftan 'new' ile doğrudan nesne oluşturulamayacağını ve gövdesiz soyut metotların alt sınıfta zorunlu olarak ezileceğini belirt.",
+      "codeExample": "abstract class OdemeYontemi\n{\n    public abstract void Ode(double tutar); // Gövdesi yok\n}\n\nsealed class NakitOdeme : OdemeYontemi\n{\n    public override void Ode(double tutar)\n    {\n        Console.WriteLine($\"{tutar} TL nakit ödendi.\");\n    }\n}\n// OdemeYontemi o = new OdemeYontemi(); // HATA: abstract sınıftan nesne üretilmez!",
+      "commonMistakes": [
+        "Normal (abstract olmayan) bir sınıfın içine gövdesiz 'abstract' metot yazmaya çalışmak.",
+        "Bir 'abstract' sınıftan 'new' ile nesne türetmeye çalışmak."
+      ]
+    },
+    {
+      "heading": "Arayüzler (Interfaces) ve Çoklu Yetenek Kazandırma",
+      "coreIdea": "Arayüz (interface), bir sınıfın mutlaka uygulaması gereken metot ve özellik sözleşmesini tanımlar. İsimleri geleneksel olarak 'I' harfiyle başlar (IYazdirilabilir gibi). C# bir sınıfın birden fazla sınıftan kalıtım almasına izin vermese de, bir sınıf virgülle ayırarak istediği kadar arayüzü uygulayabilir. Arayüzler içinde alan (field) ve yapıcı metot bulunmaz; sınıfa 'ne yapabileceğini' kazandırır.",
+      "examTip": "Soyut sınıf ile arayüz farkı sınavların gözde sorusudur: sınıf en fazla 1 abstract sınıftan türeyebilir ama birden çok interface uygulayabilir.",
+      "codeExample": "interface IYazdirilabilir\n{\n    void Yazdir();\n}\n\ninterface IKayedilebilir\n{\n    void Kaydet();\n}\n\nclass Fatura : IYazdirilabilir, IKayedilebilir\n{\n    public void Yazdir() => Console.WriteLine(\"Fatura yazdırıldı.\");\n    public void Kaydet() => Console.WriteLine(\"Fatura kaydedildi.\");\n}",
+      "textDiagram": "+--------------------+----------------------+----------------------+\n| Özellik            | Abstract Class       | Interface            |\n+--------------------+----------------------+----------------------+\n| Çoklu Kalıtım      | Hayır (en fazla 1)   | Evet (sınırsız)      |\n| Yapıcı Metot       | Olabilir             | Olamaz               |\n| Alan (Field)       | Olabilir             | Olamaz               |\n| Gövdeli Metot      | Olabilir             | Varsayılan sözleşme  |\n+--------------------+----------------------+----------------------+",
+      "commonMistakes": [
+        "Arayüzdeki bir metodun imzasını sınıf içinde uygularken 'public' yazmayı unutmak.",
+        "Arayüz içine normal değişken alanı (private int x;) veya yapıcı metot eklemeye çalışmak."
+      ]
+    },
+    {
+      "heading": "Güvenli Tür Kontrolü: 'is' ve 'as' Operatörleri",
+      "coreIdea": "Çok biçimli bir koleksiyondaki temel sınıf referansının gerçekte hangi alt sınıf nesnesini tuttuğunu anlamak için tür kontrolü yapılır. Doğrudan '(AltSinif)nesne' dönüşümü tür uyuşmazsa programın çökmesine (InvalidCastException) yol açar. Bunun yerine 'is' operatörü ile tür kontrol edilip güvenli kalıp eşleştirme yapılabilir ya da 'as' operatörüyle dönüşüm başarısız olduğunda hata yerine 'null' alınabilir.",
+      "examTip": "Kodda 'as' kullanıldığında sonucun 'null' gelme ihtimalini 'if (x != null)' ile kontrol etmek hatasız uygulama puanı getirir.",
+      "codeExample": "Kisi k = new Ogretmen(\"Selin\", \"Bilişim\");\n\nif (k is Ogretmen ogr)\n{\n    Console.WriteLine(\"Branşı: \" + ogr.Brans);\n}\n\nOgretmen dene = k as Ogretmen;\nif (dene != null)\n{\n    Console.WriteLine(dene.Ad);\n}",
+      "commonMistakes": [
+        "Türden emin olmadan doğrudan '(Ogretmen)k' dönüşümü yapıp çalışma zamanında hata almak.",
+        "'as' operatörünü int veya double gibi değer tipleriyle kullanmaya çalışmak (yalnızca referans veya nullable tiplerle çalışır)."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir alt sınıftan nesne oluşturulduğunda yapıcı metotların çalışma sırası nasıldır?",
+      "options": [
+        "Önce alt sınıfın, sonra temel sınıfın yapıcı metodu çalışır.",
+        "Önce temel sınıfın, sonra alt sınıfın yapıcı metodu çalışır.",
+        "Yalnızca alt sınıfın yapıcı metodu çalışır.",
+        "İkisi rastgele sırayla çalışır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalıtım hiyerarşisinde alt sınıf, temel sınıfın üzerine inşa edildiği için nesne oluşturulurken önce temel (base) sınıfın, ardından alt (derived) sınıfın yapıcı metodu çalışır."
+    },
+    {
+      "question": "Temel sınıftaki bir metodun alt sınıfta 'override' ile ezilebilmesi için temel sınıfta hangi anahtar sözcükle işaretlenmiş olması gerekir?",
+      "options": [
+        "sealed",
+        "static",
+        "virtual veya abstract",
+        "private"
+      ],
+      "correctIndex": 2,
+      "explanation": "C# dilinde yalnızca 'virtual', 'abstract' veya halihazırda 'override' edilmiş metotlar alt sınıfta 'override' anahtar sözcüğüyle ezilebilir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi C# dilinde bir arayüzün (interface) özelliklerinden biridir?",
+      "options": [
+        "Bir sınıf en fazla bir adet arayüz uygulayabilir.",
+        "Arayüzlerden doğrudan 'new' ile nesne üretilebilir.",
+        "Bir sınıf birden fazla arayüzü virgülle ayırarak uygulayabilir.",
+        "Arayüzlerin içine kurucu (constructor) metot yazılabilir."
+      ],
+      "correctIndex": 2,
+      "explanation": "C# sınıf kalıtımında tekil kalıtımı desteklerken arayüzlerde çoklu uygulamaya izin verir; bir sınıf birden fazla arayüzün sözleşmesini aynı anda uygulayabilir."
+    },
+    {
+      "question": "Bir sınıfın kendisinden başka sınıflar tarafından miras alınmasını (kalıtım yapılmasını) kesin olarak engellemek için hangi anahtar sözcük kullanılır?",
+      "options": [
+        "abstract",
+        "sealed",
+        "virtual",
+        "protected"
+      ],
+      "correctIndex": 1,
+      "explanation": "'sealed' anahtar sözcüğü bir sınıfın önüne yazıldığında o sınıftan kalıtım alınmasını engeller (sınıfı mühürler)."
+    },
+    {
+      "question": "Referans tipli bir değişkeni başka bir türe dönüştürürken uyumsuzluk durumunda hata fırlatmak yerine 'null' değerini döndüren operatör hangisidir?",
+      "options": [
+        "as",
+        "base",
+        "override",
+        "new"
+      ],
+      "correctIndex": 0,
+      "explanation": "'as' operatörü tür dönüşümü başarılıysa hedef türe çevrilmiş referansı, başarısızsa InvalidCastException hatası fırlatmak yerine 'null' döndürür."
+    }
+  ]
+}

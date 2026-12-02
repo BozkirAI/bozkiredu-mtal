@@ -1,0 +1,146 @@
+{
+  "id": "11-bilisim-asy-u4",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Yönlendirme",
+  "unitNumber": 4,
+  "title": "Yönlendirme Temelleri ve Statik Yönlendirme",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Yönlendirme İşlemi ve Yönlendirme Tablosu Bileşenleri",
+      "coreIdea": "Yönlendiriciler, yerel ağ sınırlarının dışındaki cihazlara ulaşan paketlerin hedef IP adresini yönlendirme tablosuyla karşılaştırarak en uygun çıkış kapısına iletir.",
+      "bulletPoints": [
+        "Yönlendirme tablosu yönlendiricinin geçici belleğinde (RAM) saklanır ve yalnızca bir sonraki sıçrama (next-hop) ya da çıkış arayüzünü tutar.",
+        "Tablodaki her rota kaydı; hedef ağ adresi, alt ağ maskesi, sonraki ağ geçidi IP'si/çıkış arayüzü ve rota maliyeti (metrik) bileşenlerini içerir.",
+        "Yönetimsel Uzaklık (Administrative Distance), farklı kaynaklardan gelen rotalar arasında öncelik seçer; doğrudan bağlı ağlarda 0, statik rotada 1'dir.",
+        "show ip route komutu çalıştırılarak yönlendiricinin bildiği tüm doğrudan bağlı, statik ve dinamik ağ yolları incelenir."
+      ],
+      "examTip": "Yazılılarda yönetimsel uzaklık değerinin küçük olanının daha güvenilir sayıldığı (doğrudan bağlı=0, statik=1) kuralı mutlaka sorulur.",
+      "commonMistake": "Yönlendirme tablosunun hedefin tüm ara duraklarını baştan sona kaydettiğini düşünmek; tablo yalnızca bir sonraki atlama noktasını bilir.",
+      "textDiagram": "Paket İletim Karar Akışı:\n[Gelen Paket: Hedef IP] ---> [Yönlendirici RAM: Yönlendirme Tablosu]\n                                  |-- Hedef Ağ + Alt Ağ Maskesi Eşleşti\n                                  |-- En Küçük Yönetimsel Uzaklık (AD)\n                                  +-- Çıkış Arayüzü / Next-Hop IP'ye Gönder"
+    },
+    {
+      "heading": "Yol Tanımlama Ön Ekleri ve Rota Türleri",
+      "coreIdea": "Yönlendirme tablosundaki satırların başında yer alan harf ön ekleri, o ağın cihaza doğrudan mı bağlı olduğunu yoksa statik ya da dinamik yoldan mı öğrenildiğini gösterir.",
+      "bulletPoints": [
+        "C (Connected) ön eki, yönlendiricinin kendi aktif arayüzüne doğrudan bağlı yerel ağları temsil eder ve arayüz açıldığında otomatik oluşur.",
+        "S (Static) ön eki, ağ yöneticisi tarafından ip route komutuyla elle eklenen sabit rotaları belirtir.",
+        "Dinamik olarak öğrenilen rotalar kullanılan protokole göre R (RIP), O (OSPF) veya D (EIGRP) ön ekleriyle gösterilir; 'via' sonraki komşu IP'sidir.",
+        "S* ön eki, yönlendirme tablosunda özel bir eşleşme bulunmayan paketlerin gönderileceği Varsayılan Rotayı (Default Route) ifade eder."
+      ],
+      "examTip": "Sınavlarda show ip route çıktısından alınan bir satırdaki C, S, S*, R harflerinin ve 'via' ifadesinden sonra gelen IP'nin anlamı sorulur.",
+      "commonMistake": "Tablodaki 'via' adresini hedef ağın adresiyle karıştırmak; 'via' paketin aktarılacağı komşu yönlendiricinin arayüz IP'sidir.",
+      "textDiagram": "show ip route Ön Ek Rehberi:\nC   172.16.1.0/24 is directly connected, GigabitEthernet0/0\nS   192.168.2.0/24 [1/0] via 192.168.1.2\nR   10.0.0.0/8 [120/1] via 192.168.1.249\nS*  0.0.0.0/0 [1/0] via 10.0.0.1   <-- Varsayılan (Son Çare) Rota"
+    },
+    {
+      "heading": "Statik Yönlendirme ve Varsayılan Rota Yapılandırması",
+      "coreIdea": "Küçük ve değişmeyen ağlarda rotalar ip route komutuyla elle tanımlanır; uç yönlendiricilerin bilinmeyen tüm trafiği tek merkeze aktarması için ise varsayılan yönlendirme kullanılır.",
+      "bulletPoints": [
+        "Statik rota komut sözdizimi 'ip route <hedef_ag> <alt_ag_maskesi> <next_hop_IP | cikis_arayuzu> [uzaklik]' şeklindedir.",
+        "Statik rotalar ağda ek kontrol ve güvenlik sağlar, bant genişliği harcamaz ancak büyük topolojilerde yönetimi ve güncellenmesi zordur.",
+        "Varsayılan yönlendirmede hedef ağ ve maske 0.0.0.0 0.0.0.0 yazılarak tüm bilinmeyen hedefler ISP veya merkez yönlendiriciye yönlendirilir.",
+        "İki yönlü haberleşmenin tamamlanması için gidiş yönünün yanında dönüş ağları için de karşı yönlendiriciye statik rota yazılmalıdır."
+      ],
+      "examTip": "Yazılılarda hem gidiş hem dönüş rotası yazılmazsa ping paketlerinin karşıya gidip geri dönemediğini (Request timed out) belirtmek tam puan getirir.",
+      "commonMistake": "Statik rota komutunda hedef bilgisayarın tekil IP adresini yazmak; ağ maskesiyle uyumlu Ağ ID adresi yazılmalıdır.",
+      "codeExample": "! Statik yönlendirme örneği (R1 -> R2 arkasındaki 192.168.2.0 ağına)\nR1(config)# ip route 192.168.2.0 255.255.255.0 192.168.1.2\n! R2 üzerinden dönüş rotası\nR2(config)# ip route 172.16.1.0 255.255.255.0 192.168.1.1\n\n! Uç yönlendiricide varsayılan (Default) rota tanımlama\nR1(config)# ip route 0.0.0.0 0.0.0.0 Serial0/0/0\nR1# show ip route"
+    },
+    {
+      "heading": "NAT Protokolü ve RFC 1918 Özel IP Adresleri",
+      "coreIdea": "Ağ Adresi Dönüştürme (NAT), yerel ağlarda kullanılan özel IP adreslerini internete veya dış ağlara çıkarken genel (public) IP adreslerine çevirerek IPv4 adres tasarrufu sağlar.",
+      "bulletPoints": [
+        "RFC 1918 ile belirlenen özel IP blokları 10.0.0.0/8, 172.16.0.0–172.31.255.255 (172.16.0.0/12) ve 192.168.0.0/16 aralıklarıdır.",
+        "Yerel ağa bakan yönlendirici arayüzü 'ip nat inside', dış/küresel ağa bakan arayüz ise 'ip nat outside' komutuyla işaretlenir.",
+        "NAT çevirisi paket başlığını değiştirdiği için işlem gecikmesine yol açabilir ve IPsec gibi tünelleme protokollerini karmaşıklaştırır.",
+        "İç ağdan dışarıdaki bir genel IP'ye erişilirken eşleştirme bilgileri yönlendirici üzerindeki NAT tablosunda tutulur."
+      ],
+      "examTip": "RFC 1918'e göre üç özel IP adres bloğunu (10.x, 172.16-31.x, 192.168.x) ve ip nat inside/outside yönlendirmesini ezberlemeden mantığıyla öğren.",
+      "commonMistake": "172.16.0.0/16 sanmak ya da ip nat inside/outside komutlarını yönlendiricinin yanlış arayüzlerine uygulamak NAT çevirisini tamamen bozar.",
+      "textDiagram": "RFC 1918 Özel IP Aralıkları:\n- 10.0.0.0/8      (10.0.0.0    - 10.255.255.255)\n- 172.16.0.0/12   (172.16.0.0  - 172.31.255.255)\n- 192.168.0.0/16  (192.168.0.0 - 192.168.255.255)\n\n[İç Ağ (Inside)] ---> (Fa0/0: ip nat inside) [Router] (Se0/0/0: ip nat outside) ---> [Dış Ağ]"
+    },
+    {
+      "heading": "Statik NAT ve Dinamik NAT Yapılandırması",
+      "coreIdea": "Statik NAT bir özel IP'yi tek bir genel IP ile kalıcı olarak eşleştirirken, Dinamik NAT yetkili iç adresleri bir genel IP havuzundan geçici olarak eşler.",
+      "bulletPoints": [
+        "Statik NAT, dışarıdan erişilmesi gereken sunucular için idealdir ve 'ip nat inside source static <ic_IP> <dis_IP>' komutuyla kurulur.",
+        "Dinamik NAT için önce 'access-list' ile çevrilecek iç IP adresleri belirlenir, ardından 'ip nat pool' ile genel IP havuzu oluşturulur.",
+        "'ip nat inside source list <ACL_no> pool <havuz_adi>' komutuyla ACL içindeki kaynaklara havuzdan sırayla boş genel IP atanır.",
+        "Aktif çeviriler 'show ip nat translations', ACL tarafından filtrelenen paket sayıları ise 'show ip access-lists' komutuyla doğrulanır."
+      ],
+      "examTip": "Yazılılarda dış ağdan doğrudan erişilecek bir web/dosya sunucusu varsa Statik NAT, havuzdan otomatik dağıtım yapılacaksa Dinamik NAT seçilmesi gerektiği sorulur.",
+      "commonMistake": "Dinamik NAT'ta havuzdaki genel IP sayısı kadar eşzamanlı kullanıcı internete çıkabilir; havuz dolduğunda sonraki istekler bekler veya düşer.",
+      "codeExample": "! 1) Statik NAT (Sunucu veya tekil istemci eşleştirme)\nR1(config)# ip nat inside source static 10.0.0.10 50.0.0.10\nR1(config)# interface FastEthernet0/0\nR1(config-if)# ip nat inside\nR1(config)# interface Serial0/0/0\nR1(config-if)# ip nat outside\n\n! 2) Dinamik NAT (ACL + IP Havuzu)\nR1(config)# access-list 1 permit 10.0.0.10 0.0.0.0\nR1(config)# access-list 1 permit 10.0.0.20 0.0.0.0\nR1(config)# ip nat pool bilisim 50.0.0.1 50.0.0.2 netmask 255.0.0.0\nR1(config)# ip nat inside source list 1 pool bilisim\nR1# show ip nat translations"
+    },
+    {
+      "heading": "Aşırı Yükleme NAT (Overload / PAT) Uygulaması",
+      "coreIdea": "PAT (Port Address Translation / Overload NAT), birden çok özel IP adresini farklı kaynak port numaraları yardımıyla tek bir genel IP adresi üzerinden dış ağa çıkarır.",
+      "bulletPoints": [
+        "PAT sayesinde bir yerel ağdaki yüzlerce cihaz, yönlendiricinin dış arayüzündeki tek bir genel IP adresini eşzamanlı paylaşabilir.",
+        "Her iç bağlantı için benzersiz bir port numarası (ör. 156.4.12.1:1055, :1056) atanarak dönen yanıtların doğru bilgisayara iletilmesi sağlanır.",
+        "Yapılandırma için iç/dış arayüzler işaretlenir, iç ağ için ACL tanımlanır ve komutun sonuna mutlaka 'overload' anahtar kelimesi eklenir.",
+        "'show ip nat translations' çıktısında aynı genel IP'nin farklı port numaralarıyla birden fazla iç yerel adrese eşlendiği gözlemlenir."
+      ],
+      "examTip": "Sınavlarda tek bir genel IP ile tüm yerel ağın internete çıkarılmasını sağlayan yöntemin PAT (NAT Overload) olduğu ve komutta 'overload' kelimesinin zorunlu olduğu sorulur.",
+      "commonMistake": "Komutun sonuna 'overload' yazmayı unutmak; bu durumda sistem PAT değil Dinamik NAT gibi davranıp tek genel IP'yi ilk cihaza tahsis ederek diğerlerini engeller.",
+      "codeExample": "! PAT (Overload NAT) Yapılandırması\nR1(config)# interface GigabitEthernet0/0\nR1(config-if)# ip nat inside\nR1(config-if)# exit\nR1(config)# interface GigabitEthernet0/1\nR1(config-if)# ip nat outside\nR1(config-if)# exit\nR1(config)# access-list 1 permit 20.0.0.0 0.0.0.255\nR1(config)# ip nat inside source list 1 interface GigabitEthernet0/1 overload\nR1# show ip nat translations"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir yönlendiricide `show ip route` komutu çalıştırıldığında bir satırın başında `S*` ön eki ve `0.0.0.0/0` ağ adresi görülüyorsa bu satır neyi ifade eder?",
+      "options": [
+        "Doğrudan yönlendiriciye bağlı yerel alan ağını",
+        "OSPF protokolüyle öğrenilmiş en kısa dinamik rotayı",
+        "Tabloda özel eşleşmesi bulunmayan paketlerin gideceği varsayılan rotayı",
+        "Kapatılmış ve devre dışı bırakılmış bir seri arayüzü"
+      ],
+      "correctIndex": 2,
+      "explanation": "`S*` ön eki ve `0.0.0.0/0` adresi, statik olarak tanımlanmış varsayılan (default / son çare) rotayı gösterir."
+    },
+    {
+      "question": "Aşağıdaki IPv4 adres aralıklarından hangisi RFC 1918 kapsamında yerel ağlarda kullanılmak üzere ayrılmış özel (private) IP adreslerinden biri DEĞİLDİR?",
+      "options": [
+        "10.15.20.5",
+        "172.20.1.10",
+        "192.168.50.1",
+        "172.35.10.1"
+      ],
+      "correctIndex": 3,
+      "explanation": "172.16.0.0/12 özel IP bloğu 172.16.0.0 ile 172.31.255.255 arasındadır; 172.35.10.1 bu aralığın dışında kaldığı için genel (public) bir adrestir."
+    },
+    {
+      "question": "Yönlendiricinin yerel ağdaki tüm bilgisayarları tek bir dış arayüz IP adresi üzerinden farklı port numaralarıyla internete çıkarması için NAT komutunun sonuna hangi ifade eklenmelidir?",
+      "options": [
+        "static",
+        "overload",
+        "pool",
+        "global"
+      ],
+      "correctIndex": 1,
+      "explanation": "PAT (Port Address Translation) özelliğini aktif etmek için `ip nat inside source list ... interface ... overload` komutunda `overload` anahtar kelimesi kullanılır."
+    },
+    {
+      "question": "Aynı hedef ağa ulaşmak için yönlendiricide hem doğrudan bağlı bir yol hem de statik bir rota çakıştığında, yönetimsel uzaklık (Administrative Distance) önceliğine göre hangisi tercih edilir?",
+      "options": [
+        "Doğrudan bağlı rota (AD = 0)",
+        "Statik rota (AD = 1)",
+        "RIP rotası (AD = 120)",
+        "İkisi arasında rastgele seçim yapılır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yönetimsel uzaklık değeri ne kadar küçükse o kaynak o kadar güvenilirdir; doğrudan bağlı rotaların AD değeri 0, statik rotaların ise 1'dir."
+    },
+    {
+      "question": "Bir okul laboratuvarında `ip nat pool lab 195.10.10.1 195.10.10.5 netmask 255.255.255.248` şeklinde Dinamik NAT yapılandırılmıştır. Ancak yerel ağdaki bilgisayarların internete çıkamadığı görülüyor. İlk kontrol edilmesi gereken olası eksiklik hangisidir?",
+      "options": [
+        "Yerel ve dış arayüzlere `ip nat inside` ve `ip nat outside` komutlarının girilip girilmediği",
+        "Tüm bilgisayarlara statik olarak 195.10.10.x IP'si verilip verilmediği",
+        "Yönlendiricide `enable password` tanımlanıp tanımlanmadığı",
+        "Anahtar (switch) üzerinde `ip route` yazılıp yazılmadığı"
+      ],
+      "correctIndex": 0,
+      "explanation": "NAT işleminin devreye girebilmesi için iç ağ arayüzünde `ip nat inside` ve dış ağ arayüzünde `ip nat outside` tanımlamalarının eksiksiz yapılmış olması şarttır."
+    }
+  ]
+}

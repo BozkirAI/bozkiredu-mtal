@@ -1,0 +1,268 @@
+{
+  "id": "12-bilisim-eu-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 1,
+  "title": "Analog Devre Elemanları",
+  "estimatedMinutes": 60,
+  "summaryCards": [
+    {
+      "heading": "Analog Devreler, Direnç ve Öz Direnç Kavramları",
+      "coreIdea": "Analog elektronik devreler, sürekli değişen fiziksel büyüklükleri veya sinyalleri işleyerek yine analog bir çıkış üreten yapılardır. Bu devrelerin en temel pasif elemanı olan direnç, elektrik akımının akışına karşı kontrollü bir zorluk göstererek akımı sınırlar ve gerilimi böler. Devre şemalarında 'R' harfi ile gösterilen direncin birimi Ohm (Ω) olup bir iletkenin direnci; yapıldığı malzemenin öz direncine (ρ), uzunluğuna ve kesit alanına doğrudan bağlıdır. Birim uzunluktaki (1 m) ve birim kesitteki (1 mm²) iletkenin gösterdiği dirence öz direnç denir; iyi iletkenlerin öz direnci sıfıra oldukça yakındır.",
+      "bulletPoints": [
+        "İletkenin boyu uzadıkça elektronların kat edeceği yol arttığı için toplam direnç yükselir.",
+        "İletkenin kesit alanı genişledikçe akım geçişi kolaylaşır ve direnç değeri düşer.",
+        "Öz direnç (ρ) maddenin cinsine bağlıdır: gümüş (0,016) ve bakır (0,0178) en düşük öz dirençli iletkenlerdendir.",
+        "Altın (0,023), alüminyum (0,0285) ve demir (1) öz direnç sıralamasında bakırdan sonra gelir."
+      ],
+      "examTip": "Okul yazılılarında iletkenin boyu ve kesiti değiştirildiğinde direncin nasıl değişeceği ile tablodaki gümüş, bakır, altın, alüminyum ve demirin öz direnç sıralaması mutlaka sorulur.",
+      "commonMistake": "İletken kesiti arttığında direncin de artacağını düşünmek yanlıştır; kesit genişledikçe direnç azalır.",
+      "textDiagram": "DİRENCİ ETKİLEYEN FAKTÖRLER & ÖZ DİRENÇ (ρ)\n+-------------------------------------------------------+\n| Uzunluk (L) artarsa  ---> Direnç (R) ARTAR            |\n| Kesit (S) artarsa    ---> Direnç (R) AZALIR           |\n+-------------------------------------------------------+\n| İletken Cinsi | Öz Direnç (ρ)  | İletkenlik Sırası    |\n|---------------|----------------|----------------------|\n| Gümüş         | 0,016          | 1. (En iyi iletken)  |\n| Bakır         | 0,0178         | 2. (Devrede yaygın)  |\n| Altın         | 0,023          | 3. (Korozyonsuz uç)  |\n| Alüminyum     | 0,0285         | 4.                   |\n| Demir         | 1,0            | 5. (Yüksek direnç)   |\n+-------------------------------------------------------+"
+    },
+    {
+      "heading": "Sabit ve Değişken Değerli Direnç Çeşitleri",
+      "coreIdea": "Elektronik devrelerde kullanım amacına göre değeri hiç değişmeyen sabit dirençler ile kullanıcı veya ortam tarafından değeri değiştirilebilen değişken dirençler tercih edilir. Sabit dirençler arasında toz karbon ve reçineden üretilen karbon dirençler en yaygın türken, şerit hâlindeki yalıtkan gövdeye sarılan film dirençler en küçük tolerans (en yüksek hassasiyet) değerini sunar. Tek kılıf içinde ortak bir uca bağlı birden fazla eşit direnç barındıran entegre (sıra) dirençler sayısal devrelerde yer kazandırırken, SMD dirençler ise yüzey montaj kartlarda minimum alan kaplar. Değeri mekanik olarak ayarlanabilen değişken dirençlerde ise sık ayar için potansiyometre, tornavida kalibrasyonu için trimpot ve yüksek akımlı devreler için krom-nikel telli reosta kullanılır.",
+      "bulletPoints": [
+        "Film dirençler, karbon dirençlere kıyasla çok daha düşük toleranslı oldukları için hassas ölçüm devrelerinde seçilir.",
+        "Entegre (sıra) dirençlerde bir ortak uç bulunur ve düşük güçlü dijital devrelerde pull-up/pull-down için kullanılır.",
+        "Potansiyometreler lineer, logaritmik ve çok turlu olmak üzere üç çeşittir; elle döndürülen üç bacaklı elemanlardır.",
+        "Trimpotlar devre kartı üzerinde ince uçlu tornavida ile bir kez kalibrasyon ayarı yapmak için tercih edilir.",
+        "Reostalar büyük boyutlu olup krom-nikel telden üretilir ve yüksek güç/akım taşıyan devrelerde sürgü ile ayarlanır."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda 'En küçük toleranslı sabit direnç hangisidir?' (Film direnç) ile 'Potansiyometre, trimpot ve reosta farkı nedir?' soruları sıkça gelir; yüksek akım vurgusunda reostayı işaretle.",
+      "commonMistake": "Trimpot ile potansiyometreyi karıştırıp devre kartı içine gömülü kalibrasyon elemanına potansiyometre demek.",
+      "textDiagram": "DİRENÇ TÜRLERİNİN SINIFLANDIRILMASI\n                     DİRENÇLER\n            ____________|____________\n           |                         |\n     Sabit Değerli             Değişken Değerli\n   - Karbon (En yaygın)      - Elle/Mekanik Ayarlı:\n   - Film (En az tolerans)     * Potansiyometre (Lineer/Log/Çok turlu)\n   - Entegre / Sıra Direnç     * Trimpot (Tornavida ile kalibrasyon)\n   - SMD (Yüzey montaj)        * Reosta (Yüksek güç/akım, sürgülü)"
+    },
+    {
+      "heading": "Ortam Etkili Değişken Dirençler: LDR, NTC ve PTC",
+      "coreIdea": "Bazı özel dirençlerin değeri mekanik bir kolla değil, çevredeki ışık veya sıcaklık değişimiyle otomatik olarak değişir. Işık şiddetine duyarlı olan LDR (fotodirenç), kadmiyum sülfür veya silisyum gibi malzemelerden üretilir; üzerine düşen ışık arttıkça direnci hızla düşerken karanlıkta çok yüksek direnç gösterir. Sıcaklık etkili dirençlere termistör adı verilir ve iki zıt karaktere ayrılır: NTC (Negatif Isı Katsayılı) termistörün ortam sıcaklığı yükseldikçe direnci azalır, bu yüzden ters ısı etkili direnç olarak anılır. PTC (Pozitif Isı Katsayılı) termistörde ise sıcaklık yükseldikçe direnç de aynı yönde artar ve düz ısı etkili direnç olarak aşırı akım koruma devrelerinde görev alır.",
+      "bulletPoints": [
+        "LDR (Light Dependent Resistor): Aydınlıkta düşük direnç, karanlıkta yüksek direnç gösterir; sokak lambası otomasyonlarında kullanılır.",
+        "NTC (Negative Temperature Coefficient): Sıcaklık arttıkça direnci düşer, sıcaklık azaldıkça direnci yükselir.",
+        "PTC (Positive Temperature Coefficient): Sıcaklık arttıkça direnci artar, soğudukça direnci düşer.",
+        "Termistörler ısı ölçümü, motor sargısı koruma ve güç kaynağı ilk açılış akımı sınırlama devrelerinde yaygındır."
+      ],
+      "examTip": "Yazılılarda NTC ile PTC'nin sıcaklık-direnç grafiği veya 'karanlıkta direnci artan eleman hangisidir?' sorusu mutlaka sorulur; N harfinden 'Negatif = Ters orantı' kodlamasını hatırla.",
+      "commonMistake": "LDR'nin ışık arttıkça direncinin arttığını sanmak veya NTC ile PTC'nin sıcaklık tepkisini ters yazmak.",
+      "textDiagram": "ORTAM ETKİLİ DİRENÇ DAVRANIŞ TABLOSU\n+---------+------------------+-------------------+-------------------+\n| Eleman  | Etki Büyüklüğü   | Etki Artarsa (↑)  | Etki Azalırsa (↓) |\n+---------+------------------+-------------------+-------------------+\n| LDR     | Işık Şiddeti     | Direnç AZALIR (↓) | Direnç ARTAR (↑)  |\n| NTC     | Sıcaklık         | Direnç AZALIR (↓) | Direnç ARTAR (↑)  |\n| PTC     | Sıcaklık         | Direnç ARTAR (↑)  | Direnç AZALIR (↓) |\n+---------+------------------+-------------------+-------------------+"
+    },
+    {
+      "heading": "Direnç Renk Kodları ve Ohmmetre ile Doğrulama",
+      "coreIdea": "Küçük boyutlu sabit dirençlerin üzerine değer yazmak zor olduğundan, direnç ve tolerans bilgisi gövdeye basılan 4 veya 5 adet renk bandıyla kodlanır. 4 bantlı bir dirençte ilk iki bant doğrudan basamak değerini, 3. bant çarpanı (eklenecek sıfır sayısını), 4. bant ise tolerans yüzdesini verir. 5 bantlı hassas dirençlerde ise ilk üç bant sayısal basamakları, 4. bant çarpanı, 5. bant da toleransı temsil eder. Atölye uygulamalarında renk kodundan hesaplanan değer ile dijital ohmmetre ölçümü karşılaştırılır; ölçüm sırasında insan vücudunun paralel direnç oluşturmaması için direncin bacaklarına ve prob uçlarına kesinlikle elle dokunulmaz.",
+      "bulletPoints": [
+        "Renk değerleri sırasıyla: Siyah(0), Kahverengi(1), Kırmızı(2), Turuncu(3), Sarı(4), Yeşil(5), Mavi(6), Mor(7), Gri(8), Beyaz(9).",
+        "Tolerans bantları: Altın (±%5), Gümüş (±%10), Kahverengi (±%1), Kırmızı (±%2) olarak okunur.",
+        "Örnek 1 (4 bant): Sarı(4)-Mor(7)-Turuncu(10³)-Altın(±%5) = 47 000 Ω = 47 kΩ ±%5.",
+        "Örnek 2 (5 bant): Kahverengi(1)-Kırmızı(2)-Yeşil(5)-Turuncu(10³)-Gümüş(±%10) = 125 kΩ ±%10.",
+        "Örnek 3 (4 bant): Mavi(6)-Gri(8)-Kahverengi(10¹)-Altın(±%5) = 680 Ω ±%5."
+      ],
+      "examTip": "Okul yazılısında hem 'renklerden değer bulma' hem de 'verilen değeri 4 veya 5 bant renk koduna çevirme' sorusu kesin çıkar; ohmmetre ile ölçümde 'ele temas edilmez' güvenliğini mutlaka belirt.",
+      "commonMistake": "4 bantlı dirençte 3. bandı basamak sayısı zannedip çarpan yerine doğrudan rakamı yanına yazmak (örneğin Sarı-Mor-Kırmızı'yı 472 Ω okumak; doğrusu 4700 Ω = 4,7 kΩ'dur).",
+      "codeExample": "# 4 Bant ve 5 Bant Direnç Okuma Formülü\n4 Bantlı: [Bant1][Bant2] x 10^(Bant3)  ± Tolerans(Bant4)\n5 Bantlı: [Bant1][Bant2][Bant3] x 10^(Bant4) ± Tolerans(Bant5)\n\nÖrnek Çözüm 1: Sarı - Mor - Kırmızı - Altın\n  Sarı=4, Mor=7, Kırmızı=10^2 (2 sıfır), Altın=±%5\n  Sonuç = 4700 Ω ±%5  (4,7 kΩ ±%5)\n\nÖrnek Çözüm 2: Mavi - Gri - Kahverengi - Altın\n  Mavi=6, Gri=8, Kahverengi=10^1 (1 sıfır), Altın=±%5\n  Sonuç = 680 Ω ±%5"
+    },
+    {
+      "heading": "Kondansatör Yapısı, Kapasite ve Birim Dönüşümleri",
+      "coreIdea": "Kondansatör, aralarında dielektrik adı verilen yalıtkan bir madde bulunan iki paralel iletken levhadan oluşan ve elektrik enerjisini elektrostatik alanda depolayan pasif devre elemanıdır. Devre şemalarında 'C' harfiyle gösterilen kondansatör, doğru akımı (DC) şarj olduktan sonra keserek geçirmezken alternatif akımı (AC) iletme özelliği gösterir. Bir kondansatörün yük depolama yeteneğine kapasite (sığa) denir ve birimi Farad (F) olarak tanımlanır. Farad günlük devreler için çok büyük bir birim olduğundan pratikte miliFarad (mF), mikroFarad (μF), nanoFarad (nF) ve pikoFarad (pF) alt birimleri kullanılır.",
+      "bulletPoints": [
+        "Plakaların yüzey alanı arttıkça ve aradaki dielektrik maddenin katsayısı yükseldikçe kapasite artar.",
+        "İletken plakalar arasındaki mesafe arttırıldığında ise kapasite değeri ters orantılı olarak azalır.",
+        "Kapasite büyüdükçe kondansatörün fiziksel gövde boyutu da genellikle büyür.",
+        "Birim basamakları her adımda 1000 kat değişir: 1 F = 10³ mF = 10⁶ μF = 10⁹ nF = 10¹² pF."
+      ],
+      "examTip": "Yazılı sınavlarda birim dönüşümleri (örneğin 150 nF = 0,15 μF veya 3300 μF = 3,3 mF) ile kapasiteyi etkileyen üç fiziksel faktörün doğru/ters orantı ilişkisi sıkça sorulur.",
+      "commonMistake": "Kapasite birim dönüşümlerinde 1000 yerine 100 ile çarpıp bölmek veya plakalar arası mesafe arttıkça kapasitenin arttığını sanmak.",
+      "textDiagram": "KONDANSATÖR YAPISI & BİRİM DÖNÜŞÜM MERDİVENİ\n\n  ---[ | ]---   Kutupsuz      ---[ |+ ]---   Kutuplu\n\n  Kapasite (C) = (Dielektrik Katsayısı x Yüzey Alanı) / Mesafe\n\n  [ F ]  x1000 -> [ mF ]  x1000 -> [ μF ]  x1000 -> [ nF ]  x1000 -> [ pF ]\n  10^0             10^-3            10^-6            10^-9           10^-12\n\n  Örnekler:\n  * 150 nF  = 150 / 1000 = 0,15 μF\n  * 0,022 μF = 0,022 x 1000 = 22 nF\n  * 330 pF  = 330 / 1.000.000 = 0,00033 μF"
+    },
+    {
+      "heading": "Sabit ve Ayarlı Kondansatör Çeşitleri",
+      "coreIdea": "Kondansatörler kapasite değerlerinin değişip değişmemesine göre sabit ve ayarlı olmak üzere iki ana gruba ayrılır; sabit türler çoğunlukla plakalar arasındaki dielektrik yalıtkan malzemeye göre adlandırılır. Kutupsuz sabit türlerden kâğıtlı, film, mika ve halk arasında mercimek olarak bilinen seramik kondansatörler yüksek frekanslı filtre ve kuplaj devrelerinde kullanılırken, SMD kondansatörler modern çok katmanlı kartlarda az yer kaplar. Büyük kapasitelerin gerektiği besleme devrelerinde ise asit borik eriyikli ve kutuplu (polarize) elektrolitik kondansatörler veya Farad mertebesinde enerji depolayan süper kondansatörler tercih edilir. Frekans ayarı ve kalibrasyon gereken radyo ya da alıcı devrelerinde ise kapasitesi mekanik olarak değiştirilebilen varyabl (50-400 pF) ve trimer (5-75 pF) kondansatörler görev alır.",
+      "bulletPoints": [
+        "Seramik kondansatörler kutupsuzdur, düşük enerji kaybıyla yüksek frekansta çalışır ancak sıcaklıktan etkilenir (%20 tolerans).",
+        "Mika kondansatörler çok yüksek dielektrik katsayısına ve düşük kayba sahip olduğu için yüksek frekans devrelerinde idealdir.",
+        "Elektrolitik kondansatörler kutupludur; dış alüminyum gövdeye bağlı çizgili bacak negatiftir, ters gerilim uygulanmaz ve etiket voltajı aşılmaz.",
+        "Süper kondansatörler Farad seviyesinde sığa sunar ve pillere göre çok daha yüksek şarj verimliliğine sahiptir.",
+        "Varyabl kondansatörler radyo frekans ayarında (50-400 pF), küçük boyutlu trimerler ise hassas kalibrasyonda (5-75 pF) kullanılır."
+      ],
+      "examTip": "Uygulama sınavında elektrolitik kondansatörün negatif ucunu (gövdedeki şerit ve kısa bacak) doğru bağlaman ve üzerindeki maksimum çalışma voltajını kontrol etmen puan kriteridir.",
+      "commonMistake": "Kutuplu elektrolitik kondansatörü devreye ters bağlamak veya çalışma geriliminden düşük voltajlı kondansatör seçerek patlamasına yol açmak.",
+      "textDiagram": "KONDANSATÖR ÇEŞİTLERİ KARŞILAŞTIRMASI\n+--------------------+------------+----------------+---------------------------+\n| Tür                | Kutupluluk | Tipik Kapasite | Başlıca Kullanım Yeri     |\n+--------------------+------------+----------------+---------------------------+\n| Seramik (Mercimek) | Kutupsuz   | pF - nF        | Yüksek frekans, filtre    |\n| Film / Kâğıtlı     | Kutupsuz   | 1 nF - 20 μF   | Genel amaçlı, kuplaj      |\n| Mika               | Kutupsuz   | pF - nF        | Düşük kayıplı RF devreler |\n| Elektrolitik       | KUTUPLU    | μF - mF        | Güç kaynağı filtreleme    |\n| Süper Kondansatör  | Kutuplu    | Farad (F)      | Hızlı enerji depolama     |\n| Varyabl / Trimer   | Ayarlı     | 50-400pF/5-75pF| Radyo ayar / Kalibrasyon  |\n+--------------------+------------+----------------+---------------------------+"
+    },
+    {
+      "heading": "Kondansatör Kodları ve LCR Metre ile Ölçüm",
+      "coreIdea": "Büyük silindirik elektrolitik kondansatörlerin kapasite ve maksimum gerilim değerleri doğrudan gövde etiketine yazılırken, küçük seramik ve film kondansatörlerde yer darlığı nedeniyle üç haneli rakam veya harf kodları kullanılır. Üç haneli rakam kodlarında ilk iki rakam temel sayıyı, üçüncü rakam ise bu sayının sonuna eklenecek sıfır adetini (pF cinsinden) ifade eder; örneğin '104' kodu 10'un yanına 4 sıfır eklenerek 100 000 pF yani 100 nF (0,1 μF) olarak okunur. Harf kullanılan kodlarda ise 'p', 'n' veya 'u' harfi hem birimi hem de ondalık virgülü temsil eder ('2n2' = 2,2 nF). Kodlardan hesaplanan değerlerin gerçek ölçümle doğrulanması için multimetrelere göre çok küçük ve çok büyük kapasiteleri hassas ölçebilen LCR metre cihazı kullanılır.",
+      "bulletPoints": [
+        "Rakam kodunda pF cinsinden okuma yapılır: 100 = 10 pF, 331 = 330 pF, 102 = 1000 pF (1 nF), 103 = 10 nF, 104 = 100 nF (0,1 μF).",
+        "Harfli kodlarda harf ondalık noktasıdır: p22 = 0,22 pF, 2p2 = 2,2 pF, n22 = 220 pF (0,22 nF), 2n2 = 2,2 nF (2200 pF).",
+        "LCR metre; bobin (L), kondansatör (C) ve direnç (R) elemanlarını standart multimetreden çok daha geniş aralıkta hassas ölçer.",
+        "Ölçüm öncesi kondansatörün uçları mutlaka kısa devre edilerek depolanmış yükü boşaltılmalıdır."
+      ],
+      "examTip": "Yazılılarda '104', '103', '470', '2n2' kodlu kondansatörlerin pF/nF/μF karşılıklarını bulma ve 'L, C, R elemanlarını hassas ölçen cihaz hangisidir?' (LCR metre) sorusu klasik soru tipleridir.",
+      "commonMistake": "'104' kodunu doğrudan 104 pF veya 104 nF diye okumak; üçüncü rakam sıfır sayısıdır ve temel birim pF'dir (10 + 0000 pF = 100 nF).",
+      "codeExample": "# Kondansatör Rakam & Harf Kodu Çözümleme\nKod: [A][B][C]  -->  AB x 10^C pF\n\n  100 -> 10 x 10^0 = 10 pF      = 0,01 nF\n  331 -> 33 x 10^1 = 330 pF     = 0,33 nF\n  102 -> 10 x 10^2 = 1.000 pF   = 1 nF    = 0,001 μF\n  103 -> 10 x 10^3 = 10.000 pF  = 10 nF   = 0,01 μF\n  104 -> 10 x 10^4 = 100.000 pF = 100 nF  = 0,1 μF\n  2n2 -> 2,2 nF                 = 2.200 pF = 0,0022 μF\n  n22 -> 0,22 nF                = 220 pF"
+    },
+    {
+      "heading": "Bobin Yapısı, Zıt EMK, İndüktans ve AC/DC Davranışı",
+      "coreIdea": "Bobin, üzeri izole (vernikli) bakır bir iletken telin mandren veya karkas adı verilen gövde üzerine yan yana ya da üst üste sarılmasıyla oluşturulan pasif elemandır. Devrelerde 'L' harfiyle gösterilen bobinin indüktans birimi Henry (H) olup iletkenin mandren etrafındaki her bir tam turuna spir (sarım) denir. Bobine doğru akım (DC) uygulandığında sadece sabit bir manyetik alan oluşur ve akıma karşı yalnızca telin kendi omik direnci etki eder; alternatif akım (AC) uygulandığında ise sürekli yön değiştiren manyetik alan bobin üzerinde zıt elektromotor kuvvet (zıt EMK) doğurur. Zıt EMK akım değişimine karşı koyarak AC akımın gerilimden 90° geri kalmasına ve indüktif reaktans (XL) adı verilen ek bir direncin oluşmasına neden olur.",
+      "bulletPoints": [
+        "İndüktansı etkileyen başlıca faktörler: sarım sayısı, nüvenin cinsi, tel kesiti, sarımlar arası aralık, bobin çapı/biçimi, sargı tipi ve AC frekansıdır.",
+        "DC devrede bobin sabit manyetik alan üretir (elektromıknatıs etkisi) ve kararlı durumda düşük omik direnç gösterir.",
+        "AC devrede frekans ve indüktans arttıkça bobinin akıma gösterdiği zorluk olan indüktif reaktans (XL, birimi Ω) artar.",
+        "Zıt EMK nedeniyle bobin akım değişimlerini geciktirir ve faz farkı oluşturur."
+      ],
+      "examTip": "Yazılı sınavlarda bobinin AC akımı 90° geri bıraktığını, zıt EMK tanımını ve indüktansı etkileyen en az 4 faktörü maddeler hâlinde yazman istenir.",
+      "commonMistake": "Bobinin DC ve AC'ye aynı tepkiyi verdiğini düşünmek; kondansatör DC'yi kesip AC'yi geçirirken, bobin DC'ye karşı kolaylık gösterip AC frekansı arttıkça zorluk (XL) çıkarır.",
+      "textDiagram": "BOBİNİN AC VE DC KARŞISINDA DAVRANIŞI\n\n  Sembol: ---((((---   Simge: L   Birim: Henry (H)\n\n  [ DC Uygulama ] ---> Sabit manyetik alan + Yalnızca telin omik direnci\n  [ AC Uygulama ] ---> Değişen manyetik alan -> Zıt EMK -> Akım 90° GERİDE\n                       İndüktif Reaktans (XL) akıma zorluk gösterir (Ω)."
+    },
+    {
+      "heading": "Bobin Çeşitleri ve Kullanım Alanları",
+      "coreIdea": "Bobinler indüktans değerlerinin sabit veya ayarlanabilir olmasına, ayrıca sarıldıkları nüve malzemesine göre çeşitlenir. İndüktans değeri değişmeyen sabit bobinlerden hava nüveli bobinler çok küçük indüktanslarıyla (13-132 nH) yüksek frekanslı alıcı-verici ve bant geçiren filtre devrelerinde yer alır. Halka biçimindeki toroidal bobinler (1 μH-1 H) manyetik alanı kendi içinde hapsettiği için çevre elemanları etkilemez ve yüksek verimle çalışırken, ferit nüveli bobinler (1 μH-150 mH) anahtarlamalı güç kaynakları (SMPS) ile tristör/triyak kontrolünde kullanılır. İnce demir sacların birleştirilmesiyle elde edilen demir nüveli bobinler alçak frekans transformatörlerinde, minyatür SMD bobinler sayısal kartlarda ve vidalı nüvesi döndürülerek indüktansı ayarlanan muayyen bobinler ise radyo/verici ayar devrelerinde tercih edilir.",
+      "bulletPoints": [
+        "Hava nüveli bobinlerin omik direnci çok düşüktür; yüksek frekans (RF) ve test devrelerinde kullanılır.",
+        "Toroidal bobinler yüksek verimlidir ve manyetik kaçak yapmadığından SMPS ve hassas devrelerde tercih edilir.",
+        "Ferit nüveli bobinler 20 mA - 4 A aralığında çalışır; SMPS güç kaynaklarında ve faz kontrol devrelerinde yaygındır.",
+        "Muayyen (ayarlı bobin) üzerinde nüve tornavida ile içeri girdikçe indüktans artar, dışarı çıktıkça azalır."
+      ],
+      "examTip": "Sınavda 'Çevre elemanları manyetik olarak en az etkileyen bobin hangisidir?' (Toroidal bobin) ve 'Muayyen bobinde nüve içeri/dışarı hareket edince indüktans nasıl değişir?' soruları çıkar.",
+      "commonMistake": "Toroidal bobin ile demir nüveli bobinin çalışma frekanslarını karıştırmak; ince saclı demir nüve alçak frekans ve trafolarda, ferit/toroid yüksek frekanslı SMPS devrelerinde kullanılır.",
+      "textDiagram": "BOBİN ÇEŞİTLERİ ÖZET TABLOSU\n+------------------+------------------+------------------------------------+\n| Bobin Türü       | Tipik Değer      | Öne Çıkan Kullanım Alanı           |\n+------------------+------------------+------------------------------------+\n| Hava Nüveli      | 13 nH - 132 nH   | RF alıcı/verici, bant filtreler    |\n| Ferit Nüveli     | 1 μH - 150 mH    | SMPS, tristör/triyak kontrolü      |\n| Toroidal         | 1 μH - 1 H       | Düşük kaçaklı SMPS ve RF devreleri |\n| Demir Nüveli     | Yüksek L         | Transformatörler, alçak frekans    |\n| SMD Bobin        | Kodlu (μH - mH)  | Sayısal kartlar, kompakt cihazlar  |\n| Muayyen (Ayarlı) | Tornavida ayarlı | Alıcı/verici frekans kalibrasyonu  |\n+------------------+------------------+------------------------------------+"
+    },
+    {
+      "heading": "Diyotun Yapısı ve Tek Yönlü Çalışma Prensibi",
+      "coreIdea": "Diyot, silisyum veya germanyum gibi yarı iletkenlere özel katkı maddeleri eklenerek elde edilen P ve N tipi bölgelerin birleştirilmesiyle üretilen iki bacaklı bir devre elemanıdır. Devrede akım için tek yönlü bir valf (anahtar) gibi görev yapan diyotun P tipi ucuna Anot (A), N tipi ucuna ise Katot (K) adı verilir. Diyotun anoduna güç kaynağının pozitif (+) kutbu, katoduna ise negatif (-) kutbu bağlandığında 'doğru kutuplama' gerçekleşir ve diyot üzerinden kolayca akım geçer. Kutuplar ters çevrilip anoda eksi (-), katoda artı (+) uygulandığında 'ters kutuplama' oluşur ve diyot akım geçişini engelleyerek açık devre gibi davranır.",
+      "bulletPoints": [
+        "P tipi yarı iletken bölge Anot (A), N tipi yarı iletken bölge Katot (K) ucunu oluşturur.",
+        "Gövde üzerindeki gri veya siyah renkli halka/çizgi her zaman Katot (K) ucunu işaret eder.",
+        "Doğru kutuplamada (A+, K-) anottan katoda doğru akım akar; ters kutuplamada akım akmaz.",
+        "Yarı iletken elemanlar arasında transistör ve entegrelerin en temel yapı taşını oluşturur."
+      ],
+      "examTip": "Devre şemasında veya fiziksel kılıf üzerinde Anot-Katot yönünü doğru işaretlemek hem yazılı hem de atölye lehimleme sınavlarının temel şartıdır; çizgili tarafın Katot olduğunu unutma.",
+      "commonMistake": "Diyot üzerindeki gri çizgiyi Anot (+) ucu zannedip devreye ters bağlamak.",
+      "textDiagram": "DİYOT YAPISI, SEMBOLÜ VE KUTUPLAMA\n\n   Anot (A)   [ P | N ]   Katot (K)       Sembol:  A ---|>|--- K\n\n  Doğru Kutuplama (İLETİM):   (+) ---> [ A |>| K ] ---> (-)  Akım GEÇER\n  Ters Kutuplama  (KESİM):    (-) ---> [ A |>| K ] ---> (+)  Akım GEÇMEZ"
+    },
+    {
+      "heading": "Diyot Çeşitleri ve LED Ön Direnç Hesabı",
+      "coreIdea": "Farklı yarı iletken katkı ve tasarımlarla üretilen diyotlar, doğrultmadan gerilim sabitlemeye kadar pek çok görev üstlenir. Kristal diyotlar (1N4xxx, 1N5xxx) AC'yi DC'ye doğrultmada ve ters akım korumasında, dört diyotlu köprü diyotlar ise tam dalga doğrultmada kullanılır. Zener diyotlar ters bağlandığında kendi kırılma gerilimine (3,3 V, 5,1 V, 12 V vb.) ulaşınca sabit gerilim sağlar; Schottky diyotlar ise metal-silisyum yapısıyla yüksek frekanslı SMPS ve motor sürücülerde çok hızlı anahtarlama yapar. Doğru kutuplamada ışık yayan LED ve görünmez kızılötesi ışık yayan IR LED (uzun bacak Anot, kısa Katot) mutlaka seri koruma direnciyle (`Rs = (Vcc - Vd) / Id`) bağlanırken; foto diyot ters kutuplamada ışığa göre iletime geçer, varikap ters gerilimle değişen bir kondansatör gibi davranır ve tünel diyot negatif direnç özelliğiyle yüksek hızlı osilatörlerde çalışır.",
+      "bulletPoints": [
+        "Kristal ve Köprü Diyot: Doğrultma ve ters akım koruması (Köprü diyot: 2 AC giriş, 2 DC çıkış bacağı).",
+        "Zener Diyot: Doğru bağlantıda normal diyot gibi, ters bağlantıda ise gerilim regülatörü olarak sabit voltajda çalışır.",
+        "Schottky Diyot: Yüksek frekanslı devrelerde hızlı iletim ve hızlı kesim tepkisi verir.",
+        "LED & IR LED: Uzun bacak Anot (+), kısa bacak Katot (-); IR LED ışığı gözle görülmez ancak kamera ile fark edilebilir.",
+        "Foto Diyot (ters bağlı ışık sensörü), Varikap/Varaktör (ters gerilim arttıkça kapasitesi azalır) ve Tünel Diyot (negatif direnç)."
+      ],
+      "examTip": "Yazılı sınavda LED ön direnç hesaplama formülü Rs = (Vcc - Vd) / Id ile Zener ve Foto diyotun devreye ters kutuplu bağlandığı bilgisi neredeyse kesin çıkar.",
+      "commonMistake": "LED'i koruma direnci olmadan doğrudan 5V veya 9V kaynağa bağlamak ya da Zener/Foto diyotu doğru kutuplu çalıştırmaya çalışmak.",
+      "codeExample": "# LED Seri Koruma Direnci Hesabı\nFormül:  Rs = (Vcc - Vd) / Id\n  Rs  : Minimum koruma direnci (Ω)\n  Vcc : Besleme gerilimi (V)\n  Vd  : LED çalışma gerilimi (V)\n  Id  : LED çalışma akımı (A)\n\nÖrnek: Vcc = 9 V, Vd = 2 V, Id = 20 mA (0,02 A) ise:\n  Rs = (9 - 2) / 0,02 = 7 / 0,02 = 350 Ω (Standart değer: 390 Ω veya 470 Ω)"
+    },
+    {
+      "heading": "Dijital AVOmetre ile Diyot Sağlamlık Kontrolü",
+      "coreIdea": "Diyotların sağlam olup olmadığını ve Anot-Katot bacaklarını belirlemek için dijital avometre diyot test kademesine alınır. Ölçü aletinde kırmızı prob pozitif (+), COM soketine takılı siyah prob ise negatif (-) ucu temsil eder. Kırmızı prob diyotun anoduna, siyah prob katoduna dokundurulduğunda diyot doğru kutuplanır ve silisyum diyotlarda ekranda genellikle 500 ile 800 mV arasında bir eşik gerilim değeri okunur. Problar ters çevrilip kırmızı prob katoda, siyah prob anoda bağlandığında ise ters kutuplama oluştuğundan ekranda açık devre anlamına gelen '1' veya '0L' ifadesi görülmelidir; her iki yönde de değer okunması (kısa devre) veya iki yönde de hiç değer okunmaması (açık devre) diyotun arızalı olduğunu gösterir.",
+      "bulletPoints": [
+        "Doğru kutuplama ölçümü (Kırmızı->Anot, Siyah->Katot): Ekranda 500-800 civarı değer görünür.",
+        "Ters kutuplama ölçümü (Kırmızı->Katot, Siyah->Anot): Ekranda '1' veya '0L' (sonsuz direnç) görünmelidir.",
+        "Her iki yönde değer gösteriyorsa diyot kısa devre (delinmiş), hiç değer göstermiyorsa açık devre (kopuk) arızalıdır.",
+        "Köprü diyot ölçümünde AC giriş uçları arası her iki yönde açık devre, DC (+ / -) çıkış uçları arası tek yönde değer göstermelidir."
+      ],
+      "examTip": "Uygulama sınavında diyotun sağlamlık testini yaparken avometreyi diyot sembolü kademesine getirmeyi, kırmızı/siyah prob yerlerini değiştirmeyi ve '500-800 ile 0L' sonuçlarını yorumlamayı mutlaka göster.",
+      "commonMistake": "Diyotu ohm (direnç) kademesinde ölçüp düşük gerilim nedeniyle yanıltıcı açık devre sonucu almak veya tek yönlü ölçümle diyota sağlam demek.",
+      "textDiagram": "DİJİTAL AVOMETRE İLE DİYOT SAĞLAMLIK TESTİ\n+-------------------+-------------------+-------------------------+\n| Kırmızı Prob (+)  | Siyah Prob (COM)  | Sağlam Diyot Ekranı     |\n+-------------------+-------------------+-------------------------+\n| Anot (A)          | Katot (K)         | 500 - 800 (İletim)      |\n| Katot (K)         | Anot (A)          | 1 veya 0L (Açık Devre)  |\n+-------------------+-------------------+-------------------------+\nArıza Durumları:\n  * İki yönde de 000 veya değer  --> Kısa Devre (Bozuk)\n  * İki yönde de 1 veya 0L       --> Açık Devre (Bozuk)"
+    },
+    {
+      "heading": "BJT Transistörlerin Yapısı, Sembolleri ve Kutuplaması",
+      "coreIdea": "Transistörler, P ve N tipi yarı iletken katmanların üç tabaka hâlinde birleştirilmesiyle oluşturulan ve devrede akım/gerilim kazancı sağlayan ya da anahtarlama yapan aktif elemanlardır. İki kutuplu BJT (Bipolar Junction Transistor) ve alan etkili FET olarak iki ana gruba ayrılan transistörlerden BJT'ler; Kolektör (C), Beyz (B) ve Emiter (E) adlı üç bacağa sahiptir. İki N bölgesi arasında ince bir P tabakası varsa NPN, iki P bölgesi arasında ince bir N tabakası varsa PNP transistör elde edilir. Akım kontrollü çalışan bir BJT transistörün iletime geçebilmesi için Beyz-Emiter (B-E) jonksiyonu doğru, Beyz-Kolektör (B-C) jonksiyonu ise ters kutuplanmalıdır.",
+      "bulletPoints": [
+        "Sembollerde ok Emiter bacağındadır: NPN'de ok dışarı doğru (dışarı çıkıyor), PNP'de ok içeri doğru (Beyze giriyor) gösterilir.",
+        "NPN transistörde doğru çalışma için Beyz ve Kolektör pozitif (+), Emiter negatif (-) potansiyelde tutulur.",
+        "PNP transistörde doğru çalışma için Emiter pozitif (+), Beyz ve Kolektör ise negatif (-) potansiyelde bağlanır.",
+        "Beyze uygulanan küçük bir akım (IB), Kolektör ile Emiter arasında çok daha büyük bir akımı (IC) kontrol eder."
+      ],
+      "examTip": "Yazılılarda NPN ve PNP sembollerini çizip B, C, E uçlarını doğru göstermen ile 'B-E doğru, B-C ters kutuplanır' temel çalışma kuralını yazman beklenir.",
+      "commonMistake": "NPN ve PNP transistörlerin Emiter ok yönlerini karıştırmak veya ikisini de aynı kutup polaritesiyle beslemeye çalışmak.",
+      "textDiagram": "BJT TRANSİSTÖR YAPISI VE DOĞRU KUTUPLAMA\n\n  NPN (Ok Dışarı)              PNP (Ok İçeri)\n       C (+)                        E (+)\n       |                            |\n  B(+)--|>  (N-P-N)            B(-)--|<  (P-N-P)\n       |                            |\n       E (-)                        C (-)\n\n  İletim Kuralı: [B-E] Doğru Kutuplu  &  [B-C] Ters Kutuplu"
+    },
+    {
+      "heading": "BJT Sağlamlık Kontrolü ve Anahtarlama Olarak Kullanımı",
+      "coreIdea": "BJT transistörlerin sağlamlığı ve bacak isimleri dijital avometrenin diyot kademesinde yapılan en fazla 6 adet prob ölçümüyle tespit edilir. Ölçümlerde ortak bir bacak üzerinden diğer iki bacağa da tek yönlü değer okunuyorsa bu ortak bacak Beyz (B) olur; ortak bacağa kırmızı prob (+) değiyorsa transistör NPN, siyah prob (-) değiyorsa PNP tipindedir. Değer okunan diğer iki bacaktan sayısal değeri küçük olan Kolektör (C), sayısal değeri büyük olan ise Emiter (E) bacağıdır. Devrelerde anahtar olarak kullanılan transistörler ise iki uç noktada çalışır: Beyz-Emiter gerilimi 0 V iken akım akmaz (Kesim bölgesi, V_CE maksimum), V_BE gerilimi 0,2-0,6 V eşiğine ulaştığında ise kolektör akımı maksimuma çıkıp V_CE yaklaşık 0 V'a düşer (Doyum bölgesi).",
+      "bulletPoints": [
+        "Örnek NPN testi: Kırmızı prob 2 numaralı uçtayken Siyah 1 ile 510, Siyah 3 ile 513 okunuyorsa; 2=Beyz, 1=Kolektör (küçük değer), 3=Emiter (büyük değer).",
+        "Kesim (Cut-off) Durumu: Beyz akımı yok -> Transistör açık anahtar gibidir, IC = 0 ve VCE = kaynak gerilimi.",
+        "Doyum (Saturation) Durumu: Beyz tetiklenir (VBE ≈ 0,2-0,6 V) -> Transistör kapalı anahtar gibidir, IC = maks ve VCE ≈ 0 V.",
+        "Atölye uygulamalarında BC337 (NPN) veya BC327 (PNP) ile LED/röle sürmede Beyz önüne mutlaka akım sınırlama direnci (örn. 10 kΩ) konur."
+      ],
+      "examTip": "Uygulama sınavında 6 ölçüm tablosu verilerek 'Transistörün tipi nedir ve 1-2-3 nolu bacakları hangileridir?' sorusu mutlaka gelir; büyük değerin Emiter, küçük değerin Kolektör olduğunu unutma.",
+      "commonMistake": "Avometre ölçümünde küçük değerli bacağı Emiter sanmak veya anahtarlama devresinde Beyz bacağına direnç koymadan doğrudan besleme verip transistörü yakmak.",
+      "textDiagram": "6 ADIMLI TRANSİSTÖR TESTİ & ANAHTARLAMA NOKTALARI\nÖrnek Ölçüm (Diyot Kademesi):\n  Kırmızı=2, Siyah=1 --> 510 (Küçük = Kolektör)\n  Kırmızı=2, Siyah=3 --> 513 (Büyük = Emiter)\n  Diğer 4 kombinasyon --> Değer göstermez\n  Sonuç: Ortak uç (2) Kırmızı probda -> Tip: NPN | 1:C, 2:B, 3:E\n\nAnahtarlama Çalışma Noktaları:\n  * KESİM (Açık Anahtar)  : V_BE = 0 V       -> I_C = 0,    V_CE = Vcc (LED Sönük)\n  * DOYUM (Kapalı Anahtar): V_BE = 0,2-0,6 V -> I_C = Maks, V_CE ≈ 0 V (LED Yanar)"
+    },
+    {
+      "heading": "Transformatörler ve Kullanım Amacına Göre Çeşitleri",
+      "coreIdea": "Transformatör (trafo), elektrik enerjisini iki veya daha fazla sargı arasında elektriksel temas olmadan, demir ya da ferit nüve üzerinden oluşan değişken manyetik akı (Φ) aracılığıyla aktaran devre elemanıdır. Primer (giriş) bobinine uygulanan alternatif gerilim nüvede yönü ve şiddeti sürekli değişen bir manyetik akı meydana getirir; bu akı sekonder (çıkış) bobini üzerinde yeni bir gerilim indükler. Kullanım amacına göre gerilimi düşüren alçaltıcı trafolar adaptörlerde, gerilimi artıran yükseltici trafolar yüksek voltaj gereken sistemlerde, giriş ve çıkış gerilimi eşit (E1=E2) olan yalıtım trafoları ise iki devreyi elektriksel olarak izole etmekte kullanılır. Ayrıca tek sargılı oto trafolar, 10 kHz üstü çalışan yüksek frekans SMPS trafoları, gürültüyü azaltan toroidal güç trafoları ve okul/hastane ses sistemlerinde kullanılan hat trafoları başlıca türlerdir.",
+      "bulletPoints": [
+        "Alçaltıcı Transformatör: Sekonder gerilimi primerden düşüktür; güç kaynakları ve adaptörlerin girişinde yaygın kullanılır.",
+        "Yükseltici Transformatör: Sekonder gerilimi primerden yüksektir; yüksek gerilim gerektiren eski CRT ekranlarda kullanılmıştır.",
+        "Yalıtım (İzolasyon) Transformatörü: E1 = E2 oranına sahiptir; gerilimi değiştirmeden iki devreyi birbirinden güvenli biçimde ayırır.",
+        "Oto Transformatör: Primer ve sekonder için tek bir ortak sargı kullanır; küçük boyutta yüksek verim sağlar.",
+        "Yüksek Frekans (>10 kHz), Toroidal (düşük gürültü) ve Hat Transformatörü (hoparlör gücüne göre ses dengesi) özel tiplerdir."
+      ],
+      "examTip": "Yazılılarda transformatörün sadece AC akımla çalıştığını (değişken manyetik akı gereği) ve yalıtım trafosunun E1=E2 eşitliğiyle güvenlik amaçlı kullanıldığını mutlaka vurgula.",
+      "commonMistake": "Transformatörün doğru akım (DC) ile gerilim yükseltip alçaltabileceğini sanmak; DC sabit manyetik akı ürettiği için sekonderde gerilim indüklemez.",
+      "textDiagram": "TRANSFORMATÖR PRENSİBİ VE ÇEŞİTLERİ\n\n  Primer (Giriş)     Demir Nüve (Φ)     Sekonder (Çıkış)\n    AC Giriş --->  )))) ||||||| ((((  ---> AC Çıkış\n                      Manyetik Akı\n\n  * Alçaltıcı : V_sekonder < V_primer (Adaptör, Güç Kaynağı)\n  * Yükseltici: V_sekonder > V_primer\n  * Yalıtım   : E1 = E2 (Elektriksel izolasyon)\n  * Oto Trafo : Tek sargılı yapı\n  * Yüksek Fr.: >10 kHz (SMPS) | Toroidal: Düşük gürültü | Hat: Ses sistemi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Gövdesinde sırasıyla Sarı - Mor - Turuncu - Altın renk bantları bulunan 4 bantlı bir sabit direncin değeri ve toleransı aşağıdakilerden hangisidir?",
+      "options": [
+        "4,7 kΩ ±%5",
+        "47 kΩ ±%5",
+        "47 kΩ ±%10",
+        "470 Ω ±%5"
+      ],
+      "correctIndex": 1,
+      "explanation": "4 bantlı dirençte Sarı=4, Mor=7, Turuncu çarpanı=10³ (üç sıfır) ve Altın=±%5 toleranstır. Birleştirildiğinde 47 000 Ω = 47 kΩ ±%5 elde edilir."
+    },
+    {
+      "question": "Üzerinde '104' rakam kodu yazılı olan bir seramik kondansatörün kapasite değeri aşağıdakilerden hangisine eşittir?",
+      "options": [
+        "104 pF",
+        "10 nF",
+        "100 nF (0,1 μF)",
+        "1 μF"
+      ],
+      "correctIndex": 2,
+      "explanation": "Üç haneli kondansatör kodunda ilk iki rakam sayı değerini (10), üçüncü rakam eklenecek sıfır sayısını (4) pF cinsinden verir: 100 000 pF = 100 nF = 0,1 μF."
+    },
+    {
+      "question": "Bulunduğu ortamın sıcaklığı arttıkça direnç değeri azalan, ters ısı etkili termistör çeşidi aşağıdakilerden hangisidir?",
+      "options": [
+        "PTC",
+        "LDR",
+        "NTC",
+        "Trimpot"
+      ],
+      "correctIndex": 2,
+      "explanation": "NTC (Negatif Isı Katsayılı Termistör) sıcaklık yükseldikçe direnci düşen, sıcaklık azaldıkça direnci artan ortam etkili değişen dirençtir."
+    },
+    {
+      "question": "Dijital avometre diyot kademesindeyken kırmızı prob 2 nolu uca, siyah prob 1 ve 3 nolu uçlara dokundurulduğunda sırasıyla 510 ve 513 değerleri okunuyor; diğer kombinasyonlarda değer görülmüyor. Bu BJT transistörle ilgili hangi yorum doğrudur?",
+      "options": [
+        "PNP tipindedir; 1 Emiter, 2 Beyz, 3 Kolektördür",
+        "NPN tipindedir; 1 Kolektör, 2 Beyz, 3 Emiterdir",
+        "NPN tipindedir; 1 Emiter, 2 Beyz, 3 Kolektördür",
+        "Transistör kısa devre arızalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ortak uç olan 2 numarada kırmızı prob (+) bulunduğu için transistör NPN tipindedir ve 2 nolu uç Beyzdir. Okunan değerlerden küçük olan (510) Kolektör, büyük olan (513) Emiter ucudur."
+    },
+    {
+      "question": "Bir BJT transistör anahtarlama elemanı olarak kullanılırken doyum (iletim) noktasına geçtiğinde devre üzerindeki elektriksel durum nasıl olur?",
+      "options": [
+        "Kolektör-Emiter arası gerilim (VCE) maksimum, kolektör akımı sıfır olur",
+        "Beyz-Emiter arası gerilim sıfıra düşer ve LED söner",
+        "Kolektör-Emiter arası gerilim yaklaşık 0 V'a düşer, kolektör akımı maksimum olur",
+        "Transistör ters kutuplanarak açık devre gibi davranır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Transistörün Beyz-Emiter gerilimi 0,2-0,6 V seviyesine çıkıp iletime geçtiğinde doyum noktasına ulaşır; kapalı bir anahtar gibi VCE ≈ 0 V olur ve maksimum kolektör akımı akar."
+    }
+  ]
+}

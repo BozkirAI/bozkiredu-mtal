@@ -1,0 +1,172 @@
+{
+  "id": "11-bilisim-sis-u2",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sunucu İşletim Sistemleri",
+  "unitNumber": 2,
+  "title": "Sanallaştırma",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Sunucu Sanallaştırma Kavramı ve Hyper-V Hipervizör Mimarisi",
+      "coreIdea": "Sunucu sanallaştırma, tek bir güçlü fiziksel sunucu üzerinde birden fazla bağımsız sanal işletim sisteminin eş zamanlı çalışmasını sağlayarak donanım verimliliğini artırır; Hyper-V ise donanım üzerinde doğrudan hipervizör katmanı kurarak performans kaybını önler.",
+      "bulletPoints": [
+        "Sanallaştırma sayesinde tek fiziksel sunucu maliyetine birden çok sanal sunucu kurulur, enerji ve alan tasarrufu elde edilir.",
+        "Sanal sunucular merkezi olarak yönetilebilir, kolayca yedeklenebilir, önceki bir duruma geri alınabilir ve başka bir fiziksel sunucuya taşınabilir.",
+        "Klasik sanallaştırma yazılımları ana işletim sisteminin üst katmanında çalışır; donanım istekleri ana işletim sistemini geçmek zorunda kaldığı için performans düşebilir.",
+        "Hyper-V rolü etkinleştirildiğinde donanımın hemen üzerine Hipervizör (Hypervisor) katmanı yerleşir; ana işletim sistemi de sanal makineler de donanıma hipervizör üzerinden erişir."
+      ],
+      "examTip": "Yazılı sınavlarda klasik sanallaştırma programları ile Hyper-V arasındaki mimari fark mutlaka sorulur: Hyper-V rolü kurulduktan sonra sanal işletim sistemleri doğrudan Hipervizör katmanı üzerinde çalışır.",
+      "commonMistake": "Hyper-V etkinleştirildikten sonra sanal makinelerin hâlâ ana işletim sisteminin bir uygulaması gibi en üst katmanda çalıştığını sanmak yanlıştır; hipervizör hem ana sistemi hem sanal makineleri yönetir.",
+      "textDiagram": "  [KLASİK SANALLAŞTIRMA]               [HYPER-V HİPERVİZÖR MİMARİSİ]\n  +-----------------------+            +---------------+ +---------------+\n  |  Sanal İşletim Sist.  |            |  Ana İşletim  | | Sanal Makine  |\n  +-----------------------+            |   Sistemi     | |  İşletim Sist.|\n  | Sanallaştırma Programı|            +---------------+ +---------------+\n  +-----------------------+            |     HİPERVİZÖR (Hypervisor)     |\n  |  Ana İşletim Sistemi  |            +-------------------------------+\n  +-----------------------+            |       FİZİKSEL DONANIM        |\n  |   FİZİKSEL DONANIM    |            +-------------------------------+\n  +-----------------------+"
+    },
+    {
+      "heading": "Hyper-V Rolünün Kurulumu ve Varsayılan Yapılandırma Adımları",
+      "coreIdea": "Sunucu işletim sisteminde sanal makineler oluşturabilmek için öncelikle Sunucu Yöneticisi üzerinden Hyper-V rolü ve yönetim araçları yüklenmeli, varsayılan depolama konumları belirlenmelidir.",
+      "bulletPoints": [
+        "Sunucu Yöneticisi'ndeki 'Rol ve Özellik Ekleme Sihirbazı' açılır, 'Rol tabanlı ve özellik tabanlı yükleme' seçilip hedef sunucu (ör. Sunucu19) işaretlenir.",
+        "Sunucu Rolleri listesinde 'Hyper-V' işaretlendiğinde gerekli yönetim araçları ve modüller için açılan pencerede 'Özellik Ekle' onaylanır.",
+        "Sihirbaz sırasında sanal anahtar oluşturma ve sanal makine dinamik geçiş (Live Migration) adımları istenirse boş geçilebilir çünkü bunlar kurulum sonrası da ayarlanabilir.",
+        "Son adımlarda sanal makinelerin yapılandırma dosyaları ile sanal sabit disklerinin kaydedileceği varsayılan klasör yolları belirlenerek kurulum başlatılır."
+      ],
+      "examTip": "Hyper-V rolü kurulumu donanım sanallaştırma desteği (BIOS'ta Intel VT-x / AMD-V) gerektirir ve kurulum tamamlandığında hipervizör katmanının devreye girmesi için sunucu yeniden başlatılır.",
+      "commonMistake": "Hyper-V kurulum sihirbazında sanal anahtar seçilmediği için sonradan ağ bağlantısı kurulamayacağını sanmak hatalıdır; sanal anahtarlar Hyper-V Yöneticisi içinden her zaman oluşturulabilir.",
+      "codeExample": "# PowerShell ile Hyper-V Rolünü Yönetim Araçlarıyla Kurma ve Yeniden Başlatma\nInstall-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart\n\n# Kurulum Sonrası Hyper-V Sunucu ve Varsayılan Depolama Yollarını Doğrulama\nGet-VMHost | Select-Object Name, VirtualHardDiskPath, VirtualMachinePath"
+    },
+    {
+      "heading": "Yeni Sanal Makine Oluşturma ve 1. Nesil ile 2. Nesil Farkları",
+      "coreIdea": "Hyper-V Yöneticisi'nde Yeni Sanal Makine Sihirbazı ile makine adı, nesil seçimi, bellek, ağ bağlantısı ve sanal sabit disk yapılandırılır; seçilen sanal makine nesli oluşturma sonrası kesinlikle değiştirilemez.",
+      "bulletPoints": [
+        "Hyper-V Yöneticisi penceresi üç bölümden oluşur: sol tarafta sunucu adı, ortada sanal makineler ve denetim noktaları, sağ tarafta ise Eylemler menüsü yer alır.",
+        "1. Nesil (Generation 1) sanal makineler hem 32-bit hem 64-bit işletim sistemlerini destekler, klasik BIOS ve disket sürücüsü gibi eski donanım emülasyonu sunar.",
+        "2. Nesil (Generation 2) sanal makineler yalnızca 64-bit işletim sistemlerini destekler; UEFI önyükleme, Güvenli Önyükleme (Secure Boot) ve modern SCSI önyükleme gibi avantajlar sağlar.",
+        "Sihirbazın sonraki adımlarında başlangıç RAM miktarı, sanal anahtar bağlantısı, sanal disk (.vhdx) boyutu/konumu ve işletim sistemi yükleme yöntemi (ISO veya daha sonra yükle) belirlenir."
+      ],
+      "examTip": "Okul yazılılarında 1. Nesil ile 2. Nesil arasındaki en kritik kural ve bileşen farkı sorulur: 2. Nesil'de disket sürücüsü yoktur, yalnızca 64-bit destekler ve sanal makine nesli kurulduktan sonra değiştirilemez.",
+      "commonMistake": "Eski bir 32-bit işletim sistemi kurmak için 2. Nesil sanal makine oluşturmak kurulumun başlamamasına yol açar; ayrıca yanlış seçilen nesli Ayarlar menüsünden değiştirmeye çalışmak mümkün değildir.",
+      "textDiagram": "+-------------------------+---------------------------+---------------------------+\n| Özellik                 | 1. Nesil (Generation 1)   | 2. Nesil (Generation 2)   |\n+-------------------------+---------------------------+---------------------------+\n| Mimari Desteği          | 32-bit ve 64-bit          | Yalnızca 64-bit           |\n| Önyükleme Yazılımı      | Klasik BIOS               | UEFI + Secure Boot        |\n| Disket Sürücüsü / IDE   | Var                       | Yok (Tamamen SCSI/VHDX)   |\n| Nesil Değişikliği       | Oluşturma sonrası YOK     | Oluşturma sonrası YOK     |\n+-------------------------+---------------------------+---------------------------+"
+    },
+    {
+      "heading": "Sanal Anahtar (Virtual Switch) Türleri: Dış, İç ve Özel",
+      "coreIdea": "Sanal makinelerin fiziksel ağa ve internete erişebilmesi ya da kendi aralarında izole ağlar kurabilmesi için Sanal Anahtar Yöneticisi üzerinden Dış, İç veya Özel sanal anahtar oluşturulur.",
+      "bulletPoints": [
+        "Dış Sanal Anahtar (External): Ana makinedeki fiziksel bir ağ kartına (Ethernet/Wi-Fi) bağlanır; sanal makinelerin yerel ağa ve internete çıkmasını sağlar.",
+        "İç Sanal Anahtar (Internal): Fiziksel ağ kartına ihtiyaç duymaz; sanal makineler ile ana işletim sistemi arasında ağ iletişimi kurar ancak dış ağa ve internete erişim vermez.",
+        "Özel Sanal Anahtar (Private): Fiziksel ağ kartı kullanmaz; yalnızca aynı ana makinedeki sanal makinelerin kendi aralarında dış dünyadan ve ana makineden izole haberleşmesini sağlar.",
+        "Dış sanal anahtar oluşturulurken fiziksel ağ kartı paylaşılacağı için ana makinenin ağ bağlantısında kısa süreli bir kesinti uyarısı görüntülenir."
+      ],
+      "examTip": "Senaryo sorularında sanal makinelerin internetten IP alıp dış ağa çıkması gerekiyorsa 'Dış', sadece ana makineyle dosya/ping testi yapılacaksa 'İç', dış dünyadan tamamen yalıtılmış sanal laboratuvar kurulacaksa 'Özel' anahtar seçilir.",
+      "commonMistake": "İç (Internal) sanal anahtar ile Özel (Private) sanal anahtarı karıştırmak ya da sanal makinenin internet erişimi için fiziksel ağ kartına bağlı olmayan İç anahtar seçmek sık yapılan hatalardandır.",
+      "textDiagram": "[Dış Sanal Anahtar (External)]   -> VM <---> Fiziksel NIC <---> Yerel Ağ / İnternet\n[İç Sanal Anahtar (Internal)]    -> VM <---> Ana Makine (İnternet YOK)\n[Özel Sanal Anahtar (Private)]   -> VM 1 <---> VM 2 (Ana Makine & İnternet YOK)\n\nPowerShell Örneği:\nNew-VMSwitch -Name \"DisAnahtar\" -NetAdapterName \"Ethernet0\" -AllowManagementOS $true"
+    },
+    {
+      "heading": "Hyper-V Sunucu ve Sanal Makine Eylemleri ile Bağlantı Kontrolleri",
+      "coreIdea": "Hyper-V Yöneticisi'nin sağ tarafındaki Eylemler menüsü, seçilen nesnenin sunucu veya sanal makine olmasına göre farklılaşarak yaşam döngüsü, anlık görüntü (denetim noktası) ve güç yönetimini sağlar.",
+      "bulletPoints": [
+        "Sunucu Eylemleri; Yeni sanal makine, Sanal Makineyi Al, Hyper-V Ayarları, Sanal Anahtar Yöneticisi, Sanal SAN Yöneticisi ve Diski Düzenle/İncele araçlarını içerir.",
+        "Sanal Makine Eylemleri arasında Bağlan, Ayarlar, Başlat, Denetim Noktası (Checkpoint), Geri Al, Taşı, Ver, Yeniden Adlandır, Sil ve Çoğaltmayı Etkinleştir yer alır.",
+        "Bağlantı penceresinde 'Kapat' işletim sistemine güvenli kapatma komutu gönderirken, 'Gücü Kapat' fiziksel fişi çekmek gibi güvensiz bir kesinti uygular.",
+        "'Kaydet' o anki çalışma durumunu diske yazıp kapatır; 'Duraklat' işlemci kullanımını geçici olarak durdurur; 'Denetim Noktası' ise riskli değişiklikler öncesi geri dönüş noktası alır."
+      ],
+      "examTip": "Yazılı sınavlarda 'Gücü Kapat' ile 'Kapat' farkı, oturum açma kısayolu olan 'Ctrl+Alt+Delete' düğmesi ve ekranı açan 'Bağlan' eylemi mutlaka sorulur.",
+      "commonMistake": "Çalışan bir sanal sunucuyu düzenli olarak 'Gücü Kapat' ile kapatmak disk dosyalarında veri bozulmasına yol açabilir; normal kapatma için her zaman 'Kapat' (Shut Down) kullanılmalıdır.",
+      "textDiagram": "+--------------------+--------------------------------------------------------+\n| Eylem / Düğme      | İşlevi ve Etkisi                                       |\n+--------------------+--------------------------------------------------------+\n| Başlat / Bağlan    | Gücü açar / Sanal makinenin ekran konsolunu açar       |\n| Kapat (Shut Down)  | İşletim sistemine güvenli kapatma sinyali gönderir     |\n| Gücü Kapat (Off)   | Fişi çekmek gibi ani ve güvensiz güç kesintisi yapar   |\n| Kaydet / Duraklat  | RAM durumunu diske kaydeder / İşlemci yükünü dondurur  |\n| Denetim Noktası    | Makinenin o anki durumunun anlık yedeğini (snapshot)alır|\n| Diski Düzenle      | VHD/VHDX sıkıştırma, dönüştürme ve boyut genişletme    |\n+--------------------+--------------------------------------------------------+"
+    },
+    {
+      "heading": "Sanal Makine Donanım Ayarları: SCSI, Bellek, İşlemci ve Üretici Yazılımı",
+      "coreIdea": "Sanal makine oluşturulduktan sonra Ayarlar penceresinden SCSI sabit diskler, ISO DVD sürücüleri, ağ bağdaştırıcıları eklenebilir; Dinamik Bellek, işlemci sınırları ve önyükleme sırası yapılandırılabilir.",
+      "bulletPoints": [
+        "SCSI Denetleyicisi altına Sabit Sürücü (RAID uygulamaları için ek diskler), DVD Sürücüsü (ISO kalıbı bağlamak için) ve Paylaşılan Sürücü eklenebilir.",
+        "Sanal sabit disk oluşturulurken Sabit boyutlu (Fixed), Dinamik olarak genişletilen (ihtiyaç oldukça büyüyen) veya Fark oluşturan (Differencing) disk türleri seçilir.",
+        "'Üretici Yazılımı' (Firmware) menüsünden önyükleme cihazlarının sırası Yukarı/Aşağı taşınır ve 2. Nesil makinelerde yetkisiz önyüklemeyi engelleyen Güvenli Önyükleme (Secure Boot) ayarlanır.",
+        "Bellek ayarında 'Dinamik belleği etkinleştir' seçilirse RAM kullanımı belirlenen alt-üst sınır arasında otomatik ayarlanır ve bellek önceliği hipervizör tarafından yönetilir; İşlemci bölümünden çekirdek sayısı ve yüzde sınırı atanır."
+      ],
+      "examTip": "Sorularda sanal makinede önyükleme sırasının değiştirildiği bölümün adının 'Üretici Yazılımı' (Firmware) olduğu ve RAID testi için ek disklerin 'SCSI Denetleyicisi' üzerinden eklendiği sıkça test edilir.",
+      "commonMistake": "Dinamik olarak genişletilen bir VHDX diskin başlangıçta belirlenen maksimum boyutun tamamını hemen fiziksel diskten tükettiğini sanmak yanlıştır; disk yalnızca içine veri yazıldıkça büyür.",
+      "codeExample": "# PowerShell ile Sanal Makine Donanım Ayarları\n# 1) Yeni Dinamik VHDX oluşturup sanal makineye SCSI disk olarak bağlama\nNew-VHD -Path \"D:\\HyperV\\Disk2.vhdx\" -SizeBytes 20GB -Dynamic\nAdd-VMHardDiskDrive -VMName \"SanalSunucu1\" -Path \"D:\\HyperV\\Disk2.vhdx\"\n\n# 2) Dinamik Bellek (Min 1GB - Başlangıç 2GB - Maks 4GB) ve 2 sanal CPU atama\nSet-VMMemory -VMName \"SanalSunucu1\" -DynamicMemoryEnabled $true -MinimumBytes 1GB -StartupBytes 2GB -MaximumBytes 4GB\nSet-VMProcessor -VMName \"SanalSunucu1\" -Count 2 -Maximum 80"
+    },
+    {
+      "heading": "Sanal Makineye İşletim Sistemi Kurulumu ve Ağ Bağlantısının Test Edilmesi",
+      "coreIdea": "Sanal DVD sürücüye ISO kalıbı bağlanan sanal makine Başlat ve Bağlan adımlarıyla çalıştırılarak fiziksel sunucu gibi kurulur; ardından dış sanal anahtar ve ping komutuyla ağ erişimi doğrulanır.",
+      "bulletPoints": [
+        "'Başlat' ve 'Bağlan' farklı işlemlerdir; makine başlatılmadan Bağlan'a tıklanırsa gücün kapalı olduğu uyarısı görünür ve önce Başlat yapılması gerekir.",
+        "Kurulum tamamlandığında araç çubuğundaki Ctrl+Alt+Delete simgesine basılarak Administrator parolasıyla oturum açılır.",
+        "Dış sanal anahtara bağlanan sanal sunucular ağdaki DHCP sunucusundan otomatik IPv4 adresi alarak yerel ağa ve internete erişebilir.",
+        "Ana makine ile SanalSunucu1 ve SanalSunucu2 arasındaki bağlantı 'ping <IP_Adresi>' komutuyla test edilir; çıktıda Send (gönderilen), Received (alınan) ve Lost (kayıp) paket sayıları incelenir."
+      ],
+      "examTip": "Laboratuvarda iki sanal makine arasında ping başarısız oluyorsa üç noktayı kontrol edin: İkisi de aynı sanal anahtara bağlı mı, aynı IP alt ağında mı ve Windows Güvenlik Duvarı ICMPv4 Yankı İsteğine izin veriyor mu?",
+      "commonMistake": "Sanal makineye sağ tıklayıp yalnızca 'Başlat' dedikten sonra arka planda kurulum ekranının kendiliğinden açılmasını beklemek hatalıdır; ekranı görmek için ayrıca 'Bağlan' seçilmelidir.",
+      "codeExample": ":: Sanal ve Ana Makine Arasında IP Kontrolü ve Ping İletişim Testi\nipconfig /all\nping 192.168.1.21   :: Ana işletim sistemine ping (4 paket gönderir)\nping 192.168.1.20   :: Diğer sanal sunucuya ping\n\n# PowerShell ile Sanal Makinenin Aldığı IP ve Bağlı Anahtarı Görüntüleme\nGet-VMNetworkAdapter -VMName \"SanalSunucu1\" | Select-Object Name, SwitchName, IPAddresses"
+    },
+    {
+      "heading": "Sanal Makinelerin Taşınması: Dışarı Aktarma (Ver) ve İçeri Alma",
+      "coreIdea": "Hyper-V üzerindeki bir sanal makineyi yalnızca klasör kopyala-yapıştır yöntemiyle başka bir sunucuya taşımak yapılandırma ve denetim noktası bütünlüğünü bozar; bunun yerine 'Ver' (Export) ve 'Sanal Makineyi Al' (Import) sihirbazları kullanılmalıdır.",
+      "bulletPoints": [
+        "Taşınacak sanal makineye sağ tıklanıp 'Ver' (Export) seçildiğinde sanal makinenin yapılandırma dosyaları, sanal sabit diskleri ve anlık görüntüleri tek bir hedef klasörde toplanır.",
+        "Aktarma tamamlandıktan sonra eski sunucudaki sanal makine 'Sil' eylemiyle Hyper-V konsolundan kaldırılabilir (disk dosyalarının ayrıca temizlenmesi gerekebilir).",
+        "Hedef Hyper-V Yöneticisi'nde Sunucu Eylemleri menüsünden 'Sanal Makineyi Al' (Import Virtual Machine) sihirbazı başlatılıp dışa aktarılan klasör gösterilir.",
+        "İçeri alma sırasında üç aktarma türünden biri seçilir: Yerinde kaydet (mevcut kimlikle), Geri yükle (kopyalayarak mevcut kimlikle) veya Kopyala (yeni benzersiz kimlik ID oluşturarak)."
+      ],
+      "examTip": "Aynı Hyper-V sunucusuna bir sanal makineden klon gibi ikinci bir kopya almak istiyorsanız, 'Sanal Makineyi Al' sihirbazında yeni benzersiz kimlik oluşturan 'Sanal makineyi kopyala' seçeneğini tercih etmelisiniz.",
+      "commonMistake": "Çalışan veya durdurulmuş bir sanal makinenin yalnızca .vhdx dosya klasörünü kopyalayarak başka bir Hyper-V sunucusunda doğrudan tanınacağını sanmak hatalıdır; mutlaka Export/Import süreci izlenmelidir.",
+      "codeExample": "# PowerShell ile Sanal Makineyi Dışa Aktarma (Ver) ve İçe Aktarma (Al)\n# 1) Sanal makineyi tüm bileşenleriyle hedef klasöre dışa aktarma\nExport-VM -Name \"SanalSunucu1\" -Path \"D:\\VM_Yedekleri\"\n\n# 2) Yeni sunucuda yeni benzersiz kimlik (GenerateNewId) ile içeri alma\nImport-VM -Path \"D:\\VM_Yedekleri\\SanalSunucu1\\Virtual Machines\\*.vmcx\" -Copy -GenerateNewId"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir sunucu işletim sisteminde Hyper-V rolü kurulduktan sonra hem ana işletim sisteminin hem de sanal makinelerin fiziksel donanım kaynaklarına doğrudan erişmesini sağlayan ara katman aşağıdakilerden hangisidir?",
+      "options": [
+        "Hipervizör (Hypervisor)",
+        "Masaüstü Deneyimi",
+        "Dinamik Disk",
+        "Denetim Masası"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hyper-V etkinleştirildiğinde donanım ile işletim sistemleri arasına Tip-1 Hipervizör katmanı yerleşir; böylece sanal makineler ana işletim sisteminden geçmek zorunda kalmadan yüksek performansla çalışır."
+    },
+    {
+      "question": "Hyper-V Yöneticisi'nde Yeni Sanal Makine Sihirbazı ile 2. Nesil (Generation 2) bir sanal makine oluşturulurken aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "32-bit işletim sistemlerini ve sanal disket sürücüsünü destekler.",
+        "Oluşturulduktan sonra Ayarlar menüsünden kolayca 1. Nesil'e çevrilebilir.",
+        "Yalnızca 64-bit işletim sistemlerini destekler, Güvenli Önyükleme sunar ve nesli sonradan değiştirilemez.",
+        "Sanal sabit disk bağlanmasına izin vermez."
+      ],
+      "correctIndex": 2,
+      "explanation": "2. Nesil sanal makineler UEFI tabanlıdır, yalnızca 64-bit işletim sistemlerini ve Güvenli Önyükleme'yi destekler; ayrıca sanal makinenin nesli oluşturma işleminden sonra değiştirilemez."
+    },
+    {
+      "question": "Laboratuvarda oluşturduğu iki sanal sunucunun hem birbirleriyle haberleşmesini hem de fiziksel ağ üzerinden internete çıkabilmesini isteyen bir öğrenci, Hyper-V Sanal Anahtar Yöneticisi'nden hangi anahtar türünü seçmelidir?",
+      "options": [
+        "Özel Sanal Anahtar (Private)",
+        "İç Sanal Anahtar (Internal)",
+        "Dış Sanal Anahtar (External)",
+        "Paylaşılan SCSI Anahtar"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dış (External) sanal anahtar fiziksel ağ bağdaştırıcısına bağlanarak sanal makinelerin yerel ağa ve internete erişmesini sağlar; İç ve Özel anahtarlar internete çıkış vermez."
+    },
+    {
+      "question": "Hyper-V Yöneticisi'nde bir sanal makinenin önyükleme cihaz sırasını (DVD, Ağ Bağdaştırıcısı, Sabit Sürücü) değiştirmek isteyen kullanıcının Ayarlar penceresinde açması gereken bölüm hangisidir?",
+      "options": [
+        "Denetim Noktası",
+        "Üretici Yazılımı",
+        "SCSI Denetleyicisi",
+        "Otomatik Başlatma Eylemi"
+      ],
+      "correctIndex": 1,
+      "explanation": "2. Nesil sanal makinelerde önyükleme sırası 'Üretici Yazılımı' (Firmware) bölümünden Yukarı Taşı ve Aşağı Taşı düğmeleriyle düzenlenir."
+    },
+    {
+      "question": "Hyper-V üzerinde çalışan bir sanal sunucuyu yapılandırma ve anlık görüntü dosyalarıyla birlikte sorunsuz şekilde başka bir fiziksel sunucuya taşımak için izlenmesi gereken doğru işlem sırası hangisidir?",
+      "options": [
+        "Sanal makineyi 'Ver' (Export) ile dışa aktarıp hedef sunucuda 'Sanal Makineyi Al' (Import) sihirbazını kullanmak",
+        "Sadece VHDX dosyasının kısayolunu kopyalayıp yeni sunucuya yapıştırmak",
+        "Sanal makineyi silip Denetim Noktası klasörünü yeniden adlandırmak",
+        "Yalnızca İç Sanal Anahtar oluşturup ping komutu çalıştırmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hyper-V'de sanal makineyi tüm yapılandırma ve disk bileşenleriyle güvenli taşımanın yolu kaynak sunucuda 'Ver' (Export), hedef sunucuda ise 'Sanal Makineyi Al' (Import) işlemlerini uygulamaktır."
+    }
+  ]
+}

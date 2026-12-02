@@ -1,0 +1,147 @@
+{
+  "id": "9-bilisim-btu-u3",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilgisayarlı Tasarım Uygulamaları",
+  "unitNumber": 3,
+  "title": "Temel Elektronik Uygulamaları",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Dirençler, Renk Kodları ve Breadboard Kullanımı",
+      "coreIdea": "Direnç (R, birimi Ohm Ω), devreden geçen akımı sınırlayarak LED veya transistör gibi hassas elemanları yanmaktan korur ve gerilimi böler. Sabit dirençlerin yanı sıra değeri el veya tornavidayla değiştirilen ayarlı dirençler (potansiyometre, trimpot, reosta) ile ışık ve ısıya duyarlı ortam etkili dirençler (LDR, NTC, PTC) bulunur. Devreleri lehimlemeden test etmek için kullanılan breadboard üzerinde ise yatay güç hatları, 5'li dikey bileşen sütunları ve kısa devreyi önleyen orta kanal düzenine göre montaj yapılır.",
+      "bulletPoints": [
+        "LDR ışık arttıkça direnci azalan sensördür; NTC ısındıkça direnci azalır, PTC ise ısındıkça direnci artarak aşırı ısınma koruması sağlar.",
+        "4 bantlı dirençte ilk iki renk rakam, 3. renk çarpan, 4. renk toleranstır (Altın ±%5, Gümüş ±%10); 5 bantlıda ilk üç renk rakamdır.",
+        "Renk sırası (SoKaKta SaYaMaM GiBi): Siyah(0), Kahve(1), Kırmızı(2), Turuncu(3), Sarı(4), Yeşil(5), Mavi(6), Mor(7), Gri(8), Beyaz(9).",
+        "Ölçüm sırasında direnç bacaklarına parmakla dokunmak insan vücudu direnci nedeniyle ölçümü bozar; breadboardda iki bacak aynı 5'li sütuna takılırsa kısa devre olur."
+      ],
+      "examTip": "Renk kodu hesaplamasında birimleri kontrol et: Örneğin Turuncu-Turuncu-Kahverengi-Altın = 33 × 10 = 330 Ω ±%5; Kırmızı-Kırmızı-Kırmızı-Altın = 22 × 100 = 2200 Ω = 2,2 kΩ ±%5.",
+      "commonMistake": "Breadboard üzerinde bir direncin iki bacağını aynı dikey 5'li sütuna takıp kısa devre oluşturmak veya ölçüm yaparken probların metal ucunu elle tutmak.",
+      "textDiagram": "BREADBOARD İÇ BAĞLANTI YAPISI\n(+) ============================================  (Yatay Güç Hattı)\n(-) ============================================  (Yatay Toprak Hattı)\n\n    |  |  |  |  |    (Dikey 5'li İletken Sütunlar: A-E)\n   [==== ORTA KANAL ====]  (Üst ve Alt Sütunları Ayırır)\n    |  |  |  |  |    (Dikey 5'li İletken Sütunlar: F-J)"
+    },
+    {
+      "heading": "Direnç, Kondansatör ve Bobin Bağlantıları ile Ölçümleri",
+      "coreIdea": "Devre tasarımında tek bir elemanın değeri yetmediğinde seri, paralel veya karışık bağlantılarla istenen eş değer büyüklük elde edilir. Direnç (R) ve bobin (L, birimi Henry H) bağlantılarında seri bağlantı toplam değeri artırırken paralel bağlantı azaltır; enerjiyi elektrik alanında depolayan kondansatörlerde (C, birimi Farad F) ise kural tam tersidir. Ölçüm yaparken kondansatör ve bobinlerin devreden ayrılması, özellikle yüksek gerilim tutabilen kondansatörlerin ölçüm öncesi yalıtkan saplı tornavidayla deşarj edilmesi şarttır.",
+      "bulletPoints": [
+        "Seri direnç (R_eş = R1 + R2) ve seri bobinde (L_eş = L1 + L2) değerler toplanır; paralel bağlantıda ise eş değer her zaman en küçük koldan bile küçüktür.",
+        "Paralel kondansatörlerde kapasite toplanır (C_eş = C1 + C2); seri kondansatörde toplam kapasite azalırken çalışma gerilimi artar.",
+        "Kutuplu (elektrolitik) kondansatörde (-) şerit ucu vardır, ters bağlanırsa patlayabilir; kutupsuz kodlu tipte (ör. 104) 10 × 10⁴ pF = 100 nF okunur.",
+        "Bobinler nüvesine göre hava (yüksek frekans), demir (transformatör) ve ferrit (parazit önleme) nüveli olur; endüktans spir (sarım) sayısına bağlıdır."
+      ],
+      "examTip": "Yazılılarda en sık düşülen tuzak kondansatör bağlantısıdır: Direnç ve bobinin aksine kondansatörler PARALEL bağlanınca kapasite toplanır, SERİ bağlanınca küçülür!",
+      "commonMistake": "Yüklü bir kondansatörü deşarj etmeden doğrudan LCR metreye bağlamak (ölçü aletini yakabilir) ya da seri kondansatörde değerleri doğrudan toplamak.",
+      "textDiagram": "SERİ VE PARALEL EŞ DEĞER KARŞILAŞTIRMASI\n\nEleman            | Seri Bağlantı                 | Paralel Bağlantı\n------------------+-------------------------------+--------------------------------\nDirenç (R) - Ω    | R_eş = R1 + R2  (Artar)       | 1/R_eş = 1/R1 + 1/R2  (Azalır)\nBobin (L)  - H    | L_eş = L1 + L2  (Artar)       | 1/L_eş = 1/L1 + 1/L2  (Azalır)\nKondansatör (C)-F | 1/C_eş = 1/C1 + 1/C2 (Azalır) | C_eş = C1 + C2        (Artar)"
+    },
+    {
+      "heading": "Diyotlar, Polarma, LED ve Sağlamlık Kontrolü",
+      "coreIdea": "Diyot, P-tipi ve N-tipi yarı iletkenlerin birleşiminden oluşan ve elektrik akımının yalnızca tek yönde geçmesine izin veren devre elemanıdır. Anot (+) uca pozitif, katot (-) uca negatif gerilim verildiğinde doğru polarma gerçekleşir ve eşik gerilimi (germanyumda ~0,2-0,3V, silisyumda ~0,6-0,7V) aşıldığında iletime geçer; ters polarmada ise yalıtım durumunda kalır. Doğrultma diyotlarından gerilim sabitleyen Zener diyoda ve ışık yayan LED'e kadar geniş bir kullanım alanına sahip diyotlar, multimetrenin diyot kademesiyle hızlıca test edilir.",
+      "bulletPoints": [
+        "Fiziksel kristal diyot gövdesindeki renkli şerit katot (-) ucunu, LED diyotta ise genellikle uzun bacak anot (+) ve kısa bacak katot (-) ucunu gösterir.",
+        "Kristal diyot AC'yi DC'ye doğrultmada, Zener diyot ters polarmada gerilim regülasyonunda, Schottky hızlı anahtarlamada, Foto diyot ışık algılamada kullanılır.",
+        "Diyot kademesinde kırmızı prob Anot'a, siyah prob Katot'a değdiğinde silisyum diyotta ~0,5-0,7V, LED'de ~1,7V okunur ve LED hafifçe yanar.",
+        "Problar ters çevrildiğinde sağlam diyot ekranda OL (Open Line / açık devre) gösterir; her iki yönde 0.00V veya sürekli bip sesi diyodun kısa devre arızasını gösterir."
+      ],
+      "examTip": "Atölye sınavında LED'in sağlamlığını ve uçlarını tek adımda anlamak için multimetreyi diyot kademesine al: LED hafif yanıyorsa kırmızı probdaki bacak Anot (+), siyahtaki Katot (-) ucudur.",
+      "commonMistake": "LED diyodu akım sınırlayıcı seri direnç olmadan doğrudan 9V pile bağlamak; aşırı akım LED'i anında yakar.",
+      "textDiagram": "DİYOT POLARMA VE MULTİMETRE SAĞLAMLIK TESTİ\n\nDoğru Polarma (İletim) :  (+) ---> [ Anot |>| Katot ] ---> (-)   |  Ekran: 0,5-0,7V (Si)\nTers Polarma (Yalıtım) :  (-) ---> [ Anot |>| Katot ] ---> (+)   |  Ekran: OL (Açık Hat)\n\nArıza Belirtisi: Her iki yönde 0.00V/Bip -> Kısa Devre  |  Her iki yönde OL -> Açık Devre"
+    },
+    {
+      "heading": "Transistörler: Yapısı, Tipleri ve Uç Tespiti",
+      "coreIdea": "Transistör, beyz (B) ucuna uygulanan küçük bir akım veya gerilimle kolektör (C) ve emiter (E) uçları arasındaki büyük akımı kontrol eden anahtarlama ve yükseltme elemanıdır. Üç yarı iletken katmanın dizilişine göre NPN (N-P-N) ve PNP (P-N-P) olarak ikiye ayrılır; çalışması için beyz-emiter ekleminin doğru polarlanması gerekir. Multimetrenin diyot kademesiyle bacaklar arasında yapılan ikili ölçümler sayesinde hem transistörün tipi hem de B, C ve E uçları hatasız belirlenir.",
+      "bulletPoints": [
+        "NPN transistörde beyz ve kolektöre (+), emitere (-); PNP transistörde ise beyz ve kolektöre (-), emitere (+) gerilim uygulanarak doğru polarma sağlanır.",
+        "Diyot kademesinde bir prob sabit tutulup diğer iki bacağa değdirildiğinde her ikisinde de gerilim (0,6-0,7V) okunuyorsa sabit tutulan uç Beyz (B) ucudur.",
+        "Beyz ucunda sabit tutulan prob kırmızı (+) ise transistör NPN, siyah (-) ise transistör PNP tipidir.",
+        "Beyz ile diğer iki bacak arasındaki okumada küçük değer Kolektör (C), büyük değer Emiter (E) ucunu verir; C-E arası her iki yönde OL olmalıdır."
+      ],
+      "examTip": "Sınavda transistör uç tespiti verileri verildiğinde kuralı hatırla: Ortak iletim veren uç = Beyz; Kırmızı sabit = NPN, Siyah sabit = PNP; Büyük değer = Emiter, Küçük değer = Kolektör.",
+      "commonMistake": "Sağlamlık testinde yalnızca B-C ve B-E ölçümlerine bakıp C-E arasını kontrol etmeyi unutmak; C-E arası iki yönde OL vermezse transistör bozuktur.",
+      "textDiagram": "TRANSİSTÖR UÇ TESPİTİ KARAR AKIŞI (DİYOT KADEMESİ)\n\n1) Ortak bacağı bul (Diğer iki bacakla 0,6-0,7V okunan uç = BEYZ)\n     ├── Sabit Prob Kırmızı (+) ise --> NPN Tipi\n     └── Sabit Prob Siyah   (-) ise --> PNP Tipi\n\n2) Kalan iki bacaktaki değeri kıyasla:\n     ├── Küçük değer (Örn: 0,655V) --> KOLEKTÖR (C)\n     └── Büyük değer (Örn: 0,668V) --> EMİTER   (E)\n\n3) Sağlamlık: C-E arası her iki yönde de OL olmalıdır."
+    },
+    {
+      "heading": "Ohm Kanunu, Akım ve Gerilim Ölçümü",
+      "coreIdea": "Bir elektronik devrenin kağıt üzerindeki hesaplara uygun çalışıp çalışmadığını doğrulamanın ve arızaları bulmanın yolu akım ile gerilim ölçmektir. Akım (I, birimi Amper A) birim zamanda iletkenden geçen yük miktarıdır ve tüm yük akışının ölçü aletinden geçmesi için ampermetre hattı keserek devreye seri bağlanır. Gerilim (U veya V, birimi Volt V) ise iki nokta arasındaki potansiyel farktır ve devreyi bozmadan ölçülebilmesi için voltmetre elemana paralel bağlanır; aralarındaki bağıntıyı Ohm Kanunu (U = I × R) kurar.",
+      "bulletPoints": [
+        "Ohm Kanunu (U = I × R) ile herhangi iki büyüklük bilindiğinde üçüncüsü hesaplanır: I = U / R ve R = U / I.",
+        "Kirchhoff kanunlarına göre seri devrede elemanlar üzerindeki gerilimlerin toplamı kaynak gerilimine eşittir; paralel devrede kolların akım toplamı ana kol akımını verir.",
+        "Akım ölçerken enerji kesilir, hat açılıp ampermetre seri bağlanır ve sonra enerji verilir; paralel bağlanan ampermetre kısa devre yaptırır.",
+        "Paralel direnç kollarında akım her zaman küçük dirençli koldan daha fazla, büyük dirençli koldan daha az geçer."
+      ],
+      "examTip": "Yazılıların değişmez sorusu: 'Ampermetre devreye SERİ, Voltmetre ise elemana PARALEL bağlanır.' Bu ikisini gerekçesiyle yazabil.",
+      "commonMistake": "Akım ölçerken multimetreyi amper kademesinde doğrudan pilin veya direncin iki ucuna paralel değdirip ölçü aletinin sigortasını attırmak.",
+      "codeExample": "# Ohm Kanunu (U = I * R) Örnek Çözümleri\n# 1) 12V aküye 4 Ohm lamba bağlanırsa akım:\nI = 12 / 4            # 3 Amper (A)\n\n# 2) 100 Ohm dirençten 0,05 A (50 mA) akım geçiyorsa uçlarındaki gerilim:\nU = 0.05 * 100        # 5 Volt (V)\n\n# 3) 9V kaynakta 2V düşümlü bir LED'den 0,02 A (20 mA) geçirmek için seri ön direnç:\n# Direnç üzerine düşecek gerilim = 9 - 2 = 7V  ->  R = 7 / 0.02 = 350 Ohm",
+      "textDiagram": "ÖLÇÜ ALETLERİNİN DEVREYE BAĞLANMASI\n\n(+) ---[ Ampermetre (SERİ) ]---+---[ Direnç ]---+--- (-)\n                               |                |\n                               +--[ Voltmetre ]-+\n                                   (PARALEL)"
+    },
+    {
+      "heading": "Lehimleme Tekniği, Malzemeleri ve Atölye Güvenliği",
+      "coreIdea": "Breadboard üzerinde test edilen devrelerin sarsıntı ve oksitlenmeden etkilenmeden kalıcı olarak çalışması için delikli bakır plaket veya baskı devre kartına lehimlenmesi gerekir. Lehimleme işleminde 300°C üzerine çıkabilen havya, %60 kalay-%40 kurşun (veya kurşunsuz) lehim teli, oksidi temizleyen lehim pastası ve hatalı lehimi temizleyen lehim pompası kullanılır. Sağlam ve düşük dirençli bir bağlantı için lehimin parlak ve koni biçiminde olması, mat ve topaklı soğuk lehimden kaçınılması gerekir.",
+      "bulletPoints": [
+        "Doğru lehimleme sırası: Havya ucunu hem bakır pede hem eleman bacağına aynı anda değdirip 2-3 saniye ısıt, ardından lehim telini sıcak bağlantı noktasına değdir.",
+        "Lehim telini doğrudan havyanın ucuna eritmek yerine ısınan yüzeye değdirmek lehimin bakır yola düzgün yayılmasını sağlar.",
+        "Lehim donana kadar birkaç saniye eleman kıpırdatılmamalıdır; aksi hâlde iletkenliği bozan mat ve çatlak 'soğuk lehim' oluşur.",
+        "İSG kuralları: Havya mutlaka altlığında tutulur, duman solunmaması için ortam havalandırılır, fazla bacaklar yan keskiyle kesilir ve komşu deliklere taşırılmaz."
+      ],
+      "examTip": "Atölye ve yazılı sınavlarında 'İyi lehim nasıl görünür ve soğuk lehim nasıl önlenir?' sorusu sık çıkar: Parlak, düzgün koni şekli iyi lehimdir; iki yüzeyi birlikte ısıtıp soğuyana kadar oynatmamak soğuk lehimi önler.",
+      "commonMistake": "Lehim telini doğrudan havya ucunun üstünde eritip soğuk devre bacağının üzerine damlatmak ya da lehimi komşu bakır deliğe taşırıp kısa devre oluşturmak.",
+      "textDiagram": "4 ADIMLI DOĞRU LEHİMLEME VE KALİTE KONTROLÜ\n\n[1. Bakır Ped + Bacak 2-3 sn Isıt] -> [2. Lehim Telini Sıcak Noktaya Değdir]\n               |\n               v\n[3. Tel ve Havyayı Çek] -------------> [4. Soğuyana Kadar Sabit Tut]\n\nSonuç: Parlak + Konik = İyi Lehim  |  Mat + Topaklı = Soğuk Lehim (Lehim Pompasıyla Yenile)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Renk bantları sırasıyla 'Kahverengi - Siyah - Kırmızı - Altın' olan 4 bantlı bir sabit direncin değeri ve toleransı aşağıdakilerden hangisidir?",
+      "options": [
+        "100 Ω ±%5",
+        "1 kΩ ±%5",
+        "10 kΩ ±%10",
+        "1 kΩ ±%10"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kahverengi=1, Siyah=0, Kırmızı çarpan=10² (100), Altın tolerans=±%5'tir. 10 × 100 = 1000 Ω = 1 kΩ ±%5 olur."
+    },
+    {
+      "question": "Değerleri C1 = 100 nF ve C2 = 470 nF olan iki kondansatör bir elektronik devreye PARALEL olarak bağlanmıştır. Bu iki kondansatörün toplam eş değer kapasitesi kaç nF olur?",
+      "options": [
+        "82,5 nF",
+        "370 nF",
+        "570 nF",
+        "47000 nF"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kondansatörlerde paralel bağlantı yapıldığında plakaların yüzey alanı toplanmış gibi etki eder ve toplam kapasite doğrudan toplanır: 100 + 470 = 570 nF."
+    },
+    {
+      "question": "Bir öğrenci multimetreyi diyot kademesine alarak bir transistörün bacaklarını ölçmektedir. Kırmızı (+) probu 2 numaralı bacağa sabitleyip siyah (-) probu 1 ve 3 numaralı bacaklara değdirdiğinde sırasıyla 0,668V ve 0,655V değerlerini okuyor; 1 ve 3 arasında ise iki yönde de OL görüyor. Bu transistörle ilgili hangisi doğrudur?",
+      "options": [
+        "PNP tipidir; 2 numara Beyz, 1 numara Kolektör, 3 numara Emiter'dir",
+        "NPN tipidir; 2 numara Beyz, 1 numara Emiter, 3 numara Kolektör'dür",
+        "Transistör içten kısa devre yaptığı için arızalıdır",
+        "NPN tipidir; 1 numara Beyz, 2 numara Emiter'dir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sabit tutulan kırmızı (+) prob diğer iki bacakla iletim verdiğinden ortak uç (2 numara) Beyz ve transistör NPN'dir. Yüksek gerilim düşümü (0,668V) Emiter'i, düşük değer (0,655V) Kolektör'ü gösterir."
+    },
+    {
+      "question": "12V sabit gerilim üreten bir güç kaynağına bağlı 6 Ω'luk bir direncin üzerinden geçen akımı ampermetre ile ölçmek isteyen öğrenci hem teorik değeri kaç amper bulur hem de ampermetreyi devreye nasıl bağlar?",
+      "options": [
+        "72 A, dirence paralel bağlar",
+        "2 A, hattı keserek devreye seri bağlar",
+        "0,5 A, güç kaynağına paralel bağlar",
+        "2 A, direncin iki ucuna paralel bağlar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ohm Kanunu'na göre I = U / R = 12 / 6 = 2 A'dir. Akımın tamamının ölçü aletinden geçmesi için ampermetre devre hattına mutlaka seri bağlanır."
+    },
+    {
+      "question": "Atölyede delikli bakır plaket üzerine lehimleme yapan bir öğrencinin lehim bağlantısı mat, pürüzlü ve topaklanmış (soğuk lehim) görünümdedir. Bu hatayı önlemek için lehimleme sırasında aşağıdakilerden hangisine dikkat edilmelidir?",
+      "options": [
+        "Lehim telini doğrudan havyanın üstünde eritip plaket üzerine damlatmak",
+        "Havya ucunu önce ped ve bacağa değdirip ısıtmak, ardından lehim telini sıcak noktaya vermek ve soğuyana kadar oynatmamak",
+        "Lehim pastası ve havya altlığı kullanmamak",
+        "Lehimi komşu bakır deliklerle birleştirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bakır yol ile eleman bacağını aynı anda ısıtıp lehimi sıcak yüzeye değdirmek ve lehim donana kadar parçayı sabit tutmak parlak, konik ve iletkenliği yüksek lehim sağlar."
+    }
+  ]
+}

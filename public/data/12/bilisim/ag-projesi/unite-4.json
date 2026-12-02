@@ -1,0 +1,172 @@
+{
+  "id": "12-bilisim-ap-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Projesi",
+  "unitNumber": 4,
+  "title": "Sunucu Projesi Hazırlama",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Sunucu Kavramı, Sunucu Rolleri ve Donanım Seçimi",
+      "coreIdea": "Sunucu (Server), ağdaki istemci bilgisayarlara dosya paylaşımı, IP dağıtımı (DHCP), alan adı çözümleme (DNS), veri tabanı barındırma, web yayını, e-posta (SMTP) ve merkezi kimlik doğrulama gibi hizmetleri kesintisiz, hızlı ve güvenli biçimde sunan yüksek kapasiteli bilgisayardır. Bir kurumda veri tabanı sunucusu ile yazıcı sunucusunu aynı makinede birleştirmek performans ve güvenlik sorunları doğurabileceğinden roller ihtiyaca göre ayrılmalıdır. Donanım seçiminde ise standart masaüstü parçaları yerine veri merkezine özel çok çekirdekli işlemciler, yüksek hızlı ve düşük güç tüketimli SSD diskler ile hata toleransı ve hız sağlayan RAID disk mimarisi tercih edilir.",
+      "bulletPoints": [
+        "Sunucu rolleri: Dosya, Veri Tabanı, Web, Proxy, DNS, DHCP, Yazıcı, SMTP ve Active Directory sunucusu.",
+        "Veri merkezi işlemcilerinde çekirdek sayısı, önbellek hızı ve sürekli yük altında ısınma yönetimi belirleyicidir.",
+        "SSD diskler mekanik parça içermediği için klasik disklere kıyasla çok daha yüksek okuma/yazma hızı ve düşük gecikme sunar.",
+        "RAID yapılandırması, disklerden biri arızalansa bile veri kaybını önlemek ve aktarımı hızlandırmak için seçilir."
+      ],
+      "examTip": "Yazılılarda 'Sunucu seçiminde dikkat edilen üç temel donanım unsuru nedir?' sorusunda İşlemci Mimarisi, SSD/Disk Hızı ve RAID yapısını mutlaka belirt.",
+      "commonMistake": "Yüksek trafikli veri tabanı hizmeti ile ofis yazıcı kuyruğu yönetimini tek düşük kapasiteli sunucu üzerine kurmak.",
+      "textDiagram": "SUNUCU DONANIM & ROL PLANLAMASI\n[Veri Merkezi CPU] + [ECC RAM] + [SSD + RAID Yapısı]\n                      |\n      +---------------+---------------+\n      v               v               v\n[AD / DNS / DHCP]  [Dosya / Web]  [Veri Tabanı / SMTP]"
+    },
+    {
+      "heading": "Sistem Odası Fiziksel Planlaması ve Altyapı Raporu",
+      "coreIdea": "Sunucuların barındırılacağı sistem odası kurulmadan önce kapsamlı bir tasarım ve risk raporu hazırlanmalıdır. Bu raporda deprem, sel, su baskını ve elektromanyetik girişim gibi çevresel riskler değerlendirilir; odanın penceresiz ve ekipman montajına yeterli büyüklükte olması gözetilir. Enerji sürekliliği için trafo kapasitesi hesaplanır, elektrik kesintilerinde devreye girecek UPS (kesintisiz güç kaynağı) ve yedekli jeneratör sistemleri planlanır. Isınma ve nem kaynaklı arızaları önlemek adına yedekli iklimlendirme (klima) yerleşimi, su baskınına karşı yükseltilmiş taban, kart/biyometrik giriş kontrolü, yangına dayanıklı kapılar ve kamera izleme sistemleri rapora çizimlerle birlikte eklenir.",
+      "bulletPoints": [
+        "Çevresel analiz: deprem, sel, elektromanyetik alan, pencere olmaması ve fiziksel alan yeterliliği incelenir.",
+        "Enerji altyapısı: trafo kapasitesi, kesintisiz güç kaynağı (UPS), jeneratör ve ölçeklenebilir elektrik panosu planlanır.",
+        "İklimlendirme ve ortam izleme: klima kapasitesi, yedek klima devresi, sıcaklık, nem ve su sensörleri sürekli takip edilir.",
+        "Fiziksel güvenlik: kartlı/parmak izli geçiş, yangına dayanıklı kapı, yükseltilmiş taban ve güvenlik kameraları zorunludur."
+      ],
+      "examTip": "Sınavlarda 'Sistem odasında su baskınına karşı ne kullanılır?' sorusuna 'Yükseltilmiş taban (raised floor)', elektrik kesintisine karşı ise 'UPS ve jeneratör' yanıtını ver.",
+      "commonMistake": "Sunucu odası planında sadece tek klima koyup o klima arızalandığında sıcaklıktan sunucuların kapanacağını hesaba katmamak.",
+      "textDiagram": "SİSTEM ODASI GÜVENLİK VE ALTYAPI KATMANLARI\n|-- Çevre & Yapı : Depreme dayanıklı duvar + Penceresiz oda + Yükseltilmiş taban\n|-- Enerji       : Şebeke -> Trafo -> Jeneratör -> Yedekli UPS -> Kabin\n|-- İklimlendirme: Ana Klima + Yedek Klima + Sıcaklık/Nem İzleme Sensörü\n+-- Fiziksel Kor.: Biyometrik/Kartlı Kapı + Yangın Söndürme + CCTV Kamera"
+    },
+    {
+      "heading": "Active Directory Kavramı ve Mantıksal Yapı Bileşenleri",
+      "coreIdea": "Active Directory (AD), ağdaki kullanıcıları, bilgisayarları, grupları ve yazıcıları merkezi bir dizin veri tabanında tutarak yöneticinin tek noktadan kimlik doğrulama, yetkilendirme ve Group Policy (Grup İlkesi) kısıtlamaları uygulamasını sağlar. Mantıksal yapının çekirdeğini Domain (Etki Alanı) oluşturur. Aynı isim uzayını paylaşan domainlerin hiyerarşisi Domain Tree'yi, bir veya daha fazla ağacın aynı Schema ve Global Catalog altında birleşmesi ise Forest'ı (Orman) meydana getirir. Domain içinde nesneleri düzenlemek, yetki devretmek (delegasyon) ve ilke uygulamak için Organizational Unit (OU - Yapısal Birim) kullanılır; Global Catalog ise tüm forest objelerini hızlı aramak için tutar.",
+      "bulletPoints": [
+        "Domain: Merkezi güvenlik ve yönetim sınırını tanımlayan çekirdek birimdir.",
+        "Domain Tree ve Forest: İlk kurulan domain ilk Tree'yi ve Forest-Root'u oluşturur; tüm ağaçlar ortak Schema'yı paylaşır.",
+        "Organizational Unit (OU): Departman veya şehir bazlı klasör gibi çalışır; delegasyon ve Group Policy uygulama seviyesidir.",
+        "Global Catalog (GC): Forest içindeki tüm nesneler hakkında konumdan bağımsız hızlı sorgu yanıtı ve Universal Group bilgisi sunar.",
+        "Trust Relationship iki farklı domain arasında kaynak paylaşımı için güven ilişkisi kurar; Schema ise nesne nitelik kurallarını DACL korumasıyla saklar."
+      ],
+      "examTip": "Yazılılarda en sık sorulan tanımlar: Global Catalog (nerede olursa olsun obje bilgisi sunan katalog), Organizational Unit (OU) ve Domain Controller farkıdır.",
+      "commonMistake": "Forest içindeki her Domain Tree'nin birbirinden tamamen bağımsız ayrı Schema veri tabanlarına sahip olduğunu düşünmek.",
+      "textDiagram": "ACTIVE DIRECTORY MANTIKSAL HİYERARŞİ\n[FOREST] (Ortak Schema + Global Catalog)\n   |-- [Tree 1: agprojesi.com]\n   |      |-- [OU: BURSA]   -> Kullanıcılar / Bilgisayarlar\n   |      |-- [OU: İZMİR]   -> Kullanıcılar / Bilgisayarlar\n   |      +-- [OU: ANKARA]  -> Grup İlkeleri (GPO)\n   +-- [Tree 2: altkurum.local] <--(Trust Relationship)"
+    },
+    {
+      "heading": "Active Directory Fiziksel Yapısı ve DNS SRV Uyumu",
+      "coreIdea": "Mantıksal yapı ağ kaynaklarını gruplarken, Active Directory'nin fiziksel yapısı replikasyon trafiğini ve oturum açma (logon) performansını yönetir. Fiziksel yapıyı Domain Controller (DC) sunucuları ve Site birimleri oluşturur. DC, Active Directory veri tabanının yazılabilir bir kopyasını (replica) barındırır ve kullanıcı kimlik doğrulamasını yürütür; hata toleransı ve yük dağılımı için bir domainde birden fazla DC (Additional DC) kurulur. Site ise yüksek hızlı bağlantıya sahip IP alt ağlarını gruplayarak replikasyon trafiğini optimize eder. İstemcilerin ağa bağlanırken DC sunucusunun yerini bulabilmesi için DNS üzerinde SRV kayıtlarının eksiksiz bulunması şarttır.",
+      "bulletPoints": [
+        "Domain Controller (DC): AD veri tabanının kopyasını tutar, değişiklikleri diğer DC'lere replikasyonla aktarır.",
+        "Birden fazla DC kullanmak hem tek sunucu arızasına karşı yedeklilik hem de kimlik doğrulamada yük paylaşımı sağlar.",
+        "Sites: Yüksek hızlı alt ağları tanımlayarak şubeler arası gereksiz replikasyon ve uzak logon trafiğini önler.",
+        "DNS'teki SRV kayıtları olmadan istemci bilgisayarlar Domain Controller'ı bulamaz ve etki alanına oturum açamaz."
+      ],
+      "examTip": "Sınavda 'Active Directory veri tabanının kopyasını (replica) bulunduran sunucu hangisidir?' sorusunun cevabı Domain Controller, 'İstemcilerin DC bulmasını sağlayan DNS kaydı hangisidir?' sorusunun cevabı SRV kaydıdır.",
+      "commonMistake": "Active Directory kurulumunda DNS sunucusunu yanlış IP'ye yönlendirip SRV kayıtları oluşmadığı için istemcileri domain'e alamamak.",
+      "textDiagram": "FİZİKSEL YAPI VE DNS SRV İLİŞKİSİ\n[İstemci PC] --1. DC nerede? (DNS SRV Sorgusu)--> [DNS Sunucusu]\n[İstemci PC] <--2. DC IP: 192.168.1.100----------- [DNS Sunucusu]\n[İstemci PC] --3. Logon & Kimlik Doğrulama------> [Domain Controller 1] <--Replikasyon--> [DC 2]"
+    },
+    {
+      "heading": "Sunucuda Sabit IP Yapılandırması ve DNS Sunucu Kurulumu",
+      "coreIdea": "Active Directory kurulumuna geçmeden önce sunucu bilgisayarına mutlaka sabit (statik) bir IPv4 adresi verilmelidir (örneğin 192.168.1.100/24). Ardından Windows Server üzerinde Sunucu Yöneticisi (Server Manager) açılarak 'Rol ve Özellik Ekle' sihirbazı üzerinden 'Rol tabanlı veya özellik tabanlı yükleme' seçilir ve hedef sunucuya 'DNS Server' rolü ile yönetim araçları kurulur. Kurulum tamamlandıktan sonra Yönetimsel Araçlar -> DNS yöneticisi içinden 'İleriye Doğru Arama Bölgeleri' (Forward Lookup Zones) altında 'Birincil Bölge' (Primary Zone) seçilerek kurumun alan adı (örneğin mesleklisesi.com) için DNS bölgesi ve dinamik güncelleme ayarları oluşturulur.",
+      "bulletPoints": [
+        "Sunucu IP adresi DHCP'den otomatik değil, TCP/IPv4 ayarlarından elle sabit olarak girilmelidir.",
+        "DNS Server rolü eklenirken yönetim araçlarının (Management Tools) işaretli olması kontrol paneline erişim sağlar.",
+        "Forward Lookup Zone (İleriye Doğru Arama Bölgesi) alan adlarını IP adreslerine çözer; AD için dinamik güncellemelere izin verilmesi önerilir."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda DNS yöneticisinde alan adı eklerken 'İleriye Doğru Arama Bölgeleri -> Yeni Bölge -> Birincil Bölge' sırasını hatırlamak önemlidir.",
+      "commonMistake": "Sunucuya dinamik IP bırakarak veya DNS üzerinde ileriye doğru arama bölgesi açmadan istemcilerin alan adını çözmesini beklemek.",
+      "codeExample": "SUNUCU TEMEL AĞ VE DNS ADIMLARI\n1) Ağ Ayarı   : IP=192.168.1.100 | Mask=255.255.255.0 | GW=192.168.1.1 | DNS=192.168.1.100\n2) Rol Ekleme : Server Manager -> Yönet -> Rol ve Özellik Ekle -> DNS Server\n3) Bölge Açma : DNS Yöneticisi -> İleriye Doğru Arama Bölgeleri -> Yeni Bölge\n                -> Birincil Bölge -> Bölge Adı: mesleklisesi.com -> Dinamik Güncelleme -> Son"
+    },
+    {
+      "heading": "Active Directory Etki Alanı Denetleyicisi (AD DS) Kurulumu",
+      "coreIdea": "DNS hazırlığı tamamlandıktan sonra Sunucu Yöneticisi üzerinden 'Active Directory Etki Alanı Hizmetleri' (AD DS) rolü yüklenir. Rol kurulumu bittikten sonra sağ üst bildirimden 'Bu sunucuyu etki alanı denetleyicisi olarak yükselt' (Promote) seçeneğine tıklanarak yapılandırma sihirbazı başlatılır. Sıfırdan bir yapı kuruluyorsa 'Yeni orman ekle' (Add a new forest) seçilerek kök etki alanı adı (örneğin agprojesi.com) girilir. Sihirbazda Dizin Hizmetleri Geri Yükleme Modu (DSRM) kurtarma parolası belirlenir, NetBIOS adı (AGPROJESI) ve veri tabanı klasörleri onaylanır, ön gereksinim denetimi geçildikten sonra yükleme tamamlanıp sunucu yeniden başlatılır.",
+      "bulletPoints": [
+        "AD DS rolünün kurulması tek başına yeterli değildir; sunucu mutlaka Domain Controller rolüne yükseltilmelidir.",
+        "İlk etki alanı oluşturulurken 'Yeni orman ekle' seçeneği kullanılır ve tam etki alanı adı (FQDN) yazılır.",
+        "Kurtarma parolası (DSRM), etki alanı veri tabanı arızalandığında onarım modunda oturum açmak için zorunludur.",
+        "Ön koşul denetimi tamamlandığında sistem kurulumu yapar ve otomatik olarak yeniden başlar."
+      ],
+      "examTip": "Sınavda 'AD DS rolü yüklendikten hemen sonra sunucuyu aktif etmek için hangi işlem yapılır?' sorusunun cevabı 'Bu sunucuyu etki alanı denetleyicisi olarak yükselt' adımıdır.",
+      "commonMistake": "AD DS rolünü kurduktan sonra 'etki alanı denetleyicisi olarak yükselt' adımını atlayıp Active Directory Kullanıcıları ve Bilgisayarları panelinin boş açılmasına şaşırmak.",
+      "textDiagram": "AD DS KURULUM AKIŞI\n[1. AD DS Rolünü Yükle] -> [2. DC Olarak Yükselt] -> [3. Yeni Orman: agprojesi.com]\n                                                              |\n[6. Yeniden Başlat] <-- [5. Ön Koşul Denetimi] <-- [4. Kurtarma Parolası + NetBIOS]"
+    },
+    {
+      "heading": "Yapısal Birim (OU), Kullanıcı Yönetimi ve Group Policy",
+      "coreIdea": "Etki alanı aktif hale geldiğinde 'Active Directory Kullanıcıları ve Bilgisayarları' (ADUC) yönetim konsolu üzerinden organizasyon yapısı kurulur. Etki alanı adı üzerinde sağ tıklanıp Yeni -> Yapısal Birim (OU) yoluyla şehir veya birim klasörleri (örneğin BURSA, İZMİR, ANKARA, İSTANBUL) açılır. İlgili OU içinde kullanıcı hesapları oluşturulurken oturum açma adı (UPN: fatihsm@agprojesi.com veya AGPROJESI\\fatihsm) ve parola politikaları ('Kullanıcı parolayı değiştiremez', 'Parola her zaman geçerli olsun' veya ilk girişte değiştirme zorunluluğu) ayarlanır. Ayrıca Group Policy (Grup İlkesi) kullanılarak seçili OU altındaki kullanıcıların masaüstü arka planını değiştirmesi gibi kısıtlamalar merkezi olarak uygulanabilir.",
+      "bulletPoints": [
+        "OU yapısı kullanıcıları ve bilgisayarları şube, sınıf veya departman bazında düzenli biçimde gruplar.",
+        "Kullanıcı oturum açma adı hem 'kullanici@domain.com' hem de 'NETBIOS\\kullanici' formatında kullanılabilir.",
+        "Parola politikalarından 'kullanıcı parolayı değiştiremez' ve 'parola süresiz geçerli' seçenekleri ihtiyaca göre işaretlenir.",
+        "Group Policy Management üzerinden bir OU'ya bağlanan ilke, o birimdeki tüm kullanıcılara otomatik etki eder."
+      ],
+      "examTip": "Uygulama ve yazılı sorularında OU içine kullanıcı ekleme adımlarını ve kullanıcıların masaüstü arka planını engelleme gibi kısıtlamaların Group Policy ile yapıldığını belirt.",
+      "commonMistake": "Group Policy kuralını yanlışlıkla tüm domaine veya boş bir OU'ya bağlayıp hedef kullanıcıların bulunduğu OU'ya bağlamamamak.",
+      "codeExample": "ADUC YÖNETİM ADIMLARI\n1. Başlat -> Windows Yönetimsel Araçlar -> AD Kullanıcıları ve Bilgisayarları\n2. agprojesi.com (Sağ Tık) -> Yeni -> Yapısal Birim (BURSA, İZMİR, ANKARA, İSTANBUL)\n3. BURSA (Sağ Tık) -> Yeni -> Kullanıcı -> Ad + Oturum Adı: fatihsm@agprojesi.com\n4. Parola Ayarları: [x] Kullanıcı parolayı değiştiremez  [x] Parola her zaman geçerli\n5. Grup İlkesi: İlgili OU'ya GPO bağlanarak masaüstü duvar kâğıdı değişimi engellenir."
+    },
+    {
+      "heading": "İstemci Bilgisayarı Etki Alanına (Domain) Dahil Etme",
+      "coreIdea": "Bir istemci bilgisayarın Active Directory etki alanına katılabilmesi için öncelikle ağ ayarlarının doğru yapılandırılması gerekir: istemciye aynı ağdan uygun bir IP adresi, alt ağ maskesi, varsayılan ağ geçidi ve en önemlisi DNS sunucu adresi olarak Domain Controller'ın IP adresi (192.168.1.100) yazılır. Ardından istemcide Bilgisayarım -> Özellikler -> Ayarları Değiştir bölümünden Çalışma Grubu yerine Etki Alanı seçilerek 'agprojesi.com' yazılır. Sistem yetkili Administrator kullanıcı adı ve parolasını doğruladıktan sonra hoş geldiniz mesajı verir ve bilgisayarı yeniden başlatır; açılışta kullanıcı domain hesabıyla oturum açabilir.",
+      "bulletPoints": [
+        "İstemcinin tercih edilen DNS sunucusu mutlaka Domain Controller'ın IP adresini göstermelidir.",
+        "Etki alanına katılma işlemi sırasında yetkili Administrator kimlik doğrulaması istenir.",
+        "Bilgisayar yeniden başlatıldıktan sonra 'Diğer Kullanıcı' seçeneğiyle domain kullanıcısı (AGPROJESI\\fatihsm) ile giriş yapılır.",
+        "Doğrulama için Sistem Özellikleri ekranında bilgisayarın tam adı ve üye olduğu etki alanı kontrol edilir."
+      ],
+      "examTip": "Yazılılarda 'İstemci bilgisayar domain'e katılmak istediğinde alan adını bulamıyorsa ilk olarak hangi ayar kontrol edilmelidir?' sorusunun cevabı 'İstemcinin DNS sunucu IP adresi'dir.",
+      "commonMistake": "İstemcinin DNS adresine modem veya dış DNS (8.8.8.8) yazıp agprojesi.com etki alanını çözemediği için 'etki alanı denetleyicisi ile iletişim kurulamadı' hatası almak.",
+      "textDiagram": "İSTEMCİYİ DOMAIN'E ALMA ADIMLARI\n[1. İstemci IPv4: DNS = 192.168.1.100] -> [2. Bilgisayarım -> Özellikler -> Etki Alanı]\n                                                          |\n[5. Domain Kullanıcısıyla Oturum Aç] <- [4. Yeniden Başlat] <- [3. Admin Onayı]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Ağdaki diğer sunucu ve istemciler tarafından kullanılmak üzere Active Directory veri tabanının bir kopyasını (replica) barındıran ve kimlik doğrulama yapan sunucu hangisidir?",
+      "options": [
+        "Proxy Server",
+        "Domain Controller (DC)",
+        "SMTP Sunucusu",
+        "Yazıcı Sunucusu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Domain Controller, Active Directory veri tabanının kopyasını tutan, replikasyon yapan ve kullanıcı oturum açma/kimlik doğrulama süreçlerini yöneten sunucudur."
+    },
+    {
+      "question": "İstemci bilgisayarların Active Directory'de oturum açarken Domain Controller'ın IP adresini bulabilmesi için DNS sunucusu üzerinde hangi kayıtların eksiksiz olması gerekir?",
+      "options": [
+        "MX kayıtları",
+        "SRV kayıtları",
+        "PTR kayıtları",
+        "TXT kayıtları"
+      ],
+      "correctIndex": 1,
+      "explanation": "SRV (Service) kayıtları ağdaki servisleri çalıştıran sunucuların konumunu bildirir; istemciler DC'nin yerini DNS üzerindeki SRV kayıtlarından öğrenir."
+    },
+    {
+      "question": "Active Directory Forest yapısı içinde yer alan tüm nesneler hakkında konumdan bağımsız olarak hızlı sorgu bilgisi sunan ve Universal Group bilgisini tutan birim hangisidir?",
+      "options": [
+        "Organizational Unit",
+        "Global Catalog",
+        "Trust Relationship",
+        "Site"
+      ],
+      "correctIndex": 1,
+      "explanation": "Global Catalog (GC), Forest genelindeki tüm objelerin en sık sorgulanan niteliklerini tutarak hızlı arama ve kimlik doğrulama desteği sağlar."
+    },
+    {
+      "question": "Sistem odası fiziksel planlamasında su baskını ihtimaline karşı sunucu kabinlerini ve kabloları korumak amacıyla alınan temel yapısal önlem aşağıdakilerden hangisidir?",
+      "options": [
+        "Pencere sayısını artırmak",
+        "Yükseltilmiş taban sistemi kurmak",
+        "Kabloları doğrudan ıslak zemine döşemek",
+        "UPS cihazlarını devre dışı bırakmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yükseltilmiş zemin (taban) sistemleri su baskınlarına karşı donanımları korur ve alttan düzenli kablolama ile soğutma hava akışı sağlar."
+    },
+    {
+      "question": "Bir istemci bilgisayarı 'agprojesi.com' etki alanına dahil etmeye çalışırken etki alanı denetleyicisine ulaşılamıyorsa istemcinin TCP/IPv4 ayarlarında öncelikle hangi alan kontrol edilmelidir?",
+      "options": [
+        "Ekran kartı sürücüsü",
+        "Tercih edilen DNS sunucusu IP adresi",
+        "Yazıcı biriktirici servisi",
+        "Saat dilimi ayarı"
+      ],
+      "correctIndex": 1,
+      "explanation": "İstemci bilgisayar, katılacağı etki alanının Domain Controller adresini DNS sunucusundan çözer; DNS olarak AD/DNS sunucusunun sabit IP adresi girilmiş olmalıdır."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-akis-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Açık Kaynak İşletim Sistemi",
+  "unitNumber": 1,
+  "title": "Açık Kaynak Kodlu İşletim Sisteminin Kurulumu ve Temel Ayarları",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "İşletim Sistemi Katmanları ve Açık Kaynak vs Kapalı Kaynak",
+      "coreIdea": "İşletim sistemi, bilgisayar donanımı ile kullanıcı arasında köprü kuran temel sistem yazılımıdır ve dört ana bileşenden oluşur: donanımı doğrudan yöneten çekirdek (kernel), kullanıcı komutlarını çekirdeğe ileten kabuk (shell), verileri düzenleyen dosya yapısı ve yardımcı uygulamalar (utilities). Açık kaynak kodlu işletim sistemleri (örneğin Linux tabanlı Pardus) kaynak kodunu incelemeye, değiştirmeye ve dağıtmaya izin verir; binlerce geliştiricinin katkısıyla güncellenir ve çok düşük donanım kaynaklarıyla bile verimli çalışabilir. Kapalı kaynak sistemler ise belirli bir firmanın lisans kısıtlamaları altındadır ve Ext4 gibi açık dosya sistemlerini doğrudan kullanamaz.",
+      "bulletPoints": [
+        "Özelleştirilerek sunulan Linux sürümlerine 'dağıtım' (distribution) denir; Pardus bu dağıtımlardan biridir.",
+        "Açık kaynak sistemler Ext2, Ext3, Ext4, Btrfs, Xfs gibi pek çok dosya sisteminin yanında FAT ve NTFS'i de destekler.",
+        "Uygulamalar kapalı sistemlerdeki gibi rastgele web sitelerinden değil, doğrulanmış paket depolarından güvenle kurulur.",
+        "Yetki ve çekirdek yapısı sayesinde açık kaynak sistemler zararlı yazılımlara karşı yüksek güvenlik direnci sunar."
+      ],
+      "examTip": "Yazılı sınavlarda işletim sisteminin 4 temel bileşeni (çekirdek, kabuk, dosya yapısı, uygulamalar) ile açık-kapalı kaynak karşılaştırma tablosu mutlaka sorulur.",
+      "commonMistake": "Linux veya Pardus'un yalnızca ücretsiz olduğu için açık kaynak sayıldığını düşünmek; asıl ölçüt kaynak kodunun erişilebilir ve değiştirilebilir olmasıdır.",
+      "textDiagram": "İŞLETİM SİSTEMİ MİMARİSİ VE KARŞILAŞTIRMA\n  [Kullanıcı] <-> [Uygulamalar] <-> [Kabuk (Shell)] <-> [Çekirdek (Kernel)] <-> [Donanım]\n\n+--------------------+------------------------------+------------------------------+\n| Ölçüt              | Açık Kaynak (Pardus/Linux)   | Kapalı Kaynak                |\n+--------------------+------------------------------+------------------------------+\n| Kaynak Kodu        | Açık, incelenip geliştirilir | Ticari firma mülkiyetinde    |\n| Dosya Sistemleri   | Ext4, Xfs, Btrfs, NTFS, FAT  | FAT, FAT32, NTFS, exFAT      |\n| Yazılım Kurulumu   | Merkezi paket depoları       | Kurulum dosyası (Setup)      |\n+--------------------+------------------------------+------------------------------+"
+    },
+    {
+      "heading": "Sanallaştırma (VirtualBox) ve Pardus ISO Kurulum Adımları",
+      "coreIdea": "Mevcut işletim sistemini silmeden yeni bir açık kaynak işletim sistemini denemek için VirtualBox gibi sanallaştırma yazılımları kullanılır. Önce pardus.org.tr adresinden bilgisayara uygun XFCE veya GNOME masaüstü sürümüne sahip .iso kalıp dosyası indirilir. Sanal makine oluşturulurken fiziksel RAM ve sabit disk kapasitesine göre bellek ile disk türü (değişken boyutlu veya sabit boyutlu) seçilir. Ardından sanal optik sürücüye .iso dosyası bağlanarak kurulum başlatılır; bilgisayar ağ adı, kullanıcı adı, güçlü bir yönetici/kullanıcı parolası ve disk bölümleme ayarları yapılarak sistem kurulur.",
+      "bulletPoints": [
+        "Değişken boyutlu sanal disk dosyası, içine veri yazıldıkça büyür; sabit boyutlu disk ise ayrılan alanı baştan tamamen rezerve eder.",
+        "Tek sistemli temiz kurulumda 'Yardımcı ile diskin tamamını kullan' ve 'Tüm dosyalar tek bölümde' seçenekleri hızlı kurulum sağlar.",
+        "Kurulum sırasında dosya sistemi bölümü (Ext4) ile birlikte bellek taşmalarına destek olan takas alanı (swap) da oluşturulur.",
+        "Kurulum aşamalarında belirlenen kullanıcı parolası, sonradan sistem ayarları ve paket kurulumlarında sıkça istenir."
+      ],
+      "examTip": "Sanal diskte 'Değişken boyutlu' ile 'Sabit boyutlu' farkını ve Pardus'un masaüstü sürümlerini (XFCE ve GNOME) yazılı için mutlaka aklında tut.",
+      "commonMistake": "Sanal makineyi oluşturduktan sonra Depolama ayarlarından optik sürücüye Pardus .iso kalıbını bağlamadan başlatıp 'önyüklenebilir ortam bulunamadı' hatası almak.",
+      "textDiagram": "SANAL MAKİNEDE PARDUS KURULUM AKIŞI\n  1. VirtualBox Kurulumu  -->  2. Pardus .iso İndirme (XFCE / GNOME)\n           |\n           v\n  3. Yeni Sanal Makine: RAM (örn. 4 GB) + Sanal Disk (örn. 10 GB)\n           |\n           v\n  4. Ayarlar > Depolama > Optik Sürücüye .iso Bağlama\n           |\n           v\n  5. Başlat -> Kullanıcı/Parola -> Disk Bölümleme (Ext4 + Swap) -> GRUB Kurulumu"
+    },
+    {
+      "heading": "İkili Önyükleme (Dual Boot), GRUB ve USB Kurulum Belleği (Rufus)",
+      "coreIdea": "Gerçek bir bilgisayara açık kaynak işletim sistemi kurmanın iki yolu vardır: mevcut işletim sisteminin yanına ikinci sistem olarak kurmak ya da USB bellekten temiz kurulum yapmak. Kurulu sistemin yanına kurulum yapılırken disk bölümleme ekranında 'Elle' seçeneği tercih edilir; mevcut sistemin bölümlerine zarar vermemek için ayrılmış boş/ikincil bölüm seçilip silinerek 'BOŞ ALAN' elde edilir ve otomatik bölümlenir. Kurulum sonunda MBR/UEFI alanına yüklenen GRUB önyükleyicisi açılışta kurulu işletim sistemlerini listeler. USB kurulumu içinse Rufus gibi bir araçla .iso dosyası (gerekirse DD imaj modunda) belleğe yazılır ve BIOS/UEFI Boot menüsünden USB ilk sıraya alınır.",
+      "bulletPoints": [
+        "İkinci işletim sistemi kurulmadan önce Windows tarafındaki C:\\ ve D:\\ sürücü boyutlarının not edilmesi yanlış diski silmeyi önler.",
+        "GRUB (Grand Unified Bootloader), açılışta kullanıcının hangi işletim sistemini başlatacağını seçmesini sağlar.",
+        "Rufus ile yazma sırasında eksik sistem dosyaları veya yazma modu sorulduğunda açık kaynak kalıplar için DD imaj modu seçilebilir.",
+        "BIOS'a giriş genellikle dizüstü bilgisayarlarda F2, masaüstülerde DEL tuşuyla yapılır; Boot sırasında USB en üste taşınır."
+      ],
+      "examTip": "Yazılılarda 'GRUB nedir ve ne işe yarar?' ile 'Var olan işletim sisteminin yanına kurulumda hangi bölümleme seçeneği kullanılır?' (Elle) soruları sıkça gelir.",
+      "commonMistake": "Mevcut işletim sisteminin yanına kurulum yaparken 'Diskin tamamını kullan' seçeneğini işaretleyip eski sistemdeki tüm dosyaları silmek.",
+      "textDiagram": "ÇOKLU İŞLETİM SİSTEMİ VE ÖNYÜKLEME (GRUB) YAPISI\n  [Bilgisayar Açılışı / BIOS-UEFI]\n         |\n         +---> USB Öncelikli ise ---> [Rufus ile Yazılmış Pardus Kurulum USB]\n         |\n         +---> Sabit Disk (MBR/GPT) -> [GRUB Önyükleyici Ekranı]\n                                          |-- 1. Pardus GNU/Linux (Ext4 + Swap)\n                                          |-- 2. Mevcut İşletim Sistemi (NTFS)"
+    },
+    {
+      "heading": "Ağ Ayarları, Masaüstü Özelleştirme ve Uçbirim Araçları",
+      "coreIdea": "Açık kaynak işletim sisteminde kablolu ağ bağdaştırıcıları genellikle kurulumla birlikte otomatik tanınır ve sağ üstteki ağ simgesinden ayarları incelenebilir. Kablosuz (Wi-Fi) kartı doğrudan tanınmazsa uçbirimde paket depoları güncellenip çekirdek başlıkları ile sürücü modülleri (linux-headers, dkms, broadcom-sta-dkms, modprobe) yüklenerek sorun çözülür. Masaüstü tarafında Ayarlar menüsünden arka plan, kilit ekranı ve bağlı aygıtlar yönetilir; ekran görüntüsü aracı, piksel tabanlı özgür görsel düzenleme yazılımı GIMP ve tema/eklenti yönetimi sağlayan İnce Ayarlar kullanılır. Uçbirimde ise date, df -h, free, whoami ve history gibi temel bilgi komutları çalıştırılır.",
+      "bulletPoints": [
+        "GIMP, özgür ve ücretsiz bir piksel tabanlı görüntü işleme programıdır; yüksek çözünürlük ve katmanlı düzenleme sunar.",
+        "İnce Ayarlar (Tweaks) üzerinden User Themes eklentisi etkinleştirilerek GTK3/4 temaları ve ikon paketleri uygulanabilir.",
+        "Uçbirimde 'df -h' disk doluluk oranını okunabilir boyutta, 'free' RAM kullanımını, 'whoami' aktif kullanıcıyı gösterir.",
+        "Kablosuz ağ ayarlarındaki Güvenlik sekmesinden ağ parolası görüntülenebilir veya güncellenebilir."
+      ],
+      "examTip": "Uygulama ve yazılılarda GIMP'in ne tür bir yazılım olduğu ve uçbirimde ilk denenen 'date', 'df -h', 'free', 'whoami', 'history' komutlarının çıktıları sorulur.",
+      "commonMistake": "Kablosuz ağ sürücüsü eksik olduğunda tüm sistemi yeniden kurmaya çalışmak; oysa uygun çekirdek başlığı ve sürücü paketi apt ile kurulabilir.",
+      "codeExample": "# Kablosuz sürücü yükleme ve temel uçbirim kontrol komutları\nsudo apt-get update\nsudo apt install linux-headers-$(uname -r) build-essential dkms\n\n# Sistem durumu kontrol komutları\ndate      # Tarih ve saati gösterir\ndf -h     # Disk bölümlerinin kullanımını gösterir\nfree      # Bellek (RAM) ve takas alanı durumunu gösterir\nwhoami    # O anki oturum kullanıcısını yazdırır"
+    },
+    {
+      "heading": "Linux Dosya Sistemi Hiyerarşisi ve Kök (/) Dizin Altındaki Klasörler",
+      "coreIdea": "Windows gibi sistemlerdeki C:\\Program Files veya System32 yapısına alışkın kullanıcılar için Linux dosya hiyerarşisi farklıdır; Linux'ta sürücü harfleri yoktur ve tüm dosya ile donanımlar kök dizin (/) altında tek bir ağaç yapısında toplanır. FSSTND (Filesystem Hierarchy Standard) standardına göre her temel klasörün belirli bir görevi vardır: kişisel kullanıcı dosyaları /home altında, sistem yapılandırma ayarları /etc içinde, donanım aygıt dosyaları /dev klasöründe, paylaşılan kütüphane ve çekirdek modülleri /lib içinde, USB veya haricî disk gibi çıkarılabilir ortamlar ise /media altında bağlanır.",
+      "bulletPoints": [
+        "'Linux'ta her şey bir dosyadır' ilkesi gereği klavye, disk ve yazıcı gibi donanım aygıtları da /dev altında dosya olarak temsil edilir.",
+        "/home/<kullanici_adi> dizini her kullanıcının kişisel belgelerini ve uygulama ayarlarını barındıran özel alanıdır.",
+        "/etc dizini ağ, kullanıcı, grup ve servis yapılandırma dosyalarının saklandığı sistem ayar merkezidir.",
+        "/media dizini sisteme takılan USB bellek veya optik medya gibi depolama aygıtlarının otomatik bağlandığı noktadır."
+      ],
+      "examTip": "Kök dizin (/) altındaki temel klasör eşleştirmeleri (/dev = donanım, /home = kullanıcı dosyaları, /etc = sistem ayarları, /lib = kütüphaneler, /media = haricî ortamlar) yazılıların vazgeçilmez sorusudur.",
+      "commonMistake": "Linux'ta haricî USB belleğin C:\\ veya E:\\ gibi ayrı bir sürücü harfi alacağını sanmak; oysa tüm aygıtlar /media veya /mnt altındaki bir klasöre bağlanır.",
+      "textDiagram": "LINUX KÖK DİZİN (/) HİYERARŞİSİ (FSSTND)\n/\n ├── dev/    -> Donanım aygıt dosyaları (diskler, terminaller)\n ├── etc/    -> Sistem genel yapılandırma ve ayar dosyaları\n ├── home/   -> Kullanıcı ev dizinleri (/home/ogrenci gibi)\n ├── lib/    -> Sistem kütüphaneleri ve çekirdek modülleri\n └── media/  -> USB bellek, DVD gibi çıkarılabilir ortam bağlama noktaları"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir işletim sisteminde kullanıcıdan gelen komutları alarak çalıştırılmak üzere çekirdeğe (kernel) ileten arayüz bileşeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Dosya yapısı (File Structure)",
+        "Kabuk programı (Shell)",
+        "Önyükleyici (GRUB)",
+        "Takas alanı (Swap)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kabuk programı (shell), kullanıcı ile işletim sistemi çekirdeği arasında arayüz görevi görerek komutları alır ve çekirdeğe yönlendirir."
+    },
+    {
+      "question": "Mevcut işletim sistemi kurulu bir bilgisayara ikinci işletim sistemi olarak Pardus kurulduğunda, bilgisayar açılışında işletim sistemlerini listeleyerek seçim yapmamızı sağlayan yapı hangisidir?",
+      "options": [
+        "Rufus",
+        "GIMP",
+        "GRUB",
+        "VirtualBox"
+      ],
+      "correctIndex": 2,
+      "explanation": "GRUB önyükleyicisi, bilgisayarda yüklü işletim sistemlerini algılayarak açılış menüsünde kullanıcıya seçim imkânı sunar."
+    },
+    {
+      "question": "VirtualBox üzerinde sanal makine oluştururken 'Değişken boyutlu' sabit disk türü seçilmesinin temel sonucu aşağıdakilerden hangisidir?",
+      "options": [
+        "Ayrılan maksimum alan fiziksel diskten kurulum anında tek seferde düşülür.",
+        "Sanal makineye yeni dosyalar eklendikçe disk dosyasının fiziksel boyutu belirlenen sınıra kadar artar.",
+        "Sanal makineye ağ bağlantısı kurulamaz.",
+        "Pardus .iso dosyasını optik sürücüye eklemeye gerek kalmaz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Değişken boyutlu (dynamically allocated) sanal disk, başlangıçta az yer kaplar ve içine veri yazıldıkça belirlenen üst sınıra kadar büyür."
+    },
+    {
+      "question": "Linux dosya sistemi hiyerarşisinde donanım aygıtlarına ait dosyalar ile kullanıcıların kişisel verilerinin bulunduğu dizinler sırasıyla hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "/etc ve /lib",
+        "/dev ve /home",
+        "/media ve /etc",
+        "/lib ve /dev"
+      ],
+      "correctIndex": 1,
+      "explanation": "/dev klasörü donanım aygıt dosyalarını, /home klasörü ise her kullanıcıya ait kişisel veri ve yapılandırma klasörlerini barındırır."
+    },
+    {
+      "question": "Uçbirim penceresinde disk bölümlerinin doluluk durumunu megabayt/gigabayt cinsinden okunabilir şekilde görüntülemek ve o an aktif olan kullanıcı adını öğrenmek için sırasıyla hangi komutlar kullanılır?",
+      "options": [
+        "free ve history",
+        "df -h ve whoami",
+        "date ve modprobe",
+        "history ve date"
+      ],
+      "correctIndex": 1,
+      "explanation": "df -h dosya sistemlerinin boş/dolu alanlarını insan tarafından okunabilir (-h) biçimde listeler; whoami ise geçerli oturum kullanıcısının adını verir."
+    }
+  ]
+}

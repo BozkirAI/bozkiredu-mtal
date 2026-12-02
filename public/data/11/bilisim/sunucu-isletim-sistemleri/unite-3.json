@@ -1,0 +1,224 @@
+{
+  "id": "11-bilisim-sis-u3",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sunucu İşletim Sistemleri",
+  "unitNumber": 3,
+  "title": "Sunucu Ağ Mimarisi",
+  "estimatedMinutes": 60,
+  "summaryCards": [
+    {
+      "heading": "NTFS Dosya ve Klasör Güvenlik İzinleri ile Kalıtım (Inheritance)",
+      "coreIdea": "Sunucu üzerindeki dosya ve klasörlere yerel veya ağ kullanıcılarının erişim hakları, NTFS Güvenlik sekmesi üzerinden verilen izinler ve üst klasörden alt klasöre aktarılan kalıtım kurallarıyla denetlenir.",
+      "bulletPoints": [
+        "Yeni oluşturulan bir klasörde Creator Owner, System, Administrators (tam yetkili) ve Users (standart okuma/listeleme/çalıştırma yetkili) grupları otomatik yer alır.",
+        "Güvenlik sekmesinde 7 temel izin bulunur: Tam Denetim, Değiştirme, Okuma ve Yürütme, Klasör İçeriğini Listeleme, Okuma, Yazma ve Özel İzinler.",
+        "Bir kullanıcı aynı anda birden çok grubun üyesi olsa bile herhangi bir grupta 'İzin Verme' (Deny) işaretliyse o işlem kesinlikle engellenir.",
+        "Kalıtım (Devralma) nedeniyle üst klasörden gelen izinler alt klasörlerde pasif görünür ve doğrudan silinemez; değiştirmek için Gelişmiş Güvenlik Ayarları'ndan 'Devralmayı Devre Dışı Bırak' seçilir."
+      ],
+      "examTip": "Okul yazılılarında kalıtım ile ilgili kritik kural sorulur: Standart bir Users grubu kullanıcısı her klasörde kalıtımı değiştiremez; yalnızca Administrator veya klasör üzerinde Tam Denetim yetkisine sahip kullanıcı kalıtımı düzenleyebilir.",
+      "commonMistake": "Kalıtımla üst klasörden gelen bir kullanıcıyı alt klasörün Güvenlik > Düzenle ekranından 'Kaldır' düğmesiyle silebileceğini düşünmek yanlıştır; önce Gelişmiş ayarlarından devralmanın devre dışı bırakılması gerekir.",
+      "textDiagram": "[Üst Klasör: C:\\Test (k1: İzin Verme, k2: Okuma, k3: Tam Denetim)]\n       |\n       |  (Kalıtım / Inheritance ile otomatik aktarılır)\n       v\n[Alt Klasör: C:\\Test\\Evraklarım] -> İzin kutucukları PASİF görünür!\n       |\n       +--> Çözüm: Özellikler > Güvenlik > Gelişmiş > 'Devralmayı Devre Dışı Bırak'\n            |-- Seçenek 1: Devralınan izinleri açık izinlere dönüştür (Düzenlenebilir)\n            +-- Seçenek 2: Tüm devralınan izinleri kaldır"
+    },
+    {
+      "heading": "Dosya ve Klasör Paylaşımı ile Paylaşım-NTFS İzin Kesişimi",
+      "coreIdea": "Ağ üzerindeki istemciler sunucudaki klasörlere UNC yolu (\\\\IP_Adresi) ile bağlanırken, etkin erişim düzeyi Paylaşım izinleri ile NTFS Güvenlik izinlerinin en kısıtlayıcı kesişimi tarafından belirlenir.",
+      "bulletPoints": [
+        "Basit paylaşımda 'Everyone' için varsayılan ağ erişim izni yalnızca 'Okuma'dır; Gelişmiş Paylaşım ekranında paylaşım adı, eş zamanlı kullanıcı sınırı ve çevrimdışı önbelleğe alma ayarlanabilir.",
+        "Paylaşım İzinleri yalnızca üç düzeydir: Tam Denetim, Değiştir ve Okuma; istemci adres çubuğuna '\\\\192.168.1.254' yazıp kimlik doğrulayarak paylaşıma ulaşır.",
+        "Ağdan erişimde sistem önce Paylaşım iznini, ardından NTFS Güvenlik iznini kontrol eder ve iki izin kümesinin kesişimini (en dar yetkiyi) uygular.",
+        "Karmaşayı önlemek için önerilen yöntem; Paylaşım izinlerinde Everyone'a Tam Denetim verip gerçek kullanıcı/grup kısıtlamalarını NTFS Güvenlik sekmesinden yapmaktır."
+      ],
+      "examTip": "Tablo sorularında kesişim kuralını uygulayın: Paylaşım izni 'Okuma' iken NTFS Güvenlik izni 'Tam Denetim' olsa bile ağdan bağlanan kullanıcı yalnızca 'Okuma' yapabilir (veya Paylaşım Tam Denetim + Güvenlik Okuma/Yazma ise sonuç Okuma/Yazma olur).",
+      "commonMistake": "İnternet tarayıcısının adres çubuğuna veya ters eğik çizgi koymadan klasör çubuğuna doğrudan IP adresi yazmak ağ paylaşımını açmaz; Windows Gezgini adres satırına '\\\\192.168.1.254' biçiminde yazılmalıdır.",
+      "textDiagram": "[İstemci: \\\\192.168.1.254\\Ortak] ---> [1. Paylaşım İzni] ---> [2. NTFS Güvenlik] ---> [Klasör]\n\n+------------------------+------------------------+----------------------------+\n| Paylaşım İzni          | NTFS Güvenlik İzni     | Ağdan Etkin Sonuç (Kesişim)|\n+------------------------+------------------------+----------------------------+\n| Okuma                  | Okuma, Yazma, Değiştir | Yalnızca Okuma             |\n| Tam Denetim            | Okuma, Yazma           | Okuma, Yazma               |\n| Okuma, Yazma (Değiştir)| Okuma                  | Yalnızca Okuma             |\n+------------------------+------------------------+----------------------------+"
+    },
+    {
+      "heading": "Ağ ve Yerel Yazıcı Kurulumu ile Yazıcı Paylaşım Ayarları",
+      "coreIdea": "Sunucuya doğrudan kabloyla veya TCP/IP ağı üzerinden bağlanan yazıcılar, Denetim Masası > Aygıtlar ve Yazıcılar altından sisteme tanıtılıp paylaşım adıyla tüm yerel ağ istemcilerinin kullanımına açılabilir.",
+      "bulletPoints": [
+        "Yazıcı Ekle sihirbazında beş farklı ekleme yolu vardır: otomatik arama, paylaşılan yazıcıyı adıyla seçme, TCP/IP adresi/ana bilgisayar adıyla ekleme, Bluetooth/kablosuz ekleme ve el ile yerel port kurulumu.",
+        "Ağ yazıcısı olarak çalışan cihazların yerel ağda sabit bir IP adresine sahip olması ve sunucuyla aynı ağda TCP/IP üzerinden iletişim kurabilmesi gerekir.",
+        "Kurulu yazıcıyı ağa açmak için Yazdırma Özellikleri penceresinde 'Paylaşım' sekmesine geçilip 'Bu yazıcıyı paylaştır' kutucuğu işaretlenir.",
+        "Ağdaki kullanıcıların kolayca tanıyacağı Türkçe karakter ve boşluk içermeyen sade bir Paylaşım Adı verilmesi istemci bağlantılarında sorun çıkmasını önler."
+      ],
+      "examTip": "Laboratuvarda IP tabanlı ağ yazıcısı eklerken 'TCP/IP adresi veya ana bilgisayar adı kullanarak yazıcı ekle' seçeneğinin kullanıldığını ve paylaşımın 'Yazdırma Özellikleri > Paylaşım' sekmesinden açıldığını hatırlayın.",
+      "commonMistake": "Yazıcıyı sunucuya USB veya ağ üzerinden kurduktan sonra 'Bu yazıcıyı paylaştır' seçeneğini işaretlemeden diğer istemci bilgisayarların yazıcıyı ağda otomatik görebileceğini sanmak yanlıştır.",
+      "codeExample": "# PowerShell ile Sunucuda Yazıcıları Listeleme ve Paylaşıma Açma\nGet-Printer | Format-Table Name, PortName, Shared, ShareName\n\n# 'LazerYazici' adlı yazıcıyı 'AtolyeYazici' adıyla ağa paylaştırma\nSet-Printer -Name \"LazerYazici\" -Shared $true -ShareName \"AtolyeYazici\"\n\n# TCP/IP ağ yazıcısı için standart port oluşturma\nAdd-PrinterPort -Name \"IP_192.168.1.200\" -PrinterHostAddress \"192.168.1.200\""
+    },
+    {
+      "heading": "Standart Güvenlik Duvarı Ayarları ve Ağ Profilleri (Özel vs Ortak)",
+      "coreIdea": "Windows Güvenlik Duvarı, sunucuya gelen ve sunucudan giden ağ trafiğini IP adresi, uygulama ve kural listelerine göre filtreler; bulunduğu ağın güvenilirliğine göre Özel veya Konuk/Ortak profil kurallarını uygular.",
+      "bulletPoints": [
+        "Özel Ağlar (Private) profili, ev veya küçük ofis gibi ağdaki diğer cihazların tanındığı ve güvenildiği ortamlarda daha esnek paylaşım izinleri için seçilir.",
+        "Konuk veya Ortak Ağlar (Public/Guest) profili, yabancı cihazların bulunduğu kafe, okul veya büyük halka açık ağlarda cihazı gizlemek ve dış bağlantıları sıkılaştırmak için kullanılır.",
+        "'Bir uygulamanın güvenlik duvarını geçmesine izin ver' ekranından programlara Özel veya Ortak profil bazında izin verilebilir ya da 'Başka bir uygulamaya izin ver' ile yeni exe eklenebilir.",
+        "'İzin verilen uygulamalar listesi de dâhil gelen tüm bağlantıları engelle' kutusu acil izolasyon sağlar; güvenlik duvarını tümüyle kapatmak ise sunucuyu saldırılara açık bıraktığı için önerilmez."
+      ],
+      "examTip": "Yazılı sınavlarda yeni bir ağa bağlanıldığında yabancı cihazların bulunduğu bir ortam için hangi profilin seçilmesi gerektiği sorulur: Doğru yanıt 'Konuk veya Ortak ağlar'dır.",
+      "commonMistake": "Ağ bağlantısı veya paylaşım sorununu çözmek için güvenlik duvarını tamamen devre dışı bırakmak ciddi bir güvenlik zafiyetidir; bunun yerine yalnızca ilgili uygulama veya port için kural açılmalıdır.",
+      "textDiagram": "[Yeni Ağa Bağlantı] -> \"Diğer cihazların bu bilgisayarı bulmasına izin verilsin mi?\"\n                          |\n          +---------------+---------------+\n          | EVET (Güvenilen Ağ)           | HAYIR (Yabancı Cihazlı Ağ)\n          v                               v\n   [Özel Ağ Profili (Private)]     [Ortak / Konuk Ağ Profili (Public)]\n   - Ev / Küçük Ofis               - Halka Açık / Kalabalık Ağlar\n   - Dosya/Yazıcı keşfi açık       - Sıkı gelen trafik engellemesi\n\nPowerShell Profil Kontrolü: Get-NetConnectionProfile / Set-NetConnectionProfile"
+    },
+    {
+      "heading": "Gelişmiş Güvenlik Duvarı (WFAS) Kuralları ve ICMPv4 Ping Kontrolü",
+      "coreIdea": "Gelişmiş Güvenlik Özellikli Windows Defender Güvenlik Duvarı, gelen ve giden ağ paketlerini belirli program yollarına, TCP/UDP portlarına, protokollere ve uzak IP adreslerine göre ayrıntılı biçimde denetler.",
+      "bulletPoints": [
+        "Dışarıdan sunucuya ulaşmaya çalışan trafik 'Gelen Kurallar' (Inbound Rules), sunucudan dışarı çıkan trafik ise 'Giden Kurallar' (Outbound Rules) altında yönetilir.",
+        "Kural listesinde yeşil tik etkin ve izinli kuralı, Profil sütunu hangi ağlarda geçerli olduğunu, Eylem sütunu ise İzin Ver veya Engelle durumunu gösterir.",
+        "Yeni Kural Sihirbazı ile Program, Port, Önceden Tanımlı veya Özel türde kurallar yazılabilir; eylem olarak 'Bağlantıya izin ver', 'Güvenli bağlantıya izin ver' veya 'Engelle' seçilir.",
+        "İstemciden sunucuya atılan 'ping' testinin yanıt alabilmesi için Gelen Kurallar içinde 'Dosya ve Yazıcı Paylaşımı (Yankı İsteği - ICMPv4-In)' kuralının etkin olması gerekir."
+      ],
+      "examTip": "Laboratuvarda iki makine aynı ağda ve doğru IP'de olduğu hâlde 'ping' başarısız oluyorsa ilk bakılacak yer Gelen Kurallar altındaki 'Yankı İsteği - ICMPv4 Gelen' kuralının etkin olup olmadığıdır.",
+      "commonMistake": "Bir programa veya porta dışarıdan erişim açmak isterken kuralı yanlışlıkla 'Giden Kurallar' (Outbound) bölümüne eklemek dışarıdan gelen bağlantıların yine engellenmesine neden olur.",
+      "codeExample": "# PowerShell ile Gelişmiş Güvenlik Duvarı Kural Yönetimi\n# 1) ICMPv4 Ping (Yankı İsteği) Gelen Kuralını Etkinleştirme / Devre Dışı Bırakma\nEnable-NetFirewallRule -Name \"FPS-ICMP4-ERQ-In\"\nDisable-NetFirewallRule -Name \"FPS-ICMP4-ERQ-In\"\n\n# 2) Ortak profilde belirli bir program için yeni gelen izin kuralı oluşturma\nNew-NetFirewallRule -DisplayName \"Hesap Makinesi Kurali\" -Direction Inbound -Program \"C:\\Windows\\System32\\calc.exe\" -Profile Public -Action Allow"
+    },
+    {
+      "heading": "DHCP Kavramı, Avantajları ve Dört Aşamalı DORA Süreci",
+      "coreIdea": "DHCP (Dynamic Host Configuration Protocol), ağdaki istemci cihazlara IP adresi, alt ağ maskesi, ağ geçidi ve DNS bilgilerini merkezi bir sunucudan otomatik dağıtarak yönetimi kolaylaştıran ve IP çakışmalarını önleyen protokoldür.",
+      "bulletPoints": [
+        "DHCP sayesinde yönetici her cihaza tek tek IP girmez, mobil cihazlar ağa zahmetsiz katılır ve aynı IP adresinin iki cihaza verilerek çakışması engellenir.",
+        "İstemci ile DHCP sunucusu arasındaki IP alma süreci dört aşamada gerçekleşir (DORA): Keşif (Discover), Teklif (Offer), İstek (Request) ve Yanıt/Onay (Acknowledge).",
+        "İstemci ağda DHCP sunucusuna ulaşamazsa yerel iletişim için otomatik olarak APIPA aralığından (169.254.x.x) bir IP adresi alır.",
+        "Sunucular, ağ yazıcıları ve yönlendiriciler gibi konumu ve görevi sabit cihazlara otomatik DHCP yerine statik (sabit) IP adresi verilmesi önerilir."
+      ],
+      "examTip": "Yazılı sınavlarda DHCP'nin 4 aşamasını sırasıyla yazmanız (1. Keşif / Discover, 2. Teklif / Offer, 3. İstek / Request, 4. Yanıt / Acknowledge) ve sunucuların neden sabit IP alması gerektiği sıkça sorulur.",
+      "commonMistake": "DHCP sunucusunun kendisinin de otomatik IP alabileceğini düşünmek hatalıdır; DHCP hizmeti verecek sunucunun en az bir ağ kartında mutlaka statik IP tanımlı olmalıdır.",
+      "textDiagram": "[İSTEMCİ]                                            [DHCP SUNUCUSU (Statik IP)]\n    |                                                            |\n    |--- 1. DHCP Keşif (Discover) [Broadcast: Sunucu var mı?] -->| \n    |<-- 2. DHCP Teklif (Offer)   [Şu IP'yi verebilirim] --------|\n    |--- 3. DHCP İstek (Request)  [Bu IP'yi kullanmak istiyorum]>|\n    |<-- 4. DHCP Yanıt (Ack)      [Onaylandı + Kira Süresi] -----|\n    |\n    * Sunucu yanıt vermezse -> İstemci APIPA (169.254.x.x) IP'si alır."
+    },
+    {
+      "heading": "DHCP Rolü Kurulumu ve Kapsam (Scope) Aralığı Yapılandırması",
+      "coreIdea": "Sunucunun istemcilere otomatik IP dağıtabilmesi için statik IP atandıktan sonra DHCP Server rolü kurulmalı ve IPv4 altında başlangıç-bitiş aralığı, dışlamalar, kira süresi ile ağ seçeneklerini içeren bir Kapsam oluşturulmalıdır.",
+      "bulletPoints": [
+        "DHCP rolü kurulduğunda yönetimsel yetkilendirme için sistemde otomatik olarak 'DHCP Administrators' ve 'DHCP Users' güvenlik grupları oluşturulur.",
+        "Yeni Kapsam Sihirbazı'nda kapsam adı verilir, dağıtılacak başlangıç-bitiş IP havuzu (ör. 192.168.2.50 - 192.168.2.100) ve alt ağ maskesi (255.255.255.0) belirlenir.",
+        "Havuz içinde yazıcı veya sunucular için ayrılacak adresler 'Dışlanan Adres Aralığı' (Exclusion) ile dağıtım dışı bırakılır; birden çok DHCP varsa cevap gecikme süresi (ms) düşük olan öncelik kazanır.",
+        "Kira süresi (Lease Duration) sabit ofis ağlarında uzun, kafe/havalimanı gibi geçici kullanıcıların çok olduğu ortamlarda kısa tutulur; ayrıca Kapsam Seçenekleri'nde Router (Ağ Geçidi), DNS ve WINS IP'leri eklenir."
+      ],
+      "examTip": "Sınav sorularında 'Yeni Kapsam' (New Scope) ile 'Dışlanan Adres' (Exclusion) ayrımı önemlidir: Havuz oluşturmak için Yeni Kapsam, havuz içindeki bazı IP'lerin dağıtılmasını engellemek için ise Dışlanan Adres aralığı kullanılır.",
+      "commonMistake": "Kapsamı oluşturduktan sonra 'Etkinleştir' (Activate) onayını vermemek, ayarlar doğru olsa bile DHCP sunucusunun istemcilere IP dağıtmamasına yol açar.",
+      "codeExample": "# PowerShell ile DHCP Rolü Kurulumu ve Yeni Kapsam Yapılandırması\nInstall-WindowsFeature -Name DHCP -IncludeManagementTools\n\n# 192.168.2.50 - 192.168.2.100 aralığında kapsam oluşturma\nAdd-DhcpServerv4Scope -Name \"Yerel Ag\" -StartRange 192.168.2.50 -EndRange 192.168.2.100 -SubnetMask 255.255.255.0 -LeaseDuration 0.03:30:00 -State Active\n\n# 192.168.2.55 - 192.168.2.60 aralığını dağıtımdan hariç tutma ve Router/DNS atama\nAdd-DhcpServerv4ExclusionRange -ScopeId 192.168.2.0 -StartRange 192.168.2.55 -EndRange 192.168.2.60\nSet-DhcpServerv4OptionValue -ScopeId 192.168.2.0 -Router 192.168.2.1 -DnsServer 8.8.8.8"
+    },
+    {
+      "heading": "İstemci IP Yenileme Komutları ve DHCP Kapsam Alanı Yönetimi",
+      "coreIdea": "İstemci tarafında ağ kartı otomatik IP alacak şekilde ayarlanıp komut satırından IP bırakma/yenileme test edilirken, sunucuda DHCP konsolundan adres kiraları, MAC'e özel ayırmalar ve filtreler yönetilir.",
+      "bulletPoints": [
+        "İstemcide TCP/IPv4 özelliklerinden 'Otomatik olarak bir IP adresi al' seçilir; CMD'de 'ipconfig /all' ile alınan IP, kira başlangıç/bitiş tarihi, ağ geçidi ve DNS bilgileri doğrulanır.",
+        "İstemcinin DHCP'den aldığı IP adresini sunucuya iade etmesi için 'ipconfig /release', yeniden IP talep etmesi için ise 'ipconfig /renew' komutu çalıştırılır.",
+        "DHCP yönetim konsolundaki 'Adres Kiraları' (Address Leases) şu an IP almış istemcileri listeler; 'Ayırmalar' (Reservations) ise belirli bir MAC adresine kapsamdan her zaman aynı sabit IP'yi verir.",
+        "'Filtreler' bölümündeki İzin Ver veya Engelle listelerine istemci MAC adresleri girilerek yabancı cihazların ağdan IP alması önlenebilir."
+      ],
+      "examTip": "Kapsam seçeneklerinde Varsayılan Ağ Geçidi bilgisinin '003 Router' adıyla göründüğünü, aktif kiralanan IP'lerin 'Adres Kiraları' altında listelendiğini ve sabit MAC eşleştirmesinin 'Ayırmalar'dan yapıldığını unutmayın.",
+      "commonMistake": "Bir istemciye sürekli aynı IP'yi vermek için Adres Havuzu'ndan dışlama yapıp elle ayarlamak yerine DHCP'deki 'Ayırmalar' (Reservation) bölümünü kullanmamak merkezi yönetimi zorlaştırır.",
+      "codeExample": ":: İstemci Komut Satırında (CMD) DHCP Test ve Yenileme Komutları\nipconfig /all        :: Alınan IPv4, MAC, DHCP Sunucu IP ve Kira süresini gör\nipconfig /release    :: Mevcut DHCP IP kiralamasını sunucuya geri bırak\nipconfig /renew      :: DHCP sunucusundan yeni IP adresi talep et\n\n:: DHCP Sunucu vs İstemci Yönetim Özeti\n:: Adres Kiraları (Leases)   -> Dağıtılmış aktif IP ve istemci adlarını listeler\n:: Ayırmalar (Reservations)  -> Belirli MAC adresine daima aynı IP'yi tahsis eder\n:: Filtreler (Allow / Deny)  -> MAC adresine göre IP alımını kısıtlar"
+    },
+    {
+      "heading": "DNS Kavramı, Alan Adı Hiyerarşisi ve İleriye Doğru Arama Bölgesi",
+      "coreIdea": "DNS (Domain Name System), kullanıcıların akılda tutması zor IP adresleri yerine anlamlı alan adlarını kullanabilmesi için alan adlarını IP adreslerine çeviren hiyerarşik isim çözümleme sistemidir.",
+      "bulletPoints": [
+        "Alan adları hiyerarşik biçimde kök ve üst düzey uzantılara ayrılır: .com (ticari), .org (vakıf/dernek), .net (bilişim/ağ), .gov (devlet), .edu (üniversite), .mil (askeri) ve ülke kodları (.tr).",
+        "Sunucu Yöneticisi'nden DNS rolü kurulduktan sonra İleriye Doğru Arama Bölgeleri (Forward Lookup Zones) altında isimden IP'ye dönüşüm kayıtları tutulur.",
+        "Üç bölge türü bulunur: Birincil bölge (doğrudan yazılabilir ana kopya), İkincil bölge (başka sunucudan salt okunur kopya) ve Kalıntı/Stub bölge (yalnızca SOA ve NS bilgisi).",
+        "Yeni bir birincil bölge (ör. okul.local) oluşturulurken en az iki parçalı ve nokta ile ayrılmış ad yazılır; veriler '%SystemRoot%\\system32\\dns' klasöründe 'okul.local.dns' dosyasında saklanır."
+      ],
+      "examTip": "Sınavlarda DNS bölge adlarının kuralları (en az iki parça, arada nokta ve İngilizce karakterler) ile bölge dosyalarının kaydedildiği sistem yolu (%SystemRoot%\\system32\\dns) dikkatle sorulur.",
+      "commonMistake": "İleriye doğru arama bölgesiyle geriye doğru arama bölgesini karıştırmak yanlıştır: İleriye doğru arama isimden IP'ye (okul.local -> 192.168.1.5), geriye doğru arama IP'den isme çeviri yapar.",
+      "textDiagram": "                   [ . (Kök / Root DNS) ]\n           /         |          |          \\\n        [.com]     [.org]     [.edu]      [.tr]\n          |                     |\n     [firma.com]           [meb.gov.tr]\n\n[Bölge Türleri]\n * Birincil (Primary)   : Okuma + Yazma yetkili ana bölge dosyası (.dns)\n * İkincil (Secondary)  : Birincil sunucudan kopyalanan yedek/salt-okunur bölge\n * Kalıntı (Stub)       : Sadece SOA ve NS kayıtlarını tutup yönlendirme yapar"
+    },
+    {
+      "heading": "DNS Kayıt Türleri: SOA, NS, Ana Bilgisayar (A/AAAA), CNAME ve MX",
+      "coreIdea": "DNS bölgeleri içindeki sunucu ve hizmetlerin nasıl çözümleneceği, bölge oluşturulunca otomatik eklenen SOA/NS kayıtları ile yöneticinin tanımladığı A/AAAA, CNAME ve MX kaynak kayıtlarıyla belirlenir.",
+      "bulletPoints": [
+        "SOA (Yetki Başlangıcı) bölgeden sorumlu ana sunucuyu ve kayıtların istemci önbelleğinde kalma süresini (TTL), NS (Ad Sunucusu) ise bölgenin DNS sunucu bilgilerini tutar.",
+        "Ana Bilgisayar (Host - A veya AAAA) kaydı isimden IP'ye dönüşüm yapar; A kaydı IPv4, AAAA kaydı IPv6 içindir. Ad kutusu boş bırakılırsa doğrudan bölge adı (okul.local) IP ile eşleşir.",
+        "Kısa Ad / Takma Ad (CNAME) kaydı bir ana bilgisayar adına 'www', 'ogrenci' gibi farklı takma adlarla erişilmesini sağlar (isimden isme yönlendirme).",
+        "Mail Exchanger (MX) kaydı bölgedeki e-posta sunucusunu tanımlar; MX kaydı eklenmeden önce posta sunucusu için mutlaka bir Ana Bilgisayar (A) kaydı oluşturulmuş olmalıdır."
+      ],
+      "examTip": "Yazılı sınavlarda her kayıt türünün tek cümlelik görevi sorulur: A -> İsimden IPv4'e, CNAME -> İsimden isme (takma ad), MX -> Posta sunucusuna, NS -> Ad sunucusuna, SOA -> Yetki ve TTL bilgisine karşılık gelir.",
+      "commonMistake": "Mail sunucusu için henüz bir Host (A) kaydı (ör. mail.okul.local -> 192.168.1.15) açmadan doğrudan MX kaydı oluşturmaya çalışmak isim çözümlemesinin başarısız olmasına yol açar.",
+      "textDiagram": "+--------+-------------------------+---------------------------------------------+\n| Kayıt  | Tam Adı                 | Görevi ve Örnek Kullanım                    |\n+--------+-------------------------+---------------------------------------------+\n| SOA    | Start of Authority      | Bölge sorumlusu ve istemci önbellek süresi  |\n| NS     | Name Server             | Bölgeyi barındıran DNS sunucusu adresi      |\n| A/AAAA | Host (Ana Bilgisayar)   | Ad -> IPv4 (A) / IPv6 (AAAA): mail->1.15    |\n| CNAME  | Canonical Name (Kısa Ad)| Takma ad -> Ana ad: www -> okul.local       |\n| MX     | Mail Exchanger          | Bölge posta sunucusu (mail.okul.local)      |\n+--------+-------------------------+---------------------------------------------+"
+    },
+    {
+      "heading": "İstemci DNS Yapılandırması, nslookup Sorguları ve DNS Önbelleği",
+      "coreIdea": "İstemcilerin alan adlarını çözebilmesi için ağ kartında DNS sunucu IP'si tanımlanmalı; ardından nslookup, ping ve ipconfig önbellek komutlarıyla DNS kayıtları doğrulanıp yönetilmelidir.",
+      "bulletPoints": [
+        "İstemci TCP/IPv4 ayarlarında 'Tercih edilen DNS sunucusu' alanına yerel ağdaki DNS sunucusunun IP adresi (ör. 192.168.1.254) girilir.",
+        "'nslookup' komutu varsayılan olarak Host (A) kayıtlarını sorgular; CNAME sorgularında hedef ana bilgisayar adını ve 'Aliases' bilgisini gösterir.",
+        "nslookup etkileşimli kipinde 'set type=mx', 'set type=ns' veya 'set type=soa' yazılarak farklı kayıt türleri de ayrıntılı biçimde sorgulanabilir.",
+        "İstemci daha önce çözdüğü isimleri TTL süresi boyunca bellekte tutar; bu önbelleği görmek için 'ipconfig /displaydns', temizleyip sunucudan taze sorgu çekmek için 'ipconfig /flushdns' kullanılır."
+      ],
+      "examTip": "Komut sorularında DNS kayıtlarını sorgulayan araç 'nslookup', istemci DNS önbelleğini listeleyen 'ipconfig /displaydns', istemci önbelleğini temizleyen komut ise 'ipconfig /flushdns' olarak ayırt edilir.",
+      "commonMistake": "DNS sunucusunda bir A veya CNAME kaydının IP'sini değiştirdikten sonra istemcide eski IP'nin gelmeye devam etmesini DNS hatası sanmak yanlıştır; istemci TTL süresi bitene kadar eski kaydı önbellekten okur, '/flushdns' ile temizlenmelidir.",
+      "codeExample": ":: 1) İstemcide nslookup ile A, CNAME, MX, NS ve SOA sorgulama\nnslookup okul.local\nnslookup www.okul.local\nnslookup -type=mx okul.local\nnslookup -type=ns okul.local\n\n:: 2) İstemci DNS Önbelleğini Görüntüleme ve Temizleme\nipconfig /displaydns\nipconfig /flushdns\nping mail.okul.local"
+    },
+    {
+      "heading": "İkincil DNS Bölgesi, Geriye Doğru Arama (PTR) ve İleticiler (Forwarders)",
+      "coreIdea": "DNS altyapısında yedeklilik için İkincil Bölge aktarımı, IP adresinden alan adına dönüşüm için PTR kayıtlı Geriye Doğru Arama Bölgesi ve bilinmeyen alan adları için Koşullu/Koşulsuz İleticiler kullanılır.",
+      "bulletPoints": [
+        "İkincil DNS bölgesi kurulumu için bağımlı sunucuda aynı bölge adıyla İkincil Bölge seçilir; ana sunucudaki Bölge Özellikleri > Bölge Aktarmaları sekmesinden aktarım izni verilip 'Ana sunucudan aktar' çalıştırılır (ikincil bölgede kayıt düzenlenemez).",
+        "Geriye Doğru Arama Bölgesi (Reverse Lookup Zone) IPv4 Ağ Kimliği (ör. 192.168.1) ile kurulur; içindeki İşaretçi (PTR) kayıtları IP adresini alan adına çevirir.",
+        "İleriye doğru arama bölgesinde A kaydı eklerken 'İlişkilendirilmiş işaretçi (PTR) kaydı oluştur' kutusu işaretlenirse PTR kaydı otomatik üretilir.",
+        "Koşullu İletici belirli bir alan adını (ör. firma.local) başka bir DNS sunucusuna yönlendirirken, Sunucu Özellikleri > İleticiler sekmesindeki koşulsuz iletim kendinde olmayan tüm sorguları hedef DNS'e aktarır; sunucu önbelleği 'dnscmd /clearcache' ile temizlenir."
+      ],
+      "examTip": "İkincil DNS bölgesinin salt okunur olduğunu (üzerinde yeni kayıt eklenemeyeceğini veya değişiklik yapılamayacağını) ve yalnızca 'Bölge Aktarmaları' izni açıldığında güncellendiğini unutmayın.",
+      "commonMistake": "İkincil bölgede kayıtları doğrudan değiştirmeye çalışmak mümkün değildir; tüm ekleme ve düzenlemeler Birincil (Primary) DNS sunucusunda yapılıp ikincil sunucuya aktarılmalıdır.",
+      "textDiagram": "[İleriye Arama (Forward)] : mail.okul.local  --->  192.168.1.15  (A Kaydı)\n[Geriye Arama (Reverse)]  : 192.168.1.15     --->  mail.okul.local (PTR Kaydı)\n\n[İletim (Forwarding) Türleri]\n  |-- Koşullu İletici (Conditional) : Yalnızca 'firma.local' sorguları -> 2. DNS\n  +-- Koşulsuz İletici (Forwarder)  : Bilinmeyen TÜM sorgular        -> 192.168.1.2\n\nSunucu DNS Önbelleği Temizleme: dnscmd /clearcache"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Sunucu üzerindeki bir klasöre ağ üzerinden bağlanan kullanıcının hem Paylaşım hem de NTFS Güvenlik izinleri tanımlıysa, bu kullanıcının klasördeki etkin erişim yetkisi nasıl belirlenir?",
+      "options": [
+        "Yalnızca Paylaşım sekmesindeki en geniş yetki geçerli olur.",
+        "Paylaşım ve NTFS Güvenlik izinlerinin kesişimi alınır; en kısıtlayıcı izin geçerli olur.",
+        "Yalnızca NTFS Güvenlik sekmesindeki yetki geçerli olur, paylaşım izni dikkate alınmaz.",
+        "Kullanıcı hangi izinle oturum açarsa o izin uygulanır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Ağ üzerinden paylaşılan klasöre erişilirken sistem önce Paylaşım iznini, sonra NTFS Güvenlik iznini denetler ve ikisinin kesişimindeki en kısıtlayıcı yetkiyi uygular."
+    },
+    {
+      "question": "Ağdaki diğer bilgisayarlar ile sunucu arasındaki IP yapılandırması doğru olmasına rağmen istemciden sunucuya atılan 'ping' isteği başarısız oluyorsa, Windows Gelişmiş Güvenlik Duvarı'nda hangi kuralın etkinleştirilmesi gerekir?",
+      "options": [
+        "Giden Kurallar altında DHCP İstemci kuralı",
+        "Gelen Kurallar altında Dosya ve Yazıcı Paylaşımı (Yankı İsteği - ICMPv4 Gelen)",
+        "Ortak Profil altında Uzak Masaüstü kuralı",
+        "DNS Sunucu Bölge Aktarımı kuralı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ping komutu ICMPv4 Yankı İsteği paketleri gönderir; sunucunun bu isteklere yanıt verebilmesi için Gelen Kurallar listesinde ICMPv4-In kuralının etkin olması gerekir."
+    },
+    {
+      "question": "Bir DHCP sunucusu ağa yeni katılan istemciye otomatik IP adresi dağıtırken sırasıyla hangi dört protokol aşaması (DORA) gerçekleşir?",
+      "options": [
+        "Teklif (Offer) -> Keşif (Discover) -> Yanıt (Ack) -> İstek (Request)",
+        "Keşif (Discover) -> İstek (Request) -> Teklif (Offer) -> Yanıt (Ack)",
+        "Keşif (Discover) -> Teklif (Offer) -> İstek (Request) -> Yanıt (Ack)",
+        "İstek (Request) -> Yanıt (Ack) -> Keşif (Discover) -> Teklif (Offer)"
+      ],
+      "correctIndex": 2,
+      "explanation": "DHCP süreci sırasıyla istemcinin Keşif (Discover) yayını, sunucunun Teklif (Offer) yanıtı, istemcinin İstek (Request) seçimi ve sunucunun Yanıt/Onay (Acknowledge) mesajıyla tamamlanır."
+    },
+    {
+      "question": "Bir DNS bölgesindeki 'web.turkiye.local' ana bilgisayar kaydına 'www.turkiye.local' veya 'ege.turkiye.local' gibi takma adlarla da erişilmesini sağlamak için hangi DNS kayıt türü oluşturulmalıdır?",
+      "options": [
+        "CNAME (Kısa Ad) kaydı",
+        "MX (Mail Exchanger) kaydı",
+        "PTR (İşaretçi) kaydı",
+        "SOA (Yetki Başlangıcı) kaydı"
+      ],
+      "correctIndex": 0,
+      "explanation": "CNAME (Canonical Name / Kısa Ad) kayıtları bir ana bilgisayar adına birden fazla takma ad tanımlayarak isimden isme yönlendirme yapılmasını sağlar."
+    },
+    {
+      "question": "İstemci bilgisayarda daha önce çözümlenmiş ve TTL süresi henüz dolmamış DNS kayıtlarının tutulduğu yerel önbelleği temizlemek için komut satırında çalıştırılan komut hangisidir?",
+      "options": [
+        "ipconfig /displaydns",
+        "ipconfig /flushdns",
+        "ipconfig /release",
+        "nslookup set type=soa"
+      ],
+      "correctIndex": 1,
+      "explanation": "'ipconfig /flushdns' istemci bilgisayarın DNS çözümleyici önbelleğini temizler; 'ipconfig /displaydns' ise yalnızca önbellekteki kayıtları listeler."
+    }
+  ]
+}

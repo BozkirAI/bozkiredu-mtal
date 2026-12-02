@@ -1,0 +1,173 @@
+{
+  "id": "11-bilisim-sis-u6",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sunucu İşletim Sistemleri",
+  "unitNumber": 6,
+  "title": "Sunucu Hizmetleri",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Dosya ve Depolama Servisi Kurulumu ve FSRM Kota Yönetimi",
+      "coreIdea": "Dosya Sunucusu Kaynak Yöneticisi (FSRM), ağ üzerinde paylaşılan klasörlerin disk alanını aşırı tüketmesini önlemek için sabit veya esnek kotalar ve uyarı eşikleri tanımlamayı sağlar.",
+      "bulletPoints": [
+        "Sunucu Yöneticisi'nde 'File and Storage Services' rolü genişletilerek 'File Server', 'File Server Resource Manager', 'DFS Namespaces' ve 'DFS Replication' bileşenleri kurulur.",
+        "FSRM konsolu içindeki 'Kota Şablonları' hazır sınırlar sunar; yönetici ister mevcut şablonlardan yararlanabilir ister kendi belirlediği kapasitede yeni şablon oluşturabilir.",
+        "Sabit Kota (Hard Quota) belirlenen MB/GB sınırının aşılmasını kesin olarak engellerken, Esnek Kota (Soft Quota) sınır aşılsa bile yazmaya izin verip olay günlüğü, e-posta, komut veya raporla bildirim üretir.",
+        "Kota uygularken 'Yol üzerinde kota oluştur' seçeneği yalnızca ana klasörü sınırlar; 'Şablonu otomatik uygula, var olan ve yeni alt klasörlerde kotalar oluştur' ise her alt klasöre bağımsız kota uygular.",
+        "Kota uygulanacak klasör önceden oluşturulmuş olmalı ve kullanıcıların dosya yazabilmesi için paylaşım izinleri tanımlanmalıdır."
+      ],
+      "examTip": "Okul yazılılarında Sabit Kota ile Esnek Kota ayrımı sıkça sorulur: Sabit kota limiti geçtiğinde yeni dosya yazımını fiziksel olarak durdurur; esnek kota ise sadece izleme/uyarı amaçlıdır ve aşımı engellemez.",
+      "commonMistake": "Paylaşılan klasöre yazma izni vermeden kota oluşturmaya çalışmak ya da yalnızca tek bir ana klasöre kota koyup tüm alt kullanıcı klasörlerinin ayrı ayrı sınırlandırıldığını sanmak sık yapılan hatalardır.",
+      "codeExample": "# PowerShell ile FSRM Kurulumu ve 500 MB Sabit Kota Uygulama\nInstall-WindowsFeature -Name FS-Resource-Manager -IncludeManagementTools\n\n# 500 MB sabit kota şablonu oluşturma\nNew-FsrmQuotaTemplate -Name \"500MB_Sabit\" -Size 500MB -SoftLimit:$false\n\n# C:\\Anadolu paylaşım klasörüne şablonu uygulama\nNew-FsrmQuota -Path \"C:\\Anadolu\" -Template \"500MB_Sabit\""
+    },
+    {
+      "heading": "FSRM Dosya Filtreleme Yönetimi (File Screening)",
+      "coreIdea": "Dosya Filtreleme Yönetimi, kullanıcıların paylaşılan iş klasörlerine belirlenen uzantılardaki (örneğin medya, yürütülebilir veya sistem dosyaları) gereksiz ya da riskli dosyaları kaydetmesini engeller.",
+      "bulletPoints": [
+        "Dosya filtreleme üç katmanda işler: Dosya Grupları (uzantı listeleri), Dosya Filtresi Şablonları (kural + bildirimler) ve Dosya Filtreleri (klasöre uygulama).",
+        "Dosya Grupları bölümünde '*.doc, *.docx' veya '*.xls, *.xlsx' gibi dosya adı desenleri tanımlanarak izin verilen ya da engellenen uzantı kümeleri hazırlanır.",
+        "Dosya Filtresi Şablonları, hangi dosya gruplarının engelleneceğini ve kural ihlalinde yöneticiye e-posta, olay günlüğü veya rapor gönderilip gönderilmeyeceğini belirler.",
+        "Hedef klasör yoluna şablondan türetilerek veya özel olarak atanan Dosya Filtresi, ağdan veya yerelden o uzantıda dosya kopyalanmasını anında durdurur."
+      ],
+      "examTip": "Sınavda FSRM dosya filtreleme sırası sorulursa: Önce uzantılar 'Dosya Grubu' içinde tanımlanır, ardından 'Dosya Filtresi Şablonu' hazırlanır ve son olarak hedef klasöre 'Dosya Filtresi' uygulanır.",
+      "commonMistake": "Dosya uzantısı filtresi yazarken yıldız işaretini unutarak sadece 'docx' yazmak yerine '*.docx' biçiminde joker karakter kullanmak gerekir.",
+      "codeExample": "# PowerShell ile Kelime İşlem Dosyalarını (*.doc, *.docx) Engelleyen Filtre Oluşturma\nNew-FsrmFileGroup -Name \"KelimeIslem\" -IncludePattern @(\"*.doc\", \"*.docx\")\n\nNew-FsrmFileScreenTemplate -Name \"KelimeIslemEngelle\" `\n  -IncludeGroup @(\"KelimeIslem\") -Active:$true\n\nNew-FsrmFileScreen -Path \"C:\\Anadolu\" -Template \"KelimeIslemEngelle\""
+    },
+    {
+      "heading": "Dağıtılmış Dosya Sistemi (DFS) Ad Alanları (Namespaces)",
+      "coreIdea": "DFS Ad Alanları, farklı sunucularda dağınık duran paylaşımlı klasörleri tek bir mantıksal ad ve dizin ağacı altında toplayarak kullanıcıların sunucu adı veya IP ezberlemeden dosyalara erişmesini sağlar.",
+      "bulletPoints": [
+        "Yeni Ad Alanı Sihirbazı'nda kök klasör (ör. C:\\DFSRoots\\Aktarim) oluşturulur; içinde yalnızca hedef klasörlere giden kısayollar tutulduğu için 'Tüm kullanıcılara salt okuma izinleri ver' ayarı yeterlidir.",
+        "Etki alanı tabanlı ad alanı (\\\\kampus.local\\Aktarim) sunucu adını gizler ve birden çok ad alanı sunucusuyla yüksek erişilebilirlik sunar; yetkisiz kullanıcıların klasörü hiç görmemesi için Windows Server 2008 modu etkinleştirilebilir.",
+        "Tek başına ad alanı (\\\\SunucuAdi\\Aktarim) Active Directory'ye ihtiyaç duymaz ancak sunucu arızalandığında ad alanı erişimi de kesilir.",
+        "Ad alanı altına 'Klasör Ekle' işlemiyle hem yerel sunucudaki (ör. Dizayn) hem de ağdaki başka bir sunucudaki (ör. Evraklar) paylaşımlar kısayol olarak bağlanır."
+      ],
+      "examTip": "Yazılılarda 'Etki alanı tabanlı' ile 'Tek başına' DFS ad alanı farkı ve kök izin ayarı çıkar: Etki alanı tabanlıda erişim yolu \\\\etki_alani\\ad_alani şeklindedir; kök klasör yalnızca yönlendirme kısayolları içerdiğinden 'Tüm kullanıcılara salt okuma izinleri ver' seçilir.",
+      "commonMistake": "DFS ad alanı klasörü içine doğrudan dosya atmaya çalışmak yerine hedef paylaşımları oluşturup ad alanına 'Klasör Ekle' ile kısayol olarak bağlamak gerekir.",
+      "textDiagram": "[DFS Ad Alanı Mantıksal Yapısı]\n\n  İstemci Erişimi: \\\\kampus.local\\Aktarim\n                        |\n         [ C:\\DFSRoots\\Aktarim ] (Salt Okunur Kök)\n             /                    \\\n            v                      v\n   [Dizayn] (Kısayol)      [Evraklar] (Kısayol)\n   -> \\\\Sunucu1\\Dizayn     -> \\\\Sunucu2\\Evraklar"
+    },
+    {
+      "heading": "DFS Çoğaltma (DFS Replication) ve Senkronizasyon",
+      "coreIdea": "DFS Çoğaltma, farklı dosya sunucularındaki kritik paylaşım klasörlerini ağ üzerinden eş zamanlı veya planlı biçimde eşitleyerek veri yedekliliği ve uzak lokasyonlardan hızlı erişim sağlar.",
+      "bulletPoints": [
+        "Yeni Çoğaltma Grubu Sihirbazı iki seçenek sunar: İkiden fazla sunucu için 'Çok amaçlı çalışma grubu', iki dosya sunucusu arası eşitleme için 'Veri toplama için çalışma grubu'.",
+        "Çoğaltmaya dahil edilecek kaynak ve hedef klasörler mutlaka ilgili hesaplara okuma ve yazma izni verilerek paylaşıma açılmış olmalıdır.",
+        "Bant genişliği ve zamanlama adımında ağ trafiğini kilitlememek için çoğaltma hızı sınırlandırılabilir veya mesai dışı saatlere zamanlanabilir.",
+        "Değişikliklerin hedef sunucuya hemen yansımasını tetiklemek veya gecikmeyi gidermek için sunucuların komut satırında 'dfsrdiag pollad' komutu çalıştırılır."
+      ],
+      "examTip": "Laboratuvar sınavlarında veya testlerde DFS çoğaltması geciktiğinde kullanılan komut mutlaka sorulur: 'dfsrdiag pollad' komutu sunucuların Active Directory'den çoğaltma ayarlarını çekip eşitlemeyi tetiklemesini sağlar.",
+      "commonMistake": "Hedef sunucudaki klasöre yalnızca okuma izni bırakıp DFS Çoğaltma'nın dosyaları kopyalamasını beklemek senkronizasyon hatalarına yol açar.",
+      "codeExample": "# DFS Çoğaltma (DFSR) Yapılandırmasını Hemen Tetikleme ve Kontrol\ndfsrdiag pollad\n\n# PowerShell ile mevcut DFS çoğaltma gruplarını ve üyelerini görüntüleme\nGet-DfsReplicationGroup | Select-Object GroupName, State\nGet-DfsrMember -GroupName \"OrtakVeriGrubu\""
+    },
+    {
+      "heading": "Uzak Masaüstü Bağlantısı (RDP) İzinleri ve İstemci Erişimi",
+      "coreIdea": "Uzak Masaüstü Protokolü (RDP), bir sunucu veya istemcinin masaüstü oturumunu ağ üzerinden uzaktaki başka bir bilgisayara aktararak tüm uygulamaların sunucu donanımı üzerinde çalışmasını sağlar.",
+      "bulletPoints": [
+        "Oturum gerçekte hedef sunucuda açıldığı için CPU, RAM ve disk yükünü istemci değil sunucu karşılar; böylece istemcilerin donanım maliyeti düşer ve yönetim merkezileşir.",
+        "Kişisel Windows sürümlerinde aynı anda yerel veya uzak yalnızca 1 oturum açılabilir; Windows Server standart yönetim modunda ise yerel ve uzak toplam 3 eş zamanlı oturuma izin verilir.",
+        "Uzak erişimi açmak için 'Sistem Özellikleri -> Uzak' sekmesinden 'Bu bilgisayara uzak bağlantılara izin ver' ve güvenlik için kimlik doğrulama seçeneği işaretlenir; güvenlik duvarında TCP 3389 portunun açık olduğu denetlenir.",
+        "Yöneticiler varsayılan olarak bağlanabilirken standart kullanıcıların uzak masaüstü açabilmesi için mutlaka 'Remote Desktop Users' grubuna eklenmesi gerekir; istemci bağlantısı 'mstsc' komutuyla başlatılır."
+      ],
+      "examTip": "Üç kritik bilgiyi aklında tut: Uzak masaüstü istemci komutu 'mstsc', varsayılan portu TCP '3389' ve standart kullanıcıların üye olması gereken grup 'Remote Desktop Users' grubudur.",
+      "commonMistake": "Standart bir etki alanı kullanıcısının yönetici yetkisi veya Remote Desktop Users üyeliği olmadan sunucuya mstsc ile bağlanabilmesini beklemek kimlik doğrulama aşamasında erişim reddiyle sonuçlanır.",
+      "codeExample": "# İstemciden Uzak Masaüstü Aracını Açma ve Doğrudan Sunucuya Bağlanma\nmstsc /v:192.168.1.254\n\n# Sunucuda Standart Kullanıcıyı Uzak Masaüstü Grubuna Ekleme\nnet localgroup \"Remote Desktop Users\" kullanici1 /add\n\n# PowerShell ile TCP 3389 (RDP) Güvenlik Duvarı Kuralını Etkinleştirme\nEnable-NetFirewallRule -DisplayGroup \"Remote Desktop\""
+    },
+    {
+      "heading": "Uzak Masaüstü Hizmetleri (RDS) Kurulumu ve Rol Hizmetleri",
+      "coreIdea": "Uzak Masaüstü Hizmetleri (RDS), sunucunun standart yönetim oturumu sınırını aşarak çok sayıda kullanıcının eş zamanlı, güvenli ve dengeli biçimde uzak masaüstü ya da uygulama oturumu açmasını sağlar.",
+      "bulletPoints": [
+        "RDS rolü Active Directory'ye üye ancak Domain Controller (DC) olmayan bir sunucuya kurulmalıdır; 'Hızlı Başlangıç' tek sunucu için, 'Standart' ise çoklu sunucu mimarisi içindir.",
+        "RD Oturumu Ana Bilgisayar (Session Host) uzak kullanıcı oturumlarını barındıran zorunlu roldür; RD Bağlantı Aracısı (Connection Broker) ise bağlantısı kopan kullanıcıyı açık oturumunun kaldığı sunucuya geri yönlendirir.",
+        "RD Ağ Geçidi (Gateway) birden çok sunucunun bulunduğu ortamlarda yönlendirme ve güvenli erişim sağlarken, RD Lisansı (Licensing) kullanıcı veya cihaz bazlı lisansları yönetir.",
+        "RD Sanallaştırma Ana Bilgisayar (Virtualization Host) kullanıcılara bağımsız sanal masaüstleri sunar; RD Web Erişimi (Web Access) ise programların tarayıcı üzerinden çalıştırılmasını sağlar."
+      ],
+      "examTip": "Yazılılarda RDS rol hizmetlerinin görev eşleştirmeleri sorulur: Oturumu barındıran -> RD Session Host; kopan kullanıcıyı eski oturumuna yönlendiren -> RD Connection Broker; web arayüzü sunan -> RD Web Access.",
+      "commonMistake": "Uzak Masaüstü Hizmetleri (RDS) rolünü güvenlik ve performans kurallarını göz ardı ederek doğrudan Domain Controller (DC) üzerine kurmaya çalışmak önerilmeyen ve sorun çıkaran bir yaklaşımdır.",
+      "textDiagram": "[Uzak Masaüstü Hizmetleri (RDS) Rol Mimarisi]\n\n  [İstemci] ---> [RD Web Erişimi / RD Ağ Geçidi]\n                        |\n                        v\n               [RD Bağlantı Aracısı] <--- (Oturum Takibi & Yeniden Yönlendirme)\n                 /                \\\n                v                  v\n     [RD Oturum Ana Bilgisayarı]  [RD Sanallaştırma Ana Bilgisayarı]\n                \\                  /\n                 +-> [RD Lisansı] <-+"
+    },
+    {
+      "heading": "Windows Dağıtım Hizmetleri (WDS) Kurulumu ve Görüntü Yönetimi",
+      "coreIdea": "Windows Dağıtım Hizmetleri (WDS), çok sayıda bilgisayara fiziksel USB veya DVD taşımadan ağ üzerinden merkezî olarak işletim sistemi kurulumu yapılmasını sağlar.",
+      "bulletPoints": [
+        "WDS rolü kurulurken 'Deployment Server' ve 'Transport Server' rol hizmetleri seçilir; istemcilerin ağdan IP alabilmesi için ortamda mutlaka bir DHCP sunucusu bulunmalıdır.",
+        "Yapılandırma sihirbazında sunucu AD içindeyse 'Active Directory ile tümleşik' (kurulumda domain üyeliği için), değilse 'Tek Başına Sunucu' seçilir; kurulum imajları varsayılan olarak 'C:\\RemoteInstall' altında tutulur.",
+        "WDS aynı sunucudaki DHCP ile birlikte çalışıyorsa 'DHCP ve DHCPv6 bağlantı noktalarını dinleme' ve 'Ara DHCP için DHCP seçeneklerini yapılandır' kutucukları işaretlenmelidir.",
+        "WDS'de iki görüntü kategorisi bulunur: İstemciyi ağdan başlatan 'Önyükleme Görüntüleri' (boot.wim) ve kurulacak işletim sistemi sürümlerini içeren 'Yükleme Görüntüleri' (sources\\install.wim)."
+      ],
+      "examTip": "Sınavda WDS'nin hangi dizinlere hangi dosyaları aldığını bilmek gerekir: Önyükleme ortamı dosyası (boot.wim) 'Önyükleme Görüntüleri' dizinine, işletim sistemi kurulum paketi (install.wim) ise 'Yükleme Görüntüleri' dizinine eklenir.",
+      "commonMistake": "Yalnızca Yükleme Görüntüsü (install.wim) ekleyip Önyükleme Görüntüsü (boot.wim) eklemeden istemciyi ağdan başlatmaya çalışmak PXE önyüklemesinin kurulum ekranına geçememesine neden olur.",
+      "textDiagram": "[WDS Sunucusu Görüntü ve Depolama Yapısı (C:\\RemoteInstall)]\n  |\n  +-- Önyükleme Görüntüleri (Boot Images) : boot.wim (Ağdan WinPE başlatıcı)\n  +-- Yükleme Görüntüleri (Install Images) : install.wim (Windows Server / İstemci sürümleri)\n  +-- Rol Hizmetleri: Deployment Server + Transport Server"
+    },
+    {
+      "heading": "WDS İçin DHCP Ayarları ve PXE Boot ile Ağdan Kurulum",
+      "coreIdea": "İstemci bilgisayarların WDS sunucusunu bulup ağdan işletim sistemi kurabilmesi için BIOS/UEFI PXE önyükleme önceliği ile DHCP sunucusunun kapsam seçeneklerinin doğru tanımlanması şarttır.",
+      "bulletPoints": [
+        "DHCP kapsam ayarlarında istemcilere 'DNS Servers', 'DNS Domain Name', WDS adresini bildiren 'Boot Server Host Name' (Seçenek 66) ve açılış dosya yolunu bildiren 'Bootfile Name' (Seçenek 67) sağlanır.",
+        "x64 mimarili sistemlerde Bootfile Name değeri Legacy BIOS için 'boot\\x64\\wdsnbp.com', UEFI sistemler için ise 'boot\\x64\\wdsmgfw.efi' olarak tanımlanır.",
+        "İstemci BIOS/UEFI ayarlarında PXE Boot etkinleştirilip ağ kartı ilk önyükleme sırasına alındığında, bilgisayar açılışta DHCP'den IP alır ve varsayılan olarak F12 tuşuyla ağ önyüklemesini başlatır.",
+        "F12'ye basma zorunluluğunu kaldırıp otomatik kurulum başlatmak için WDS Özellikleri -> Önyükleme sekmesinde 'Her zaman PXE önyüklemesine devam et' seçeneği işaretlenir."
+      ],
+      "examTip": "Yazılılarda iki DHCP WDS seçeneği sıkça sorulur: WDS sunucusunun IP/adını bildiren seçenek 'Boot Server Host Name', BIOS/UEFI açılış dosyasını bildiren seçenek ise 'Bootfile Name'dir.",
+      "commonMistake": "UEFI modunda açılan bir istemciye Legacy BIOS açılış dosyası (wdsnbp.com) göndermek veya istemci BIOS'unda ağ kartını önyükleme önceliğine almamak PXE kurulumunu başlatmaz.",
+      "textDiagram": "[PXE Boot Ağdan Kurulum Akışı]\n\n  [İstemci (PXE Açık)] --(1) DHCP Discover--> [DHCP Sunucusu]\n  [İstemci]            <-(2) IP + Option 66 (WDS IP) + Option 67 (Bootfile)-- [DHCP]\n  [İstemci (F12/Oto)]  --(3) Önyükleme İsteği--> [WDS Sunucusu]\n  [İstemci]            <-(4) boot.wim + install.wim kurulumu-- [WDS Sunucusu]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Dosya Sunucusu Kaynak Yöneticisi (FSRM) içinde kullanıcıların paylaşılan klasörde belirlenen sınırı aşmasına kesinlikle izin vermeyip yazma işlemini durduran kota türü ve belirli dosya uzantılarını yasaklayan özellik sırasıyla hangileridir?",
+      "options": [
+        "Esnek Kota ve Depolama Raporlama",
+        "Sabit Kota ve Dosya Filtreleme Yönetimi",
+        "Alt Klasör Kotası ve Ad Alanları",
+        "Varsayılan Kota ve DFS Çoğaltma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sabit Kota belirlenen kapasite sınırının aşılmasını kesin biçimde engeller; Dosya Filtreleme Yönetimi ise belirlenen uzantılara sahip dosyaların klasöre kaydedilmesini yasaklar."
+    },
+    {
+      "question": "DFS Ad Alanları yapılandırılırken ad alanı klasörünün içinde yalnızca hedef paylaşım klasörlerine yönlendiren kısayollar yer alacaksa varsayılan olarak hangi paylaşım izni seçeneği tercih edilir?",
+      "options": [
+        "Tüm kullanıcılara okuma ve yazma izinleri ver",
+        "Tüm kullanıcılara salt okuma izinleri ver",
+        "Yalnızca Domain Guests grubuna tam denetim ver",
+        "Paylaşım izinlerini tamamen devre dışı bırak"
+      ],
+      "correctIndex": 1,
+      "explanation": "DFS Ad Alanı kök klasörü doğrudan veri depolamak yerine hedef paylaşımlara kısayol bağlantıları barındırdığı için 'Tüm kullanıcılara salt okuma izinleri ver' seçeneğiyle oluşturulur."
+    },
+    {
+      "question": "Aynı ağdaki iki dosya sunucusu arasında DFS Çoğaltma (Replication) yapılandırılmış ancak son değişiklikler hedef sunucuya zamanında yansımamıştır. Çoğaltma işlemini komut satırından tetiklemek için hangi komut kullanılır?",
+      "options": [
+        "gpupdate /force",
+        "dfsrdiag pollad",
+        "mstsc /admin",
+        "ipconfig /registerdns"
+      ],
+      "correctIndex": 1,
+      "explanation": "DFS Çoğaltma sunucularında Active Directory çoğaltma bilgisini hemen çekip eşitleme sürecini hızlandırmak için komut satırında 'dfsrdiag pollad' komutu çalıştırılır."
+    },
+    {
+      "question": "Birden fazla RD Oturumu Ana Bilgisayarının bulunduğu bir Uzak Masaüstü Hizmetleri (RDS) ortamında, bağlantısı kopan bir kullanıcının yeniden bağlandığında açık oturumunun bulunduğu aynı sunucuya yönlendirilmesini sağlayan rol hizmeti hangisidir?",
+      "options": [
+        "RD Bağlantı Aracısı (RD Connection Broker)",
+        "RD Lisansı (RD Licensing)",
+        "RD Web Erişimi (RD Web Access)",
+        "RD Sanallaştırma Ana Bilgisayar"
+      ],
+      "correctIndex": 0,
+      "explanation": "RD Bağlantı Aracısı açık oturumların durumunu izler ve bağlantısı kesilen kullanıcının tekrar bağlandığında yeni bir sunucuda sıfır oturum açması yerine eski oturumuna dönmesini sağlar."
+    },
+    {
+      "question": "Windows Dağıtım Hizmetleri (WDS) kullanan bir ağda, istemci bilgisayarın açılışta F12 tuşuna basmaya gerek kalmadan doğrudan WDS üzerinden PXE önyüklemesi yapabilmesi için WDS özelliklerinde hangi ayar seçilmelidir?",
+      "options": [
+        "PXE önyüklemesine hiçbir zaman devam etme",
+        "Her zaman PXE önyüklemesine devam et",
+        "Yalnızca Tek Başına Sunucu modunu kapat",
+        "Bootfile Name değerini boş bırak"
+      ],
+      "correctIndex": 1,
+      "explanation": "WDS sunucu özelliklerindeki Önyükleme sekmesinde bilinen ve bilinmeyen istemciler için 'Her zaman PXE önyüklemesine devam et' seçilirse kullanıcıdan F12 onayı beklenmeden ağ kurulumu başlar."
+    }
+  ]
+}

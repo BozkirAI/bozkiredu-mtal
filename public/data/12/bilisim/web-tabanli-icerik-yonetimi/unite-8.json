@@ -1,0 +1,185 @@
+{
+  "id": "12-bilisim-wtiy-u8",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı İçerik Yönetimi",
+  "unitNumber": 8,
+  "title": "Güvenlik İşlemleri",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Bilgi Güvenliği Temelleri ve Yazılımsal Saldırı Türleri",
+      "coreIdea": "Web tabanlı sistemlere yönelik siber saldırılar yalnızca veri çalmayı değil, aynı zamanda sitenin işleyen düzenini bozmayı da hedefler. Bilgi güvenliğinin üç temel ilkesi olan gizlilik, bütünlük ve erişilebilirlikten herhangi birinin zarar görmesi güvenlik açığı doğurur. WordPress ortamında en sık karşılaşılan yazılımsal zafiyetler SQL Enjeksiyonu, Siteler Arası Betik Çalıştırma (XSS), zayıf kimlik doğrulama ve yetersiz taşıma katmanı şifrelemesidir; bunlara karşı iki faktörlü doğrulama (2FA), SSL, güçlü parola ve güvenlik duvarı önlemleri alınır.",
+      "bulletPoints": [
+        "SQL Enjeksiyonu (SQL Injection): Kötü niyetli SQL sorgu cümleleriyle veri tabanından izinsiz bilgi çekilmesi veya değiştirilmesidir.",
+        "XSS (Cross-Site Scripting): İstek yapan kullanıcının tarayıcısında izinsiz JavaScript/betik kodlarının çalıştırılması saldırısıdır.",
+        "Zayıf Kullanıcı Doğrulama: Çift faktörlü doğrulama (2FA) olmaması veya yamasız dosya/klasörler üzerinden yetkisiz erişim sağlanmasıdır.",
+        "Yetersiz Taşıma Katmanı Koruması: Zayıf şifreleme algoritmaları ve SSL eksikliği nedeniyle veri gizliliğinin tehlikeye düşmesidir."
+      ],
+      "examTip": "Yazılı sınavda bilgi güvenliğinin 3 temel ayağını (Gizlilik, Bütünlük, Erişilebilirlik) ve SQL Injection ile XSS arasındaki temel farkı (veri tabanı sorgusu vs. tarayıcıda betik çalıştırma) net açıkla.",
+      "commonMistake": "XSS saldırısını sunucudaki veri tabanı sorgusu sanmak ya da kullanıcı adını varsayılan 'admin' bırakıp güçlü parolanın tek başına yeterli olacağını düşünmek.",
+      "textDiagram": "YAZILIMSAL GÜVENLİK AÇIKLARI VE SAVUNMA\n  [Bilgi Güvenliği Üçgeni: Gizlilik - Bütünlük - Erişilebilirlik]\n     |-- SQL Injection -> Veri tabanına izinsiz SQL sorgusu\n     |-- XSS           -> Tarayıcıda izinsiz script kodu çalıştırma\n     |-- Yetkisiz Giriş-> Yetersiz 2FA, 'admin' kullanıcı adı, eski yamalar\n     +-- Zayıf Taşıma  -> SSL/TLS eksikliği ve zayıf şifreleme"
+    },
+    {
+      "heading": "Güvenlik Eklentileri (iThemes Security vb.) ile İzleme",
+      "coreIdea": "WordPress çekirdeğini ve yönetim panelini sürekli korumak için iThemes Security (Solid Security) gibi kapsamlı güvenlik eklentileri sisteme kurulur. Bu eklentiler hazır güvenlik ayarlarıyla siteyi hızla koruma altına alırken, gelişmiş (Pro) sürümleri gün boyu gerçek zamanlı (true time) izleme sunan güvenlik panoları sağlar. Güvenlik panosu üzerinden tema ve eklentilerin otomatik güncellenmesi, kullanıcı giriş-çıkış kayıtları, sayfa değişiklikleri ve tespit edilen açıkların yamalanması tek merkezden yönetilir.",
+      "bulletPoints": [
+        "Güvenlik eklentileri yönetim panelindeki Eklentiler -> Yeni Ekle komutuyla aranıp siteye kurulur ve etkinleştirilir.",
+        "Gerçek zamanlı güvenlik panosu oturum açma hareketlerini, dosya değişikliklerini ve şüpheli girişimleri anlık raporlar.",
+        "Site tarama özelliği mevcut açıkları tespit ederek yöneticinin hızlıca yama uygulamasını kolaylaştırır.",
+        "Çakışma veya test gerektiğinde eklenti Yüklü Eklentiler ekranından geçici olarak etkisizleştirilebilir."
+      ],
+      "examTip": "Güvenlik eklentilerinin sunduğu başlıca izleme özelliklerini (otomatik güncelleme, giriş/çıkış logları, sayfa değişiklik takibi, gerçek zamanlı pano) sıralayabilmelisin.",
+      "commonMistake": "Bir güvenlik eklentisi kurduktan sonra varsayılan ayarları ve yapılandırmayı tamamlamadan her açığın kapandığını varsaymak.",
+      "textDiagram": "GÜVENLİK EKLENTİSİ GERÇEK ZAMANLI PANO İŞLEVLERİ\n  +---------------------------------------------------------------+\n  |                 GÜVENLİK YÖNETİM PANOSU                       |\n  +------------------------------+--------------------------------+\n  | - Otomatik Tema/Eklenti Günc.| - Kullanıcı Giriş/Çıkış Logu  |\n  | - Site Açık Tarama & Yama    | - Tema & Sayfa Değişiklik Takibi|\n  +------------------------------+--------------------------------+"
+    },
+    {
+      "heading": "Veri Tabanı Güvenliği: Yedekleme ve Tablo Ön Eki Değiştirme",
+      "coreIdea": "Bir saldırı gerçekleştiğinde siteyi ayağa kaldırmanın en hızlı yolu düzenli alınmış güncel yedeklerden geri yükleme yapmaktır; bu nedenle veri tabanı güvenliğinin ilk adımı sık sık yedek almaktır. Ayrıca WordPress kurulumunda tüm veri tabanı tabloları varsayılan olarak `wp_` ön ekiyle (prefix) oluşturulur ve bu durum SQL enjeksiyonu deneyen saldırganlara tablo adlarını tahmin etme kolaylığı sağlar. Güvenliği artırmak için `wp-config.php` dosyasındaki tablo ön eki satırı benzersiz bir ifadeyle değiştirilir ve mevcut tablolar phpMyAdmin SQL sekmesinden `RENAME` komutuyla güncellenir.",
+      "bulletPoints": [
+        "Herhangi bir felaket senaryosunda veri kaybını önlemek için hem WordPress dosyalarının hem veri tabanının yedeği alınmalıdır.",
+        "Varsayılan `wp_` ön ekini (örneğin `okul_` veya `meb82_` gibi) tahmin edilmesi zor bir ön ekle değiştirmek SQL saldırılarını zorlaştırır.",
+        "Yeni ön ek tanımı ana dizindeki `wp-config.php` dosyasında `$table_prefix` değişkeni düzenlenerek yapılır.",
+        "Önceden kurulmuş bir sitede ön ek değiştirilirse phpMyAdmin'den SQL `RENAME TABLE` sorgusu çalıştırılması şarttır."
+      ],
+      "examTip": "Sınavda iki dosya/komut adını mutlaka hatırla: Tablo ön eki `wp-config.php` içinden değiştirilir; mevcut tabloların adını phpMyAdmin'de değiştirmek için SQL `RENAME` komutu kullanılır.",
+      "commonMistake": "Yalnızca wp-config.php içindeki `$table_prefix` değerini değiştirip phpMyAdmin'deki mevcut tabloları `RENAME` etmediği için sitenin sıfırlanmış kurulum ekranına düşmesi.",
+      "codeExample": "// 1) wp-config.php içinde varsayılan 'wp_' ön ekini değiştirme:\n$table_prefix = 'meb94_';\n\n/* 2) Mevcut tablolar için phpMyAdmin SQL sekmesinde RENAME örneği: */\nRENAME TABLE `wp_options` TO `meb94_options`;\nRENAME TABLE `wp_users`   TO `meb94_users`;"
+    },
+    {
+      "heading": "DDoS ve Botnet Saldırılarının Çalışma Mantığı ile Zararları",
+      "coreIdea": "Web sunucuları ve veri tabanları aynı anda yalnızca belirli sayıda isteğe yanıt verebilir. Dağıtılmış Hizmet Reddi (DDoS) saldırısı, çok sayıda ele geçirilmiş bilgisayardan oluşan bir botnet ağı kullanarak hedef sunucuya veya veri tabanına eş zamanlı milyonlarca istek gönderip tüm bant genişliğini tüketmeyi ve sistemi erişilemez kılmayı amaçlar. Tek bir kaynaktan yapılan DoS saldırısından farklı olarak DDoS çok sayıda sistemden aynı anda yürütülür; kurumlara erişim kesintisi nedeniyle iş ve para kaybı, marka itibarı zedelenmesi ve yüksek destek maliyeti gibi zararlar verir.",
+      "bulletPoints": [
+        "DoS tek bir bilgisayardan başlatılırken, DDoS kötü amaçlı yazılımlarla ele geçirilmiş botnet ağları üzerinden dağıtık yapılır.",
+        "DDoS yalnızca web sunucusunu değil, eş zamanlı yoğun sorgular göndererek veri tabanını da yanıt veremez hale getirebilir.",
+        "Saldırının kurumsal sonuçları: iş kaybı, gelir/para kaybı, marka itibarının azalması ve müşteri desteği maliyetinin artmasıdır.",
+        "Alınan teknik önlemler DDoS riskini tamamen sıfırlamasa da yıkıcı etkisini büyük ölçüde azaltır."
+      ],
+      "examTip": "Ünite sonu sorusunda geçtiği gibi: İş kaybı, marka itibarı azalması, para kaybı ve maliyet artışı DDoS zararıdır; 'veri yedeklemede artma' ise bir zarar değildir!",
+      "commonMistake": "DDoS saldırısını veri tabanından şifre çalma saldırısı sanmak (DDoS'un amacı bilgi çalmak değil, hizmeti kilitleyip erişimi durdurmaktır).",
+      "textDiagram": "DOS VE DDOS (BOTNET) SALDIRI FARKI\n  DoS  : [Tek Saldırgan PC] ========================> [Hedef Sunucu]\n\n  DDoS : [Saldırgan] --> [Botnet Ağı (Binlerce Zombi PC)]\n                              |       |       |\n                              v       v       v\n                         [Hedef Sunucu & Veri Tabanı] -> Bant Genişliği Tıkanır"
+    },
+    {
+      "heading": "XML-RPC ve REST API'yi Devre Dışı Bırakma Yöntemleri",
+      "coreIdea": "WordPress 3.5'ten beri aktif gelen XML-RPC, mobil uygulamaların ve pingback/trackback gibi üçüncü taraf servislerin siteyle haberleşmesini sağlar; ancak saldırganlar bu kanalı DDoS ve kaba kuvvet saldırıları için sıkça kötüye kullanır. XML-RPC'yi kapatmak için FTP ile erişilen `.htaccess` dosyasına `<Files xmlrpc.php>` engelleme kuralı yazılabilir veya WPCode eklentisi üzerinden PHP snippet eklenebilir; fakat mobil WordPress uygulamasının çalışması için XML-RPC'nin açık kalması gerektiği unutulmamalıdır. Benzer şekilde JSON verisi alışverişi yapan REST API de DDoS açıklarını azaltmak amacıyla Disable WP REST API eklentisiyle kapatılabilir.",
+      "bulletPoints": [
+        "XML-RPC, pingback ve trackback istekleri üzerinden DDoS başlatılmasına zemin hazırlayabildiği için gerekmiyorsa kapatılır.",
+        "1. Yöntem: `.htaccess` dosyasına `<Files xmlrpc.php> order deny,allow / deny from all </Files>` bloğu eklenir.",
+        "2. Yöntem: WPCode eklentisi kurulup Code Snippets -> Add New -> PHP Snippet yoluyla XML-RPC devre dışı bırakılır.",
+        "WordPress mobil uygulaması kullanılacaksa XML-RPC açık bırakılmalıdır; REST API içinse Disable WP REST API eklentisi kullanılır."
+      ],
+      "examTip": "Sınavda `.htaccess` içine yazılan `<Files xmlrpc.php>` engelleme kodunu, mobil uygulama istisnasını ve REST API'nin JSON veri alışverişi yaptığını bilmek gerekir.",
+      "commonMistake": "WordPress mobil uygulamasını aktif kullanırken XML-RPC'yi kapatıp mobil bağlantının neden koptuğunu anlayamamak.",
+      "codeExample": "# .htaccess dosyası ile XML-RPC isteklerini engelleme\n<Files xmlrpc.php>\n  order deny,allow\n  deny from all\n</Files>\n\n# REST API kapatma: 'Disable WP REST API' eklentisini kur ve etkinleştir."
+    },
+    {
+      "heading": "Güvenlik Duvarı (WAF), CDN ve Güvenli Hosting Seçimi",
+      "coreIdea": "DDoS ve yetkisiz erişim girişimlerine karşı sunucu önünde koruyucu katmanlar oluşturmak hayati önem taşır. WordPress güvenlik duvarı (firewall), önceden tanımlanan kurallarla eş zamanlı kullanıcı erişim sınırını (örneğin 3 kullanıcı) kısıtlar, bot trafiğini süzer ve kaba kuvvet (Brute Force) korumasıyla hatalı şifre denemelerinden sonra giriş ekranını kilitler. İçerik Dağıtım Ağı (CDN) hizmetleri sitenin önbelleğe alınmış kopyalarını dağıtarak ana sunucunun yükünü ve açılış süresini düşürür; ayrıca donanımsal güvenlik duvarı sunan kaliteli bir hosting sağlayıcısı seçmek savunmayı güçlendirir.",
+      "bulletPoints": [
+        "Güvenlik duvarı ayarlarından eş zamanlı erişim limiti koyulabilir ve 3 hatalı oturum denemesinde giriş ekranı kilitlenebilir.",
+        "CDN (İçerik Dağıtım Ağı), sitenin statik kopyalarını farklı sunucularda önbellekleyerek DDoS trafiğini emer ve hızı artırır.",
+        "Her hosting firması DDoS koruması vadetse de orta ölçekli saldırılara karşı donanımsal ve yazılımsal koruma düzeyi karşılaştırılmalıdır.",
+        "Tek bir hosting hesabında birden fazla site barındırmak yerine izolasyon uygulamak, bir sitedeki açığın diğerlerine sıçramasını önler."
+      ],
+      "examTip": "CDN'in iki temel faydası (DDoS yüksek trafiğini hafifletme + önbellekten hızlı yükleme) ve Brute Force korumasının hatalı girişleri kilitlemesi sınavlarda sıkça sorulur.",
+      "commonMistake": "Aynı ucuz hosting hesabının içine on farklı web sitesi kurup bir sitedeki açık yüzünden tüm sitelerin hacklenmesine zemin hazırlamak (izolasyon ihlali).",
+      "textDiagram": "ÇOK KATMANLI AĞ VE SUNUCU KORUMASI\n  [Ziyaretçi / Bot] ---> [CDN (Önbellek & Trafik Emici)]\n                               |\n                               v\n                    [Güvenlik Duvarı (WAF)]\n                      - Eş zamanlı erişim sınırı\n                      - Brute Force (3 hata -> kilitle)\n                               |\n                               v\n                    [İzole & Güvenli Hosting]"
+    },
+    {
+      "heading": "Hosting Erişim Günlükleri (Raw Access) ile IP Engelleme",
+      "coreIdea": "Siteye istek gönderen tüm bilgisayarların IP adresleri barındırma sunucusunun erişim kayıtlarında otomatik olarak tutulur. Şüpheli trafik veya saldırı tespit edildiğinde hosting yönetim panelindeki Metrik (Metrics) sekmesi altındaki 'Raw Access' (Ham Erişim) bölümüne girilerek alan adına ait arşivlenmiş erişim günlüğü indirilir. Dosya not defteriyle incelenip saldırgana ait IP adresi belirlendikten sonra güvenlik sekmesindeki 'IP Blocker' aracına bu adres eklenerek ilgili IP'nin siteye erişimi tamamen kesilir.",
+      "bulletPoints": [
+        "1. Adım: Hosting paneline giriş yap -> Metrik (Metrics) -> Raw Access (Ham Erişim) butonuna tıkla.",
+        "2. Adım: İlgili domain için Erişim Günlüğü arşivini indirip çıkar ve metin editöründe IP kayıtlarını incele.",
+        "3. Adım: Saldırı veya aşırı istek yapan şüpheli IP adresini tespit et.",
+        "4. Adım: Güvenlik (Security) sekmesi -> IP Blocker -> Şüpheli IP adresini yaz -> Add (Ekle) ile engelle."
+      ],
+      "examTip": "Uygulama basamaklarını sırasıyla bil: Raw Access'ten log indir -> IP'yi bul -> Security > IP Blocker üzerinden Add ile engelle.",
+      "commonMistake": "Emin olmadan arama motoru botlarına veya kendi okul/ev ağına ait dinamik IP adresini IP Blocker'a ekleyip kendi erişimini kesmek.",
+      "textDiagram": "HOSTİNG PANELİNDEN ŞÜPHELİ IP ENGELLEME AKIŞI\n  [Hosting Kontrol Paneli]\n     |-- Metrics -> Raw Access -> Erişim Günlüğü (.gz) İndir -> IP Bul\n     +-- Security -> IP Blocker -> Şüpheli IP Yaz -> [Add] -> Erişim Engellendi"
+    },
+    {
+      "heading": "Güvenlik Sıkılaştırmaları (wp-config.php ve .htaccess)",
+      "coreIdea": "WordPress güvenliğini en üst düzeye çıkarmak için eklentilerin ötesinde çekirdek yapılandırma dosyalarında 'sıkılaştırma' (hardening) adı verilen kod düzenlemeleri yapılır. `wp-config.php` dosyasında hata ayıklama modunu kapatmak (`WP_DEBUG` false), yönetici panelini SSL'e zorlamak (`FORCE_SSL_ADMIN` true) ve panel içi dosya editörünü kapatmak (`DISALLOW_FILE_EDIT` true) kritik açıkları önler. Aynı şekilde `.htaccess` kurallarıyla `wp-config.php` erişimi dışarıya kapatılır, `wp-admin` klasörü sabit IP ile sınırlandırılır, `uploads` klasöründe PHP/script çalıştırılması yasaklanır ve dosya yükleme boyutu `LimitRequestBody` ile sınırlandırılır.",
+      "bulletPoints": [
+        "Güvenlik için eklenti ve temalar yalnızca WordPress.org gibi güvenilir kaynaklardan kurulmalı, kullanılmayanlar silinmelidir.",
+        "`remove_action('wp_head', 'wp_generator');` kodu `functions.php` içine yazılarak HTML kaynağındaki WordPress sürüm bilgisi gizlenir.",
+        "`wp-content/uploads/.htaccess` içinde çalıştırılabilir PHP/shell dosyalarının engellenmesi zararlı yükleme açıklarını kapatır.",
+        "`.htaccess` içinde `LimitRequestBody 10240000` komutu dosya yükleme boyutunu 10 MB ile sınırlandırır."
+      ],
+      "examTip": "Sıkılaştırma sabitlerini ezbere bil: `WP_DEBUG` (false), `FORCE_SSL_ADMIN` (true), `DISALLOW_FILE_EDIT` (true) `wp-config.php` dosyasına; `wp_generator` kaldırma `functions.php` dosyasına yazılır!",
+      "commonMistake": "Geliştirme aşamasında açılan WP_DEBUG modunu canlı sitede true bırakıp saldırganlara sunucu dosya yollarını ve hatalarını ifşa etmek.",
+      "codeExample": "// wp-config.php sıkılaştırma satırları:\ndefine('WP_DEBUG', false);         // Hata mesajlarını gizler\ndefine('FORCE_SSL_ADMIN', true);   // Yönetim panelinde HTTPS zorlar\ndefine('DISALLOW_FILE_EDIT', true);// Tema/Eklenti kod editörünü kapatır\n\n// functions.php içinde sürüm bilgisini gizleme:\nremove_action('wp_head', 'wp_generator');\n\n# wp-content/uploads/.htaccess (çalıştırılabilir PHP engelleme):\n<Files ~ \"\\.ph(?:p[345]?|t|tml)$\">\n  deny from all\n</Files>"
+    },
+    {
+      "heading": "Yorum Spam Engelleme ve Google reCAPTCHA Entegrasyonu",
+      "coreIdea": "Yorumlar bölümünde olumsuz veya spam gönderim yapan kullanıcıları durdurmak için Yorumlar ekranından yazarın IP adresi alınıp Ayarlar -> Tartışma altındaki Yorum Engelleme Listesi'ne eklenebilir. Otomatik botların form doldurmasını ve deneme-yanılma girişlerini engellemek içinse CAPTCHA (insan ile bilgisayarı ayıran test) sistemleri kullanılır; geleneksel bozuk harf-rakam veya resim seçme testlerinin görme/disleksi zorluğu yaşayanları yorması üzerine tek tıklamalı 'Ben robot değilim' onayı sunan reCAPTCHA geliştirilmiştir. WordPress'e reCAPTCHA eklemek için ilgili eklenti kurulur, Google reCAPTCHA kayıt sayfasından alan adı ve e-posta ile alınan 'Site Key' (Site Anahtarı) ile 'Secret Key' (Gizli Anahtar) eklenti ayarlarına girilir.",
+      "bulletPoints": [
+        "CAPTCHA türleri: harf-rakam okuma (büyük/küçük harf duyarlı), görsel eşleştirme, matematiksel toplama/çıkarma ve reCAPTCHA.",
+        "reCAPTCHA v2 kullanıcıdan 'Ben robot değilim' onayı beklerken, v3 kullanıcıyı bölmeden arka planda puanlama yaparak çalışır.",
+        "reCAPTCHA kurulumu için gereken parametreler: geçerli alan adı, e-posta adresi, Site Anahtarı (Site Key) ve Gizli Anahtar (Secret Key).",
+        "Ayarlar ekranından Login (Giriş), Register (Kayıt), Lost Password (Şifremi Unuttum) ve Comment Form (Yorum) alanlarında reCAPTCHA etkinleştirilir."
+      ],
+      "examTip": "Ünite değerlendirmesinde çıktığı gibi: reCAPTCHA kurmak için 'Site Key, Secret Key, geçerli alan adı ve e-posta' gerekir; 'web sitesi IP adresi' zorunlu bir parametre değildir. Ayrıca v2 ile v3 farkını bil.",
+      "commonMistake": "reCAPTCHA eklentisini kurup Site Key ve Secret Key alanlarını doldurmadan formlarda doğrulama kutusunun görünmesini beklemek.",
+      "textDiagram": "GOOGLE reCAPTCHA KURULUM VE ÇALIŞMA AKIŞI\n  1. WordPress -> Eklentiler -> Yeni Ekle -> 'reCAPTCHA' Kur & Etkinleştir\n  2. Google reCAPTCHA Admin -> v2 / v3 Seç + Alan Adı + E-posta -> Gönder\n  3. Üretilen [Site Key] + [Secret Key] -> Eklenti Settings alanına yapıştır\n  4. Etkin Alanları Seç: [x] Login  [x] Register  [x] Lost Password  [x] Comment"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "WordPress veri tabanı tablolarının varsayılan 'wp_' ön ekini güvenlik amacıyla değiştirmek isteyen bir yönetici, önce hangi dosyadaki ön ek değişkenini güncellemeli ve mevcut tabloları phpMyAdmin'de hangi SQL komutuyla yeniden adlandırmalıdır?",
+      "options": [
+        "header.php dosyası ve UPDATE komutu",
+        "wp-config.php dosyası ve RENAME komutu",
+        "style.css dosyası ve DELETE komutu",
+        "comments.php dosyası ve SELECT komutu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Veri tabanı tablo ön eki wp-config.php dosyasındaki $table_prefix satırından değiştirilir; önceden oluşmuş tabloların adları ise phpMyAdmin SQL sekmesinden RENAME komutuyla güncellenir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi web hizmeti veren bir kuruma yapılan DDoS saldırısının olası zararlarından biri değildir?",
+      "options": [
+        "Web sitesine erişilememesi nedeniyle iş kaybı yaşanması",
+        "Hizmet kesintisi sonucu marka itibarının azalması",
+        "Müşteri desteği ve kurtarma maliyetlerinin artması",
+        "Veri yedekleme kapasitesinin otomatik olarak artması"
+      ],
+      "correctIndex": 3,
+      "explanation": "DDoS saldırıları iş kaybına, para kaybına, marka itibarının zedelenmesine ve ek maliyetlere yol açar; veri yedeklemede artış sağlamaz."
+    },
+    {
+      "question": "WordPress yönetim panelindeki yerleşik tema ve eklenti dosya düzenleyicisini güvenlik nedeniyle tamamen devre dışı bırakmak için wp-config.php dosyasına eklenen sabit hangisidir?",
+      "options": [
+        "define('WP_DEBUG', false);",
+        "define('DISALLOW_FILE_EDIT', true);",
+        "define('FORCE_SSL_ADMIN', true);",
+        "remove_action('wp_head', 'wp_generator');"
+      ],
+      "correctIndex": 1,
+      "explanation": "wp-config.php içine eklenen define('DISALLOW_FILE_EDIT', true); kodu yönetim panelindeki dosya düzenleme editörünü kapatarak olası kod enjeksiyonu riskini azaltır."
+    },
+    {
+      "question": "Google reCAPTCHA servisini bir WordPress sitesine bağlamak için kayıt aşamasında zorunlu olarak kullanılan veya üretilen parametrelerden biri aşağıdakilerden hangisi değildir?",
+      "options": [
+        "Site Anahtarı (Site Key)",
+        "Gizli Anahtar (Secret Key)",
+        "Geçerli bir alan adı ve e-posta adresi",
+        "Web sitesi sunucusunun fiziksel seri numarası"
+      ],
+      "correctIndex": 3,
+      "explanation": "reCAPTCHA kaydı için geçerli alan adı ile e-posta adresi girilir ve sonucunda Site Key ile Secret Key üretilir; sunucunun fiziksel seri numarası gerekmez."
+    },
+    {
+      "question": "Hosting kontrol paneli üzerinden sitenize aşırı istek gönderen şüpheli bir IP adresini tespit edip engellemek için hangi iki araç sırasıyla kullanılır?",
+      "options": [
+        "Raw Access (Erişim Günlüğü) ve IP Blocker",
+        "phpMyAdmin ve Hello Dolly",
+        "Ortam Kütüphanesi ve Kalıcı Bağlantılar",
+        "WPCode ve Site Başlığı Bloku"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hosting panelinde Metrics > Raw Access üzerinden ham erişim günlüğü indirilip şüpheli IP bulunur, ardından Security > IP Blocker aracıyla ilgili IP adresi engellenir."
+    }
+  ]
+}

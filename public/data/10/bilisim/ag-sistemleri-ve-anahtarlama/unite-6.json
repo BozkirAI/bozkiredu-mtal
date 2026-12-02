@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-asa-u6",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 6,
+  "title": "Anahtarlar",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Anahtar (Switch) Çalışma Mantığı ve Aktarım Yöntemleri",
+      "coreIdea": "Anahtar (Switch), yerel alan ağındaki bilgisayar, yazıcı ve sunucu gibi cihazları birbirine bağlayarak veriyi yalnızca ilgili alıcı porta aktaran temel ağ cihazıdır. Çoğunlukla OSI modelinin 2. katmanı olan Veri Bağı (Data Link) katmanında 48 bitlik fiziksel MAC adreslerini kullanarak çalışır. Gelen çerçeveyi çıkış portuna iletirken güvenilirlik veya hız önceliğine göre dört farklı aktarım yönteminden birini uygular.",
+      "bulletPoints": [
+        "Depola ve İlet (Store-and-Forward): Çerçevenin tamamını belleğe alır, CRC hata denetimini yapar; bozuksa iletmeden siler, sağlamsa hedef porta gönderir.",
+        "Kestirme (Cut-Through): Yalnızca hedef MAC adresini okur okumaz paketi iletmeye başlar; çok hızlıdır ancak hatalı çerçeveleri de ağa geçirir.",
+        "Serbest Parça (Fragment-Free): Çarpışma kaynaklı bozuk paketleri elemek için çerçevenin ilk 64 baytını okuduktan sonra iletime geçer.",
+        "Uyarlamalı Anahtarlama (Adaptive Switching): Ağdaki hata oranına göre yukarıdaki yöntemler arasında otomatik geçiş yapar."
+      ],
+      "examTip": "Yazılılarda 'Hangi anahtarlama yöntemi paketteki hataları kontrol edip bozuk paketleri eler?' sorusunun cevabı Depola ve İlet (Store-and-Forward) yöntemidir.",
+      "commonMistake": "Kestirme (Cut-Through) yönteminin hata kontrolü yaptığını düşünmek; hız uğruna CRC denetimini atlar.",
+      "codeExample": "Aktarım Yöntemi Karşılaştırması:\n1) Store-and-Forward : Tam çerçeve + CRC kontrolü -> En güvenilir\n2) Cut-Through       : İlk 6 bayt (Hedef MAC)     -> En düşük gecikme\n3) Fragment-Free     : İlk 64 bayt kontrolü       -> Dengeli hız/güvenlik\n4) Adaptive          : Dinamik yöntem seçimi",
+      "textDiagram": "Giriş Portu (Fa0/1) ---> [ Anahtar Tampon Belleği (Buffer) ] ---> Çıkış Portu (Fa0/5)\n                             |\n                             +--> Store-and-Forward: Tüm çerçeveyi bekle + CRC doğrula\n                             +--> Cut-Through      : Hedef MAC'i oku ve anında ilet"
+    },
+    {
+      "heading": "Kablo Bağlantıları ve Ethernet Çerçeve Yapısı",
+      "coreIdea": "Anahtarların diğer cihazlarla fiziksel bağlantısı T568A ve T568B UTP kablo standartlarına göre hazırlanan düz, çapraz veya konsol kablolarıyla kurulur. Kablo üzerinden aktarılan veriler ise Ethernet II çerçeve biçimine göre paketlenir; bu çerçeve 64 ile 1518 bayt (802.1Q etiketi varsa 1522 bayt) arasında değişen bir yapıya sahiptir. Çerçevenin başındaki hedef MAC adresi anahtarın hızlı yönlendirme yapmasını, sonundaki CRC alanı ise veri bütünlüğünü garanti eder.",
+      "bulletPoints": [
+        "Düz Kablo (Straight-Through): Her iki ucu aynı standartta (ör. T568B-T568B) yapılır; anahtar ile bilgisayar veya yönlendirici arasında kullanılır.",
+        "Çapraz Kablo (Crossover): Bir ucu T568A, diğer ucu T568B dizilir; iki anahtarı veya iki aynı tür cihazı doğrudan bağlamak için kullanılır.",
+        "Konsol Kablosu (Rollover): İlk yapılandırma için bilgisayarın seri/USB portunu anahtarın Console (RJ-45) portuna bağlar; bir uç diğerinin tam tersidir.",
+        "Ethernet II çerçevesinde Hedef MAC (6 B), Kaynak MAC (6 B), EtherType (2 B), Veri/Data (46-1500 B) ve hata denetimi için CRC (4 B) alanları bulunur."
+      ],
+      "examTip": "Sınavda Ethernet çerçevesinde neden önce Hedef MAC adresinin yer aldığı ve anahtarın ilk kurulumunda hangi kablonun (Rollover/Konsol) kullanıldığı sıkça sorulur.",
+      "commonMistake": "Ethernet çerçeve yapısının içinde IP adresi veya yönlendirici bilgisinin doğrudan çerçeve başlığı alanında yer aldığını sanmak.",
+      "codeExample": "Ethernet II Çerçeve Boyutları (L2):\n| Preamble(7B) | SOF(1B) | Hedef MAC(6B) | Kaynak MAC(6B) | Tip(2B) | Data(46-1500B) | CRC(4B) |\n\nUTP Kablo Kullanım Özeti:\n- PC <---> Switch      : Düz Kablo (Straight-Through)\n- Switch <---> Switch  : Çapraz Kablo (Crossover)\n- PC (RS232) <-> Console: Konsol Kablosu (Rollover)",
+      "textDiagram": "+-------------+-------------+----------+------------------+-----------+\n| Hedef MAC   | Kaynak MAC  | EtherType|   Veri (Data)    |    CRC    |\n|  (6 Byte)   |  (6 Byte)   | (2 Byte) | (46 - 1500 Byte) |  (4 Byte) |\n+-------------+-------------+----------+------------------+-----------+\n|<----------------------- Toplam: 64 - 1518 Byte -------------------->|"
+    },
+    {
+      "heading": "MAC Adres Tablosu, Collision ve Broadcast Domain",
+      "coreIdea": "Anahtar, kendisine ulaşan her çerçevenin kaynak MAC adresini ve geldiği port numarasını kendi MAC adres tablosuna kaydederek ağı dinamik olarak öğrenir. Hedef MAC adresi tabloda varsa çerçeve yalnızca ilgili porta gönderilir; kayıtlı değilse veya FF:FF:FF:FF:FF:FF yayın adresi ise geldiği port dışındaki tüm portlara iletilir. Bu sayede anahtar her portu ayrı bir çarpışma etki alanı (Collision Domain) hâline getirirken, tüm portları tek bir genel yayın etki alanı (Broadcast Domain) içinde tutar.",
+      "bulletPoints": [
+        "Collision Domain (Çarpışma Etki Alanı): İki cihazın aynı anda veri gönderip sinyallerin çakışabileceği alandır; anahtarın her bir portu ayrı bir çarpışma alanıdır.",
+        "Broadcast Domain (Genel Yayın Etki Alanı): Bir yayın paketinin (MAC: FF:FF:FF:FF:FF:FF, IP: 255.255.255.255) ulaştığı tüm cihazlardır; birbirine bağlı anahtarlar tek yayın alanı oluşturur.",
+        "Genel yayın etki alanını bölen ve sınırlandıran cihaz yönlendiricidir (Router) veya VLAN yapılandırmasıdır.",
+        "Ağ hiyerarşisinde merkez/omurga (Core/Backbone) anahtarlar yüksek kapasite ve büyük MAC tablosuna sahipken, kenar (Edge) anahtarlar uç cihazları toplar."
+      ],
+      "examTip": "Topoloji sorularında 'Kaç tane Collision Domain ve kaç tane Broadcast Domain vardır?' diye sorulur; anahtarın her bağlantısını 1 Collision Domain, yönlendiricinin her bacağını 1 Broadcast Domain olarak say.",
+      "commonMistake": "Anahtarın Broadcast (yayın) paketlerini de engellediğini düşünmek; varsayılan olarak tüm anahtar portları aynı yayın alanındadır.",
+      "codeExample": "Anahtar MAC Tablosu ve Bilgisayar MAC Adresi İnceleme:\nSwitch> enable\nSwitch# show mac-address-table     # Öğrenilen MAC - Port eşleşmeleri\n\nBilgisayar Tarafında:\nC:\\> ipconfig /all                 # Physical Address (MAC) satırını gösterir",
+      "textDiagram": "       [ Yönlendirici (Router) ]  <--- Broadcast Domain Sınırı\n          /                 \\\n  [Anahtar 1]             [Anahtar 2]\n   |   |   |               |   |   |\n  PC1 PC2 PC3             PC4 PC5 PC6\n  \n  * Her kablo ucu (port) = Ayrı Collision Domain\n  * Router'ın solundaki tüm ağ = Broadcast Domain 1\n  * Router'ın sağındaki tüm ağ = Broadcast Domain 2"
+    },
+    {
+      "heading": "CLI Komut Modları ve Temel Anahtar Yapılandırması",
+      "coreIdea": "Yönetilebilir anahtarlar hiyerarşik bir komut satırı arayüzüne (CLI) sahiptir ve her işlem yalnızca yetkili olduğu modda çalıştırılabilir. İlk bağlantıda Kullanıcı Modu (Switch>) açılır; buradan 'enable' ile Ayrıcalıklı Kullanıcı Moduna (Switch#), ardından 'configure terminal' ile Global Konfigürasyon Moduna (Switch(config)#) geçilir. Cihaz adı verme, parola belirleme, karşılama mesajı ekleme ve port ayarlarını açıp kapatma gibi temel işlemler bu modlar üzerinden yürütülür.",
+      "bulletPoints": [
+        "enable komutu Kullanıcı Modundan (>) Ayrıcalıklı Moda (#) geçirir; 'configure terminal' (conf t) Global Konfigürasyon Modunu açar.",
+        "'interface fastethernet 0/1' tek bir porta, 'interface range fa0/1-5' ise birden fazla porta aynı anda geçiş yapar; 'do' öneki ile config modundan show komutları çalıştırılabilir.",
+        "'enable secret <parola>' şifreyi kriptolu sakladığı için düz metin tutan 'enable password' komutuna göre daha güvenlidir; 'service password-encryption' açık parolaları gizler.",
+        "'banner motd xMesajx' giriş uyarısı ekler; 'speed 100' ve 'duplex full' ile port hızı ve eş zamanlı çift yönlü iletişim ayarlanır."
+      ],
+      "examTip": "Yazılılarda komutların hangi modda çalıştırıldığı (ör. 'hostname' komutunun Switch(config)# modunda, 'show running-config' komutunun Switch# modunda yazıldığı) mutlaka sorulur.",
+      "commonMistake": "Global konfigürasyon modundayken doğrudan 'show running-config' yazmaya çalışıp hata almak; başına 'do' eklenmeli veya '#' moduna dönülmelidir.",
+      "codeExample": "Temel Yönetilebilir Anahtar Yapılandırması:\nSwitch> enable\nSwitch# configure terminal\nSwitch(config)# hostname Lab_Anahtar\nLab_Anahtar(config)# enable secret Mtal_2026\nLab_Anahtar(config)# service password-encryption\nLab_Anahtar(config)# banner motd #Yetkisiz Giris Yasaktir#\nLab_Anahtar(config)# interface fastethernet 0/1\nLab_Anahtar(config-if)# description Ogrenci_PC1\nLab_Anahtar(config-if)# speed 100\nLab_Anahtar(config-if)# duplex full\nLab_Anahtar(config-if)# no shutdown\nLab_Anahtar(config-if)# end",
+      "textDiagram": "Switch>  (Kullanıcı Modu: Sınırlı görüntüleme)\n   | enable\n   v\nSwitch#  (Ayrıcalıklı Mod: show, copy, debug)\n   | configure terminal\n   v\nSwitch(config)#  (Global Konfigürasyon: hostname, enable secret)\n   | interface fa0/1\n   v\nSwitch(config-if)#  (Arayüz Modu: speed, duplex, shutdown)"
+    },
+    {
+      "heading": "SVI, Uzaktan Erişim (Telnet/SSH), DHCP ve Yedekleme",
+      "coreIdea": "Yönetilebilir bir anahtara ağ üzerinden uzaktan bağlanabilmek için cihazın sanal arayüzü olan SVI (Switch Virtual Interface, örneğin interface vlan 1) üzerine IP adresi atanmalı ve 'no shutdown' ile aktif edilmelidir. Uzaktan yönetim için verileri şifresiz gönderen Telnet yerine, RSA anahtarlarıyla trafiği şifreleyen SSH protokolü tercih edilmelidir. Ayrıca anahtar kendi üzerinde DHCP havuzu dağıtabildiği gibi yapılan tüm ayarların elektrik kesintisinde silinmemesi için RAM'deki çalışan ayarların (running-config) NVRAM veya Flash belleğe kaydedilmesi gerekir.",
+      "bulletPoints": [
+        "SVI yapılandırmasında 'interface vlan 1' içine IP ve alt ağ maskesi girilir; farklı ağlardan erişim için 'ip default-gateway' tanımlanır.",
+        "Konsol ve VTY (0-15) hatlarına parola konulup 'login' komutu yazılmalıdır; SSH için ek olarak 'ip domain name', 'username ... password ...', 'crypto key generate rsa' ve 'transport input ssh' gerekir.",
+        "Anahtarda DHCP dağıtmak için 'ip dhcp pool <ad>' altında 'network', 'default-router' ve 'dns-server' satırları yapılandırılır.",
+        "'copy running-config startup-config' (veya write) ayarları açılış belleğine kaydeder; 'copy running-config flash:' ve 'copy flash: startup-config' ile dosya yedeği alınıp geri yüklenir."
+      ],
+      "examTip": "Atölye sınavlarında SSH kurulum adımları (domain adı + kullanıcı adı + RSA anahtar üretimi + transport input ssh) ve 'copy running-config startup-config' komutu banko sorudur.",
+      "commonMistake": "Ayarları yaptıktan sonra 'copy running-config startup-config' veya 'do wr' komutunu çalıştırmayı unutup cihaz yeniden başlatıldığında tüm yapılandırmayı kaybetmek.",
+      "codeExample": "SVI, SSH ve Kaydetme Komutları:\nLab(config)# interface vlan 1\nLab(config-if)# ip address 192.168.1.253 255.255.255.0\nLab(config-if)# no shutdown\nLab(config-if)# exit\nLab(config)# ip default-gateway 192.168.1.1\n\nLab(config)# ip domain name mtal.local\nLab(config)# username yonetici password GucluSifre\nLab(config)# crypto key generate rsa   ! Modül boyutu: 1024\nLab(config)# ip ssh version 2\nLab(config)# line vty 0 15\nLab(config-line)# transport input ssh\nLab(config-line)# login local\nLab(config-line)# exit\nLab# copy running-config startup-config",
+      "textDiagram": "Anahtar Bellekleri:\n[ RAM: running-config ] --- copy running-config startup-config ---> [ NVRAM: startup-config ]\n          |                                                                     |\n          +--- copy running-config flash: ---> [ Flash: yedek.cfg ] ------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki anahtarlama iletim yöntemlerinden hangisi gelen çerçevenin tamamını tampon belleğe alıp hata denetimi (CRC) yaptıktan sonra sağlam paketleri çıkış portuna gönderir?",
+      "options": [
+        "Kestirme (Cut-Through)",
+        "Depola ve İlet (Store-and-Forward)",
+        "Serbest Parça (Fragment-Free)",
+        "Half-Duplex İletim"
+      ],
+      "correctIndex": 1,
+      "explanation": "Depola ve İlet (Store-and-Forward) yöntemi, çerçevenin tamamını aldıktan sonra CRC kontrolü yapar; bozuk çerçeveleri ağa iletmeden eler, yalnızca hatasız çerçeveleri hedef porta aktarır."
+    },
+    {
+      "question": "Yönetilebilir bir anahtara bilgisayardan seri/USB dönüştürücü ile ilk fiziksel yapılandırmayı yapmak için aşağıdaki kablo türlerinden hangisi kullanılmalıdır?",
+      "options": [
+        "Düz (Straight-Through) UTP kablo",
+        "Çapraz (Crossover) UTP kablo",
+        "Konsol (Rollover) kablo",
+        "Koaksiyel kablo"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anahtarın Console portuna bağlanıp ilk ayarları terminal üzerinden gerçekleştirmek için pin sıralaması bir uçtan diğerine terslenmiş olan Konsol (Rollover) kablosu kullanılır."
+    },
+    {
+      "question": "Bir anahtara uzaktan bağlantı için Telnet yerine SSH protokolünün tercih edilmesinin temel nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "SSH bağlantısı için IP adresi gerekmemesi",
+        "SSH'nin kullanıcı adı, parola ve tüm oturum verilerini şifreleyerek iletmesi",
+        "Telnet'in yalnızca fiber optik kablolarda çalışması",
+        "SSH'nin anahtarın MAC adres tablosunu otomatik silmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Telnet tüm verileri ve parolaları açık metin (şifresiz) gönderdiği için dinlemeye karşı güvensizdir; SSH ise RSA anahtarlarıyla şifreli ve güvenli bir terminal oturumu sağlar."
+    },
+    {
+      "question": "Anahtarın adını 'Atolye1' olarak değiştirmek isteyen bir öğrenci komut satırında hangi modda ve hangi komutu yazmalıdır?",
+      "options": [
+        "Anahtar> name Atolye1",
+        "Anahtar# hostname Atolye1",
+        "Anahtar(config)# hostname Atolye1",
+        "Anahtar(config-if)# name Atolye1"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cihaz adı değiştirme işlemi Global Konfigürasyon Modunda ('Switch(config)#') 'hostname' komutu kullanılarak gerçekleştirilir."
+    },
+    {
+      "question": "RAM üzerinde çalışan anahtar ayarlarının cihaz yeniden başlatıldığında silinmemesi için başlangıç belleğine kaydedilmesi hangi komutla yapılır?",
+      "options": [
+        "show running-config",
+        "copy running-config startup-config",
+        "copy startup-config running-config",
+        "show mac-address-table"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yapılan ayarlar geçici olarak RAM'deki running-config içinde tutulur; kalıcı olması için 'copy running-config startup-config' komutuyla NVRAM'deki başlangıç dosyasına kaydedilmelidir."
+    }
+  ]
+}

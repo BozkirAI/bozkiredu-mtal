@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-mu-u8",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mobil Uygulamalar",
+  "unitNumber": 8,
+  "title": "Gelişmiş Uygulama Tasarlama",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Yayın Alıcılar (BroadcastReceiver) ile Sistem Olaylarını Dinleme",
+      "coreIdea": "Android işletim sistemi cihaz şarj olmaya başladığında, uçak modu açıldığında, pil kritik seviyeye indiğinde veya ağ bağlantısı değiştiğinde sistem geneline yayın (broadcast) mesajları gönderir. Uygulamalar bu olaylara tepki verebilmek için `BroadcastReceiver` sınıfından türeyen bir yayın alıcı oluşturur ve `onReceive(Context, Intent)` metodunu yazar. Alıcılar ya `AndroidManifest.xml` içine statik olarak ya da uygulama açıkken `registerReceiver()` ve `IntentFilter` ile dinamik olarak kaydedilir; geliştirici isterse `sendBroadcast()` ile kendi özel yayınlarını da tetikleyebilir.",
+      "bulletPoints": [
+        "`BroadcastReceiver` sınıfının temel geri çağrı metodu `onReceive()` olup mesaj geldiği anda hızlıca çalışıp sonlanmalıdır.",
+        "Dinamik olarak `onResume()` içinde kaydedilen alıcıların pil ve bellek sızıntısını önlemek için `onPause()` içinde `unregisterReceiver()` ile kapatılması gerekir.",
+        "Modern Android sürümlerinde çoğu sistem yayını yalnızca uygulama açıkken dinamik alıcılarla dinlenebilir.",
+        "SMS okuma gibi hassas yayınlar için hem manifest beyanı hem de çalışma zamanı tehlikeli izni şarttır."
+      ],
+      "examTip": "Yazılılarda 'BroadcastReceiver içindeki tek zorunlu metot hangisidir?' ve 'Dinamik alıcı ne zaman kayıttan düşürülür?' soruları sık çıkar; `onReceive` ve `unregisterReceiver` ifadelerini net yaz.",
+      "commonMistake": "`onReceive()` içine uzun süren ağ indirme veya döngü koymak; alıcı kısa sürede bitmezse sistem ANR (Application Not Responding) hatası verir.",
+      "codeExample": "public class PilAlgilayici extends BroadcastReceiver {\n    @Override\n    public void onReceive(Context context, Intent intent) {\n        if (Intent.ACTION_BATTERY_LOW.equals(intent.getAction())) {\n            Toast.makeText(context, \"Pil kritik seviyede!\", Toast.LENGTH_LONG).show();\n        }\n    }\n}\n\n// Activity içinde dinamik kayıt\nIntentFilter filtre = new IntentFilter(Intent.ACTION_BATTERY_LOW);\nregisterReceiver(pilAlgilayici, filtre);"
+    },
+    {
+      "heading": "Bildirimler (Notification), Bildirim Kanalları ve PendingIntent",
+      "coreIdea": "Kullanıcı uygulama ekranında değilken önemli bir hatırlatma veya indirmenin tamamlandığını göstermek için durum çubuğu bildirimleri (`Notification`) kullanılır. Android 8.0 (API 26) ve sonrasında her bildirim mutlaka bir `NotificationChannel` (bildirim kanalı) ile ilişkilendirilmelidir; aksi halde bildirim ekranda hiç görünmez. Kullanıcı bildirime dokunduğunda uygulamanın ilgili ekranının açılması için doğrudan `Intent` değil, sisteme gelecekte çalıştırılmak üzere verilen bir yetki bileti olan `PendingIntent` kullanılır.",
+      "bulletPoints": [
+        "Bildirim kanalında kanal ID'si, kullanıcıya görünen adı ve önem derecesi (`IMPORTANCE_HIGH`, `IMPORTANCE_DEFAULT`) belirlenir.",
+        "`NotificationCompat.Builder` ile küçük simge (`setSmallIcon`), başlık (`setContentTitle`) ve içerik (`setContentText`) ayarlanır.",
+        "Bildirim üzerinden başka uygulamaya veya kendi Activity'mize veri taşımak için `PendingIntent.getActivity(...)` bağlanır.",
+        "Android 13 (API 33) ve üzerinde bildirim gösterebilmek için `POST_NOTIFICATIONS` izni de kullanıcıdan istenmelidir."
+      ],
+      "examTip": "Sınavda 'Bildirimlerde neden doğrudan `Intent` yerine `PendingIntent` kullanılır?' sorulursa, bildirime tıklama işleminin ileride sistem (NotificationManager) tarafından uygulamanın yetkisiyle tetikleneceğini açıkla.",
+      "commonMistake": "Bildirim oluştururken `setSmallIcon()` özelliğini eklemeyi unutmak veya Android 8+ cihazlarda `NotificationChannel` oluşturmadan bildirim göndermeye çalışmak.",
+      "codeExample": "NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);\nif (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {\n    NotificationChannel kanal = new NotificationChannel(\n        \"duyuru_kanali\", \"Duyurular\", NotificationManager.IMPORTANCE_HIGH);\n    nm.createNotificationChannel(kanal);\n}\n\nPendingIntent pi = PendingIntent.getActivity(\n    this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);\n\nNotification bildirim = new NotificationCompat.Builder(this, \"duyuru_kanali\")\n    .setSmallIcon(R.drawable.ic_bildirim)\n    .setContentTitle(\"Ödev Hatırlatıcı\")\n    .setContentText(\"Proje teslimine 1 saat kaldı.\")\n    .setContentIntent(pi)\n    .setAutoCancel(true)\n    .build();\nnm.notify(1, bildirim);"
+    },
+    {
+      "heading": "Servis Türleri: Arka Plan, Ön Plan (Foreground) ve Bound Service",
+      "coreIdea": "Kullanıcı arayüzü olmadan uzun süren işlemler (müzik çalma, dosya senkronizasyonu veya konum takibi) yürütmek için `Service` bileşeni kullanılır. Servisler çalışma biçimlerine göre üçe ayrılır: Arka plan (Background) servisleri görünmeden çalışır ancak güncel Android sürümlerinde pil tasarrufu için kısıtlanır. Ön plan (Foreground) servisleri kullanıcıya sürekli bir bildirim göstererek (`startForeground`) sistem tarafından kapatılmadan kesintisiz çalışır. Bağlı (Bound) servisler ise `bindService` ile bir Activity'ye bağlanarak çift yönlü veri alışverişi sağlar ve bağlı bileşenler ayrıldığında kendiliğinden kapanır.",
+      "bulletPoints": [
+        "Her `Service` sınıfı mutlaka `AndroidManifest.xml` içinde `<service android:name=\"...\" />` etiketiyle bildirilmelidir.",
+        "`startService()` ile başlatılan servis `stopSelf()` veya `stopService()` çağrılana kadar çalışmayı sürdürür.",
+        "`onStartCommand()` içinde dönen `START_STICKY` değeri, sistem servisi bellek yüzünden öldürürse kaynak müsait olunca yeniden başlatılmasını sağlar.",
+        "`BoundService` kullanan bir Activity yok edilirken (`onDestroy`) mutlaka `unbindService(serviceConnection)` çağrılmalıdır."
+      ],
+      "examTip": "Yazılılarda `Service` bileşeninin ayrı bir thread olmadığını bilmek çok değerlidir! Servis varsayılan olarak ana arayüz iş parçacığında (Main Thread) çalışır; ağır işler içinde ayrı thread başlatılmalıdır.",
+      "commonMistake": "Müzik çalar gibi uzun süreli bir işlemi `Foreground Service` ve bildirim olmadan arka planda çalıştırmaya çalışıp birkaç dakika içinde sistem tarafından durdurulmasına yol açmak.",
+      "textDiagram": "ANDROID SERVİS TÜRLERİ KARŞILAŞTIRMASI\n+------------------+----------------------+----------------------------+\n| Servis Türü      | Başlatma / Yönetim   | Tipik Kullanım Senaryosu   |\n+------------------+----------------------+----------------------------+\n| Foreground       | startForeground()    | Müzik çalar, navigasyon    |\n| Background       | startService()       | Kısa süreli arka plan işi  |\n| Bound Service    | bindService()        | Activity'ye anlık veri akışı|\n+------------------+----------------------+----------------------------+"
+    },
+    {
+      "heading": "WorkManager ile Güvenilir ve Kısıtlamalı Görev Planlama",
+      "coreIdea": "Cihaz yeniden başlasa veya uygulama tamamen kapansa bile mutlaka tamamlanması gereken ertelenebilir görevler (örneğin yalnızca Wi-Fi bağlıyken ve şarjdayken bulut yedeği alma) için `WorkManager` kütüphanesi kullanılır. Geliştirici `Worker` sınıfından türettiği kendi iş sınıfında `doWork()` metodunu yazar ve sonucunu `Result.success()`, `Result.failure()` veya `Result.retry()` olarak döner. Görevler tek seferlik (`OneTimeWorkRequest`) ya da en az 15 dakika aralıklı periyodik (`PeriodicWorkRequest`) olarak planlanabilir; `Constraints` ile ağ/pil kısıtlamaları, `Data` ile girdi verisi ve `beginWith(...).then(...)` ile görev zincirleri kurulabilir.",
+      "bulletPoints": [
+        "`Constraints.Builder()` ile `NetworkType.CONNECTED` veya `setRequiresCharging(true)` gibi ön koşullar eklenir.",
+        "`setInitialDelay(10, TimeUnit.MINUTES)` görevin belirlenen süre geçtikten sonra başlamasını sağlar.",
+        "Görevlere dışarıdan parametre geçmek için `Data.Builder()` kullanılır; sonuçlar `WorkInfo` ile `LiveData` üzerinden izlenebilir.",
+        "Periyodik görevlerde Android sistemi pil koruması için minimum tekrar aralığını 15 dakika ile sınırlar."
+      ],
+      "examTip": "Sınavda 'Wi-Fi varken veri yedeklemek için neden eski Service yerine WorkManager tercih edilir?' sorusuna cihaz kapanıp açılsa bile görevin garantili ve pil dostu çalıştığını yaz.",
+      "commonMistake": "`PeriodicWorkRequest` oluştururken tekrar süresini 1 dakika verip her dakika çalışmasını beklemek (sistem alt sınırı 15 dakikadır).",
+      "codeExample": "Constraints kisitlar = new Constraints.Builder()\n    .setRequiredNetworkType(NetworkType.UNMETERED)\n    .setRequiresCharging(true)\n    .build();\n\nData veri = new Data.Builder().putString(\"dosya\", \"yedek.db\").build();\n\nOneTimeWorkRequest istek = new OneTimeWorkRequest.Builder(YedekWorker.class)\n    .setConstraints(kisitlar)\n    .setInputData(veri)\n    .addTag(\"yedekleme\")\n    .build();\n\nWorkManager.getInstance(this).enqueue(istek);"
+    },
+    {
+      "heading": "Cihaz Sensörleri, SensorManager ve Uygulamalar Arası Paylaşım",
+      "coreIdea": "Akıllı telefonlardaki ivmeölçer (`TYPE_ACCELEROMETER`), ışık (`TYPE_LIGHT`), yakınlık (`TYPE_PROXIMITY`), basınç ve manyetik alan (`TYPE_MAGNETIC_FIELD`) sensörlerine `SensorManager` servisi üzerinden erişilir. Bir sensörün cihazda bulunup bulunmadığı `getDefaultSensor()` sonucu `null` kontrolüyle doğrulanmalıdır; aksi halde uygulama desteklemeyen cihazlarda çöker. `SensorEventListener` arayüzü uygulandığında `onSensorChanged` ölçüm değerlerini (`event.values[]`), `onAccuracyChanged` ise hassasiyet değişimlerini yakalar. Ayrıca uygulamalar `Intent.ACTION_SEND` ile başka uygulamalara metin/dosya paylaşabilir ya da `IntentFilter` tanımlayarak paylaşılan verileri alabilir.",
+      "bulletPoints": [
+        "Sensör dinleyicisi `onResume()` içinde `registerListener()` ile başlatılıp `onPause()` içinde `unregisterListener()` ile durdurulmalıdır.",
+        "İvmeölçer gibi üç eksenli sensörlerde `values[0]` X, `values[1]` Y, `values[2]` Z ekseni değerini taşır; ışık sensöründe tek değer (`values[0]` lux) okunur.",
+        "`SmsManager` ile SMS gönderimi veya `ACTION_SENDTO` (`mailto:`) ile e-posta uygulaması açma yine Intent ve izin kurallarına tabidir.",
+        "Emülatörde sensör değerleri Gelişmiş Kontroller -> Virtual Sensors sekmesinden test edilebilir."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda `SensorManager` dinleyicisinin neden `onPause()` metodunda `unregisterListener` ile kapatılması gerektiği sorulur: ekran kapalıyken gereksiz pil tüketimini önlemek için.",
+      "commonMistake": "`getDefaultSensor()` metodunun `null` dönme ihtimalini kontrol etmeden doğrudan `registerListener` çağırıp sensörsüz cihazda uygulamayı çökertmek.",
+      "codeExample": "// Işık sensörü dinleme (MainActivity implements SensorEventListener)\nsensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);\nisikSensoru = sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT);\n\n@Override\nprotected void onResume() {\n    super.onResume();\n    if (isikSensoru != null) {\n        sensorManager.registerListener(this, isikSensoru, SensorManager.SENSOR_DELAY_NORMAL);\n    }\n}\n\n@Override\nprotected void onPause() {\n    super.onPause();\n    sensorManager.unregisterListener(this);\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Cihaz uçak moduna geçtiğinde veya pil seviyesi düştüğünde Android işletim sisteminin yayımladığı mesajları dinlemek için hangi bileşen kullanılır?",
+      "options": [
+        "`BroadcastReceiver`",
+        "`RecyclerView.Adapter`",
+        "`SQLiteOpenHelper`",
+        "`ViewModel`"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sistem ve uygulamalar arası yayınlanan olay mesajlarını dinlemek ve `onReceive()` içinde tepki vermek için `BroadcastReceiver` kullanılır."
+    },
+    {
+      "question": "Android 8.0 ve üzeri cihazlarda durum çubuğunda bir bildirim (Notification) gösterebilmek için aşağıdakilerden hangisinin oluşturulması zorunludur?",
+      "options": [
+        "`NotificationChannel`",
+        "`SensorManager`",
+        "`BoundService`",
+        "`KeyStore`"
+      ],
+      "correctIndex": 0,
+      "explanation": "Android 8.0 (API 26) itibarıyla her bildirim bir `NotificationChannel` kanalına bağlanmak zorundadır; aksi halde bildirim kullanıcıya gösterilmez."
+    },
+    {
+      "question": "Yalnızca cihaz Wi-Fi ağına bağlıyken ve şarja takılıyken çalışması istenen, telefon yeniden başlatılsa bile ertelenip tamamlanacak görevler için en uygun yapı hangisidir?",
+      "options": [
+        "`WorkManager`",
+        "`SharedPreferences`",
+        "`Toast`",
+        "`LayoutInflater`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`WorkManager`, ağ ve şarj gibi `Constraints` kısıtlamaları tanımlamaya izin verir ve cihaz yeniden başlatılsa bile görevin garantili çalışmasını sağlar."
+    },
+    {
+      "question": "Kullanıcı ekranı kapattığında veya başka uygulamaya geçtiğinde ışık sensörünün boşuna pil harcamasını önlemek için `unregisterListener(this)` çağrısı hangi yaşam döngüsü metodunda yapılmalıdır?",
+      "options": [
+        "`onCreate()`",
+        "`onPause()`",
+        "`onReceive()`",
+        "`onAccuracyChanged()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sensör dinleyicileri ekran aktifken `onResume()` içinde kaydedilir, ekran arka plana giderken `onPause()` içinde kayıttan düşürülerek pil korunur."
+    },
+    {
+      "question": "Android uygulamasında başka bir uygulamaya metin paylaşmak için kullanılan `Intent` eylemi aşağıdakilerden hangisidir?",
+      "options": [
+        "`Intent.ACTION_SEND`",
+        "`Intent.ACTION_BATTERY_LOW`",
+        "`Intent.ACTION_BOOT_COMPLETED`",
+        "`Intent.ACTION_DELETE_ALL`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`Intent.ACTION_SEND` eylemi ve `Intent.createChooser()` yardımıyla metin, görsel veya dosya diğer uygulamalara paylaşılabilir."
+    }
+  ]
+}

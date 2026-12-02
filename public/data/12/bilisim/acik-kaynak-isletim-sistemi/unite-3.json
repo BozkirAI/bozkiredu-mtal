@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-akis-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Açık Kaynak İşletim Sistemi",
+  "unitNumber": 3,
+  "title": "Açık Kaynak Kodlu İşletim Sistemi Temel Araçları ve Uygulamaları",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "LibreOffice Özgür Ofis Paketi ve Kurulum Yöntemleri",
+      "coreIdea": "LibreOffice, OASIS tarafından geliştirilen açık OpenDocument standardını destekleyen, lisans ücreti gerektirmeyen ve Windows, macOS ile Linux dahil tüm platformlarda çalışabilen özgür bir ofis yazılımları paketidir. Pardus kurulumuyla genellikle hazır gelir; sistemde yoksa ya da kaldırılmışsa üç farklı yöntemle yüklenebilir: Pardus Mağaza üzerinden tek tıkla kurulum, Synaptic Paket Yöneticisinde arama yapıp seçerek kurulum ya da resmi sitesinden sıkıştırılmış paket indirilip uçbirim komutlarıyla kurulum. Paket içinde metin belgeleri için Writer, tablolar için Calc ve sunumlar için Impress öne çıkar.",
+      "bulletPoints": [
+        "OpenDocument standardı belgelerin tek bir ticari yazılıma bağımlı olmadan uzun yıllar açılabilmesini güvence altına alır.",
+        "Temel dosya uzantıları: Writer için .odt (OpenDocument Metin), Calc için .ods, Impress için .odp şeklindedir.",
+        "İnternetten indirilen kurulum arşivleri boyut nedeniyle sıkıştırılmış gelir; uçbirimde açılarak paket kurma komutuyla yüklenir.",
+        "Tüm LibreOffice uygulamaları belgeleri ek bir dönüştürücüye ihtiyaç duymadan doğrudan PDF veya HTML biçiminde dışa aktarabilir."
+      ],
+      "examTip": "Yazılılarda OpenDocument uzantılarını (.odt, .ods, .odp) ve LibreOffice kurulumunun sadece web sitesinden değil Pardus Mağaza ve Synaptic ile de yapıldığını bilmelisin.",
+      "commonMistake": "LibreOffice'in yalnızca Linux/Pardus'ta çalıştığını veya dosyalarını PDF olarak dışa aktaramadığını düşünmek.",
+      "textDiagram": "LIBREOFFICE BİLEŞENLERİ VE DOSYA UZANTILARI\n+------------------------+----------------------+--------------------------+\n| Uygulama               | Görev Alanı          | Varsayılan Uzantı        |\n+------------------------+----------------------+--------------------------+\n| LibreOffice Writer     | Kelime işlemci/Belge | .odt (OpenDocument Text) |\n| LibreOffice Calc       | Hesap tablosu/Analiz | .ods (OpenDocument Sheet)|\n| LibreOffice Impress    | Sunum / Slayt        | .odp (OpenDocument Pres.)|\n+------------------------+----------------------+--------------------------+"
+    },
+    {
+      "heading": "LibreOffice Writer: Arayüz, Biçemler ve Belge Hazırlama",
+      "coreIdea": "LibreOffice Writer, dilekçe ve CV'den kitap veya resmi raporlara kadar her tür metin belgesini üretmeye yarayan kelime işlemcidir. Pencere üstten alta doğru belge adı, menü çubuğu, standart araç çubuğu, biçimlendirme çubuğu, çalışma sayfası ve en altta sayfa/karakter sayısını gösteren durum çubuğundan oluşur. Biçemler (Styles) özelliği sayesinde başlıklara ve paragraflara tek seferde tutarlı stiller atanır; bu sayede otomatik içindekiler sayfası, alfabetik dizin ve kaynakça kolayca oluşturulur. Ayrıca Posta Birleştirme sihirbazı ile şablondan birden çok kişiye özel mektup hazırlanabilir, sayfa arka planına filigran veya paragraf başına gömme harf uygulanabilir.",
+      "bulletPoints": [
+        "Ctrl+N kısayolu veya Dosya > Yeni menüsüyle CV, kartvizit ve mektup gibi hazır şablonlara hızlıca ulaşılır.",
+        "Araç çubuğundaki 'Doğrudan PDF Olarak Dışa Aktar' simgesi belgeyi tek tıklamayla PDF formatında kaydeder.",
+        "Belgeye eklenen birden fazla şekil veya nesneyi aynı anda seçmek için Shift tuşu basılı tutulur.",
+        "Görünüm menüsünden yatay/dikey cetveller ve ek araç çubukları açılıp yakınlaştırma düzeyi ayarlanabilir."
+      ],
+      "examTip": "Uygulama ve yazılılarda Writer'ın dosya uzantısı (.odt), PDF dışa aktarma özelliği, Posta Birleştirme sihirbazı ve Biçemler (Styles) menüsünün görevi sıkça sorulur.",
+      "commonMistake": "Başlıkları biçem (style) kullanmadan yalnızca elle kalın ve büyük yapıp ardından otomatik içindekiler tablosunun neden oluşmadığına şaşırmak.",
+      "textDiagram": "WRITER PENCERE DÜZENİ VE TEMEL ÖZELLİKLER\n+-------------------------------------------------------+\n| Belge Adı  |  Menü Çubuğu (Dosya, Ekle, Biçim, Araçlar)|\n+-------------------------------------------------------+\n| Standart Araç Çubuğu (Kaydet, PDF Aktar, Yazdır)      |\n| Biçimlendirme Çubuğu (Yazı Tipi, Boyut, Hizalama)     |\n+-------------------------------------------------------+\n|               Çalışma Sayfası (.odt)                  |\n|  - Hazır şablonlar, Filigran, Gömme Harf, Şekiller    |\n+-------------------------------------------------------+\n| Durum Çubuğu (Sayfa/Kelime Sayısı, Dil, Yakınlaştırma)|\n+-------------------------------------------------------+"
+    },
+    {
+      "heading": "LibreOffice Calc: Hücre Yapısı, Referanslar ve Operatörler",
+      "coreIdea": "LibreOffice Calc, verileri tablo halinde düzenlemek, sıralamak, grafikleştirmek ve hesaplamak için kullanılan hesap tablosu editörüdür. Writer arayüzünden farklı olarak üst bölümde aktif hücreye formül yazılan 'Formül Çubuğu', alt bölümde ise çalışma sayfaları arasında geçiş sağlayan 'Sayfa Sekmeleri' yer alır. Çalışma alanı harflerle adlandırılan sütunlar ile sayılarla adlandırılan satırların kesiştiği hücrelerden (örneğin C5, A12) oluşur. Hesaplamalar hücreye '=' işaretiyle (veya otomatik tamamlanan '+' / '-' ile) başlatılır; hücrede işlemin sonucu görünürken formül çubuğunda formülün kendisi görünür.",
+      "bulletPoints": [
+        "Hücre referanslarında ';' yalnızca belirtilen hücreleri seçer (A1;C4 -> A1 ve C4), ':' ise dikdörtgen aralığı kapsar (A1:C3).",
+        "Matematiksel hesaplamalarda işlem önceliği geçerlidir ve operatörler (+, -, *, /, %) doğrudan hücre isimleriyle kullanılabilir.",
+        "Birden fazla hücre 'Hücreleri Birleştir' ile tek hücre yapılabilir; hücrelere sayı, para birimi, yüzde veya tarih türü atanabilir.",
+        "Tablodaki veriler artan/azalan düzende sıralanabilir ve seçili veri alanından Ekle > Grafik yoluyla görsel grafikler üretilebilir."
+      ],
+      "examTip": "Yazılıların değişmez sorusu hücre aralığı okumadır: 'A1;C3' yalnızca 2 hücreyi, 'A1:C3' ise A1'den C3'e kadar 9 hücreyi ifade eder; formüllerin başına '=' konur ($ değil!).",
+      "commonMistake": "Formül yazarken noktalı virgül (;) ile iki nokta üst üste (:) işaretini karıştırıp aralığın tamamını yerine yalnızca iki uç hücreyi toplamak.",
+      "codeExample": "// Calc hücre referansı ve temel operatör örnekleri\n=A1+B1              // A1 ve B1 hücrelerini toplar\n=TOPLA(B3:C4)       // B3, B4, C3 ve C4 hücrelerinin toplamını alır\n=TOPLA(A1;C4)       // Yalnızca A1 ve C4 hücrelerini toplar\n=(5+3)/2            // İşlem önceliği ile sonuç: 4\n=B2*0,4 + C2*0,6    // Vize (%40) + Final (%60) dönem notu hesabı"
+    },
+    {
+      "heading": "LibreOffice Calc İşlevleri ve Koşullu Biçimlendirme",
+      "coreIdea": "Büyük veri tablolarında tek tek operatör yazmak yerine Calc'ın hazır matematiksel, istatistiksel, mantıksal ve metin işlevleri kullanılır. En temel işlevler toplam için TOPLA(), aritmetik ortalama için ORTALAMA(), en büyük değer için MAK(), en küçük değer için MİN(), sayısal veri adedini bulmak için BAĞ_DEĞ_SAY() ve şarta göre farklı sonuç üretmek için EĞER() fonksiyonudur. EĞER(koşul; doğruysa; yanlışsa) işleviyle öğrenci başarı durumu otomatik belirlenebilir ve Biçim > Koşullu menüsü kullanılarak 'Geçti' yazan hücreler yeşil, 'Kaldı' yazan hücreler kırmızı dolgulu hale getirilebilir.",
+      "bulletPoints": [
+        "Formül yazarken vazgeçmek için ESC (iptal), sonucu onaylamak için Enter tuşuna basılır.",
+        "EĞER(D2>=60; \"Geçti\"; \"Kaldı\") formülü D2 hücresi 60 ve üzeriyse Geçti, altındaysa Kaldı sonucunu üretir.",
+        "Koşullu biçimlendirme, hücre içeriğine göre renk veya yazı biçimini otomatik değiştirerek tablonun okunmasını hızlandırır.",
+        "Çoklu hücre toplamlarında (örneğin aylık gider tablosunda) hem satır hem sütun toplamları TOPLA() ile kolayca çıkarılır."
+      ],
+      "examTip": "Sınavlarda 'EĞER' fonksiyonunun 3 parametresini (koşul; doğru değer; yanlış değer) ve TOPLA, ORTALAMA, MAK, MİN yazımlarını mutlaka doğru ayraçla (;) yaz.",
+      "commonMistake": "Calc formülünün içine metin yazarken çift tırnak kullanmamak veya formülün başına '=' yerine '$' işareti koymak.",
+      "codeExample": "// Calc hazır işlev örnekleri (Türkçe arayüz sözdizimi)\n=TOPLA(A1:A10)                   // A1-A10 aralığını toplar\n=ORTALAMA(A1:A5)                 // A1-A5 aralığının ortalamasını alır\n=MAK(B2:B20)                     // Aralıktaki en büyük sayıyı bulur\n=MİN(B2:B20)                     // Aralıktaki en küçük sayıyı bulur\n=EĞER(D2>=60; \"Geçti\"; \"Kaldı\")  // Koşula göre metin döndürür"
+    },
+    {
+      "heading": "LibreOffice Impress: Sunu Tasarımı, Slayt Yönetimi ve Canlandırma",
+      "coreIdea": "LibreOffice Impress, metin efektleri, görseller, grafikler ve ses/video nesneleriyle sunum slaytları hazırlamaya yarayan sunum editörüdür; dosyaları .odp uzantısıyla kaydeder. Arayüzde sol tarafta tüm slaytların küçük önizlemesini gösteren 'Slayt Panosu', ortada çalışma alanı, üstte araç çubukları bulunur. Sunuya yeni slayt eklemek için Slayt menüsü, Slayt Panosunda Enter tuşu veya Ctrl+M kısayolu kullanılır; mevcut bir slaytın kopyasını oluşturmak için 'Slaytı Çoğalt' seçilir. Ayrıca Düzen/Kenar Çubuğundan metin ve nesnelere canlandırma efekti, slaytlara ses/görsel ve slayt geçişi eklenebilir; sunum sırasında fare imleci kalem gibi kullanılarak önemli yerler işaretlenebilir.",
+      "bulletPoints": [
+        "Impress sunumları HTML, PDF, SVG/vektör grafik ve PNG, JPEG, GIF, TIFF gibi pek çok görsel formatta dışa aktarılabilir.",
+        "Calc'ta hazırlanan tablolar ve grafikler doğrudan Impress slaytlarına yapıştırılarak veri sunumlarında kullanılabilir.",
+        "Açılışta Şablon Seç penceresinden hazır tasarım seçilip farklı slayt düzenleriyle tutarlı sunumlar üretilebilir.",
+        "Canlandırma (animasyon) efektleri maddelerin tek tek ekrana gelmesini sağlayarak dinleyicinin dikkatini canlı tutar."
+      ],
+      "examTip": "Yazılılarda Impress uzantısının (.odp), yeni slayt kısayolunun (Ctrl+M), yeni slayt ile 'slaytı çoğalt' farkının ve PDF/görsel dışa aktarma yeteneğinin sorulma ihtimali yüksektir.",
+      "commonMistake": "Yeni boş slayt eklemek yerine var olan slaytın tasarımını ve içeriğini korumak istediğinde 'Slaytı Çoğalt' yerine sıfırdan slayt açıp tüm biçimleri yeniden yapmak.",
+      "textDiagram": "IMPRESS SUNU YÖNETİMİ VE KISA YOLLAR\n  +---------------------------------------------------------+\n  | Yeni Slayt Ekleme Yolları:                              |\n  |  1) Slayt Menüsü -> Yeni Slayt                          |\n  |  2) Klavye Kısayolu -> Ctrl + M                         |\n  |  3) Slayt Panosunda -> Enter Tuşu                       |\n  +---------------------------------------------------------+\n  | Mevcut Slaytı Kopyalama: Slayt -> Slaytı Çoğalt         |\n  | Etkileşim & Çıktı: Canlandırma, Slayt Geçişi, Kalem, PDF|\n  +---------------------------------------------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "LibreOffice paketinde yer alan Kelime İşlemci (Writer), Hesap Tablosu (Calc) ve Sunu (Impress) yazılımlarının varsayılan OpenDocument dosya uzantıları sırasıyla hangileridir?",
+      "options": [
+        ".docx, .xlsx, .pptx",
+        ".odt, .ods, .odp",
+        ".txt, .csv, .pdf",
+        ".rtf, .ods, .svg"
+      ],
+      "correctIndex": 1,
+      "explanation": "OpenDocument standardında kelime işlemci belgeleri .odt, hesap tabloları .ods, sunum dosyaları ise .odp uzantısıyla kaydedilir."
+    },
+    {
+      "question": "LibreOffice Calc'ta B3 hücresinden C4 hücresine kadar olan dikdörtgen alandaki tüm sayıları (B3, B4, C3, C4) toplayan doğru formül yazımı aşağıdakilerden hangisidir?",
+      "options": [
+        "$TOPLA(B3;C4)",
+        "=TOPLA(B3:C4)",
+        "=TOPLA(B3;C4)",
+        "@TOPLA(B3-C4)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Calc'ta tüm formüller '=' ile başlar ve iki nokta üst üste (:) işareti başlangıç ile bitiş arasındaki tüm dikdörtgen hücre aralığını (B3, B4, C3, C4) kapsar."
+    },
+    {
+      "question": "Bir öğrenci not tablosunda D2 hücresindeki dönem notu 60 ve üzerindeyse ekrana 'Geçti', 60'tan küçükse 'Kaldı' yazdıracak Calc işlevi hangisidir?",
+      "options": [
+        "=ORTALAMA(D2>=60; \"Geçti\"; \"Kaldı\")",
+        "=EĞER(D2>=60; \"Geçti\"; \"Kaldı\")",
+        "=MAK(D2>=60; \"Geçti\"; \"Kaldı\")",
+        "=TOPLA(D2; 60; \"Geçti\")"
+      ],
+      "correctIndex": 1,
+      "explanation": "Koşula bağlı iki farklı sonuç üretmek için EĞER(koşul; doğruysa; yanlışsa) mantıksal işlevi kullanılır."
+    },
+    {
+      "question": "LibreOffice Impress ile sunu hazırlarken sunuma yeni bir slayt eklemek için kullanılan klavye kısayolu aşağıdakilerden hangisidir?",
+      "options": [
+        "Ctrl + N",
+        "Ctrl + M",
+        "Ctrl + O",
+        "Shift + F1"
+      ],
+      "correctIndex": 1,
+      "explanation": "LibreOffice Impress'te sunuya yeni slayt eklemek için Ctrl + M kısayolu, Slayt > Yeni Slayt menüsü veya Slayt Panosunda Enter tuşu kullanılır."
+    },
+    {
+      "question": "LibreOffice yazılımları ve özellikleri hakkında aşağıdaki ifadelerden hangisi yanlıştır?",
+      "options": [
+        "Writer ile hazırlanan belgeler doğrudan PDF formatında dışa aktarılabilir.",
+        "Calc çalışma sayfalarında yalnızca matematiksel toplama-çıkarma yapılır, grafik oluşturulamaz.",
+        "Pardus'ta LibreOffice kurulumu Pardus Mağaza veya Synaptic Paket Yöneticisi üzerinden yapılabilir.",
+        "Writer'da birden fazla nesne veya şekli aynı anda seçmek için Shift tuşundan yararlanılır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Calc yalnızca temel aritmetik işlemlerle sınırlı değildir; mantıksal, istatistiksel, finansal ve metin işlevlerinin yanı sıra tablo verilerinden çeşitli grafikler de oluşturabilir."
+    }
+  ]
+}

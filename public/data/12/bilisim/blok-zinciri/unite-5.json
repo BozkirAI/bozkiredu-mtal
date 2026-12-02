@@ -1,0 +1,185 @@
+{
+  "id": "12-bilisim-bz-u5",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 5,
+  "title": "Blok Zincir 2.0 Mimarisi",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Blok Zincir 2.0 Protokolü ve Programlanabilir Yapı",
+      "coreIdea": "Birinci nesil blok zincir sisteminin yalnızca eşler arası para transferine odaklanması ve sınırlı programlanabilirlik sunması, merkeziyetsiz uygulamaların geliştirilmesini kısıtlıyordu. Bu eksikliği gören Vitalik Buterin, 2013 yılı sonlarında Turing-complete (Turing tam) betik dili desteğine sahip genel amaçlı ilk programlanabilir blok zinciri oluşturarak Blok Zincir 2.0 dönemini başlattı. Bu platformda uygulamalar tek bir şirketin sunucusu yerine ağdaki binlerce bilgisayarda dağıtık olarak çalışır ve Solidity, Viper ya da Serpent gibi yüksek seviyeli dillerle kodlanan akıllı sözleşmeler sayesinde yürütülür. Akıllı sözleşmeler koşullu mantık (if-else) ile tetiklendiğinde otomatik olarak işler ve gerçekleşen işlem sonradan geri alınamaz.",
+      "bulletPoints": [
+        "Blok Zincir 1.0 finansal aktarıma odaklanırken Blok Zincir 2.0 genel amaçlı uygulama ve akıllı sözleşme platformudur.",
+        "Turing-complete dil desteği sayesinde blok zincir üzerinde her türlü programlanabilir mantık kodlanabilir.",
+        "Merkezî bir sunucu olmadığından dağıtık olarak çalışan bir uygulamayı tek taraflı yayından kaldırmak mümkün değildir.",
+        "Akıllı sözleşmeler çoğunlukla Solidity ile yazılır, koşul gerçekleşince otomatik çalışır ve geri döndürülemez."
+      ],
+      "examTip": "Yazılı sınavda genel amaçlı ilk programlanabilir blok zinciri kuran kişinin 'Vitalik Buterin' olduğunu ve dil yapısının 'Turing-complete' özellik taşıdığını mutlaka belirt.",
+      "commonMistake": "Akıllı sözleşme bir kez tetiklenip çalıştırıldıktan sonra yöneticinin işlemi iptal edip geri alabileceğini sanmak.",
+      "textDiagram": "BLOK ZİNCİR EVRİMİ:\n[Blok Zincir 1.0] ---> Sınırlı Programlanabilirlik (Sadece P2P Para Transferi)\n[Blok Zincir 2.0] ---> Turing-Complete + Akıllı Sözleşmeler (Solidity, EVM, DApp)"
+    },
+    {
+      "heading": "Dünya Bilgisayarı Özellikleri ve Platformun Temel İlkeleri",
+      "coreIdea": "Genel amaçlı ilk programlanabilir blok zincirin ana vizyonu, ağa bağlı bireysel bilgisayarların bir istemci yazılımı üzerinden birleşerek tek bir 'Dünya Bilgisayarı' (World Computer) oluşturmasıdır. Bu küresel makinenin güvenilir ve kesintisiz çalışabilmesi için üç temel şartı sağlaması gerekir: Deterministik (aynı girdiler için donanım hızından bağımsız olarak her zaman aynı çıktıyı üretmesi), İzolasyon (bir akıllı sözleşmedeki virüs veya açığın tüm ağı etkilemeden izole çalışması) ve Sonlandırabilirlik (sonsuz döngüye girerek ağ kaynaklarını tüketecek kodların durdurulabilmesi). Platform ayrıca geliştirme ve evrim sürecinde Basitlik, Evrensellik, Modülerlik ve Çeviklik olmak üzere dört temel tasarım ilkesine dayanır.",
+      "bulletPoints": [
+        "Deterministiklik: Aynı girdi kümesi her düğümde her seferinde birebir aynı sonucu vermelidir.",
+        "İzolasyon ve Sonlandırabilirlik: Zararlı sözleşmeler sistemi bozmamalı ve sonsuz döngüler engellenebilmelidir.",
+        "Basitlik ve Evrensellik: Ortalama bir geliştirici protokolü kavrayabilmeli ve dilediği akıllı sözleşmeyi yazabilmelidir.",
+        "Modülerlik ve Çeviklik: Bağımsız modüllerden biri güncellenirken tüm yığın bozulmaz ve değişiklikler hızla uygulanır."
+      ],
+      "examTip": "Sınavda 'Aşağıdakilerden hangisi genel amaçlı ilk programlanabilir blok zincirin temel ilkelerinden biri değildir?' sorusunda 4 ilkeyi (Basitlik, Evrensellik, Modülerlik, Çeviklik) kontrol et.",
+      "commonMistake": "Dünya Bilgisayarı kavramında sözleşmelerin çalıştığı bilgisayarların birbirinin yerel dosyalarına doğrudan erişebildiğini sanmak; oysa istemciler izole çalışır.",
+      "textDiagram": "DÜNYA BİLGİSAYARI 3 ŞARTI          PLATFORMUN 4 TEMEL İLKESİ\n+-------------------------+        +-------------------------+\n| 1. Deterministik        |        | 1. Basitlik             |\n| 2. İzolasyon            |        | 2. Evrensellik          |\n| 3. Sonlandırabilirlik   |        | 3. Modülerlik           |\n+-------------------------+        | 4. Çeviklik             |\n                                   +-------------------------+"
+    },
+    {
+      "heading": "Blok Zincir 2.0'da Oyun Teorisi, Ethash ve PoS Geçişi",
+      "coreIdea": "Modern oyun teorisinin temelleri 1920'lerde Emile Borel ve John von Neumann'ın çalışmalarıyla atılmış, 1944'te Von Neumann ile Oskar Morgenstern'in kitabıyla iktisat ve davranış bilimlerine yerleşmiştir. Merkeziyetsiz ağların stratejik tasarımında Mahkûm İkilemi gibi modeller kullanılarak katılımcıların rasyonel biçimde dürüst kalması hedeflenir. Genel amaçlı ilk programlanabilir blok zincirde de oyun teorisi ile kriptografi bir arada kullanılmış ve Eylül 2022 tarihine kadar madencilikte İş Kanıtı (PoW) uygulanmıştır. Ancak burada kullanılan PoW algoritması, Blok Zincir 1.0'dakinden farklı olarak işlemcinin yanında yoğun hafıza kullanan 'Ethash' algoritmasıydı; Eylül 2022 itibarıyla ise ağ enerji verimliliği için Hisse Kanıtı (Proof of Stake - PoS) mekanizmasına geçmiştir.",
+      "bulletPoints": [
+        "Oyun teorisi, merkeziyetsiz ağlarda aktörlerin stratejik kararlarını rasyonel iş birliğine yönlendirir.",
+        "Eylül 2022'ye kadar kullanılan PoW mekanizması, hafıza odaklı 'Ethash' algoritmasıyla çalışıyordu.",
+        "Ethash yapısı hem düşük işlem maliyeti hem de madencilikte verimlilik sağlamayı hedefliyordu.",
+        "Eylül 2022 tarihinde ağ madencilik tabanlı PoW'dan doğrulayıcı tabanlı Hisse Kanıtı (PoS) sistemine geçmiştir."
+      ],
+      "examTip": "Yazılı sınavda iki kritik bilgi sorulur: Blok Zincir 2.0'ın eski PoW algoritmasının adının 'Ethash' olduğu ve Eylül 2022'de 'Hisse Kanıtı (PoS)' algoritmasına geçildiği.",
+      "commonMistake": "Genel amaçlı ilk programlanabilir blok zincirin kullandığı PoW algoritmasının SHA-256 kazımıyla birebir aynı olduğunu düşünmek.",
+      "textDiagram": "ZAMAN ÇİZELGESİ (BLOK ZİNCİR 2.0 MUTABAKAT):\n[2013 - Başlangıç] ---> [PoW: Ethash (Hafıza Odaklı)] ---> [Eylül 2022: Hisse Kanıtı (PoS) Geçişi]"
+    },
+    {
+      "heading": "Merkezî Olmayan Uygulamalar (DApp) ve 5 Katmanlı Mimari",
+      "coreIdea": "Telefon mağazalarından indirilen geleneksel uygulamalar (App) tek bir şirketin merkezî sunucularında barındırılır ve kuralları o şirket belirler. Buna karşılık Merkezî Olmayan Uygulamalar (DApp), kontrolün ağ katılımcıları arasında paylaşıldığı, açık kodlu, sansüre kapalı ve verileri P2P blok zincirde tutan uygulamalardır. Dağıtık bir uygulama mimarisi beş katmandan oluşur: kullanıcıların düğme ve formlarla etkileşime girdiği 'Önyüz (Front End)', HTTP veya IPC-WebSocket API'leriyle düğümlere bağlanan 'Web3', ağın omurgası sayılan 'Akıllı Sözleşme', baytkodları yürüten 'Sanal Makine (EVM)' ve bunların kurulduğu 'İşletim Sistemi'.",
+      "bulletPoints": [
+        "Klasik App'lerde merkezî sunucu ve tek yetkili şirket varken, DApp'lerde iletişim P2P ve depolama blok zincir üzerindedir.",
+        "1. Önyüz: Blok zincir bilgisi olmayan son kullanıcının arayüz üzerinden kolayca işlem yapmasını sağlar.",
+        "2. Web3: Önyüz ile blok zincir düğümleri arasında HTTP/WebSocket üzerinden API köprüsü kurar.",
+        "3-4-5. Katmanlar: İş mantığını yürüten Akıllı Sözleşme, kodu çalıştıran EVM ve alt katmandaki İşletim Sistemidir."
+      ],
+      "examTip": "Çoktan seçmeli sorularda DApp mimarisinin 5 katmanını sırasıyla bil: Önyüz -> Web3 -> Akıllı Sözleşme -> EVM -> İşletim Sistemi (Web2 diye bir katman yoktur!).",
+      "commonMistake": "DApp katmanları arasında 'Web2' katmanının da yer aldığını sanmak veya Web3 ile Önyüz'ün yerini karıştırmak.",
+      "textDiagram": "5 KATMANLI DApp MİMARİSİ:\n+--------------------------------------------------+\n| 1. Önyüz (Front End)    | Kullanıcı Arayüzü      |\n+--------------------------------------------------+\n| 2. Web3                 | HTTP / WebSocket API   |\n+--------------------------------------------------+\n| 3. Akıllı Sözleşme      | Ağın Omurgası (Kod)    |\n+--------------------------------------------------+\n| 4. EVM (Sanal Makine)   | Baytkod Yürütme Katmanı|\n+--------------------------------------------------+\n| 5. İşletim Sistemi      | Donanım & OS Altyapısı |\n+--------------------------------------------------+"
+    },
+    {
+      "heading": "Sanal Makine (EVM) Mimarisi ve Depolama Alanları",
+      "coreIdea": "Sanal Makine (EVM), Solidity gibi yüksek seviyeli dillerde yazılan ve derleyici tarafından EVM Baytkod'a (Bytecode) çevrilen akıllı sözleşmelerin herhangi bir işletim sisteminden bağımsız olarak çalıştırılmasını sağlayan orta katmandır. EVM, Dünya Bilgisayarı için gereken deterministiklik, izolasyon ve sonlandırabilirlik koşullarını güvenceye alır. Mimarisinde üç farklı veri alanı bulunur: sözleşme değişkenlerini kalıcı biçimde tutan 'Depolama (Storage)', yalnızca sözleşme çalışırken geçici değişkenleri barındıran 'Bellek (Memory)' ve hesaplamalar sırasındaki ara değerleri saklayıp işlem bitince silinen 'Yığın (Stack)'.",
+      "bulletPoints": [
+        "Derleme Akışı: Solidity Kodu -> Derleyici -> EVM Baytkod -> Ağa Dağıtılmış Sözleşme (Deployed Contract).",
+        "Depolama (Storage): Sözleşme değişkenleri için kalıcı alan tahsis eder ve durum bilgisini saklar.",
+        "Bellek (Memory): Geçici değişkenler içindir ve yalnızca sözleşmenin yürütülmesi sırasında erişilebilir.",
+        "Yığın (Stack): Matematiksel ve mantıksal ara değerleri tutar, yürütme tamamlandıktan sonra kullanılmaz."
+      ],
+      "examTip": "Yazılı sınavda EVM mimarisindeki 3 depolama alanını (Storage: kalıcı, Memory: geçici, Stack: ara hesaplama) görevleriyle birlikte yazman istenebilir.",
+      "commonMistake": "Bellek (Memory) ve Yığın (Stack) alanlarındaki verilerin de Depolama (Storage) gibi blok zincirde kalıcı olarak saklandığını düşünmek.",
+      "textDiagram": "[Solidity Kodu] ---> [Derleyici] ---> [EVM Baytkod] ---> [EVM Çalışma Ortamı]\n                                                            |\n                    +---------------------------------------+-------------------+\n                    v                                       v                   v\n         [Storage (Kalıcı)]                      [Memory (Geçici)]     [Stack (Ara Değer)]"
+    },
+    {
+      "heading": "Ether Birimleri (Wei - Gwei) ve Gas Mekanizması",
+      "coreIdea": "Genel amaçlı ilk programlanabilir blok zincirin yerel para birimi Ether (ETH) olup en küçük ve temel alt birimi 'Wei' olarak adlandırılır; 1 Ether, 10^18 Wei'ye eşittir. Ağ üzerinde bir işlemi veya akıllı sözleşmeyi yürütmek için gereken hesaplama çabasını ölçen birime ise 'Gas' adı verilir. Gas ücretlendirmesi üç kritik amaç taşır: kötü niyetli kişilerin ağa ücretsiz spam işlem göndermesini engellemek, sonsuz döngüye giren kodların tüm ağ kaynaklarını kilitlemesini önlemek (sonlandırabilirlik) ve geliştiricileri daha verimli, optimize edilmiş kodlar yazmaya teşvik etmek. İşlem sırasında harcanmayan artan Gas tutarı ise kullanıcıya geri iade edilir.",
+      "bulletPoints": [
+        "Temel Birim: Ether'in en küçük birimi Wei'dir (1 ether = 10^18 wei; 1 Gwei = 10^9 wei).",
+        "Alt Birimler: Küçükten büyüğe wei, Kwei (10^3), Mwei (10^6), Gwei (10^9), microether (10^12), milliether (10^15) ve ether (10^18) şeklindedir.",
+        "Gas Amacı: Hesaplama maliyetini ölçer, spam ve sonsuz döngü saldırılarını ekonomik olarak engeller.",
+        "Kullanılmayan Gas İadesi: Belirlenen sınırın altında kalan harcanmamış Gas kullanıcı hesabına geri döner."
+      ],
+      "examTip": "Test sorularında 'Ether'in en küçük birimi nedir?' sorusu için 'Wei', 'işlem yürütme çabasını ölçen birim nedir?' sorusu için ise 'Gas' cevabını işaretle.",
+      "commonMistake": "Gas ile Ether'i tamamen aynı kavram sanmak veya kullanılmayan Gas miktarının madenciler tarafından kesilip geri verilmediğini düşünmek.",
+      "codeExample": "// Ether Birim Dönüşüm Tablosu (Wei Tabanlı)\n1 wei               = 1\n1 Kwei (babbage)    = 10^3  wei (1.000)\n1 Mwei (lovelace)   = 10^6  wei (1.000.000)\n1 Gwei (shannon)    = 10^9  wei (1.000.000.000)\n1 microether (szabo)= 10^12 wei\n1 milliether(finney)= 10^15 wei\n1 ether             = 10^18 wei (1.000.000.000.000.000.000)"
+    },
+    {
+      "heading": "Hesaplar, İşlem Yaşam Döngüsü ve İşlem Ücreti Formülü",
+      "coreIdea": "Programlanabilir blok zincirde Ether bakiyesi tutabilen ve transfer gerçekleştirebilen hesaplar, doğrudan kullanıcılar (özel anahtar) tarafından ya da akıllı sözleşme kodları tarafından kontrol edilir. İşlemler tek tek değil yüzlercesini içeren bloklar hâlinde topluca işlenir ve her blok önceki bloğa kriptografik hash referansıyla bağlanır. Bir transfer yaşam döngüsünde gönderici cüzdandan alıcı adresi ile tutarı girip özel anahtarıyla dijital imza oluşturur; ağdaki düğümler işlemi doğrular, kazanan düğüm bloğu zincire ekleyip duyurur ve alıcı bakiyesini günceller. Ağdaki her okuma veya yazma işlemi için Ether cinsinden ödenen işlem ücreti ise 'Gas Limit' ile 'Gas Price' değerlerinin çarpımıyla hesaplanır.",
+      "bulletPoints": [
+        "Hesaplar kullanıcı kontrollü veya akıllı sözleşme kontrollü olabilir.",
+        "Bloklar yüzlerce işlemi toplu yürütür; içerik değişirse hash bozulacağından sahtecilik önlenir.",
+        "İşlem Yaşam Döngüsü: Cüzdan -> Özel Anahtarla İmzalama -> Ağa Yayın -> Doğrulama -> Blok Ekleme.",
+        "İşlem Ücreti Formülü: Transaction Fee = Gas Limit * Gas Price."
+      ],
+      "examTip": "Uygulama ve yazılı sorularında işlem ücreti formülünü (Transaction Fee = Gas Limit * Gas Price) mutlaka ezberle ve sayısal örnek verilirse çarpmayı doğru yap.",
+      "commonMistake": "İşlem ücretinin yalnızca sabit bir yüzde komisyonu olduğunu düşünüp Gas Limit ile Gas Price çarpımı kuralını gözden kaçırmak.",
+      "codeExample": "// İşlem Ücreti (Transaction Fee) Hesaplama Örneği\nTransaction Fee (Ether) = Gas Limit * Gas Price\n\nÖrnek:\nGas Limit = 21.000 birim\nGas Price = 20 Gwei (20 * 10^9 wei)\nİşlem Ücreti = 21.000 * 20 Gwei = 420.000 Gwei = 0.00042 Ether"
+    },
+    {
+      "heading": "Blok Zincirde Çatallanma ve Sert Çatallama (Hard Fork)",
+      "coreIdea": "Blok zincir ağında geliştiriciler veya kullanıcılar protokol kurallarında değişiklik yapmak istediğinde ya da büyük bir siber saldırı sonrasında ana zincirden ayrılma yaşanabilir; ağda gerçekleşen bu sapmalara 'çatallanma' (fork) adı verilir. Çatallanmanın iki ana türünden biri olan Sert Çatallama (Hard Fork), geçmişe yönelik uyumluluğu tamamen bozan köklü kural değişiklikleridir. Sert çatallama gerçekleştiğinde protokolünü güncellemeyen eski yazılıma sahip düğümler, yeni kurallarla üretilen blok ve işlemleri geçersiz sayar; sonuç olarak ağ kalıcı biçimde iki ayrı zincire bölünebilir.",
+      "bulletPoints": [
+        "Çatallanma, protokol yükseltmeleri veya ciddi siber saldırılar sonrası ağda oluşan kural sapmasıdır.",
+        "Hard Fork (Sert Çatallama), geriye dönük uyumluluğu bozan radikal bir protokol değişikliğidir.",
+        "Güncelleme yapmayan eski düğümlerde yeni kurallarla oluşturulan işlemler geçersiz kabul edilir.",
+        "Tüm düğümlerin yeni sürüme geçmemesi durumunda zincir iki farklı kola ayrılır."
+      ],
+      "examTip": "Yazılılarda Hard Fork ile Soft Fork farkı sorulursa Hard Fork'un anahtar kelimesinin 'geçmişe yönelik uyumluluğu BOZAN değişiklik' olduğunu vurgula.",
+      "commonMistake": "Sert çatallama sonrası eski sürümü kullanan düğümlerin yeni blokları otomatik olarak kabul edip çalışmaya devam ettiğini sanmak.",
+      "textDiagram": "SERT ÇATALLAMA (HARD FORK - Geriye Uyumsuz):\n[Blok 1] -> [Blok 2] ---> [Eski Kural: Blok 3A] (Yeni işlemleri reddeder)\n                      \\\n                       +-> [Yeni Kural: Blok 3B] (Eski düğümlerle uyumsuz)"
+    },
+    {
+      "heading": "Yumuşak Çatallama (Soft Fork) ve Uyumluluk Farkı",
+      "coreIdea": "Yumuşak Çatallama (Soft Fork), blok zincir protokolünde yapılan ancak geçmişe yönelik uyumluluğu koruyan kural güncellemeleridir. Bu yöntemde yeni kurallar eskisinin bir alt kümesi olacak biçimde sıkılaştırılır; böylece yazılımını henüz güncellememiş eski düğümler dahi yeni kurallarla üretilen işlemleri ve blokları geçerli kabul etmeye devam eder. Bu yönüyle ağın iki ayrı kripto para veya rakip zincire bölünme riskini en aza indirir. Sert çatallama tüm ağın zorunlu yükseltmesini gerektirirken, yumuşak çatallama daha uyumlu ve kademeli bir geçiş süreci sunar.",
+      "bulletPoints": [
+        "Soft Fork (Yumuşak Çatallama), geçmişe yönelik uyumluluğu koruyan protokol güncellemesidir.",
+        "Ağa bağlı güncellenmemiş eski cihazlarda bile yeni işlemler geçerli sayılır.",
+        "Hard Fork'a kıyasla zincirin iki kalıcı parçaya bölünme riski çok daha düşüktür.",
+        "Sadece madenci/doğrulayıcı çoğunluğunun yeni kuralları uygulaması güncelleme için yeterli olabilir."
+      ],
+      "examTip": "Testlerde 'Ağa bağlı eski cihazlarda yeni işlemlerin geçerli olmaya devam ettiği çatallama türü hangisidir?' sorusunun cevabı kesinlikle 'Yumuşak Çatallama (Soft Fork)'tır.",
+      "commonMistake": "Soft Fork'un da tıpkı Hard Fork gibi eski düğümleri ağdan dışlayıp yeni bir zincir başlattığını düşünmek.",
+      "textDiagram": "YUMUŞAK ÇATALLAMA (SOFT FORK - Geriye Uyumlu):\n[Blok 1] -> [Blok 2] -> [Yeni Kural: Blok 3] -> [Blok 4]\n                           ^\n                           | (Eski düğümler de yeni blokları GEÇERLİ görür)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Dağıtık uygulama (DApp) mimarisinde yer alan beş katman arasında aşağıdakilerden hangisi bulunmaz?",
+      "options": [
+        "Önyüz (Front End)",
+        "Web2",
+        "Akıllı Sözleşme (Smart Contract)",
+        "EVM (Sanal Makine)"
+      ],
+      "correctIndex": 1,
+      "explanation": "DApp mimarisi Önyüz, Web3, Akıllı Sözleşme, EVM ve İşletim Sistemi olmak üzere beş katmandan oluşur; Web2 bu mimarinin bir parçası değildir."
+    },
+    {
+      "question": "Genel amaçlı ilk programlanabilir blok zincirde bir işlemi veya akıllı sözleşmeyi yürütmek için gereken hesaplama çabasını ölçen birim hangisidir?",
+      "options": [
+        "Satoshi",
+        "Gas",
+        "Nonce",
+        "Nbit"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gas, ağda işlemleri yürütmek için harcanan hesaplama çabasını ölçen birimdir; spam ve sonsuz döngüleri önlemeye yardımcı olur."
+    },
+    {
+      "question": "Genel amaçlı ilk programlanabilir blok zincirin yerel para birimi olan Ether'in en küçük temel alt birimi nedir?",
+      "options": [
+        "Gwei",
+        "Wei",
+        "Kwei",
+        "Coin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ether metrik bir sistem kullanır ve en küçük temel birimi Wei'dir; 1 Ether, 10^18 Wei'ye eşittir."
+    },
+    {
+      "question": "Genel amaçlı ilk programlanabilir blok zinciri 2013 yılında oluşturan kişi kimdir?",
+      "options": [
+        "Satoshi Nakamoto",
+        "Hal Finney",
+        "Vitalik Buterin",
+        "John von Neumann"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vitalik Buterin, 2013 yılında Eşten-eşe Elektronik Nakit Ödeme Sistemi'nin sınırlı programlanabilirliğini aşarak akıllı sözleşme destekli ilk genel amaçlı programlanabilir blok zinciri geliştirmiştir."
+    },
+    {
+      "question": "Ağa bağlı eski yazılımı kullanan cihazlarda dahi yeni işlemlerin geçerli sayıldığı, geçmişe yönelik uyumlu çatallama türü aşağıdakilerden hangisidir?",
+      "options": [
+        "Sert Çatallama (Hard Fork)",
+        "Yumuşak Çatallama (Soft Fork)",
+        "Genesis Çatallaması",
+        "Ethash Çatallaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yumuşak Çatallama (Soft Fork) geriye dönük uyumlu bir değişiklik olduğu için eski sürümdeki düğümler yeni işlemleri de geçerli kabul eder."
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "id": "12-bilisim-opkt-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Oyun Programlama (Kod Tabanlı)",
+  "unitNumber": 4,
+  "title": "Oyun Oluşturma ve Yayınlama",
+  "estimatedMinutes": 75,
+  "summaryCards": [
+    {
+      "heading": "Oyuncu Olmayan Karakterler (NPC) ve NavMesh Yapay Zekâsı",
+      "coreIdea": "Oyun dünyasında oyuncuya görev veren, düşman devriyesi atan veya oyuncuyu kovalayan yapay zekâ karakterlerine NPC (Non-Player Character) denir. NPC'lerin engellere takılmadan yön bulması için Package Manager üzerinden kurulan AI Navigation (NavMesh) sistemi kullanılır. Sahneye eklenen NavMesh Surface bileşeninde Bake işlemi yapıldığında yürünebilir mavi alanlar (NavMesh) hesaplanır; karakter üzerindeki NavMeshAgent bu alanı kullanarak rota çizer. Duvar ve çit gibi dinamik engeller NavMeshObstacle, çit üstünden atlama veya uçurum geçişleri ise NavMeshLink ile tanımlanır. Stopping Distance değeri NPC'nin hedefe kaç birim kala duracağını belirlerken, hedef noktalar dizisi ve remainingDistance kontrolü ile otomatik devriye ve Animator yürüme geçişi kodlanır.",
+      "bulletPoints": [
+        "NavMesh mavi renkle işaretlenen yürünebilir zemini, NavMeshAgent rota çizen karakteri, NavMeshObstacle kaçınılacak engeli, NavMeshLink ise atlama/geçiş köprülerini ifade eder.",
+        "Kod içinde using UnityEngine.AI; eklenerek agent.destination = hedef.position; atamasıyla NPC'nin hedefe yönelmesi sağlanır.",
+        "Takip eden NPC'nin oyuncunun içine girmemesi için NavMeshAgent bileşenindeki Stopping Distance değeri artırılır.",
+        "Devriye kodunda !agent.pathPending && agent.remainingDistance < 1f şartı sağlandığında dizideki bir sonraki devriye noktasına geçilir."
+      ],
+      "examTip": "Yazılılarda NavMesh sisteminin dört temel bileşeni (NavMesh, NavMeshAgent, NavMeshObstacle, NavMeshLink), Bake işleminin amacı ve NPC devriye/takip mantığı sorulur.",
+      "commonMistake": "Sahnedeki zemin ve engelleri yerleştirdikten sonra NavMesh Surface üzerinde Bake tuşuna basmadan NavMeshAgent'ın hareket etmesini beklemek.",
+      "codeExample": "using UnityEngine;\nusing UnityEngine.AI;\n\npublic class NpcDevriye : MonoBehaviour\n{\n    public Transform[] noktalar;\n    private int indeks = 0;\n    private NavMeshAgent agent;\n\n    void Start() {\n        agent = GetComponent<NavMeshAgent>();\n        agent.destination = noktalar[0].position;\n    }\n    void Update() {\n        if (!agent.pathPending && agent.remainingDistance < 1f) {\n            indeks = (indeks + 1) % noktalar.Length;\n            agent.destination = noktalar[indeks].position;\n        }\n    }\n}",
+      "textDiagram": "NavMesh Yapay Zekâ Mimarisi:\n\n[NavMesh Surface + Bake] ---> Mavi Yürünebilir Alan (NavMesh)\n                                    |\n  +---------------------------------+\n  |-- [NavMeshAgent]    : Hedefe rota çizer (Stopping Distance ile durur)\n  |-- [NavMeshObstacle] : Dinamik engelleri rota dışına iter\n  |-- [NavMeshLink]     : Kopuk platformlar arasında atlama bağlantısı"
+    },
+    {
+      "heading": "Yerel Ağda (LAN) Çok Oyunculu Oyun: Mirror Mimarisi",
+      "coreIdea": "İnternet bağlantısı gerektirmeden aynı yerel ağdaki cihazların birlikte oynaması için istemci-sunucu (Client-Server) veya kurucu-istemci (Host-Client) mimarisi kurulur. Host cihaz hem sunucu hesaplamalarını yürütür hem de kendi oyuncusunu yönetir. Unity'de yerel ağ oyunları için yaygın kullanılan Mirror eklentisinde yönetim nesnesine Network Manager, hazır bağlantı arayüzü sunan Network Manager HUD ve iletişim katmanı olan Kcp Transport eklenir. Oyuncu prefabına ağ kimliği için Network Identity, konum eşitlemesi için Client Authority işaretli Network Transform bileşeni konur. Betik sınıfı MonoBehaviour yerine NetworkBehaviour sınıfından türetilir ve her oyuncunun yalnızca kendi karakterini kontrol edebilmesi için if (isLocalPlayer) denetimi zorunlu olarak yazılır.",
+      "bulletPoints": [
+        "Lobi (Lobby) aşaması oyuncuların ayar yaptığı, eşleşmeyi beklediği ve Host/Client seçimiyle oyuna katıldığı ön ekrandır.",
+        "isLocalPlayer kontrolü yazılmazsa bir oyuncunun klavye girdisi ağdaki diğer tüm oyuncuların karakterlerini de hareket ettirir.",
+        "2B çok oyunculu Pong örneğinde olduğu gibi top benzeri ortak sahne nesnelerinde Sync Direction: Server to Client seçilir ve spawn işlemi NetworkServer.Spawn() ile sunucudan yapılır.",
+        "[ServerCallback] özniteliği çarpışma gibi kritik fizik hesaplarının yalnızca sunucu tarafında çalışmasını güvence altına alır."
+      ],
+      "examTip": "Yazılılarda Host ile Client farkı, Lobi kavramı, Mirror'daki temel bileşenler (Network Manager, Network Identity) ve isLocalPlayer şartının önemi sorulur.",
+      "commonMistake": "Oyuncu hareket kodunda NetworkBehaviour sınıfından türetme yapmayı ya da if (isLocalPlayer) kontrolünü eklemeyi unutmak.",
+      "codeExample": "using UnityEngine;\nusing Mirror;\n\npublic class AgOyuncuHareket : NetworkBehaviour\n{\n    public float hiz = 10f;\n    void Update()\n    {\n        if (!isLocalPlayer) return; // Sadece kendi karakterimizi yönet\n        float x = Input.GetAxis(\"Horizontal\") * hiz * Time.deltaTime;\n        transform.Translate(x, 0f, 0f);\n    }\n}",
+      "textDiagram": "Yerel Ağ (Mirror) İletişim Modeli:\n\n[Host (Sunucu + İstemci)] <=== Kcp Transport ===> [Client (İstemci)]\n       |\n  Network Manager + HUD\n  Player Prefab: [Network Identity] + [Network Transform] + [isLocalPlayer]"
+    },
+    {
+      "heading": "İnternet Üzerinden Online Oyun: Photon PUN 2 Mimarisi",
+      "coreIdea": "Dünyanın farklı noktalarından oyuncuların bulut sunucular üzerinden eşleşmesi için Photon PUN 2 gibi online ağ altyapıları kullanılır. Photon Dashboard üzerinden oluşturulan App ID, PUN Wizard aracıyla projeye tanımlanır. Lobi yönetiminde MonoBehaviourPunCallbacks sınıfından türetilen script ile ConnectUsingSettings() çağrılarak ana sunucuya bağlanılır; OnConnectedToMaster() tetiklendiğinde JoinRandomRoom() ile mevcut odaya girilir, oda yoksa OnJoinRandomFailed() içinde CreateRoom() ile yeni oda açılır. Oyuncu prefabı Assets/Resources klasörüne konur ve PhotonNetwork.Instantiate() ile üretilir. Nesneye ağ kimliği için Photon View, konum senkronizasyonu için Photon Transform View, animasyon için Photon Animator View eklenir; can ve ateş etme gibi özel değişkenler IPunObservable arayüzündeki OnPhotonSerializeView() metoduyla stream üzerinden paylaşılır.",
+      "bulletPoints": [
+        "PhotonNetwork.AutomaticallySyncScene = true ayarı, oda yöneticisinin (IsMasterClient) yüklediği sahnenin tüm bağlı oyunculara otomatik açılmasını sağlar.",
+        "Photon View bileşeni nesneye benzersiz ağ kimliği kazandırır; kod içinde photonView.IsMine kontrolü yalnızca yerel oyuncunun girdi işlemesini sağlar.",
+        "PhotonNetwork.Instantiate() kullanılabilmesi için ilgili oyuncu prefabının mutlaka Assets/Resources klasöründe bulunması gerekir.",
+        "IPunObservable arayüzündeki stream.IsWriting dalı yerel oyuncudan veri gönderirken, else dalı diğer oyunculardan stream.ReceiveNext() ile veri okur."
+      ],
+      "examTip": "Sınavlarda Photon'da nesneye ağ kimliği veren bileşen (Photon View), MasterClient rolü, photonView.IsMine ve oda kurma/katılma akışı sorulur.",
+      "commonMistake": "PhotonNetwork.Instantiate ile üretilecek karakter prefabını Resources klasörü dışına koymak veya OnPhotonSerializeView'da yazma-okuma sırasını farklı tutmak.",
+      "codeExample": "using Photon.Pun;\nusing UnityEngine;\n\npublic class OnlineOyuncu : MonoBehaviourPun, IPunObservable\n{\n    public float can = 1f;\n    void Update() {\n        if (!photonView.IsMine) return;\n        // Sadece yerel oyuncunun hareket ve ateş etme girdileri işlenir\n    }\n    public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info) {\n        if (stream.IsWriting) stream.SendNext(can);\n        else this.can = (float)stream.ReceiveNext();\n    }\n}",
+      "textDiagram": "Photon PUN 2 Bağlantı ve Oda Akışı:\n\n[ConnectUsingSettings()] -> [OnConnectedToMaster()] -> [JoinRandomRoom()]\n                                                             |\n                              (Oda Yoksa: OnJoinRandomFailed)|\n                                                             v\n[Oda Sahnesi (MasterClient)] <--(OnJoinedRoom)-- [CreateRoom(MaxPlayers)]"
+    },
+    {
+      "heading": "Oyun İçi Alışveriş (Shop) ve Nesne Yapma (Crafting) Sistemleri",
+      "coreIdea": "Oyun ekonomisinde sanal veya gerçek para karşılığı ekipman edinme sürecine Alışveriş, toplanan ham maddeleri birleştirerek yeni eşya üretme sürecine ise Nesne Yapma (Crafting) denir. Günümüzde özellikle çevrim içi ve RPG oyunlarında mikro ödeme sistemleriyle kozmetik ürünler veya güçlendirmeler sunulur. Arayüz tarafında Grid Layout Group bileşeniyle düzenli Satıcı ve Alıcı envanter slotları oluşturulur; her slotun içinde Button, eşya ikonu (Image) ve fiyat metni (Text) yer alır. Satın alma metodunda tıklanan slotun indeksi parametre alınarak ürün fiyatı oyuncunun altınından küçük/eşit mi ve alıcı envanterinde boş slot var mı kontrolleri yapılır; uygunsa altın düşülür ve ikon alıcı slotuna aktarılır.",
+      "bulletPoints": [
+        "Grid Layout Group bileşeni altındaki slot nesnelerini manuel koordinat girmeye gerek kalmadan eşit ızgara düzeninde otomatik hizalar.",
+        "Button bileşeninin On Click() olayına satinAl(int c) metodu bağlanırken her slot butonuna 0'dan başlayan farklı ürün indeksi verilir.",
+        "Satın alma mantığında hem bakiye yeterliliği (esyaDegeri <= oyuncuAltin) hem de envanter kapasitesi (bos < slotSayisi) birlikte denetlenir.",
+        "Crafting sisteminde ise ham madde slotlarındaki malzemeler tarif kurallarına göre tüketilerek yeni bir eşya prefabı veya ikonu üretilir."
+      ],
+      "examTip": "Yazılılarda Alışveriş ile Crafting (nesne yapma) kavramlarının tanım farkı, mikro ödeme kavramı ve Grid Layout Group bileşeninin görevi sorulur.",
+      "commonMistake": "Alıcı envanteri dolduğunda boş slot sınırını kontrol etmeden diziye yazmaya çalışıp IndexOutOfRangeException hatası almak.",
+      "codeExample": "public void SatinAl(int urunIndeks)\n{\n    int fiyat = int.Parse(satilanlar[urunIndeks].GetComponentInChildren<Text>().text);\n    if (fiyat <= oyuncuAltin && bosSlot < alinanlar.Length)\n    {\n        oyuncuAltin -= fiyat;\n        altinYazisi.text = oyuncuAltin.ToString();\n        alinanlar[bosSlot].GetComponentsInChildren<Image>()[1].sprite =\n            satilanlar[urunIndeks].GetComponentsInChildren<Image>()[1].sprite;\n        bosSlot++;\n    }\n}",
+      "textDiagram": "Alışveriş Arayüz ve Kontrol Akışı:\n\n[Satıcı Grid Slot(i)] --(OnClick: SatinAl(i))--> [Fiyat <= Altın && Boş Slot Var mı?]\n                                                        |-- Evet --> Altını düş + İkonu Alıcıya kopyala\n                                                        |-- Hayır -> İşlemi reddet"
+    },
+    {
+      "heading": "Oyunun Oynanışını Test Etme Aşamaları ve Derleme Sırası",
+      "coreIdea": "Kodlama ve tasarım sırasında öngörülemeyen mantık hatalarını, zorluk dengesizliklerini ve donanım uyumsuzluklarını yakalamak için sistematik test süreçleri yürütülür. Test süreci dört ana aşamadan oluşur: geliştirici ekibin sürekli yürüttüğü Dâhili Testler; temel mekaniklerin ilk sürümde sınandığı Alfa Testi; son hâle yakın sürümün performans ve deneyim açısından seçili veya geniş kitleyle sınandığı Kapalı/Açık Beta Testi; farklı ekran çözünürlüğü, donanım ve işletim sistemlerinde denendiği Platform Testleri. Editör dışında gerçek cihazda test almak için File > Build Settings üzerinden tüm sahneler Scenes In Build listesine eklenir, açılış sahnesi 0 numaralı en üst sıraya taşınır ve Build And Run ile çalıştırılabilir paket üretilir.",
+      "bulletPoints": [
+        "Alfa sürümü oyunun çekirdek mekaniklerinin denendiği ilk oynanabilir aşamadır; Beta ise gerçek oyuncularla performans ve denge testinin yapıldığı aşamadır.",
+        "Kapalı Beta kısıtlı davetli kullanıcıyla, Açık Beta ise çok sayıda farklı cihaz ve senaryo görmek için geniş oyuncu kitlesiyle yürütülür.",
+        "Build Settings penceresinde indeks numarası 0 olan en üstteki sahne, oyun açıldığında ilk yüklenen başlangıç sahnesidir.",
+        "Bir arayüz bilgisayarda düzgün görünse bile mobil veya farklı en-boy oranlarında taşabileceği için hedef platformlarda ayrı test şarttır."
+      ],
+      "examTip": "Yazılılarda oyun test aşamaları (Dâhili, Alfa, Kapalı/Açık Beta, Platform — 'Gama' diye bir aşama yoktur!) ve Build Settings'te 0 numaralı sahnenin anlamı sorulur.",
+      "commonMistake": "Build Settings penceresinde sahne sıralamasını düzenlemeyip oyun açıldığında ana menü yerine test sahnesinin 0. indeks olarak başlamasına neden olmak.",
+      "codeExample": "// Build Settings Derleme ve Test Kontrol Listesi\n1. File > Build Settings\n2. Add Open Scenes (veya Assets/Scenes içinden sahneleri sürükle)\n3. Açılış sahnesini (Lobi / AnaSahne) en üste [0] sürükle\n4. Hedef platformu seç -> Build And Run -> Farklı donanımlarda test et",
+      "textDiagram": "Oyun Test Süreci Aşamaları:\n\n[Dâhili Test] ---> [Alfa Testi] ---> [Kapalı Beta] ---> [Açık Beta] ---> [Platform Testleri]\n(Ekip içi)        (İlk mekanik)     (Kısıtlı kitle)   (Geniş kitle)    (Çözünürlük & Donanım)"
+    },
+    {
+      "heading": "Oyun İçi Reklam Türleri (AdMob) ve Reklam Analiz Metrikleri",
+      "coreIdea": "Ücretsiz mobil oyunlarda gelir modeli oluşturmak için Google AdMob gibi reklam ağları entegre edilir; ancak aşırı reklam oyuncuyu oyundan soğutabileceği için stratejik denge kurulmalıdır. Dört temel reklam formatı vardır: köşede sürekli duran küçük Banner (Afiş), bölüm geçişlerinde tam ekran çıkan yüksek gelirli Interstitial (Geçiş), sonuna kadar (~30 sn) izlenince oyuncuya ödül veren en yüksek gelirli Rewarded (Ödüllü) ve oyun arayüzünün parçasıymış gibi görünen Native (Doğal) reklamlar. Reklam geliri platform, bölge/dil (yabancı pazar bütçeleri), dönem, kullanıcı geri bildirimi ve sahte tıklama/bot yasağına bağlıdır; test sırasında mutlaka AdMob test reklam kimlikleri kullanılır ve bellek sızıntısını önlemek için OnDestroy() içinde reklam nesnesi Destroy() edilir.",
+      "bulletPoints": [
+        "Banner düşük gelirli ama az rahatsız edicidir; Rewarded reklam ise oyuncunun kendi isteğiyle ödül için izlediği en kazançlı türdür.",
+        "Geliştiricinin kendi gerçek reklamlarına tıklaması veya bot kullanması hesabın kalıcı kapatılmasına yol açar; geliştirme sürecinde daima test kimliği kullanılmalıdır.",
+        "Android için AdMob entegrasyonunda Android Studio SDK Tools (Google Play Services), JDK ortam değişkeni ve Android Resolver > Resolve adımları uygulanır.",
+        "AdMob analiz panelinde İstekler, Gösterim, Eşleşme Oranı, eBGBM (bin reklam başına tahmini gelir) ve 48 saat sonra açılan Kullanıcı Metrikleri izlenir."
+      ],
+      "examTip": "Yazılılarda dört reklam türünün (Banner, Interstitial, Rewarded, Native) özellikleri, test kimliği kullanma zorunluluğu ve eBGBM/Eşleşme Oranı göstergeleri sorulur.",
+      "commonMistake": "Oyunu geliştirirken canlı reklam kimlikleriyle test yapıp kendi reklamına tıklayarak AdMob hesabının askıya alınmasına sebep olmak veya OnDestroy'da reklamı temizlememek.",
+      "codeExample": "using UnityEngine;\nusing GoogleMobileAds.Api;\n\npublic class ReklamBanner : MonoBehaviour\n{\n    private BannerView banner;\n    private string testKimlik = \"ca-app-pub-3940256099942544/6300978111\";\n    void Start() {\n        MobileAds.Initialize(durum => {});\n        banner = new BannerView(testKimlik, AdSize.SmartBanner, AdPosition.Top);\n        banner.LoadAd(new AdRequest());\n    }\n    void OnDestroy() { banner?.Destroy(); }\n}",
+      "textDiagram": "Oyun İçi Reklam Türleri ve Analiz Metrikleri:\n\nTürler    : Banner (Köşe şeridi) | Interstitial (Tam ekran geçiş) | Rewarded (Ödüllü) | Native\nMetrikler : İstekler --> Eşleşme Oranı --> Gösterim --> eBGBM (1000 gösterim geliri)"
+    },
+    {
+      "heading": "Oyun İçi ve Çevrim İçi Yardım Sistemleri",
+      "coreIdea": "Oyuncuların mekanikleri kavraması, görev hedeflerini bulması ve teknik sorunlarını çözmesi için iki ana yardım kanalı kurulur. Oyun içi yardım; başlangıç öğreticisi (Tutorial), bulmaca ipuçları (Hint), ansiklopedik yardım menüleri, haritada görev yönünü gösteren yol göstericiler, oyuncu sohbeti ve görsel/video rehberlerden oluşur. Örneğin 2B bir görev oku scriptinde Mathf.Atan2(yon.y, yon.x) * Mathf.Rad2Deg ve Quaternion.AngleAxis(aci, Vector3.forward) kullanılarak ok sürekli hedef nesneye döndürülür. Çevrim içi yardım ise hesap veya satın alma sorunlarında destek botları, canlı görüşme veya bilet (ticket) sistemi sunar; Unity'de Photon Chat (IChatClientListener) ile genel kanal (PublishMessage) ve özel destek mesajları (SendPrivateMessage) yönetilir.",
+      "bulletPoints": [
+        "Oyun içi yardım türleri Tutorial, Hint, Yardım Menüleri, Yol Gösterme, Kullanıcılar Arası Etkileşim ve Oyun İçi Rehber başlıklarını kapsar; 'Çevrim içi destek' ayrı kategoridir.",
+        "2B yol gösterici ok kodunda hedef vektöründen açı hesaplamak için Mathf.Atan2(yon.y, yon.x) * Mathf.Rad2Deg formülü uygulanır.",
+        "Photon Chat entegrasyonunda IChatClientListener arayüzü uygulanır (Alt+Enter) ve Update() içinde bağlantı aktifken chatClient.Service() sürekli çağrılır.",
+        "Photon Chat'te alıcı alanı boş bırakılırsa PublishMessage ile genel kanala, kullanıcı adı yazılırsa SendPrivateMessage ile özel kişiye mesaj gönderilir."
+      ],
+      "examTip": "Yazılılarda oyun içi yardım türleri ile çevrim içi destek (ticket/canlı sohbet) ayrımı ve Photon Chat'te chatClient.Service() metodunun Update'te çağrılma gerekliliği sorulur.",
+      "commonMistake": "Photon Chat kullanırken Update() içinde chatClient.Service() metodunu çağırmayı unutmak (bağlantı kurulsa bile gelen/giden mesajlar işlenmez).",
+      "codeExample": "// 2B Görev Yönü Gösteren Ok Kodu\npublic Transform hedefNokta;\nvoid Update()\n{\n    Vector3 yon = hedefNokta.position - transform.position;\n    float aci = Mathf.Atan2(yon.y, yon.x) * Mathf.Rad2Deg;\n    transform.rotation = Quaternion.AngleAxis(aci, Vector3.forward);\n}",
+      "textDiagram": "Oyun Yardım Sistemleri Sınıflandırması:\n\nYardım Sistemleri\n  ├── Oyun İçi Yardım    : Tutorial, Hint, Yardım Menüsü, Yol Gösterme (Atan2 Ok), Rehber\n  └── Çevrim İçi Yardım  : Ticket (Bilet), Destek Botu, Canlı Sohbet (Photon Chat)"
+    },
+    {
+      "heading": "Bellek Optimizasyonu, Profiler ve Nesne Havuzu (Object Pooling)",
+      "coreIdea": "Oyunun bellek taşması yüzünden çökmesini veya takılmasını önlemek için Window > Analysis > Profiler aracı kullanılır. Profiler; kayıt kontrollerinin bulunduğu Menü Barı, CPU/Memory/Rendering grafiklerini gösteren Modüller ve seçili kareyi inceleyen Modül Detayları kısımlarından oluşur. Bellek yönetimindeki en kritik unsur Garbage Collector (GC) mekanizmasıdır: sürekli yeni nesne üretilip yok edildiğinde GC belleği taramak için oyunu kısa süreli dondurur. Bunu önlemek için Update içinde GetComponent ve değişken tanımlamaktan kaçınılır, her kare gerekmeyen işler Time.frameCount % 4 == 0 ile seyrekleştirilir, foreach yerine for tercih edilir, dinamik UI elemanları ayrı Canvas'lara bölünür ve mermi/engel gibi nesneler Destroy edilmek yerine SetActive(false) ile listede tutulup tekrar kullanılan Object Pooling deseniyle yönetilir.",
+      "bulletPoints": [
+        "Debug.Log() ifadeleri derlenen oyunda da çalışmaya devam edip yük oluşturduğundan #if UNITY_EDITOR direktifiyle sınırlandırılmalıdır.",
+        "Sesi 0'a kısılmış AudioSource hâlâ bellekte çalmaya devam eder; kullanılmayan sesler mutlaka Stop() ile durdurulmalıdır.",
+        "Tek bir Canvas içindeki bir metin değiştiğinde o Canvas'taki tüm ögeler yeniden çizilir; statik ve dinamik arayüzler ayrı Canvas'lara alınmalıdır.",
+        "Object Pooling yönteminde havuzda pasif bekleyen nesne varsa SetActive(true) ile yeniden kullanılır, yalnızca havuz boşsa Instantiate() çağrılır."
+      ],
+      "examTip": "Yazılılarda oyun motorundaki analiz aracının adı (Profiler), Garbage Collector'ın donmaya yol açma sebebi ve Object Pooling (Nesne Havuzu) çalışma mantığı kesinlikle sorulur.",
+      "commonMistake": "Saniyede onlarca kez üretilen mermi veya küpleri sürekli Instantiate + Destroy döngüsüne sokup Garbage Collector kaynaklı bellek artışına ve takılmalara yol açmak.",
+      "codeExample": "private List<GameObject> havuz = new List<GameObject>();\npublic GameObject kupPrefab;\n\nGameObject HavuzdanAl() {\n    if (havuz.Count > 0) {\n        int son = havuz.Count - 1;\n        GameObject nesne = havuz[son];\n        havuz.RemoveAt(son);\n        nesne.SetActive(true);\n        return nesne;\n    }\n    return Instantiate(kupPrefab);\n}\nvoid HavuzaGonder(GameObject nesne) {\n    nesne.SetActive(false);\n    havuz.Add(nesne);\n}",
+      "textDiagram": "Instantiate/Destroy vs Object Pooling:\n\nKlasik Yöntem : Instantiate() --> Kullan --> Destroy() --> [Garbage Collector Yükü & Takılma]\nObject Pooling: HavuzdanAl() --> Kullan --> SetActive(false) + HavuzaGonder() --> [Sabit Bellek]"
+    },
+    {
+      "heading": "Grafik ve Oynanış Optimizasyonu Teknikleri",
+      "coreIdea": "Düşük donanımlı bilgisayar veya mobil cihazlarda da akıcı kare hızı (FPS) sunabilmek için grafik ve oynanış iyileştirmeleri birlikte uygulanır. Grafik tarafında uzaktaki nesneleri daha az poligonlu modellerle çizen LOD (Level of Detail), kamera görüş alanı dışındakileri çizmeyen Frustum Culling, başka nesnelerin arkasında gizli kalanları eleyen Occlusion Culling ve gereksiz uzak nesneleri kesen kamera Far Clipping Plane ayarı büyük kazanç sağlar. Gölge hesaplamaları donanımı en çok yoran etkenlerden olduğu için küçük objelerde gölge kapatılır, sabit objelerde statik gölge ve Soft Shadows yerine daha hafif Hard Shadows seçilir. Oynanışta ise zorluk seviyeleri, eğitici bölümler, düşük ağ gecikmesi, mini oyunlar ve başarı ödülleri oyuncu bağlılığını artırır.",
+      "bulletPoints": [
+        "LOD (Level of Detail) kamera mesafesine göre aynı nesnenin yüksek, orta ve düşük poligonlu sürümlerini otomatik değiştirerek GPU yükünü düşürür.",
+        "Frustum Culling kamera görüş konisinin dışındaki nesneleri, Occlusion Culling ise önündeki duvar gibi bir engelin arkasında kalan nesneleri render etmez.",
+        "Modellerde oyuncunun hiçbir zaman göremediği arka/alt yüzeyleri modelleme programında silmek poligon ve çizim maliyetini azaltır.",
+        "Basit kayma veya dönme hareketlerinde ağır Animator Controller yerine DOTween kullanmak ve partikül sayılarını sınırlamak performansı korur."
+      ],
+      "examTip": "Yazılılarda LOD açılımı, Frustum Culling ile Occlusion Culling farkı, Hard/Soft Shadows seçimi ve Far Clipping Plane ayarının etkisi sorulur.",
+      "commonMistake": "Kameranın Far Clipping Plane değerini gereksiz yere binlerce birimde bırakıp oyuncunun seçemediği uzaktaki nesnelerin boşuna hesaplanmasına izin vermek.",
+      "codeExample": "// Kod ve Editör Grafik/Performans İyileştirmeleri\n// 1. Update() içinde GetComponent yerine Start()'ta önbellekle\n// 2. Her kare gerekmeyen kontrolleri seyrekleştir:\nvoid Update()\n{\n    if (Time.frameCount % 4 == 0)\n        UzakMesafeKontroluYap();\n}\n// 3. Editör dışı derlemelerde logları gizle: #if UNITY_EDITOR Debug.Log(...); #endif",
+      "textDiagram": "Grafik Optimizasyon Katmanları:\n\n[Kamera] --> Far Clipping Plane (Menzil sınırı)\n   |-- Frustum Culling   : Görüş açısı dışını ele\n   |-- Occlusion Culling : Engel arkasında kalanı ele\n   |-- LOD               : Uzaktaki modele düşük poligon uygula\n   |-- Gölgeler & Efekt  : Hard Shadows + Sınırlı Partikül"
+    },
+    {
+      "heading": "Derlenebilen Platform Türleri ve Player Settings Ayarları",
+      "coreIdea": "Geliştirilen oyunun hedef cihazda çalıştırılabilir dosya hâline getirilmesine derleme (build), son kullanıcılara sunulmasına ise yayınlama (publish) denir. Oyun motoru modüler platform desteği sunar: PC (Windows, macOS, kısmen Linux), Mobil (Android, iOS), Konsollar (PlayStation, Xbox, Nintendo Switch — ücretli lisans gerektirir), Web Tarayıcıları (WebGL), XR başlıkları (Meta Quest, HoloLens, Apple Vision Pro, HTC Vive) ve bazı Smart TV'ler desteklenir; 3D yazıcı gibi donanımlar derleme hedefi değildir. File > Build Settings üzerinden eksik modüller Install With Hub ile indirilir ve Switch Platform ile hedef seçilir. Player Settings ekranında ise şirket/oyun/sürüm bilgilerinin yanı sıra Icon, Resolution and Presentation, açılış logosunu ayarlayan Splash Image, Other Settings ve Publishing Settings yapılandırılır.",
+      "bulletPoints": [
+        "Oyun motorunun ücretsiz sürümünde Splash Image ekranında geliştirici logosundan önce oyun motorunun kendi açılış logosu da gösterilir.",
+        "WebGL tarayıcı içinde eklentisiz 3B grafik çizdirir ancak tüm web tarayıcıları veya mobil tarayıcılar aynı düzeyde WebGL desteği sunmaz.",
+        "Konsollar için oyun derlemek yalnızca temel editör kurulumuyla yetinmez; konsol SDK erişimi ve oyun motorunun ücretli sürümünü gerektirir.",
+        "Switch Platform işlemi tüm doku, gölgelendirici ve varlıkları seçilen hedef platformun biçimine yeniden dönüştürür."
+      ],
+      "examTip": "Yazılılarda desteklenen derleme platformları (PC, Mobil, Konsol, WebGL, AR/VR/MR, Smart TV), WebGL'in görevi ve Player Settings altındaki Splash Image/Icon/Publishing sekmeleri sorulur.",
+      "commonMistake": "Yeni bir platforma derleme almak isterken Hub üzerinden ilgili platform modülünü kurmadan Switch Platform düğmesinin çalışmasını beklemek.",
+      "codeExample": "// Platform Değiştirme ve Derleme Yapılandırması\n1. File > Build Settings -> Hedef Platformu Seç (Android / WebGL / Windows)\n2. Modül yoksa: Install With Hub -> Kurulum sonrası Switch Platform\n3. Player Settings:\n   - Company Name / Product Name / Version\n   - Icon & Resolution and Presentation\n   - Splash Image (Preview ile kontrol) & Other/Publishing Settings",
+      "textDiagram": "Modüler Derleme Ekosistemi:\n\n[Unity Projesi] --(Build Settings + Switch Platform)-->\n   ├── Masaüstü : Windows, macOS, Linux\n   ├── Mobil    : Android (.apk / .aab), iOS\n   ├── Web      : WebGL (Tarayıcı)\n   ├── Konsol   : PlayStation, Xbox, Switch (Ücretli sürüm)\n   └── XR & TV  : VR/AR/MR Başlıkları, Smart TV"
+    },
+    {
+      "heading": "Artırılmış (AR), Sanal (VR) ve Karma (MR) Gerçeklik Türleri",
+      "coreIdea": "Gerçek ve dijital dünyayı farklı oranlarda birleştiren üç temel XR teknolojisi bulunur. Artırılmış Gerçeklik (AR), kamera veya şeffaf gözlük aracılığıyla gerçek dünya görüntüsünün üzerine sanal 3B nesne, ses veya filtre bindirir (örneğin mobilya yerleştirme ve fotoğraf filtreleri). Sanal Gerçeklik (VR), başlık ve kontrolcülerle kullanıcıyı fiziksel ortamdan tamamen koparıp bütünüyle dijital bir dünyanın içine sokar; donanımına göre kablolu Bilgisayar Tabanlı, telefon takılan Mobil Tabanlı ve dahili donanımlı Bağımsız (standalone) VR başlıkları vardır. Karma Gerçeklik (MR) ise AR ve VR'ı birleştirerek gerçek ortamdaki nesnelerle sanal nesnelerin doğrudan etkileşime girmesini sağlar. Vuforia Engine ile AR geliştirilirken License Manager'dan alınan App License Key AR Camera'ya girilir, Image Target görseli seçilir ve Android 8.0+ (API 26) + IL2CPP + ARM64 ayarlarıyla APK derlenir.",
+      "bulletPoints": [
+        "AR gerçek ortamı koruyup üzerine dijital katman eklerken, VR kullanıcıyı yüzde yüz yapay bir sanal ortama taşır.",
+        "Karma Gerçeklik (MR) gözlüklerinde gerçek dünyayı algılayabilmek için saydam lens veya çevre algılayıcı kamera bulunur.",
+        "Vuforia Engine uygulamasında telefon kamerası tanımlanan Image Target görselini algıladığında onun alt nesnesi (child) olan 3B model ekranda belirir.",
+        "Vuforia Engine derlemesi için Android Minimum API Level en az Android 8.0 (API 26), Scripting Backend IL2CPP ve Target Architectures ARM64 seçilmelidir."
+      ],
+      "examTip": "Yazılılarda AR, VR ve MR arasındaki kesin ayrım (tamamen içinde hissetme = VR), VR donanım türleri ve Vuforia'da Image Target / API 26 / ARM64 şartları sorulur.",
+      "commonMistake": "Vuforia AR projesini Android'de çalıştırırken Scripting Backend'i Mono'da veya 32-bit mimaride bırakmak (Vuforia 64-bit ARM64 ve IL2CPP gerektirir).",
+      "codeExample": "// Vuforia AR Kurulum ve Android Derleme Ayarları\n1. Asset Store -> Vuforia Engine indir -> Main sahnesini aç\n2. AR Camera -> Open Vuforia Engine Configuration -> App License Key yapıştır\n3. Image Target nesnesine hedef görseli, altına çocuk olarak 3B modeli koy\n4. Build Settings -> Android -> Player Settings > Other Settings:\n   Minimum API: Android 8.0 (API 26) | Scripting Backend: IL2CPP | ARM64: İşaretli",
+      "textDiagram": "Gerçeklik Spektrumu (XR):\n\n[Gerçek Dünya] ---> [AR: Artırılmış] --------> [MR: Karma] --------> [VR: Sanal]\n                   (Gerçek + Sanal Katman)   (Gerçek-Sanal Etkileşim) (Tam Dijital Dünya)"
+    },
+    {
+      "heading": "Uygulama Marketlerine Oyun Yayınlama ve Dijital İmzalama",
+      "coreIdea": "Geliştirilen mobil oyunları Google Play gibi uygulama marketlerinde yayımlamak için yalnızca APK almak yeterli değildir; market standartlarına uygun paketleme ve kriptografik imza zorunludur. Android için Build Settings ekranında Build App Bundle seçeneği işaretlenerek AAB uzantılı paket üretilir. Player Settings içinde şirket/oyun adı, ters alan adı biçiminde Package Name (com.sirketismi.oyunismi), IL2CPP ve 64-bit ARM64 derleme ayarları yapılır. Ardından Publishing Settings altındaki Keystore Manager ile .keystore uzantılı dijital imza dosyası ve parola/Alias bilgileri oluşturulur. Geliştirici panelinde mağaza girişi (açıklama, ekran görüntüleri), ülke seçimi ve sürüm notları tamamlanarak AAB dosyası incelemeye gönderilir.",
+      "bulletPoints": [
+        "Güncel uygulama marketleri tüm uygulamaları tek büyük APK yerine cihaza özel optimize indirilen AAB (Android App Bundle) biçiminde ve 64-bit (ARM64) ister.",
+        "Package Name (com.sirket.oyun) uygulamanın mağazadaki benzersiz kimliğidir; yayınlandıktan sonra değiştirilemez.",
+        "Keystore imza dosyası ve şifreleri çok güvenli saklanmalıdır; bu dosya kaybolursa geliştirici hesabı aktif olsa bile oyuna güncelleme yüklenemez.",
+        "Dijital imzalama kötü niyetli kişilerin uygulamanın kimliğini taklit ederek sahte güncelleme yayımlamasını engeller."
+      ],
+      "examTip": "Yazılılarda AAB (Build App Bundle) formatı, Package Name yazım kuralı (com.sirket.oyun) ve .keystore dijital imza dosyasının güvenlik/güncelleme önemi sorulur.",
+      "commonMistake": "Uygulamayı yayınlarken oluşturulan .keystore dosyasını veya Alias şifresini yedeklemeyip kaybetmek (oyunun marketteki güncelleme yolu tamamen kapanır).",
+      "codeExample": "// Market Yayını İçin Android Player Settings Özeti\nCompany Name      : OkulAtolyesi\nProduct Name      : KelimeMacerasi\nPackage Name      : com.okulatolyesi.kelimemacerasi\nScripting Backend : IL2CPP  |  Target Architecture: ARM64\nPublishing        : Keystore Manager > Create New (.keystore + Alias + Şifre)\nBuild Çıktısı     : Build App Bundle (.aab)",
+      "textDiagram": "Markete Yayınlama Adımları:\n\n[64-bit IL2CPP + Package Name] --> [Keystore İmzası (.keystore)] --> [Build (.aab)]\n                                                                          |\n[İnceleme & Yayın] <-- [Sürüm Oluştur & Yükle] <-- [Mağaza Giriş Sayfası]-+"
+    },
+    {
+      "heading": "Güncelleme (Update) ve Yama (Patch) Yönetimi",
+      "coreIdea": "Oyun mağazada yayımlandıktan sonra binlerce farklı cihaz ve kullanıcı senaryosuyla karşılaşıldığı için geliştirme süreci sona ermez; kullanıcı yorumları ve hata raporları doğrultusunda bakım sürer. Yayımlanan küçük hata düzeltme paketlerine Yama (Patch), büyük çaplı sorun giderme ve yeni bölüm, karakter veya özellik ekleyen paketlere ise Güncelleme (Update) denir. Yeni sürüm derlenmeden önce Player Settings > Other Settings içindeki Version numarası soldan sağa önem sırasına göre artırılır (büyük güncellemede 1.0 -> 2.0, orta/yama sürümde 1.0 -> 1.1 veya 1.0.1) ve Bundle Version Code tam sayısı mutlaka bir önceki değerden büyük yapılır. Derleme sırasında oyunun ilk sürümünü imzalayan aynı .keystore dosyası ve şifreleri seçilerek yeni sürüm notlarıyla markete yüklenir.",
+      "bulletPoints": [
+        "Yama (Patch) acil veya küçük hataları onarmaya odaklanırken, Güncelleme (Update) yeni içerik, mekanik ve büyük kapsamlı iyileştirmeler getirir.",
+        "Version değeri kullanıcıya görünen sürüm etiketini, Bundle Version Code ise uygulama mağazasının yeni sürümü eskisinden ayırt ettiği artan tam sayıyı temsil eder.",
+        "Market güncellemesi derlenirken ilk yayında kullanılan orijinal .keystore dosyası ve Alias şifresi girilmezse mağaza paketi reddeder.",
+        "Sürüm notları (Release Notes) oyunculara yeni eklenen özellikleri ve düzeltilen hataları şeffaf biçimde duyurmak için kullanılır."
+      ],
+      "examTip": "Yazılılarda Yama (Patch) ile Güncelleme (Update) farkı, Version numarasının soldan sağa değişim kuralı ve Bundle Version Code ile .keystore zorunluluğu sorulur.",
+      "commonMistake": "Version metnini 1.0'dan 1.1'e çıkarıp Bundle Version Code değerini 1'de bırakmak (uygulama mağazası sürüm kodu artmadığı için yüklemeyi kabul etmez).",
+      "codeExample": "// Güncelleme Derleme Ayarları (Player Settings > Other & Publishing)\n// Önceki Sürüm -> Version: \"1.0\"  | Bundle Version Code: 1\n// Yama / Update -> Version: \"1.1\"  | Bundle Version Code: 2 (Her seferinde artmalı!)\n// Publishing Settings -> İlk .keystore dosyasını seç + Parola ve Alias şifresini gir -> Build",
+      "textDiagram": "Patch vs Update ve Sürüm Yükseltme:\n\n[Yama (Patch)]       : Küçük hata onarımı       (Örn: v1.0 -> v1.0.1)\n[Güncelleme (Update)]: Yeni özellik / büyük onarım (Örn: v1.0 -> v1.1 veya v2.0)\n\nZorunlu Koşullar: (Yeni Bundle Version Code > Eski) + (Aynı .keystore İmza Dosyası)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "NavMesh sisteminde bir NPC karakterinin duvar veya hareketli kutu gibi nesneleri engel olarak algılayıp etrafından dolaşmasını sağlayan bileşen aşağıdakilerden hangisidir?",
+      "options": [
+        "NavMeshLink",
+        "NavMeshObstacle",
+        "NetworkIdentity",
+        "OcclusionCulling"
+      ],
+      "correctIndex": 1,
+      "explanation": "NavMeshObstacle bileşeni eklendiği duvar, çit veya hareketli nesnelerin NavMeshAgent tarafından engel olarak algılanmasını sağlayarak NPC'nin bu engellerin içinden geçmesini önler."
+    },
+    {
+      "question": "Photon PUN 2 ile geliştirilen çok oyunculu bir oyunda, bir oyuncunun klavye girdisiyle yalnızca kendi karakterini kontrol edebilmesi ve ağdaki diğer oyuncuların karakterlerini yönetmemesi için hangi kontrol yapılır?",
+      "options": [
+        "if (PhotonNetwork.AutomaticallySyncScene)",
+        "if (photonView.IsMine)",
+        "if (agent.pathPending)",
+        "if (banner.CanShowAd())"
+      ],
+      "correctIndex": 1,
+      "explanation": "photonView.IsMine özelliği ilgili nesnenin sahipliğinin yerel oyuncuya ait olup olmadığını kontrol eder; yalnızca true döndüğünde girdi kodları çalıştırılır."
+    },
+    {
+      "question": "Sürekli üretilip yok edilen mermi veya engel nesnelerinin Garbage Collector üzerindeki yükünü azaltmak için nesneleri Destroy etmek yerine pasife alıp listede saklayarak yeniden kullanma yöntemine ne ad verilir?",
+      "options": [
+        "Level of Detail (LOD)",
+        "Object Pooling (Nesne Havuzu)",
+        "Frustum Culling",
+        "Build App Bundle"
+      ],
+      "correctIndex": 1,
+      "explanation": "Object Pooling yönteminde nesneler yok edilmek yerine SetActive(false) ile havuz listesine gönderilir ve ihtiyaç duyulduğunda yeniden Instantiate edilmeden SetActive(true) ile çağrılır."
+    },
+    {
+      "question": "Kullanıcıların VR başlıklar takarak fiziksel çevreden tamamen ayrıldığı ve bütünüyle dijital bir dünyanın içinde hissettiği gerçeklik türü aşağıdakilerden hangisidir?",
+      "options": [
+        "Artırılmış Gerçeklik (AR)",
+        "Sanal Gerçeklik (VR)",
+        "Karma Gerçeklik (MR)",
+        "Fiziksel Gerçeklik"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sanal Gerçeklik (VR), başlık ve aparatlar yardımıyla kullanıcıyı gerçek dünyadan izole ederek tamamen bilgisayar tarafından üretilmiş dijital bir ortama dahil eder."
+    },
+    {
+      "question": "Uygulama marketinde yayında olan bir oyuna güncelleme (Update) gönderirken marketin yeni paketi kabul etmesi için aşağıdakilerden hangisinin mutlaka yapılması gerekir?",
+      "options": [
+        "Package Name değerinin tamamen farklı bir isimle değiştirilmesi",
+        "Bundle Version Code değerinin artırılması ve ilk yayında kullanılan aynı .keystore dosyasıyla imzalanması",
+        "Önceki sürümdeki tüm sahnelerin Build Settings listesinden çıkarılması",
+        "Uygulamanın ARM64 yerine yalnızca test reklam kimliğiyle derlenmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Market güncellemesinde uygulamanın kimliği olan Package Name ve dijital imza (.keystore) aynı kalmalı, yeni sürümü tanımlayan Bundle Version Code ise önceki değerden daha büyük girilmelidir."
+    }
+  ]
+}

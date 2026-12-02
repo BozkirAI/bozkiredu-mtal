@@ -1,0 +1,200 @@
+{
+  "id": "12-bilisim-wtiy-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı İçerik Yönetimi",
+  "unitNumber": 3,
+  "title": "İçerik ve Kategori İşlemleri",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "WordPress Yazılar ve Sayfalar Farkı ile CMS Mantığı",
+      "coreIdea": "WordPress gibi içerik yönetim sistemlerinin (CMS) temel amacı, teknik kodlama bilgisi olmayan kullanıcıların hazırladığı metin ve medyaları otomatik olarak tarayıcıların okuyabileceği HTML kodlarına dönüştürmektir. Bu yapıda içerik üretimi için iki ayrı alan bulunur: Yazılar ve Sayfalar. Yazılar; haber, makale ve blog içerikleri için kullanılıp kategorilere ve etiketlere bağlanabilirken, Sayfalar; Hakkımızda, İletişim veya Karşılama Sayfası gibi siteye dair sabit bilgiler içindir ve kategoriye bağlanmaz.",
+      "bulletPoints": [
+        "Yazılar alanı ziyaretçilerin ilgisini çeken güncel içerikleri sunar; galeri, video gibi yazı biçimleri ve kategorilerle gruplanır.",
+        "Sayfalar alanı kurumsal kimliği tanıtan statik bölümler içindir; galeri/video şablonları ve kategori ataması içermez.",
+        "Yeni yazı oluşturmak için yönetim panelinden Yazılar -> Yeni Ekle menü yolu takip edilir.",
+        "Güncel WordPress sürümleri varsayılan olarak blok tabanlı Gutenberg editörünü sunar; istenirse eklentiyle klasik editöre dönülebilir."
+      ],
+      "examTip": "Yazılı sınavlarda 'Yazılar ile Sayfalar arasındaki en temel farklar nelerdir?' sorusuna kategorilere bağlanabilme, güncel/statik olma ve galeri-video şablonu desteğini yaz.",
+      "commonMistake": "Hakkımızda veya İletişim gibi sabit sayfaları Yazılar bölümünden oluşturmaya çalışmak ya da Sayfalara kategori atamaya uğraşmak.",
+      "textDiagram": "WORDPRESS YAZILAR VE SAYFALAR KARŞILAŞTIRMASI\n+-------------------------+------------------------+------------------------+\n| Özellik                 | Yazılar (Posts)        | Sayfalar (Pages)       |\n+-------------------------+------------------------+------------------------+\n| Kullanım Amacı          | Haber, blog, makale    | İletişim, Hakkımızda   |\n| Kategori / Etiket       | Bağlanabilir           | Bağlanamaz             |\n| Yazı Biçimi (Galeri vb.)| Destekler              | Desteklemez            |\n| Güncellik Durumu        | Dinamik, zaman sıralı  | Sabit / kurumsal yapı  |\n+-------------------------+------------------------+------------------------+"
+    },
+    {
+      "heading": "Gutenberg Editörü: Görsel ve Kod Düzenleyici Farkı",
+      "coreIdea": "Gutenberg yazı paneli varsayılan olarak Görsel Düzenleyici modunda açılır; bu modda metinler ve bloklar doğrudan sayfada görüneceği biçimde düzenlenir. Ancak bazı özel HTML etiketlerini doğrudan eklemek isteyen kullanıcılar, sağ üstteki üç nokta (...) menüsünden Kod Düzenleyici moduna geçmelidir. Görsel düzenleyici aktifken yazılan HTML etiketleri tarayıcı tarafından çalıştırılan kod olarak değil, ekranda görünen düz metin olarak algılanır.",
+      "bulletPoints": [
+        "Sağ üstteki üç nokta (...) menüsü altından Görüntülenme, Düzenleyici, Araçlar ve Tercihler bölümlerine ulaşılır.",
+        "Üst araç çubuğu seçeneği açılırsa biçimlendirme araçları blokun üstünde değil, ekranın en üstünde sabitlenir.",
+        "Sahne ışığı modu üzerinde çalışılan blok dışındaki tüm blokları soluklaştırarak odaklanmayı kolaylaştırır.",
+        "Tam ekran modu sol yönetim menüsünü gizleyerek yazı yazma alanını genişletir."
+      ],
+      "examTip": "Sınavda en çok karıştırılan nokta: HTML kodu eklemek için 'Kod Düzenleyici' seçilmelidir; 'Görsel Düzenleyici' modunda yazılan etiketler çalışmaz, düz yazı gibi görünür.",
+      "commonMistake": "Görsel düzenleyici açıkken HTML etiketleri yapıştırıp çıktının neden kod metni gibi göründüğünü anlayamamak.",
+      "textDiagram": "GUTENBERG ÖZELLEŞTİRME MENÜSÜ (...)\n  +-- Görüntülenme: Üst araç çubuğu | Sahne ışığı modu | Tam ekran modu\n  +-- Düzenleyici : Görsel düzenleyici (varsayılan) | Kod düzenleyici (HTML)\n  +-- Araçlar     : Yeniden kullanılabilir bloklar | Kısayollar | Tümünü kopyala\n  +-- Tercihler   : Genel | Bloklar | Paneller"
+    },
+    {
+      "heading": "Editör Araçları, Yeniden Kullanılabilir Bloklar ve Tercihler",
+      "coreIdea": "Gutenberg editörü, aynı içerik kalıplarını tekrar tekrar yazmayı önlemek için blokları şablon olarak kaydetme imkânı verir. Seçili bir blokun üç nokta menüsünden 'Tekrar kullanılabilir bloklara ekle' seçilip isim verildiğinde, bu blok sitenin diğer yazı ve sayfalarında hazır biçimde çağrılabilir. Ayrıca Tercihler penceresindeki Genel, Bloklar ve Paneller sekmeleri editör arayüzünün kullanıcı alışkanlıklarına göre sadeleştirilmesini sağlar.",
+      "bulletPoints": [
+        "'Bütün içeriği kopyala' aracı yazıyı WordPress'e yapıştırınca blok olarak, kelime işlemciye yapıştırınca HTML kod olarak aktarır.",
+        "Genel tercihlerdeki 'Yayımlama öncesi denetim listesi', yazı yayına alınmadan önce son bir kontrol penceresi açar.",
+        "Genel sekmesindeki 'Düğme etiketlerini göster' seçeneği araç çubuğu simgelerini metin etiketine dönüştürür.",
+        "Bloklar tercihindeki 'Bloğun içinde metin imlecini barındır' ayarı ekran okuyucu kullananlar için erişilebilirlik sağlar."
+      ],
+      "examTip": "Tercihler içindeki 'Sahne ışığı modu' (diğer blokları soluklaştırma) ve 'Arabirimi indirge' (butonları fare üzerine gelince gösterme) kavramlarının tanımlarını mutlaka öğren.",
+      "commonMistake": "Bütün içeriği kopyala seçeneğini normal metin kopyalama sanıp Word belgesine yapıştırınca çıkan blok etiketlerine şaşırmak.",
+      "textDiagram": "TERCİHLER PENCERESİ SEKMELERİ\n  [Genel]    -> Yayımlama öncesi kontrol listesi, Arabirimi indirge,\n                Tema stillerini kullan, Blok bağlantı haritası\n  [Bloklar]  -> En çok kullanılan blokları göster, Metin imlecini barındır\n  [Paneller] -> Sağ kenar çubuğunda görünecek ek alanları aç/kapat"
+    },
+    {
+      "heading": "Blok Yerleştirici, Blok Ekleme ve Kaldırma Yöntemleri",
+      "coreIdea": "Gutenberg mimarisinde başlık, paragraf, görsel, tablo, düğme veya video gibi her içerik parçası bağımsız bir bloktur. Editöre yeni bir blok eklemek için sol üst köşedeki Blok Yerleştirici (+) düğmesi, boş satır yanındaki (+) simgesi veya seçili blokun üç nokta menüsündeki Öncesine/Sonrasına ekle komutları kullanılabilir. Blok adlarını bilen kullanıcılar ise satır başına eğik çizgi (/) yazıp hemen ardından blok adını girerek klavyeden hiç ayrılmadan blok ekleyebilir.",
+      "bulletPoints": [
+        "1. Yöntem: Sol üstteki (+) Blok Yerleştirici düğmesi tüm kategorileri ve ön izlemeleri listeleyerek seçim yaptırır.",
+        "2. Yöntem: Boş bir paragraf alanının sağındaki (+) düğmesi hızlıca o noktaya yeni blok ekler.",
+        "3. Yöntem: Mevcut blokun araç çubuğundaki (...) menüsünden 'Öncesine ekle' veya 'Sonrasına ekle' seçilir.",
+        "4. Yöntem: Klavyeden '/resim' veya '/başlık' yazılarak Enter tuşuyla doğrudan ilgili blok oluşturulur.",
+        "Blok kaldırmak için blok seçilir, açılan araç çubuğundaki (...) menüsünden 'Bloku Kaldır' (örn. Görseli kaldır) tıklanır."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda '/başlık' veya '/resim' kısayolu ile 4 blok ekleme yönteminin ve blok kaldırma yolunun bilinmesi beklenir.",
+      "commonMistake": "Bir bloku silmek için sadece içindeki yazıyı Backspace ile silip boş blok çerçevesini kaldırmayı unutmak.",
+      "textDiagram": "4 FARKLI BLOK EKLEME YÖNTEMİ\n  1. Sol Üst (+) Yerleştirici -> Tüm kategoriler + canlı ön izleme\n  2. Boş Blok Yanı (+)       -> Bulunulan satıra doğrudan ekleme\n  3. Blok Araç Çubuğu (...)  -> Öncesine ekle / Sonrasına ekle\n  4. Eğik Çizgi (/) Kısayolu -> Örn: /resim, /başlık, /tablo"
+    },
+    {
+      "heading": "Yazı Ekleme Ekranı Araçları ve Yayınlama Akışı",
+      "coreIdea": "Yazı ekleme ekranının üst çubuğunda içerik üretimini hızlandıran ve kontrolü kolaylaştıran temel araçlar yer alır. Sol üstteki kalem simgesi Düzenle/Seç modları arasında geçiş yaptırırken, geri-ileri okları hatalı işlemleri düzeltir; 'i' (Bilgi) simgesi kelime ve başlık istatistiklerini, alt alta üç çizgi ise yazının blok listesi haritasını açar. Henüz bitmemiş yazılar 'Taslağı kaydet' ile gizlice saklanıp daha sonra Yazılar -> Tüm Yazılar menüsünden tamamlanabilir.",
+      "bulletPoints": [
+        "Kalem butonunda 'Seç' modu açıldığında blokların 6 noktalı tutamaçla sürüklenip yeri değiştirilebilir.",
+        "Alt alta üç çizgi (Liste Görünümü) uzun ve karmaşık sayfalarda iç içe bloklara tek tıkla ulaşmayı sağlar.",
+        "'Taslağı kaydet' içeriği ziyaretçilere göstermeden veritabanına kaydeder; 'Önizleme' canlı görünümü test ettirir.",
+        "Sağ üstteki çark simgesi, sağ kenar çubuğundaki 'Yazı' ve 'Blok' ayar sekmelerini açıp kapatır."
+      ],
+      "examTip": "Üst araç çubuğundaki simgelerin görevlerini karıştırma: 'i' simgesi kelime/karakter istatistiğini, alt alta üç çizgi simgesi ise blok liste görünümünü verir.",
+      "commonMistake": "Yarım kalan bir yazıyı kaydetmeden sayfayı kapatmak veya taslak kaydının sitede yayımlandığını sanmak.",
+      "textDiagram": "ÜST ARAÇ ÇUBUĞU SİMGELERİ\n  [+] Ekle  [Kalem] Düzenle/Seç  [<][>] Geri/İleri  [i] İstatistik  [=] Blok Listesi\n                                                                         |\n  [Taslağı kaydet]  [Önizleme]  [Yayımla]  [Çark: Yazı/Blok Ayarları]  [...]"
+    },
+    {
+      "heading": "Yazı Sekmesi Ayarları: Görünürlük, Zamanlama ve Bağlantı",
+      "coreIdea": "Sağ kenar çubuğundaki Yazı sekmesi, gönderinin genel kimliğini, erişim iznini ve yayınlanma zamanını belirler. Görünürlük ayarı Herkese açık, sadece editör ve yöneticilere açık olan Özel ya da şifre gerektiren Parola korumalı olarak seçilebilir. Yayımla bölümündeki takvimden gelecek bir tarih seçildiğinde yazı belirlenen vakitte otomatik olarak yayına girer; Kalıcı bağlantı (URL) kısmında ise Türkçe karakter kullanmadan kelimeler arasına kısa çizgi konularak temiz link oluşturulur.",
+      "bulletPoints": [
+        "Görünürlük seçenekleri: Herkese açık, Özel (yetkili kullanıcılar) ve Parola korumalı (belirlenen şifreyle erişim).",
+        "Çoklu yazarlı sitelerde biten içerikler 'İnceleme bekliyor' olarak işaretlenip editör onayına sunulabilir.",
+        "Öne çıkan görsel, yazının ana sayfada, kategori listelerinde ve sosyal medya paylaşımlarında görünen kapak resmidir.",
+        "Özet alanı yazının kısa tanıtımını içerir; tema veya RSS akışlarında ön plana çıkarılır.",
+        "Tartışma ayarından ilgili yazıya özel yorum ve geri bildirim/geri izleme izni açılıp kapatılabilir."
+      ],
+      "examTip": "Sınavda 'Parola korumalı' ile 'Özel' görünürlük farkı ve Kalıcı Bağlantı (Slug) yazımında Türkçe karakter kullanılmayıp kısa çizgi (-) konması kuralı mutlaka sorulur.",
+      "commonMistake": "Kalıcı bağlantıya Türkçe karakter veya boşluk bırakmak ya da gelecek tarihli yazıyı kaydetmek yerine 'Taslak' olarak bırakıp zamanında yayımlanmasını beklemek.",
+      "textDiagram": "YAZI SEKMESİ (SAĞ PANEL) TEMEL AYARLARI\n  +-- Görünürlük   : Herkese açık | Özel | Parola korumalı\n  +-- Yayımla      : Hemen veya Takvimden ileri tarihli otomatik yayın\n  +-- Yazı Biçimi  : Standart | Galeri | Resim | Video | Blog üstüne sabitle\n  +-- Kalıcı Bağ.  : site.com/ornek-yazi-basligi (Türkçe harf yok, tire var)\n  +-- Kategoriler  : Zorunlu atama | Etiketler: Virgülle anahtar kelime\n  +-- Öne Çıkan Görsel & Özet & Tartışma (Yorum izni)"
+    },
+    {
+      "heading": "Blok Sekmesi ve Temel Medya/Kimlik Blokları",
+      "coreIdea": "Yazı alanında herhangi bir bloka tıklandığında sağ kenar çubuğundaki Blok sekmesi otomatik olarak o blokun stiline, rengine veya boyutuna özel ayarları gösterir. Sitenin kimliğini oluşturan Site Logosu bloku yuvarlatılmış veya varsayılan stil ve ana sayfa bağlantısı sunarken, Site Başlığı bloku H1-H6 başlık düzeyleriyle ayarlanır. Görseller için tekil resim ekleyen Görsel bloku, arka plan üzerine yazı ve düğme konulabilen Kapak bloku ve çoklu fotoğraf düzenleyen Galeri bloku kullanılır.",
+      "bulletPoints": [
+        "Görsel bloku cihazdan yükleme, Ortam Kütüphanesi'nden seçme veya web bağlantısı yapıştırma seçeneklerini sunar.",
+        "Görsel üzerine bağlantı verilebilir, çift ton filtre uygulanabilir veya görsel üstüne metin eklenebilir.",
+        "Kapak bloku görseli arka plan yapar; farklı ekranlarda kesilme ihtimaline karşı metinsiz görseller için idealdir.",
+        "Galeri bloku çok sayıda görseli sütunlar halinde hizalar; tekil görsele tıklanınca alt blok seçilir, beyaz alandan veya Liste Görünümü'nden galeriye dönülür."
+      ],
+      "examTip": "Görsel bloku ile Kapak bloku arasındaki farkı unutma: Görsel bloku tüm cihazlarda resmin tamamını ölçekler; Kapak bloku ise arka plan üzerine başlık/düğme koyar.",
+      "commonMistake": "Galeri blokundaki bir resme tıkladıktan sonra Galeri sütun sayısı ayarını bulamamak (Liste Görünümü'nden üstteki Galeri blokuna geçmek gerekir).",
+      "textDiagram": "TEMEL KİMLİK VE MEDYA BLOKLARI\n  [Site Logosu]   -> Genişlik, yuvarlatma, ana sayfa linki, Gelişmiş CSS sınıfı\n  [Site Başlığı]  -> H1-H6 seviyesi (genelde H1), hizalama, genişlik\n  [Görsel Bloku]  -> Tek resim, kırpma, çift ton filtre, bağlantı ve metin\n  [Kapak Bloku]   -> Arka plan görseli + üstüne Başlık/Paragraf/Düğme\n  [Galeri Bloku]  -> Çoklu görsel + sütun sayısı + yeniden sıralama okları"
+    },
+    {
+      "heading": "Düzen ve Etkileşim Blokları (Satır, Sütun, Düğme, Form, Kod, Modeller)",
+      "coreIdea": "Modern web sayfaları yalnızca alt alta dizilmiş paragraflardan oluşmaz; yatay hizalama, çağrı düğmeleri ve etkileşimli araçlar içerir. Satır bloku ögeleri yan yana dizerken, Sütunlar bloku sayfayı çok sütunlu ızgaralara böler. Ziyaretçiyi başka bir sayfaya yönlendirmek için Düğmeler bloku, iletişim veya kayıt toplamak için Form bloku, ziyaretçiye çalıştırmadan kod göstermek için Kod bloku, video gömmek için YouTube bloku ve hazır şablonlar için Modeller sekmesi kullanılır.",
+      "bulletPoints": [
+        "Düğmeler bloku ana kapsayıcıdır; içinde bir veya daha fazla bireysel Düğme bloku ve bağlantı ayarları yer alır.",
+        "Kod blokuna yazılan kodlar çalıştırılmaz, yalnızca ziyaretçilerin okuyabilmesi için biçimlendirilmiş şekilde sergilenir.",
+        "YouTube bloku video URL'si yapıştırılıp 'Göm' butonuna basılarak içeriklerin sayfada oynatılmasını sağlar.",
+        "Blok Yerleştirici (+) içindeki Modeller sekmesi, tema veya WordPress tarafından sunulan hazır blok gruplarını tek tıkla ekler."
+      ],
+      "examTip": "Sınavda en sık sorulan boşluk doldurma: 'Ziyaretçilere görüntülemesi için biçimlendirilmiş kod ekleyen ancak kodu çalıştırmayan blok -> Kod blokudur.'",
+      "commonMistake": "Kod blokuna JavaScript veya HTML yazıp sayfanın arka planında çalışmasını beklemek (çalışan özel kod için Özel HTML bloku veya eklenti gerekir).",
+      "textDiagram": "DÜZEN VE ETKİLEŞİM BLOKLARI ÖZETİ\n  Satır / Sütunlar : Blokları yatay veya çok sütunlu yerleştirir\n  Düğmeler         : Ana kapsayıcı + bireysel butonlar (bağlantı & stil)\n  Form Bloku       : İletişim, randevu, etkinlik ve geri bildirim formları\n  Kod Bloku        : Kodu ÇALIŞTIRMAZ, biçimlendirerek ziyaretçiye gösterir\n  YouTube Bloku    : URL yapıştır -> Göm -> Sayfa içinde video oynatma\n  Modeller Sekmesi : Hazır tasarlanmış çoklu blok düzenleri"
+    },
+    {
+      "heading": "Kategori Oluşturma, Alt Kategoriler ve Silme Kuralları",
+      "coreIdea": "WordPress'te yayınlanan içeriklerin düzenli sınıflandırılması ve arama motorları tarafından doğru anlaşılması için Yazılar -> Kategoriler ekranından kategori hiyerarşisi kurulur. Yeni kategori formunda İsim, Türkçe karakter ve boşluk içermeyen Kısa İsim (slug), varsa üst kategoriyi belirleyen Ebeveyn Kategori ve Açıklama alanları doldurulur. Alt kategoriler listede isimlerinin başında alt çizgi (_) işaretiyle ayırt edilir; bir kategori silindiğinde ise ona bağlı yazılar silinmez, varsa alt kategoriye yoksa varsayılan kategoriye aktarılır.",
+      "bulletPoints": [
+        "Kategori Kısa İsmi (slug) URL yapısını oluşturur (ör. siteadresi/category/motor-sporlari); kelimeler kısa çizgi (-) ile ayrılır.",
+        "Ana kategoriler için Ebeveyn alanı 'Hiçbiri' bırakılır; alt kategori için üst kategori seçilir ve listede '_' ile görünür.",
+        "Kategori satırı üzerine gelindiğinde Düzenle, Hızlı Düzenle (sadece isim ve kısa isim), Sil ve Görüntüle seçenekleri açılır.",
+        "Toplam sütunundaki sayı ilgili kategorideki yazı adedini gösterir ve tıklandığında o kategorinin yazı listesini açar."
+      ],
+      "examTip": "İki kritik sınav kuralı: 1) Liste başında '_' (alt çizgi) varsa o alt kategoridir. 2) Bir kategori silinirse yazıları SİLİNMEZ, alt kategoriye veya varsayılan kategoriye taşınır.",
+      "commonMistake": "Bir kategoriyi sildiğinde o kategorideki tüm blog yazılarının da silineceğinden korkmak veya kısa isim alanına Türkçe karakter girmek.",
+      "textDiagram": "KATEGORİ HİYERARŞİSİ VE SİLME DAVRANIŞI\n  Motor Sporları        (Ana Kategori - Ebeveyn: Hiçbiri)\n   _Araba Yarışı        (Alt Kategori - Ebeveyn: Motor Sporları)\n   _Motosiklet Yarışları (Alt Kategori - Ebeveyn: Motor Sporları)\n\n  [Kategori Silindiğinde]\n   Yazılar silinmez! -> Varsa Alt Kategoriye -> Yoksa Varsayılan Kategoriye atanır."
+    },
+    {
+      "heading": "Varsayılan Kategori, Çoklu Atama ve Kategori ID Bulma",
+      "coreIdea": "WordPress mimarisinde her yazı mutlaka en az bir kategoriye bağlı olmak zorundadır; bu nedenle kurulumda 'Genel' (Uncategorized) adıyla silinemeyen bir varsayılan kategori tanımlı gelir. Yazar yazı eklerken hiçbir kategori seçmezse sistem gönderiyi otomatik olarak varsayılan kategoriye atar; bu varsayılan kategori Ayarlar -> Yazma ekranından değiştirilebilir. Ayrıca bir yazı aynı anda birden fazla kategoriye bağlanabilir ve bazı tema veya eklentilerin istediği Kategori ID numarası kategori düzenleme URL'sindeki 'tag_ID=' değerinden okunur.",
+      "bulletPoints": [
+        "Varsayılan kategori doğrudan silinemez; silmek için önce Ayarlar -> Yazma bölümünden başka bir kategori varsayılan yapılmalıdır.",
+        "Yazı editörünün sağ panelindeki Kategoriler kutusundan hem ana hem alt kategori veya 'Son Dakika' gibi birden çok kategori işaretlenebilir.",
+        "Yazı içindeki Kategoriler alanından 'Yeni kategori ekle' bağlantısıyla panele dönmeden anlık kategori oluşturulabilir.",
+        "Kategori ID'si bulmak için Kategoriler -> Düzenle açılır ve adres çubuğundaki '...category&tag_ID=7...' ifadesindeki sayı alınır."
+      ],
+      "examTip": "Sınavda 'Varsayılan kategori neden silinemez ve nasıl değiştirilir?' ile 'Kategori ID'si URL'deki hangi parametreden öğrenilir (tag_ID=)?' soruları çok önemlidir.",
+      "commonMistake": "Genel kategorisinin yanında Sil butonunu göremeyip hata olduğunu sanmak veya adres çubuğundaki tag_ID değerine bakmadan kategori numarasını tahmin etmeye çalışmak.",
+      "codeExample": "Varsayılan Kategori Değiştirme Yolu:\n  Yönetim Paneli -> Ayarlar -> Yazma -> Varsayılan yazı kategorisi\n\nKategori ID Öğrenme (Düzenle sayfası URL örneği):\n  .../wp-admin/term.php?taxonomy=category&tag_ID=7&post_type=post\n                                          ^^^^^^^^\n                                     Kategori ID = 7"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Gutenberg editöründe HTML etiketlerinin doğrudan metin olarak değil, işlevsel kod olarak algılanıp çalışabilmesi için sağ üst menüden hangi düzenleyici modu seçilmelidir?",
+      "options": [
+        "Görsel düzenleyici",
+        "Sahne ışığı modu",
+        "Kod düzenleyici",
+        "Tam ekran modu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Görsel düzenleyicide yazılan HTML etiketleri düz metin olarak yayımlanır; HTML kodlarının işlevini yerine getirmesi için Kod düzenleyici moduna geçilmelidir."
+    },
+    {
+      "question": "Ziyaretçilerin görebilmesi için sayfaya biçimlendirilmiş programlama kodu ekleyen ancak bu kodun sayfada çalışmasını sağlamayan Gutenberg bloku hangisidir?",
+      "options": [
+        "Form bloku",
+        "Kod bloku",
+        "Kapak bloku",
+        "Düğmeler bloku"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kod bloku içine eklenen kodlar çalıştırılmaz, yalnızca ziyaretçilere kod örneği göstermek amacıyla biçimlendirilmiş biçimde sunulur."
+    },
+    {
+      "question": "WordPress'te içerisinde yazılar bulunan bir kategori silindiğinde bu kategoriye bağlı yazılara ne olur?",
+      "options": [
+        "Tüm yazılar kategoriyle birlikte kalıcı olarak silinir.",
+        "Yazılar çöp kutusuna taşınır ve 30 gün sonra silinir.",
+        "Yazılar silinmez; varsa alt kategoriye, yoksa varsayılan kategoriye atanır.",
+        "Yazılar otomatik olarak Sayfalar bölümüne dönüştürülür."
+      ],
+      "correctIndex": 2,
+      "explanation": "WordPress kategori sildiğinde içerikleri kaybetmez; bağlı yazılar varsa alt kategoriye, yoksa sistemin varsayılan kategorisine aktarılır."
+    },
+    {
+      "question": "Yönetici panelindeki Kategoriler listesinde bir kategori adının başında '_' (alt çizgi) karakterinin bulunması neyi ifade eder?",
+      "options": [
+        "Kategorinin silinemeyen varsayılan kategori olduğunu",
+        "Kategorinin başka bir ana kategorinin alt kategorisi olduğunu",
+        "Kategoride hiç yazı bulunmadığını",
+        "Kategorinin arama motorlarına kapatıldığını"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ebeveyn kategori seçilerek oluşturulan alt kategoriler, yönetim panelindeki kategori listesinde isimlerinin başında '_' işaretiyle gösterilir."
+    },
+    {
+      "question": "Bazı tema ve eklentilerin ihtiyaç duyduğu Kategori ID numarasını öğrenmek için kategori düzenleme sayfasının adres çubuğunda hangi parametreye bakılır?",
+      "options": [
+        "post_status=",
+        "category_slug=",
+        "tag_ID=",
+        "parent_cat="
+      ],
+      "correctIndex": 2,
+      "explanation": "Kategorinin Düzenle sayfası açıldığında tarayıcı adres çubuğunda yer alan 'category&tag_ID=' ifadesinin karşısındaki sayı o kategorinin ID numarasıdır."
+    }
+  ]
+}

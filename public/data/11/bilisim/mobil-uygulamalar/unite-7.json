@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-mu-u7",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mobil Uygulamalar",
+  "unitNumber": 7,
+  "title": "Veri Tabanı İşlemleri",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "SharedPreferences ile Hafif Tercih ve Ayar Kaydetme",
+      "coreIdea": "Kullanıcının tema seçimi (açık/koyu mod), son girdiği kullanıcı adı veya ses açık/kapalı tercihi gibi küçük ölçekli ayarları saklamak için tam teşekküllü bir veri tabanı kurmak gereksizdir. Android bu durumlar için anahtar-değer (key-value) mantığıyla çalışan `SharedPreferences` yapısını sunar. Veriler uygulamanın özel dizinindeki bir XML dosyasında tutulur ve uygulama kapatılıp açılsa bile korunur. Okuma işlemi doğrudan `SharedPreferences` nesnesinden yapılırken, yazma ve silme işlemleri için `edit()` üzerinden `SharedPreferences.Editor` nesnesi açılıp sonunda `apply()` veya `commit()` çağrılır.",
+      "bulletPoints": [
+        "`putString`, `putInt`, `putBoolean`, `putLong` gibi metotlar Editor üzerinden veri yazar.",
+        "Değişikliklerin diske yazılması için `apply()` (asenkron, arayüzü kilitlemez) veya `commit()` (senkron, boolean döner) mutlaka çağrılmalıdır.",
+        "`remove(\"anahtar\")` tek bir kaydı silerken `clear()` tüm tercihleri temizler.",
+        "Parola veya kredi kartı gibi kritik hassas veriler düz `SharedPreferences` içinde şifresiz saklanmamalıdır."
+      ],
+      "examTip": "Yazılılarda 'Hangi durumda SQLite yerine SharedPreferences seçilir?' ve 'apply() ile commit() farkı nedir?' soruları çıkar; `apply()` asenkron çalıştığı için ana thread'i dondurmaz.",
+      "commonMistake": "`editor.putString(...)` yazdıktan sonra `editor.apply()` çağırmayı unutmak; bu durumda hiçbir veri kalıcı olarak kaydedilmez.",
+      "codeExample": "// Veri kaydetme\nSharedPreferences sp = getSharedPreferences(\"Ayarlar\", MODE_PRIVATE);\nSharedPreferences.Editor editor = sp.edit();\neditor.putString(\"kullanici\", \"deni\");\neditor.putBoolean(\"koyuTema\", true);\neditor.apply();\n\n// Veri okuma (yoksa varsayılan değer döner)\nString ad = sp.getString(\"kullanici\", \"Misafir\");\nboolean koyuMu = sp.getBoolean(\"koyuTema\", false);"
+    },
+    {
+      "heading": "Yerel SQLite Veri Tabanı ve SQLiteDatabase İşlemleri",
+      "coreIdea": "Listeler, notlar, ürün katalogları veya çevrimdışı çalışan kayıt defterleri gibi yapılandırılmış ve çok satırlı veriler cihaz içinde `SQLite` motoruyla saklanır. SQLite sunucu kurulumu gerektirmeyen, tek bir dosya üzerinde SQL komutları çalıştıran gömülü ilişkisel veri tabanıdır. Android'de `openOrCreateDatabase` veya `SQLiteOpenHelper` ile bağlantı açılır; tablo oluşturma ve veri ekleme/güncelleme/silme için `execSQL` ya da parametreli `ContentValues` kullanılır. Sorgu sonuçları ise `rawQuery` üzerinden bir `Cursor` nesnesine alınarak satır satır okunur.",
+      "bulletPoints": [
+        "`CREATE TABLE IF NOT EXISTS` ifadesi uygulama her açıldığında tablonun yeniden oluşturulmaya çalışıp hata vermesini önler.",
+        "`SQLiteStatement` veya soru işaretli (`?`) parametre bağlama yöntemi SQL enjeksiyonu riskini ve tırnak hatasını ortadan kaldırır.",
+        "`Cursor` nesnesi başlangıçta ilk kaydın öncesinde durur; okumaya başlamadan `moveToNext()` kontrolü yapılmalıdır.",
+        "Bellek sızıntısını önlemek için okuma bittiğinde `cursor.close()` ile imleç kapatılmalıdır."
+      ],
+      "examTip": "Sınavda `Cursor` ile tablo okuma döngüsü sorulduğunda `cursor.getColumnIndex(...)` ve `while (cursor.moveToNext())` yapısını doğru sırayla yaz.",
+      "commonMistake": "Veri eklerken kullanıcıdan gelen metni doğrudan SQL stringine `+` ile eklemek (tek tırnak içeren bir metin sorguyu bozar).",
+      "codeExample": "SQLiteDatabase db = this.openOrCreateDatabase(\"OkulDB\", MODE_PRIVATE, null);\ndb.execSQL(\"CREATE TABLE IF NOT EXISTS ogrenciler (id INTEGER PRIMARY KEY AUTOINCREMENT, ad VARCHAR, numara INT)\");\n\n// Güvenli veri ekleme\nContentValues cv = new ContentValues();\ncv.put(\"ad\", \"Elif Yılmaz\");\ncv.put(\"numara\", 204);\ndb.insert(\"ogrenciler\", null, cv);\n\n// Sorgulama\nCursor c = db.rawQuery(\"SELECT * FROM ogrenciler\", null);\nint adIdx = c.getColumnIndex(\"ad\");\nwhile (c.moveToNext()) {\n    String ad = c.getString(adIdx);\n}\nc.close();"
+    },
+    {
+      "heading": "Model Sınıfları ve Özel Adaptörler (Adapter / RecyclerView)",
+      "coreIdea": "Veri tabanından çekilen satırları ekranda düzenli kartlar halinde göstermek için önce her satırı temsil eden bir Java model sınıfı (örneğin `Ulke`, `Urun` veya `Not`) oluşturulur. Ardından veri kaynağı ile `ListView` veya `RecyclerView` gibi liste bileşenleri arasındaki köprüyü `Adapter` kurar. Standart `ArrayAdapter` yalnızca tek bir metin göstermek için yeterli olsa da, her satırda resim, başlık ve alt açıklama bulunan özel tasarımlar için özel bir adaptör sınıfı yazılır ve her satır `LayoutInflater` ile XML'den şişirilip modele göre doldurulur.",
+      "bulletPoints": [
+        "Model sınıfı veriyi düzenli taşır (`private` alanlar, yapıcı metot ve `getter` metotları içerir).",
+        "`RecyclerView`, görünüm tutucu (`ViewHolder`) kalıbını zorunlu kılarak binlerce satırda bile kaydırma performansını yüksek tutar.",
+        "Özel adaptörde `getCount()` veya `getItemCount()` listenin toplam eleman sayısını döndürür.",
+        "Satır içi veri bağlamada her eleman `position` parametresiyle listeden çekilip ilgili `TextView` ve `ImageView` bileşenlerine atanır."
+      ],
+      "examTip": "Yazılılarda 'Neden `RecyclerView` içinde ViewHolder kullanılır?' sorusu sorulduğunda, kaydırma sırasında her seferinde `findViewById` çağırmayı önleyip görünümleri yeniden kullanarak bellek ve işlemci tasarrufu sağladığını yaz.",
+      "commonMistake": "Adaptör veri listesini güncelledikten sonra `notifyDataSetChanged()` çağırmayı unutmak; liste değişse bile ekran eski haliyle kalır.",
+      "textDiagram": "VERİ TABANI -> MODEL -> ADAPTER -> LİSTE EKRANI AKIŞI\n[ SQLite / Firestore ]\n         |\n         v (Satırlar nesneye dönüşür)\n[ ArrayList<UrunModel> ]\n         |\n         v (Her öğe için XML satırını doldurur)\n[ Özel Adapter / ViewHolder ]\n         |\n         v\n[ RecyclerView / ListView Ekranda Gösterimi ]"
+    },
+    {
+      "heading": "Uzak Veri Tabanı: JSON Yapısı, Firebase ve Cloud Firestore",
+      "coreIdea": "Verilerin farklı cihazlar arasında anlık paylaşılması ve yedeklenmesi gerektiğinde bulut tabanlı uzak veri tabanları kullanılır. Bu sistemlerde veri alışverişi genellikle hafif ve insan tarafından okunabilir `JSON` (JavaScript Object Notation) formatında gerçekleşir; süslü parantez `{}` nesneleri, köşeli parantez `[]` dizileri ifade eder. Android'de sıkça kullanılan `Firebase Cloud Firestore`, tablolar yerine koleksiyonlar (collections) ve onların içindeki dokümanlardan (documents) oluşan bir NoSQL veri tabanıdır. Projeye bağlamak için Firebase Konsolu'ndan indirilen `google-services.json` dosyası `app/` klasörüne eklenir ve Gradle bağımlılıkları tanımlanır.",
+      "bulletPoints": [
+        "İlişkisel SQL'deki tablo karşılığı Firestore'da koleksiyon, satır karşılığı ise dokümandır.",
+        "`google-services.json` dosyasının adı değiştirilmemeli ve uygulama paket adıyla (`applicationId`) birebir eşleşmelidir.",
+        "Firestore işlemleri internet üzerinden asenkron çalıştığından sonuçlar `addOnSuccessListener` ve `addOnFailureListener` ile yakalanır.",
+        "Veri ekleme ve güncellemede `HashMap<String, Object>` veya doğrudan model sınıfı kullanılabilir."
+      ],
+      "examTip": "Sınavda SQL (SQLite) ile NoSQL (Firestore) karşılaştırması sorulabilir: SQLite cihaz içi tablo-satır ilişkisel yapıyı, Firestore ise bulut üzerinde koleksiyon-doküman yapısını kullanır.",
+      "commonMistake": "Uzak veri tabanından veri okurken sonucun hemen bir sonraki satırda hazır olacağını sanmak; ağ cevabı `onSuccess` geri çağrısı içinde gelir.",
+      "codeExample": "// Firestore koleksiyonuna doküman ekleme\nFirebaseFirestore db = FirebaseFirestore.getInstance();\nMap<String, Object> urun = new HashMap<>();\nurun.put(\"ad\", \"Kablosuz Fare\");\nurun.put(\"stok\", 25);\n\ndb.collection(\"urunler\")\n  .add(urun)\n  .addOnSuccessListener(docRef -> Log.d(\"FS\", \"Eklendi: \" + docRef.getId()))\n  .addOnFailureListener(e -> Log.e(\"FS\", \"Hata\", e));"
+    },
+    {
+      "heading": "Firebase Authentication ve Firestore Güvenlik Kuralları",
+      "coreIdea": "Uzak veri tabanına kimin erişebileceğini kontrol altına almak için `Firebase Authentication` ve `Firestore Rules` birlikte kullanılır. Authentication servisi e-posta/parola veya Google hesabı ile kayıt, oturum açma, oturum kapatma (`signOut`), şifre sıfırlama ve e-posta doğrulama işlemlerini yönetir; başarılı her kullanıcıya benzersiz bir `User UID` atar. Firestore tarafında ise test aşamasında açık bırakılan okuma/yazma izinleri, üretim aşamasına geçmeden önce yalnızca oturum açmış kullanıcıların kendi verisine erişebileceği kurallarla (`request.auth != null`) sınırlandırılır.",
+      "bulletPoints": [
+        "`createUserWithEmailAndPassword` yeni kullanıcı kaydeder, `signInWithEmailAndPassword` mevcut kullanıcıyı doğrular.",
+        "Uygulama açılışında `mAuth.getCurrentUser()` null değilse kullanıcı oturumu zaten açıktır.",
+        "Her kullanıcının verisini diğerlerinden ayırmak için doküman veya alanlarda `User UID` saklanır.",
+        "Üretim ortamında `allow read, write: if true;` kuralı tüm veri tabanını herkese açık hale getirdiği için kesinlikle kullanılmamalıdır."
+      ],
+      "examTip": "Yazılılarda 'Kullanıcı yalnızca kendi profil belgesini güncelleyebilsin' kuralı sorulursa Firestore Rules içinde `request.auth != null && request.auth.uid == userId` koşulunu yaz.",
+      "commonMistake": "Test modunda başlatılan Firestore güvenlik kurallarını son tarih dolduktan sonra güncellememek (tarih geçince tüm okuma/yazma istekleri reddedilir).",
+      "codeExample": "// Firestore Güvenlik Kuralı Örneği\nrules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /kullanicilar/{userId} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n  }\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Kullanıcının uygulama içinde seçtiği koyu tema ayarını cihazda kalıcı olarak tutmak için `SharedPreferences.Editor` kullanıldığında değişikliğin kaydedilmesini sağlayan metot aşağıdakilerden hangisidir?",
+      "options": [
+        "`commit()` veya `apply()`",
+        "`execSQL()` veya `rawQuery()`",
+        "`onCreate()` veya `onPause()`",
+        "`inflate()` veya `observe()`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`SharedPreferences.Editor` üzerinde yapılan `putBoolean` veya `putString` değişiklikleri ancak `apply()` (asenkron) ya da `commit()` (senkron) çağrıldığında diske yazılır."
+    },
+    {
+      "question": "SQLite veri tabanından `rawQuery` ile elde edilen `Cursor` nesnesindeki kayıtları tek tek okumaya başlamadan önce hangi metot çağrılmalıdır?",
+      "options": [
+        "`cursor.moveToNext()`",
+        "`cursor.execSQL()`",
+        "`cursor.addOnSuccessListener()`",
+        "`cursor.putExtra()`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`Cursor` başlangıçta ilk satırın öncesinde konumlanır; `while (cursor.moveToNext())` ile sonraki satıra geçilerek okuma yapılır."
+    },
+    {
+      "question": "Firebase Cloud Firestore'da ilişkisel veri tabanlarındaki 'tablo' ve 'satır' kavramlarının karşılığı olan iki terim hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Koleksiyon (Collection) ve Doküman (Document)",
+        "Paket (Package) ve Sınıf (Class)",
+        "Activity ve Fragment",
+        "KeyStore ve Manifest"
+      ],
+      "correctIndex": 0,
+      "explanation": "Firestore NoSQL yapısına sahiptir; tablolar yerine koleksiyonlar (collections), satırlar yerine ise alanlar içeren dokümanlar (documents) kullanılır."
+    },
+    {
+      "question": "Bir Android projesini Firebase'e bağlarken Firebase Konsolu'ndan indirilen `google-services.json` dosyası hakkında aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "İçindeki değerler gereksiz olduğundan yalnızca boş bir dosya yeterlidir.",
+        "Dosya adı değiştirilmeden projenin `app/` modül dizinine yerleştirilmelidir.",
+        "`res/drawable` klasörünün içine kopyalanmalıdır.",
+        "Sadece iOS projeleri için gereklidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "`google-services.json` Firebase proje kimliği ve API yapılandırmasını taşır; adı değiştirilmeden `app/` klasörüne konulmalıdır."
+    },
+    {
+      "question": "Aşağıdaki Firestore güvenlik kuralı parçalarından hangisi yalnızca oturum açmış (kimliği doğrulanmış) kullanıcıların okuma yapmasına izin verir?",
+      "options": [
+        "`allow read: if true;`",
+        "`allow read: if request.auth != null;`",
+        "`allow read: if false;`",
+        "`allow read: if request.method == null;`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Firestore kurallarında `request.auth != null` koşulu, isteği gönderen kullanıcının Firebase Authentication ile oturum açmış olmasını zorunlu kılar."
+    }
+  ]
+}

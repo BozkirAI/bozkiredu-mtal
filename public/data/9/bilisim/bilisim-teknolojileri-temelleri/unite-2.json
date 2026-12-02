@@ -1,0 +1,123 @@
+{
+  "id": "9-bilisim-btt-u2",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilişim Teknolojilerinin Temelleri",
+  "unitNumber": 2,
+  "title": "Çevre Birimleri, Bağlantı Portları ve Kurulum",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Giriş, Çıkış ve Çift Yönlü Çevre Birimleri",
+      "coreIdea": "Bilgisayar kasası dışından bağlanarak kullanıcı ile sistem arasındaki etkileşimi sağlayan donanımlara çevre birimi (peripheral) denir. Klavye, fare, tarayıcı, barkod okuyucu ve mikrofon dış dünyadan bilgisayara veri aktardığı için giriş birimidir. Monitör, yazıcı, projeksiyon ve hoparlör işlenmiş sonucu dışarıya sunduğu için çıkış birimidir. Dokunmatik ekran, harici SSD/flash bellek ve ağ bağdaştırıcıları ise hem veri alıp hem veri gönderdiği için çift yönlü birimlerdir.",
+      "examTip": "Yazılı sınavlarda 'Aşağıdakilerden hangisi hem giriş hem çıkış birimidir?' sorusu klasik olarak sorulur. Dokunmatik ekran (hem görüntü verir hem dokunuş algılar) ve harici bellek örneklerini mutlaka hatırla.",
+      "textDiagram": "[ GİRİŞ BİRİMLERİ ]           [ ÇİFT YÖNLÜ ]           [ ÇIKIŞ BİRİMLERİ ]\n- Klavye                      - Dokunmatik Ekran       - Monitör\n- Fare / Grafik Tablet        - Harici Disk / USB      - Yazıcı / Çizici\n- Mikrofon / Web Kamera       - Modem / Ağ Kartı       - Hoparlör / Kulaklık\n- Tarayıcı / Barkod Okuyucu   - Çok İşlevli Yazıcı     - Projeksiyon",
+      "commonMistakes": [
+        "Tarayıcı (scanner) ile yazıcıyı (printer) karıştırmak: Tarayıcı kağıttan bilgisayara aktarır (giriş), yazıcı bilgisayardan kağıda aktarır (çıkış).",
+        "Dokunmatik ekranı sadece çıkış birimi saymak; dokunmatik panel aynı zamanda parmak koordinatını okuyan bir giriş yüzeyidir.",
+        "USB flash belleği bilgisayarın birincil belleği (RAM) ile karıştırmak; harici kalıcı depolama ve çift yönlü veri aktarım aygıtıdır."
+      ]
+    },
+    {
+      "heading": "Görüntü ve Ses Bağlantı Portları",
+      "coreIdea": "Ekran kartından monitöre veya projeksiyona görüntü aktarırken farklı fiziksel ve elektriksel standartlar kullanılır. Eski VGA (D-Sub 15-pin) portu yalnızca analog görüntü taşır ve ses iletmez. HDMI ve DisplayPort ise tamamen dijitaldir; yüksek çözünürlüklü görüntünün yanında çok kanallı sesi de tek kablodan aktarır. Modern dizüstü ve monitörlerde USB-C portu da DisplayPort Alt Mode desteği sayesinde görüntü çıkışı verebilir.",
+      "examTip": "Sınavda VGA ile HDMI/DisplayPort farkı sıkça istenir: VGA'nın analog ve sadece görüntü taşıdığını, HDMI ve DisplayPort'un dijital + ses + yüksek çözünürlük desteklediğini karşılaştırmalı yaz.",
+      "textDiagram": "+--------------+-----------+------------+------------------------------------+\n| Port         | Sinyal    | Ses Aktar? | Notlar                             |\n+--------------+-----------+------------+------------------------------------+\n| VGA (Mavi)   | Analog    | Hayır      | 15 iğneli, eski projeksiyonlarda   |\n| DVI          | Dijital*  | Genelde Yok| *DVI-I analog da taşıyabilir       |\n| HDMI         | Dijital   | Evet       | TV, monitör ve projeksiyonda yaygın|\n| DisplayPort  | Dijital   | Evet       | Yüksek Hz ve kilitli uç yapısı     |\n| 3.5 mm Jak   | Analog    | Evet (Ses) | Yeşil: Çıkış, Pembe: Mikrofon      |\n+--------------+-----------+------------+------------------------------------+",
+      "commonMistakes": [
+        "Bilgisayar kasasında hem anakart hem harici ekran kartı portu varken monitör kablosunu yanlışlıkla anakart çıkışına takıp görüntü alamamak.",
+        "VGA kablosuyla projeksiyona bağlandıktan sonra sesin de projeksiyon hoparlöründen geleceğini beklemek.",
+        "DisplayPort kablolarını çıkarma mandalına basmadan sertçe çekerek port tırnaklarını kırmak."
+      ]
+    },
+    {
+      "heading": "Veri Aktarım Portları: USB Tipleri ve Protokol Farkı",
+      "coreIdea": "USB (Universal Serial Bus) standartlarında fiziksel soket şekli ile veri aktarım hızı iki ayrı kavramdır. Tip-A klasik dikdörtgen uçtur, Tip-B genellikle yazıcı ve tarayıcılarda görülür, Tip-C ise ters-düz takılabilen simetrik modern uçtur. Veri hızı tarafında ise USB 2.0 (480 Mbps), USB 3.2 Gen 1 (5 Gbps, genelde mavi dil) ve USB 3.2 Gen 2 (10 Gbps) ile 40 Gbps hızlara ulaşabilen Thunderbolt/USB4 standartları bulunur.",
+      "examTip": "Öğrencilerin en çok düştüğü tuzak 'Tip-C her zaman en hızlıdır' yanılgısıdır. Yazılıda fiziksel konektör (Tip-A/B/C) ile aktarım standardını (USB 2.0 / 3.2 / Thunderbolt) ayrı başlıklar olarak ifade et.",
+      "textDiagram": "FİZİKSEL UÇ (Şekil)           VERİ PROTOKOLÜ (Hız)\n--------------------          ------------------------------\n[ Tip-A ] (Dikdörtgen)   <--  USB 2.0 (480 Mbps) - Siyah/Beyaz\n[ Tip-B ] (Kare/Yazıcı)  <--  USB 3.2 Gen 1 (5 Gbps) - Mavi\n[ Tip-C ] (Simetrik)     <--  USB 3.2 Gen 2 (10 Gbps) / USB4 / Thunderbolt",
+      "commonMistakes": [
+        "Tip-C kablo görünce otomatik olarak yüksek hızlı veri veya 100W şarj desteklediğini sanmak; sadece USB 2.0 hızında çalışan Tip-C kablolar da vardır.",
+        "USB cihazı veri kopyalama devam ederken doğrudan çekip dosya sistemini bozmak (Güvenli Kaldır kullanılmalı).",
+        "USB kablosunu porta zorlayarak ters takmaya çalışıp iç plastik dili kırmak."
+      ]
+    },
+    {
+      "heading": "Yazıcı Teknolojileri ve Kurulum Süreci",
+      "coreIdea": "Kullanım amacına göre farklı yazıcı teknolojileri seçilir. Mürekkep püskürtmeli yazıcılar renkli fotoğraf ve ev kullanımı için uygundur ancak kartuşları uzun süre kullanılmazsa kuruyabilir. Lazer yazıcılar toz toner, lazer ışığı ve ısıtıcı fırın (fuser) kullanarak hızlı ve düşük sayfa maliyetli baskı alır; ofis ve okullarda tercih edilir. Nokta vuruşlu yazıcılar çok nüshalı fatura/irsaliye basımında, termal yazıcılar ise ısıya duyarlı kağıtla fiş ve etiket basımında kullanılır.",
+      "examTip": "Okul yazılısında senaryo verilir: 'Fatura için 3 nüshalı karbon kağıda basım yapılacak' denirse Nokta Vuruşlu; 'Pos fişi veya kargo barkodu' denirse Termal; 'Hızlı siyah-beyaz sınıf notu' denirse Lazer yazıcıyı seç.",
+      "codeExample": "# Windows PowerShell ile kurulu yazıcıları listeleme ve takılan yazdırma kuyruğunu sıfırlama\nGet-Printer | Format-Table Name, DriverName, PortName, PrinterStatus\n\n# Yazdırma biriktiricisi (Print Spooler) donduğunda hizmeti yeniden başlatma\nRestart-Service -Name Spooler\nGet-PrintJob -PrinterName \"Atolye-Lazer\" | Remove-PrintJob",
+      "commonMistakes": [
+        "Lazer yazıcıların sıvı mürekkep kartuşu kullandığını yazmak; lazer yazıcılar kuru toner tozu ve ısıtıcı ünite kullanır.",
+        "Yazıcı kâğıt sıkıştırdığında kağıdı kâğıt çıkış yönünün tersine sertçe çekerek sensörlere zarar vermek.",
+        "Yazıcı USB veya ağ üzerinden bağlandığında uygun sürücü ve port eşleştirmesini yapmadan çıktı beklemek."
+      ]
+    },
+    {
+      "heading": "Aygıt Sürücüleri (Drivers) ve Tak-Çalıştır (Plug and Play)",
+      "coreIdea": "Aygıt sürücüsü, işletim sisteminin bir donanımla nasıl iletişim kuracağını anlatan tercüman yazılımdır. Tak-Çalıştır (Plug and Play - PnP) özelliği sayesinde modern işletim sistemleri yeni takılan USB fare veya klavyeyi otomatik tanır ve temel sürücüyü yükler. Ancak ekran kartı veya çok işlevli yazıcı gibi aygıtların tüm özelliklerini kullanmak için üreticinin imzalı (WHQL) güncel sürücüsünü kurmak gerekir. Aygıt Yöneticisi'nde sarı ünlem işareti sürücü eksikliği veya çakışma belirtisidir.",
+      "examTip": "Atölye uygulamasında yeni takılan bir donanım çalışmıyorsa izlenecek adımlar sorulur: Fiziksel kablo kontrolü -> Aygıt Yöneticisi durumu -> Sürücü güncelleme/yeniden yükleme -> Yeniden başlatma sırasını unutma.",
+      "codeExample": "# PowerShell ile sorunlu (hata durumu olan) Tak-Çalıştır aygıtlarını tespit etme\nGet-PnpDevice | Where-Object { $_.Status -ne \"OK\" } | Format-Table Status, Class, FriendlyName, InstanceId\n\n# Linux'ta bağlı USB ve PCI çevre birimlerini listeleme\nlsusb\nlspci | grep -i -E \"vga|audio|network\"",
+      "commonMistakes": [
+        "Güvenilir olmayan üçüncü parti 'sürücü bulucu' sitelerden virüslü veya uyumsuz sürücü indirmek.",
+        "Donanım çalışmıyor diye ilk adımda işletim sistemini yeniden kurmaya kalkışmak; önce kablo ve sürücü kontrol edilmelidir.",
+        "Yanlış bit mimarisine (örneğin 64-bit sisteme 32-bit sürücü) ait paket kurmaya çalışmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki çevre birimlerinden hangisi bilgisayarla olan veri akışı yönü bakımından hem giriş hem çıkış birimi olarak görev yapar?",
+      "options": [
+        "Barkod okuyucu",
+        "Dokunmatik ekran",
+        "Lazer yazıcı",
+        "Masaüstü mikrofon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dokunmatik ekran bir yandan görüntüyü kullanıcıya yansıtır (çıkış), diğer yandan parmak dokunuşlarını koordinat olarak sisteme iletir (giriş)."
+    },
+    {
+      "question": "Öğretmen dizüstü bilgisayarını sınıftaki eski bir projeksiyona yalnızca mavi renkli 15 pinli VGA kablosuyla bağlamıştır. Görüntü gelmesine rağmen projeksiyondan ses çıkmamasının temel nedeni nedir?",
+      "options": [
+        "VGA portu yalnızca analog görüntü sinyali taşır, ses sinyali iletmez",
+        "VGA kablosu ters takılmıştır",
+        "Projeksiyonun yalnızca HDMI ile görüntü verebilmesi",
+        "Bilgisayarın RAM kapasitesinin yetersiz olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "VGA analog görüntü aktarım standardıdır ve ses kanalı içermez. Ses için ayrıca 3.5 mm ses kablosu bağlanmalı veya HDMI/DisplayPort kullanılmalıdır."
+    },
+    {
+      "question": "Bir bilişim atölyesinde üç nüshalı kendinden karbonlu fatura basmak için tercih edilmesi gereken en uygun yazıcı türü hangisidir?",
+      "options": [
+        "Mürekkep püskürtmeli yazıcı",
+        "Nokta vuruşlu (Dot Matrix) yazıcı",
+        "Termal fiş yazıcı",
+        "Renkli lazer yazıcı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nokta vuruşlu yazıcılar yazıcı kafasındaki iğnelerle şeride ve kağıda mekanik darbe uyguladığı için çok nüshalı karbon kopyalı evrakları aynı anda basabilir."
+    },
+    {
+      "question": "Aygıt Yöneticisi açıldığında yeni takılan bir ses kartının yanında sarı renkli ünlem işareti görülüyor ve aygıt çalışmıyorsa ilk olarak hangi işlem yapılmalıdır?",
+      "options": [
+        "Anakart BIOS pilini çıkarıp sıfırlamak",
+        "Sabit diski tamamen biçimlendirmek",
+        "Donanım üreticisinin uygun ve güncel sürücüsünü yüklemek veya güncellemek",
+        "Kasa güç kaynağını daha yüksek watt değerli modelle değiştirmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aygıt Yöneticisi'ndeki sarı ünlem işareti genellikle eksik, bozuk veya uyumsuz aygıt sürücüsünü gösterir; üreticinin doğru sürücüsü kurulmalıdır."
+    },
+    {
+      "question": "USB bağlantı standartlarıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "USB Tip-C şekline sahip her kablo mutlaka 40 Gbps hızında veri aktarır",
+        "USB 2.0 fiziksel olarak Tip-A dışında hiçbir soket türünde üretilemez",
+        "Fiziksel soket tipi (Tip-A, Tip-C) ile veri aktarım hızı standardı (USB 2.0, USB 3.2) birbirinden farklı kavramlardır",
+        "USB aygıtları bilgisayar çalışırken hiçbir zaman algılanamaz, her seferinde yeniden başlatma gerekir"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tip-A, Tip-B ve Tip-C konnektörün fiziksel şeklini belirtirken; USB 2.0 veya USB 3.2 veri protokolünü ve bant genişliğini tanımlar."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "11-bilisim-sis-u7",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sunucu İşletim Sistemleri",
+  "unitNumber": 7,
+  "title": "Sunucu Performansını İzleme",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Sunucu Performansının Artırılması ve Görsel Efekt Ayarları",
+      "coreIdea": "Sunucu donanım kaynaklarının (CPU, RAM, disk ve ağ) çalışan roller ile sanal makineler arasında verimli kullanılabilmesi için gereksiz görsel yüklerin azaltılması ve kurulum modunun doğru seçilmesi gerekir.",
+      "bulletPoints": [
+        "Windows Server kurulurken grafik arayüzsüz ve düşük kaynak tüketen 'Server Core' veya grafik yönetim kolaylığı sunan 'Desktop Experience' (Masaüstü Deneyimi) ortamlarından biri seçilir.",
+        "Masaüstü sürümünde görsel efektler ve pencere animasyonları işlemci ile bellekten pay aldığı için yalnızca uzaktan/hizmet odaklı çalışan sunucularda performans kaybına yol açabilir.",
+        "Bilgisayar Özellikleri -> Gelişmiş sistem ayarları -> Performans Ayarları penceresinde görsel efektler için 'Bilgisayarım için en iyi olanı Windows seçsin', 'En iyi görünüm için ayarla', 'En iyi performans için ayarla' ve 'Özel' seçenekleri bulunur.",
+        "Sunucu rollerine daha fazla donanım kaynağı bırakmak için 'En iyi performans için ayarla' seçilerek tüm gereksiz görsel efektler kapatılabilir veya 'Özel' seçimiyle yalnızca gerekli olanlar bırakılabilir."
+      ],
+      "examTip": "Okul yazılılarında performans ayarlarının konumu ve seçenekleri sorulur: 'Sistem Özellikleri -> Gelişmiş -> Performans Ayarları' yolunda maksimum hız için 'En iyi performans için ayarla' seçeneği kullanılır.",
+      "commonMistake": "Aynı fiziksel sunucuda birden çok sanal sunucu veya ağır rol çalıştırırken tüm görsel efektleri açık bırakıp donanımın yalnızca yetersiz olduğunu düşünmek kaynak planlaması hatasıdır.",
+      "textDiagram": "[Sunucu Performans Optimizasyon Seçenekleri]\n\n  Kurulum Seçimi  : Server Core (En yüksek performans) vs. Desktop Experience (GUI)\n                         |\n  GUI Performans  : Sistem Özellikleri -> Gelişmiş -> Performans -> Ayarlar\n                         |-- En iyi görünüm için ayarla (Tüm efektler açık)\n                         |-- En iyi performans için ayarla (Tüm efektler kapalı - Önerilen)\n                         +-- Özel (Seçili efektler)"
+    },
+    {
+      "heading": "Görev Yöneticisi (Task Manager) ile Anlık Kaynak ve Hizmet İzleme",
+      "coreIdea": "Görev Yöneticisi, sunucuda çalışan uygulamaları, oturum açmış kullanıcıları, arka plan hizmetlerini ve anlık donanım kullanım yüzdelerini hızla gözlemleyip müdahale etmeyi sağlayan yerleşik araçtır.",
+      "bulletPoints": [
+        "Görev Yöneticisi arama çubuğundan, 'Ctrl+Alt+Delete' menüsünden veya 'taskmgr' komutuyla açılır; 'İşlemler' sekmesinde çalışan uygulamaların CPU, Bellek, Disk ve Ağ yüzdeleri görülür.",
+        "İşlemler sekmesinde yanıt vermeyen veya kaynağı aşırı tüketen bir uygulamaya sağ tıklanarak 'Görevi sonlandır', 'Dosya konumunu aç' veya 'Özellikler' işlemleri yapılabilir.",
+        "'Performans' sekmesi CPU, Bellek ve Ethernet (Ağ) kullanımlarını zamana bağlı gerçek zamanlı grafiklerle sunar.",
+        "'Kullanıcılar' sekmesi oturum açmış kullanıcıların toplam kaynak tüketimini gösterir; 'Ayrıntılar' sekmesi süreçlerin çalışma önceliğini (Set Priority) ayarlamaya, 'Hizmetler' sekmesi ise sunucu servislerini başlatıp durdurmaya yarar."
+      ],
+      "examTip": "Yazılılarda Görev Yöneticisi sekmelerinin görevleri karıştırılmamalıdır: CPU/Bellek/Ethernet grafikleri 'Performans' sekmesinde, kullanıcı bazlı tüketim 'Kullanıcılar'da, işlem önceliği değiştirme ise 'Ayrıntılar' sekmesinde yer alır.",
+      "commonMistake": "Bir uygulamanın çalışma önceliğini 'İşlemler' veya 'Hizmetler' sekmesinde aramak yerine 'Ayrıntılar' sekmesinde ilgili sürece sağ tıklamak gerekir.",
+      "codeExample": "# Görev Yöneticisini Açma ve PowerShell ile Süreç / Hizmet İzleme\ntaskmgr\n\n# En çok CPU tüketen ilk 5 süreci listeleme\nGet-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name, Id, CPU, WorkingSet\n\n# Çalışan sunucu hizmetlerini (servisleri) kontrol etme ve yeniden başlatma\nGet-Service | Where-Object {$_.Status -eq \"Running\"}\nRestart-Service -Name \"W3SVC\""
+    },
+    {
+      "heading": "Performans İzleyicisi (Performance Monitor) ve Sayaç Analizi",
+      "coreIdea": "Performans İzleyicisi (perfmon), işlemci, bellek, fiziksel disk ve ağ arabirimi bileşenlerini 'sayaç' (counter) adı verilen sayısal metriklerle zamana bağlı izleyip günlük ve rapor üreten gelişmiş izleme aracıdır.",
+      "bulletPoints": [
+        "Sunucu Yöneticisi -> Araçlar menüsünden açılan Performans İzleyicisi, ilk ekranda İşlemci Bilgileri, Bellek, Fiziksel Disk ve Ağ Arabirimi için anlık 'Sistem Özeti' değerlerini sunar.",
+        "Sol menüden 'Performans İzleyicisi' seçildiğinde eklenen sayaçların verileri Satır Grafik (çizgi), Sütun Grafik (histogram) veya Rapor biçiminde görüntülenir; pasta grafik seçeneği yoktur.",
+        "Grafiğe yeni metrik eklemek için 'Ctrl+N' (Sayaç Ekle), seçili sayacı silmek için 'Del', grafik türünü değiştirmek için 'Ctrl+G' kısayolları kullanılır.",
+        "İnceleme sırasında veri akışını duraklatmak veya devam ettirmek için 'Ctrl+F', dondurulmuş veriyi adım adım ilerletmek için 'Ctrl+U', çizgi rengi/kalınlığı için 'Ctrl+Q' kısayolundan yararlanılır."
+      ],
+      "examTip": "Okul sınavlarında iki ayrıntı sık sorulur: 1) Performans İzleyicisi'ndeki grafik türleri Satır, Sütun ve Rapor'dur (Pasta grafik yoktur!). 2) Yeni sayaç ekleme kısayolu 'Ctrl+N', grafik türü değiştirme 'Ctrl+G', akışı dondurma 'Ctrl+F'dir.",
+      "commonMistake": "Performans İzleyicisi ile Kaynak İzleyicisi'ni karıştırmak yaygındır; uzun süreli sayaç ekleme, grafik türünü değiştirme ve günlük (log) verisi tutma özellikleri Performans İzleyicisi'ne aittir.",
+      "codeExample": "# Performans İzleyicisini Başlatma ve PowerShell ile Sayaç Verisi Okuma\nperfmon\n\n# İşlemci kullanım yüzdesi ve kullanılabilir bellek sayaçlarını anlık okuma\nGet-Counter -Counter \"\\Processor(_Total)\\% Processor Time\", \"\\Memory\\Available MBytes\"\n\n# 5 örnek boyunca disk kuyruk uzunluğunu kaydetme\nGet-Counter -Counter \"\\PhysicalDisk(_Total)\\Current Disk Queue Length\" -SampleInterval 2 -MaxSamples 5"
+    },
+    {
+      "heading": "Kaynak İzleyicisi (Resource Monitor) ile Uygulama Bazlı Analiz",
+      "coreIdea": "Kaynak İzleyicisi (resmon), sunucudaki CPU, Bellek, Disk ve Ağ kaynaklarının hangi çalışan uygulamalar ve TCP bağlantıları tarafından ne ölçüde kullanıldığını grafiksel olarak ayrıntılı izler.",
+      "bulletPoints": [
+        "Sunucu Yöneticisi -> Araçlar menüsünden veya 'resmon' komutuyla açılan araçta beş sekme yer alır: Genel Bakış, CPU, Bellek, Disk ve Ağ.",
+        "'Genel Bakış' sekmesi tüm donanım kategorilerindeki aktif uygulamaları listeler ve sağ panelde dört kaynağı aynı anda grafik olarak gösterir.",
+        "CPU, Bellek, Disk veya Ağ sekmelerinde istenen uygulamanın solundaki onay kutucuğu işaretlenerek grafiklerin yalnızca seçilen uygulamalara göre filtrelenmesi sağlanabilir.",
+        "Özellikle 'Disk' sekmesi hangi sürecin hangi dosyaya okuma/yazma yaptığını, 'Ağ' sekmesi ise işlemlerin ağ etkinliğini, açık TCP bağlantılarını ve dinlenen portları ortaya çıkarır."
+      ],
+      "examTip": "Sınavda 'Aşağıdakilerden hangisi Kaynak İzleyicisi sekmelerinden biri değildir?' sorusu gelirse dikkat: Sekmeler 'Genel Bakış, CPU, Bellek, Disk ve Ağ'dır; 'İşlemler' veya 'Hizmetler' Görev Yöneticisi'ne aittir.",
+      "commonMistake": "Bir sürecin tam olarak hangi dosyayı diske yazdığını veya hangi uzak IP'ye TCP bağlantısı açtığını görmek için Görev Yöneticisi'ne bakıp yetersiz kalmak yerine Kaynak İzleyicisi (Disk/Ağ sekmeleri) kullanılmalıdır.",
+      "textDiagram": "[Kaynak İzleyicisi (resmon) Sekme Haritası]\n  |\n  |-- Genel Bakış : CPU + Disk + Ağ + Bellek özet listeleri ve 4'lü grafik\n  |-- CPU         : İşlemler, hizmetler, tutamaçlar (handles) ve modüller\n  |-- Bellek      : Fiziksel bellek tahsisi, çalışma kümesi ve sabit hatalar\n  |-- Disk        : Disk etkinliği yapan süreçler, dosya yolları ve yanıt süresi\n  +-- Ağ          : Ağ etkinliği, TCP bağlantıları ve dinleme bağlantı noktaları"
+    },
+    {
+      "heading": "Olay Görüntüleyici (Event Viewer) ile Sistem Günlüklerini İnceleme",
+      "coreIdea": "Olay Görüntüleyici, sunucuda kullanıcılar, uygulamalar ve işletim sistemi çekirdeği tarafından gerçekleştirilen tüm etkinliklerin kayıtlarını Bilgi, Uyarı ve Hata düzeylerinde sınıflandırarak denetler.",
+      "bulletPoints": [
+        "Olay Görüntüleyici (eventvwr.msc) üç bölümlü bir arayüze sahiptir: Sol bölmede günlük kategorileri, orta bölmede olay listesi ve ayrıntıları, sağ bölmede ise filtreleme ve kaydetme eylemleri bulunur.",
+        "Windows Günlükleri altında beş temel kategori yer alır: Uygulama (Application), Güvenlik (Security), Kur (Setup), Sistem (System) ve İletilen Olaylar (Forwarded Events).",
+        "Her kayıt temel olarak 'Bilgi' (olağan çalışma), 'Uyarı' (olası risk/yaklaşan sorun) veya 'Hata' (hizmet kesintisi/işlev kaybı) kategorilerinden biriyle işaretlenir.",
+        "Orta listeden bir olay seçildiğinde Event ID (Olay Kimliği), kaynak bileşen ve arızanın kök nedenini açıklayan ayrıntılı mesaj alt bölmede incelenir."
+      ],
+      "examTip": "Yazılılarda Olay Görüntüleyici'deki üç olay düzeyini (Bilgi, Uyarı, Hata) ve sol taraftaki temel günlük kategorilerini (Uygulama, Güvenlik, Kur, Sistem, İletilen Olaylar) bilmek kritik önem taşır.",
+      "commonMistake": "Sunucudaki bir servis çöktüğünde veya oturum açma hatası yaşandığında yalnızca Performans İzleyicisi'ne bakıp Olay Görüntüleyici'deki Event ID ve Hata kayıtlarını incelememek sorunun kaynağını bulmayı geciktirir.",
+      "codeExample": "# Olay Görüntüleyicisini Açma ve PowerShell ile Son Sistem Hatalarını Sorgulama\neventvwr.msc\n\n# Sistem günlüğündeki son 10 Hata (Error) ve Uyarı (Warning) kaydını listeleme\nGet-WinEvent -FilterHashtable @{LogName='System'; Level=2,3} -MaxEvents 10 | \n  Format-Table TimeCreated, Id, LevelDisplayName, ProviderName -AutoSize"
+    },
+    {
+      "heading": "Sunucu Güncellenmesi, Etkin Saatler ve Güncelleme Yönetimi",
+      "coreIdea": "Sunucu işletim sistemindeki güvenlik açıklarını kapatmak, yazılım hatalarını gidermek ve kararlılığı korumak için güncelleme paketleri düzenli denetlenmeli, ancak çalışma saatlerini aksatmayacak biçimde yönetilmelidir.",
+      "bulletPoints": [
+        "Güncelleme denetimi 'Başlat -> Ayarlar -> Güncelleştirme ve Güvenlik' (veya Server Core'da sconfig) üzerinden yapılır ve uygun paketler 'Şimdi yükle' komutuyla kurulur.",
+        "'Etkin saatleri değiştir' ayarı sayesinde sunucunun yoğun kullanıldığı mesai saatleri tanımlanarak bu aralıkta otomatik yeniden başlatma yapılması önlenir.",
+        "Bir güncelleme sonrasında sunucu rollerinde veya uygulamalarda uyumsuzluk çıkarsa 'Güncelleştirme geçmişini görüntüle -> Güncelleştirmeleri kaldır' yoluyla sorunlu paket geri alınabilir.",
+        "Gelişmiş seçenekler içindeki duraklatma özelliğiyle güncellemeler acil durumlarda en fazla 35 günlüğüne ertelenebilir; büyük kurumsal ağlarda ise onay ve dağıtım WSUS (Windows Server Update Services) ile merkezîleştirilir."
+      ],
+      "examTip": "Sınavda iki sayısal/işlevsel ayrıntı öne çıkar: Yoğun mesai saatlerinde yeniden başlatmayı önleyen ayar 'Etkin Saatler', güncellemelerin ertelenebileceği maksimum süre ise '35 gün'dür.",
+      "commonMistake": "Mesai ortasında güncelleme yükleyip Etkin Saatler ayarını yapılandırmadan sunucunun otomatik yeniden başlamasına izin vermek, ağdaki tüm kullanıcıların bağlantısının kesilmesine yol açar.",
+      "codeExample": "# PowerShell ile Yüklü Güncellemeleri Listeleme ve Sorunlu Paketi Kaldırma\nGet-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10 HotFixID, Description, InstalledOn\n\n# Belirli bir KB güncellemesini sessiz biçimde kaldırma örneği (CMD/PowerShell)\nwusa /uninstall /kb:5034129 /quiet /norestart\n\n# Server Core ortamında güncelleme menüsü için:\nsconfig"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Windows Server'da gereksiz pencere animasyonlarını ve görsel efektleri kapatarak donanım kaynaklarını sunucu hizmetlerine ayırmak için 'Sistem Özellikleri -> Gelişmiş -> Performans Ayarları' altında hangi seçenek işaretlenmelidir?",
+      "options": [
+        "En iyi görünüm için ayarla",
+        "En iyi performans için ayarla",
+        "Masaüstü deneyimini zorla",
+        "Etkin saatleri devre dışı bırak"
+      ],
+      "correctIndex": 1,
+      "explanation": "'En iyi performans için ayarla' seçeneği işletim sistemindeki tüm gereksiz görsel efektleri devre dışı bırakarak CPU ve bellek kaynaklarının sunucu rollerine ayrılmasını sağlar."
+    },
+    {
+      "question": "Görev Yöneticisi üzerinde çalışan bir uygulamanın çalışma önceliğini (Priority) değiştirmek isteyen bir sistem yöneticisi hangi sekmeyi kullanmalıdır?",
+      "options": [
+        "Performans",
+        "Kullanıcılar",
+        "Ayrıntılar",
+        "Genel Bakış"
+      ],
+      "correctIndex": 2,
+      "explanation": "Görev Yöneticisi'nin 'Ayrıntılar' sekmesinde listelenen işlemlere sağ tıklandığında 'Öncelik ayarla' seçeneğiyle sürecin işlemci önceliği değiştirilebilir."
+    },
+    {
+      "question": "Performans İzleyicisi (perfmon) aracında sayaç verileri aşağıdaki görselleştirme türlerinden hangisiyle gösterilebilir?",
+      "options": [
+        "Yalnızca Pasta Grafik ve Dağılım Grafiği",
+        "Satır Grafik, Sütun Grafik ve Rapor",
+        "Üç Boyutlu Ağ Haritası ve Pasta Grafik",
+        "Yalnızca HTML Metin Günlüğü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Performans İzleyicisi eklenen sayaç verilerini Satır Grafik (çizgi), Sütun Grafik (histogram) ve Rapor olmak üzere üç biçimde gösterebilir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi Kaynak İzleyicisi (Resource Monitor) penceresinde yer alan sekmelerden biri değildir?",
+      "options": [
+        "Genel Bakış",
+        "CPU",
+        "Disk",
+        "Hizmetler"
+      ],
+      "correctIndex": 3,
+      "explanation": "Kaynak İzleyicisi'nde Genel Bakış, CPU, Bellek, Disk ve Ağ sekmeleri bulunur; 'Hizmetler' ise Görev Yöneticisi'nin sekmelerinden biridir."
+    },
+    {
+      "question": "Sunucu işletim sisteminin mesai saatlerinde otomatik olarak yeniden başlatılmasını önlemek ve sorun çıkaran bir güncellemeyi geri almak için sırasıyla hangi özellikler kullanılır?",
+      "options": [
+        "Etkin saatleri değiştir ve Güncelleştirme geçmişinden Güncelleştirmeleri kaldır",
+        "Olay Görüntüleyici ve Görev Yöneticisi -> Görevi sonlandır",
+        "Kaynak İzleyicisi -> Ağ sekmesi ve Performans İzleyicisi Ctrl+N",
+        "Güncellemeleri 365 gün duraklat ve Server Core kurulumu"
+      ],
+      "correctIndex": 0,
+      "explanation": "'Etkin saatleri değiştir' sunucunun yoğun kullanıldığı saatlerde otomatik yeniden başlatmayı engeller; 'Güncelleştirme geçmişini görüntüle -> Güncelleştirmeleri kaldır' ise hatalı yamayı sistemden kaldırır."
+    }
+  ]
+}

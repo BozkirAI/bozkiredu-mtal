@@ -1,0 +1,120 @@
+{
+  "id": "12-bilisim-bz-u6",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 6,
+  "title": "Blok Zincir Yazılım Geliştirme",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Blok Zincir Oluşturma: Kayıtlar, Bloklar ve Kriptografik Bağ",
+      "coreIdea": "Yazılım geliştirme perspektifinden bakıldığında bir blok zincir ağı iki temel yapı taşının birleşiminden oluşur: kayıtlar ve bloklar. Kayıtlar bölümünde yalnızca kullanıcılar arası para transferleri değil; ağın amacına göre görsel, ses veya video gibi farklı dijital içerikler de referans ya da veri olarak tutulabilir. Bu kayıtlar belirli kurallarla bir araya getirilerek blokların içine yazılır. Bir bloğun oluşturulup zincire güvenli biçimde bağlanabilmesi için hem kriptografik özet (hash) algoritmaları hem de dijital imza mekanizmaları birlikte kullanılır; böylece sonradan eklenecek yeni kayıtların doğruluğu ve bütünlüğü garanti altına alınır.",
+      "bulletPoints": [
+        "Kayıtlar; para aktarımı, görsel, ses veya video gibi blok zincirde saklanmak istenen içerikleri barındırır.",
+        "Kayıtlar tek başına değil belirli gruplar hâlinde birleştirilerek blokların içine yazılır.",
+        "Blok oluşturulurken veri bütünlüğü için hash algoritmaları ve kimlik doğrulaması için dijital imza kullanılır.",
+        "Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde değil, genel amaçlı programlanabilir blok zincirde akıllı sözleşme geliştirilir."
+      ],
+      "examTip": "Ünite sonu sorularında Eşten-eşe Elektronik Nakit Ödeme Sistemi ile genel amaçlı programlanabilir blok zincir farkına dikkat et: akıllı sözleşmeler genel amaçlı programlanabilir blok zincirde oluşturulur.",
+      "commonMistake": "Blok zincir kayıtlarında yalnızca finansal para transferi verilerinin tutulabildiğini düşünüp görsel, ses veya video gibi içeriklerin kaydedilemeyeceğini sanmak.",
+      "textDiagram": "[Kayıtlar: Transfer / Görsel / Ses / Video]\n                     |\n                     v (Birleştirme + Hash + Dijital İmza)\n[Blok N-1] <--- [Blok N] <--- [Blok N+1 (Yeni Kayıtlar)]"
+    },
+    {
+      "heading": "Ganache ile Blokları ve Akıllı Sözleşmeleri İzleme",
+      "coreIdea": "Blok zincir yazılımı geliştirirken yazılan akıllı sözleşmelerin ağa nasıl etki ettiğini doğrudan gerçek bir ağda test etmek maliyetli ve yavaştır. Bu nedenle geliştirme sürecinde 'Ganache' gibi yerel test araçları kullanılır. Ganache, akıllı sözleşmelerin çalıştırılması sonucunda oluşan blokları, blokların içindeki ham verileri, gerçekleşen transfer işlemlerini ve ağa dağıtılmış akıllı sözleşmeleri görsel bir arayüz üzerinden anlık olarak izlemeye olanak tanır. Geliştirici için blok zincire eklenen her yeni kaydı ve durum değişimini adım adım görebilmek hata ayıklama açısından büyük önem taşır.",
+      "bulletPoints": [
+        "Ganache, akıllı sözleşmeler çalıştırıldığında oluşan blokları görsel olarak izlemek için kullanılan araçtır.",
+        "Blokların içindeki veriler, işlem detayları (transactions) ve dağıtılan sözleşmeler tek ekrandan takip edilir.",
+        "Blok zincire yeni eklenen her verinin beklenen şekilde yazılıp yazılmadığını doğrulamayı kolaylaştırır.",
+        "Yerel test ortamında hızlı geri bildirim vererek geliştirme sürecini güvenli hâle getirir."
+      ],
+      "examTip": "Yazılı sınavlarda 'Ganache nedir, ne işe yarar?' sorusunun tam cevabı: 'Akıllı sözleşme çalıştırılmasıyla oluşan blokların, işlemlerin ve sözleşmelerin görsel olarak izlenmesi için kullanılır.'",
+      "commonMistake": "Ganache'ın kendi başına yeni bir kripto para birimi veya akıllı sözleşme programlama dili olduğunu sanmak.",
+      "textDiagram": "[Akıllı Sözleşme Çalıştırılır] ---> [Ganache Yerel Blok Zincir Ağı]\n                                                |\n              +---------------------------------+---------------------------------+\n              v                                 v                                 v\n   [Blok İçeriği İzleme]            [İşlem (Tx) Takibi]              [Sözleşme Durumu]"
+    },
+    {
+      "heading": "Akıllı Sözleşme ile Kripto Para Oluşturma ve Dağıtım Süreci",
+      "coreIdea": "Genel amaçlı ilk programlanabilir blok zincirde geliştiriciler, kendi yazdıkları akıllı sözleşmeler aracılığıyla özel kripto paralar üretebilir ve kullanıcıların herhangi bir aracıya ihtiyaç duymadan birbirine ödeme yapmasını sağlayabilir. Bir kripto para sözleşmesi yazıldıktan sonra çalışır hâle gelmesi için iki temel yazılım adımı izlenir: önce yazılan Solidity kodu derlenerek (Compile) sanal makinenin anlayacağı baytkoda dönüştürülür, ardından oluşturulan sözleşme test veya ana blok zincir ağına dağıtılır (Deploy). Dağıtım tamamlandığında sözleşmenin fonksiyonları çağrılarak bakiye üretimi ve transfer işlemleri test edilir.",
+      "bulletPoints": [
+        "Programlanabilir blok zincirde akıllı sözleşmeyi yazan geliştirici kendi kripto para mantığını tanımlayabilir.",
+        "Kullanıcılar sözleşme kuralları içinde aracısız şekilde birbirine bakiye gönderebilir ve ödeme alabilir.",
+        "1. Adım (Compile): Yazılan akıllı sözleşme kodunun söz dizimi kontrol edilir ve baytkoda derlenir.",
+        "2. Adım (Deploy): Derlenen sözleşme ağa yüklenerek çalıştırılabilir bir sözleşme adresine kavuşur."
+      ],
+      "examTip": "Uygulama sınavlarında akıllı sözleşmeyi çalıştırmadan önce sırasıyla 'Compile' (Derleme) ve ardından 'Deploy' (Dağıtma) adımlarının yapıldığını unutma.",
+      "commonMistake": "Akıllı sözleşme kodunu yazdıktan sonra derleme (Compile) ve ağa dağıtım (Deploy) yapmadan doğrudan kullanıcıların cüzdanında çalışabileceğini sanmak.",
+      "codeExample": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract BasitKriptoPara {\n    address public sahip;\n    mapping(address => uint256) public bakiyeler;\n\n    constructor(uint256 baslangicArzi) {\n        sahip = msg.sender;\n        bakiyeler[msg.sender] = baslangicArzi;\n    }\n\n    function gonder(address alici, uint256 miktar) public {\n        require(bakiyeler[msg.sender] >= miktar, \"Yetersiz bakiye\");\n        bakiyeler[msg.sender] -= miktar;\n        bakiyeler[alici] += miktar;\n    }\n}"
+    },
+    {
+      "heading": "ERC-20 Standardı ve Kendi Tokenını Geliştirme",
+      "coreIdea": "Kendi bağımsız blok zinciri yerine genel amaçlı ilk programlanabilir blok zincirin altyapısı üzerinde akıllı sözleşmeyle oluşturulan kripto para birimlerine 'token' (jeton) adı verilir. Farklı geliştiricilerin ürettiği tokenların cüzdanlar, borsalar ve DApp'lerle sorunsuz uyumlu çalışabilmesi için ortak kurallar gerekir; bu ortak arayüz kuralına 'ERC-20' standardı denir. Ders uygulamasında da örneklendiği gibi geliştiriciler ERC-20 uyumlu bir akıllı sözleşme kodlayıp (örneğin Ayse tokenı) derleyip deploy ettiklerinde toplam arz, bakiye sorgulama ve transfer gibi standart fonksiyonlara sahip kendi dijital varlıklarını dakikalar içinde ağa kazandırabilir.",
+      "bulletPoints": [
+        "Token (Jeton): Mevcut programlanabilir blok zincir ağı üzerinde akıllı sözleşmeyle üretilen dijital varlıktır.",
+        "ERC-20: Genel amaçlı ilk programlanabilir blok zincirinde token oluşturmak için geliştirilen ortak standarttır.",
+        "Standart Fonksiyonlar: totalSupply, balanceOf, transfer, approve ve transferFrom ile cüzdan uyumluluğu sağlar.",
+        "Deploy edilen token sözleşmesi, ağdaki cüzdan ve izleme araçlarında standart bakiye olarak görüntülenebilir."
+      ],
+      "examTip": "Sınavda ERC-20 tanımı sorulduğunda bunun 'Tokenlar için genel amaçlı ilk programlanabilir blok zincirinde geliştirilen standart' olduğunu net biçimde seç.",
+      "commonMistake": "ERC-20 standardının Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde veya yalnızca donanım hafıza tiplerini belirlemek için geliştirildiğini sanmak.",
+      "codeExample": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\n// ERC-20 Mantığında Örnek Token Sözleşmesi\ncontract AyseToken {\n    string public name = \"Ayse\";\n    string public symbol = \"AYSE\";\n    uint8 public decimals = 18;\n    uint256 public totalSupply;\n    mapping(address => uint256) public balanceOf;\n\n    constructor(uint256 _arz) {\n        totalSupply = _arz * (10 ** uint256(decimals));\n        balanceOf[msg.sender] = totalSupply;\n    }\n\n    function transfer(address _alici, uint256 _deger) public returns (bool) {\n        require(balanceOf[msg.sender] >= _deger, \"Yetersiz token\");\n        balanceOf[msg.sender] -= _deger;\n        balanceOf[_alici] += _deger;\n        return true;\n    }\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "ERC-20 ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "Sadece Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde madencilik için kullanılır.",
+        "Tokenlar için genel amaçlı ilk programlanabilir blok zincirinde geliştirilen standarttır.",
+        "Akıllı sözleşmelerde kullanılan geçici bellek türünü belirler.",
+        "Blok başlıklarındaki zaman damgası formatını tanımlar."
+      ],
+      "correctIndex": 1,
+      "explanation": "ERC-20, genel amaçlı ilk programlanabilir blok zincir üzerinde geliştirilen tokenların (jetonların) uyumlu çalışması için tanımlanan standarttır."
+    },
+    {
+      "question": "Blok zincir yazılım geliştirme sürecinde kullanılan Ganache aracının temel görevi nedir?",
+      "options": [
+        "Akıllı sözleşmelerin çalıştırılmasıyla oluşan blokları ve işlemleri görsel olarak izlemek",
+        "Donanım cüzdanlarındaki özel anahtarları çevrimdışı saklamak",
+        "ASIC madencilik cihazlarının fan hızını ayarlamak",
+        "Yalnızca kredi kartı ödeme ağ geçidi kurmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ganache, yerel geliştirme ortamında akıllı sözleşmelerin ürettiği blokları, içerikleri, işlemleri ve sözleşmeleri görsel olarak izlemek için kullanılır."
+    },
+    {
+      "question": "Blok zincir yapısıyla ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+      "options": [
+        "Blok zincir dağıtık bir veri tabanı olarak ifade edilebilir.",
+        "Blok zincir bloklar ve kayıtlardan meydana gelir.",
+        "Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde akıllı sözleşmeler geliştirilir.",
+        "Akıllı sözleşmeler yazılan koda göre otomatik olarak çalışır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Akıllı sözleşmeler ve ERC-20 tokenlar Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde (Blok Zincir 1.0) değil, genel amaçlı programlanabilir blok zincirde (Blok Zincir 2.0) oluşturulur."
+    },
+    {
+      "question": "Bir akıllı sözleşmeyi blok zincir ağı üzerinde çalıştırılabilir hâle getirmek için izlenen iki temel adım hangi seçenekte doğru sırayla verilmiştir?",
+      "options": [
+        "Deploy -> Compile",
+        "Compile -> Deploy",
+        "Halving -> Fork",
+        "Broadcast -> Nonce"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce yazılan akıllı sözleşme kodu derlenir (Compile), ardından üretilen baytkod ağa dağıtılır (Deploy)."
+    },
+    {
+      "question": "Blok zincirde bir bloğun oluşturulma sürecinde kayıtların birleştirilerek bütünlüğünün korunması için aşağıdakilerden hangileri kullanılır?",
+      "options": [
+        "Kriptografik özet (hash) algoritmaları ve dijital imza",
+        "Yalnızca düz metin dosyası ve parola",
+        "Sadece merkezî SQL sunucusu",
+        "Modem hızı ve ekran çözünürlüğü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kayıtlar blokların içine yazılırken veri bütünlüğü ve kimlik doğrulaması için kriptografik özet algoritmaları ile dijital imza kullanılır."
+    }
+  ]
+}

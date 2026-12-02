@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-sgt-u8",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 8,
+  "title": "SQL Injection ve Man in the Middle (MITM)",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "SQL Injection (SQLi) Zafiyeti ve Saldırı Türleri",
+      "coreIdea": "SQL Injection, kullanıcıdan alınan girdi değerlerinin filtrelenmeden doğrudan veritabanı sorgu cümlesine eklenmesi sonucu saldırganın sorgu mantığını değiştirerek yetkisiz veri okumasına veya veriyi bozmasına yol açan kritik bir zafiyettir.",
+      "bulletPoints": [
+        "In-Band (Classic) SQLi: Sonuçlar aynı iletişim kanalı üzerinden görülür; Error Based hata mesajlarından veritabanı tür/sürüm bilgisi sızdırır, Union Based ise ORDER BY ile sütun sayısını bulup UNION SELECT ile ek veri çeker.",
+        "Blind (Kör) SQLi: Ekranda doğrudan veri veya SQL hatası gösterilmez; Boolean Based doğru/yanlış (True/False) sayfa farkından, Time Based ise SLEEP() gecikmesinden çıkarım yapar.",
+        "Out-of-Band (OOB) SQLi: Yanıtın doğrudan görülmediği durumlarda veritabanı sunucusunun dışarıya DNS veya HTTP isteği göndermesini tetikleyerek veri sızdırır.",
+        "Başarılı bir SQLi saldırısı yalnızca parola ve kart bilgilerinin sızmasına değil, veri silinmesine veya sistemde kalıcı arka kapı açılmasına da neden olabilir."
+      ],
+      "examTip": "Yazılılarda SQLi türlerini gruplamayı iyi bil: In-Band (Error & Union), Blind (Boolean & Time) ve Out-of-Band; özellikle UNION SELECT kullanabilmek için ana sorgu ile sütun sayısının eşit olması şarttır.",
+      "commonMistake": "Uygulama ekranda SQL hata mesajı göstermediğinde SQL Injection açığının kesinlikle bulunmadığını sanmak yanlıştır; Blind (Boolean veya Time Based) yöntemlerle açık hâlâ sömürülebilir.",
+      "textDiagram": "[SQL Injection Sınıflandırması]\n  |-- 1. In-Band (Aynı Kanal) : Error Based (Hata mesajı) | Union Based (UNION SELECT)\n  |-- 2. Blind (Kör)          : Boolean Based (True/False farkı) | Time Based (SLEEP gecikmesi)\n  |-- 3. Out-of-Band (Dış)    : Sunucudan dış DNS/HTTP isteği tetikleme"
+    },
+    {
+      "heading": "SQLi Denetimi (DVWA/sqlmap) ve Güvenli Kodlama Önlemleri",
+      "coreIdea": "SQL Injection açıklarını bulmak için DVWA gibi kasıtlı zafiyetli eğitim ortamlarında sqlmap ile otomatik tarama yapılırken, kalıcı çözüm parametreli sorgular ve en az yetki ilkesiyle güvenli kod yazmaktır.",
+      "bulletPoints": [
+        "DVWA (Damn Vulnerable Web Application), SQLi testlerini yasal ve güvenli bir yerel laboratuvarda pratik etmek için kullanılan eğitim uygulamasıdır.",
+        "sqlmap (-u hedef URL, --dbs veritabanları, -D veritabanı, --tables tablolar, -T tablo, --columns sütunlar, -C sütun, --dump veri dökümü) açıkları otomatik analiz eder.",
+        "En etkili yazılımsal önlem kullanıcı girdisini SQL komutu olarak yorumlatmayan Parametreli Sorgular (Prepared Statements / PDO) kullanmaktır.",
+        "Veritabanı kullanıcısına yalnızca gereken komut yetkisi (en az yetki) verilmeli, detaylı teknik hata mesajları kullanıcıya gösterilmemeli, yamalar güncel tutulmalı ve parolalar hashlenmelidir."
+      ],
+      "examTip": "Okul yazılılarında 'SQL Injection'a karşı alınabilecek en güçlü yazılımsal önlem nedir?' sorusunda mutlaka 'Parametreli Sorgu (Prepared Statement)' ve 'En Az Yetki İlkesi' cevaplarını belirt.",
+      "commonMistake": "Yalnızca istemci tarafında JavaScript ile girdi kontrolü yapmanın veya sadece tek tırnağı engellemenin SQLi'yi tamamen durduracağını düşünmek yanlıştır; doğrulama sunucuda parametreli sorguyla yapılmalıdır.",
+      "codeExample": "// GÜVENSİZ PHP Kodu (Doğrudan metin birleştirme -> SQLi açığı!)\n$sql = \"SELECT ad, soyad FROM users WHERE id = '\" . $_GET['id'] . \"'\";\n\n// GÜVENLİ PHP PDO Kodu (Prepared Statement -> Girdi asla komut olarak çalışmaz)\n$stmt = $pdo->prepare('SELECT ad, soyad FROM users WHERE id = :id');\n$stmt->execute(['id' => $_GET['id']]);"
+    },
+    {
+      "heading": "Man in the Middle (MITM) Atağı ve Saldırı Türleri",
+      "coreIdea": "Man in the Middle (Ortadaki Adam) saldırısı, haberleşen iki tarafın (örneğin istemci ile sunucu veya modem) iletişim yolunun arasına gizlice yerleşerek trafiği dinleme, değiştirme veya yönlendirme tekniğidir.",
+      "bulletPoints": [
+        "Sahte Erişim Noktası (Fake AP): Saldırgan gerçek Wi-Fi cihazına de-authentication göndererek bağlantıları koparır ve benzer bir SSID adıyla kendi sahte ağını yayınlayıp tüm trafiği üzerine çeker.",
+        "ARP Sahtekârlığı (ARP Spoofing): Aynı yerel ağda sahte ARP mesajları göndererek kurbanın ve modemin ARP tablolarını zehirler, paketlerin kendi makinesi üzerinden akmasını sağlar.",
+        "DNS Sahtekârlığı (DNS Spoofing): Kullanıcının gitmek istediği alan adının IP çözümlemesini değiştirerek tarayıcıyı saldırganın hazırladığı sahte bir sunucuya yönlendirir.",
+        "Saldırgan aynı fiziksel/yerel ağda bulunduğunda dış ağ saldırılarına kıyasla çok daha hızlı ve derin zarar verebilir."
+      ],
+      "examTip": "MITM saldırı türleri (Sahte Erişim Noktası, ARP Spoofing, DNS Spoofing) ile MITM sırasında uygulanan teknikleri (Sniffing, Paket Enjeksiyonu, Oturum Çalma, SSL Strip) birbirinden ayırt et.",
+      "commonMistake": "MITM saldırılarının yalnızca kablolu ağlarda veya yalnızca kamuya açık kafelerde olabileceğini düşünmek yanlıştır; kablosuz ağlarda Sahte AP ile, yerel ağlarda ARP Spoofing ile gerçekleşebilir.",
+      "textDiagram": "[Normal İletişim]  İstemci <===============================> Modem / Sunucu\n\n[MITM Saldırısı]   İstemci <---> [Saldırgan (Araya Girer)] <---> Modem / Sunucu\n                                   |-- 1. Sahte Erişim Noktası (Fake AP)\n                                   |-- 2. ARP Sahtekârlığı (ARP Spoofing)\n                                   |-- 3. DNS Sahtekârlığı (DNS Spoofing)"
+    },
+    {
+      "heading": "MITM Saldırı Teknikleri: Sniffing, Enjeksiyon, Oturum Çalma, SSL Strip",
+      "coreIdea": "Araya girmeyi başaran bir saldırgan yalnızca pasif dinlemeyle kalmaz; akan paketlere zararlı içerik enjekte edebilir, aktif oturum çerezlerini çalabilir veya şifreli bağlantıyı düşürmeye çalışabilir.",
+      "bulletPoints": [
+        "Paket Koklama (Sniffing): Ağ kartı Promiscuous (karma/seçici olmayan) moda alınarak ağ üzerinden geçen tüm paket içerikleri okunur.",
+        "Paket Enjeksiyonu: İletişim akışı içindeki bir indirme veya sayfa yanıtı değiştirilerek kullanıcının beklediği dosyanın yerine aynı isimli zararlı yazılım indirilebilir.",
+        "Oturum Çalma (Session Hijacking): Giriş yapıldıktan sonra tarayıcıda saklanan oturum çerezleri veya belirteçler ele geçirilerek parola bilmeden hesaba erişilir.",
+        "SSL Çalma (SSL Strip): Kullanıcının HTTPS bağlantısı yerine şifresiz HTTP bağlantısı üzerinden iletişim kurmaya zorlanmasıdır; HSTS, HttpOnly/Secure çerez bayrakları ve tam TLS doğrulaması bu riski azaltır."
+      ],
+      "examTip": "Sınavda 'SSL Strip' tekniğinin amacı (HTTPS trafiğini HTTP'ye düşürerek veriyi açık metin okumak) ve 'Oturum Çalma'da neyin hedeflendiği (session cookie/token) sıkça sorulur.",
+      "commonMistake": "Web sitesinde bir kez giriş yaptıktan sonra oturum çerezlerinin şifresiz ağda korunaklı olduğunu düşünmek yanlıştır; Secure ve HttpOnly bayrağı olmayan çerezler kolayca çalınır.",
+      "textDiagram": "[SSL Strip Girişimi]  İstemci <--(HTTP Açık)-- [Saldırgan] <--(HTTPS Şifreli)-- [Web Sunucusu]\n\n[Modern Savunma]      Tarayıcı HSTS (Strict-Transport-Security) zorlar -> HTTP'ye düşüş reddedilir!\n                      Çerezlerde Secure + HttpOnly bayrağı -> Çalınma ve JS erişimi engellenir."
+    },
+    {
+      "heading": "Bettercap Aracı ile Ağ Analizi ve MITM Savunması",
+      "coreIdea": "Bettercap, Go dilinde yazılmış modüler bir ağ izleme ve MITM test aracıdır; yerel ağlardaki ARP zafiyetlerini laboratuvar ortamında doğrulayarak ağ yöneticilerinin doğru savunma kurallarını belirlemesine yardımcı olur.",
+      "bulletPoints": [
+        "Bettercap dışında Ettercap, Mitmproxy, Burp Suite, Hetty ve Proxy.py de trafik araya girme ve analiz çalışmalarında kullanılan araçlardır.",
+        "Bettercap '-iface eth0' parametresiyle dinlenecek arayüzü seçer; 'net.probe on' çevredeki cihazları tarar ve 'net.show' IP-MAC-üretici tablosunu listeler.",
+        "'arp.spoof' modülü fullduplex ayarıyla hem hedefe hem modeme sahte ARP bilgisi gönderir, 'net.sniff on' ise yakalanan DNS/HTTP trafiğini gerçek zamanlı gösterir.",
+        "Kurumsal ağları MITM'den korumak için switchlerde DHCP Snooping + Dynamic ARP Inspection (DAI), DNSSEC, sertifika doğrulama ve kablosuz ağlarda WPA2-AES/WPA3 kullanılmalıdır."
+      ],
+      "examTip": "Bettercap komutları yazılıda sıkça test edilir: 'net.probe on' cihaz keşfi başlatır, 'net.show' cihazları tabloda gösterir, 'net.sniff on' ise paket dinlemeyi açar.",
+      "commonMistake": "Bettercap'in Kali Linux içinde her sürümde kurulu geldiğini sanmak veya 'net.probe' ile 'net.show' komutlarının görevini karıştırmak sınavlarda puan kaybettirir.",
+      "codeExample": "# İzole Sanal Lab Ortamında Bettercap Doğrulama Komutları\nsudo bettercap -iface eth0\n» net.probe on                    # Yerel ağdaki cihazların IP ve MAC adreslerini keşfet\n» net.show                        # Bulunan cihazları tablo hâlinde görüntüle\n» set arp.spoof.fullduplex true   # Hem hedef hem ağ geçidi yönünü analiz et\n» set arp.spoof.targets 192.168.56.102\n» arp.spoof on\n» net.sniff on                    # Akan HTTP/DNS trafiğini gerçek zamanlı izle"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir web uygulamasında kullanıcı ID alanı incelenirken ekranda doğrudan veritabanı hatası veya veri çıktısı görülmediği hâlde '1' sleep(5)#' ifadesiyle sayfa yanıtının 5 saniye geciktiği tespit ediliyor. Bu durum hangi SQL Injection türünü gösterir?",
+      "options": [
+        "Error Based SQL Injection",
+        "Union Based SQL Injection",
+        "Time Based Blind SQL Injection",
+        "Out-of-Band SQL Injection"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sunucu yanıtındaki bilinçli zaman gecikmeleri (SLEEP vb.) üzerinden açığın varlığını doğrulama tekniği Time Based Blind SQL Injection'dır."
+    },
+    {
+      "question": "Yazılım geliştiricilerin web uygulamalarında SQL Injection zafiyetini kökünden önlemek için başvurması gereken en etkili kodlama yöntemi aşağıdakilerden hangisidir?",
+      "options": [
+        "Parametreli sorgular (Prepared Statements) kullanmak",
+        "Tüm veritabanı hata mesajlarını kullanıcıya ayrıntılı yazdırmak",
+        "Web uygulamasına veritabanı yönetici (root/sa) yetkisi vermek",
+        "Kullanıcı parolalarını düz metin olarak tabloda tutmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Parametreli sorgular (Prepared Statements), kullanıcıdan gelen veriyi SQL komutundan ayrı tutarak sorgu yapısının dışarıdan değiştirilmesini engeller."
+    },
+    {
+      "question": "Bir saldırganın var olan 'OkulWiFi' erişim noktasını de-authentication paketleriyle devre dışı bırakıp 'OkulWiFi-2' adıyla kendi kablosuz yayınını açarak kullanıcı trafiğini üzerine çektiği MITM yöntemi hangisidir?",
+      "options": [
+        "SQL Injection",
+        "Sahte Erişim Noktası (Fake Access Point)",
+        "Time Based Enjeksiyon",
+        "SSL Strip"
+      ],
+      "correctIndex": 1,
+      "explanation": "Meşru erişim noktasına benzer isimle sahte bir kablosuz ağ yayınlayarak kullanıcıları kendi ağına bağlama yöntemi Sahte Erişim Noktası (Fake AP) saldırısıdır."
+    },
+    {
+      "question": "MITM saldırısı sırasında kullanıcının tarayıcısı ile sunucu arasındaki şifreli HTTPS iletişimini şifresiz HTTP bağlantısına düşürerek verileri açık metin okumaya çalışan teknik hangisidir?",
+      "options": [
+        "Paket enjeksiyonu",
+        "Oturum çalma",
+        "SSL Çalma (SSL Strip)",
+        "ARP tablosu listeleme"
+      ],
+      "correctIndex": 2,
+      "explanation": "SSL Strip, araya girilen trafikte HTTPS bağlantısını HTTP'ye indirgeyerek trafiği düz metin hâline getirmeye çalışır."
+    },
+    {
+      "question": "Bettercap aracında yerel ağda keşfedilen cihazların IP adreslerini, MAC adreslerini ve üretici bilgilerini tablo hâlinde ekrana getiren komut aşağıdakilerden hangisidir?",
+      "options": [
+        "net.probe on",
+        "net.show",
+        "arp.ban on",
+        "help"
+      ],
+      "correctIndex": 1,
+      "explanation": "'net.probe on' tarama servisini başlatırken, 'net.show' keşfedilen cihazların IP, MAC ve üretici bilgilerini düzenli bir tabloda listeler."
+    }
+  ]
+}

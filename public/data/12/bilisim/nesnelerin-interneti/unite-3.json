@@ -1,0 +1,146 @@
+{
+  "id": "12-bilisim-iot-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesnelerin İnterneti",
+  "unitNumber": 3,
+  "title": "Nesnelerin İnternetinde Programlama",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Blok Temelli Programlama ve Simülasyon Aracı",
+      "coreIdea": "IoT yazılımları metin tabanlı dillerin yanı sıra sözdizimi (syntax) kurallarını ezberlemeden mantık kurmayı sağlayan blok temelli programlama araçlarıyla da geliştirilebilir. Sürükle-bırak bloklarla yazılan algoritmalar arka planda Python, JavaScript veya PHP kodlarına dönüştürülebilir. Ağ simülasyon araçlarında `main.visual` dosyası üzerinden fonksiyon blokları oluşturularak hareket sensörü okuma (0 veya 1023 değeri), kapı/ışık tetikleme ve e-posta bildirimleri kurgulanabilir. Ayrıca akıllı ev simülasyonlarında fan, pencere ve termostat gibi cihazların cep telefonundaki IoT Monitör ekranında listelenebilmesi için tüm cihazların Gateway ile aynı kablosuz ağ adına (SSID) ve doğru IoT Server ayarına sahip olması gerekir.",
+      "bulletPoints": [
+        "Blok programlama, noktalı virgül veya parantez hatası yapmadan algoritma ve fonksiyon mantığını kurmayı kolaylaştırır.",
+        "Simülasyonda cihazlar IoT Monitör ekranında görünmüyorsa Config > IoT Server bölümünde Home Gateway seçilmelidir.",
+        "Cep telefonu ve diğer kablosuz IoT nesnelerinin iletişim kurabilmesi için Gateway ile aynı SSID değerine bağlanması şarttır.",
+        "Termostat koşulları (Conditions > Add) ile oda sıcaklığı 20 °C üzerindeyse fanı açıp pencereyi kapatan kurallar yazılır."
+      ],
+      "examTip": "Yazılılarda 'IoT Monitör ekranında cihaz listesi boşsa hangi ayar kontrol edilmelidir?' sorusu sık sorulur; yanıt olarak hem IoT Server (Home Gateway) tercihini hem de SSID eşleşmesini belirt.",
+      "commonMistake": "Simülasyonda cihazları çalışma alanına ekledikten sonra IoT Server ayarı yapmadan IoT Monitör'de doğrudan görünmelerini beklemek.",
+      "textDiagram": "SİMÜLASYONDA AKILLI EV BAĞLANTI KONTROLÜ:\n[Termostat / Fan / Pencere] --(IoT Server: Home Gateway)--> [Home Gateway (SSID: EvAgi)]\n                                                                     ^\n[Cep Telefonu -> IoT Monitör] -------(Wireless SSID: EvAgi)---------+"
+    },
+    {
+      "heading": "Python ile Programlama ve Veri İşleme Süreci",
+      "coreIdea": "Python, sade sözdizimi ve zengin kütüphane desteğiyle IoT projelerinde en yaygın kullanılan dillerden biridir. Döngüler (`while`, `for`), kullanıcı tanımlı fonksiyonlar (`def`), koşullu ifadeler (`if/elif/else`) ve `random.randint()` gibi hazır modüller sensör kontrolünde temel yapı taşlarıdır. IoT sistemlerinde veri işleme süreci ise ham verinin bilgiye dönüştürülmesini kapsar: sensörün ölçtüğü tekil '28' değeri işlenmemiş ham veridir (data); bunun 'Oda sıcaklığı 28 °C, fan çalıştırılmalı' sonucuna dönüşmesi ise bilgidir. Veri işleme planlanırken hedeflenen çıktının kullanılabilirliği ve ölçüm güncelleme sıklığı (örneğin 10 veya 60 saniyede bir kayıt) mutlaka belirlenmelidir.",
+      "bulletPoints": [
+        "Ham veri (data) tek başına anlam taşımayan ölçüm iken, işlenip bağlama oturtulmuş çıktı bilgi (information) olur.",
+        "Veri işleme döngüsünde istenilen çıktı netleştirilmeli ve sensör okuma/güncelleme periyodu doğru ayarlanmalıdır.",
+        "Python fonksiyonları tekrarlayan sensör okuma ve hesaplama görevlerini modüler hâle getirir.",
+        "`while` döngüsü belirli bir koşul sağlandığı sürece (örneğin sayı tahmin veya sürekli sensör izleme) kodu çalıştırır."
+      ],
+      "examTip": "Sınavda 'Aşağıdakilerden hangisi işlenmemiş yapıdadır?' tarzı sorularda ham ölçümün 'Veri (Data)' olduğunu işaretle; ayrıca `def` ile basit bir alan/ortalama veya sıcaklık kontrol fonksiyonu yazabilmeye hazır ol.",
+      "commonMistake": "Sensörden gelen ham sayıyı doğrudan bilgi sanmak ve veri güncelleme sıklığını (interval) aşırı sık tutarak ağ ile veri tabanını kilitlemek.",
+      "codeExample": "import random\n\ndef sicaklik_durumu(deger):\n    if deger >= 26:\n        return \"Yüksek Sıcaklık - Fan Açık\"\n    return \"Normal Sıcaklık - Bekleme\"\n\n# 1-50 arası tek sayıların toplamı (while döngüsü örneği)\nsayi, toplam = 1, 0\nwhile sayi <= 50:\n    toplam += sayi\n    sayi += 2\nprint(\"Tek toplam:\", toplam, \"| Örnek durum:\", sicaklik_durumu(random.randint(18, 32)))"
+    },
+    {
+      "heading": "API Mimarisi: SOAP, REST ve HTTP Durum Kodları",
+      "coreIdea": "Farklı donanım ve yazılımların birbirinin iç yapısını bilmeden veri alışverişi yapabilmesi için API (Application Programming Interface - Uygulama Programlama Arayüzü) kullanılır. Eski ve katı kurallı SOAP API mesajları XML biçimindedir ve zorunlu bir `Envelope` kök elemanı içinde `Header` ve `Body` bölümleri taşır. Günümüz IoT sistemlerinde ise hafifliği nedeniyle HTTP metotlarını (GET, POST vb.) kullanan ve genellikle JSON formatında yanıt döndüren REST / RESTful API mimarisi tercih edilir. Örneğin NodeMCU ile DHT22'den okunan veriler URL parametreleri veya POST ile yerel XAMPP sunucusundaki PHP/MySQL API'ye gönderilip kaydedilebilir. İsteğin sonucu sunucunun döndürdüğü HTTP durum kodlarıyla anlaşılır.",
+      "bulletPoints": [
+        "SOAP mesajında `Envelope` tüm isteği saran zorunlu XML köküdür; `Header` üst bilgiyi, `Body` asıl veriyi taşır.",
+        "REST API dilden ve işletim sisteminden bağımsızdır; kaynaklara URL üzerinden erişir ve hafif JSON çıktısı üretir.",
+        "HTTP GET metodu veri okumak/listelemek için, POST metodu ise yeni kayıt oluşturmak veya veri göndermek için kullanılır.",
+        "HTTP durum kodlarında 200 (OK) başarıyı, 404 (Not Found) kaynak yokluğunu, 500 ise sunucu hatasını bildirir."
+      ],
+      "examTip": "Yazılılarda SOAP ile REST farkını (XML vs JSON, ağır vs hafif yapı) ve HTTP GET/POST görevleri ile 200, 400, 404, 500 durum kodlarının anlamlarını mutlaka bil.",
+      "commonMistake": "Yeni kayıt ekleme işlemi olan POST yerine yalnızca okuma amaçlı GET metodunu kullanmak ya da SOAP'ın JSON döndürdüğünü sanmak.",
+      "codeExample": "<!-- SOAP Mesaj İskeleti -->\n<soap:Envelope>\n  <soap:Header>...</soap:Header>\n  <soap:Body><Sicaklik>24.5</Sicaklik></soap:Body>\n</soap:Envelope>\n\n// REST API JSON Yanıt Örneği (HTTP 200 OK)\n{\n  \"cihaz\": \"nodemcu-01\",\n  \"sicaklik\": 24.5,\n  \"nem\": 58.2,\n  \"durum\": \"kaydedildi\"\n}"
+    },
+    {
+      "heading": "Kod Güvenliği: SQL, XPath, HTML Enjeksiyon ve XSS",
+      "coreIdea": "IoT cihazlarının web panelleri ve veri tabanı API'leri, kullanıcıdan gelen girdiler filtrelenmeden işlendiğinde ciddi saldırılara açık hâle gelir. SQL Injection açığında saldırgan form alanlarına özel SQL ifadeleri yazarak veri tabanındaki kayıtları veya gizli anahtarları ele geçirebilir; XPath Injection ise aynı mantıkla XML sorgularını manipüle eder. HTML Injection zafiyetinde giriş alanlarına enjekte edilen HTML kodları sayfada çalıştırılır ve kullanıcılar sahte giriş panellerine yönlendirilerek sosyal mühendislikle kimlik bilgileri çalınabilir. Cross-Site Scripting (XSS) açığında ise zararlı HTML, CSS ve JavaScript kodları başka kullanıcıların tarayıcısında izinsiz çalıştırılır.",
+      "bulletPoints": [
+        "Kullanıcı adı, şifre veya sensör etiketi gibi dış girdiler sorguya eklenmeden önce mutlaka filtrelenip doğrulanmalıdır.",
+        "SQL Injection önlemi için parametreli sorgular (Prepared Statements) kullanılmalı, hata mesajları gizlenmelidir.",
+        "HTML Injection ve XSS açıkları tarayıcıda sahte arayüzler çizdirerek kullanıcı oturum ve parolalarını çalmaya yarar.",
+        "Çıktı kodlama (output encoding) ve karakter temizleme (sanitization) web tabanlı IoT panellerinde zorunludur."
+      ],
+      "examTip": "Sınavda 'HTML, CSS ve JavaScript ile hazırlanmış zararlı kodların kullanıcının tarayıcısında izinsiz çalışmasına yol açan açık nedir?' sorusunun cevabı Cross-Site Scripting (XSS) olacaktır.",
+      "commonMistake": "Yalnızca tarayıcı tarafında (HTML/JS ile) alan kontrolü yapmanın sunucu ve veri tabanı enjeksiyonlarını önlemeye yeteceğini düşünmek.",
+      "textDiagram": "ENJEKSİYON SALDIRISI VE KORUNMA:\n[Kullanıcı Girdisi: ' OR 1=1 --] ---> (Filtresiz SQL) ---> [Yetkisiz Veri Tabanı Erişimi!]\n[Kullanıcı Girdisi: ' OR 1=1 --] ---> (Parametreli Sorgu / Filtre) ---> [Güvenli Düz Metin İşlemi]"
+    },
+    {
+      "heading": "Raspberry Pi Donanımı, İşletim Sistemi ve Linux Komutları",
+      "coreIdea": "Raspberry Pi, üzerinde tam bir işletim sistemi çalıştırabilen kredi kartı boyutunda bir tek kart bilgisayardır (SBC); yalnızca Pico modeli mikrodenetleyici kartı olarak tasarlanmıştır. Model A+, B+, 4 gibi sürümlerde genellikle 40 adet GPIO pini bulunur; Raspberry Pi 400 ise klavye içine entegre edilmiş bilgisayardır. Cihaza Raspberry Pi Imager aracıyla grafik arayüzlü 'Raspberry Pi OS with desktop' veya yalnızca terminal üzerinden yönetilen hafif 'Raspberry Pi OS Lite' kurulabilir. Terminal ekranında dosya ve ağ yönetimi için temel Linux komutları kullanılır: `ls`, `pwd`, `mkdir`, `cp -R`, `cat`, `date`, `gzip`, `ifconfig`, `iwconfig`, `hostname -I` ve `wget`.",
+      "bulletPoints": [
+        "`ls` dizin içeriğini listeler, `pwd` bulunulan tam dizin yolunu gösterir, `mkdir` yeni klasör oluşturur.",
+        "`cp -R` dizinleri alt klasörleriyle kopyalar, `gzip -d` sıkıştırılmış dosyayı açar, `gzip -r` alt dizinleri arşivler.",
+        "`ifconfig` ağ arayüzlerini, `iwconfig` bağlı kablosuz ağı, `hostname -I` ise cihazın IP adresini gösterir.",
+        "`wget` komutu internet üzerindeki dosya veya paketlerin doğrudan terminalden indirilmesini sağlar."
+      ],
+      "examTip": "Linux komutları yazılıda boşluk doldurma veya çoktan seçmeli olarak mutlaka gelir: `ls` (listeleme), `gzip` (sıkıştırma/arşivleme) ve `hostname -I` (IP öğrenme) komutlarını karıştırma.",
+      "commonMistake": "Arayüzsüz çalışan Raspberry Pi OS Lite sürümünde masaüstü ortamı açmaya çalışmak ya da `cp` komutuna `-R` vermeden klasör kopyalamayı denemek.",
+      "codeExample": "# Raspberry Pi Temel Terminal Komutları\npwd                     # Bulunulan dizin yolunu yazdır\nls -la                  # Dizin içeriğini detaylı listele\nmkdir iot_projesi       # Yeni dizin oluştur\ncp -R eski_kod/ yedek/  # Klasörü alt dizinleriyle kopyala\nhostname -I             # Raspberry Pi'nin IP adresini öğren\ngzip -d arsiv.txt.gz    # Sıkıştırılmış dosyayı aç"
+    },
+    {
+      "heading": "Raspberry Pi ile Python Donanım ve Ev Otomasyonu",
+      "coreIdea": "Raspberry Pi üzerindeki 40 GPIO pini sayesinde Python (Mu editörü) ve `RPi.GPIO` kütüphanesi kullanılarak gerçek dünya donanımları kontrol edilebilir. LED yakıp söndürme devresinde 220-330 Ω koruma direnci kullanılır; HC-SR04 ultrasonik sensöründe ise Echo pininden gelen 5V sinyali Raspberry Pi'nin 3.3V GPIO pinine zarar vermemesi için iki 1 kΩ dirençle gerilim bölünür. Ayrıca RC522 RFID okuyucu (`sudo pip install pi-rc522`), kondansatörlü LDR ışık ölçümü, 5V micro servo motor, PIR hareket sensörü ve 10 kΩ pull-up dirençli DHT22 projeleri yapılabilir. `adafruit-io` kütüphanesi kurularak oluşturulan panodaki butonlarla dünyanın herhangi bir yerinden Raspberry Pi'deki lamba/röle MQTT üzerinden yönetilebilir.",
+      "bulletPoints": [
+        "HC-SR04 sensöründen dönen 5V Echo sinyali, Raspberry Pi GPIO pinlerini korumak için dirençlerle 3.3V seviyesine düşürülür.",
+        "Ev otomasyonu projesinde PIR sensör hareket algıladığında röle üzerinden lambayı 20 saniye yakıp RFID/buzzer ile güvenlik sağlanır.",
+        "Uzaktan kontrol için `pip3 install RPi.GPIO` ve `pip3 install adafruit-io` paketleri kurulup API Key tanımlanır.",
+        "Terminal üzerinden `python3 led.py` çalıştırılarak Adafruit IO bulut panosuyla anlık donanım senkronizasyonu kurulur."
+      ],
+      "examTip": "Raspberry Pi GPIO pinlerinin 3.3V lojik seviyeyle çalıştığını, bu yüzden LED için 220-330 Ω seri direnç ve 5V sensör çıkışları için gerilim bölücü direnç kullanıldığını yazılılarda örnek ver.",
+      "commonMistake": "Raspberry Pi GPIO pinlerini Arduino gibi 5V dayanıklı sanıp HC-SR04 Echo pinini veya yüksek akımlı röleyi koruma/bölücü olmadan doğrudan bağlamak.",
+      "codeExample": "import RPi.GPIO as GPIO\nimport time\n\nLED_PIN = 18\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(LED_PIN, GPIO.OUT)\n\nfor _ in range(5):\n    GPIO.output(LED_PIN, GPIO.HIGH)\n    time.sleep(1)\n    GPIO.output(LED_PIN, GPIO.LOW)\n    time.sleep(1)\n\nGPIO.cleanup()"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir simülasyon ortamında akıllı ev cihazları ve cep telefonu ağa eklendiği hâlde IoT Monitör penceresinde hiçbir cihaz listelenmiyorsa ilk olarak hangi ayar kontrol edilmelidir?",
+      "options": [
+        "Cihazların Config > IoT Server ayarının Home Gateway olarak seçilip seçilmediği",
+        "Bilgisayarın ekran parlaklığı ve tema ayarları",
+        "HTML enjeksiyon filtrelerinin kapatılıp kapatılmadığı",
+        "Python sürümünün 2.x olup olmadığı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cihazların IoT Monitör'de görünebilmesi için tüm uç nesnelerin Config > IoT Server bölümünde Home Gateway seçeneğinin aktif olması ve kablosuz ağ adının (SSID) eşleşmesi gerekir."
+    },
+    {
+      "question": "Raspberry Pi terminal ekranında bulunulan dizinin içindeki dosya ve klasörleri listelemek için hangi Linux komutu kullanılır?",
+      "options": [
+        "pwd",
+        "mkdir",
+        "ls",
+        "gzip"
+      ],
+      "correctIndex": 2,
+      "explanation": "`ls` komutu bulunulan dizinin içeriğini listeler; `pwd` mevcut dizin yolunu gösterir, `mkdir` klasör oluşturur ve `gzip` dosya sıkıştırır."
+    },
+    {
+      "question": "API üzerinden yapılan bir istek sonucunda işlemin başarıyla tamamlandığını veya kaynağın bulunamadığını istemciye bildiren sayısal göstergelere ne ad verilir?",
+      "options": [
+        "GPIO pin numaraları",
+        "HTTP durum kodları",
+        "SOAP Envelope etiketleri",
+        "SSID tanımlayıcıları"
+      ],
+      "correctIndex": 1,
+      "explanation": "API yanıtlarında dönen HTTP durum kodları (örneğin 200 OK, 404 Not Found, 500 Internal Server Error) isteğin başarılı olup olmadığını ve hata nedenini bildirir."
+    },
+    {
+      "question": "Kullanıcıların veri girişi yaptığı alanlara yerleştirilen zararlı HTML, CSS ve JavaScript kodlarının başka kullanıcıların tarayıcısında izinsiz çalışmasına yol açan güvenlik açığı hangisidir?",
+      "options": [
+        "Cross-Site Scripting (XSS)",
+        "Veri sıkıştırma hatası",
+        "Pull-Up direnç kaçağı",
+        "Statik IP çakışması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cross-Site Scripting (XSS), doğrulanmamış girdiler üzerinden tarayıcıda zararlı istemci tarafı betiklerin (JavaScript/HTML/CSS) çalıştırılmasına imkân veren kritik bir web açığıdır."
+    },
+    {
+      "question": "IoT sistemlerinde veri ve bilgi kavramları karşılaştırıldığında aşağıdakilerden hangisi 'işlenmemiş veri (data)' örneğidir?",
+      "options": [
+        "Sera sıcaklığı 30 °C'yi aştığı için soğutma fanının çalıştırılması raporu",
+        "Aylık elektrik tüketiminin geçen aya göre %12 arttığını gösteren grafik özeti",
+        "DHT22 sensöründen tek başına okunan ham '27.4' sayısal değeri",
+        "Hareket algılandığında yöneticiye gönderilen güvenlik uyarı e-postası"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tek başına '27.4' ölçümü bağlamdan yoksun işlenmemiş veridir; bu değerin anlamlandırılıp yorumlanması veya karara dönüşmesi ise bilgiyi oluşturur."
+    }
+  ]
+}

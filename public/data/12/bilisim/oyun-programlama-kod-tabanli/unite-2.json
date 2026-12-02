@@ -1,0 +1,222 @@
+{
+  "id": "12-bilisim-opkt-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Oyun Programlama (Kod Tabanlı)",
+  "unitNumber": 2,
+  "title": "Karakter ve Çevre Düzenleme",
+  "estimatedMinutes": 55,
+  "summaryCards": [
+    {
+      "heading": "Oyun Senaryosu ve Plan Taslağı Hazırlama",
+      "coreIdea": "Bir oyun projesine doğrudan kod yazarak başlamak yerine önce oyunun kimliğini ve kurallarını netleştiren bir senaryo plan taslağı hazırlanır. Bu taslak; oyunun adı, türü, hedef kitlesi, ana hikâyesi, ana ve yardımcı karakter özellikleri, oyuncunun dünyayla etkileşim kuracağı temel mekanikler, diyalog akışı ve oyunun bitiş koşullarını tek belgede özetler. Taslak yalnızca ön hazırlıkta bırakılmaz; fikir aşamasından prototip, içerik üretimi ve test süreçlerine kadar geliştirme yaşam döngüsünün tamamında rehber olarak güncellenir.",
+      "bulletPoints": [
+        "Senaryo taslağında oyun türü (bulmaca, macera, simülasyon vb.) mekanik ve görsel dili doğrudan belirler.",
+        "Oyun mekaniği bölümünde puan kazanma, engel aşma, görev tamamlama ve seviye atlama kuralları somutlaştırılır.",
+        "Diyalog ve etkileşim başlığı oyuncunun diğer karakterler veya arayüz üzerinden nasıl ipucu ve geri bildirim alacağını tanımlar.",
+        "Bitiş koşulları oyunun hangi başarı veya başarısızlık durumunda sonlanacağını ve ödül sistemini netleştirir."
+      ],
+      "examTip": "Okul yazılılarında oyun senaryosu taslağının temel bölümleri ile senaryonun sadece başta değil tüm geliştirme sürecinde kullanıldığı bilgisi sorulur.",
+      "commonMistake": "Oyun senaryosunu yalnızca hikâye metni sanıp oynanış mekaniği, kontrol kuralları ve bitiş şartlarını taslağa eklememek.",
+      "codeExample": "// Örnek Oyun Senaryosu Taslak Şablonu\nOyun Adı      : Kelime Macerası\nTür           : Eğitici / 3B Platform-Bulmaca\nAna Karakter  : Yazım Avcısı (Zıplama ve yön kontrolü)\nOyun Mekaniği : Doğru yazıma +10 puan, yanlış yazıma -2 puan\nOyun Bitişi   : Belirlenen soru sayısı tamamlanır veya süre sıfırlanır",
+      "textDiagram": "Oyun Geliştirme Sürecinde Senaryo Döngüsü:\n[Fikir & Senaryo Taslağı] ---> [Prototip & Oyun Motoru]\n         ^                              |\n         |                              v\n[Test & Geri Bildirim] <--- [Görsel / Ses / Kod Üretimi]"
+    },
+    {
+      "heading": "Oyun Senaryosunda Görsel ve İşitsel İçerik Planlaması",
+      "coreIdea": "Oyun atmosferini güçlendiren ve oyuncuyu sanal dünyaya bağlayan iki ana duyusal sütun görsel ve işitsel içeriklerdir. Görsel ögeler karakter tasarımları, arka plan manzaraları, kullanıcı arayüzü bileşenleri ve parçacık efektleriyle oyuncunun dikkati ve algısını yönlendirir. İşitsel ögeler ise arka plan müzikleri, çarpışma/buton ses efektleri ve karakter seslendirmeleriyle sahneye duygusal derinlik katar. Başarılı bir projede kullanılan grafik stili ve ses paleti, seçilen oyun türü ve hikâye tonuyla uyumlu bir bütünlük oluşturur.",
+      "bulletPoints": [
+        "Görsel ve işitsel içerikler oyuncuya anlık geri bildirim verir (örneğin doğru cevapta parlak efekt ve olumlu ses çalması).",
+        "Bulmaca oyunlarında sakinleştirici arka plan müziği ve net arayüz simgeleri tercih edilirken, aksiyon oyunlarında tempolu sesler öne çıkar.",
+        "Ses ve grafiklerin dengesiz kullanımı oyuncunun dikkatinin dağılmasına ve kullanıcı deneyiminin zayıflamasına yol açar.",
+        "Senaryo taslağı hazırlanırken sahnelerde ihtiyaç duyulacak karakter, çevre, efekt ve ses listesi en baştan planlanır."
+      ],
+      "examTip": "Sınavlarda görsel içerik (karakter, arka plan, efekt) ile işitsel içeriklerin (müzik, ses efekti) oyunun türü ve hikâyesiyle ilişkisi yorum sorusu olarak sorulabilir.",
+      "commonMistake": "Görsel tasarımı yüksek kaliteli tutup ses efektleri ile müziği oyunun türüne uygun planlamadan rastgele eklemek.",
+      "codeExample": "// Senaryoya Uygun Görsel-İşitsel Eşleştirme Tablosu\n// Tür: Eğitici Bulmaca\n// Görsel  -> Düşük poligon renkli çevre, okunaklı 3B tahta, saydam PNG butonlar\n// İşitsel -> Yumuşak fon müziği, doğru hamlede zil sesi, süre bitiminde uyarı tonu",
+      "textDiagram": "Duyusal Bütünlük Yapısı:\n               [Oyun Türü ve Hikâye]\n                 /               \\\n                v                 v\n     [Görsel İçerikler]     [İşitsel İçerikler]\n     - Karakter & Çevre     - Arka Plan Müziği\n     - UI & Efektler        - Etkileşim Sesleri"
+    },
+    {
+      "heading": "Resim Düzenleme ve Görüntü Formatı Dönüşümleri",
+      "coreIdea": "Oyun geliştirirken arayüz butonlarından 3B model yüzey kaplamalarına kadar her görsel dışarıdaki bir resim düzenleme programında hazırlanır ve oyun motorunun verimli işleyebileceği dosya formatlarına dönüştürülür. Başlıca resim türleri PNG, JPEG (JPG), GIF, BMP, TIFF, PSD ve TGA'dır; oyun projelerinde en sık PNG, JPEG ve GIF tercih edilir. Saydamlık ve keskin kenar gerektiren UI ögeleri ile 2B sprite'lar PNG formatında, saydamlık istemeyen fotoğraf veya büyük arka plan görselleri sıkıştırma avantajı için JPEG formatında dışa aktarılır. Düzenleme yazılımında Dosya > Farklı Kaydet veya Dosya > Dışa Aktar > Farklı Dışa Aktar yollarıyla format, çözünürlük ve kalite dönüşümü yapılır.",
+      "bulletPoints": [
+        "PNG (Portable Network Graphics) kayıpsız sıkıştırma ve alfa kanalı (saydamlık) desteği sunduğu için simge, buton ve sprite'larda standarttır.",
+        "JPEG (JPG) yüksek sıkıştırma oranıyla dosya boyutunu düşürür ancak saydam arka plan desteklemez ve kayıplı sıkıştırma uygular.",
+        "TIFF yüksek kaliteli ve kayıpsızdır fakat büyük dosya boyutları nedeniyle oyun içi doğrudan kullanımdan çok arşiv/baskıda tercih edilir.",
+        "GIF formatı düşük renk paletiyle basit kare animasyonlu sprite ve simgeler üretmek için kullanılır."
+      ],
+      "examTip": "Yazılılarda PNG, JPEG, GIF ve TIFF formatlarının temel farkları ile Farklı Dışa Aktar menü yolu sıkça sorulur.",
+      "commonMistake": "Katmanlı çalışma dosyası olan PSD uzantısını veya çok büyük boyutlu TIFF görsellerini oyun motoruna doğrudan performanslı oyun varlığı gibi kullanmak.",
+      "codeExample": "// Resim Düzenleme Programında Format Dönüştürme Adımları\n1. Görseli aç -> Dosya > Dışa Aktar > Farklı Dışa Aktar\n2. UI / Şeffaf Sprite için: Format = PNG, Saydamlık = Açık\n3. Düz Arka Plan için     : Format = JPG, Kalite ayarı ile boyut optimizasyonu\n4. Dosya boyutu ve görsel kalite farkını dosya özelliklerinden karşılaştır",
+      "textDiagram": "Oyun Projelerinde Resim Formatı Seçimi:\n\n[Şeffaf UI / İkon / Sprite]  ---> PNG  (Alfa kanalı var, net kenar)\n[Düz Arka Plan / Fotoğraf]   ---> JPG  (Küçük boyut, şeffaflık yok)\n[Kısa Kare Animasyon]        ---> GIF  (Çoklu kare döngüsü)"
+    },
+    {
+      "heading": "Saydam (Şeffaf) Arka Planlı Görseller Oluşturma",
+      "coreIdea": "Kullanıcı arayüzündeki yuvarlatılmış butonlar, envanter ikonları, karakter portreleri veya 2B oyun nesneleri sahnenin üzerine konulduğunda arkalarında beyaz ya da tek renkli dikdörtgen bir kutu görünmemesi için saydam arka planlı hazırlanır. Resim düzenleme programında yeni belge açılırken veya arka plan katmanı gizlenip şekil çizildikten sonra dışa aktarma aşamasında mutlaka PNG formatı seçilir ve Saydamlık (Transparency) seçeneği aktif bırakılır. Aynı çalışma JPEG formatında kaydedildiğinde şeffaf pikseller otomatik olarak beyaz veya düz bir renkle doldurulur ve saydamlık bilgisi tamamen kaybolur.",
+      "bulletPoints": [
+        "Buton veya afiş tasarlarken piksel cinsinden net belge ölçüleri (örneğin 500x100 px) ve köşe kavisi değerleri belirlenir.",
+        "Alfa kanalını koruyabilmek için çalışma katmanında opak arka plan katmanı kapalı veya silinmiş olmalıdır.",
+        "PNG ile dışa aktarılan görseller Unity içinde Texture Type: Sprite (2D and UI) ayarıyla keskin şekilde arayüzde kullanılır.",
+        "Saydamlık değeri (Opacity) görseldeki katmanların veya dolgunun yarı geçirgenlik düzeyini kontrol eder."
+      ],
+      "examTip": "Sınavlarda saydam arka planlı görsel üretmek için hangi dosya türünün (PNG) seçilmesi gerektiği ve aynı görselin JPG çıktısında neden arka planın beyaz göründüğü sorulur.",
+      "commonMistake": "Butonu şeffaf arka plan üzerinde tasarlayıp dışa aktarırken yanlışlıkla JPG formatını seçmek ve oyun sahnesinde butonun etrafında beyaz kutu görmek.",
+      "codeExample": "// Unity UI Image Bileşenine Şeffaf PNG Buton Uygulama\n// 1. Resim düzenleyicide 500x100 px, köşe kavisi 33 px buton çiz, PNG (Saydam) kaydet\n// 2. Unity Assets/Sprites klasörüne aktar -> Texture Type: Sprite (2D and UI)\n// 3. UI Button -> Image bileşeni -> Source Image alanına sürükle",
+      "textDiagram": "PNG vs JPG Arka Plan Davranışı:\n\nPNG (Saydamlık Açık):  [ (  OYNA  ) ]  --> Köşeler şeffaf, arka sahne görünür\nJPG (Saydamlık Yok) :  [■(  OYNA  )■]  --> Köşeler beyaz/düz kutu ile dolar"
+    },
+    {
+      "heading": "Hareketli Resimler (GIF) ve Kare Animasyonu Oluşturma",
+      "coreIdea": "Birden fazla ardışık hareket karesinin tek bir dosyada birleştirilip belirli hızda art arda oynatılmasıyla hareketli GIF görselleri elde edilir. Resim düzenleme programında yürüme döngüsü veya zıplayan top gibi aşamalı görseller A1.png, A2.png biçiminde hazırlandıktan sonra Dosya > Komut Dosyaları > Dosyaları Yığına Yükle (Load Files into Stack) komutuyla tek belgede ayrı katmanlara alınır. Ardından Pencere > Zaman Çizelgesi (Timeline) panelinden Kare Animasyonu Oluştur seçilir ve sağ üst menüden Katmanlardan Kare Oluştur komutuyla her katman bir animasyon karesine dönüştürülür. Kare bekleme süresi (örneğin 0.2 sn) ve döngü seçeneği (Her zaman / Forever) ayarlandıktan sonra Web için Kaydet üzerinden GIF olarak dışa aktarılır.",
+      "bulletPoints": [
+        "Her kare, bir önceki ve bir sonraki pozisyon arasında küçük adım farkları barındırarak akıcı hareket yanılsaması oluşturur.",
+        "Dosyaları Yığına Yükle komutu onlarca görseli tek tek kopyala-yapıştır yapmadan otomatik katman dizisine çevirir.",
+        "Zaman Çizelgesi üzerinde her kareye farklı gecikme süresi (0,1 sn - 0,2 sn gibi) verilerek animasyon temposu ayarlanır.",
+        "Döngü ayarı 'Her zaman' yapıldığında GIF animasyonu durmadan sürekli tekrar eder."
+      ],
+      "examTip": "Yazılılarda hareketli resim formatının GIF olduğu, birden fazla resmi katman olarak yükleme menüsü (Dosya > Komut Dosyaları > Dosyaları Yığına Yükle) ve Zaman Çizelgesi adımları sorulur.",
+      "commonMistake": "Zaman çizelgesinde kare animasyonu oluşturup dışa aktarırken normal PNG/JPG kaydetmek ve animasyonun tek hareketsiz kareye düşmesine neden olmak.",
+      "codeExample": "// Hareketli GIF Oluşturma İş Akışı\n1. Kareleri ayrı çiz: kare1.png .. kare5.png\n2. Dosya > Komut Dosyaları > Dosyaları Yığına Yükle\n3. Pencere > Zaman Çizelgesi > Kare Animasyonu Oluştur\n4. Panel Menüsü > Katmanlardan Kare Oluştur\n5. Süre = 0.2 sn, Döngü = Her zaman -> Dosya > Dışa Aktar > Web için kaydet (GIF)",
+      "textDiagram": "Kare Animasyonu Pipeline:\n[A1.png..A5.png] --(Yığına Yükle)--> [Katmanlar] --(Katmanlardan Kare)--> [Timeline]\n                                                                            |\n                                            [Web için Kaydet (.GIF)] <------+"
+    },
+    {
+      "heading": "Oyun Nesneleri İçin Kesintisiz Doku (Texture) Hazırlama",
+      "coreIdea": "3B duvar, zemin ve kaya gibi geniş yüzeylerde aynı doku yan yana tekrarlandığında kenar birleşim yerlerinde göze batan dikiş izleri oluşmamalıdır. Resim düzenleme programında kesintisiz (tileable) bir tuğla veya taş dokusu üretmek için önce temel tuğla dikdörtgeni çizilip kenar konturları eklenir, ardından Filtre > Diğer > Kaydırma (Offset) uygulanarak desen kenarlardan merkeze taşınır ve Düzenle > Desen Tanımla ile desen kütüphaneye kaydedilir. Daha sonra 1024x1024 piksel gibi yeni bir çalışma alanında Katman Maskesi, Sıçrama ve Gauss Bulanıklığı filtreleri, %50 Gri dolgu, Bakır Klişe Baskı ve Kabartma (Emboss) efektleriyle yüzey derinliği verilir; Düzeyler ve Degrade Eşleme ayar katmanlarıyla gerçekçi tuğla renk geçişleri üretilip PNG olarak dışa aktarılır.",
+      "bulletPoints": [
+        "Kaydırma (Offset) filtresi görüntüyü yatay ve dikeyde kaydırarak kenarlardaki ek yerlerini çalışma alanının ortasına getirip düzeltmeyi sağlar.",
+        "Düzenle > Desen Tanımla komutu hazırlanan bir deseni daha sonra Dolgu (Fill) aracıyla büyük yüzeylere döşemek üzere kaydeder.",
+        "Kabartma (Emboss) ve Bakır Klişe Baskı gibi filtreler düz renklere pütürlü taş/tuğla yüzeyi hissi ve derinlik kazandırır.",
+        "Degrade Eşleme (Gradient Map) ve Düzeyler katmanları gri tonlu doku maskesine doğal tuğla rengi ve kontrast aralığı ekler."
+      ],
+      "examTip": "Okul sınavlarında doku oluştururken deseni kütüphaneye kaydetme komutu (Düzenle > Desen Tanımla) ve oyun motorunda kullanılan 1024x1024 gibi kare doku boyutları sorulur.",
+      "commonMistake": "Kaydırma (Offset) filtresi uygulamadan düz bir desen hazırlayıp 3B duvar üzerinde yan yana dizildiğinde belirgin ızgara kesiklerinin oluşması.",
+      "codeExample": "// Kesintisiz Tuğla Dokusu Üretim Aşamaları\n1. Küçük tuğla birimi çiz -> Kontur ekle -> Filtre > Diğer > Kaydırma (Offset)\n2. Düzenle > Desen Tanımla (\"Duvar\")\n3. 1024x1024 belge aç -> Desen dolgu + Katman Maskesi\n4. Gauss Bulanıklığı + Kabartma + Düzeyler + Degrade Eşleme -> PNG Dışa Aktar",
+      "textDiagram": "Kesintisiz Doku Mantığı:\n[Tek Tuğla Birimi] --(Kaydırma/Offset)--> [Desen Tanımla] --(1024x1024 Dolgu)\n                                                                  |\n                         [tuglaDokusu.png] <--(Kabartma & Renk)---+"
+    },
+    {
+      "heading": "3B Modelleme Programı (Blender) ve Çalışma Arayüzü",
+      "coreIdea": "Oyun dünyasındaki araçlar, binalar ve eşyalar açık kaynaklı ve ücretsiz Blender gibi 3B modelleme yazılımlarıyla sıfırdan tasarlanır. Program açıldığında karşımıza General (Genel), 2D Animation, Sculpting gibi şablonların ve son dosyalar ile çökme kurtarma seçeneğinin yer aldığı Başlangıç Ekranı (Splash Screen) gelir; istenirse Edit > Preferences > Interface üzerinden kapatılabilir. Blender çalışma alanı üç temel bölümden oluşur: dosya, render ve hazır çalışma alanlarını barındıran Topbar; ana 3B sahne görünümünün (3D Viewport), araçların ve özellik panellerinin bulunduğu Areas bölgesi; kısayol ipuçları ile sahne istatistiklerini gösteren Status Bar.",
+      "bulletPoints": [
+        "Blender tamamen ücretsiz ve açık kaynaklı olduğu için bağımsız oyun geliştiriciler ve eğitim ortamları tarafından yaygın şekilde kullanılır.",
+        "Başlangıç ekranından General seçildiğinde sahnede varsayılan bir küp, kamera ve ışık ile yeni modelleme projesi başlatılır.",
+        "3D Viewport başlığındaki mod menüsünden nesneleri bütün olarak taşımak için Object Mode, nokta/kenar/yüzey düzenlemek için Edit Mode seçilir.",
+        "Görünüm araçlarından Wireframe Display tel kafes yapıyı (arkadaki yüzeyleri de seçmeyi), Solid Display katı görünümü, Material Preview ise renk/materyal önizlemesini gösterir."
+      ],
+      "examTip": "Yazılılarda Blender arayüzünün üç ana bölümü (Topbar, Areas, Status Bar) ile Object Mode ve Edit Mode arasındaki görev farkı sorulur.",
+      "commonMistake": "Object Mode içindeyken küpün tek bir yüzeyini veya kenarını seçip uzatmaya çalışmak; alt bileşen düzenlemeleri yalnızca Edit Mode içinde yapılır.",
+      "codeExample": "// Blender Temel Arayüz ve Görünüm Kısayolları\n// Mod Geçişi (Object <-> Edit Mode) : Tab\n// Sahne Görünüm Modları             : Wireframe / Solid / Material Preview\n// Başlangıç Ekranını Kapatma        : Edit > Preferences > Interface > Splash Screen",
+      "textDiagram": "Blender Arayüz Bölümleri:\n+----------------------------------------------------------+\n| Topbar (Dosya / Render / Workspace Sekmeleri)            |\n+-----------------------------------------+----------------+\n| Areas: 3D Viewport                      | Outliner       |\n|  [Object / Edit Mode]                   |----------------+\n|  [Move / Extrude / Bevel / Knife]       | Properties     |\n|                                         | (Modifiers/Mat)|\n+-----------------------------------------+----------------+\n| Status Bar (Fare/Klavye Kısayolları ve Üçgen Sayısı)     |"
+    },
+    {
+      "heading": "Düşük Poligon (Low-Poly) 3B Modelleme Teknikleri",
+      "coreIdea": "Oyun motorlarının saniyede 60 ve üzeri kare üretebilmesi için sahnedeki 3B modellerin gereksiz poligon yükü taşımaması gerekir. Düşük poligon (Low-Poly) modelleme, nesneleri az sayıda çokgen yüzeyle sade ve stilize biçimde oluşturarak hem performansı artırır hem de dosya boyutunu küçültür. Edit Mode içinde Vertex (nokta), Edge (kenar) ve Face Select (yüzey) modları kullanılarak küp gibi ilkel bir şekilden karmaşık bir araç veya bina çıkarılır. Kenarlara pah kırmak için Bevel, seçili yüzeyi dışarı/içeri uzatmak için Extrude Region veya Extrude Individual, yüzey içine çerçeve açmak için Inset Faces, yeni kesim halkası eklemek için Loop Cut ve serbest kesim için Knife aracı kullanılır. Boolean (Difference) değiştiricisi ile silindir kesimleriyle tekerlek yuvaları açılıp Material düğmesinden Base Color ve Assign ile parçalara ayrı renkler atanır.",
+      "bulletPoints": [
+        "Yüzey seçimi için Face Select, kenar seçimi için Edge Select ve köşe noktası seçimi için Vertex Select modu aktif edilir.",
+        "Extrude yüzeyi uzatarak yeni geometri çıkarırken, Inset Faces seçili yüzeyin içinde cam veya far yuvası gibi eş merkezli yeni bir yüzey oluşturur.",
+        "Boolean Modifier (Difference modu) bir nesnenin hacmini diğer nesneden çıkararak tekerlek boşluğu veya pencere oyuğu açmayı sağlar (Apply ile kalıcı hâle getirilir).",
+        "Edit Mode'da yalnızca cam veya far yüzeyleri seçilip yeni materyalde Assign düğmesine basılarak tek modele birden çok renk atanabilir."
+      ],
+      "examTip": "Yazılılarda düşük poligon modellemenin performans avantajı, Face/Edge/Vertex Select modları ve Extrude, Bevel, Inset Faces, Loop Cut, Boolean araçlarının görevleri sorulur.",
+      "commonMistake": "Boolean Modifier ekledikten sonra Apply yapmadan silindiri silmek veya nesneyi dışa aktarmak; uygulanmayan modifier kesim etkisini kaybeder.",
+      "codeExample": "// Düşük Poligon Araç Modelleme Özet İş Akışı (Blender)\n1. General > Edit Mode > Face Select ile gövdeyi Move/Extrude ile şekillendir\n2. Edge Select + Bevel ile kaput ve tavan kenarlarına eğim ver\n3. Loop Cut ve Knife (Occlude Geometry kapalı) ile cam/kapı hatlarını böl\n4. Inset Faces + Extrude Individual ile cam ve farlara derinlik ver\n5. Object Mode > Cylinder + Boolean (Difference) > Apply ile tekerlek yuvası aç\n6. Material Preview > New Material + Base Color + Edit Mode'da Assign ile renklendir",
+      "textDiagram": "Temel Poligon Düzenleme Araçları:\n\n[Face Select]  --> Extrude (Uzat) / Inset Faces (İç Yüzey Aç)\n[Edge Select]  --> Bevel (Pah Kır) / Loop Cut (Döngü Kes)\n[Serbest Kesim]--> Knife (İki nokta arası çiz + Enter)\n[Hacim Çıkarma]--> Boolean Modifier (Difference) + Apply"
+    },
+    {
+      "heading": "Hazır 3B Karakter ve Animasyon Platformu Entegrasyonu",
+      "coreIdea": "Sıfırdan insan karakteri modellemek ve iskelet (rig) bağlamak zaman alıcı olduğu için Mixamo gibi ücretsiz çevrim içi hazır karakter ve animasyon platformlarından yararlanılır. Bu platformlarda mevcut karakterler seçilebildiği gibi dışarıdan yüklenen özel karakterlere de yürüme, koşma veya oturma gibi hazır animasyonlar otomatik uygulanabilir. Seçilen karakter oyun motoruna uygun (.fbx) formatta indirildikten sonra Assets/Models klasörüne aktarılır. Modelin üzerindeki dokuların ayrı dosya olarak düzenlenebilmesi için Inspector panelindeki Materials sekmesinden Extract Textures düğmesiyle dokular klasöre çıkarılır; ardından karakter sahnedeki oyuncu kapsayıcısının (KARAKTER) altına eklenip kodda PlayerPrefs seçimine göre aktif edilir.",
+      "bulletPoints": [
+        "Çevrim içi karakter platformunda Karakter ve Animasyon sekmeleri üzerinden ön izleme yapılıp oyun motoruna uygun formatta indirme gerçekleştirilir.",
+        "İçe aktarılan FBX karakter seçilip Inspector > Materials > Extract Textures adımı izlenmezse model sahnede dokusuz/beyaz görünebilir.",
+        "Ana menüdeki TMP_Dropdown seçeneklerine yeni karakter adı eklendikten sonra OyunSahnesi içindeki kontrol scriptine yeni GameObject referansı bağlanır.",
+        "Start() metodunda saklanan karakter indeksine göre (0, 1 veya 2) yalnızca seçilen karakter gövdesi SetActive(true) yapılır."
+      ],
+      "examTip": "Uygulama sınavlarında indirilen hazır 3B karakterin dokularını çıkarmak için kullanılan Inspector > Materials > Extract Textures adımı ve karakter değiştirme mantığı önemlidir.",
+      "commonMistake": "Modeli Assets/Models içine atıp dokularını Extract Textures ile çıkarmadan veya karakterin Transform ölçeğini/yönünü ayarlamadan sahneye koymak.",
+      "codeExample": "// Birden Fazla Karakter Gövdesi Arasında Seçim Kodu\npublic GameObject karakterGovdesi1, karakterGovdesi2, karakterGovdesi3;\n\nvoid Start()\n{\n    int secim = PlayerPrefs.GetInt(\"karakterSecenegi\", 0);\n    karakterGovdesi1.SetActive(secim == 0);\n    karakterGovdesi2.SetActive(secim == 1);\n    karakterGovdesi3.SetActive(secim == 2);\n}",
+      "textDiagram": "Hazır Karakter Entegrasyon Akışı:\n[Web Platformu] --(.fbx İndir)--> [Assets/Models]\n                                       |\n                     Inspector > Materials > Extract Textures\n                                       |\n                                       v\n[AnaSahne Dropdown] --(PlayerPrefs)--> [KARAKTER > SetActive(true/false)]"
+    },
+    {
+      "heading": "Projeye Harici Varlık ve Asset Store Paketleri Aktarma",
+      "coreIdea": "Oyun geliştirme sürecinde dış yazılımlarda hazırlanan resimler, sesler, modeller veya betikler projenin Assets klasörü altında türlerine göre (Textures, Sprites, Models vb.) organize edilerek projeye eklenir. Harici bir dosya bilgisayardan doğrudan ilgili Project paneli klasörüne sürüklenip bırakılabileceği gibi klasöre sağ tıklayıp Import New Asset komutuyla da içe aktarılabilir. Ayrıca oyun motorunun resmî dijital mağazası Asset Store üzerinden 2B/3B varlıklar, hazır çevre paketleri ve efektler temin edilebilir; Free Assets filtresiyle bulunan ücretsiz paketler Add to My Assets ile hesaba eklenir ve editördeki Package Manager penceresinden Download edilip Import komutuyla projeye dâhil edilir.",
+      "bulletPoints": [
+        "Oyun motoruna dışarıdan aktarılan her türlü dosya (görsel, 3B model, ses, betik) mutlaka Assets klasörünün altında saklanır.",
+        "Asset Store'da ücretsiz varlıkları hızlı bulmak için arama sonrası sağ filtre menüsünden Free Assets kutucuğu işaretlenir.",
+        "Add to My Assets işlemi paketi yalnızca kullanıcı hesabına tanımlar; projenin içine gelmesi için Package Manager üzerinden Download ve Import yapılmalıdır.",
+        "Import penceresinde paketin tüm dosyaları veya yalnızca ihtiyaç duyulan model/doku klasörleri seçilerek proje boyutu kontrol altında tutulabilir."
+      ],
+      "examTip": "Yazılılarda dışarıdan eklenen dosyaların hangi ana klasöre (Assets) konulduğu ve Asset Store'dan paket indirip projeye aktarma sırası sorulur.",
+      "commonMistake": "Asset Store web sayfasında Add to My Assets düğmesine bastıktan sonra paketin otomatik olarak Unity projesine yüklendiğini sanıp Package Manager > Import adımını atlamak.",
+      "codeExample": "// Harici Dosya ve Asset Store Ekleme Yolları\n// Yöntem 1 (Yerel Dosya) : Assets/Textures sağ tık > Import New Asset > tuglaDokusu.png\n// Yöntem 2 (Sürükle-Bırak): Dosya gezgininden dosyayı Project panelindeki klasöre bırak\n// Yöntem 3 (Asset Store) : Window > Asset Store > Add to My Assets > Open in Unity\n//                          -> Package Manager > Download > Import",
+      "textDiagram": "Unity Proje Klasör ve Mağaza İçe Aktarma Yapısı:\nAssets/\n  ├── Textures/  <-- Import New Asset (tuglaDokusu.png)\n  ├── Sprites/   <-- Sürükle-Bırak (2B görseller)\n  ├── Models/    <-- .fbx / .obj modeller\n  └── [Paket]/   <-- Asset Store -> Package Manager (Download -> Import)"
+    },
+    {
+      "heading": "Tekrar Kullanılabilir Nesne (Prefab) ve Instantiate ile Üretim",
+      "coreIdea": "Bir sahnede sokak lambası, düşman birimi, mermi veya ağaç gibi aynı yapıya sahip onlarca nesne kullanılacaksa her birini sıfırdan kurmak yerine tekrar kullanılabilir nesne şablonu olan Prefab oluşturulur. Assets/Prefabs klasöründe oluşturulan bir Prefab içine Hierarchy'den bileşenli nesne sürüklendiğinde Hierarchy'deki simge maviye döner. Prefab Project panelinden sahneye sürüklenerek sayısız kopya üretilir; tek bir kopya üzerinde yapılan değişiklik yalnızca o örneği etkilerken, tüm kopyalara yaymak için Inspector'daki Overrides > Apply All tıklanır ya da Prefab dosyasına çift tıklanıp ana şablon düzenlenir. Ayrıca C# kodunda Instantiate(prefab, konum, rotasyon) metoduyla oyun çalışırken dinamik olarak istenen sayıda prefab klonu sahneye eklenebilir.",
+      "bulletPoints": [
+        "Prefab yapıları tekrar eden nesne kurulumunu önler ve tek noktadan yapılan güncellemeyi tüm sahneye yayma imkânı verir.",
+        "Project penceresinden Prefab'ı Scene görünümüne sürüklemek bırakılan yere, Hierarchy boşluğuna sürüklemek ise Prefab'ın kayıtlı koordinatına yerleştirir.",
+        "Bir örneği seçip yaptığınız ayarı (örneğin Point Light rengi) tüm prefab örneklerine uygulamak için Overrides > Apply All kullanılır.",
+        "C# içinde Instantiate(prefab) şablonun varsayılan konumunda, Instantiate(prefab, pos, transform.rotation) ise belirtilen koordinat ve açıda nesne üretir."
+      ],
+      "examTip": "Yazılılarda Prefab'ın ne işe yaradığı, bir örnekteki değişikliği ana prefab'a aktaran düğme (Overrides > Apply All) ve C# Instantiate() parametreleri kesinlikle sorulur.",
+      "commonMistake": "Sahnedeki tek bir prefab örneğinin özelliğini değiştirip diğer kopyaların da otomatik değişmesini beklemek (Overrides > Apply All yapılmadıkça yalnızca o örnek değişir).",
+      "codeExample": "using UnityEngine;\n\npublic class PrefabUret : MonoBehaviour\n{\n    public GameObject lambaPrefab;\n\n    void Update()\n    {\n        if (Input.GetKeyDown(KeyCode.B))\n            Instantiate(lambaPrefab); // Prefab'ın kendi konumunda üretir\n\n        if (Input.GetKeyDown(KeyCode.Space))\n        {\n            Vector3 rastgeleKonum = new Vector3(Random.Range(-5f, 5f), 1f, Random.Range(-5f, 5f));\n            Instantiate(lambaPrefab, rastgeleKonum, transform.rotation);\n        }\n    }\n}",
+      "textDiagram": "Prefab Güncelleme ve Dinamik Üretim:\n\n[Assets/Prefabs/Lamba.prefab] (Ana Şablon)\n   |---> Sahne Örneği 1 (Mavi ikon) --(Değişiklik)--> Yalnızca Örnek 1 değişir\n   |---> Sahne Örneği 2 (Mavi ikon)                      |\n   |<-----------------(Overrides > Apply All)------------+\n\nÇalışma Anında Üretim: Instantiate(prefab, Vector3 konum, Quaternion rotasyon)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Oyun arayüzünde (UI) köşeleri yuvarlatılmış bir buton görselinin etrafında beyaz bir arka plan kutusu görünmemesi için resim düzenleme programından hangi format ve ayarla dışa aktarım yapılmalıdır?",
+      "options": [
+        "JPG formatında ve yüksek sıkıştırma seçilerek",
+        "PNG formatında ve Saydamlık seçeneği aktif edilerek",
+        "BMP formatında ve katmanlar birleştirilerek",
+        "TIFF formatında ve saydamlık kapatılarak"
+      ],
+      "correctIndex": 1,
+      "explanation": "PNG formatı alfa kanalı sayesinde saydam arka planı korur. Saydamlık seçeneği açık bırakılarak kaydedilen PNG görselleri oyun motorunda arka plan kutusu olmadan temiz görünür."
+    },
+    {
+      "question": "Düşük poligon (Low-Poly) 3B modelleme tekniğinin oyun geliştirme projelerinde tercih edilmesinin temel nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Modellerin yalnızca resim düzenleme programlarında açılabilmesi",
+        "Daha az çokgen kullanarak dosya boyutunu küçültmesi ve oyun performansını artırması",
+        "Modellerin Collider ve Rigidbody bileşenlerine ihtiyaç duymaması",
+        "Oyun motorunda materyal ve doku kullanımını tamamen ortadan kaldırması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düşük poligonlu modeller daha az üçgen ve yüzey içerdiği için GPU/CPU yükünü azaltır, daha küçük dosya boyutları sunar ve oyunun daha akıcı (yüksek FPS) çalışmasını sağlar."
+    },
+    {
+      "question": "Blender'da Edit Mode içindeyken seçili bir yüzeyin içinde eş merkezli yeni bir yüzey çerçevesi açmak (örneğin pencere veya far yuvası oluşturmak) için hangi araç kullanılır?",
+      "options": [
+        "Inset Faces",
+        "Wireframe Display",
+        "Boolean Difference",
+        "Apply All"
+      ],
+      "correctIndex": 0,
+      "explanation": "Inset Faces aracı seçili yüzeyin içinde orantılı daha küçük bir yeni yüzey çerçevesi oluşturur; ardından Extrude Individual ile bu yüzey içeri veya dışarı itilerek derinlik verilir."
+    },
+    {
+      "question": "Sahnedeki bir Prefab örneğinin Inspector panelinde yaptığınız ışık rengi değişikliğini aynı Prefab'dan türetilmiş diğer tüm sahne kopyalarına da uygulamak için hangi işlem yapılmalıdır?",
+      "options": [
+        "Nesneyi silip Hierarchy üzerinden Create Empty seçmek",
+        "Inspector panelindeki Overrides menüsünden Apply All düğmesine tıklamak",
+        "Nesnenin ismini değiştirip Tag alanına Prefab yazmak",
+        "Mesh Renderer bileşenini kaldırıp tekrar eklemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bir Prefab örneğinde yapılan değişiklikler varsayılan olarak sadece o örneği etkiler. Değişikliği ana Prefab şablonuna ve tüm kopyalara yansıtmak için Overrides > Apply All kullanılır."
+    },
+    {
+      "question": "C# scripti içinde bir Prefab nesnesinin çalışma anında rastgele bir konumda ve mevcut nesnenin dönüş açısıyla kopyasını oluşturmak için hangi kod yapısı kullanılır?",
+      "options": [
+        "SceneManager.LoadScene(prefab);",
+        "Resources.Load<GameObject>(prefab);",
+        "Instantiate(prefab, pos, transform.rotation);",
+        "PlayerPrefs.SetString(\"prefab\", pos);"
+      ],
+      "correctIndex": 2,
+      "explanation": "Instantiate(nesne, konum, rotasyon) metodu oyun çalışırken belirtilen Prefab şablonunun yeni bir örneğini verilen konum ve dönüş açısıyla sahneye üretir."
+    }
+  ]
+}

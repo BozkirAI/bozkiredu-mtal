@@ -1,0 +1,146 @@
+{
+  "id": "11-bilisim-asy-u2",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Yönlendirme",
+  "unitNumber": 2,
+  "title": "Kablosuz Ağlar",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Kablosuz İletişim Teknolojileri ve Kişisel Alan Ağları (PAN)",
+      "coreIdea": "Kablosuz iletişim, veriyi fiziksel kablo yerine elektromanyetik dalgalar ve kızılötesi ışınlarla hava ortamı üzerinden taşıyan ağ yaklaşımıdır.",
+      "bulletPoints": [
+        "IrDA kızılötesi ışınlarla 30 cm–2 m aralığında çalışır ve alıcı-verici gözlerin birbirini doğrudan görmesini gerektirir.",
+        "Bluetooth ve Wireless USB kısa mesafeli çevre birimi bağlantılarında, Z-Wave ve ZigBee ise düşük enerjili akıllı ev sistemlerinde kullanılır.",
+        "WiMAX (50 km sabit, 15 km mobil kapsama) ve LMDS geniş bantlı uzak mesafe kablosuz erişim çözümleri sunar.",
+        "Yaklaşık 10 metre yarıçaptaki telefon, saat, kulaklık ve yazıcı gibi cihazların birbirine bağlanmasıyla Kişisel Alan Ağı (WPAN) oluşturulur."
+      ],
+      "examTip": "Yazılılarda kısa mesafeli WPAN teknolojileri (IrDA, Bluetooth, ZigBee, Z-Wave) ile geniş alan WMAN/WiMAX farkı sıkça karşılaştırılır.",
+      "commonMistake": "IrDA bağlantısının duvar arkasından da çalışacağını sanmak; kızılötesi sinyaller görüş hattı (line-of-sight) ister.",
+      "textDiagram": "Kapsama Ölçeğine Göre Kablosuz Ağ Türleri:\n[WPAN (~10 m)] ---> Ara düğüm yok (Bluetooth, IrDA, Wireless USB)\n[WLAN (~100 m)] --> Access Point / Modem merkezli (Wi-Fi 802.11)\n[WMAN (~50 km)] --> Şehir/bölge ölçeği (WiMAX, LMDS)\n[WWAN (Geniş)] ---> Hücresel operatör altyapısı (4G/5G)"
+    },
+    {
+      "heading": "IEEE 802.11 Kablosuz Ağ Standartları",
+      "coreIdea": "Kablosuz yerel alan ağlarında (WLAN) kullanılan 802.11 standartları; çalışma frekansı, veri iletim hızı, modülasyon tekniği ve kapsama mesafesi bakımından ayrılır.",
+      "bulletPoints": [
+        "2.4 GHz bandını kullanan 802.11b (11 Mbps) ve 802.11g (54 Mbps) engelleri daha iyi aşar ancak mikrodalga gibi cihazlarla çakışmaya açıktır.",
+        "802.11a yalnızca 5 GHz bandında 54 Mbps hız sunar; kanal girişimi azdır fakat sinyalleri duvarlar tarafından daha çok emilir.",
+        "802.11n hem 2.4 GHz hem 5 GHz bandında MIMO çoklu anten teknolojisiyle 600 Mbps seviyesine ulaşır ve önceki standartlarla uyumludur.",
+        "802.11ac yalnızca 5 GHz bandında çalışarak MU-MIMO desteği ve geniş kanal bant aralığı ile kablolu bağlantı performansına yaklaşır."
+      ],
+      "examTip": "Tablo sorularında 802.11a/b/g/n/ac standartlarının frekans bantlarını (2.4 GHz / 5 GHz) ve MIMO/MU-MIMO ayrımını mutlaka bil.",
+      "commonMistake": "5 GHz bandının her zaman 2.4 GHz'den daha uzağa çektiğini düşünmek; yüksek frekans hız sağlar ama duvar arkası menzili kısadır.",
+      "textDiagram": "Standart  | Frekans     | Teorik Hız | Öne Çıkan Özellik\n----------+-------------+------------+--------------------------------\n802.11a   | 5 GHz       | 54 Mbps    | OFDM, düşük parazit, dar menzil\n802.11b   | 2.4 GHz     | 11 Mbps    | Geniş menzil, parazite açık\n802.11g   | 2.4 GHz     | 54 Mbps    | 802.11b ile geriye dönük uyumlu\n802.11n   | 2.4 & 5 GHz | 600 Mbps   | MIMO çoklu anten desteği\n802.11ac  | 5 GHz       | Yüksek Gbp | MU-MIMO, çok kullanıcılı yayın"
+    },
+    {
+      "heading": "Kablosuz Ağ Bileşenleri ve Çalışma Modları",
+      "coreIdea": "Bir kablosuz ağın kurulabilmesi ve kablolu altyapıya bağlanabilmesi için modem, erişim noktası (Access Point), kablosuz ağ kartı ve anten bileşenleri birlikte çalışır.",
+      "bulletPoints": [
+        "Modem (modülatör-demodülatör) internet erişimi sağlar; harici modeller kasa dışında kolay sökülebilir ve ısınma sorunu yaşamaz.",
+        "Access Point cihazı Access Point (kabloluyu kablosuza çevirme), Repeater (sinyal tekrarlama) ve Client (kablosuzu kabloluya çevirme) modlarında çalışabilir.",
+        "Kablosuz ağ kartları cihazların radyo sinyali gönderip almasını sağlar; antenler ise dahili veya sinyal güçlendirmek için harici takılabilir.",
+        "2.4 GHz bandında komşu ağlarla çakışmayı önlemek için birbiriyle örtüşmeyen 1, 6 ve 11 numaralı kanallardan en uygunu seçilir."
+      ],
+      "examTip": "Okul yazılılarında Access Point'in üç çalışma modunu (AP, Repeater, Client) görevleriyle birlikte yazman beklenir.",
+      "commonMistake": "Access Point ile Switch'i aynı görevde sanmak; Access Point kablosuz erişim düğümüdür, anahtar ise kablolu bağlantıları çoğaltır.",
+      "textDiagram": "Access Point Çalışma Modları:\n1) AP Modu       : [Kablolu LAN] ---> [AP] ~~~(Wi-Fi)~~~> [İstemciler]\n2) Repeater Modu : [Modem/AP] ~~~> [AP Tekrarlayıcı] ~~~> [Uzak Alan]\n3) Client Modu   : [Ana AP] ~~~(Wi-Fi)~~~> [AP İstemci] ---> [Kablolu PC]"
+    },
+    {
+      "heading": "Kablosuz Ağ Yapıları ve Kurulum Adımları",
+      "coreIdea": "Kablosuz yerel alan ağları ara düğümsüz geçici (Ad Hoc) yapıda veya merkezi bir erişim noktası bulunan altyapı modunda yapılandırılabilir.",
+      "bulletPoints": [
+        "Geçici (Ad Hoc / Peer-to-Peer) ağda cihazlar Access Point olmadan doğrudan haberleşir; Windows komut isteminden hostednetwork ile kurulabilir.",
+        "Altyapı (Infrastructure) modunda tüm cihazlar modem veya AP cihazının yayınladığı SSID ağına bağlanarak iletişim kurar.",
+        "WLAN; kablo maliyetini düşürmesi, hareketlilik sunması, misafir erişimi ve kolay genişletilebilirliği ile avantaj sağlar.",
+        "Modem ve AP kurulumunda aynı alt ağdan IP alınır, tarayıcıdan yönetici paneline girilir, SSID, çalışma modu, kanal ve parola tanımlanır."
+      ],
+      "examTip": "Uygulama ve yazılı sorularında Windows Komut İstemi üzerinden sanal kablosuz ağ başlatma ve durdurma komutları sorulabilir.",
+      "commonMistake": "hostednetwork yapılandırırken mode=allow parametresini vermeden ağı başlatmaya çalışmak komutun hata vermesine neden olur.",
+      "codeExample": "REM Windows Komut İstemi ile geçici (hosted) kablosuz ağ oluşturma\nnetsh wlan set hostednetwork mode=allow ssid=OkulLab key=AgSistemi2026!\nnetsh wlan start hostednetwork\n\nREM Oluşturulan geçici ağı durdurmak için:\nnetsh wlan stop hostednetwork"
+    },
+    {
+      "heading": "Kablosuz Ağ Tehditleri, Güvenlik ve MAC Filtreleme",
+      "coreIdea": "Kablosuz sinyaller havadan her yöne yayıldığı için yetkisiz dinleme ve sızma tehditlerine karşı güncel şifreleme protokolleri ve MAC filtreleme uygulanmalıdır.",
+      "bulletPoints": [
+        "Güvenlik protokolleri zayıftan güçlüye doğru WEP, WPA, WPA2 ve en güncel olarak WPA3 şeklinde sıralanır.",
+        "Güçlü bir Wi-Fi parolası en az 8 karakter uzunluğunda olmalı; büyük harf, küçük harf, rakam ve özel semboller içermelidir.",
+        "MAC adres filtreleme Kara Liste (seçilenleri engelle) veya en güvenli yöntem olan Beyaz Liste (yalnızca izin verilenlere erişim aç) şeklinde çalışır.",
+        "Bilgisayarın fiziksel MAC adresi Windows Komut İstemi'nde ipconfig /all komutu çalıştırılarak öğrenilir."
+      ],
+      "examTip": "Yazılılarda en güvenli şifreleme protokolünün WPA3 olduğu ve Beyaz Liste MAC filtrelemenin yalnızca kayıtlı cihazlara izin verdiği sık sorulur.",
+      "commonMistake": "Yalnızca SSID gizlemenin veya WEP kullanmanın ağı koruyacağını düşünmek; WEP kolayca kırılabilir, mutlaka WPA2/WPA3 seçilmelidir.",
+      "codeExample": "REM Bilgisayarın kablosuz ağ kartı MAC (Fiziksel) adresini öğrenme\nC:\\> ipconfig /all\n\nREM Ağ bağlantısını doğrulamak için ağ geçidine veya hedefe test\nC:\\> ping 192.168.1.1\nC:\\> ping 192.168.1.50"
+    },
+    {
+      "heading": "Packet Tracer'da Kablosuz Ağ Simülasyonu",
+      "coreIdea": "Simülasyon ortamında kablolu anahtara bağlı bir Access Point ve kablosuz modül takılmış dizüstü bilgisayarlarla karma ağ topolojisi kurulup test edilir.",
+      "bulletPoints": [
+        "Access Point cihazı düz kablo (straight-through) kullanılarak switch üzerindeki bir Ethernet portuna bağlanır.",
+        "Dizüstü bilgisayarın (Laptop) kablolu ağ modülünü değiştirmek için önce cihazın güç düğmesi kapatılır, WPC300N modülü takılır ve cihaz tekrar açılır.",
+        "AP cihazının Config > Port 1 ekranında ağ adı (SSID), WPA-PSK / WPA2-PSK doğrulama türü ve ön paylaşımlı parola (Pre-shared Key) tanımlanır.",
+        "Laptop cihazında Desktop > PC Wireless > Connect ekranından ağ taranır, şifre girilerek bağlantı kurulur ve ping ile doğrulama yapılır."
+      ],
+      "examTip": "Lab değerlendirmelerinde dizüstü bilgisayara kablosuz modül (WPC300N) takmadan önce güç düğmesini kapatma şartı kritik puan kriteridir.",
+      "commonMistake": "Packet Tracer'da laptop açıkken fiziksel modülü sökmeye çalışmak 'Cannot remove a module when the power is on' hatasına yol açar.",
+      "textDiagram": "[Masaüstü PC'ler] ---(Düz Kablo)---> [Switch] <---(Düz Kablo)--- [AP-PT]\n                                                                    |\n                                           (SSID + WPA2-PSK) ~~~~~~~+\n                                                                    |\n                                          [Laptop + WPC300N Modülü]~"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir okul binasında duvarları aşması önemli olan ancak 5 GHz bandındaki yüksek hız yerine geniş kapsama ve geriye dönük 802.11b uyumluluğu aranan bir kablosuz ağda hangi standart öne çıkar?",
+      "options": [
+        "802.11a",
+        "802.11g",
+        "802.11ac",
+        "IrDA"
+      ],
+      "correctIndex": 1,
+      "explanation": "802.11g, 2.4 GHz frekansında 54 Mbps hız sunar ve 802.11b ile geriye dönük uyumlu çalışırken 5 GHz'e göre kapalı alanlarda daha iyi kapsama sağlar."
+    },
+    {
+      "question": "Bir bilişim atölyesinde kablosuz sinyalin ulaşmadığı arka odaya sinyali alıp yeniden güçlendirerek aktarmak için Access Point hangi çalışma moduna alınmalıdır?",
+      "options": [
+        "Access Point Modu",
+        "Client (İstemci) Modu",
+        "Repeater (Tekrarlayıcı) Modu",
+        "Bridge (Köprü) Modu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Repeater (Tekrarlayıcı) modu, mevcut kablosuz ağ sinyalini yakalayıp tekrarlayarak kapsama alanını uzak noktalara genişletir."
+    },
+    {
+      "question": "Kablosuz ağ güvenliğini en üst düzeye çıkarmak isteyen bir ağ yöneticisinin şifreleme protokolü ve MAC filtreleme için yapması gereken en doğru ikili seçim hangisidir?",
+      "options": [
+        "WEP + Kara Liste",
+        "WPA + Parolasız Erişim",
+        "WPA3 + Beyaz Liste (İzin Ver)",
+        "WPA2 + WPS Açık"
+      ],
+      "correctIndex": 2,
+      "explanation": "WPA3 en güncel ve güçlü kablosuz şifreleme standardıdır; Beyaz Liste (İzin Ver) yaklaşımı ise yalnızca onaylı MAC adreslerinin ağa girmesine izin verir."
+    },
+    {
+      "question": "Windows Komut İstemi üzerinde bilgisayarın kablosuz ağ adaptörüne ait MAC adresini (Fiziksel Adres) görüntülemek için hangi komut çalıştırılır?",
+      "options": [
+        "ping -a",
+        "ipconfig /all",
+        "netsh wlan stop",
+        "tracert localhost"
+      ],
+      "correctIndex": 1,
+      "explanation": "ipconfig /all komutu tüm ağ bağdaştırıcılarının IP bilgileriyle birlikte Fiziksel Adres (MAC) değerlerini ekrana listeler."
+    },
+    {
+      "question": "Packet Tracer'da bir dizüstü bilgisayara WPC300N kablosuz ağ modülü eklenmek istendiğinde program modül değişimine izin vermiyorsa öğrenci hangi adımı atlamıştır?",
+      "options": [
+        "Cihaza düz kablo yerine çapraz kablo bağlamıştır.",
+        "Laptop cihazının güç düğmesini kapatmadan modülü çıkarmaya çalışmıştır.",
+        "Switch üzerinde portları açmayı unutmuştur.",
+        "Bilgisayarın DNS adresini 192.168.0.1 yapmamıştır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Packet Tracer'da fiziksel modül ekleyip çıkarmak için önce cihazın Physical sekmesindeki güç düğmesinden kapatılması gerekir."
+    }
+  ]
+}

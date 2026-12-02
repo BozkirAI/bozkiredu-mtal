@@ -1,0 +1,159 @@
+{
+  "id": "9-ortak-mga-u4",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 4,
+  "title": "Çevre Koruma",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Atık ile Çöp Ayrımı, Atık Türleri ve 3R Öncelik Sırası",
+      "coreIdea": "Doğru atık yönetiminin ilk adımı her atığın çöp olmadığını kavramak, atıkları türlerine göre temiz biçimde ayırmak ve 3R (Azalt, Yeniden Kullan, Geri Dönüştür) basamaklarını sırayla uygulamaktır.",
+      "bulletPoints": [
+        "Çöp geri kazanım imkânı kalmayan karışık artıklardır; atık ise doğru ayrıldığında yeniden kullanılabilen veya yeni ham maddeye dönüşebilen değerdir.",
+        "Kâğıt, plastik, cam, metal ve organik atıklar geri kazanılabilirken; elektronik atık, pil, bitkisel atık yağ, tehlikeli kimyasal ve tıbbi atıklar ayrı toplanmalıdır.",
+        "Yiyecek artıklarıyla kirlenen kâğıt ve plastiklerin geri dönüşümü zorlaştığı için atıkların kaynağında temiz ve ayrı biriktirilmesi gerekir.",
+        "3R önceliğinde en iyi çözüm atığı hiç oluşturmamaktır (Azalt); ardından aynı ya da farklı amaçla değerlendirmek (Yeniden Kullan) ve son olarak geri dönüştürmek gelir."
+      ],
+      "examTip": "Yazılılarda 'Geri dönüşüm neden ilk basamak değildir?' sorusuna 'Çünkü geri dönüştürme işlemi de toplama, taşıma ve işleme için enerji ve kaynak tüketir; bu yüzden önce azaltma ve yeniden kullanım gelir' cevabını yaz.",
+      "commonMistake": "Bitkisel atık yağları lavaboya dökmek veya atık pilleri evsel çöpe atmak hem su kaynaklarını hem toprağı ağır biçimde kirletir.",
+      "textDiagram": "[3R ÖNCELİK PİRAMİDİ]                     [ÖZEL TOPLAMA GEREKTİRENLER]\n  1. AZALT          (En az fire/ambalaj)   * Elektronik atıklar (E-atık)\n  2. YENİDEN KULLAN (Kavanozu saklama kabı) * Atık piller ve bitkisel yağlar\n  3. GERİ DÖNÜŞTÜR  (Ayrı kutu: Cam/Metal)  * Tehlikeli (boya/yağlı bez) ve Tıbbi atık"
+    },
+    {
+      "heading": "Sürdürülebilirlik, Ekolojik Ayak İzi ve Sıfır Atık",
+      "coreIdea": "Çevre koruma, bugünkü ihtiyaçları karşılarken gelecek nesillerin yaşam hakkını gözetmeyi, doğadaki kaynak yükünü ölçmeyi ve israfı kaynağında önlemeyi gerektirir.",
+      "bulletPoints": [
+        "Sürdürülebilirlik, doğal kaynakları tüketmeden ve çevreye zarar vermeden ekonomik ve toplumsal gelişimi uzun vadeli sürdürebilmektir.",
+        "Ekolojik ayak izi, üretim ve tüketim faaliyetlerinin doğadan kullandığı kaynağı ve atıkları temizlemek için gereken biyolojik alanı gösteren ölçüdür.",
+        "Sıfır atık yaklaşımı atığı yalnızca sonradan toplamayı değil, israfı önleyerek atık oluşumunu azaltmayı ve kaynağında ayrıştırmayı hedefler.",
+        "Doğanın insana emanet olduğu bilinci ve israftan kaçınma tutumu, atık yönetimini teknik bir işten ahlaki ve toplumsal sorumluluğa dönüştürür."
+      ],
+      "examTip": "Kavram eşleştirme sorularında 'gereksiz tüketimi azaltarak küçültülen ölçü -> Ekolojik Ayak İzi', 'atığı kaynağında ayırıp israfı önleme -> Sıfır Atık' bağlantılarını karıştırma.",
+      "commonMistake": "Sıfır atık yaklaşımının yalnızca renkli geri dönüşüm kutuları koymaktan ibaret olduğunu düşünmek yanlıştır; asıl amaç baştan atık üretmemektir.",
+      "textDiagram": "+--------------------+-----------------------------------------------+------------------------------+\n| Kavram             | Temel Odak                                    | Somut Uygulama               |\n+--------------------+-----------------------------------------------+------------------------------+\n| Sürdürülebilirlik  | Gelecek kuşakların hakkını gözetme            | Ölçülü su ve enerji kullanımı|\n| Ekolojik Ayak İzi  | Kullanılan kaynak & atık yükü ölçüsü          | Gereksiz tüketimi kısma      |\n| Sıfır Atık         | İsrafı önleme + kaynağında ayrı toplama       | Kâğıdı çift taraflı kullanma |\n+--------------------+-----------------------------------------------+------------------------------+"
+    },
+    {
+      "heading": "Mesleki Faaliyetlerin Hava, Su, Toprak ve Mikroplastik Etkileri",
+      "coreIdea": "Bir işletmenin çevresel etkisi yalnızca bacasından çıkan dumanla sınırlı değildir; seçilen ham madde, enerji, ambalaj, atık su ve kimyasallar hava, su ve toprağı doğrudan etkiler.",
+      "bulletPoints": [
+        "Sanayi dumanı, boya-solvent buharı ve tozlu üretim hava kalitesini bozar; filtreleme, temiz enerji ve emisyon kontrolü ile azaltılır.",
+        "Atık sular, deterjanlar, ağır metaller ve atık yağlar hem yüzey sularını hem de yer altı içme suyu kaynaklarını kirletir.",
+        "Toprağa sızan kimyasallar ve tehlikeli atıklar bitkileri, yer altı sularını ve besin zincirini bozarak insan sağlığını tehdit eder.",
+        "Doğada uzun süre kalan plastikler parçalanarak mikroplastiklere dönüşür ve deniz canlıları üzerinden besin zincirine karışır; tek kullanımlık plastikten kaçınmak gerekir."
+      ],
+      "examTip": "Yazılılarda atölyede yere dökülen makine yağının sadece 'görüntü kirliliği' olmadığını; toprağa ve yer altı suyuna sızarak ekosistemi ve besin zincirini bozduğunu örnek göster.",
+      "commonMistake": "Çevre kirliliğini yalnızca gözle görülen katı çöplerden ibaret saymak yanlıştır; görünmeyen gazlar, atık sular ve mikroplastikler çok daha kalıcı zararlar verir.",
+      "textDiagram": "Mesleki Faaliyet        Kirlilik Alanı        Ekosistem Etkisi & Çözüm\n-------------------------------------------------------------------------------\nBoya/Solvent/Toz  --->  Hava Kirliliği   ---> Solunum riski -> Filtre + Havalandırma\nAtık Yağ/Kimyasal --->  Su & Toprak      ---> Yer altı suyu -> Arıtma + Ayrı depolama\nTek Kullanımlık   --->  Mikroplastik     ---> Besin zinciri -> Ambalaj azalt + Bez/Cam"
+    },
+    {
+      "heading": "Küresel İklim Değişikliği ve Yeşil Dönüşüm İlkeleri",
+      "coreIdea": "Fosil yakıt kullanımı ve ormansızlaşma gibi insan faaliyetlerinin artırdığı sera gazları küresel ısınmaya ve iklim değişikliğine yol açar; çözüm ise tüm süreçleri kapsayan yeşil dönüşümdür.",
+      "bulletPoints": [
+        "Atmosferdeki doğal sera etkisi yaşam için gereklidir; ancak karbondioksit, metan ve diazot monoksit artışı yeryüzünün aşırı ısınmasına neden olur.",
+        "Küresel iklim değişikliği kuraklık, aşırı sıcak hava dalgaları, sel, fırtına, orman yangını, biyoçeşitlilik kaybı ve tarımsal verim düşüşü yaratır.",
+        "Fosil yakıtlar, plansız kentleşme, yoğun sanayi, uzun mesafeli taşımacılık ve kaynak israfı sera gazı salımını artıran başlıca etkenlerdir.",
+        "Yeşil dönüşüm sadece ağaç dikmek değil; enerji, sanayi, ulaşım, tarım ve tüketim alışkanlıklarını kaynak verimliliği ve temiz enerji odaklı yenilemektir."
+      ],
+      "examTip": "Sınavda küresel ısınma ile iklim değişikliği farkı sorulabilir: Küresel ısınma ortalama dünya sıcaklığının uzun vadede artmasıdır; iklim değişikliği ise buna bağlı yağış, kuraklık ve fırtına rejiminin bozulmasıdır.",
+      "commonMistake": "Yeşil dönüşümü yalnızca geri dönüşüm kutusu kullanmak ya da yılda bir ağaç dikmekle eşitlemek hatalıdır; üretim ve enerji sisteminin tamamının dönüşmesini gerektirir.",
+      "textDiagram": "[Fosil Yakıt + Ormansızlaşma + İsraf] ---> [Sera Gazı (CO2, CH4, N2O) Artışı]\n                                                       |\n                                                       v\n[Yeşil Dönüşüm] <--- (Zorunlu Çözüm) <--- [Küresel Isınma & İklim Değişikliği]\n  * Temiz enerji, enerji verimliliği, sürdürülebilir tarım ve sorumlu tüketim"
+    },
+    {
+      "heading": "Çevre Kirliliğine Karşı Üç Ölçüt ve Çözümün Dört Sütunu",
+      "coreIdea": "Çevre sorunlarına üretilen çözümlerin kâğıt üzerinde kalmaması için sürdürülebilirlik, maliyet etkinliği ve toplumsal fayda ölçütlerini karşılaması ve dört temel sütunla desteklenmesi gerekir.",
+      "bulletPoints": [
+        "Sürdürülebilirlik çözümün uzun vadede doğayı korumasını, maliyet etkinliği ekonomik olarak uygulanabilir olmasını, toplumsal fayda ise insan sağlığını gözetmesini ifade eder.",
+        "Yasal düzenlemeler çevre hakkını korumak için devlet ve yerel yönetimlerin koyduğu standartlar ve denetimlerdir.",
+        "Tüketici eğitimi gereksiz tüketimden kaçınmayı ve bez çanta gibi tekrar kullanılabilir ürün tercihini yaygınlaştırır.",
+        "Teknolojik inovasyon (doluluk sensörleri, akıllı ayrıştırma, filtreler) ile sıfır atık politikaları kirliliği kaynağında önler."
+      ],
+      "examTip": "Bir işletme 'arıtma tesisi kurmak pahalı' diyerek atığı dereye bırakıyorsa bu ikilemi 'maliyet etkinliği' ve 'meslek etiği' açısından çürüt: Uzun vadede ceza, sağlık maliyeti ve itibar kaybı çok daha yüksektir.",
+      "commonMistake": "Ekonomik çözümlerle çevre korumanın her zaman çatıştığını sanmak yanlıştır; atığı geri kazanmak çoğu zaman sıfırdan ham madde almaktan daha ucuzdur.",
+      "textDiagram": "          [ ÇEVRE ÇÖZÜMÜ 3 ÖLÇÜTÜ ]\n  Sürdürülebilirlik + Maliyet Etkinliği + Toplumsal Fayda\n                     |\n   +-----------------+-----------------+-----------------+\n   v                 v                 v                 v\nYasal Düzenleme   Tüketici Eğitimi  Teknolojik İnov.  Sıfır Atık\n(Denetim/Kural)   (Bilinçli Tüketim)(Sensör/Filtre)   (Kaynakta Ayır)"
+    },
+    {
+      "heading": "Doğrusal Ekonomi vs Döngüsel Ekonomi ve Kaynak Verimliliği",
+      "coreIdea": "Doğal kaynakların sınırlılığı 'al-üret-kullan-at' doğrusal modelini çıkmaza sokmuştur; döngüsel ekonomi ise ürün ve malzemelerin değerini koruyarak sistemde kalmasını sağlar.",
+      "bulletPoints": [
+        "Doğrusal ekonomi ham maddeyi alıp ürettikten sonra kullanım sonunda doğrudan atığa çevirir; bu durum hem doğayı kirletir hem maliyeti artırır.",
+        "Döngüsel ekonomi doğadaki döngüden ilham alır; bir sürecin artığını başka bir üretimin ham maddesine dönüştürerek atığı en aza indirir.",
+        "Ürünlerin onarılması, yeniden kullanılması ve parçalarının geri kazanılması ürün ömrünü uzatarak kaynak verimliliğini artırır.",
+        "Kaynak israfını azaltan bir işletme hem çevresel yükü düşürür hem de ham madde, depolama, taşıma ve temizlik maliyetlerinden tasarruf eder."
+      ],
+      "examTip": "Yazılılarda doğrusal ekonomi ile döngüsel ekonomiyi karşılaştıran bir tablo çizmen istenirse: 'Al-üret-kullan-at' karşısına 'Azalt-yeniden kullan-onar-geri dönüştür' ilkesini yerleştir.",
+      "commonMistake": "Döngüsel ekonominin yalnızca atıkların çöpten toplanıp eritilmesi olduğunu sanmak eksiktir; asıl hedef ürün tasarımından itibaren ömrü uzatmak ve atığı azaltmaktır.",
+      "textDiagram": "DOĞRUSAL EKONOMİ : [Ham Madde Al] -> [Üret] -> [Kullan] -> [AT / ÇÖP]\n\nDÖNGÜSEL EKONOMİ : [Tasarım / Azalt] -> [Üret] -> [Kullan & Onar]\n                         ^                               |\n                         |____ [Geri Kazan / Ham Madde] <__ [Yeniden Kullan]"
+    },
+    {
+      "heading": "İşletmelerde Atık Problemlerini Balık Kılçığı ile Çözme",
+      "coreIdea": "Atölye ve işletmelerde oluşan kaynak israfı problemleri insan, malzeme, yöntem, makine, ortam ve yönetim boyutlarıyla analiz edilip önleyici ve düzeltici planlara dönüştürülür.",
+      "bulletPoints": [
+        "Mobilya atölyesindeki küçük ahşap parçalarının çöpe atılması veya talaşın birikmesi hem ham madde kaybı hem de iş güvenliği riski doğurur.",
+        "Balık kılçığı diyagramı sorunun kök nedenlerini altı başlıkta (insan, malzeme, yöntem, makine/ekipman, ortam, yönetim) sistemli görmeyi sağlar.",
+        "Önleyici çözümler kirlilik oluşmadan önce (kesim planı optimizasyonu, eğitim) devreye girerken; düzeltici çözümler oluşan atığı geri kazanır (talaş briketleme, ayrı kutu).",
+        "Geliştirilen çözümler yasal mevzuata, meslek etiğine, maliyet etkinliğine ve toplumsal faydaya uygun olmalıdır."
+      ],
+      "examTip": "Atölye proje sorularında verilen örneği 3R'ye bağla: Kesim firelerini yazılımla küçültmek 'Azalt', sağlam küçük parçadan yeni aksesuar yapmak 'Yeniden Kullan', talaşı preslemek 'Geri Dönüştür'dür.",
+      "commonMistake": "İşletmedeki atık sorununu yalnızca çalışanların dikkatsizliğine bağlamak yanlıştır; kutu yerleşimi, kesim yöntemi ve yönetim planlaması da kök nedendir.",
+      "textDiagram": "  İnsan       Malzeme      Yöntem\n     \\           |           /\n======+==========+==========+======> [ PROBLEM: Atölyede Kaynak İsrafı ]\n     /           |           \\\n  Makine       Ortam      Yönetim\n\n  * Önleyici Çözüm : Fire azaltan kesim planı + Çalışan eğitimi\n  * Düzeltici Çözüm: Temiz ayrıştırma kutuları + Talaş/parça geri kazanımı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir okul kantininde öğrencilerin plastik su şişelerini ve temiz karton kutuları yiyecek artıklarıyla aynı çöp kutusuna atması aşağıdaki sorunlardan hangisine doğrudan yol açar?",
+      "options": [
+        "Atıkların kirlenerek geri dönüşüm için uygun olmaktan çıkmasına ve ham madde israfına",
+        "Organik atıkların kompost olma hızının aşırı artmasına",
+        "İşletmenin ekolojik ayak izinin kendiliğinden küçülmesine",
+        "Döngüsel ekonominin doğrudan tamamlanmasına"
+      ],
+      "correctIndex": 0,
+      "explanation": "Geri kazanılabilir kâğıt, karton ve plastiklerin yiyecek artıklarıyla karışıp kirlenmesi geri dönüşüm sürecini zorlaştırır ve ekonomik değerin çöpe gitmesine neden olur."
+    },
+    {
+      "question": "3R atık yönetimi öncelik basamaklarına göre aşağıdaki okul uygulamalarından hangisi en üst öncelikli olan 'Azalt' basamağına örnektir?",
+      "options": [
+        "Kullanılmış cam kavanozları atölyede vida saklama kabı yapmak",
+        "A4 kâğıdın her iki yüzünü kullanmak ve gereksiz çıktı almamak",
+        "Plastik şişeleri mavi geri dönüşüm kutusuna atmak",
+        "Bitkisel atık yağları ayrı bidonda toplayıp teslim etmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kâğıdın iki yüzünü kullanarak veya gereksiz çıktı almayarak tüketimi en baştan düşürmek 'Azalt' basamağıdır; kavanoz yeniden kullanıma, plastik kutusu geri dönüşüme örnektir."
+    },
+    {
+      "question": "Atölyede yere dökülen atık yağların ve temizlenmeyen plastik parçaların uzun vadede oluşturduğu tehlikelerle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "Sadece görüntü kirliliği oluşturur, ekosisteme başka bir etkisi yoktur.",
+        "Yağlar toprağa ve yer altı sularına sızabilir; plastikler parçalanarak mikroplastik hâlinde besin zincirine karışabilir.",
+        "Atık yağları lavabodan dökmek su kirliliğini önlemenin en pratik yoludur.",
+        "Mikroplastikler yalnızca sanayi bacalarından çıkan gazlar sonucu oluşur."
+      ],
+      "correctIndex": 1,
+      "explanation": "Atık yağlar su ve toprak kirliliğine yol açar; plastik atıklar ise doğada küçük parçalara ayrılarak mikroplastik biçiminde suya, canlılara ve besin zincirine geçer."
+    },
+    {
+      "question": "Aşağıdaki özelliklerden hangisi 'al-üret-kullan-at' anlayışına dayalı doğrusal ekonomiyi değil, döngüsel ekonomiyi tanımlar?",
+      "options": [
+        "Kaynak tüketiminin yüksek olması ve ürün ömrünün kısa tutulması",
+        "Atığın yalnızca tüketim sürecinin en sonunda çöp olarak ortaya çıkması",
+        "Ürün ve malzemelerin onarım, yeniden kullanım ve geri kazanımla uzun süre sistemde tutulması",
+        "Geri kazanımın üretim maliyetini artırdığı gerekçesiyle tamamen dışlanması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Döngüsel ekonomi, malzemelerin değerini koruyacak şekilde azaltma, yeniden kullanma, onarma ve geri dönüştürme yoluyla sistemde kalmasını hedefler."
+    },
+    {
+      "question": "Bir mobilya üretim işletmesi maliyetini düşürmek için arıtma ve atık ayrıştırma sistemini devre dışı bırakmayı düşünüyor. Çevre kirliliğine çözüm ölçütleri açısından bu karar neden yanlıştır?",
+      "options": [
+        "Maliyet etkinliği ve toplumsal fayda ölçütlerine aykırı olarak çevreye, insan sağlığına ve işletmenin uzun vadeli sürdürülebilirliğine zarar verir.",
+        "Sadece tüketici eğitimini hızlandırdığı için gereksiz masraf oluşturur.",
+        "Sera gazı salımını tamamen sıfırladığı için üretimi yavaşlatır.",
+        "Doğrusal ekonomiyi güçlendirdiği için yasal denetim gerektirmez."
+      ],
+      "correctIndex": 0,
+      "explanation": "Çözümler sürdürülebilirlik, maliyet etkinliği ve toplumsal fayda ölçütlerine göre değerlendirilir; arıtmayı ihmal etmek halk sağlığını, doğayı ve işletmenin geleceğini tehdit eder."
+    }
+  ]
+}

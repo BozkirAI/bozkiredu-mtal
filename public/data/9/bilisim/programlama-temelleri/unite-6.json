@@ -1,0 +1,137 @@
+{
+  "id": "9-bilisim-pt-u6",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Programlama Temelleri",
+  "unitNumber": 6,
+  "title": "Dayanıklılık, Etik ve Sunum",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Hata Türleri ve try-except-finally İstisna Yönetimi",
+      "coreIdea": "Programlama sürecinde yazım kurallarına uyulmadığında çalışma öncesi ortaya çıkan söz dizimi hatalarının (syntax errors) yanı sıra, kod doğru yazıldığı hâlde çalışma anında beklenmeyen veri veya dosya eksikliğiyle oluşan çalışma zamanı hataları (runtime errors) görülür. Bir yazılımın kriz anında çökmeden kullanıcıyı uyararak çalışmayı sürdürebilmesine dayanıklılık (robustness) denir; 1996 Ariane 5 roket kazası da tip dönüşümü istisnasının yakalanmamasının ne kadar ağır sonuçlar doğurabileceğini göstermiştir. Python'da riskli satırlar try bloğuna alınır, olası hatalar özel except bloklarıyla yakalanır ve kapanış/temizlik işlemleri finally bloğunda garanti altına alınır.",
+      "bulletPoints": [
+        "Sayı beklenen alana harf girilmesi ValueError, sıfıra bölme ZeroDivisionError, sınır dışı liste çağrısı IndexError ve eksik dosya FileNotFoundError üretir.",
+        "Tek bir genel except yerine her hata türü için ayrı except bloğu yazmak kullanıcıya sorunun kök nedenine uygun net mesaj vermeyi sağlar.",
+        "except ValueError as e: kalıbındaki 'as e' bölümü, teknik hata ayrıntısını log dosyasına veya geliştirici ekranına aktarmak için yakalar.",
+        "finally bloğu try içinde hata oluşsa da oluşmasa da en sonda mutlaka çalışır; kaynak temizliği ve tur kapanış bildirimi için idealdir."
+      ],
+      "examTip": "Yazılılarda 'finally bloğu ne zaman çalışır?' sorusunun tuzağına düşme: Yalnızca hata olduğunda değil, hata olsa da olmasa da her durumda çalışır.",
+      "commonMistake": "Hata yönetimini hataları gizlemek için boş bir except: pass bloğu yazmak sanmak; amaç hatayı sessizce yutmak değil kontrol altına alıp kullanıcıyı yönlendirmektir.",
+      "codeExample": "try:\n    bolunen = int(input(\"Bölünecek sayı: \"))\n    bolen = int(input(\"Bölen sayı: \"))\n    print(f\"Sonuç: {bolunen / bolen:.2f}\")\nexcept ValueError as e:\n    print(f\"[UYARI] Lütfen yalnızca tam sayı giriniz! ({e})\")\nexcept ZeroDivisionError as e:\n    print(f\"[UYARI] Bir sayı sıfıra bölünemez! ({e})\")\nfinally:\n    print(\"Hesaplama denemesi tamamlandı.\")",
+      "textDiagram": "TRY - EXCEPT - FINALLY AKIŞI\n[try: Riskli Kod] --(Hata Yok)--> [Normal Akış] ------------+\n       |                                                   |\n  (Hata Oluştu)                                            v\n       +--> [Uygun except Bloğu] ---------------------> [finally: Her Koşulda Çalışır]"
+    },
+    {
+      "heading": "Traceback Mesajları ve Hata Ayıklama (Debugging)",
+      "coreIdea": "1947 yılında Mark II bilgisayarının röleleri arasında bulunan gerçek bir güveden doğan bug (kusur) ve debugging (hata ayıklama) kavramları, günümüzde kaynak kodlardaki mantık ve çalışma zamanı hatalarını iz sürme yöntemiyle bulmayı ifade eder. Program beklenmeyen bir durumla çöktüğünde Python terminalde kırmızı bir Traceback raporu üretir. Bu rapor panik sebebi değil, geliştiriciye hatanın tam olarak hangi dosyada, kaçıncı satırda ve hangi hata türüyle oluştuğunu gösteren bir yol haritasıdır.",
+      "bulletPoints": [
+        "Traceback çıktısı aşağıdan yukarıya okunur: En alt satır hatanın türünü ve kök nedenini (ör. ZeroDivisionError), üst satırlar ise dosya adını ve satır numarasını verir.",
+        "Hata satırının altındaki ^ veya ~ işaretleri, satır içindeki problemli işlemi doğrudan işaret eder.",
+        "Hata ayıklama döngüsü üç adımdır: Hatalı girdiyi test ederek Traceback'i yakala, zayıf satırı belirle ve try-except ile güvenli hâle getir.",
+        "Liste indeksleme (ör. 3 elemanlı listede 3. indeksi istemek) gibi sınır ihlallerinde IndexError yakalanarak döngünün sürmesi sağlanır."
+      ],
+      "examTip": "Sınavda örnek bir Traceback çıktısı verilip 'Hatanın türü, dosya adı ve satır numarası nedir?' diye sorulabilir; mutlaka en alt satırdan yukarı doğru oku.",
+      "commonMistake": "Traceback mesajının sadece ilk satırına bakıp hata türünü görememek; asıl istisna adı (ValueError, IndexError vb.) her zaman son satırdadır.",
+      "codeExample": "# Örnek Traceback Çıktısı:\n# Traceback (most recent call last):\n#   File \"matematik.py\", line 3, in <module>\n#     sonuc = bolunen / bolen\n# ZeroDivisionError: division by zero\n\n# Çözüm: Hatalı 3. satırı ve girdi dönüşümünü try-except içine almak\nliste = [\"Yunus Emre\", \"Mevlana\", \"Hoca Ahmed Yesevi\"]\ntry:\n    secim = int(input(\"0-2 arası numara giriniz: \"))\n    print(liste[secim])\nexcept (ValueError, IndexError) as e:\n    print(f\"Geçersiz seçim yapıldı: {e}\")",
+      "textDiagram": "TRACEBACK OKUMA REHBERİ (AŞAĞIDAN YUKARIYA)\n1) En Alt Satır : Hata Türü + Nedeni  (Örn: ValueError: invalid literal...)\n2) Orta Satır   : Sorunlu Kod Satırı   (Örn: yas = int(input(...)))\n3) Üst Satır    : Dosya ve Satır No    (Örn: File \"app.py\", line 4)"
+    },
+    {
+      "heading": "Veri Güvenliği, KVKK/GDPR, Girdi Arındırma ve Şifre Koruma",
+      "coreIdea": "Teknik açıdan çökmeden çalışan bir yazılım, kullanıcıların kişisel verilerini koruyamıyorsa güvenli ve etik kabul edilmez. Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa'daki GDPR ilkeleri gereğince yazılımlar yalnızca gerekli veriyi toplamalı (veri minimizasyonu), kaydetmeden önce kullanıcıya amacı açıklayıp açık rıza almalı ve veriyi izinsiz paylaşmamalıdır. Ayrıca dışarıdan gelen metinlerdeki tehlikeli karakterler arındırılmalı (sanitization) ve parolalar asla düz metin olarak saklanmamalıdır.",
+      "bulletPoints": [
+        "Açık rıza kontrolünde kullanıcı 'hayır' derse bellekteki sözlük .clear() ile hemen temizlenmeli ve diske kayıt yapılmamalıdır.",
+        "Girdi arındırma (sanitization), .strip() ile boşlukları ve .replace(\"<\", \"\").replace(\">\", \"\") ile komut enjeksiyonu riski taşıyan karakterleri temizler.",
+        "Eğitim uygulamalarında şifre gizleme mantığını kavramak için len(sifre) kadar '*' karakteriyle maskeleme yapılır.",
+        "Gerçek sistemlerde parolalar asla düz metin veya geri çevrilebilir biçimde tutulmaz; tek yönlü matematiksel Hash algoritmalarıyla kilitlenir."
+      ],
+      "examTip": "Yazılılarda 'Girdi arındırma (sanitization) neden tek başına tüm saldırıları bitirmez?' sorusuna: '< ve > temizliği temel bir adımdır ancak veri doğrulama, hashleme ve yetki denetimiyle birlikte uygulanmalıdır' yanıtını ver.",
+      "commonMistake": "Kullanıcı şifrelerini JSON dosyasına doğrudan yazdırmak ya da onay sorusunun cevabını .strip().lower() yapmadan karşılaştırıp büyük-küçük harf hatasına yol açmak.",
+      "codeExample": "ad = input(\"Ad Soyad: \").strip().replace(\"<\", \"\").replace(\">\", \"\")\nsifre = input(\"Şifre: \")\nmaskeli_sifre = \"*\" * len(sifre)  # Gerçek projelerde tek yönlü Hash kullanılır\n\nkayit = {\"ad\": ad, \"sifre\": maskeli_sifre}\nonay = input(\"Kaydetmeyi onaylıyor musunuz? (Evet/Hayır): \").strip().lower()\nif onay == \"evet\":\n    print(\"Onay alındı, güvenli kayıt yapılabilir.\")\nelse:\n    kayit.clear()\n    print(\"Onay verilmediği için veriler bellekten silindi.\")",
+      "textDiagram": "GÜVENLİ VERİ İŞLEME KATMANLARI\n[Kullanıcı Girdisi] -> [Arındırma (.strip/.replace)] -> [Açık Rıza (KVKK)] -> [Hash/Maskeleme] -> [Disk]"
+    },
+    {
+      "heading": "Yapay Zekâ Etiği ve Geliştirici Sorumluluğu",
+      "coreIdea": "Büyük dil modelleri saniyeler içinde kod üretebilen güçlü yardımcılar olsa da yazılımın teknik ve etik sorumluluğu her zaman geliştiriciye aittir. Yapay zekâ araçlarının eğitim verilerinden kaynaklanan ön yargılar (bias), telifli kod parçaları veya gizli güvenlik açıkları üretme ihtimali vardır. Bu nedenle üretilen hiçbir kod parçası İnsan Denetimi süzgecinden geçirilip test edilmeden projeye eklenmemeli ve alınan destek proje dokümantasyonunda dürüstçe belirtilmelidir.",
+      "bulletPoints": [
+        "Telif hakkı ve lisans: Yapay zekânın ürettiği kodların başkalarının lisanslı ürünlerini izinsiz kopyalamadığı kontrol edilmelidir.",
+        "Ön yargı (bias) denetimi: Üretilen algoritma ve karar kurallarının kullanıcılara karşı ayrımcılık içermediği doğrulanmalıdır.",
+        "İnsan Denetimi ilkesi: Yapay zekâ çıktısı her zaman doğru değildir; satır satır okunmalı, kenar durumları ve güvenlik açıkları test edilmelidir.",
+        "Şeffaflık ve gizlilik: Yapay zekâya gerçek kişisel veri veya parola gönderilmemeli; alınan yardım README.md içinde açıkça beyan edilmelidir."
+      ],
+      "examTip": "Senaryo sorularında 'Öğrenci ödevin tamamını yapay zekâya yaptırıp beyan etmeden teslim etmiştir' durumu gelirse: Şeffaflık, dürüstlük ve İnsan Denetimi ilkelerinin ihlal edildiğini belirt.",
+      "commonMistake": "Yapay zekânın yazdığı şifreleme veya dosya okuma kodunu hiç çalıştırıp kontrol etmeden doğrudan son ürüne eklemek.",
+      "textDiagram": "YAPAY ZEKÂ DESTEKLİ GELİŞTİRMEDE İNSAN DENETİMİ\n[İhtiyaç / Prompt (Gizli veri yok!)] --> [YZ Çıktısı] --> [İnsan Denetimi]\n                                                              |\n   +----------------------------------------------------------+\n   v\n[Telif & Lisans Kontrolü] + [Ön Yargı & Güvenlik Testi] + [README'de Etik Beyan]"
+    },
+    {
+      "heading": "Dijital Portfolyo, README.md ve Final Sürüm (Release)",
+      "coreIdea": "İyi çalışan bir yazılım, anlaşılır biçimde belgelenmediğinde ve doğru sunulmadığında gerçek değerini gösteremez. GitHub gibi bulut depoları yalnızca yedekleme alanı değil, geliştiricinin teknik yetkinliğini ve etik duruşunu sergilediği bir dijital portfolyodur. Deponun vitrini olan README.md dosyası projenin amacını, kurulum adımlarını ve etik beyanını netleştirirken, Release (sürüm yayımlama) özelliği test edilmiş kararlı ürünü v3.0 gibi bir etiketle kullanıcılara sunar.",
+      "bulletPoints": [
+        "Etkili bir README.md dört temel bölümü içerir: Proje Amacı ve Mimarisi, Kurulum/Çalıştırma Adımları, Ekran Görüntüleri/Şemalar ve Etik Beyan.",
+        "Final sürüm (Release) yayımlanırken kararlı kodlar Commit ve Push edilir; ardından v3.0 gibi bir sürüm etiketi (Tag) ile yayımlanır.",
+        "Sürüm yayımlandıktan sonra indirilen kaynak kod arşivi (zip) ile etiketlenen commit içeriğinin tutarlı olduğu doğrulanır.",
+        "Akran kod incelemesinde (Code Review) değişken adları, yorum satırları, sürüm geçmişi (commit history) ve etik şeffaflık savunulur."
+      ],
+      "examTip": "Yazılılarda README.md dosyasının zorunlu bölümlerini sayman istenebilir: Amaç/Mimari, Kurulum Adımları, Ekran Görüntüsü/Şema ve KVKK-YZ Etik Beyanı.",
+      "commonMistake": "README.md dosyasına sadece proje adını ve geliştirici ismini yazıp kurulum komutlarını, dosya yapısını ve etik beyanı boş bırakmak.",
+      "codeExample": "# KOD-ASİSTAN (v3.0 Final Sürüm)\n**Geliştirici:** Öğrenci Adı\n\n## 1. Projenin Amacı ve Mimarisi\nKullanıcı verilerini JSON ile kalıcı saklayan, try-except ile korunan modüler araç.\n\n## 2. Kurulum ve Çalıştırma\n`python kod_asistan_ana.py` komutuyla başlatılır; kişisel veriler `.gitignore` içindedir.\n\n## 3. Etik Beyan\nVeriler açık rıza olmadan diske yazılmaz; YZ desteği İnsan Denetimi ile test edilmiştir.",
+      "textDiagram": "PROJENİN FİNAL LANSMAN ZİNCİRİ\n[Dayanıklı Kod + Test] -> [README.md Vitrini] -> [Commit & Push] -> [Release Tag v3.0] -> [Code Review]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci kullanıcıdan yaş bilgisini int(input(...)) ile almaktadır. Kullanıcı klavyeden 'on sekiz' yazdığında programın çökmesini engellemek ve hata olsa da olmasa da en sonda 'İşlem sonlandı' yazdırmak için hangi yapı kullanılmalıdır?",
+      "options": [
+        "try içinde giriş alma, except IndexError ile yakalama, else içinde son mesaj",
+        "try içinde giriş alma, except ValueError ile yakalama, finally içinde son mesaj",
+        "Sadece if-else ile sayıyı kontrol edip finally bloğu kullanma",
+        "try içinde giriş alma, except FileNotFoundError ile yakalama"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sayıya çevrilemeyen metin ValueError üretir. Hata durumundan bağımsız olarak her zaman çalışması gereken kapanış bildirimi ise finally bloğuna yazılır."
+    },
+    {
+      "question": "Python terminalinde beliren bir Traceback hata raporu incelenirken hatanın türünü (örneğin ZeroDivisionError veya IndexError) ve kök nedenini görmek için raporun neresine bakılır?",
+      "options": [
+        "Yalnızca en üstteki ilk satıra",
+        "En alttaki son satıra (aşağıdan yukarıya okuma)",
+        "Dosyadaki import satırlarına",
+        "Terminal penceresinin başlık çubuğuna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Traceback mesajları aşağıdan yukarıya okunur: En alt satır hatanın kimliğini ve nedenini, üstteki satırlar ise hatanın gerçekleştiği dosya ve satır numarasını gösterir."
+    },
+    {
+      "question": "Kullanıcıdan alınan ad ve e-posta verilerindeki < ve > karakterlerinin .replace() ile temizlenmesi ve baş-son boşlukların .strip() ile silinmesi yazılım güvenliğinde hangi kavramla adlandırılır?",
+      "options": [
+        "Release yönetimi",
+        "Girdi arındırma (Sanitization)",
+        "İç içe sözlük oluşturma",
+        "Tip dönüşümü (Casting)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kullanıcı girdilerindeki zararlı olabilecek özel karakterlerin sisteme veya diske kaydedilmeden önce temizlenmesine girdi arındırma (sanitization) denir."
+    },
+    {
+      "question": "Bir yazılım projesinde kullanıcı parolalarının veri tabanına veya JSON dosyasına düz metin yerine geri döndürülemez tek yönlü matematiksel algoritmalarla kilitlenerek saklanmasına ne ad verilir?",
+      "options": [
+        "Hash (Özetleme)",
+        "Traceback",
+        "Code Review",
+        "Veri Minimizasyonu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Profesyonel sistemlerde parolalar geri çözülemeyen tek yönlü Hash algoritmalarıyla dönüştürülerek saklanır; böylece dosya sızsa bile gerçek parola okunamaz."
+    },
+    {
+      "question": "GitHub gibi bir dijital portfolyoda sergilenen projenin vitrini olan README.md dosyası ve Release yayımlama süreciyle ilgili aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "README.md yalnızca projenin adını içermelidir, kurulum adımları yazılmaz",
+        "Release oluşturmak, projenin kararlı ve test edilmiş bir sürümünü etiketleyerek paylaşmaktır",
+        "Yapay zekâ araçlarından alınan destek README.md içinde gizlenmelidir",
+        "Release yayımlandıktan sonra projedeki tüm .py dosyaları silinir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Release, yazılımın kararlı bir sürümünü (ör. v3.0) etiketleyip kullanıcıların erişimine sunar; README.md ise amaç, kurulum, görseller ve etik beyanı açıkça belgeler."
+    }
+  ]
+}

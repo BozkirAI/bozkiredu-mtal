@@ -1,0 +1,185 @@
+{
+  "id": "12-bilisim-prog-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Programlama",
+  "unitNumber": 1,
+  "title": "Blok Tabanlı Programlama",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Blok Tabanlı Programlama Ortamı, Kurulum ve Hesap Yönetimi",
+      "coreIdea": "Programlama, bir sorunun çözüm adımlarını bilgisayarın işleyebileceği mantıksal bir sıraya dönüştürmektir. Metin tabanlı kod yazmaya başlamadan önce mantığı kavramak için sürükle-bırak mantığıyla çalışan blok tabanlı araçlar (örneğin mBlock) kullanılır. Bu ortamlarda hazır renkli bloklar birleştirilerek animasyon, hikâye veya küçük oyunlar geliştirilebilir. Çalışmalar ister tarayıcı üzerinden çevrimiçi (ide.mblock.cc), ister masaüstü kurulumu yapılarak çevrimdışı yürütülebilir. Çevrimiçi hesap oluşturmak (e-posta, parola ve doğrulama kodu adımlarıyla) projelerin bulutta saklanmasını ve paylaşılmasını sağlar.",
+      "bulletPoints": [
+        "Çevrimiçi IDE üzerinde üye olmadan yapılan çalışmalar yalnızca yerel bilgisayara kaydedilebilir.",
+        "Masaüstü uygulaması işletim sistemine uygun kurulum dosyası indirilerek internetsiz ortamda da çalıştırılabilir.",
+        "Üyelik sırasında e-posta doğrulaması yapıldığında projeler bulut hesabına taşınır ve farklı bilgisayarlardan erişilir.",
+        "Çevrimiçi paylaşım özelliği diğer geliştiricilerin projelerini inceleyerek yeni fikirler üretmeyi destekler."
+      ],
+      "examTip": "Yazılılarda 'Blok tabanlı programlamanın metin tabanlı kodlamaya göre başlangıç düzeyindeki iki avantajını yazınız' sorusu gelebilir; sözdizimi hatası riskinin düşük olması ve görsel akışı vurgulamalısın.",
+      "commonMistake": "Tarayıcıda hesap açmadan oluşturulan projenin otomatik olarak internette saklandığını sanmak; hesap girişi yoksa çalışmalar yalnızca bilgisayara indirilebilir.",
+      "textDiagram": "MBLOCK ÇALIŞMA VE KAYIT AKIŞI\n  [Tarayıcı (ide.mblock.cc)] ---- Üye Girişi Var ----> [Bulut Kaydı + Paylaşım]\n             |\n       Üye Girişi Yok ---> [Yalnızca Yerel Bilgisayara (.mblock) Kayıt]\n  [Masaüstü Kurulumu] -------> [Çevrimdışı Çalışma + İsteğe Bağlı Bulut Aktarımı]"
+    },
+    {
+      "heading": "Blok Tabanlı Programlama Arayüzü ve Dosya Menüsü",
+      "coreIdea": "mBlock editörü açıldığında geliştiricinin işini kolaylaştıran düzenli bir arayüz sunar. Sol bölümde projenin canlı önizlemesinin izlendiği Sahne, altında Kuklalar, Dekorlar (Arka Plan) ve mikrodenetleyicilerin seçildiği Aygıtlar sekmesi bulunur. Orta bölümde kategorilere ayrılmış Bloklar paleti, sağ tarafta ise blokların dizildiği Kodlama Alanı yer alır. Üst menüdeki Sekmeler kısmından blok görünümü ile Python metin kodu görünümü arasında geçiş yapılabilir; Dosya menüsünden ise .mblock uzantılı projeler açılır, kaydedilir veya paylaşılır.",
+      "bulletPoints": [
+        "Sahne üstündeki yeşil bayrak başlatma, kırmızı durdurma düğmesi olarak görev yapar.",
+        "Dünya simgesi aracılığıyla arayüz dili kolayca Türkçe veya başka bir dile çevrilebilir.",
+        "Aygıtlar sekmesi üzerinden Arduino gibi donanım kartları seçilip bloklarla programlanabilir.",
+        "mBlock projeleri bilgisayara '.mblock' dosya uzantısı ile kaydedilir ve yeniden içe aktarılabilir."
+      ],
+      "examTip": "Arayüz bileşenlerini eşleştirme sorularında 'Kodlama Alanı', 'Sahne', 'Bloklar', 'Aygıtlar' ve dosya uzantısı '.mblock' bilgisini karıştırmadan yaz.",
+      "commonMistake": "Dekorlar ve Aygıtlar sekmelerini birbirine karıştırıp sahne arka planını Aygıtlar sekmesinden değiştirmeye çalışmak.",
+      "textDiagram": "MBLOCK ARAYÜZ DÜZENİ\n+-----------------------------------------------------------------------+\n| Menü Çubuğu: [Dünya/Dil] [Dosya] [Proje Adı] [Kaydet] [Yayınla]       |\n+-----------------------+--------------------+--------------------------+\n| SAHNE (Önizleme)      | BLOKLAR PALETİ     | KODLAMA ALANI            |\n| [Yeşil Bayrak] [Dur]  |  - Hareket         |  (Seçili kuklaya veya    |\n|-----------------------|  - Görünüm / Ses   |   aygıta ait bloklar     |\n| Sekmeler:             |  - Olaylar/Kontrol |   buraya sürüklenir)     |\n| [Aygıtlar|Kuklalar|   |  - Algılama/İşlem  |                          |\n|  Arka Plan]           |  - Değişkenler     | [Sekmeler: Blok | Python]|\n+-----------------------+--------------------+--------------------------+"
+    },
+    {
+      "heading": "Kuklalar, Kostümler, Dekorlar ve Ses Yönetimi",
+      "coreIdea": "Bir blok tabanlı proje tiyatro sahnesine benzetilebilir: sahnenin arka planı dekor, üzerinde hareket eden oyuncular ise kukla olarak adlandırılır. Varsayılan olarak Panda kuklasıyla açılan sahneye kütüphaneden hazır kuklalar eklenebilir, çizim editörüyle yeni kuklalar tasarlanabilir veya bilgisayardan görsel yüklenebilir. Bir kuklanın yürüyormuş ya da dans ediyormuş gibi görünmesi için birden fazla kostüm (kılık) tanımlanır ve kod bloklarıyla kostümler arası geçiş yapılır. Benzer biçimde sesler sekmesi üzerinden hazır sesler, mikrofon kayıtları veya ses dosyaları projeye eklenebilir.",
+      "bulletPoints": [
+        "Kostümler sekmesi aynı kuklanın farklı duruş ve görünüm karelerini düzenlemeyi sağlar.",
+        "Arka Plan (Dekor) sekmesi sahnenin atmosferini değiştiren görselleri ekler ve düzenler.",
+        "Ses sekmesinden kütüphaneden efekt seçilebilir ya da mikrofondan doğrudan ses kaydedilebilir.",
+        "Kuklanın kılık merkezi doğru ayarlanmazsa döndürme ve çizim işlemlerinde kaymalar oluşur."
+      ],
+      "examTip": "Sınavlarda 'Bir kuklanın hareket ederken yürüme efekti kazanması için hangi özellikten yararlanılır?' sorusuna 'Birden fazla kostüm (kılık) tanımlayıp Sonraki kostüm bloğunu kullanmak' cevabını ver.",
+      "commonMistake": "Yürüme animasyonu oluşturmak için aynı karakterin her pozu için sahneye ayrı ayrı yeni kuklalar eklemek (tek kukla içinde birden çok kostüm kullanılmalıdır).",
+      "codeExample": "// Kuklanın arka plan değişimi ve kostümlü animasyon mantığı\nYeşil bayrağa tıklandığında:\n  Arka planı 'Sahne_Orman' yap\n  'muzik_arka' sesini başlat\n  Sürekli tekrarla:\n    Sonraki kostüme geç\n    0.2 saniye bekle"
+    },
+    {
+      "heading": "Kod Blokları Kategorileri ve Sahne Koordinat Sistemi",
+      "coreIdea": "mBlock içindeki komutlar görevlerine göre renkli kategorilere ayrılmıştır: Hareket (konum ve yön), Görünüm (mesaj, kostüm, boyut, görünürlük), Ses, Olaylar (başlatıcı tetikleyiciler), Kontrol (bekleme, döngü, koşul), Algılama (tuş, fare, renk, soru-yanıt), İşlemler (matematik ve mantık), Değişkenler ve Bloklarım. Sahnedeki tüm konumlar iki boyutlu bir koordinat düzleminde yönetilir. Sahnenin tam merkezi (0, 0) noktasıdır; yatay X ekseni -240 ile +240 arasında, dikey Y ekseni ise -180 ile +180 arasında değer alır.",
+      "bulletPoints": [
+        "Sağa (doğu) gidildikçe X değeri artar, sola (batı) gidildikçe X değeri azalır.",
+        "Yukarı (kuzey) çıkıldıkça Y değeri artar, aşağı (güney) inildikçe Y değeri azalır.",
+        "Olaylar kategorisi yeşil bayrak, tuş basımı veya kukla tıklaması gibi başlangıç tetikleyicilerini içerir.",
+        "Değişkenler kategorisi skor, sayaç veya kullanıcı girdisi gibi verileri saklamak için kullanılır."
+      ],
+      "examTip": "Koordinat sorularında X aralığının [-240, +240], Y aralığının [-180, +180] olduğunu unutma; (-100, -100) noktasının sol alt bölgede yer aldığını hemen çizebilmelisin.",
+      "commonMistake": "Kuklayı yukarı taşımak isterken Y değerini azaltmak veya X ile Y eksenlerinin yönlerini ters karıştırmak.",
+      "textDiagram": "SAHNE KOORDİNAT SİSTEMİ (480 x 360)\n                  Y (+180 / Kuzey)\n                        |\n                        |\n  X (-240 / Batı) ------+------ X (+240 / Doğu)\n                      (0,0)\n                        |\n                  Y (-180 / Güney)\n\nÖrnek: (120, 180) -> Merkezden 120 birim sağa, 180 birim yukarı konum"
+    },
+    {
+      "heading": "Problem Çözme Aşamaları, Temel Algoritmalar ve Döngüler",
+      "coreIdea": "Bilgisayar ortamında bir sorunun çözülmesi için adımların belirsizlikten uzak, sırayla ve net biçimde yazılması gerekir; bu mantıksal adım dizisine algoritma denir. Kavram adını matematik ve cebir alanındaki çalışmalarıyla ikili sayı sisteminin temelini atan El-Harezmi'den alır. Sağlıklı bir problem çözme süreci şu altı basamaktan oluşur: problemi tanımlama, anlama, alternatif çözümler üretme, en uygununu seçme, uygulama ve test etme. Her algoritmanın başlangıcı ile bitişi belli olmalı, gereksiz tekrarlardan kaçınmalıdır; bu yüzden tekrar eden adımlar '... defa tekrarla' veya 'Sürekli tekrarla' döngüleriyle kısaltılır.",
+      "bulletPoints": [
+        "Günlük hayattaki belirsiz sorunlar deneme-yanılma ile çözülürken bilgisayar sorunları algoritma ister.",
+        "Algoritmada girdi ve çıktılar açık olmalı, adımlar uygulanabilir ve sonlu olmalıdır.",
+        "Değişken tanımlama ve Algılama bloğundaki 'sor ve bekle / yanıt' yapısıyla kullanıcıdan veri alınır.",
+        "Döngü blokları aynı komutların onlarca kez alt alta yazılmasını önleyerek kodu sadeleştirir."
+      ],
+      "examTip": "Yazılılarda 'İyi bir algoritmanın 4 temel özelliğini yazınız' ve 'Problem çözmenin ilk adımı nedir?' (Problemi tanımlama) soruları klasik olarak sorulur.",
+      "commonMistake": "Aynı hareket ve bekleme bloklarını 4-5 kez alt alta kopyalayıp döngü kullanmamak; bu hem kodu uzatır hem düzenlemeyi zorlaştırır.",
+      "codeExample": "// Algoritma -> Blok Dönüşümü (İki sayıyı toplayıp ekrana yazma)\nAdım 1: Başla\nAdım 2: '1. sayıyı giriniz' diye sor -> a = yanıt\nAdım 3: '2. sayıyı giriniz' diye sor -> b = yanıt\nAdım 4: toplam = a + b\nAdım 5: 'Toplam: ' + toplam ifadesini 4 saniye göster\nAdım 6: Bitir"
+    },
+    {
+      "heading": "Hata Ayıklama (Debugging) ve Mantık Hatalarını Giderme",
+      "coreIdea": "Yazılım geliştirme sırasında kodların beklenen sonucu vermemesine neden olan kusurlara 'bug' (hata), bu hataları tespit edip düzeltme sürecine ise 'debugging' (hata ayıklama) denir. Blok tabanlı ortamlarda uyumsuz şekillerin birbirine bağlanamaması ve renk gruplaması sözdizimi hatalarını büyük ölçüde önler; ancak yanlış blok seçimi gibi mantık hataları yine de oluşabilir. Örneğin durmadan dans etmesi gereken bir kuklaya 'Sürekli tekrarla' yerine '10 defa tekrarla' koymak ya da yönelimde 'sol-sağ' yerine 'döndürme' stilini seçmek programı bozar. Adım adım test yaparak bu hatalar ayıklanır.",
+      "bulletPoints": [
+        "Sürekli çalışması gereken animasyonlarda sonlu tekrar döngüsü kullanılması yaygın bir mantık hatasıdır.",
+        "Sahne kenarından seken kuklaların baş aşağı dönmemesi için dönüş stili 'sol-sağ' olarak ayarlanmalıdır.",
+        "İki nesnenin çarpışmasını önlemek için hız, başlangıç konumu veya koşul blokları test edilerek düzeltilir.",
+        "Adım adım çalıştırma ve değişken değerlerini ekranda izleme hata bulmayı hızlandırır."
+      ],
+      "examTip": "Sınavda 'Bug ve Debug kavramlarını açıklayınız' veya verilen hatalı bir blok dizisindeki mantık hatasını bulma sorusu çıktığında döngü sınırını ve dönüş stilini mutlaka kontrol et.",
+      "commonMistake": "'Bloklar birleştiğine göre program kesinlikle hatasız çalışır' diye düşünmek; bloklar birleşse bile mantık ve algoritma hataları oluşabilir.",
+      "codeExample": "// Hatalı Blok -> Düzeltilmiş Blok (Kenardan seken kuş)\n// HATALI:\n  dönüş stilini [döndürme] yap   // Kuş geri dönerken baş aşağı ters döner!\n\n// DOĞRU (Debug Sonrası):\n  dönüş stilini [sol-sağ] yap\n  Sürekli tekrarla:\n    1 adım git\n    kenara geldiyse sek"
+    },
+    {
+      "heading": "Mevcut Programı Geliştirme ve Kalem Eklentisi ile Çizim",
+      "coreIdea": "Var olan bir yazılımı verilen yeni ölçütlere göre güncellemek geliştirme sürecinin doğal bir parçasıdır. Örneğin çalışan bir sahneye arka plan müziği, tıklama ses efekti veya kenardan seken yeni kuklalar eklenebilir. Ayrıca mBlock alt menüsündeki eklenti düğmesiyle 'Kalem' gibi ek blok grupları projeye dâhil edilir. Kalem eklentisiyle geometrik şekiller çizilirken kuklanın kılık merkezinin kalem ucuna hizalanması, başlangıçta 'tümünü sil' kullanılması, çizim öncesi 'kalemi bastır' verilmesi ve kenar sayısı kadar dönme açısı (örneğin kare için 4 tekrar ve 90°, üçgen için 3 tekrar ve 120° dış açı) hesaplanması gerekir.",
+      "bulletPoints": [
+        "Kalem bloklarını görebilmek için blok kategorilerinin altındaki Eklenti (+) butonundan Kalem eklenmelidir.",
+        "Her yeni çalıştırmada sahnenin temiz kalması için başlangıca 'tümünü sil' bloğu yerleştirilir.",
+        "Düzgün çokgen çiziminde dönüş açısı (360 / kenar sayısı) formülüyle belirlenir.",
+        "Kalem rengi ve kalınlığı ayrı bloklarla şekle özel olarak ayarlanabilir."
+      ],
+      "examTip": "Çokgen çizimi sorularında dönme açısının iç açı değil dış açı (360° / kenar sayısı; üçgende 120°, karede 90°) olduğunu vurgula.",
+      "commonMistake": "Eşkenar üçgen çizerken dönüş açısını 60° yazmak; kukla dış açı kadar döndüğü için 120° girilmelidir.",
+      "codeExample": "// Kalem Eklentisi ile Yeşil Kare ve Üçgen Çizimi\nYeşil bayrağa tıklandığında:\n  Kalem -> tümünü sil\n\n'k' tuşuna basılınca (Kare):\n  x: 0, y: 0 konumuna git\n  Kalem -> rengi yeşil yap, kalınlığı 3 yap, kalemi bastır\n  4 defa tekrarla:\n    100 adım git\n    90 derece sağa dön"
+    },
+    {
+      "heading": "Karar Yapıları (Eğer-İse, Eğer-İse-Değilse) ve Operatörler",
+      "coreIdea": "Programın çalışma akışı her zaman düz ilerlemez; gerçekleşen bir koşula göre farklı yollara ayrılması gerekir. Bu dallanmayı sağlayan mantıksal bloklara karar yapıları denir. Yalnızca koşul doğruyken işlem yapılacaksa 'Eğer ise', koşul sağlandığında bir işlem, sağlanmadığında başka bir işlem yapılacaksa 'Eğer ise değilse' bloğu kullanılır. Koşulların oluşturulmasında Algılama blokları (yanıt, fare basılı mı, değiyor mu) ile İşlemler kategorisindeki karşılaştırma (<, >, =) ve mantıksal (ve, veya, değil) operatörler bir arada kullanılır.",
+      "bulletPoints": [
+        "'Eğer ise' yapısı yalnızca şart doğru (true) olduğunda içindeki blokları çalıştırır.",
+        "'Eğer ise değilse' yapısı şart doğruysa ilk bloğu, yanlışsa 'değilse' kısmındaki bloğu işletir.",
+        "Not aralıkları (örneğin 50 ve üzeri geçer, 85-100 pekiyi) 've' / 'veya' bloklarıyla denetlenir.",
+        "İç içe karar yapılarıyla birden fazla olasılık (Pekiyi, İyi, Orta, Geçer, Geçmez) sıralı biçimde ayrıştırılır."
+      ],
+      "examTip": "Yazılılarda '50 ve üzeri' şartının yalnızca 'yanıt > 50' değil, '(yanıt > 50) veya (yanıt = 50)' şeklinde kurulması gerektiğini hatırlat.",
+      "commonMistake": "Eşitlik sınırını unutup '50 ve üzeri' koşulu için sadece 'yanıt > 50' yazarak tam 50 alan öğrenciyi başarısız saymak.",
+      "codeExample": "// Ders Notu Değerlendirme Karar Yapısı\n'Notunuzu giriniz' diye sor ve bekle\nEğer (yanıt > 50) veya (yanıt = 50) ise:\n  'Tebrikler, geçtiniz' de\nDeğilse:\n  'Daha çok çalışmalısın' de"
+    },
+    {
+      "heading": "Özgün Oyun ve Etkileşimli Proje Oluşturma",
+      "coreIdea": "Öğrenilen hareket, döngü, karar yapısı, değişken, ses ve eklenti blokları bir araya getirilerek kapsamlı projeler oluşturulur. Örneğin müzik eklentisiyle ritim eşliğinde dans eden kukla, yukarıdan rastgele X konumunda düşen nesneleri yakalayan oyun, fareyi takip ederek hedefleri toplayıp engellerden kaçan balon oyunu veya duvar rengine değince başa döndüren labirent oyunu geliştirilebilir. Çok sayıda aynı nesne gerektiğinde kukla üzerinde sağ tıklayıp 'kopyasını çıkart' kullanmak hız kazandırır; puanlama içinse oyun başında sıfırlanan bir Skor/Sayaç değişkeni tanımlanır.",
+      "bulletPoints": [
+        "Oyunun her yeniden başlatılmasında Skor veya Sayaç değişkeni başlangıçta mutlaka 0 yapılmalıdır.",
+        "Yukarıdan düşen nesneler Y=180 tepesinden başlatılıp Y konumu negatif değerle azaltılarak indirilir.",
+        "Kukla çoğaltma (kopyasını çıkart) aynı davranışa sahip birden fazla nesneyi hızlıca üretir.",
+        "Labirent ve yakalama oyunlarında 'rengine dokunuyor mu?' veya 'kuklaya değiyor mu?' blokları kullanılır."
+      ],
+      "examTip": "Proje tasarım sorularında 'Oyun başında neden Skor = 0 ve başlangıç koordinatına git blokları eklenir?' sorusuna önceki oyundan kalan verilerin sıfırlanması gerektiğini yaz.",
+      "commonMistake": "Sürekli çarpışma kontrolünü 'Sürekli tekrarla' dışına koyup yeşil bayrağa basıldığı ilk anda yalnızca bir kez kontrol etmek (çarpışma algılanmaz).",
+      "codeExample": "// Nesne Yakalama ve Skor Güncelleme Döngüsü\nYeşil bayrağa tıklandığında:\n  Skor değişkenini 0 yap\n  Rastgele konuma git, y konumunu 180 yap\n  Sürekli tekrarla:\n    y konumunu -5 değiştir\n    Eğer [Oyuncu] kuklasına değiyor mu? ise:\n      'pop' sesini başlat\n      Skor değişkenini 5 artır\n      Rastgele konuma git, y konumunu 180 yap"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "mBlock sahnesinin tam ortasından (-100, -100) koordinatına gönderilen bir kukla sahnenin hangi bölgesinde konumlanır?",
+      "options": [
+        "Sağ üst bölgede",
+        "Sol alt bölgede",
+        "Sağ alt bölgede",
+        "Sol üst bölgede"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sahne merkezinde (0,0) bulunur. X değerinin negatif (-100) olması sola, Y değerinin negatif (-100) olması aşağı doğru gidildiğini gösterir; bu nedenle kukla sol alt bölgededir."
+    },
+    {
+      "question": "Bir kuklanın sahne kenarına çarptıktan sonra geri dönerken baş aşağı ters dönmesini engellemek için hangi blok ayarı yapılmalıdır?",
+      "options": [
+        "Dönüş stilini 'döndürme' yapmak",
+        "Dönüş stilini 'sol-sağ' yapmak",
+        "Kuklanın boyutunu %50 küçültmek",
+        "Sonraki kostüme geç bloğunu silmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dönüş stilini 'sol-sağ' olarak ayarlamak kuklanın yalnızca yatay eksende sağa ve sola dönmesini sağlar, baş aşağı dönmesini engeller."
+    },
+    {
+      "question": "Kalem eklentisi kullanılarak eşkenar üçgen çizdirilmek istendiğinde kukla her köşede kaç derece döndürülmelidir?",
+      "options": [
+        "60 derece",
+        "90 derece",
+        "120 derece",
+        "180 derece"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kukla geometrik şekil çizerken dış açı kadar döner. Üçgenin dış açısı 360 / 3 = 120 derece olduğu için 3 defa tekrarlanarak 120 derece döndürülür."
+    },
+    {
+      "question": "Programdaki mantık hatalarını bulup düzeltme işlemine verilen ad aşağıdakilerden hangisidir?",
+      "options": [
+        "Dekorlama",
+        "Derleme (Compiling)",
+        "Hata ayıklama (Debugging)",
+        "Klonlama"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yazılımdaki hatalara 'bug', bu hataları tespit edip giderme sürecine ise 'debugging' (hata ayıklama) denir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi mBlock üzerinde çevrimiçi üye girişi yapılmadan çalışıldığında ortaya çıkan durumdur?",
+      "options": [
+        "Projeler bulut hesabına otomatik yedeklenir.",
+        "Hazırlanan çalışmalar yalnızca yerel bilgisayara kaydedilebilir.",
+        "Hareket ve Kontrol blokları kilitlenir.",
+        "Sahne koordinat sistemi devre dışı kalır."
+      ],
+      "correctIndex": 1,
+      "explanation": "ide.mblock.cc adresinde veya masaüstünde üye girişi yapılmadan hazırlanan çalışmalar çevrimiçi ortama taşınamaz, sadece yerel bilgisayara .mblock dosyası olarak kaydedilir."
+    }
+  ]
+}

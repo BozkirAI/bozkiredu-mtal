@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-asa-u3",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 3,
+  "title": "Ağ Hizmetleri",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "İstemci-Sunucu Modeli, TCP Üç Yönlü El Sıkışma ve UDP",
+      "coreIdea": "Ağ hizmetleri temelde kaynak ve servis sunan sunucu (server) bilgisayarlar ile bu hizmetleri talep eden istemci (client) cihazlar arasındaki iş birliğine dayanır; örneğin tarayıcıdan bir web adresi açıldığında DNS sunucusundan IP çözülür ve web sunucusuna istek gönderilir. Taşıma (iletim) katmanında iki ana protokol görev yapar. TCP, bağlantı temelli ve güvenilir bir protokoldür; veri aktarımından önce uçlar arasında üç yönlü el sıkışma (Three-Way Handshake: SYN -> SYN+ACK -> ACK) ile oturum açar, akış kontrolü uygular ve kaybolan paketleri yeniden ister. UDP ise bağlantısızdır, teslimat ve sıra garantisi vermez ancak kontrol yükü olmadığı için çok hızlıdır; bu yüzden canlı ses/video akışı, çevrimiçi oyunlar ve DNS gibi gecikmeye duyarlı işlemlerde tercih edilir.",
+      "bulletPoints": [
+        "TCP üç yönlü el sıkışmada önce istemci SYN gönderir, sunucu SYN+ACK ile yanıtlar, istemci ACK gönderdiğinde oturum kurulur.",
+        "TCP verileri sıra numaralarıyla takip ettiği için karşı tarafa eksiksiz ve doğru sırada ulaşmasını garanti eder.",
+        "UDP paketleri (datagram) sırası bozulmuş ya da kaybolmuş olabilir; ancak başlık yapısı küçük olduğundan yüksek hız sağlar.",
+        "Ağ protokolü seçerken iletişim türü (bağlantılı/bağlantısız), sistem yapılandırması, uygulama kolaylığı ve maliyet birlikte değerlendirilir."
+      ],
+      "examTip": "Yazılılarda TCP'nin üç yönlü el sıkışma adımları (SYN, SYN+ACK, ACK) ile TCP ve UDP'nin kullanım alanları/farkları kesinlikle sorulur.",
+      "commonMistake": "UDP'nin hiç kullanılmayan eski bir protokol olduğunu düşünmek; aksine canlı yayın, sesli görüşme (VoIP), DHCP ve TFTP gibi hız gerektiren hizmetlerde UDP tercih edilir.",
+      "codeExample": ":: Taşıma Katmanı Seçim Kriterleri:\n:: - Dosya indirme, Web (HTTP/HTTPS), E-posta (SMTP/POP3) -> TCP (Güvenilir teslimat)\n:: - Canlı video/ses akışı, DHCP, TFTP, SNMP, NTP         -> UDP (Düşük gecikme)",
+      "textDiagram": "TCP Üç Yönlü El Sıkışma vs UDP:\n\n[İstemci] ---- SYN --------> [Sunucu]      [İstemci] ---- İstek ----> [Sunucu]\n[İstemci] <--- SYN + ACK --- [Sunucu]      [İstemci] <--- Cevap --- [Sunucu]\n[İstemci] ---- ACK --------> [Sunucu]      (Bağlantı kurmadan doğrudan veri)\n  (TCP: Oturum kuruldu, veri aktarımı)"
+    },
+    {
+      "heading": "Port Numaraları ve İyi Bilinen (Well-Known) Portlar",
+      "coreIdea": "Aynı bilgisayarda aynı IP adresi üzerinden hem web tarayıcısı hem e-posta istemcisi hem de dosya aktarımı aynı anda çalışabilir; gelen veri paketinin hangi uygulamaya teslim edileceğini mantıksal veri yolları olan port numaraları belirler. Portlar 16 bitlik işaretsiz tam sayılardan oluşur (0-65535) ve üç aralığa ayrılır: 0-1023 arası ICANN tarafından standart servislere ayrılmış İyi Bilinen (Well-Known) portlar, 1024-49151 arası Kayıtlı (Registered) portlar ve 49152-65535 arası istemcilerin geçici kullandığı Dinamik/Kısa Ömürlü portlar. Ağ güvenliği ve sunucu yönetiminde FTP (20-21), SSH (22), Telnet (23), SMTP (25), DNS (53), DHCP (67-68), TFTP (69), HTTP (80), POP3 (110), NTP (123), IMAP (143), SNMP (161-162), BGP (179) ve LDAP (389) portlarını bilmek kritik öneme sahiptir.",
+      "bulletPoints": [
+        "Telnet (TCP 23) parola ve komutları şifresiz (açık metin) ilettiği için güvensizdir; yerine şifreli uzak yönetim sunan SSH (TCP 22) kullanılır.",
+        "FTP kontrol kanalı için 21, veri aktarımı için 20 numaralı TCP portunu kullanır; TFTP ise oturumsuz biçimde UDP 69 üzerinden çalışır.",
+        "SMTP (TCP 25) e-posta gönderiminde, POP3 (TCP 110) ve IMAP (TCP 143) ise sunucudan e-posta almada kullanılır.",
+        "DNS alan adlarını IP'ye çevirmek için port 53'ü (UDP/TCP), DHCP otomatik IP dağıtmak için UDP 67 ve 68 portlarını kullanır."
+      ],
+      "examTip": "Yazılılarda iyi bilinen port numaralarını protokollerle eşleştirme (özellikle 20/21, 22, 23, 25, 53, 67/68, 80, 110, 143) ve port aralığı sınırları (0-1023, 1024-49151, 49152-65535) mutlaka çıkar.",
+      "commonMistake": "E-posta gönderme (SMTP: 25) ile e-posta alma (POP3: 110 / IMAP: 143) portlarını veya şifreli SSH (22) ile şifresiz Telnet (23) portlarını birbiriyle karıştırmak.",
+      "codeExample": ":: İyi Bilinen (0-1023) Port Hızlı Referans Tablosu:\n:: FTP: 20,21 (TCP) | SSH: 22 (TCP)     | Telnet: 23 (TCP) | SMTP: 25 (TCP)\n:: DNS: 53 (TCP/UDP)| DHCP: 67,68 (UDP) | TFTP: 69 (UDP)   | HTTP: 80 (TCP)\n:: POP3: 110 (TCP) | NTP: 123 (UDP)    | IMAP: 143 (TCP)  | LDAP: 389 (TCP/UDP)",
+      "textDiagram": "16-Bit Port Numara Aralıkları (0 - 65535):\n+-----------------+-------------------+--------------------------------+\n| Aralık          | Grup Adı          | Kullanım                       |\n+-----------------+-------------------+--------------------------------+\n| 0     - 1023    | Well-Known (İyi B)| Standart servisler (HTTP, SSH) |\n| 1024  - 49151   | Registered (Kayıt)| Özel yazılımlar (MongoDB 27017)|\n| 49152 - 65535   | Dynamic / Private | İstemci tarafı geçici portlar  |\n+-----------------+-------------------+--------------------------------+"
+    },
+    {
+      "heading": "Netstat Komutuyla Açık Port ve Bağlantı İzleme",
+      "coreIdea": "Ağ yöneticileri ve bilişim teknisyenleri bir bilgisayarda hangi portların dış bağlantılara açık olduğunu, hangi IP adresleriyle iletişim kurulduğunu ve olası yetkisiz bağlantıları tespit etmek için Komut İstemi'nde (CMD) 'netstat' (network statistics) aracını kullanır. Netstat çıktısında protokol (TCP/UDP), yerel adres ve port, yabancı (uzak) adres ve port ile bağlantının durumunu gösteren STATE sütunu yer alır. LISTEN soketin gelen istekleri beklediğini, ESTABLISHED aktif kurulmuş bir oturumu, TIME_WAIT ise kapatıldıktan sonraki bekleme durumunu ifade eder. Parametrelerle filtreleme yapılarak sayısal gösterim (-n), tüm bağlantılar ve dinlenen portlar (-a), ilgili uygulama adı (-b), sahip işlem kimliği PID (-o), yönlendirme tablosu (-r) ve Ethernet istatistikleri (-e) görüntülenebilir.",
+      "bulletPoints": [
+        "'netstat -an' komutu hem aktif bağlantıları hem de dinlenen tüm TCP/UDP portlarını DNS çözümlemesi beklemeksizin hızlıca sayısal olarak listeler.",
+        "Belirli bir portu veya yalnızca dinleyen servisleri süzmek için 'netstat -an | find /i \"listening\"' veya 'netstat -an | find \"445\"' gibi borulama (pipe) kullanılır.",
+        "'netstat -at' yalnızca TCP bağlantılarını listelerken, 'netstat -s' protokol bazlı paket istatistiklerini verir.",
+        "SYN_SENT ve SYN_RECV durumları bağlantı kurulma aşamasını, CLOSE_WAIT ve FIN_WAIT durumları ise kapanma sürecini gösterir."
+      ],
+      "examTip": "Yazılılarda 'netstat -an', 'netstat -r', 'netstat -b' parametrelerinin işlevleri ile LISTEN ve ESTABLISHED durumlarının ne anlama geldiği sorulur.",
+      "commonMistake": "netstat çıktısında Local Address ile Foreign Address sütunlarını karıştırıp karşı tarafın portunu kendi bilgisayarında açık sanmak.",
+      "codeExample": ":: Windows Komut İstemi (CMD) ile Port ve Bağlantı İzleme\nC:\\> netstat -an\nC:\\> netstat -an | find /i \"listening\"\nC:\\> netstat -an | find \"445\"\nC:\\> netstat -at\nC:\\> netstat -b -v   :: Bağlantıyı açan çalıştırılabilir dosyayı gösterir",
+      "textDiagram": "Netstat Çıktısı Okuma Örneği:\n\nProto  Local Address          Foreign Address        State\nTCP    0.0.0.0:445            0.0.0.0:0              LISTENING   <- Gelen bağlantıya açık\nTCP    192.168.0.29:53114     18.205.93.223:80       ESTABLISHED <- Aktif HTTP oturumu\n       (Geçici İstemci Portu) (Uzak Web Sunucusu)"
+    },
+    {
+      "heading": "OSI Referans Modeli (7 Katman) ve TCP/IP Modeli (4 Katman)",
+      "coreIdea": "Farklı üreticilerin ürettiği donanım ve yazılımların sorunsuz haberleşebilmesi için iletişim görevleri katmanlara bölünmüştür. ISO tarafından geliştirilen 7 katmanlı OSI modeli kuramsal bir referans mimaridir: 7-Uygulama, 6-Sunum (şifreleme, sıkıştırma, biçim dönüşümü), 5-Oturum (kimlik doğrulama, oturum açma/kapama), 4-Taşıma (segment, akış/hata kontrolü), 3-Ağ (paket, IP adresleme ve routing), 2-Veri Bağı (çerçeve/frame, LLC ve MAC) ve 1-Fiziksel (bit, kablo ve sinyal). Veriler göndericide üstten alta inerken her katman kendi başlığını ekler (kapsülleme), alıcıda alttan üste çıkarken bu başlıklar sırayla açılır. Günümüz internetinin temelini oluşturan TCP/IP modeli ise bu yapıyı 4 pratik katmanda toplar: Uygulama (OSI 5-6-7), Taşıma (OSI 4), İnternet (OSI 3) ve Ağ Erişim (OSI 1-2).",
+      "bulletPoints": [
+        "OSI katmanlarında taşınan veri birimleri yukarıdan aşağıya: Veri (Katman 7-5) -> Segment (Katman 4) -> Paket (Katman 3) -> Çerçeve/Frame (Katman 2) -> Bit (Katman 1).",
+        "Veri Bağı katmanı Mantıksal Bağlantı Kontrolü (LLC) ve Ortam Erişim Kontrolü (MAC) alt katmanlarından oluşur.",
+        "TCP/IP modelindeki İnternet katmanı (IP) bağlantısız çalışır ve yönlendirme ile ilgilenir; güvenilir teslimat sorumluluğu bir üstteki Taşıma katmanındaki TCP'ye aittir.",
+        "OSI modelinde her katman yalnızca hemen üstündeki ve hemen altındaki komşu katmanla standart arayüz üzerinden haberleşir."
+      ],
+      "examTip": "Yazılıların değişmez soruları OSI'nin 7 katmanını sırasıyla yazmak, her katmanın veri birimini (Segment, Paket, Frame, Bit) eşleştirmek ve TCP/IP'nin 4 katmanıyla karşılaştırmaktır.",
+      "commonMistake": "OSI katmanlarının sayısını (7) ve TCP/IP katmanlarının sayısını (4) birbirine karıştırmak ya da Paket (Katman 3) ile Çerçeve (Katman 2) kavramlarının yerini değiştirmek.",
+      "codeExample": ":: Katman - Veri Birimi - Cihaz Eşleştirmesi\n:: Katman 7-5 (Uygulama/Sunum/Oturum) -> Veri    -> Ağ Geçidi (Gateway)\n:: Katman 4   (Taşıma)                 -> Segment -> TCP / UDP\n:: Katman 3   (Ağ)                     -> Paket   -> Router / L3 Switch\n:: Katman 2   (Veri Bağı)              -> Çerçeve -> Switch / Bridge / NIC\n:: Katman 1   (Fiziksel)               -> Bit     -> Hub / Repeater / Kablo",
+      "textDiagram": "OSI (7 Katman) vs TCP/IP (4 Katman) Karşılaştırması:\n+---+----------------------+     +-----------------------+\n| 7 | Uygulama             |     |                       |\n| 6 | Sunum                | <-> | Uygulama Katmanı      |\n| 5 | Oturum               |     |                       |\n+---+----------------------+     +-----------------------+\n| 4 | Taşıma               | <-> | Taşıma Katmanı        |\n+---+----------------------+     +-----------------------+\n| 3 | Ağ                   | <-> | İnternet Katmanı      |\n+---+----------------------+     +-----------------------+\n| 2 | Veri Bağı            |     |                       |\n| 1 | Fiziksel             | <-> | Ağ Erişim Katmanı     |\n+---+----------------------+     +-----------------------+"
+    },
+    {
+      "heading": "TCP/IP Katman Protokolleri, DNS, HTTP/HTTPS ve ARP Süreci",
+      "coreIdea": "TCP/IP yığınındaki her katman belirli ağ hizmetlerini yürüten protokoller içerir. Uygulama katmanında alan adlarını IP'ye çeviren DNS, web sayfalarını aktaran HTTP ve şifreli HTTPS, otomatik IP/ağ geçidi/DNS dağıtan DHCP ile dosya ve e-posta protokolleri (FTP, FTPS, SMTP, POP3) bulunur. İnternet katmanında hata ve ping mesajlarını taşıyan ICMP, çoklu yayın yönetimi sağlayan IGMP ve yönlendirme protokolleri (RIP, OSPF) çalışır. Ağ Erişim katmanında ise aynı yerel ağdaki cihazların haberleşmesi için kritik olan ARP ve RARP protokolleri yer alır. Bir bilgisayar hedef IP'nin MAC adresini bilmediğinde ağa bir ARP Request (broadcast) yayınlar; yalnızca ilgili IP'ye sahip cihaz kendi MAC adresini içeren ARP Reply ile cevap verir ve her iki taraf bu eşleşmeyi ARP tablosuna kaydeder.",
+      "bulletPoints": [
+        "ARP IP adresinden MAC adresini çözerken, RARP (Ters ARP) MAC adresinden IP adresi elde etmek için bir RARP sunucusuna başvurur.",
+        "Komut satırında 'arp -a' komutu cihazın öğrendiği IP-MAC eşleşmelerini listeler; 'ping <IP>' sonrası hedef MAC adresi ARP tablosuna eklenir.",
+        "Ping işlemi İnternet katmanında çalışan ICMP (Internet Control Message Protocol) paketlerini kullanır.",
+        "Simülasyon ortamında DNS ve HTTP sunucusu kurulduğunda yıldız topolojide switch üzerinden istemcilerin tarayıcıdan IP veya alan adıyla sayfa açması test edilebilir."
+      ],
+      "examTip": "Yazılılarda ARP protokolünün adım adım çalışma mantığı (Broadcast ARP Request -> Unicast ARP Reply -> ARP Tablosu) ve protokollerin TCP/IP katmanlarına dağıtılması sorulur.",
+      "commonMistake": "Aynı yerel ağda bilgisayarların yalnızca IP adresi bilerek doğrudan iletişim kurabildiğini sanmak (çerçeve teslimatı için ARP ile mutlaka hedef MAC adresi öğrenilmelidir).",
+      "codeExample": ":: ARP Tablosunu Görüntüleme ve Ping Sonrası Güncelleme\nC:\\> arp -a\nC:\\> ping 192.168.0.28\nC:\\> arp -a\nArabirim: 192.168.0.29\n  Internet Adresi       Fiziksel Adres        Tür\n  192.168.0.28          33-44-55-dd-ee-ff     dinamik",
+      "textDiagram": "ARP Adres Çözümleme Adımları (Aynı LAN):\n\n1) [PC-1: 192.168.0.29] --(Broadcast ARP Request: \"192.168.0.28 MAC'i kim?\")--> Tüm Ağ\n2) [PC-2: 192.168.0.28] --(Unicast ARP Reply: \"Benim MAC: 33:44:55:dd:ee:ff\")--> [PC-1]\n3) Her iki cihaz IP <-> MAC eşleşmesini kendi ARP Tablosuna kaydeder."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Güvenilir ve bağlantı temelli veri iletimi sağlayan TCP protokolünde oturum başlatılırken uygulanan üç yönlü el sıkışma (Three-Way Handshake) paket sırası hangisidir?",
+      "options": [
+        "ACK -> SYN -> SYN+ACK",
+        "SYN -> SYN+ACK -> ACK",
+        "SYN+ACK -> ACK -> FIN",
+        "ARP -> SYN -> ACK"
+      ],
+      "correctIndex": 1,
+      "explanation": "İstemci önce SYN gönderir, sunucu SYN+ACK ile yanıt verir, istemcinin ACK onayıyla veri aktarımı için oturum açılır."
+    },
+    {
+      "question": "Aşağıdaki protokol ve iyi bilinen port numarası eşleştirmelerinden hangisi yanlıştır?",
+      "options": [
+        "SSH -> TCP 22",
+        "HTTP -> TCP 80",
+        "DNS -> 53 (TCP/UDP)",
+        "SMTP -> TCP 110"
+      ],
+      "correctIndex": 3,
+      "explanation": "E-posta gönderiminde kullanılan SMTP protokolünün portu TCP 25'tir; TCP 110 portu e-posta almak için kullanılan POP3 protokolüne aittir."
+    },
+    {
+      "question": "Windows Komut İstemi'nde bilgisayardaki tüm aktif bağlantıları ve dinleme yapan portları DNS çözümlemesi beklemeden sayısal olarak görüntülemek için hangi komut kullanılır?",
+      "options": [
+        "ping -t",
+        "netstat -an",
+        "arp -d",
+        "ipconfig /release"
+      ],
+      "correctIndex": 1,
+      "explanation": "netstat -a tüm aktif ve dinleyen portları gösterir, -n parametresi ise adres ve portları isim çözümlemesi yapmadan sayısal olarak listeler."
+    },
+    {
+      "question": "7 katmanlı OSI Referans Modelinde mantıksal IP adresleme, yönlendirme (routing) yapan ve veri birimi 'Paket' olan katman hangisidir?",
+      "options": [
+        "Fiziksel Katman (Katman 1)",
+        "Veri Bağı Katmanı (Katman 2)",
+        "Ağ Katmanı (Katman 3)",
+        "Taşıma Katmanı (Katman 4)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Katman 3 olan Ağ (Network) katmanında mantıksal IP adresleme ve yönlendirme yapılır; taşınan veri birimi Paket olarak adlandırılır."
+    },
+    {
+      "question": "Aynı yerel ağda hedef bilgisayarın IP adresini bilen ancak MAC adresini bilmeyen bir cihazın, hedef MAC adresini öğrenmek için kullandığı protokol hangisidir?",
+      "options": [
+        "ARP (Adres Çözümleme Protokolü)",
+        "ICMP",
+        "DHCP",
+        "TFTP"
+      ],
+      "correctIndex": 0,
+      "explanation": "ARP, bilinen bir IP adresinin hangi fiziksel MAC adresine ait olduğunu broadcast istek paketi göndererek tespit eder."
+    }
+  ]
+}

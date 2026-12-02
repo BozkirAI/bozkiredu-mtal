@@ -1,0 +1,121 @@
+{
+  "id": "10-bilisim-ntp-u1",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesne Tabanlı Programlama",
+  "unitNumber": 1,
+  "title": "Sınıf, Nesne ve Yapıcı Metotlar",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Sınıf (Class) ve Nesne (Object) İlişkisi",
+      "coreIdea": "Nesne tabanlı programlamada sınıf, gerçek dünyadaki varlıkların ortak özelliklerini ve davranışlarını tanımlayan soyut bir şablondur; bellekte tek başına veri tutmaz. Nesne ise bu şablondan 'new' anahtar sözcüğü ile üretilen, bellekte kendi alanına sahip somut örnektir. Bir mimari proje kağıdını sınıfa, o projeye göre inşa edilen her bir binayı ise nesneye benzetebiliriz. Aynı sınıftan üretilen nesneler aynı yapıya sahip olsa da her birinin verileri birbirinden bağımsızdır.",
+      "examTip": "Yazılılarda sınıf ile nesne arasındaki farkı gerçek hayat örneğiyle açıklaman ve 'new' operatörünün bellekte ne yaptığını belirtmen istenir.",
+      "codeExample": "class Kitap\n{\n    public string Ad;\n    public string Yazar;\n    public int SayfaSayisi;\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Kitap k1 = new Kitap();\n        k1.Ad = \"Algoritma Sanatı\";\n        k1.Yazar = \"Deniz Kaya\";\n        k1.SayfaSayisi = 240;\n\n        Kitap k2 = new Kitap();\n        k2.Ad = \"C# Atölyesi\";\n        k2.SayfaSayisi = 180;\n    }\n}",
+      "textDiagram": "  [ Sınıf Şablonu: Kitap ]\n   - Ad (string)\n   - Yazar (string)\n   - SayfaSayisi (int)\n        |\n        +--- new Kitap() ---> Nesne k1 { Ad: \"Algoritma Sanatı\", Sayfa: 240 }\n        |\n        +--- new Kitap() ---> Nesne k2 { Ad: \"C# Atölyesi\", Sayfa: 180 }",
+      "commonMistakes": [
+        "Sınıfı tanımladıktan sonra 'new' ile nesne oluşturmadan doğrudan sınıf adı üzerinden alanlara değer atamaya çalışmak.",
+        "Aynı sınıftan üretilen iki farklı nesnenin aynı alan değerlerini paylaştığını sanmak."
+      ]
+    },
+    {
+      "heading": "Alanlar, Metotlar ve 'this' Anahtar Sözcüğü",
+      "coreIdea": "Bir sınıfın içinde nesnenin verilerini saklayan değişkenlere alan (field), nesnenin yapabileceği işlere ise metot (method) denir. Metotlar değer döndürmüyorsa 'void', bir sonuç üretiyorsa dönüş tipini (örneğin int veya string) alır ve 'return' ile sonucu geri verir. Metot parametresi ile sınıf alanının adı aynı olduğunda karmaşayı önlemek için o anki nesneyi işaret eden 'this' anahtar sözcüğü kullanılır.",
+      "examTip": "Uygulama sınavlarında parametre adı ile sınıf alanı aynı verilir; 'this.alan = alan' ayrımını yapmayan öğrenciler değer atama hatası alır.",
+      "codeExample": "class Dikdortgen\n{\n    private int en;\n    private int boy;\n\n    public void OlcuAyarla(int en, int boy)\n    {\n        this.en = en;   // this.en sınıf alanını gösterir\n        this.boy = boy;\n    }\n\n    public int AlanHesapla()\n    {\n        return this.en * this.boy;\n    }\n}",
+      "commonMistakes": [
+        "Parametre ile alan adı aynıyken 'this.' yazmayı unutup değişkeni kendi kendine atamak (en = en).",
+        "Değer döndürmesi gereken metotta 'void' yazıp 'return' kullanmaya çalışmak veya 'return' yazmayı unutmak."
+      ]
+    },
+    {
+      "heading": "Yapıcı Metotlar (Constructors) ve Aşırı Yükleme",
+      "coreIdea": "Yapıcı metot, bir sınıftan 'new' ile nesne oluşturulduğu anda otomatik olarak çalışan özel metottur. Görevi, nesneye başlangıç değerlerini güvenli biçimde atamak ve nesneyi kullanıma hazır hale getirmektir. Adı sınıfın adıyla birebir aynı olmak zorundadır ve 'void' dahil hiçbir dönüş tipi almaz. Aynı sınıfta farklı parametre listelerine sahip birden fazla yapıcı metot yazmaya yapıcı metot aşırı yüklemesi (overloading) denir.",
+      "examTip": "Test ve yazılı sorularında yapıcı metodun dönüş tipinin olmadığı ve sınıf adıyla aynı yazıldığı kuralı çok sık yoklanır.",
+      "codeExample": "class Ogrenci\n{\n    public string Ad;\n    public int Numara;\n\n    // Parametresiz yapıcı metot\n    public Ogrenci()\n    {\n        Ad = \"Tanımsız\";\n        Numara = 0;\n    }\n\n    // Parametreli yapıcı metot (Overloading)\n    public Ogrenci(string ad, int numara)\n    {\n        this.Ad = ad;\n        this.Numara = numara;\n    }\n}",
+      "textDiagram": "new Ogrenci()              ---> Parametresiz yapıcı çalışır (Ad: Tanımsız)\nnew Ogrenci(\"Ece\", 1042)   ---> 2 parametreli yapıcı çalışır (Ad: Ece, No: 1042)",
+      "commonMistakes": [
+        "Yapıcı metodun başına yanlışlıkla 'void' eklemek; bu durumda metot sıradan bir metoda dönüşür ve otomatik çalışmaz.",
+        "Sınıfa parametreli bir yapıcı metot ekledikten sonra parametresiz 'new Sinif()' çağrısının derleyici tarafından artık otomatik üretilmediğini gözden kaçırmak."
+      ]
+    },
+    {
+      "heading": "Bellek Yapısı: Stack, Heap ve Referans Ataması",
+      "coreIdea": "C# dilinde int, double, bool gibi değer tipleri doğrudan Stack bellekte değerleriyle birlikte tutulur. Sınıflardan üretilen nesneler ise referans tiplidir: nesnenin kendisi Heap bellekte saklanır, değişkenimiz ise Stack üzerinde sadece o nesnenin bellek adresini (referansını) tutar. Bu nedenle 'o2 = o1' yazıldığında yeni bir nesne kopyalanmaz; iki değişken de Heap üzerindeki aynı nesneyi göstermeye başlar.",
+      "examTip": "Kod çıktısı sorularında bir nesne diğerine '=' ile atandıktan sonra yapılan değişikliğin her iki değişkeni de etkileyip etkilemediği mutlaka sorulur.",
+      "codeExample": "Ogrenci o1 = new Ogrenci(\"Mert\", 101);\nOgrenci o2 = o1; // Kopya oluşmaz, aynı adresi paylaşırlar\no2.Ad = \"Kerem\";\n\nConsole.WriteLine(o1.Ad); // Çıktı: Kerem\n\nOgrenci o3 = null; // Henüz bir nesneyi göstermiyor\n// o3.Ad yazılırsa NullReferenceException hatası oluşur.",
+      "textDiagram": "  STACK                          HEAP\n+--------+                 +----------------------+\n| o1 (*) | --------------> | Ogrenci Nesnesi      |\n+--------+       /         | Ad: \"Kerem\"          |\n| o2 (*) | -----/          | Numara: 101          |\n+--------+                 +----------------------+",
+      "commonMistakes": [
+        "Bir nesneyi başka bir değişkene '=' ile atamanın bağımsız bir kopya oluşturduğunu düşünmek.",
+        "Değeri 'null' olan bir nesne referansının özelliğine veya metoduna erişerek NullReferenceException hatasına düşmek."
+      ]
+    },
+    {
+      "heading": "Static Üyeler ve Nesne Dizileri",
+      "coreIdea": "Sınıf içindeki normal (örnek) alanlar her nesne için ayrı ayrı oluşturulurken, 'static' olarak işaretlenen alan ve metotlar doğrudan sınıfın kendisine aittir ve tüm nesneler tarafından ortak paylaşılır. Örneğin toplam üretilen öğrenci sayısını saymak için static bir sayaç kullanılır. Ayrıca aynı sınıftan çok sayıda veriyi işlemek için 'Ogrenci[] liste = new Ogrenci[3]' şeklinde nesne dizileri oluşturulabilir; ancak dizinin her gözüne tek tek 'new' ile nesne atanmalıdır.",
+      "examTip": "Nesne dizisi oluştururken yalnızca diziyi 'new Ogrenci[5]' diye tanımlamanın yeterli olmadığını, her elemanı da 'new Ogrenci()' ile başlatmak gerektiğini unutma.",
+      "codeExample": "class Urun\n{\n    public static int ToplamUrunSayisi = 0;\n    public string Ad;\n\n    public Urun(string ad)\n    {\n        this.Ad = ad;\n        ToplamUrunSayisi++;\n    }\n}\n\n// Kullanım:\nUrun[] raf = new Urun[2];\nraf[0] = new Urun(\"Klavye\");\nraf[1] = new Urun(\"Fare\");\nConsole.WriteLine(Urun.ToplamUrunSayisi); // Çıktı: 2",
+      "commonMistakes": [
+        "Static bir üyeye nesne adı üzerinden (u1.ToplamUrunSayisi) erişmeye çalışmak; C# içinde sınıf adı (Urun.ToplamUrunSayisi) gerekir.",
+        "Nesne dizisi oluşturduktan sonra elemanları 'new' ile üretmeden doğrudan 'raf[0].Ad = ...' yazarak null hatası almak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir sınıftan bellekte somut bir nesne üretmek için hangi anahtar sözcük kullanılır?",
+      "options": [
+        "class",
+        "new",
+        "this",
+        "static"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sınıf yalnızca soyut bir şablondur; bellekte (Heap alanında) somut bir nesne örneği oluşturmak için 'new' anahtar sözcüğü kullanılır."
+    },
+    {
+      "question": "C# dilinde yapıcı metotlar (constructors) hakkında aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "Geri dönüş tipi mutlaka void olmalıdır.",
+        "Adı sınıfın adıyla aynı olmalı ve geri dönüş tipi yazılmamalıdır.",
+        "Bir sınıfta yalnızca bir tane yapıcı metot bulunabilir.",
+        "Nesne oluşturulduktan sonra programcı tarafından manuel çağrılmak zorundadır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Yapıcı metotların adı sınıf adıyla birebir aynıdır, void dahil hiçbir dönüş tipi almazlar ve nesne 'new' ile üretildiğinde otomatik çalışırlar. Parametre listesi farklı olmak şartıyla birden fazla yazılabilirler."
+    },
+    {
+      "question": "Aşağıdaki kod çalıştırıldığında ekranda hangi çıktı görülür?\n\nArac a1 = new Arac();\na1.Plaka = \"34ABC10\";\nArac a2 = a1;\na2.Plaka = \"06XYZ20\";\nConsole.WriteLine(a1.Plaka);",
+      "options": [
+        "34ABC10",
+        "06XYZ20",
+        "null",
+        "Derleme hatası verir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sınıflar referans tiplidir. 'a2 = a1' ataması Heap üzerindeki aynı nesnenin adresini kopyalar. Bu yüzden a2 üzerinden yapılan değişiklik a1 için de geçerlidir ve ekrana 06XYZ20 yazar."
+    },
+    {
+      "question": "Metot içindeki bir parametre adı ile sınıfın alan (field) adı birebir aynı olduğunda sınıf alanını belirtmek için ne kullanılır?",
+      "options": [
+        "base",
+        "static",
+        "this",
+        "return"
+      ],
+      "correctIndex": 2,
+      "explanation": "'this' anahtar sözcüğü üzerinde çalışılan mevcut nesne örneğini temsil eder; 'this.alanAdi' ifadesiyle sınıfın kendi alanı parametre değişkeninden ayırt edilir."
+    },
+    {
+      "question": "Bir sınıfta toplam üretilen nesne sayısını tüm nesneler arasında ortak tutmak için tanımlanan sayaç değişkeni nasıl işaretlenmelidir?",
+      "options": [
+        "void",
+        "static",
+        "null",
+        "new"
+      ],
+      "correctIndex": 1,
+      "explanation": "'static' olarak tanımlanan alanlar nesnelere değil doğrudan sınıfa aittir; bu sayede tüm sınıf adına bağlı tek bir ortak değer olarak korunur."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "12-bilisim-eu-u7",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 7,
+  "title": "SMD Elemanlar ve Çipsetler",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "SMD Teknolojisi, Avantajları ve Krem Lehimle Üretim",
+      "coreIdea": "Yüzey Montajlı Elemanlar (SMD - Surface Mount Devices), delik içi montaj yerine doğrudan baskı devre kartının (PCB) bakır yüzeyindeki pedlere lehimlenen kompakt devre bileşenleridir. Yüzey Montaj Teknolojisi (SMT) sayesinde akıllı telefon, dizüstü bilgisayar ve televizyon gibi cihazlarda hem kart alanı küçülür hem de devrelerin çalışma kararlılığı artar. Seri üretimde devre kartına krem lehim uygulamak için paslanmaz çelikten üretilmiş SMD elek (stencil) ve çelik spatula kullanılır; ardından bileşenler yerleştirilip fırınlama (reflow) ile sabitlenir.",
+      "bulletPoints": [
+        "Direnç, kondansatör, bobin, diyot, transistör, tristör ve entegrelerin tamamı SMD kılıfta üretilebilir.",
+        "Kartta delik delme ihtiyacı azaldığı için PCB'nin ön ve arka her iki yüzüne de eleman dizilebilir.",
+        "Yüksek frekans devrelerinde bacak endüktansı düştüğünden daha kararlı çalışma, daha az ısınma ve düşük güç tüketimi elde edilir.",
+        "Mekanik darbelere ve titreşime dayanıklı olmasının yanında seri üretim maliyeti de düşüktür.",
+        "Çelik elek kaldırıldıktan sonra eksik krem lehim kalan pedler varsa elek işlemi tekrarlanmalıdır."
+      ],
+      "examTip": "Yazılı sınavlarda SMD ve SMT kısaltmalarının açılımı ile klasik bacaklı elemanlara göre en az dört avantajı sıkça sorulur; seri üretimde kullanılan aparatın 'SMD elek' olduğunu mutlaka belirt.",
+      "commonMistake": "SMD elemanları delik içinden geçirilen (through-hole) elemanlar gibi kartı matkapla delerek lehimlemek gerektiğini düşünmek.",
+      "textDiagram": "SERİ ÜRETİMDE SMD LEHİMLEME AKIŞI:\n[1. Çelik SMD Elek] --> [2. Spatula ile Krem Lehim] --> [3. Eleği Kaldır & Kontrol]\n                                                              |\n                                                              v\n                     [5. Fırınlama (Reflow)] <-- [4. SMD Eleman Dizimi]"
+    },
+    {
+      "heading": "Sıcak Havalı Havya ile SMD Eleman Sökme İşlemi",
+      "coreIdea": "Arızalı veya değiştirilmesi gereken bir SMD direnç ya da kondansatörü karttan ayırmak için sıcak havalı havya istasyonu kullanılır. İşleme başlamadan önce iş gözlüğü ve eldiven giyilmeli, istasyona 5 mm'lik nozül takılarak sıcak hava 340-400 °C aralığına ve üfleme hızı ikinci kademeye (%15) ayarlanmalıdır. Sökülecek elemanın üzerine lehim akışkanlığını artırmak için flux sürülür, başlık karttan yaklaşık 30 mm yukarıda tutularak üstten ısıtma yapılır ve lehim tamamen eridiğinde eleman antistatik cımbızla kaldırılır.",
+      "bulletPoints": [
+        "Isıtma sırasında eleman hareket etmiyorsa bakır pedleri koparmamak için kesinlikle cımbızla zorlanmamalıdır.",
+        "Eleman alındıktan sonra pedlerde kalan artık lehim, üzerine flux sürülmüş 1,5 mm genişliğindeki lehim sökme fitili ve 380-400 °C kalem havya ile temizlenir.",
+        "Son aşamada %99 saflıkta izopropil alkol (veya selülozik tiner) ve fırça ile kart yüzeyindeki flux kalıntıları giderilir.",
+        "Statik elektriğe duyarlı devre elemanlarını korumak için mutlaka antistatik cımbız kullanılmalıdır."
+      ],
+      "examTip": "Uygulama sınavında sıcak havalı havya mesafesi (30 mm), hava hızı (%15 / 2. kademe), sıcaklık aralığı (340-400 °C) ve söküm sonrası fitil + izopropil alkol temizlik sırası puanlama ölçütüdür.",
+      "commonMistake": "Lehim tamamen erimeden cımbızla çekmeye çalışarak PCB üzerindeki bakır bağlantı yollarını (pedleri) yerinden sökmek.",
+      "textDiagram": "SMD SÖKÜM İŞLEM SIRASI:\n+-------------------+   +--------------------+   +----------------------+\n| 1. İSG & Ayar     |-->| 2. Flux & 30 mm    |-->| 3. Antistatik Cımbız |\n| (340-400°C, %15)  |   | Üstten Isıtma      |   | ile Elemanı Alma     |\n+-------------------+   +--------------------+   +----------------------+\n                                                            |\n                        +--------------------+   +----------v---------+\n                        | 5. İzopropil Alkol |<--| 4. Flux + Lehim    |\n                        | ve Fırça Temizliği |   | Fitili ile Kalıntı |\n                        +--------------------+   +--------------------+"
+    },
+    {
+      "heading": "Sıcak Havalı Havya ile SMD Eleman Lehimleme İşlemi",
+      "coreIdea": "Temizlenmiş PCB pedlerine yeni bir SMD eleman takılırken öncelikle bağlantı yüzeyleri izopropil alkol ve fırça ile tozdan arındırılır. Ardından pedlerin üzerine erime noktası yaklaşık 183 °C olan krem lehim sürülür ve eleman antistatik cımbız yardımıyla pedlere hizalanır. Sıcak havalı havya 30 mm mesafeden dikey biçimde tutularak ısıtma yapılır; krem lehim sıvılaştığında yüzey gerilimi sayesinde eleman kendi pedlerine doğru çekilir ve bağlantı tamamlanır.",
+      "bulletPoints": [
+        "Hava üfleme hızı fazla açılırsa hafif olan SMD elemanlar hava akımıyla yerinden savrulabilir; bu nedenle hız 2. kademede (%15) tutulmalıdır.",
+        "Isıtma esnasında eleman kayma eğilimi gösterirse antistatik cımbızla hafifçe sabitlenir.",
+        "Krem lehim eriyip parlak bir görünüm aldıktan sonra birkaç saniye daha ısıtılıp istasyon uzaklaştırılır.",
+        "Lehimleme sonrasında kart soğuyunca kalan reçine ve flux izleri izopropil alkol ile mutlaka temizlenir."
+      ],
+      "examTip": "Sınavda sökme ve lehimleme farkı sorulursa; sökmede eleman üzerine 'flux', lehimlemede ise temiz pedlere 'krem lehim' (183 °C) sürüldüğünü net şekilde vurgula.",
+      "commonMistake": "Krem lehimi gereğinden fazla sürerek iki komşu ped arasında kısa devre (lehim köprüsü) oluşturmak.",
+      "codeExample": "# SMD Eleman Lehimleme Kontrol Parametreleri\nNozul Çapı       : 5 mm\nSıcak Hava Isısı : 340°C - 400°C\nHava Üfleme Hızı : 2. Kademe (%15)\nIsıtma Mesafesi  : 30 mm (üstten dikey)\nKrem Lehim Erime : ~183°C\nTemizlik Çözücü  : %99 İzopropil Alkol + Kestirme Fırça"
+    },
+    {
+      "heading": "Küçük Paket Yapılı SMD Entegre Kılıfları",
+      "coreIdea": "Birden fazla transistör veya karmaşık sayısal/analog devre barındıran yüzey montajlı entegreler, pin sayısı ve montaj yoğunluğuna göre farklı kılıf standartlarında üretilir. Dikdörtgen gövdeli kılıflarda bacaklar iki uzun kenarda sıralanırken, kare gövdeli kılıflarda dört kenar boyunca yer alır. Kılıf türünün doğru tanınması, uygun havya başlığı seçimi ve bacak hizalama tekniği açısından büyük önem taşır.",
+      "bulletPoints": [
+        "SOIC (Small Outline Integrated Circuit): Dikdörtgen kılıflıdır; iki yanında martı kanadı biçimli bacaklar bulunur (SOIC-8, SOIC-14 gibi pin sayısıyla adlandırılır).",
+        "TSOP (Thin Small Outline Package): İnce ve dikdörtgen gövdelidir; iki yandaki pinler daha ince ve birbirine çok yakındır.",
+        "PLCC (Plastic Leaded Chip Carrier): Kare gövdelidir; dört taraftaki bacaklar 'J' harfi gibi gövde altına kıvrılmıştır.",
+        "QFP (Quad Flat Package): Kare gövdelidir; dört kenarda dışa doğru uzanan martı kanadı bacaklara sahiptir.",
+        "QFN (Quad Flat No-Lead): Kare gövdelidir; dışarı taşan bacak yoktur, bağlantı pedleri gövdenin alt kenarındadır."
+      ],
+      "examTip": "Yazılı sınavda kılıf karşılaştırması kesinlikle gelir: 'İki yanda martı kanadı' için SOIC, 'J şeklinde içe kıvrık' için PLCC, 'dört yanda dışa taşmayan alt pedli' için QFN cevabını ver.",
+      "commonMistake": "Dört kenarı da bacaklı olan QFP kılıfı ile iki kenarı bacaklı olan SOIC/TSOP kılıfını birbirine karıştırmak.",
+      "textDiagram": "KILIF TÜRLERİ ÜSTTEN VE YANDAN GÖRÜNÜM:\n\n  SOIC / TSOP (2 Kenar)       QFP (4 Kenar, Martı)      QFN (4 Kenar, Bacaksız)\n    | | | | | |                  | | | | |                 _ _ _ _ _\n  +-------------+            --+---------+--            | . . . . |\n  | o  SOIC-12  |            --| o  QFP  |--            |o  QFN   |\n  +-------------+            --+---------+--            |_. . . ._|\n    | | | | | |                  | | | | |               (Pedler Altta)\n\n  PLCC Bacak Kesiti:  [Gövde]--->  )  (J şeklinde alt kıvrım)"
+    },
+    {
+      "heading": "Sıcak Havalı Havya ile SMD Entegre Sökme İşlemi",
+      "coreIdea": "SOIC, TSOP veya QFP gibi küçük paket yapılı entegrelerin karttan sökülmesinde tek bir bacağa ısı vermek yerine tüm bacakların aynı anda erimesi sağlanır. Entegre boyutuna uygun başlık seçilir ya da başlık takılmadan doğrudan geniş hava akışı kullanılır. PCB düz bir zemine sabitlenip entegre bacaklarına flux sürüldükten sonra 30 mm mesafeden dairesel veya üstten ısıtma uygulanır; tüm lehimler eridiğinde entegre antistatik cımbızla dikey olarak kaldırılır.",
+      "bulletPoints": [
+        "Sıcak hava 340-400 °C ve üfleme %15 ayarında tutulur; kalem havya temizlik için 380-400 °C'ye getirilir.",
+        "Entegre söküldükten sonra pedlerde kalan fazla lehimler, flux sürülmüş lehim fitili ve kalem havya birlikte gezdirilerek çekilir.",
+        "Fitil kullanırken kalem havyayı pedlere bastırıp sürtmemeye, lehimi fitilin emmesini beklemeye özen gösterilir.",
+        "Temizlik adımı %99 izopropil alkol veya selülozik tiner ile yapılarak yüzey yeni entegreye hazır hâle getirilir."
+      ],
+      "examTip": "Entegre sökerken cımbızla kaldırılmadan önce tüm kenarlardaki bacakların lehiminin eş zamanlı eridiğinden emin olman gerektiği uygulama sınavlarında özellikle kontrol edilir.",
+      "commonMistake": "Bir kenardaki lehim erimeden cımbızla zorlayarak entegrenin ince bacaklarını eğmek veya kart yolunu koparmak.",
+      "textDiagram": "SMD ENTEGRE SÖKÜM VE PAD HAZIRLAMA:\n1. Düz Zemin + Flux  -->  2. 30 mm Üstten Isıtma  -->  3. Dikey Cımbızla Alma\n                                                               |\n5. Alkolle Son Temizlik <-- 4. Flux'lı Fitil + Kalem Havya ile Ped Düzleme"
+    },
+    {
+      "heading": "Sıcak Havalı Havya ile SMD Entegre Lehimleme ve Pin Yönü",
+      "coreIdea": "SMD entegrelerin lehimlenmesinde en kritik nokta yön doğrulamasıdır; entegre üzerindeki nokta, çentik veya eğik kenar işareti PCB'deki 1 numaralı bacak (Pin 1) işaretiyle mutlaka çakışmalıdır. Temizlenmiş pedlere hizalama yapıldıktan sonra bacak bağlantı noktalarına krem lehim uygulanır. Antistatik cımbız ile entegre gövdesinin üzerinden hafifçe bastırılarak kayması önlenir ve 30 mm mesafeden sıcak hava verilerek lehimleme tamamlanır.",
+      "bulletPoints": [
+        "1 numaralı bacak ters takılırsa devre çalışmaz ve entegre enerji verildiğinde zarar görebilir.",
+        "Entegreyi yerleştirirken cımbızla üstten hafif baskı uygulamak, sıcak hava akımıyla pinlerin kaymasını engeller.",
+        "Lehimleme bittikten sonra büyüteçle pinler arasında köprü (kısa devre) veya soğuk lehim olup olmadığı incelenmelidir.",
+        "Son olarak izopropil alkol ve fırça ile flux artıkları karttan arındırılır."
+      ],
+      "examTip": "Atölye uygulama değerlendirmesinde '1 numaralı bacak yönü kontrolü' doğrudan değerlendirme maddesidir; entegreyi lehimlemeden önce PCB üzerindeki işaret ile çentik/noktayı mutlaka eşleştir.",
+      "commonMistake": "Entegrenin 1 numaralı pin işaretine bakmadan simetrik göründüğü için ters yönde lehimlemek.",
+      "textDiagram": "ENTEGRE PIN-1 HİZALAMA ŞEMASI:\n   PCB Ped İşareti (●)         Entegre Gövdesi\n         |                       1   2   3   4\n   ● [ ][ ][ ][ ]              +---------------+\n                               | ●             |\n     [ ][ ][ ][ ]              +---------------+\n                                 8   7   6   5\n  Not: ● işareti veya çentik her zaman Pin 1 yönünü gösterir."
+    },
+    {
+      "heading": "Çipset Kavramı, BGA Kılıf Yapısı ve BGA İstasyonu",
+      "coreIdea": "Çipsetler, mikroişlemci tabanlı bilgisayar ve gömülü sistemlerde işlemci ile anakart üzerindeki bellek, veri yolları ve çevre birimleri arasındaki veri akışını yöneten temel denetleyici entegrelerdir. Çok sayıda bağlantıya ihtiyaç duydukları için genellikle QFP, QFN ve özellikle BGA (Ball Grid Array - Top Izgara Dizisi) kılıfında üretilirler. BGA kılıflarda bacaklar gövde altında lehim topları (ball) dizisi hâlinde bulunduğu için büyük boyutlu çipsetlerde kartı hem alttan ön ısıtan hem üstten ısıtan BGA lehim istasyonları kullanılır.",
+      "bulletPoints": [
+        "Küçük boyutlu çipsetler sıcak havalı havya ile sökülüp takılabilirken, büyük anakart çipsetleri için BGA istasyonu gerekir.",
+        "BGA kılıf yapısı, yüksek pin yoğunluğunu küçük bir taban alanına sığdırmayı sağlar.",
+        "Alttan ısıtma (preheater), büyük PCB'lerin ısı farkından dolayı bükülmesini (warping) ve lehim çatlaklarını önler.",
+        "BGA lehim topları kılıfın altında gizli kaldığı için lehim kalitesi görsel kontrol yerine röntgen veya kenar hizalama işaretleriyle takip edilir."
+      ],
+      "examTip": "Yazılı sınavlarda çipsetin tanımı ('mikroişlemci ile çevre birimleri/anakart arasında iletişimi ve veri akışını kontrol eden entegre') ve BGA açılımı ('Ball Grid Array - Top Izgara Dizisi') doğrudan sorulur.",
+      "commonMistake": "BGA kılıflı büyük bir anakart çipsetini yalnızca üstten tek küçük nozüllü sıcak hava vererek güvenli şekilde sökebileceğini sanmak.",
+      "textDiagram": "BGA KILIF ALTTAN GÖRÜNÜM & BGA İSTASYON PRENSİBİ:\n\n  BGA Alt Yüzey (Lehim Topları)        BGA İstasyonu Isıtma\n   +---------------------+              [ Üst Isıtıcı (30 mm) ]\n   |  o  o  o  o  o  o   |                       |\n   |  o  o  o  o  o  o   |               +-------+-------+\n   |  o  o  o  o  o  o   |               |   BGA Çipset  |\n   |  o  o  o  o  o  o   |            ===+===============+===\n   +---------------------+                 (PCB Kartı)\n                                                 ^\n                                        [ Alt Ön Isıtıcı (Preheater) ]"
+    },
+    {
+      "heading": "Sıcak Havalı Havya ile Çipset Sökme İşlemi",
+      "coreIdea": "Küçük ebattaki çipsetlerin sıcak havalı havya ile sökümünde istasyon 340-400 °C sıcaklığa ve %15 (2. kademe) hava akışına ayarlanır; çipset boyutuna uygun büyük başlık takılır veya başlıksız çalışılır. PCB düz zemine yerleştirilip çipset kenarlarına ve gövdesine flux sürüldükten sonra 30 mm mesafeden eşit dağılımlı ısı verilir. Lehimler tamamen eridiğinde çipset köşelerinden biri antistatik cımbızla nazikçe tutularak yerinden alınır; direnç hissedilirse ısıtmaya devam edilir.",
+      "bulletPoints": [
+        "Çipset söküldükten sonra pedlerde kalan lehimleri temizlemek için flux sürülmüş 1,5 mm lehim fitili kullanılır.",
+        "Fitil, sıcak hava havyası (veya kalem havya) ile ısıtılarak pedler üzerinde gezdirilir ve artık lehimler çekilir.",
+        "Kalan flux artıkları %99 izopropil alkol veya selülozik tiner ve fırça yardımıyla tamamen temizlenir.",
+        "İşlem sırasında iş gözlüğü ve eldiven kullanımı hem sıcak hava hem de kimyasal sıçramalarına karşı zorunludur."
+      ],
+      "examTip": "Çipset sökerken pedlerin kopmaması için 'çipset yerinden hareket etmiyorsa kesinlikle zorlanmaz, ısıtmaya devam edilir' kuralını sınav sorularında mutlaka yaz.",
+      "commonMistake": "Büyük çok bacaklı çipsette bir köşedeki lehim erir erimez çipseti cımbızla çekip diğer köşedeki bakır pedleri sökmek.",
+      "textDiagram": "ÇİPSET SÖKME AKIŞ ŞEMASI:\n[Çipset Üzerine Flux] --> [30 mm Eşit Isıtma] --> [Köşeden Kontrol]\n                                                        |\n     +--------------------------------------------------+\n     | (Hareket etmiyorsa: Zorlama, Isıtmaya Devam Et!)\n     v\n[Antistatik Cımbızla Al] --> [Flux + Fitil ile Ped Temizliği] --> [Alkol ile Yıkama]"
+    },
+    {
+      "heading": "Sıcak Havalı Havya ile Çipset Lehimleme İşlemi",
+      "coreIdea": "Çipset lehimleme öncesinde PCB bağlantı noktaları izopropil alkol ile temizlenerek oksit ve yağdan arındırılır. Çipsetin 1 numaralı bacak (Pin 1) yönü PCB üzerindeki referans işaretiyle eşleştirilerek antistatik cımbızla yerine oturtulur. Bağlantı noktalarına yeteri kadar krem lehim sürüldükten sonra cımbızla çipsetin üstüne hafifçe bastırılarak 30 mm mesafeden sıcak hava ile ısıtma yapılır; krem lehim eriyip tüm bağlantı noktalarına aktıktan birkaç saniye sonra ısıtma sonlandırılır.",
+      "bulletPoints": [
+        "Isıtma süresini gereğinden fazla uzatmak çipset içindeki yarı iletken yapının termal hasar görmesine yol açabilir.",
+        "Lehimleme bittikten sonra kart oda sıcaklığına yakın seviyeye gelince izopropil alkol ve fırça ile temizlik yapılır.",
+        "Sıcak havalı havya ve kalem havya kapatılıp çalışma tezgâhı düzenli şekilde toplanır.",
+        "Gözle muayenede tüm pinlerin pedlere parlak ve düzgün biçimde oturduğu doğrulanmalıdır."
+      ],
+      "examTip": "Uygulama basamaklarında sık karıştırılan sıra şudur: Önce ped temizliği, ardından Pin-1 yönüne göre çipseti yerleştirme, krem lehim sürme, cımbızla bastırarak ısıtma ve son alkol temizliği.",
+      "commonMistake": "Lehimleme bittikten sonra kart çok sıcakken üzerine soğuk alkol dökerek termal şok oluşturmak veya flux artıklarını temizlemeden enerji vermek.",
+      "codeExample": "# Çipset Lehimleme Kontrol Listesi\n1. İSG: İş gözlüğü + eldiven tak, istasyonu 340-400°C / %15 ayarla\n2. Hazırlık: Pedleri %99 izopropil alkol + fırça ile temizle\n3. Hizalama: Pin-1 işaretini PCB referansıyla eşleştir\n4. Uygulama: Krem lehim (183°C) sür, cımbızla bastırıp 30 mm'den ısıt\n5. Bitiş: Lehim aktıktan birkaç sn sonra dur, alkolle kalıntıları temizle"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi SMD devre elemanları ile elektronik kart üretmenin sağladığı avantajlardan biri değildir?",
+      "options": [
+        "Baskı devre kartının her iki yüzüne de eleman yerleştirilebilmesi",
+        "Yüksek frekanslı devrelerde daha kararlı çalışma ve düşük güç tüketimi",
+        "Her eleman bacağı için kart üzerinde matkapla delik delinmesi gerekliliği",
+        "Mekanik titreşim ve darbelere karşı daha yüksek dayanım sağlaması"
+      ],
+      "correctIndex": 2,
+      "explanation": "SMD elemanlar yüzey montajlı olduğu için delik içi montajdaki gibi çok sayıda matkap deliği gerektirmez; aksine delik delme işleminin azalması SMD'nin temel avantajlarındandır."
+    },
+    {
+      "question": "Sıcak havalı havya ile arızalı bir SMD elemanı veya küçük paketli entegreyi baskı devre kartından sökerken eleman üzerine sürülen ve lehimin kolay eriyip toplanmasını sağlayan madde aşağıdakilerden hangisidir?",
+      "options": [
+        "İzopropil alkol",
+        "Flux",
+        "Krem lehim",
+        "Selülozik tiner"
+      ],
+      "correctIndex": 1,
+      "explanation": "Söküm sırasında elemanın ve lehim fitilinin üzerine flux sürülür; krem lehim yeni eleman lehimlerken, izopropil alkol veya selülozik tiner ise temizlikte kullanılır."
+    },
+    {
+      "question": "Kare gövdeye sahip olan ve bacakları dışarı taşmayıp gövdenin alt yüzeyindeki bağlantı pedlerinden oluşan SMD entegre kılıf türü aşağıdakilerden hangisidir?",
+      "options": [
+        "SOIC",
+        "TSOP",
+        "PLCC",
+        "QFN"
+      ],
+      "correctIndex": 3,
+      "explanation": "QFN (Quad Flat No-Lead) kare kılıf yapısına sahip olup dört tarafında gövde altına doğru uzanan bacaksız bağlantı pedlerinden oluşur."
+    },
+    {
+      "question": "Mikroişlemci ile anakart üzerindeki devreler ve çevre birimleri arasındaki veri akışını kontrol eden, yüksek pin sayıları nedeniyle sıklıkla BGA kılıfta üretilen entegre yapı nedir?",
+      "options": [
+        "Çipset",
+        "Lehim fitili",
+        "SMD elek",
+        "Krem lehim"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çipsetler, mikroişlemci tabanlı sistemlerde işlemci ile çevre birimleri arasındaki iletişimi ve veri akışını yöneten entegrelerdir ve sıklıkla BGA, QFP veya QFN kılıfta üretilirler."
+    },
+    {
+      "question": "Sıcak havalı havya ile bir SMD entegreyi lehimlerken karttaki bağlantı noktaları temizlendikten hemen sonra dikkat edilmesi gereken en kritik hizalama kuralı aşağıdakilerden hangisidir?",
+      "options": [
+        "Hava üfleme hızını en yüksek kademeye çıkarmak",
+        "Entegrenin 1 numaralı bacak yönünü PCB işaretiyle eşleştirmek",
+        "Kalıntıları temizlemeden önce devreye besleme gerilimi vermek",
+        "Entegreyi çelik spatula yardımıyla pedlerin üzerine bastırmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "SMD entegrelerin 1 numaralı bacak (Pin 1) yönü PCB üzerindeki işaretle doğru eşleştirilmezse devre hatalı bağlanır ve entegre zarar görebilir."
+    }
+  ]
+}

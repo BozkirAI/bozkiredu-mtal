@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-yzmo-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Yapay Zekâ ve Makine Öğrenmesi",
+  "unitNumber": 1,
+  "title": "Yapay Zekâya Giriş",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Yapay Zekâ Kavramı ve Temel Alt Alanları",
+      "coreIdea": "Yapay zekâ (Artificial Intelligence - AI), bilgisayar sistemlerinin yalnızca insanın yazdığı katı kuralları izlemek yerine algılama, deneyimden öğrenme, akıl yürütme ve karar verme gibi zihinsel süreçleri yazılımsal olarak taklit etmesidir. Yapay zekâ tek bir teknolojiden ibaret değildir; altında birçok uzmanlık alanı barındıran geniş bir çatıdır. Makine Öğrenmesi veriden örüntü çıkararak tahmin modelleri üretirken, Yapay Sinir Ağları insan beynindeki nöron bağlantılarını matematiksel katmanlarla modeller; Doğal Dil İşleme metin ve konuşmayı anlar, Bilgisayarlı Görü görselleri yorumlar ve Robotik akıllı kararları fiziksel dünyadaki mekanik eylemlere dönüştürür.",
+      "bulletPoints": [
+        "Klasik programlamada kuralları insan yazar; yapay zekâ sistemlerinde kurallar veriden ve deneyimden çıkarılır.",
+        "Makine Öğrenmesi (ML), yapay zekânın altında yer alan ve örnek verilerle kendi performansını iyileştiren temel yaklaşımdır.",
+        "Derin Öğrenme, çok katmanlı yapay sinir ağlarını kullanarak görüntü ve ses gibi karmaşık verileri doğrudan işleyebilir.",
+        "Kaliteli ve yeterli miktarda veri olmadan yapay zekâ modellerinin güvenilir sonuçlar üretmesi mümkün değildir."
+      ],
+      "examTip": "Yazılılarda 'Yapay Zekâ, Makine Öğrenmesi ve Derin Öğrenme arasındaki kapsama ilişkisini çiziniz' sorusu sık gelir; en dışta Yapay Zekâ, ortada Makine Öğrenmesi, en içte Yapay Sinir Ağları/Derin Öğrenme halkalarını göster.",
+      "commonMistake": "Yapay zekâyı yalnızca insansı robotlardan ibaret sanmak veya Makine Öğrenmesi ile Yapay Zekâyı tamamen birbirinden bağımsız alanlar gibi tanımlamak.",
+      "textDiagram": "YAPAY ZEKÂ ŞEMSİYESİ VE ALT ALANLARI\n+----------------------------------------------------------+\n| YAPAY ZEKÂ (AI): Zeki davranış sergileyen tüm sistemler  |\n|  +----------------------------------------------------+  |\n|  | MAKİNE ÖĞRENMESİ (ML): Veriden öğrenen algoritmalar|  |\n|  |  +----------------------------------------------+  |  |\n|  |  | YAPAY SİNİR AĞLARI & DERİN ÖĞRENME (DL)      |  |  |\n|  |  +----------------------------------------------+  |  |\n|  +----------------------------------------------------+  |\n|  Diğer Dallar: Bilgisayarlı Görü | NLP | Robotik         |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Geliştirme Ortamları: Anaconda, Jupyter Notebook ve Google Colab",
+      "coreIdea": "Yapay zekâ projelerinde Python programlama dili ve çok sayıda bilimsel kütüphane bir arada kullanılır. Her paketi tek tek indirip sürüm çakışmalarıyla uğraşmamak için `Anaconda` dağıtımı tercih edilir; içinde Python, `conda` paket yöneticisi ve etkileşimli geliştirme araçları hazır gelir. `Jupyter Notebook`, tarayıcı üzerinden çalışan ve kodu hücreler (`Code`, `Markdown` gibi) halinde çalıştırıp grafik çıktısını hemen altında görmemizi sağlayan popüler ortamdır. Güçlü donanım gerektirmeyen, kurulumsuz ve ücretsiz GPU/TPU desteği sunan bulut tabanlı çalışma alanı olarak ise Google Drive ile bütünleşik `Google Colaboratory (Colab)` kullanılır.",
+      "bulletPoints": [
+        "Jupyter Notebook'ta bir hücreyi çalıştırıp bir sonrakine geçmek için `Shift + Enter` kısayolu kullanılır.",
+        "Yeni paket kurmak için `conda install paket_adi` veya `pip install paket_adi` komutları çalıştırılır; kaldırmak için `uninstall`/`remove` kullanılır.",
+        "Sanal ortamlar (`conda create -n ortam_adi`) farklı projelerin birbirinin kütüphane sürümlerini bozmasını engeller.",
+        "Google Colab dosyaları `.ipynb` uzantılıdır ve doğrudan Google Drive üzerinde saklanıp ekip arkadaşlarıyla paylaşılabilir."
+      ],
+      "examTip": "Sınavda 'Jupyter Notebook hücre türleri nelerdir?' ve '`conda` ile `pip` ne işe yarar?' soruları çıkabilir; kod hücresi ile açıklayıcı metin (Markdown) hücresinin farkını net yaz.",
+      "commonMistake": "Colab oturumu kapandığında yerel geçici belleğe yüklenen CSV dosyalarının silineceğini unutup dosyaları Google Drive'a bağlamadan çalışmak.",
+      "codeExample": "# Terminal / Anaconda Prompt paket yönetimi\nconda create -n yz_ortam python=3.11\nconda activate yz_ortam\nconda install numpy pandas matplotlib\npip install scikit-learn\n\n# Paket listeleme ve kaldırma\npip list\npip uninstall paket_adi"
+    },
+    {
+      "heading": "Veri Seti Kavramı, Açık Veri Kaynakları ve NumPy ile Dizi İşlemleri",
+      "coreIdea": "Bir modelin öğrenebilmesi için ham gözlemlerin düzenli biçimde toplandığı `veri seti`ne (dataset) ihtiyaç vardır. Satırlarda gözlem örnekleri (kayıtlar), sütunlarda ise bu örneklere ait özellikler (nitelikler/features) ve varsa hedef sonuç (etiket/label) yer alır. Eğitimlerde sıkça `Kaggle`, `UCI Machine Learning Repository` veya `Google Dataset Search` gibi açık veri platformlarından yararlanılır. Sayısal veriler üzerinde hızlı matris ve vektör hesaplamaları yapmak için Python'ın temel bilimsel kütüphanesi `NumPy` kullanılır; `ndarray` yapısı standart Python listelerine göre çok daha az bellek harcar ve döngü yazmadan toplu matematiksel işlem yapmayı sağlar.",
+      "bulletPoints": [
+        "NumPy dizileri tek veri tipinde elemanlar barındırdığı için C hızında vektörel işlemler yürütür.",
+        "`np.array()`, `np.zeros()`, `np.ones()`, `np.arange()` ve `np.linspace()` sık kullanılan dizi üretme fonksiyonlarıdır.",
+        "`.shape` dizinin satır-sütun boyutunu, `.ndim` boyut sayısını, `.dtype` ise veri tipini verir.",
+        "`.reshape(satir, sutun)` metodu toplam eleman sayısını değiştirmeden diziyi istenen matris biçimine dönüştürür."
+      ],
+      "examTip": "Yazılılarda bir NumPy dizisinin `.shape` ve dilimleme (`arr[1:4]`, `matris[:, 0]`) çıktısını soran kod soruları sık gelir; indekslemenin 0'dan başladığını ve bitiş indeksinin dahil olmadığını unutma.",
+      "commonMistake": "Bir Python listesini ikiyle çarpmak (`[1, 2] * 2` -> `[1, 2, 1, 2]`) ile NumPy dizisini ikiyle çarpmayı (`np.array([1, 2]) * 2` -> `[2, 4]`) aynı sanmak.",
+      "codeExample": "import numpy as np\n\nnotlar = np.array([[70, 85, 90], [60, 75, 80]])\nprint(\"Boyut:\", notlar.shape)      # (2, 3)\nprint(\"Ortalama:\", notlar.mean())  # 76.66...\nprint(\"İlk öğrenci:\", notlar[0])   # [70 85 90]\nprint(\"2. sınavlar:\", notlar[:, 1])# [85 75]\n\n# 0'dan 12'ye kadar çift sayıları 2x3 matrise dönüştürme\nmatris = np.arange(0, 12, 2).reshape(2, 3)"
+    },
+    {
+      "heading": "Pandas ile Veri Okuma, İnceleme ve Manipülasyon",
+      "coreIdea": "Gerçek hayat verileri yalnızca sayılardan oluşmaz; metin, tarih, kategori ve eksik hücreler içeren tablo verilerini işlemek için `Pandas` kütüphanesi kullanılır. Pandas'ın iki ana veri yapısı vardır: tek boyutlu etiketli vektör olan `Series` ve satır-sütun etiketli iki boyutlu tablo yapısı olan `DataFrame`. CSV, Excel veya JSON dosyaları `pd.read_csv()` gibi tek bir fonksiyonla DataFrame'e yüklenir; ardından veriyi tanımak için ilk satırlara bakma, istatistiksel özet çıkarma, koşullu filtreleme ve gruplama işlemleri kolaylıkla yapılır.",
+      "bulletPoints": [
+        "`df.head()` ilk 5 satırı, `df.tail()` son 5 satırı, `df.info()` sütun tiplerini ve boş olmayan değer sayılarını gösterir.",
+        "`df.describe()` sayısal sütunlar için adet, ortalama, standart sapma, min, medyan ve max değerlerini özetler.",
+        "Etiket tabanlı seçim için `df.loc[]`, tam sayı indeks tabanlı seçim için `df.iloc[]` kullanılır.",
+        "`df.isnull().sum()` her sütundaki eksik (`NaN`) kayıt sayısını raporlayarak veri temizliğine zemin hazırlar."
+      ],
+      "examTip": "Sınavda `df.info()` ile `df.describe()` metotlarının verdiği çıktılar arasındaki fark sorulabilir: `info()` veri tipleri ve eksik değer durumunu, `describe()` ise istatistiksel özeti verir.",
+      "commonMistake": "Veri çerçevesinde filtreleme yaparken birden fazla koşulda `and`/`or` yerine parantez içinde `&`/`|` kullanmayı unutmak (`df[(df['not'] > 50) & (df['devam'] == True)]`).",
+      "codeExample": "import pandas as pd\n\ndf = pd.read_csv(\"ogrenci_performans.csv\")\nprint(df.head(3))\nprint(df.info())\n\n# Koşullu filtreleme ve ortalama hesaplama\nbasarili = df[df[\"yazili_notu\"] >= 70]\nsinif_ort = df.groupby(\"sube\")[\"yazili_notu\"].mean()\nprint(sinif_ort)"
+    },
+    {
+      "heading": "Matplotlib ile Temel Veri Görselleştirme",
+      "coreIdea": "Binlerce satırlık tabloya bakarak eğilimleri veya aykırı değerleri fark etmek zordur; bu yüzden veri bilimciler ve yapay zekâ geliştiricileri analiz sürecinde `Matplotlib` (`matplotlib.pyplot`) kütüphanesiyle grafikler çizer. Verinin türüne göre doğru grafiği seçmek analizin kalitesini belirler: zaman içindeki değişimleri izlemek için çizgi grafiği (`plot`), kategorileri karşılaştırmak için sütun/çubuk grafiği (`bar`), iki sayısal değişken arasındaki ilişkiyi görmek için saçılım grafiği (`scatter`) ve bir değişkenin frekans dağılımını incelemek için histogram (`hist`) kullanılır.",
+      "bulletPoints": [
+        "Her grafikte `plt.title()`, `plt.xlabel()`, `plt.ylabel()` ve çoklu serilerde `plt.legend()` eklemek okunabilirliği artırır.",
+        "Birden fazla grafiği aynı pencerede yan yana veya alt alta göstermek için `plt.subplot(satir, sutun, sira)` kullanılır.",
+        "Pasta grafiği (`plt.pie`) bütünün yüzdelik dilimlerini göstermede tercih edilir ancak çok fazla kategori varsa okunması zorlaşır.",
+        "Çizim komutlarından sonra grafiği ekranda görüntülemek için `plt.show()`, dosyaya kaydetmek için `plt.savefig()` çağrılır."
+      ],
+      "examTip": "Yazılılarda 'İki sayısal özellik arasındaki ilişkiyi (korelasyonu) ve dağılımı görmek için hangi grafik türü seçilir?' sorusuna `scatter` (saçılım grafiği), sıklık dağılımı için ise `hist` (histogram) yanıtını ver.",
+      "commonMistake": "Aynı şekil içine farklı eksen etiketleri atamadan üst üste grafik çizdirmek veya Jupyter dışında çalışırken `plt.show()` yazmadığı için grafiği görememek.",
+      "codeExample": "import matplotlib.pyplot as plt\n\naylar = [\"Ekim\", \"Kasım\", \"Aralık\", \"Ocak\"]\nkatilim = [82, 88, 91, 95]\n\nplt.figure(figsize=(7, 4))\nplt.plot(aylar, katilim, marker=\"o\", color=\"teal\", label=\"Proje Katılımı (%)\")\nplt.title(\"Aylık Atölye Katılım Oranı\")\nplt.xlabel(\"Aylar\")\nplt.ylabel(\"Yüzde (%)\")\nplt.legend()\nplt.grid(True)\nplt.show()"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Tarayıcı tabanlı çalışan, yerel bilgisayar donanımına kurulum gerektirmeyen ve Google Drive ile bütünleşik ücretsiz GPU desteği sunabilen yapay zekâ geliştirme ortamı hangisidir?",
+      "options": [
+        "Google Colaboratory (Colab)",
+        "AndroidManifest.xml",
+        "SQLite Manager",
+        "Windows Notepad"
+      ],
+      "correctIndex": 0,
+      "explanation": "Google Colab, bulut üzerinde Jupyter not defterlerini çalıştırmaya olanak tanıyan ve ek kurulum istemeyen çevrimiçi geliştirme ortamıdır."
+    },
+    {
+      "question": "Bir NumPy dizisinin satır ve sütun boyutlarını öğrenmek ve toplam eleman sayısı korunarak diziyi 3 satır 4 sütunluk matrise çevirmek için sırasıyla hangi özellik ve metot kullanılır?",
+      "options": [
+        "`.dtype` ve `.split(3, 4)`",
+        "`.shape` ve `.reshape(3, 4)`",
+        "`.ndim` ve `.describe()`",
+        "`.size` ve `.head(3, 4)`"
+      ],
+      "correctIndex": 1,
+      "explanation": "NumPy'da `.shape` dizinin boyut demetini döndürür, `.reshape(3, 4)` ise eleman sayısını değiştirmeden diziyi 3x4 matris biçimine getirir."
+    },
+    {
+      "question": "Pandas ile yüklenen bir `DataFrame` içindeki sayısal sütunların ortalama, standart sapma, en küçük ve en büyük değerler gibi istatistiksel özetini tek komutla görmek için hangisi çağrılır?",
+      "options": [
+        "`df.describe()`",
+        "`df.tail()`",
+        "`df.drop()`",
+        "`df.to_csv()`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`df.describe()` metodu veri çerçevesindeki sayısal sütunlara ait temel istatistiksel özet tabloyu hesaplayıp döndürür."
+    },
+    {
+      "question": "Öğrencilerin günlük çalışma süresi ile yazılı sınav puanı arasındaki ilişkiyi görsel olarak incelemek isteyen bir veri analisti Matplotlib'de hangi grafik türünü kullanmalıdır?",
+      "options": [
+        "Pasta grafiği (`plt.pie`)",
+        "Saçılım grafiği (`plt.scatter`)",
+        "Kutulu dosya ağacı",
+        "Tablo şeması"
+      ],
+      "correctIndex": 1,
+      "explanation": "İki sürekli sayısal değişken arasındaki ilişkiyi ve kümelenmeleri gözlemlemek için en uygun görselleştirme aracı saçılım (`scatter`) grafiğidir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi klasik kural tabanlı programlama ile yapay zekâ (makine öğrenmesi) yaklaşımı arasındaki temel farkı doğru özetler?",
+      "options": [
+        "Klasik programlamada kuralları insan kodlar; makine öğrenmesinde ise kurallar ve örüntüler veriler üzerinden çıkarılır.",
+        "Klasik programlama yalnızca Python dilinde, yapay zekâ ise yalnızca Java dilinde yazılır.",
+        "Yapay zekâ sistemleri hiçbir veriye ihtiyaç duymadan kendiliğinden çalışır.",
+        "Klasik programlamada değişken kullanılamaz."
+      ],
+      "correctIndex": 0,
+      "explanation": "Klasik programlama girdi + insanın yazdığı kurallardan çıktı üretirken, makine öğrenmesi girdi + beklenen çıktılardan (veriden) kuralı/modeli kendisi öğrenir."
+    }
+  ]
+}

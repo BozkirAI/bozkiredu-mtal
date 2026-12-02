@@ -1,0 +1,172 @@
+{
+  "id": "12-bilisim-bz-u10",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 10,
+  "title": "Blok Zincir Girişimciliği",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "İnternetin Evrimi: Web 1.0, Web 2.0 ve Web 3.0",
+      "coreIdea": "World Wide Web (www) platformunun yaygınlaşmasından bu yana internet üç büyük aşamadan geçmiştir. 1990'larda ortaya çıkan Web 1.0 döneminde kullanıcılar yalnızca belirli kişilerce hazırlanan statik HTML sayfalarını okuyabilen pasif tüketicilerdi; yorum yapma veya kişiselleştirme bulunmuyordu. Web 2.0 ile birlikte HTML5, CSS3 ve JavaScript teknolojileri sayesinde kullanıcılar içerik üretip düzenleyebilen aktif katılımcılara dönüştü ancak veriler hâlâ merkezî şirket sunucularında tutuldu. Web 3.0 (semantik/anlamsal web) ise yapay zekâ, makine öğrenmesi, blok zincir, açık kaynak yazılım ve P2P teknolojileri birleştirerek hem makinelerin akıllı karar vermesini hem de kullanıcının kendi verisi üzerinde tam mülkiyet sahibi olmasını sağlar.",
+      "bulletPoints": [
+        "Web 1.0: Statik HTML sayfaları, tek yönlü veri akışı, sadece okuma amaçlı pasif kullanıcı deneyimi.",
+        "Web 2.0: Sosyal web araçları, HTML5/CSS3/JS ile etkileşimli içerik üretimi ve yorum yapma imkânı.",
+        "Web 3.0 (Semantik Web): Yapay zekâ, makine öğrenmesi ve blok zincirle kişiselleştirilmiş, merkeziyetsiz yapı.",
+        "Web 3.0'da tek bir işletim sistemine bağımlılık azalır ve kullanıcılar verileri üzerinde mutlak kontrol kazanır."
+      ],
+      "examTip": "Yazılı sınavda Web 1.0, Web 2.0 ve Web 3.0 dönemlerini karşılaştıran tablo soruları sıkça çıkar; sırasıyla 'Salt Okunur (Pasif) -> Etkileşimli (Sosyal) -> Semantik ve Merkeziyetsiz (Veri Mülkiyeti)' ayrımını vurgula.",
+      "commonMistake": "Web 2.0'ın sadece HTML tabanlı statik sayfalardan oluştuğunu ya da Web 3.0'da verilerin tek bir hücresel sunucuda toplandığını düşünmek.",
+      "textDiagram": "+--------------------+       +----------------------+       +--------------------------+\n|      WEB 1.0       | ----> |       WEB 2.0        | ----> |         WEB 3.0          |\n| Statik HTML        |       | Sosyal Web / JS      |       | Semantik Web + Blok Zincir|\n| Pasif Okuyucu      |       | Aktif İçerik Üretici |       | Yapay Zekâ + P2P         |\n| Tek Yönlü Aktarım  |       | Merkezî Sunucu       |       | Mutlak Veri Mülkiyeti    |\n+--------------------+       +----------------------+       +--------------------------+"
+    },
+    {
+      "heading": "Web 3.0 Uygulamaları: IoT, Sesli Asistanlar ve Hesaplama Motorları",
+      "coreIdea": "Web 3.0 teknolojileri yaygınlaştıkça büyük veri işleme ve gerçek zamanlı kişiselleştirme günlük hayatın içine yerleşir. Buzdolabı, fırın, elektrikli süpürge ve otomobil gibi normalde çevrim dışı çalışan cihazlar Nesnelerin İnterneti (IoT) ağına katılarak otonom sunucular ve DApp'ler üzerinden blok zincir sistemleriyle etkileşime girer. Akıllı telefonlardaki ses kontrollü yapay zekâ asistanları konuşma tanıma ile karmaşık randevu veya konum taleplerini gerçek zamanlı yerine getirir. Gelişmiş arama motorları ise klasik bağlantı listeleri sıralamak yerine soruyu doğrudan analiz ederek detaylı karşılaştırmalar sunan birer 'hesaplama bilgi motoru' gibi çalışır.",
+      "bulletPoints": [
+        "Ev aletleri ve araçlar IoT ekosistemine bağlanarak DApp ve dijital varlık sistemleriyle veri alışverişi yapar.",
+        "Sesli yapay zekâ asistanları doğal dildeki komutları anlayıp gerçek zamanlı işlem gerçekleştirebilir.",
+        "Hesaplama bilgi motorları, yalnızca web sayfası listelemek yerine doğrudan veri karşılaştırması ve yanıt üretir.",
+        "Kullanıcı tercihine göre uyarlanan akıllı içerik dağıtımı sistemlerin ortak özelliğidir."
+      ],
+      "examTip": "Sınavda geleneksel arama motoru ile Web 3.0'daki gelişmiş arama motoru arasındaki fark sorulursa 'sayfa listesi çıkarmak yerine doğrudan hesaplama ve detaylı karşılaştırma sunan hesaplama bilgi motoru' tanımını yaz.",
+      "commonMistake": "Web 3.0'ın yalnızca kripto para cüzdanlarından ibaret olduğunu sanıp IoT entegrasyonu ve yapay zekâ tabanlı hesaplama motorlarını göz ardı etmek.",
+      "textDiagram": "[Günlük Nesneler (IoT)] ---+---> [DApp & Blok Zincir] ---> [Gerçek Zamanlı Değer/Hizmet]\n[Sesli Yapay Zekâ] --------+---> [Doğal Dil & Otomasyon]\n[Hesaplama Bilgi Motoru] --+---> [Doğrudan Analiz ve Karşılaştırmalı Yanıt]"
+    },
+    {
+      "heading": "Blok Zincir İhtiyaç Analizi ve Maliyet Değerlendirmesi",
+      "coreIdea": "Blok zincir teknolojisinin hızlı büyümesi her kurum veya sektörün bu altyapıya geçmesi gerektiği anlamına gelmez; yanlış planlanmış geçişler başarısızlıkla sonuçlanır. Sağlıklı bir ihtiyaç analizinde önce işletmenin, tedarik zincirinin ve sektörün blok zincirin sunduğu merkeziyetsizlik, eşten eşe iletişim, değişmezlik, izlenebilirlik, şeffaflık, güvenlik ve akıllı sözleşme özelliklerine gerçekten ihtiyaç duyup duymadığı objektif biçimde ölçülür. Bu değerlendirmede en belirleyici ölçütlerden biri maliyettir: ara çalışma basamaklarını ve yönetim yükünü azaltarak toplam maliyeti düşürme potansiyeli varsa blok zincir entegrasyonu anlam kazanır.",
+      "bulletPoints": [
+        "Kurumlar mevcut altyapıya geçiş yapmadan önce araştırma, deneme ve fizibilite çalışması yapmalıdır.",
+        "İhtiyaç analizinde merkeziyetsiz, değişmez, anonim, izlenebilir ve şeffaf yapıya duyulan gereksinim ölçülür.",
+        "En kritik ölçütlerden biri olan maliyet, gereksiz ara basamakların kaldırılması ve verimlilik artışıyla düşürülür.",
+        "Nesnel fizibilite yapılmadan başlatılan girişimler yüksek maliyet ve uyumsuzluk nedeniyle başarısız olur."
+      ],
+      "examTip": "Yazılı sınavda 'Bir şirkette blok zincir ihtiyaç analizi yaparken en önemli ölçüt nedir ve maliyet nasıl düşürülür?' sorusuna ara çalışma basamaklarının ortadan kaldırılması ve verimlilik artışı üzerinden yanıt ver.",
+      "commonMistake": "Teknolojik olarak güncel olduğu için her kurumsal veritabanı projesinin doğrudan blok zincire taşınması gerektiğini savunmak.",
+      "textDiagram": "[Proje Fikri] --> [İhtiyaç & Fizibilite Analizi]\n                     |-- Özellik Uyumu: Merkeziyetsiz | Değişmez | İzlenebilir | Şeffaf\n                     |-- Maliyet Ölçütü: Ara Adımları Kaldır + İş Yükünü Azalt\n                     v\n              [Gerekli ise Altyapıya Dahil Et / Değilse Klasik Sistem Kullan]"
+    },
+    {
+      "heading": "Blok Zincir Girişimlerinde SWOT (Güçlü, Zayıf, Fırsat, Tehdit) Analizi",
+      "coreIdea": "Bir blok zincir girişiminin sürdürülebilirliğini görmek için projenin dört boyutu birlikte incelenir. Güçlü yönler; merkeziyetsiz ve açık kaynaklı yapı, değiştirilemez veri tabanı, modern kriptografi, akıllı sözleşmeler, şeffaflık ve büyük veri uyumluluğudur. Zayıf yönler arasında regülasyon eksikliği, zorlu test süreçleri, geliştirici ve programlama tecrübesi eksikliği, cüzdan–anahtar yönetimi zorluğu ve kullanıcı deneyimi sorunları sayılır. Fırsatlar IoT cihazları arası güvenli iletişim, düşük işlem ücretleri, dolandırıcılığı azaltma ve yeni iş modelleri sunarken; tehditler yasal engeller, vergilendirme belirsizliği, devletlerin olumsuz yaklaşımı ve kurumsal adaptasyon güçlüklerinden oluşur.",
+      "bulletPoints": [
+        "Güçlü Yönler: Değiştirilemez veritabanı, dağıtılmış esneklik, güvenli kriptografi, şeffaflık ve açık kaynak kodu.",
+        "Zayıf Yönler: Anahtar/cüzdan yönetimi zorluğu, test güçlüğü, geliştirici deneyimi ve regülasyon eksikliği.",
+        "Fırsatlar: IoT güvenli iletişimi, düşük işlem maliyeti, hızlı süreçler, dolandırıcılığın ve sistem riskinin azalması.",
+        "Tehditler: Yasal yargı engelleri, vergilendirme sorunları, zayıf uzlaşma modelleri ve kurumsal uyum zorluğu."
+      ],
+      "examTip": "Sınavda verilen bir maddenin güçlü/zayıf yön mü yoksa fırsat/tehdit mi olduğunu ayırt ederken içsel teknik nitelikleri (kriptografi, anahtar yönetimi) güçlü/zayıf; dışsal faktörleri (yasal engel, vergi, yeni iş modeli) tehdit/fırsat olarak sınıflandır.",
+      "commonMistake": "Vergilendirme ve yasal yargı engellerini teknolojinin içsel güçlü/zayıf yönüyle karıştırmak; bunlar dışsal tehditlerdir.",
+      "textDiagram": "+----------------------------------+----------------------------------+\n| GÜÇLÜ YÖNLER                     | ZAYIF YÖNLER                     |\n| + Merkeziyetsiz & değişmez       | - Cüzdan/anahtar yönetim zorluğu |\n| + Kriptografi & akıllı sözleşme  | - Test zorluğu & UX eksikliği    |\n+----------------------------------+----------------------------------\n| FIRSATLAR                        | TEHDİTLER                        |\n| + IoT güvenliği & düşük ücret    | ! Yasal engeller & vergilendirme |\n| + Yeni iş modelleri              | ! Kurumsal adaptasyon sorunları  |\n+----------------------------------+----------------------------------"
+    },
+    {
+      "heading": "White Paper (İzahatname) Kavramı ve Hazırlama Kuralları",
+      "coreIdea": "White paper (beyaz kâğıt / izahatname), bir blok zincir projesinin amacını, çözdüğü problemi, teknik mimarisini, uzlaşı (konsensüs) mekanizmasını, üretim ve ödüllendirme kurallarını akademik ve teknik bir dille herkese açık biçimde anlatan temel proje belgesidir. Yatırımcılara, geliştiricilere, kullanıcılara ve madencilere somut kanıtlar sunan bu belgede sırasıyla; başlık ve giriş, özet, yatırım garantisi verilmediğini bildiren yasal feragatname, projenin amacı ve sektördeki boşluk, matematiksel hesaplar ve şifreleme yöntemlerini içeren çözüm metodu, kapitalizasyon (arz kuralları ve finansman), kısa-orta-uzun vadeli yol haritası ve kaynakça yer almalıdır.",
+      "bulletPoints": [
+        "Başlık/Giriş ve Özet: Projenin tam adı, kısaltma kodu, amacı ve çözümünün kısa özeti sunulur.",
+        "Feragatname: Kâr garantisi verilmediğini ve yatırım kararının kullanıcı sorumluluğunda olduğunu belirten yasal uyarıdır.",
+        "Çözüm Metodu ve Kapitalizasyon: Algoritma/şifreleme detayları ile kripto varlığın sınırlı veya sınırsız arz kuralları açıklanır.",
+        "Yol Haritası ve Kaynakça: Çıkış sonrası güncelleme takvimi (kısa/orta/uzun vade) ve yararlanılan kaynaklar listelenir."
+      ],
+      "examTip": "Yazılı sınavlarda 'White paper nedir ve hangi temel bölümlerden oluşur?' sorusuna mutlaka feragatname, çözüm metodu, kapitalizasyon (arz kuralları) ve yol haritası maddelerini yaz.",
+      "commonMistake": "White paper belgesini yalnızca reklam broşürü sanıp teknik mimari, feragatname ve arz kurallarını belgeden çıkarmak.",
+      "textDiagram": "WHITE PAPER (İZAHATNAME) BÖLÜM SIRASI\n1. Başlık ve Giriş (Ad + Kod)\n2. Özet (Amaç + Problem)\n3. Feragatname (Yasal Uyarılar)\n4. Amaç ve Çözdüğü Problem\n5. Problem Çözüm Metodu (Matematik, Şifreleme, Konsensüs)\n6. Kapitalizasyon (Finansman, Sınırlı/Sınırsız Arz)\n7. Yol Haritası & 8. Kaynakça"
+    },
+    {
+      "heading": "Kripto Kaynak Toplama Modelleri: ICO, ITO ve IEO",
+      "coreIdea": "Blok zincir girişimleri projelerine erken aşamada sermaye sağlamak için üç farklı dijital fon toplama modelinden yararlanır. ICO (Initial Coin Offering - İlk Para Teklifi), kendi bağımsız blok zincirinde çalışan yeni coinleri white paper yayımladıktan sonra satışa sunar ve hedeflenen fona ulaşılamazsa paralar iade edilir. ITO (Initial Token Offering - İlk Jeton Teklifi) ise mevcut bir blok zincir üzerinde çalışan ve platform içi özel hizmetlere abonelik/erişim sağlayan tokenları arz eder. ICO ve ITO'lardaki dolandırıcılık risklerini azaltmak amacıyla geliştirilen IEO (Initial Exchange Offering - İlk Değişim Teklifi) modelinde ise satış ve denetim süreci doğrudan bir kripto para borsası tarafından yönetilir.",
+      "bulletPoints": [
+        "ICO: Bağımsız blok zincirine sahip yeni kripto para (coin) çıkararak sermaye toplama yöntemidir.",
+        "ITO: Mevcut blok zincir üzerinde çalışan, ekosistem içi kullanım hakkı veren jetonların (token) satışıdır.",
+        "IEO: Satış, listeleme ve doğrulama süreçlerinin geliştirici web sitesi yerine kripto para borsası güvencesiyle yürütülmesidir.",
+        "ICO öncesinde yatırımcıyı bilgilendirmek için projenin teknik white paper belgesinin yayımlanması gerekir."
+      ],
+      "examTip": "Sınavda ICO, ITO ve IEO farkı sorulduğunda 'Coin (bağımsız zincir) -> ICO', 'Token (mevcut zincirde kullanım hakkı) -> ITO', 'Borsa aracılığı ve güvencesi -> IEO' anahtar eşleştirmesini kur.",
+      "commonMistake": "Jetonların (token) tıpkı coinler gibi kendi bağımsız blok zincir ağlarına sahip olduğunu sanmak.",
+      "textDiagram": "+-------+-------------------------+------------------------------------------+\n| MODEL | SUNULAN VARLIK          | SATIŞ VE GÜVENLİK SORUMLULUĞU            |\n+-------+-------------------------+------------------------------------------+\n| ICO   | Coin (Bağımsız zincir)  | Proje ekibi kendi platformundan yürütür  |\n| ITO   | Token (Mevcut zincir)   | Kullanım/abonelik hakkı odaklı satış     |\n| IEO   | Coin veya Token         | Kripto borsası yönetir ve garanti sunar  |\n+-------+-------------------------+------------------------------------------+"
+    },
+    {
+      "heading": "Blok Zincir Tabanlı Dijital Kimlik Yönetimi",
+      "coreIdea": "Dünya Bankası'nın 2018 raporu dünya genelinde 1 milyardan fazla insanın resmî kimlik belgesine sahip olmadığı için sağlık, eğitim ve finans hizmetlerine erişemediğini ortaya koymaktadır. Kamu ve özel sektör hizmetlerinin dijitalleşmesiyle öne çıkan dijital kimlik; kişinin ad, soyad, adres, e-posta, veren kuruluş adı ve seri numarası gibi bilgileri içeren resmî kimliğin çevrimiçi karşılığıdır ve belirli bir zaman aşımı süresine sahiptir. Blok zincir tabanlı dijital kimlikler; bilgileri kriptografik olarak saklayıp merkeze ihtiyaç duymadan otomatik doğrulama yaptığı için kurumların doğrulama maliyetini düşürür, doğum–evlilik–pasaport–hastane kayıtlarının yönetimini kolaylaştırır ve çok faktörlü/biyometrik doğrulamayla kimlik hırsızlığını önler.",
+      "bulletPoints": [
+        "Dijital kimlik; hizmetlere giriş, sertifika güvenliği ve dijital imza süreçlerinde erişim yetkisi tanımlar.",
+        "Merkezî onay kurumu olmadan otomatik doğrulama yapabildiği için geleneksel yöntemden daha hızlı ve ekonomiktir.",
+        "Doğum kayıtları, evlilik cüzdanı, pasaport, vize ve hastane verileri blok zincir kimliğiyle yönetilebilir.",
+        "Çok faktörlü kimlik doğrulama ve biyometrik kontrollerle birleştirildiğinde kimlik hırsızlığı riskini azaltır."
+      ],
+      "examTip": "Test sorularında dijital kimliğin avantajları sorulduğunda 'şifreli ve güvenli olması, hızlı ve düşük maliyetli doğrulama, ek kayıt eklenebilmesi' seçeneklerini doğru; 'kopyalanıp çoğaltılması'nı yanlış olarak ayırt et.",
+      "commonMistake": "Dijital kimliğin süresiz geçerli olduğunu sanmak; oysa dijital kimliklerin belirli bir zaman aşımı süresi vardır ve kopyalanıp çoğaltılamaz.",
+      "textDiagram": "[Resmî Kimlik Verisi] --> [Blok Zincir Kriptografik Kimlik] --> [Merkeze Bağımlı Olmayan Doğrulama]\n  (Ad, Seri No, Kurum,     + Çok Faktörlü / Biyometrik Onay      (E-Devlet, Sağlık, Finans,\n   Zaman Aşımı Süresi)                                            Pasaport, Eğitim Erişimi)"
+    },
+    {
+      "heading": "Blok Zincir Teknolojisi ve İş Dünyasının Dönüşümü",
+      "coreIdea": "Kurumlar veri doğrulama, saklama ve karar verme süreçlerindeki bürokrasiyi azaltmak için dağıtık defter mimarisine yönelmektedir. Blok zincirin değişmezlik ve şeffaflık özellikleri sayesinde işletmeler yalnızca iç operasyonlarını hızlandırmakla kalmaz, müşteri ve dış paydaşlarla olan işlemlerde de güven ortamı tesis eder. Bu güven ortamı, daha önce birbirine güvenemediği için ortaklık kuramayan ulusal ve uluslararası şirketlerin yeni iş birliği modelleri geliştirip yeni pazarlara açılmasını mümkün kılar. Tam otomatik iş süreçleri üretkenliği ve verimliliği yükseltirken, devletlerin çıkaracağı net yasal düzenlemeler bu dönüşümün yönünü belirleyen temel unsur olmaya devam eder.",
+      "bulletPoints": [
+        "Şirket içi veri doğrulama ve karar mekanizmalarındaki bürokratik gecikmeleri önemli ölçüde azaltır.",
+        "Değişmezlik ve şeffaflık, daha önce iş birliği yapamayan firmalar arasında yeni ortaklıklar kurulmasını sağlar.",
+        "Otomatik algoritma yapısı iş süreçlerini hızlandırarak hem güvenliği hem üretkenliği aynı anda artırır.",
+        "İş dünyasındaki yaygınlaşmanın sağlıklı ilerlemesi için devletlerin yapacağı yasal düzenlemeler kritik rol oynar."
+      ],
+      "examTip": "Yazılı sınavda blok zincirin iş dünyasına katkısı sorulduğunda bürokrasi azalması, otomasyonla verimlilik artışı ve rakip/yabancı şirketler arası güvenle yeni pazarlara erişim noktalarını yaz.",
+      "commonMistake": "Blok zincirin işletmelerde yalnızca muhasebe departmanını etkilediğini sanıp tedarik, ortaklık ve uluslararası pazar dönüşümünü atlamak.",
+      "textDiagram": "[Bürokratik & Yavaş İş Süreci] ===(Blok Zincir Dönüşümü)===> [Otomatik, Hızlı ve Güvenli Süreç]\n                                                                     |\n                 +---------------------------------------------------+-------------------+\n                 v                                                                       v\n  [Kurum İçi Verimlilik Artışı]                                    [Ulusal/Uluslararası Yeni İş Birlikleri]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İnternetin gelişim dönemlerinden Web 1.0 için aşağıdakilerden hangileri doğrudur?\nI. Pasif kullanıcı deneyimi\nII. Kullanıcıların aktif içerik ekleyebilmesi\nIII. Sınırlı ve tek yönlü deneyim\nIV. İçeriklerin yalnızca belirli kişilerce eklenmesi",
+      "options": [
+        "I ve II",
+        "I, III ve IV",
+        "II ve III",
+        "I, II ve IV"
+      ],
+      "correctIndex": 1,
+      "explanation": "1990'lardaki Web 1.0 statik HTML sayfalarına dayalıdır; kullanıcılar pasiftir, deneyim sınırlıdır ve içerikler yalnızca belirli kişilerce oluşturulur. Aktif içerik üretimi Web 2.0 ile başlamıştır."
+    },
+    {
+      "question": "Bir blok zincir girişimi için White Paper (izahatname) hazırlanırken yatırımcılara kâr garantisi verilmediğini ve yasal uyarıları açıklamak için hangi bölüm mutlaka eklenmelidir?",
+      "options": [
+        "Feragatname",
+        "Kaynakça",
+        "Başlık ve Giriş",
+        "Özet"
+      ],
+      "correctIndex": 0,
+      "explanation": "Feragatname bölümünde projeyle ilgili yasal kısıtlamalar açıklanır ve yatırım yapılması hâlinde kâr garantisi verilmediğine dair uyarılar paylaşılır."
+    },
+    {
+      "question": "Geliştiricilerin kendi web siteleri üzerinden satış yapması yerine tüm satış ve listeleme sürecinin bir kripto para borsası kontrolünde yürütülerek yatırımcılara güven verildiği fon toplama modeli hangisidir?",
+      "options": [
+        "ICO (Initial Coin Offering)",
+        "ITO (Initial Token Offering)",
+        "IEO (Initial Exchange Offering)",
+        "DAO (Decentralized Autonomous Organization)"
+      ],
+      "correctIndex": 2,
+      "explanation": "IEO (İlk Değişim Teklifi), ICO ve ITO'lardaki dolandırıcılık risklerini azaltmak amacıyla satış ve yönetim sorumluluğunun kripto para borsası tarafından üstlenildiği modeldir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi blok zincir tabanlı dijital kimlik sistemlerinin geleneksel fiziksel kimlik doğrulama yöntemlerine göre sunduğu avantajlardan biri değildir?",
+      "options": [
+        "Kriptografik olarak şifreli ve güvenli olması",
+        "Kolayca kopyalanıp çoğaltılabilmesi",
+        "Doğum, pasaport veya hastane gibi ek bilgilerin yönetilebilmesi",
+        "Merkeze ihtiyaç duymadan hızlı ve düşük maliyetle doğrulanabilmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Blok zincir tabanlı dijital kimlikler şifreli, hızlı, düşük maliyetli ve çok faktörlü/biyometrik doğrulamayla kimlik hırsızlığına dirençlidir; kopyalanıp çoğaltılması bir avantaj değil istenmeyen güvenlik ihlalidir."
+    },
+    {
+      "question": "Blok zincir teknolojisinin SWOT değerlendirmesinde aşağıdakilerden hangisi projenin dışsal 'tehditleri' arasında yer alır?",
+      "options": [
+        "Dağıtılmış esneklik ve şeffaflık",
+        "IoT aygıtları arasında güvenli iletişim kurulması",
+        "Yasal yargı engelleri ve vergilendirme sorunları",
+        "Akıllı sözleşmelerin otomatik çalışması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yasal yargı engelleri, vergilendirme sorunları, devletlerin olumsuz bakışı ve kurumsal adaptasyon sorunları blok zincir girişimlerinin başlıca tehditleri arasında yer alır."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "12-bilisim-myd-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mesleki Yabancı Dil",
+  "unitNumber": 3,
+  "title": "Preparing CV and Job Application",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Özgeçmiş (CV - Curriculum Vitae) Kavramı ve Temel Bölümleri",
+      "coreIdea": "Curriculum Vitae (CV), adayın becerilerini, niteliklerini, eğitim geçmişini ve iş deneyimini özetleyen tarihsel bir kayıt belgesidir. İş veya burs başvurularında 'Neden mülakata davet edilmeliyim?' sorusuna yanıt verir. Tek bir standart CV hazırlayıp her yere göndermek yerine, her başvurunun gereksinimlerine uygun becerileri öne çıkaran özelleştirilmiş CV'ler hazırlamak gerekir.",
+      "bulletPoints": [
+        "Personal Information (Kişisel Bilgiler): Günlük hayatta kullanılan takma adlar değil, resmi ad ve soyad (first and last name) eksiksiz yazılır.",
+        "Contact Information (İletişim Bilgileri): Telefon numarasında mutlaka ülke kodu (+90) eklenir; 'bilisimci06@gmail.com' gibi gayriresmi adresler yerine ad-soyad içeren profesyonel e-posta seçilir ve sokak/mahalle adları İngilizceye çevrilmeden Türkçe yazılır.",
+        "Education (Eğitim): Eğitim bilgileri kronolojik sırayla; giriş-mezuniyet yılları, not ortalaması (grade point average) ve okulun konumuyla birlikte belirtilir.",
+        "Work History (İş Geçmişi): Varsa staj veya iş deneyimleri kronolojik sırada; şirket adı, konum, çalışma tarihleri, unvan (job title) ve sorumluluklarla (responsibilities) özetlenir."
+      ],
+      "examTip": "Yazılı sınavlarda 'CV yazımında adres ve e-posta kuralları nelerdir?' sorusu sık gelir: Mahalle/cadde adları Türkçe kalır (Street/Neighbourhood çevrilmez), telefon başına ülke kodu konur, e-posta profesyonel olur.",
+      "commonMistake": "Aynı CV'yi hiç güncellemeden tüm iş ilanlarına göndermek veya 'bilisimci06@gmail.com' tarzı takma isimli e-posta adresleri kullanmak.",
+      "textDiagram": "STANDART CV TEMEL BİLEŞENLERİ VE ÖRNEK İLETİŞİM BLOĞU\n+------------------------------------------------------------------+\n| PERSONAL & CONTACT INFORMATION                                   |\n| Name / Surname : Ahmet Yılmaz                                    |\n| Phone          : +90 555 123 45 67  (Ülke kodu zorunlu!)         |\n| E-mail         : ahmet.yilmaz@example.com (Profesyonel adres)    |\n| Address        : Atatürk Mah. Cumhuriyet Cad. No:12, Ankara      |\n| Social Media   : LinkedIn / X: @AhmetYilmazDev (Sadece handle)   |\n+------------------------------------------------------------------+\n| ZORUNLU ANA BÖLÜMLER: Personal Info, Contact, Education,         |\n|                       Work History, Skills, Achievements         |\n+------------------------------------------------------------------+"
+    },
+    {
+      "heading": "CV'de Beceriler (Hard & Soft Skills), Başarılar ve Eylem Fiilleri",
+      "coreIdea": "CV'nin Skills (Beceriler) bölümü, başvurulan pozisyonla doğrudan örtüşen yetkinliklerin sergilendiği alandır ve sertifikalarla kanıtlanması etkiyi artırır. Mesleki İngilizcede beceriler iki gruba ayrılır: teknik olarak ölçülebilen mesleki becerilere Hard Skills, kişilik ve iletişimle ilgili genel becerilere ise Soft Skills adı verilir. Achievements (Başarılar) bölümünde ise okul, ulusal veya uluslararası düzeyde alınan ödül adı, yılı, veren kurum ve derece yazılır.",
+      "bulletPoints": [
+        "Hard Skills (Teknik / Ölçülebilir Beceriler): Cloud computing (bulut bilişim), computer programming, artificial intelligence, machine learning, networking, database ve video production.",
+        "Soft Skills (Kişisel / Sosyal Beceriler): Collaboration (iş birliği), communication (iletişim), creativity (yaratıcılık), leadership (liderlik), time management (zaman yönetimi), problem solving ve patience.",
+        "Bilişim Alanı İngilizce Kalıpları ('On the Computer, I am good at...'): Coding (object-oriented programming, creating flowcharts), Networking (designing LANs, setting up modem settings), Operating (preparing a simple database) ve Designing (creating an infographic, designing a website).",
+        "CV'de Güçlü Eylem Fiilleri (Action Verbs): analysing, implementing, problem-solving, documenting, supervising, testing, mentoring, working to deadlines, working under pressure."
+      ],
+      "examTip": "Çoktan seçmeli sorularda 'Hangisi Hard Skill'dir?' sorusu sık sorulur: Collaboration, Communication, Leadership, Time management = Soft Skill; Machine learning, Programming, Cloud computing = Hard Skill!",
+      "commonMistake": "Zaman yönetimi (time management) veya takım çalışması (teamwork/collaboration) gibi sosyal becerileri Hard Skill grubunda göstermek.",
+      "textDiagram": "BİLİŞİM ÖĞRENCİLERİ İÇİN CV BECERİ MATRİSİ\n+-------------------------+--------------------------------------------+\n| Kategori                | Örnek İngilizce İfadeler                   |\n+-------------------------+--------------------------------------------+\n| Coding (Kodlama)        | Developing mobile/desktop applications     |\n|                         | Object-oriented programming & flowcharts   |\n| Networking (Ağ)         | Designing local area networks (LAN)        |\n|                         | Strengthening wireless network passwords   |\n| Operating (İşletim)     | Preparing a presentation / simple database |\n| Designing (Tasarım)     | Designing a website / corporate logo       |\n| Hard vs Soft Skills     | Hard: AI, Coding | Soft: Time-management   |\n+-------------------------+--------------------------------------------+"
+    },
+    {
+      "heading": "İsteğe Bağlı CV Bölümleri ve Etkili CV Hazırlama İpuçları",
+      "coreIdea": "Temel bölümlerin dışında, başvurulan işin niteliğine göre CV'ye bazı isteğe bağlı (optional) bölümler eklenebilir. Ancak bir işe alım uzmanının CV'yi ilk incelemede yalnızca yaklaşık 30 saniye ayırdığı unutulmamalıdır. Bu nedenle görsel düzen, yazı tipi seçimi, madde işaretleri (bullets) ve anahtar kelimelerin kullanımı CV'nin okunabilirliğini doğrudan belirler.",
+      "bulletPoints": [
+        "Optional Sections (İsteğe Bağlı Bölümler): Hobbies (hobiler), Voluntary work (gönüllü çalışmalar), Language Skills (yabancı dil düzeyi ve sınav belgeleri), Driver's license (ehliyet sınıfı), References (referans kişilerin ad-soyad, unvan ve iletişim bilgileri) ve marital status/gender gibi bilgiler.",
+        "30 Saniye ve Odak Kuralı: Mesajınızı ilk 30 saniyede net verin, CV'yi başvuru amacına göre şekillendirin ve ilgili becerilerle başarıları öne çıkarın.",
+        "Dil ve Biçim Kuralları: Birinci tekil şahıs zamirleri ('I', 'my') kullanmayın; paragraflar yerine madde işaretleri (bullets) kullanın ve ilandaki etkileyici anahtar kelimeleri (keywords) ekleyin.",
+        "Görsel Tutarlılık: Fotoğraf zorunlu olmasa da akılda kalıcılığı artırır; uygun bir şablon (template) seçilmeli ve yazı tiplerine özen gösterilmelidir."
+      ],
+      "examTip": "Yazılıda 'What are the optional sections in a CV?' veya 'List 5 tips for an effective CV' soruları gelebilir. 'Don't use first person pronouns', 'Use bullets', '30 seconds rule' ve 'Hobbies/References' maddelerini mutlaka yaz.",
+      "commonMistake": "CV'de sürekli 'I developed a website' şeklinde birinci tekil şahıs ('I') kullanmak veya 'Hobbies' bölümünü CV'nin zorunlu bir parçası sanmak.",
+      "textDiagram": "ETKİLİ CV HAZIRLAMA KONTROL LİSTESİ (10 ALTIN KURAL)\n  [x] 30 saniyede temel mesajı ver         [x] Birinci tekil şahıs (I/me) kullanma\n  [x] Başvurulan ilana göre özelleştir    [x] Madde işaretleri (bullets) kullan\n  [x] İlgili beceri & deneyimi öne çıkar  [x] Güçlü anahtar kelimeler (keywords) ekle\n  [x] Uygun bir şablon (template) seç     [x] Başarılarını (achievements) vurgula\n  [x] Mini bir kariyer hikâyesi kur       [x] Görsel düzen ve fontlara dikkat et\n\n  İsteğe Bağlı Bölümler: Hobbies | Voluntary Work | Language Skills | Driver's License | References"
+    },
+    {
+      "heading": "Europass CV Hazırlama ve Paylaşma Adımları",
+      "coreIdea": "Avrupa Birliği ülkelerinde ve uluslararası başvurularda yaygın olarak kullanılan Europass CV formatı, adayların beceri ve yeterliliklerini standart ve görünür bir yapıda sunmasını sağlar. Resmi Europass portalı (europa.eu/europass/en) üzerinden ücretsiz hesap açılarak profil oluşturulabilir, düzenlenen CV'ler şablon seçilerek PDF biçiminde indirilebilir veya süreli bir paylaşım bağlantısı (link) üretilebilir.",
+      "bulletPoints": [
+        "Hesap ve Profil Oluşturma: Portalda 'Create CV' -> 'Create Europass Profile' -> 'Register' adımlarıyla kayıt olunur; mevcut bir CV yüklenecekse 'Upload my Europass CV', sıfırdan başlanacaksa 'Create my profile' seçilir.",
+        "Bilgi Girişi: Kişisel bilgiler, iş deneyimi, eğitim-öğretim ve kişisel beceriler sırayla doldurulur; ardından fotoğraf eklenip 'Edit' düğmesiyle güncellemeler yapılabilir.",
+        "Paylaşım ve İndirme: 'Share' -> 'Select entire profile' seçilerek geçerlilik süresi belirlenip 'Generate link' ile paylaşım bağlantısı alınabilir.",
+        "Şablon ve PDF Çıktısı: 'My Europass' menüsünden 'Create a CV' -> 'Start from your profile' seçilir; şablon (template) belirlenip dosya adı verilerek 'Download' ile bilgisayara kaydedilir."
+      ],
+      "examTip": "Europass CV süreciyle ilgili sıralama veya terim sorularında 'Create my profile', 'Select entire profile', 'Generate link' ve 'Download as PDF' İngilizce buton ifadelerini tanıman beklenir.",
+      "commonMistake": "Europass platformunun yalnızca Avrupa Birliği vatandaşları için olduğunu veya profil bilgilerini girdikten sonra ayrıca CV şablonu seçmeye gerek kalmadığını sanmak.",
+      "textDiagram": "EUROPASS CV OLUŞTURMA AKIŞI (europa.eu/europass/en)\n  1. Register & Log in (Create Europass Profile)\n          |\n  2. Create my profile (Personal info, Work, Education, Skills + Photo)\n          |\n  3. Share -> Select entire profile -> Generate link (Süreli paylaşım)\n          |\n  4. My Europass -> Create a CV -> Start from your profile\n          |\n  5. Choose template -> Give a name -> Download (PDF çıktı)"
+    },
+    {
+      "heading": "İş Başvurusu Aşamaları ve Ön Yazı (Cover Letter) Yazımı",
+      "coreIdea": "Etkili bir CV hazırlamak iş başvuru sürecinin yalnızca başlangıcıdır. Genel bir iş başvurusu dört ana aşamadan oluşur: CV ve ön yazı hazırlama (CV preparation & Cover letter), iş başvurusu yapma (Job application), iş görüşmesi/mülakat (Interview) ve iş teklifi (Job offer). Ön yazı (Cover Letter), beceri ve deneyimlerinizin neden tam olarak o pozisyona uygun olduğunu anlatan tamamlayıcı mektuptur.",
+      "bulletPoints": [
+        "Başvuru Kanalları: İş başvuruları çevrim içi (online) başvuru formları doldurularak, e-posta (via e-mail) gönderilerek veya şahsen (in person) belgeler teslim edilerek yapılabilir.",
+        "Cover Letter Amacı: Bazı başvurular için zorunlu, bazıları için isteğe bağlıdır; ancak mutlaka başvurulan pozisyona özel hazırlanmalıdır.",
+        "CV ile Bağlantı: Ön yazıda CV'deki önemli örneklere ve staj deneyimlerine atıfta bulunularak bunların hedeflenen pozisyon (örneğin Web Developer, Network Technician, Data Scientist, Cyber Security Specialist, Software Developer) için neden değerli olduğu açıklanır.",
+        "Her kurumun kendine özgü başvuru yönergeleri (application guidelines) ve form alanları bulunduğundan kurallara uyulmalıdır."
+      ],
+      "examTip": "Sınavda 'What are the 4 stages of a job application?' sorusuna şu sırayı yaz: 1. CV & Cover letter, 2. Job application, 3. Interview, 4. Job offer. Cover letter'ın CV'nin tekrarı değil, pozisyona uygunluk açıklaması olduğunu vurgula.",
+      "commonMistake": "Aynı genel ön yazıyı farklı pozisyonlara (örneğin hem Web Developer hem Network Technician ilanına) hiçbir değişiklik yapmadan göndermek.",
+      "textDiagram": "İŞ BAŞVURU SÜRECİ VE COVER LETTER ŞABLONU\n  Aşamalar: [1. CV & Cover Letter] -> [2. Job Application] -> [3. Interview] -> [4. Job Offer]\n\n  Örnek Cover Letter Başlangıç Kalıbı (Web / Software Developer):\n  \"I am writing to express my interest in the [Job Title] position at [Company].\n   During my senior high school internship, I focused on [Web Development / Networking],\n   where I gained hands-on experience in [HTML, CSS, Python]. As highlighted in my CV,\n   these skills match your team's requirements.\""
+    },
+    {
+      "heading": "Resmi E-posta (Formal E-mail) Yazma Kuralları ve Yapısı",
+      "coreIdea": "Hem iş başvurularında hem de iş yaşamında resmi (formal) e-posta yazmak temel bir mesleki beceridir. Bir resmi e-posta dört ana bölümden oluşur: Konu (Subject), Selamlama (Greeting), Metin Gövdesi (Text) ve Kapanış (Closing). İşe alım uzmanlarının dikkati dağılmadan mesajı okuyabilmesi için metnin açık, kibar, etken cümlelerle kurulmuş ve en fazla iki kısa paragraftan oluşacak şekilde yazılması önerilir.",
+      "bulletPoints": [
+        "Subject (Konu): E-postanın gönderilme amacı kısaca yazılır (örneğin 'Requesting a meeting' veya 'Application for Web Developer Position'); e-posta metnini konu satırına yazmak yaygın bir hatadır.",
+        "Greeting (Selamlama): Kişi biliniyorsa 'Dear Mrs. Richards' / 'Dear Director Ayyıldız', bir ekibe yazılıyorsa 'Dear Sales Team', alıcı bilinmiyorsa 'Dear Sir/Madam' kullanılır. ('To Whom It May Concern' daha çok referans mektuplarında tercih edilir.)",
+        "Text (Metin): Her biri 3-4 cümlelik en fazla 2 paragraf yazılır, en çok 1-2 talep iletilir. Etken (active) cümleler kurulur; şikâyet, suçlama ve ünlem işareti (!) kullanılmaz; 'must, should, demand, require' gibi sert zorunluluk sözcüklerinden kaçınılır.",
+        "Closing (Kapanış): 'Kind regards,' veya 'Best regards,' gibi saygı ifadelerinin altına ad-soyad ve isteğe bağlı olarak unvan eklenir; göndermeden önce baştan sona mutlaka tekrar okunur."
+      ],
+      "examTip": "Yazılılarda e-postanın 4 bölümü (Subject, Greeting, Text, Closing) sıkça sorulur; 'Cover letter' bir e-posta bölümü değildir! Ayrıca ünlem işareti ve edilgen cümlelerden kaçınılması gerektiğini unutma.",
+      "commonMistake": "E-postanın tüm mesajını 'Subject' (Konu) satırına yazıp gövdeyi boş bırakmak veya resmi e-postalarda ünlem işareti (!) ile emir kipi kullanmak.",
+      "textDiagram": "RESMİ İŞ BAŞVURU E-POSTASI ŞABLONU\n+--------------------------------------------------------------------------+\n| Subject : Application for Junior Web Developer Position                  |\n+--------------------------------------------------------------------------+\n| Dear Mrs. Richards,                                      [Greeting]      |\n|                                                                          |\n| I hope you are doing well. I focused on web development  [Text: 1-2 par.]|\n| during my senior high school internship and I am very                    |\n| interested in the Web Developer position at your company.                |\n|                                                                          |\n| I would like to receive information about the next steps                 |\n| in the recruitment process. Thank you in advance for your reply.         |\n|                                                                          |\n| Kind regards,                                            [Closing]       |\n| Zeynep Buse Aydemir                                                      |\n+--------------------------------------------------------------------------+"
+    },
+    {
+      "heading": "İş Görüşmesi (Job Interview) Hazırlığı ve Mülakat Kuralları",
+      "coreIdea": "CV ve ön yazıyı beğenen işveren, adayı yüz yüze veya çevrim içi bir iş görüşmesine (Job Interview) davet eder. Mülakat daveti alındığında tarih ve saatin mümkünse yazılı olarak teyit edilmesi, kurumun misyon, vizyon ve iş tanımının incelenmesi gerekir. Görüşme sırasında süreci işveren yönlendirir; adayın dikkatli bir dinleyici olması, samimi yanıtlar vermesi ve hazırladığı soruları söz kesmeden uygun zamanda sorması beklenir.",
+      "bulletPoints": [
+        "Görüşme Öncesi Hazırlık: Kurumu araştırmak, iş tanımını incelemek, sık sorulan mülakat sorularına ('Tell us about yourself?', 'How do people describe you?', 'Why should I hire you?') yanıt hazırlamak ve güncel bir CV kopyası yanına almak.",
+        "Görgü ve Hazırlık Kuralları: Pozisyona uygun ve aşırı dikkat çekmeyen kıyafet seçmek, cep telefonunu sessize almak (mute), görüşme saatinden önce hazır bulunmak ve not almak için telefon yerine defter veya tablet/dizüstü bilgisayar bulundurmak.",
+        "Görüşme Sırasında İletişim: Görüşmeciyi selamlayıp kendini kısaca tanıtmak, süreci yönlendirmeye çalışmamak, sözünü kesmemek ve önceki iş yerleri hakkında suçlayıcı ifadelerden kaçınmak.",
+        "Görüşme Sonu: İşveren 'Do you have any questions?' diye sorduğunda, önceden not edilen sorular yöneltilir."
+      ],
+      "examTip": "Çoktan seçmeli sorularda 'Mülakat sırasında not almak için cep telefonunu kullanmak doğrudur' ifadesi YANLIŞTIR! Notlar telefonla değil, defter veya dizüstü bilgisayarla alınmalıdır.",
+      "commonMistake": "Mülakat esnasında cep telefonuna not almak, görüşmecinin sözünü kesmek veya ezberlenen hikâyeyi sorulan sorudan bağımsız şekilde anlatmaya çalışmak.",
+      "textDiagram": "ÖRNEK İŞ GÖRÜŞMESİ DİYALOĞU (INTERVIEW ROLE PLAY)\n  Interviewer: Good morning. Please have a seat. Tell us about yourself?\n  Applicant  : Good morning, thank you. I am a 12th-grade IT student\n               specializing in network systems and web design.\n  Interviewer: Why should we hire you for this technician role?\n  Applicant  : During my internship, I configured local area networks and\n               solved hardware issues. I am eager to learn and work in a team.\n  Interviewer: Do you have any questions for us?\n  Applicant  : Yes, what technologies does your team mainly use daily?"
+    },
+    {
+      "heading": "STAR Yöntemi, Stres Mülakatı ve İş Teklifi (Job Offer)",
+      "coreIdea": "İş görüşmelerinde adayların yalnızca başarılarından değil, karşılaştıkları zorluklardan ve geliştirebilecekleri yönlerinden de bahsetmeleri beklenir. Geçmiş bir iş veya proje deneyimini dağınık anlatmak yerine yapılandırılmış bir teknik olan STAR yöntemi kullanılmalıdır. Bazı işverenler adayın baskı altındaki tepkisini ölçmek için stres mülakatı (stress interview) uygulayabilir; böyle anlarda sakinliği korumak büyük önem taşır. Birden fazla mülakat ve referans araştırmasının ardından süreç olumlu sonuçlanırsa İş Teklifi (Job Offer) aşamasına geçilir.",
+      "bulletPoints": [
+        "STAR Yöntemi Açılımı: S - Situation (içinde bulunulan durum), T - Task (sizden beklenen görev/sorumluluk), A - Action (aldığınız somut aksiyon), R - Result (elde ettiğiniz sonuç).",
+        "Stress Interview: İşveren bilerek zorlayıcı veya baskılı sorular sorabilir; aday savunmacı veya suçlayıcı olmadan soğukkanlılığını korumalıdır.",
+        "Referans Kontrolü: Görüşme sonrasında işveren, CV'de yer alan referans kişilerle iletişime geçerek aday hakkında bilgi doğrulaması yapabilir.",
+        "Job Offer (İş Teklifi): Süreç olumsuz sonuçlansa bile sonraki görüşmeler için değerli bir deneyim kazandırır; teklif yapıldığında ise her iki taraf karşılıklı beklenti ve koşullarını (mutual demands) netleştirerek süreci tamamlar."
+      ],
+      "examTip": "STAR yönteminin dört basamağını İngilizce adlarıyla (Situation, Task, Action, Result) ve sırasıyla bilmek hem yazılı sınavda hem de uygulama etkinliklerinde büyük avantaj sağlar.",
+      "commonMistake": "Mülakatta başarısızlıklardan veya hatalardan hiç bahsetmemek ya da iş görüşmesi olumsuz sonuçlandığında bunu tamamen zaman kaybı olarak görmek.",
+      "textDiagram": "STAR YÖNTEMİ İLE DENEYİM ANLATIM ŞABLONU\n+-------------+--------------------------------------------------------------+\n| S - Situation| \"During my internship, our school lab network lost internet.\"|\n| T - Task     | \"I was asked to identify the fault and restore connection.\"  |\n| A - Action   | \"I checked the switch cables, router config, and IP settings.\"|\n| R - Result   | \"I found a faulty RJ45 port and restored access in 15 mins.\" |\n+-------------+--------------------------------------------------------------+\n\nSüreç Sonu: [Mülakat] -> [Referans Kontrolü] -> [Job Offer & Mutual Demands]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İngilizce bir CV (Curriculum Vitae) hazırlanırken aşağıdakilerden hangisinin yapılması doğru bir yaklaşımdır?",
+      "options": [
+        "Tek bir standart CV hazırlayıp tüm iş ve burs başvurularında aynısını kullanmak",
+        "İkamet adresindeki mahalle ve cadde isimlerini kelimesi kelimesine İngilizceye çevirmek",
+        "Telefon numarasının başına ülke kodunu eklemek ve ad-soyad içeren profesyonel bir e-posta seçmek",
+        "Deneyimleri anlatırken her cümleye 'I' (ben) zamiri ile başlamak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Uluslararası/İngilizce CV'lerde telefon numarasına ülke kodu (+90) eklenmeli ve profesyonel bir e-posta adresi seçilmelidir; adres adları Türkçede olduğu gibi bırakılır ve birinci tekil şahıs zamirlerinden kaçınılır."
+    },
+    {
+      "question": "Aşağıdaki becerilerden hangisi CV'de ölçülebilir ve teknik yetkinlikleri ifade eden 'Hard Skills' grubunda yer alır?",
+      "options": [
+        "Time management (Zaman yönetimi)",
+        "Machine learning (Makine öğrenmesi)",
+        "Collaboration (İş birliği)",
+        "Leadership (Liderlik)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Machine learning, programlama ve bulut bilişim gibi doğrudan teknik olarak ölçülebilen mesleki beceriler Hard Skills grubuna girerken; zaman yönetimi, iş birliği ve liderlik Soft Skills örnekleridir."
+    },
+    {
+      "question": "Resmi bir iş başvurusu e-postasını oluşturan dört temel bölüm aşağıdakilerden hangisinde doğru verilmiştir?",
+      "options": [
+        "Subject, Greeting, Text, Closing",
+        "Subject, Cover Letter, Skills, Closing",
+        "Title, Hobbies, Text, References",
+        "Greeting, STAR Method, Achievements, Signature"
+      ],
+      "correctIndex": 0,
+      "explanation": "Resmi bir e-posta genel olarak Subject (Konu), Greeting (Selamlama), Text (Metin Gövdesi) ve Closing (Kapanış) olmak üzere dört ana bölümden oluşur."
+    },
+    {
+      "question": "İş görüşmesi (Job Interview) öncesinde ve sırasında adayların uyması gereken kurallarla ilgili aşağıdaki ifadelerden hangisi YANLIŞTIR?",
+      "options": [
+        "Görüşme öncesinde başvurulan kurumun misyonu, vizyonu ve iş tanımı araştırılmalıdır.",
+        "Görüşme sırasında sorulacak soruları ve önemli noktaları cep telefonuna not almak en doğru yöntemdir.",
+        "İyi bir dinleyici olunmalı ve görüşmecinin sözü kesilmemelidir.",
+        "Görüşmeye güncel bir CV örneği ve not defteri/dizüstü bilgisayar ile gidilmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Mülakatta cep telefonu sessize alınmalı ve not tutmak için telefon kullanılmamalıdır; bunun yerine bir not defteri, tablet veya dizüstü bilgisayar tercih edilmelidir."
+    },
+    {
+      "question": "İş görüşmesinde bir aday geçmiş projesinde karşılaştığı sorunu ve çözüm sürecini 'STAR Method' kullanarak anlatmak istediğinde izlemesi gereken doğru sıra hangisidir?",
+      "options": [
+        "Skills - Training - Achievement - Reference",
+        "Subject - Text - Action - Reply",
+        "Situation - Task - Action - Result",
+        "Salary - Team - Application - Review"
+      ],
+      "correctIndex": 2,
+      "explanation": "STAR yöntemi sırasıyla Situation (Durum), Task (Görev), Action (Eylem) ve Result (Sonuç) adımlarını izleyerek deneyimleri yapılandırılmış biçimde aktarmayı sağlar."
+    }
+  ]
+}

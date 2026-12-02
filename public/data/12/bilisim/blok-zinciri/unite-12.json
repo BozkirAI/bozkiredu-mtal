@@ -1,0 +1,146 @@
+{
+  "id": "12-bilisim-bz-u12",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 12,
+  "title": "Yeni Nesil Blok Zincir Platformları",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Hyperledger Platformu ve 12 Alt Projesi",
+      "coreIdea": "Hyperledger, kurumsal ihtiyaçlara yönelik olarak 2016 yılında açık kaynak kodlu biçimde yayımlanan bir blok zincir çatısıdır. Platform başlangıçta Burrow, Fabric, Grid, Indy, Iroha, Sawtooth, Caliper, Cello, Composer, Explorer, Quilt ve Ursa olmak üzere 12 alt projeden oluşmuştur. Bunlar arasında üzerinde en yoğun geliştirme yapılan ve kurumsal dünyada en yaygın kullanılan proje Hyperledger Fabric'tir. Teknolojinin hızlı evrimi gereği Ağustos 2021'de Hyperledger Composer'ın, Mayıs 2022'de ise Hyperledger Explorer'ın kullanımı sonlandırılmış; güncel durumların `hyperledger.org` üzerinden izlenmesi önerilmiştir.",
+      "bulletPoints": [
+        "Hyperledger 2016 yılında Linux Vakfı çatısı altında açık kaynaklı olarak duyurulmuştur.",
+        "12 alt proje: Burrow, Fabric, Grid, Indy, Iroha, Sawtooth, Caliper, Cello, Composer, Explorer, Quilt ve Ursa.",
+        "Ekosistemdeki en aktif ve en çok tercih edilen alt proje Hyperledger Fabric'tir.",
+        "Ağustos 2021'de Composer, Mayıs 2022'de Explorer projeleri sonlandırılmış ve yerlerine yeni araçlar gelişmiştir."
+      ],
+      "examTip": "Yazılı sınavda Hyperledger'ın 12 alt projesinden en az 4-5 tanesini sayman ve kullanım ömrü sonlanan iki projenin (Composer ve Explorer) hangileri olduğunu belirtmen istenebilir.",
+      "commonMistake": "Hyperledger'ın yalnızca tek bir kripto para ağı olduğunu ya da Hyperledger Composer'ın hâlâ aktif ana geliştirme aracı olduğunu sanmak.",
+      "textDiagram": "HYPERLEDGER EKOSİSTEMİ (2016 - 12 Alt Proje)\n+----------------------------------------------------------------------+\n| Dağıtık Defter Çerçeveleri: Fabric (En Yoğun), Sawtooth, Iroha,      |\n|                             Burrow, Indy, Grid                       |\n| Araçlar & Kütüphaneler   : Caliper, Cello, Quilt, Ursa              |\n| Sonlandırılanlar         : Composer (Ağu 2021), Explorer (May 2022) |\n+----------------------------------------------------------------------+"
+    },
+    {
+      "heading": "Hyperledger Fabric Modüler ve İzinli Mimarisi",
+      "coreIdea": "Herkese açık halka açık blok zincirlerin aksine Hyperledger Fabric, yalnızca kimliği tanımlanmış katılımcıların ağa girebildiği izinli (permissioned) bir blok zincir altyapısıdır. Modüler ve dağıtık bir işletim sistemi gibi tasarlanan Fabric, kendi dağıtık yapısı üzerinde akıllı sözleşmelerin (chaincode / zincir kodu) çalıştırılmasına olanak tanır. Kurumsal sistemlerde farklı iş gereksinimlerine kolayca uyarlanabilen bu modüler yapı, aynı zamanda katılımcı kimliklerini doğrulama ve yetkilendirme konusunda güçlü bir güvenlik katmanı barındırır.",
+      "bulletPoints": [
+        "İzinli (permissioned) yapı sayesinde ağa katılan tüm kurum ve kullanıcıların kimliği önceden tanımlıdır.",
+        "Modüler ve dağıtık bir işletim sistemi yaklaşımıyla farklı konsensüs ve kimlik bileşenleri tak-çıkar mantığıyla çalışır.",
+        "Dağıtık mimarisi üzerinde kurumsal iş kurallarını yürüten akıllı sözleşmeleri çalıştırabilir.",
+        "Güçlü kimlik doğrulama ve yetkilendirme altyapısı, verilerin yalnızca yetkili taraflarca paylaşılmasını güvenceye alır."
+      ],
+      "examTip": "Sınavda 'Özel ve izinli blok zincir platformuna neden ihtiyaç duyulur?' sorusuna kurumların kimlik doğrulama, yetkilendirme ve veri gizliliği gereksinimlerini Hyperledger Fabric örneğiyle açıkla.",
+      "commonMistake": "Hyperledger Fabric'in herkesin anonim olarak katılıp madencilik yapabildiği izinsiz (permissionless) bir ağ olduğunu düşünmek.",
+      "textDiagram": "[Kimlik Doğrulama & Yetkilendirme Katmanı]\n                   |\n                   v\n+-----------------------------------------+\n|      HYPERLEDGER FABRIC (İzinli Ağ)     |\n|  Modüler & Dağıtık İşletim Sistemi      |\n|  [Akıllı Sözleşmeler] + [Defter Kaydı]  |\n+-----------------------------------------+"
+    },
+    {
+      "heading": "Fabric Düğüm Rolleri, BFT Protokolü ve İşlem Akışı",
+      "coreIdea": "Linux Vakfı desteğiyle geliştirilen Hyperledger Fabric, birbirine tam olarak güvenmeyen ancak ortak hedefe sahip katılımcılar arasında geleneksel Bizans Hata Toleransı (BFT) mutabakatını kullanır. Ağda iki tür eş düğüm bulunur: Doğrulayıcı Eş mutabakatı yürütüp işlemleri onaylar ve defteri güncellerken, Doğrulayıcı Olmayan Eş alıcıları doğrulayıcı düğümlere bağlayan vekil olarak çalışır ve işlemleri gerçekleştirmeden yalnızca doğrular. Doğrulayıcı eşler BFT protokolünü 'İşlemi Uygula', 'İşlem Çağırma' ve 'Sorgu İşlemi' adımlarıyla yürütür. En önemli mimari fark ise işlem sırasındadır: geleneksel blok zincirler 'Sırala -> Çalıştır -> Durumu Güncelle' (Order-Execute-Update State) sırasını izlerken, Hyperledger Fabric önce çalıştırıp sonra sıralayan 'Çalıştır -> Sırala -> Doğrula -> Durumu Güncelle' (Execute-Order-Validate-Update State) akışını uygular.",
+      "bulletPoints": [
+        "Doğrulayıcı Eş: Mutabakatı yürütür, işlemleri doğrular ve dağıtık defteri günceller.",
+        "Doğrulayıcı Olmayan Eş: İstemciler için vekil (proxy) görevi görür; işlem üretmez ama doğrulama yapabilir.",
+        "BFT Adımları: 1) İşlemi Uygula (zincir kodunu kur), 2) İşlem Çağırma (işlemi tetikle), 3) Sorgu İşlemi (kalıcı durumu oku).",
+        "Geleneksel akış `Order -> Execute -> Update State` iken Fabric akışı `Execute -> Order -> Validate -> Update State` şeklindedir."
+      ],
+      "examTip": "Bu ünitenin en banko sınav sorusu iki işlem akışı arasındaki farktır! Geleneksel mimaride önce Sırala (Order), sonra Çalıştır (Execute); Hyperledger Fabric'te ise önce Çalıştır (Execute), sonra Sırala (Order), Doğrula (Validate) ve Güncelle (Update State) gelir.",
+      "commonMistake": "Hyperledger Fabric işlem akışına 'Kopyala' diye bir adım eklemek veya Fabric ile geleneksel ağın işlem sıralamasını ters ezberlemek.",
+      "textDiagram": "GELENEKSEL BLOK ZİNCİR İŞLEM AKIŞI:\n[Order (Sırala)] ---> [Execute (Çalıştır)] ---> [Update State (Durumu Güncelle)]\n\nHYPERLEDGER FABRIC İŞLEM AKIŞI:\n[Execute (Çalıştır)] ---> [Order (Sırala)] ---> [Validate (Doğrula)] ---> [Update State (Güncelle)]"
+    },
+    {
+      "heading": "Neo Platformu, NeoContracts ve GAS Birimi",
+      "coreIdea": "Neo platformu, akıllı sözleşmeler (NeoContracts) aracılığıyla yazılımlar yürütmek ve merkeziyetsiz uygulamalar (DApps) geliştirmek üzere tasarlanmış yeni nesil bir blok zincir ekosistemidir. Neo ağında akıllı sözleşmelerin çalışması için gereken hesaplama ve işlem maliyeti GAS birimi ile ölçülür. NeoContracts mimarisini diğer platformlardan ayıran en önemli özellik, geliştiricileri Solidity gibi tamamen yeni bir dil öğrenmeye zorlamamasıdır; geliştiriciler bildikleri C#, Python, Go, TypeScript ve Java gibi yaygın programlama dilleriyle doğrudan akıllı sözleşme yazabildiği için platformun geliştirici havuzu oldukça geniştir.",
+      "bulletPoints": [
+        "Neo platformu üzerinde çalışan akıllı sözleşmelere NeoContracts adı verilir ve DApp geliştirmede kullanılır.",
+        "Ağ üzerindeki hesaplama ve yürütme çabası GAS birimiyle ölçülür (GAS kullanımı vardır).",
+        "C#, Python, Go, TypeScript ve Java dillerini desteklediği için geliştirici havuzu çok geniştir.",
+        "Mevcut dillerle geliştirme imkânı, yeni sözleşme dili öğrenme maliyetini ortadan kaldırır."
+      ],
+      "examTip": "Çoktan seçmeli sorularda Neo platformuyla ilgili 'Merkezi uygulamalar geliştirilir' ve 'Gas kullanılmaz' ifadelerinin YANLIŞ olduğunu unutma; Neo DApp (merkeziyetsiz) geliştirir ve GAS birimi kullanır.",
+      "commonMistake": "Neo platformunun yalnızca C++ veya sadece Solidity desteklediğini ya da işlem hesaplamasında hiç GAS kullanılmadığını sanmak.",
+      "textDiagram": "[C# | Python | Go | TypeScript | Java]\n                 |\n                 v  (Yeni Dil Öğrenmeye Gerek Yok -> Geniş Geliştirici Havuzu)\n       [NeoContracts (Akıllı Sözleşmeler)]\n                 |\n                 +--> [DApps (Merkeziyetsiz Uygulamalar)]  <-- Hesaplama Birimi: GAS"
+    },
+    {
+      "heading": "Neo Platformunda Python (boa3) ile Akıllı Sözleşme",
+      "coreIdea": "Neo ekosisteminde Python diliyle akıllı sözleşme geliştirmek için `boa3` kütüphanesinden yararlanılır. Sözleşmenin dışarıdan çağrılabilir ana giriş fonksiyonu `@public` dekoratörüyle işaretlenir ve kalıcı veri yazmak için `boa3.builtin.interop` modülünden alınan `storage.put(anahtar, değer)` fonksiyonu kullanılır. Ayrıca akıllı sözleşmenin yazar, e-posta ve açıklama gibi kimlik bilgilerini tanımlamak için `@metadata` dekoratörü altında bir `NeoMetadata()` nesnesi oluşturulup döndürülür.",
+      "bulletPoints": [
+        "`from boa3.builtin import NeoMetadata, metadata, public` satırı temel sözleşme dekoratörlerini içe aktarır.",
+        "`from boa3.builtin.interop import storage` modülü blok zincir depolama alanına veri yazma/okuma erişimi sağlar.",
+        "`@public` ile işaretlenen `Main()` fonksiyonu, dışarıdan çağrılarak `storage.put('hello', 'world')` gibi kayıt işlemleri yapar.",
+        "`@metadata` dekoratörlü `manifest()` fonksiyonu yazar, iletişim ve açıklama bilgilerini `NeoMetadata` olarak döndürür."
+      ],
+      "examTip": "Uygulama ve kod okuma sorularında Python Neo sözleşmesinde kalıcı kayıt yapan fonksiyonun `storage.put(...)`, dış erişim sağlayan dekoratörün ise `@public` olduğunu tanı.",
+      "commonMistake": "Python Neo sözleşmesinde `storage.put` işlemini düz bir yerel değişkene atamakla aynı sanmak; `storage` blok zincir üzerinde kalıcı durum tutar.",
+      "codeExample": "from boa3.builtin import NeoMetadata, metadata, public\nfrom boa3.builtin.interop import storage\n\n@public\ndef Main():\n    storage.put('hello', 'world')\n\n@metadata\ndef manifest() -> NeoMetadata:\n    meta = NeoMetadata()\n    meta.author = \"MTAL Ogrencisi\"\n    meta.email = \"bilisim@okul.edu.tr\"\n    meta.description = \"Neo Python ornek sozlesmesi\"\n    return meta"
+    },
+    {
+      "heading": "Neo Platformunda C# (NEP-17) ile Akıllı Sözleşme",
+      "coreIdea": "Neo platformunda kurumsal ve nesne yönelimli projeler için C# dili ve `Neo.SmartContract.Framework` kütüphanesi yaygın biçimde kullanılır. NEP-17 token standardını uygulayan bir C# akıllı sözleşmesi `Nep17Token` sınıfından türetilir ve üst niteliklerle (`[ManifestExtra]`, `[SupportedStandards(\"NEP-17\")]`, `[ContractPermission]`) yapılandırılır. Kalıcı depolama için `StorageMap`, yetki denetimi için ise işlemi başlatanın sözleşme sahibi olup olmadığını doğrulayan `Runtime.CheckWitness(GetOwner())` metodu kullanılır. Sözleşme dağıtıldığında `_deploy` metodu sahibi kaydeder; yalnızca yetkili sahip yeni token basma (`Mint`), yakma (`Burn`), sözleşmeyi güncelleme (`Update`) ve sonlandırma (`Destroy`) işlemlerini yürütebilir.",
+      "bulletPoints": [
+        "`[SupportedStandards(\"NEP-17\")]` ve `Nep17Token` kalıtımı, Neo ağındaki standart token arayüzünü sağlar.",
+        "`StorageMap` ve `ownerKey`, sözleşme sahibinin adresini (`UInt160`) blok zincir deposunda kalıcı olarak saklar.",
+        "`IsOwner() => Runtime.CheckWitness(GetOwner())` kontrolü olmadan `Mint`, `Burn`, `Update` ve `Destroy` çalıştırılamaz.",
+        "`_deploy(object data, bool update)` metodu ilk dağıtımda sahibi kaydeder; `update` true ise üzerine yazmadan çıkar."
+      ],
+      "examTip": "C# Neo kod sorularında yetki doğrulaması yapan metodun `Runtime.CheckWitness(...)`, token standardının `NEP-17`, yeni token üretme ve silme metotlarının ise `Mint` ve `Burn` olduğunu bil.",
+      "commonMistake": "Yetki kontrolü (`IsOwner()`) eklemeden `Mint` veya `Destroy` metotlarını açık bırakmanın herkesin sınırsız token basmasına yol açacağını unutmak.",
+      "codeExample": "using Neo.SmartContract.Framework;\nusing Neo.SmartContract.Framework.Native;\nusing Neo.SmartContract.Framework.Services;\nusing System;\nusing System.Numerics;\n\nnamespace Neo.SmartContract.Examples\n{\n    [SupportedStandards(\"NEP-17\")]\n    public partial class NEP17Demo : Nep17Token\n    {\n        private static readonly byte[] ownerKey = \"owner\".ToByteArray();\n        public static readonly StorageMap ContractMap = new StorageMap(Storage.CurrentContext, 0x02);\n        private static bool IsOwner() => Runtime.CheckWitness((UInt160)ContractMap.Get(ownerKey));\n\n        public override byte Decimals() => 8;\n        public override string Symbol() => \"NEP17\";\n\n        public static new void Mint(UInt160 account, BigInteger amount)\n        {\n            if (!IsOwner()) throw new InvalidOperationException(\"No Authorization!\");\n            Nep17Token.Mint(account, amount);\n        }\n    }\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Hyperledger Fabric işlem mimarisinde izlenen doğru işlem akışı sırası aşağıdakilerden hangisidir?",
+      "options": [
+        "Order (Sırala) - Execute (Çalıştır) - Update State (Durumu Güncelle)",
+        "Execute (Çalıştır) - Order (Sırala) - Validate (Doğrula) - Update State (Durumu Güncelle)",
+        "Execute (Çalıştır) - Copy (Kopyala) - Order (Sırala) - Update State",
+        "Validate (Doğrula) - Copy (Kopyala) - Execute (Çalıştır)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hyperledger Fabric işlem akışında işlemler önce çalıştırılır (Execute), ardından sıralanır (Order), doğrulanır (Validate) ve son olarak durum güncellenir (Update State)."
+    },
+    {
+      "question": "Geleneksel blok zincir mimarilerindeki temel işlem akışı sırası hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Order (Sırala) - Execute (Çalıştır) - Update State (Durumu Güncelle)",
+        "Copy (Kopyala) - Execute (Çalıştır) - Update State (Durumu Güncelle)",
+        "Order (Sırala) - Copy (Kopyala) - Execute (Çalıştır)",
+        "Update State (Güncelle) - Validate (Doğrula) - Execute (Çalıştır)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Geleneksel blok zincir mimarisinde gerçekleştirilecek işlemler önce sıralanır (Order), sonra çalıştırılır (Execute) ve ardından durum güncellenir (Update State)."
+    },
+    {
+      "question": "Hyperledger Fabric ağındaki düğüm rolleri ve BFT mutabakatıyla ilgili aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "Hyperledger Fabric herkesin anonim katıldığı izinsiz bir blok zincirdir.",
+        "Doğrulayıcı olmayan eş mutabakatı yönetir ve defteri tek başına günceller.",
+        "Doğrulayıcı eş mutabakatı yürütür, işlemleri doğrular ve defteri günceller; doğrulayıcı olmayan eş ise vekil olarak çalışır.",
+        "Hyperledger Composer ve Explorer günümüzde hâlâ en yoğun geliştirilen iki aktif projedir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Hyperledger Fabric izinli bir platformdur; Doğrulayıcı Eş konsensüsü yürütüp defteri güncellerken, Doğrulayıcı Olmayan Eş vekil olarak çalışır. Composer ve Explorer projelerinin kullanımı sonlandırılmıştır."
+    },
+    {
+      "question": "NEO platformuyla ilgili aşağıdaki ifadelerden hangileri doğrudur?\nI. Akıllı sözleşmeler (NeoContracts) oluşturulabilir.\nII. Birden fazla yaygın dili desteklediği için geliştirici havuzu geniştir.\nIII. Yalnızca merkezî uygulamalar geliştirmek için kullanılır.\nIV. C# dili kullanılarak akıllı sözleşme yazılabilir.\nV. Ağda hesaplama birimi olarak GAS kullanılmaz.",
+      "options": [
+        "II ve III",
+        "I, II ve V",
+        "I, II ve IV",
+        "I, III ve IV"
+      ],
+      "correctIndex": 2,
+      "explanation": "NEO platformunda NeoContracts ile merkeziyetsiz uygulamalar (DApps) geliştirilir; C#, Python, Go, TypeScript ve Java desteğiyle geniş bir geliştirici havuzu vardır ve hesaplama çabası GAS birimiyle ölçülür."
+    },
+    {
+      "question": "Neo platformunda Python (boa3) ile geliştirilen bir akıllı sözleşmede dışarıdan çağrılabilir fonksiyonu işaretlemek ve blok zincire kalıcı veri yazmak için sırasıyla hangi yapılar kullanılır?",
+      "options": [
+        "@metadata ve Nep17Token.Burn",
+        "@public ve storage.put",
+        "Runtime.CheckWitness ve ContractMap",
+        "pragma solidity ve require"
+      ],
+      "correctIndex": 1,
+      "explanation": "Neo Python (boa3) sözleşmelerinde `@public` dekoratörü fonksiyonu dış çağrılara açar, `boa3.builtin.interop.storage` modülündeki `storage.put` ise blok zincir deposuna anahtar–değer çifti yazar."
+    }
+  ]
+}

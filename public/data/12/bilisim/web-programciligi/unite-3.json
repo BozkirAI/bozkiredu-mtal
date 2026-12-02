@@ -1,0 +1,194 @@
+{
+  "id": "12-bilisim-wp-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 3,
+  "title": "Dizi Yapıları",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Tek Boyutlu Diziler: Tanımlama, İndis Mantığı ve Elemanlara Erişim",
+      "coreIdea": "Aynı veya farklı veri tiplerindeki çok sayıda değeri tek bir isim altında düzenli biçimde tutan özel yapılara dizi (array) denir. Her veri için ayrı değişken ($gun1, $gun2...) açmak yerine tüm değerleri tek bir dizide toplamak kod yazımını kısaltır ve yönetimi kolaylaştırır. PHP'de tek boyutlu diziler 'array(...)' deyimiyle ya da kısa söz dizimi '[...]' ile oluşturulabilir; ayrıca boş bir dizi tanımlanıp '$dizi[] = deger;' biçiminde sırayla eleman eklenebilir. İndis numarası açıkça verilmediğinde ilk elemanın indisi her zaman 0'dan başlar ve elemanlara köşeli parantez ($dizi[indis]) ile erişilir.",
+      "bulletPoints": [
+        "Tek boyutlu dizi oluşturma: $gunler = array(\"Pazartesi\", \"Salı\", \"Çarşamba\"); veya $gunler = [\"Pazartesi\", \"Salı\", \"Çarşamba\"];.",
+        "Boş diziye '$mevsimler[] = \"Yaz\";' satırı eklendikçe PHP otomatik olarak 0, 1, 2... şeklinde artan indisler atar.",
+        "İlk eleman 0. indiste yer aldığı için 3. sıradaki elemana erişmek adına $gunler[2] yazılır.",
+        "print_r($dizi) diziyi okunabilir biçimde listelerken, var_dump($dizi) elemanların veri tipini ve karakter/eleman uzunluklarını da gösterir."
+      ],
+      "examTip": "Yazılılarda 'echo $gunler[2];' gibi bir soruda saymaya 1'den değil 0'dan başlamayı unutma; 0 birinci eleman, 1 ikinci eleman, 2 üçüncü elemandır.",
+      "commonMistake": "Dizi elemanına erişirken köşeli parantez yerine süslü parantez ($gunler{2}) veya normal parantez ($gunler(2)) kullanmak.",
+      "codeExample": "<?php\n$gunler = array(\"Pazartesi\", \"Salı\", \"Çarşamba\", \"Perşembe\", \"Cuma\");\necho $gunler[0] . \"<br>\"; // Pazartesi\necho $gunler[2] . \"<br>\"; // Çarşamba\n\n$mevsimler = array();\n$mevsimler[] = \"İlkbahar\";\n$mevsimler[] = \"Yaz\";\necho \"<pre>\";\nprint_r($mevsimler);\nvar_dump($gunler);\necho \"</pre>\";\n?>",
+      "textDiagram": "Tek Boyutlu Dizi İndis Yapısı ($gunler):\n\n  İndis :    [0]         [1]        [2]         [3]        [4]\n  Değer : \"Pazartesi\"  \"Salı\"   \"Çarşamba\"  \"Perşembe\"   \"Cuma\""
+    },
+    {
+      "heading": "Çağrışımsal (Associative) Diziler: Anahtar–Değer İlişkisi",
+      "coreIdea": "Standart dizilerde elemanlar 0, 1, 2 gibi otomatik sayısal indislerle tutulurken, bazı problemlerde indislere anlamlı metin adları vermek gerekir. Örneğin illerin plaka kodlarını ya da bir öğrencinin ders notlarını saklarken '0, 1, 2' yerine 'Ankara, Elazığ, İstanbul' gibi anahtarlar kullanmak okunabilirliği çok artırır. İsimlendirilmiş anahtarlara değer atanarak oluşturulan bu yapılara çağrışımsal (associative) dizi denir. Tanımlamada anahtar ile değer arasına '=>' (büyük eşittir) işareti konur veya köşeli parantez içinde doğrudan anahtar adı belirtilerek değer aktarılır.",
+      "bulletPoints": [
+        "1. Tanımlama yolu: $plaka = array(\"Ankara\" => \"06\", \"Elazığ\" => \"23\", \"İstanbul\" => \"34\");.",
+        "2. Tanımlama yolu: $plaka = array(); $plaka[\"Ankara\"] = \"06\"; $plaka[\"Elazığ\"] = \"23\";.",
+        "Elemana erişirken köşeli parantez içine anahtar adı tırnak içinde yazılır: echo $plaka[\"Elazığ\"];.",
+        "Çağrışımsal dizilerde '=>' operatörü yalnızca anahtar ile değeri eşleştirmek için kullanılır; '>' veya '=' tek başına kullanılmaz."
+      ],
+      "examTip": "Sınavda çağrışımsal dizi tanımlaması sorulduğunda anahtar ile değer arasında '=' değil mutlaka '=>' işaretinin bulunmasına dikkat et.",
+      "commonMistake": "Çağrışımsal dizinin elemanını $plaka[0] ile okumaya çalışmak; oysa özel anahtar verilen elemanlara kendi anahtar adıyla ($plaka[\"Ankara\"]) ulaşılır.",
+      "codeExample": "<?php\n// Yöntem 1: array() içinde => ile tanımlama\n$plaka = array(\"Ankara\" => \"06\", \"Elazığ\" => \"23\", \"İstanbul\" => \"34\");\necho \"Elazığ Plaka: \" . $plaka[\"Elazığ\"] . \"<br>\";\n\n// Yöntem 2: Anahtar belirterek tek tek ekleme\n$notlar = array();\n$notlar[\"Matematik\"] = 85;\n$notlar[\"Web Programcılığı\"] = 95;\necho \"Web Notu: \" . $notlar[\"Web Programcılığı\"];\n?>",
+      "textDiagram": "Çağrışımsal Dizi Eşleştirmesi ($plaka):\n\n  Anahtar (Key)  ==>  Değer (Value)\n  \"Ankara\"       ==>  \"06\"\n  \"Elazığ\"       ==>  \"23\"\n  \"İstanbul\"     ==>  \"34\""
+    },
+    {
+      "heading": "Çok Boyutlu Diziler: Dizi İçinde Dizi ve Tablo Modelleme",
+      "coreIdea": "Tek boyutlu diziler her indiste yalnızca tek bir değer taşır; ancak bir müşterinin adı, şehri, yaşı ve mesleği ya da bir sınıfın tüm öğrencileri gibi tablo yapısındaki verileri tutmak için 'dizi içinde dizi' anlamına gelen çok boyutlu diziler kullanılır. Ana dizinin her bir elemanı kendi içinde ayrı bir tek boyutlu (tercihen çağrışımsal) dizi barındırır. Çok boyutlu bir dizideki veriye ulaşmak için önce dış dizinin indisi, hemen ardından iç dizinin anahtar veya indis değeri iki köşeli parantez hâlinde yan yana yazılır: $musteri[1][\"adsoyad\"].",
+      "bulletPoints": [
+        "Tablo benzeri kayıtlarda her satır dış dizinin bir elemanını, sütunlar ise iç dizinin çağrışımsal anahtarlarını temsil eder.",
+        "Alt diziler sayısal indisli de oluşturulabilir; ancak '$musteri[0][\"sehir\"]' gibi çağrışımsal anahtar kullanmak erişimi kolaylaştırır.",
+        "Veri eklerken '$musteri[0] = array(...);' şeklinde satır satır tanımlama yapmak da mümkündür.",
+        "İç içe dizi yapısı ne kadar derinse elemana ulaşırken o kadar köşeli parantez ([][]) yazılır."
+      ],
+      "examTip": "Çok boyutlu dizi çıktı sorularında ilk köşeli parantezin satırı (0'dan başlayarak), ikinci köşeli parantezin o satırdaki sütun anahtarını seçtiğini unutma.",
+      "commonMistake": "İki boyutlu bir diziden veri okurken $musteri[\"adsoyad\"] yazıp dış dizi indisini [0] veya [1] şeklinde belirtmeyi unutmak.",
+      "codeExample": "<?php\n$ogrenciler = array(\n  0 => array(\"okulNo\" => 65,  \"adSoyad\" => \"Ayşe Yılmaz\", \"sinif\" => \"12-A\"),\n  1 => array(\"okulNo\" => 125, \"adSoyad\" => \"Emre Kaya\",   \"sinif\" => \"12-B\")\n);\n\necho $ogrenciler[1][\"adSoyad\"] . \" - \" . $ogrenciler[1][\"sinif\"];\n// Çıktı: Emre Kaya - 12-B\n?>",
+      "textDiagram": "Çok Boyutlu Dizi Matrisi ($ogrenciler):\n\n  [0] ---> [\"okulNo\" => 65,  \"adSoyad\" => \"Ayşe Yılmaz\", \"sinif\" => \"12-A\"]\n  [1] ---> [\"okulNo\" => 125, \"adSoyad\" => \"Emre Kaya\",   \"sinif\" => \"12-B\"]\n                                ^\n  Erişim: $ogrenciler[1][\"adSoyad\"] => \"Emre Kaya\""
+    },
+    {
+      "heading": "Döngülerle Dizi Taraması: foreach ve count() Destekli for",
+      "coreIdea": "Dizideki onlarca ya da yüzlerce elemanı tek tek echo ile yazdırmak hem zaman kaybıdır hem de dinamik verilerde imkânsızdır. Bu yüzden diziler baştan sona döngülerle taranır. Diziler için en ideal yapı foreach döngüsüdür; çünkü dizinin boyutunu bilmeye gerek duymadan hem sayısal hem çağrışımsal dizilerde tüm elemanları gezer. Sayısal ve ardışık indisli dizilerde for döngüsü de kullanılabilir; bunun için döngü sınırını belirlemede dizinin toplam eleman sayısını veren count($dizi) fonksiyonundan yararlanılır.",
+      "bulletPoints": [
+        "foreach ($liste as $ad) her turda sıradaki elemanı $ad değişkenine atar; foreach ($musteri as $anahtar => $deger) ise anahtarı da yakalar.",
+        "for ($i = 0; $i < count($liste); $i++) yapısı 0'dan başlayıp son indise (count - 1) kadar ilerler.",
+        "Çağrışımsal (metin anahtarlı) dizilerde $dizi[$i] sayısal sayaçla erişim vermeyeceğinden doğrudan foreach tercih edilmelidir.",
+        "Döngü içinde toplama, ortalama hesaplama veya çok boyutlu dizilerde 'foreach ($dizi as list($a, $b))' ile parçalama yapılabilir."
+      ],
+      "examTip": "Yazılılarda bir dizinin eleman sayısını veren count($dizi) fonksiyonunu ve for döngüsünde koşulun '<= count($dizi)' değil '< count($dizi)' olması gerektiğini mutlaka hatırla.",
+      "commonMistake": "for döngüsünde $i <= count($dizi) yazarak dizi sınırının bir dışına taşmak (Undefined array key uyarısı almak).",
+      "codeExample": "<?php\n$sayilar = array(10, 20, 30, 40);\n\n// 1) foreach ile toplam ve ortalama\n$toplam = 0;\nforeach ($sayilar as $s) {\n  $toplam += $s;\n}\necho \"Ortalama: \" . ($toplam / count($sayilar)) . \"<br>\";\n\n// 2) for ve count() ile listeleme\nfor ($i = 0; $i < count($sayilar); $i++) {\n  echo \"İndis $i: \" . $sayilar[$i] . \"<br>\";\n}\n?>",
+      "textDiagram": "Döngü Seçim Rehberi:\n  - Sayısal, ardışık indisli dizi : foreach veya for ($i=0; $i < count($dizi); $i++)\n  - Çağrışımsal / karışık indis   : foreach ($dizi as $anahtar => $deger)"
+    },
+    {
+      "heading": "Diziye Eleman Ekleme ve Diziden Eleman Çıkarma",
+      "coreIdea": "Program çalışırken mevcut bir dizinin başına, sonuna veya belirli bir indisine müdahale etmek gerekebilir. PHP bunun için beş temel yardımcı işlev sunar: Dizinin başına yeni eleman eklemek için array_unshift(), sonuna eleman eklemek için array_push() kullanılır. Dizinin en başındaki ilk elemanı çıkarmak için array_shift(), en sonundaki elemanı çıkarmak için array_pop() çağrılır. Belirli bir indisteki tek bir elemanı silmek içinse unset($dizi[indis]) kullanılır; ancak unset() kalan elemanların indis numaralarını yeniden kaydırmaz, silinen yerde indis boşluğu kalır.",
+      "bulletPoints": [
+        "array_unshift($dizi, \"deger\"): Dizinin en başına eleman ekler ve sayısal indisleri yeniden düzenler.",
+        "array_push($dizi, \"deger\"): Dizinin en sonuna bir veya birden fazla eleman ekler.",
+        "array_shift($dizi): Dizinin ilk elemanını çıkarır; array_pop($dizi) ise dizinin son elemanını çıkarır.",
+        "unset($dizi[1]): Yalnızca belirtilen indisi siler; dizinin geri kalan indisleri değişmez."
+      ],
+      "examTip": "Sınavda 'başa/sona ekleme ve çıkarma' fonksiyonlarını karıştırmamak için 'push/pop' ikilisinin sona, 'unshift/shift' ikilisinin ise başa etki ettiğini kodla.",
+      "commonMistake": "array_pop() fonksiyonunun baştan eleman sildiğini sanmak veya unset($dizi[0]) sonrası diğer elemanların indisinin otomatik 0'a kayacağını düşünmek.",
+      "codeExample": "<?php\n$kitaplar = array(\"Çalıkuşu\", \"Sinekli Bakkal\");\n\narray_unshift($kitaplar, \"Suç ve Ceza\");    // Başa ekler\narray_push($kitaplar, \"Vadideki Zambak\");  // Sona ekler\narray_shift($kitaplar);                    // Baştakini siler\narray_pop($kitaplar);                      // Sondakini siler\nunset($kitaplar[1]);                       // 1. indisi siler\n\nprint_r($kitaplar);\n?>",
+      "textDiagram": "Dizi Uç İşlemleri Özeti:\n\n  [array_unshift] --> +--- Baş (İlk Eleman) ---+  --> [array_shift] (Baştan Sil)\n                      |   0  |  1  |  2  | ... |\n  [array_push]    --> +--- Son (Son Eleman) ---+  --> [array_pop]   (Sondan Sil)"
+    },
+    {
+      "heading": "Birleştirme, Kesişim, Fark, Benzersizlik ve Ters Çevirme",
+      "coreIdea": "PHP diziler üzerinde küme ve dönüşüm işlemlerini tek satırda yapabilen güçlü fonksiyonlar barındırır. Birden çok diziyi uç uca eklemek için array_merge(), dizilerin ortak elemanlarını bulmak için array_intersect(), ilk dizide olup diğerlerinde olmayan farklı elemanları bulmak için array_diff() kullanılır. Bir dizide tekrar eden değerleri temizleyip her değerden bir tane bırakmak için array_unique(), diziyi sondan başa çevirmek için array_reverse() tercih edilir. Ayrıca implode() dizi elemanlarını belirlenen ayraçla metne dönüştürürken, array_rand() diziden rastgele bir anahtar/indis seçer.",
+      "bulletPoints": [
+        "array_merge($d1, $d2): Mevcut dizileri bozmadan hepsini birleştirip yeni bir dizi döndürür.",
+        "array_intersect() ve array_diff() karşılaştırma yaparken büyük/küçük harfe duyarlıdır ('Mavi' ile 'mavi' farklı sayılır).",
+        "array_unique($dizi): Tekrarlanan elemanlardan ilkini tutar, diğer kopyalarını eler (tek boyutlu dizilerde kullanılır).",
+        "implode(\"-\", $dizi): Dizideki tüm değerleri '-' ayracıyla birleştirip tek string üretir; array_rand($dizi) ise rastgele bir elemanın indisini döndürür."
+      ],
+      "examTip": "Yazılılarda array_intersect ile array_diff farkı ve array_rand()'ın doğrudan elemanın değerini değil İNDİSİNİ döndürdüğü mutlaka sorulur!",
+      "commonMistake": "array_rand($kitaplar) sonucunun doğrudan eleman değeri olduğunu sanmak; oysa değeri almak için $kitaplar[array_rand($kitaplar)] yazmak gerekir.",
+      "codeExample": "<?php\n$a = array(\"Kırmızı\", \"Mavi\", \"Sarı\", \"Mavi\");\n$b = array(\"Yeşil\", \"Mavi\", \"sarı\");\n\n$birlesik = array_merge($a, $b);\n$ortak = array_intersect($a, $b);   // [1] => Mavi\n$fark = array_diff($a, $b);         // Kırmızı, Sarı (harf duyarlı)\n$tekil = array_unique($a);          // Tekrar eden Mavi silinir\n$ters = array_reverse($tekil);      // Sondan başa sıralar\n\necho implode(\" - \", $tekil) . \"<br>\";\n$rastgeleIndis = array_rand($tekil);\necho \"Rastgele Seçim: \" . $tekil[$rastgeleIndis];\n?>",
+      "textDiagram": "Küme İşlemleri ($a ve $b):\n  array_merge($a, $b)     --> Tüm elemanları birleştirir\n  array_intersect($a, $b) --> Yalnızca ikisinde de olanlar\n  array_diff($a, $b)      --> $a'da olup $b'de olmayanlar"
+    },
+    {
+      "heading": "Dizilerde Sıralama Fonksiyonları",
+      "coreIdea": "Dizideki verileri alfabetik, sayısal veya anahtar adına göre sıralamak için PHP çok sayıda hazır sıralama fonksiyonu sunar. Seçim yapılırken iki kritere dikkat edilir: sıralama değere göre mi yoksa anahtara göre mi yapılacak ve orijinal anahtar-değer ilişkisi korunacak mı? Değerlere göre sıralarken sort() (küçükten büyüğe) ve rsort() (büyükten küçüğe) mevcut anahtarları sıfırlayıp 0'dan yeniden numaralandırır; buna karşılık asort() ve arsort() anahtar-değer eşleşmesini bozmaz. Anahtarlara göre sıralama içinse ksort() ve krsort() kullanılır.",
+      "bulletPoints": [
+        "sort() / rsort(): Değerleri sırasıyla küçükten büyüğe ve büyükten küçüğe sıralar; ancak eski anahtar isimlerini siler.",
+        "asort() / arsort(): Çağrışımsal dizilerde anahtar-değer bağını koruyarak değerleri küçükten büyüğe / büyükten küçüğe sıralar.",
+        "ksort() / krsort(): Diziyi değerlere değil doğrudan anahtar (key) isimlerine göre sıralar.",
+        "natsort() ve natcasesort() insan gözüne uygun doğal sıralama (ör. dosya2, dosya10) yapar; shuffle() diziyi rastgele karıştırır; usort/uasort/uksort özel karşılaştırma fonksiyonu alır; array_multisort() çok boyutlu dizileri sıralar."
+      ],
+      "examTip": "Başındaki harfler ipucu verir: 'a' = associative (anahtarı korur), 'k' = key (anahtara göre sıralar), 'r' = reverse (büyükten küçüğe/ters sıralar).",
+      "commonMistake": "Çağrışımsal bir notlar dizisinde asort() yerine sort() kullanarak ders adı anahtarlarının 0, 1, 2 sayılarına dönüşüp kaybolmasına yol açmak.",
+      "codeExample": "<?php\n$notlar = array(\"Web\" => 95, \"Veri Tabanı\" => 80, \"Mobil\" => 100);\n\nasort($notlar);   // Değere göre küçükten büyüğe, anahtar korunur\nprint_r($notlar);\n\narsort($notlar);  // Değere göre büyükten küçüğe, anahtar korunur\nprint_r($notlar);\n\nksort($notlar);   // Anahtara (ders adına) göre alfabetik sıralar\nprint_r($notlar);\n?>",
+      "textDiagram": "Sıralama Fonksiyonları Haritası:\n  Değere Göre (Anahtar Silinir) : sort()  [A->Z / 0->9],  rsort()  [Z->A / 9->0]\n  Değere Göre (Anahtar Korunur) : asort() [A->Z / 0->9],  arsort() [Z->A / 9->0]\n  Anahtara Göre                 : ksort() [A->Z / 0->9],  krsort() [Z->A / 9->0]"
+    },
+    {
+      "heading": "Dizi İşaretçileri (Pointers) ve Dizi Sayıcıları",
+      "coreIdea": "PHP her dizi için bellekte o an hangi elemanın üzerinde bulunulduğunu izleyen bir dahili işaretçi (pointer) tutar. current() ve pos() işaretçinin gösterdiği geçerli elemanı okurken; next() işaretçiyi bir sonraki elemana, prev() bir önceki elemana, reset() dizinin en başına, end() ise en sonuna taşır. Ayrıca list() bir dizinin elemanlarını tek seferde değişkenlere atamak için kullanılır. Dizilerle ilgili sayısal özet çıkaran sayıcı fonksiyonlar ise count() ve sizeof() (eleman sayısı), array_sum() (sayısal toplam), array_product() (sayısal çarpım) ve array_count_values() (her değerin tekrar sıklığı) olarak sıralanır.",
+      "bulletPoints": [
+        "İşaretçiler: current() / pos() mevcut elemanı döndürür; next() ileri, prev() geri, reset() başa, end() sona alır.",
+        "Sınır dışına çıkıldığında (örneğin son elemandan sonra next() çağrıldığında) işaretçi boş (false) değer döndürür.",
+        "Eski PHP sürümlerinde mevcut elemanı döndürüp işaretçiyi ilerleten each() fonksiyonu PHP 8'de kaldırıldığından güncel projelerde foreach tercih edilir.",
+        "Sayıcılar: count() ve sizeof() aynı işi yaparak eleman sayısını verir; array_sum() toplamı, array_product() çarpımı, array_count_values() her değerin dizide kaç kez geçtiğini hesaplar."
+      ],
+      "examTip": "Yazılılarda işaretçi takibi sorularında her next(), prev(), reset() ve end() çağrısının işaretçiyi kalıcı olarak hareket ettirdiğini adım adım takip et.",
+      "commonMistake": "array_sum() fonksiyonunun yalnızca dizi boyutunu saydığını düşünmek; eleman sayısını count()/sizeof(), elemanların matematiksel toplamını array_sum() verir.",
+      "codeExample": "<?php\n$sayilar = array(4, 2, 5, 2);\n\n// İşaretçi hareketleri\necho current($sayilar) . \" \"; // 4\necho next($sayilar) . \" \";    // 2\necho end($sayilar) . \" \";     // 2 (son eleman)\necho prev($sayilar) . \" \";    // 5\necho reset($sayilar) . \"<br>\"; // 4 (başa döner)\n\n// Sayıcılar\necho \"Adet: \" . count($sayilar) . \"<br>\";           // 4\necho \"Toplam: \" . array_sum($sayilar) . \"<br>\";     // 13\necho \"Çarpım: \" . array_product($sayilar) . \"<br>\"; // 80\nprint_r(array_count_values($sayilar));              // [4]=>1, [2]=>2, [5]=>1\n?>",
+      "textDiagram": "Dizi İşaretçisi Hareketleri:\n\n  reset() <------- prev() <------- [current() / pos()] -------> next() -------> end()\n  (İlk Eleman)    (1 Geri)          (Mevcut Konum)             (1 İleri)      (Son Eleman)"
+    },
+    {
+      "heading": "Dizilerde Arama İşlemleri: in_array, array_search, array_key_exists, array_keys",
+      "coreIdea": "Bir dizinin içinde belirli bir değerin veya anahtarın bulunup bulunmadığını sorgulamak için PHP dört temel arama fonksiyonu sunar. in_array($aranan, $dizi) yalnızca değerin dizide olup olmadığını true/false olarak bildirir. array_search($aranan, $dizi) değeri bulursa ilk eşleşen anahtarı (indisi), bulamazsa false döndürür. Anahtar adı üzerinde arama yapılacaksa array_key_exists($anahtar, $dizi) kullanılır. Aranan değer dizide birden çok kez geçiyorsa ve tüm indislerin listesi isteniyorsa array_keys($dizi, $aranan) çağrılır. Tüm değer aramalarında büyük/küçük harf duyarlılığı geçerlidir.",
+      "bulletPoints": [
+        "in_array(): Yalnızca var/yok (boolean true/false) kontrolü yapar.",
+        "array_search(): İlk bulduğu eşleşmenin indisini döndürür; eleman 0. indiste bulunursa 0 döner, bu yüzden 'if ($sonuc !== false)' ile kesin tür denetimi yapmak çok önemlidir.",
+        "array_key_exists(): Değer yerine anahtar/indis adının dizide tanımlı olup olmadığını denetler.",
+        "array_keys($dizi, $deger): En kapsamlı aramadır; aranan değerin geçtiği TÜM indisleri yeni bir dizi olarak döndürür."
+      ],
+      "examTip": "array_search() aranan elemanı 0. indiste bulursa 0 döndürür; 'if ($indis != false)' yazılırsa 0 da false gibi algılanır! Doğrusu 'if ($indis !== false)' yazmaktır.",
+      "commonMistake": "Dizide anahtar ararken in_array() kullanmak veya bir değerin tüm geçtiği indisleri bulmak için array_search() ile tek seferde hepsinin geleceğini sanmak.",
+      "codeExample": "<?php\n$notlar = array(\"Matematik\" => 85, \"Fizik\" => 100, \"Kimya\" => 85);\n\nif (in_array(100, $notlar)) {\n  echo \"100 notu var.<br>\";\n}\nif (array_key_exists(\"Matematik\", $notlar)) {\n  echo \"Matematik anahtarı tanımlı.<br>\";\n}\n$ilk = array_search(85, $notlar); // \"Matematik\" döner\nif ($ilk !== false) {\n  echo \"İlk 85 alan ders: $ilk<br>\";\n}\n$tum85ler = array_keys($notlar, 85); // [\"Matematik\", \"Kimya\"]\nprint_r($tum85ler);\n?>",
+      "textDiagram": "Arama Fonksiyonu Seçimi:\n  - Değer var mı? (true/false)            --> in_array()\n  - Değerin ilk indisi/anahtarı nedir?    --> array_search()\n  - Belirli anahtar tanımlı mı?           --> array_key_exists()\n  - Değerin geçtiği TÜM indisler neler?   --> array_keys()"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki PHP dizi tanımlamalarından hangisi çağrışımsal (associative) bir diziyi DOĞRU söz dizimiyle oluşturur?",
+      "options": [
+        "$sehirler = array(\"Ankara\" = \"06\", \"İzmir\" = \"35\");",
+        "$sehirler = array(\"Ankara\" => \"06\", \"İzmir\" => \"35\");",
+        "$sehirler = array[\"Ankara\" => \"06\", \"İzmir\" => \"35\"];",
+        "$sehirler = aray(\"Ankara\" => \"06\", \"İzmir\" => \"35\");"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çağrışımsal dizilerde anahtar ile değer arasında '=>' operatörü kullanılır ve array() deyimi normal parantezle açılıp kapanır."
+    },
+    {
+      "question": "Bir dizinin hem başından eleman çıkarmak hem de sonuna yeni eleman eklemek isteyen bir geliştirici sırasıyla hangi PHP fonksiyonlarını kullanmalıdır?",
+      "options": [
+        "array_pop() ve array_unshift()",
+        "array_shift() ve array_push()",
+        "unset() ve array_merge()",
+        "array_push() ve array_shift()"
+      ],
+      "correctIndex": 1,
+      "explanation": "array_shift() dizinin başındaki ilk elemanı çıkarır, array_push() ise dizinin sonuna yeni eleman ekler."
+    },
+    {
+      "question": "Çağrışımsal bir dizideki elemanları değerlerine göre büyükten küçüğe sıralarken anahtar–değer ilişkisini bozmayan fonksiyon hangisidir?",
+      "options": [
+        "rsort()",
+        "krsort()",
+        "arsort()",
+        "shuffle()"
+      ],
+      "correctIndex": 2,
+      "explanation": "arsort() değerleri büyükten küçüğe sıralarken anahtarları korur. rsort() anahtarları sıfırlar, krsort() ise değerlere değil anahtarlara göre sıralar."
+    },
+    {
+      "question": "Aşağıdaki kod çalıştırıldığında ekranda hangi çıktı görülür?\n<?php\n$dizi = array(10, 20, 30, 40);\necho next($dizi) . \"-\" . end($dizi);\n?>",
+      "options": [
+        "10-40",
+        "20-40",
+        "20-30",
+        "10-30"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dizi işaretçisi başlangıçta 10'dadır. next($dizi) işaretçiyi bir ileri taşıyıp 20 döndürür; end($dizi) işaretçiyi son elemana taşıyıp 40 döndürür."
+    },
+    {
+      "question": "Bir dizide aranan değerin bulunduğu TÜM indisleri (anahtarları) bir dizi olarak geri döndüren PHP fonksiyonu aşağıdakilerden hangisidir?",
+      "options": [
+        "in_array()",
+        "array_key_exists()",
+        "array_keys()",
+        "array_intersect()"
+      ],
+      "correctIndex": 2,
+      "explanation": "array_keys($dizi, $aranan) fonksiyonu aranan elemanın dizide geçtiği tüm indisleri içeren yeni bir dizi döndürür; array_search() yalnızca ilk eşleşmeyi verir."
+    }
+  ]
+}

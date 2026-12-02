@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-mu-u5",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mobil Uygulamalar",
+  "unitNumber": 5,
+  "title": "Gelişmiş Komutlar",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "DRY Prensibi ve Metot Tasarımı (Void, Return ve Aşırı Yükleme)",
+      "coreIdea": "Mobil projeler büyüdükçe aynı hesaplamayı veya kullanıcı uyarısını farklı butonların içinde tekrar tekrar yazmak hem dosya boyutunu şişirir hem de bakım maliyetini artırır. Yazılımda DRY (Don't Repeat Yourself - Kendini Tekrar Etme) yaklaşımı, ortak işlevleri bağımsız metot blokları altında toplamayı hedefler. Bir metot çağrıldığı yere değer döndürmüyorsa `void` ile tanımlanır; hesaplama sonucu üretecekse dönüş tipi (`int`, `double`, `String` gibi) belirtilerek `return` anahtar sözcüğü kullanılır. Aynı sınıf içinde aynı ada sahip fakat parametre sayısı veya parametre türü farklı birden fazla metot yazılmasına ise metot aşırı yükleme (method overloading) denir.",
+      "bulletPoints": [
+        "DRY prensibi sayesinde bir iş kuralı değiştiğinde sadece ilgili metodu güncellemek tüm ekranlara yansır.",
+        "Değer döndürmeyen `void` metotlar genellikle Toast göstermek, arayüzü güncellemek veya log yazmak için kullanılır.",
+        "Değer döndüren metotlarda `return` satırından sonraki kodlar çalıştırılmaz ve dönen değer metot başlığıyla aynı tipte olmalıdır.",
+        "Metot aşırı yüklemede imzayı değiştiren unsur yalnızca parametre listesi (sayı veya tür) olup dönüş tipinin tek başına değişmesi yeterli değildir."
+      ],
+      "examTip": "Yazılı sınavlarda aynı isimle iki metot verilip hangisinin geçerli aşırı yükleme (overloading) olduğu sorulur. Sadece dönüş tipini değiştiren örneklerin derleme hatası vereceğini özellikle belirt.",
+      "commonMistake": "Aşırı yükleme yaparken parametreleri aynı bırakıp yalnızca dönüş tipini `void` yerine `int` yapmanın geçerli olacağını sanmak.",
+      "codeExample": "public class HesapAraclari {\n    // 1) Değer döndürmeyen (void) ve parametreli metot\n    public void uyariGoster(Context ctx, String mesaj) {\n        Toast.makeText(ctx, mesaj, Toast.LENGTH_SHORT).show();\n    }\n\n    // 2) Değer döndüren metot ve aşırı yükleme (overloading)\n    public int topla(int a, int b) {\n        return a + b;\n    }\n\n    public double topla(double a, double b) {\n        return a + b;\n    }\n\n    public int topla(int a, int b, int c) {\n        return a + b + c;\n    }\n}"
+    },
+    {
+      "heading": "Sınıf, Nesne, Yapıcı Metotlar ve Erişim Belirleyiciler",
+      "coreIdea": "Nesne tabanlı mobil geliştirmede her varlık (örneğin bir öğrenci kartı, ürün kaydı veya sipariş satırı) bir sınıf (`class`) şablonuyla modellenir. Sınıftan `new` anahtar sözcüğüyle bellekte üretilen somut örneklere nesne (`object`) adı verilir. Nesne oluşturulduğu anda başlangıç değerlerini atamak için sınıfla aynı adı taşıyan ve dönüş tipi bulunmayan yapıcı (constructor) metotlar devreye girer. Üyelerin dışarıdan nasıl görüleceğini ise erişim belirleyiciler yönetir: `public` her yerden erişime açarken, `private` yalnızca aynı sınıf içinden erişime izin verir, `protected` ise aynı paket ve alt sınıflar tarafından kullanılabilir.",
+      "bulletPoints": [
+        "Sınıf bir taslaktır, bellekte gerçek veri tutan yapı o sınıftan türetilen nesnedir.",
+        "Parametreli bir yapıcı metot tanımlandığında derleyici varsayılan boş yapıcıyı otomatik üretmez; gerekirse elle eklenmelidir.",
+        "Yapıcı metotlar da normal metotlar gibi farklı parametrelerle aşırı yüklenebilir.",
+        "Erişim düzeyini en dar kapsamda (`private`) tutup kontrollü erişim sağlamak güvenlik ve kararlılık açısından temel kuraldır."
+      ],
+      "examTip": "Uygulama sınavında bir model sınıfı yazman istendiğinde yapıcı metodun sınıf adıyla birebir aynı (büyük/küçük harf dahil) yazılması ve dönüş tipi almaması gerektiğini unutma.",
+      "commonMistake": "Yapıcı (constructor) metodun başına yanlışlıkla `void` yazarak onu sıradan bir metoda dönüştürmek.",
+      "textDiagram": "ERİŞİM BELİRLEYİCİ KAPSAM TABLOSU\n+-------------+-----------+---------+------------+---------+\n| Belirleyici | Aynı Sınıf| Paket   | Alt Sınıf  | Dışarı  |\n+-------------+-----------+---------+------------+---------+\n| public      |    Evet   |  Evet   |    Evet    |  Evet   |\n| protected   |    Evet   |  Evet   |    Evet    |  Hayır  |\n| (varsayılan)|    Evet   |  Evet   |   Hayır*   |  Hayır  |\n| private     |    Evet   |  Hayır  |   Hayır    |  Hayır  |\n+-------------+-----------+---------+------------+---------+\n* Farklı paketteki alt sınıftan varsayılan erişime ulaşılamaz."
+    },
+    {
+      "heading": "Kapsülleme (Encapsulation) ve Getter/Setter Yapısı",
+      "coreIdea": "Bir ürünün stok adedinin eksi değere düşmesini ya da öğrenci notunun 100'ü aşmasını engellemek için sınıf alanlarını doğrudan dışarıya açmak risklidir. Kapsülleme (encapsulation), veriyi sınıfın içinde `private` olarak gizleyip dış dünyayla iletişimi kontrollü `get` (okuma) ve `set` (yazma) metotları üzerinden kurma tekniğidir. Bu sayede `setter` metodu içine yazılacak basit bir `if` denetimi, uygulamanın tutarsız verilerle çalışmasını baştan önler ve Android veri bağlama ya da veritabanı modelleriyle uyumlu temiz bir mimari kurar.",
+      "bulletPoints": [
+        "Sınıf değişkenleri `private` tanımlanarak doğrudan müdahaleye kapatılır.",
+        "Getter metotları alanı dışarıya okutur ve genelde `getAlanAdi()` (boolean için `isAlanAdi()`) biçiminde adlandırılır.",
+        "Setter metotları dışarıdan gelen veriyi doğrulama (validation) filtresinden geçirdikten sonra `this.alan = deger` ile atar.",
+        "Veri yapısı ileride değişse bile getter/setter imzası korunduğu sürece çağıran ekran kodları bozulmaz."
+      ],
+      "examTip": "Yazılılarda 'Kapsülleme neden sadece private yazmaktan ibaret değildir?' sorusu gelebilir. Doğrulama kurallarının `setter` içinde uygulanarak veri bütünlüğünün korunduğunu vurgula.",
+      "commonMistake": "Değişkeni `private` yapıp ardından hiçbir denetim koymadan her alan için körlemesine `public` değişken gibi kullanmak veya `this.` anahtarını unutup parametreyi kendisine atamak.",
+      "codeExample": "public class Urun {\n    private String ad;\n    private double fiyat;\n\n    public String getAd() {\n        return ad;\n    }\n\n    public void setAd(String ad) {\n        this.ad = (ad != null && !ad.trim().isEmpty()) ? ad.trim() : \"Adsız Ürün\";\n    }\n\n    public double getFiyat() {\n        return fiyat;\n    }\n\n    public void setFiyat(double fiyat) {\n        if (fiyat >= 0) {\n            this.fiyat = fiyat;\n        } else {\n            this.fiyat = 0;\n        }\n    }\n}"
+    },
+    {
+      "heading": "Kalıtım (Inheritance) ve Çokbiçimlilik (Polymorphism)",
+      "coreIdea": "Benzer özelliklere sahip bileşenler arasında ortak kodları yukarı taşımak için kalıtım (`extends`) kullanılır. Üst sınıf (superclass) ortak alanları ve davranışları barındırırken, alt sınıf (subclass) bunları miras alıp kendi özgün özelliklerini ekler. Alt sınıf yapıcısı içinde `super(...)` çağrısıyla üst sınıfın yapıcısı çalıştırılır. Çokbiçimlilik (polymorphism) ise kalıtım hiyerarşisindeki alt sınıfların, üst sınıftan aldıkları aynı isimli metodu `@Override` ile kendi ihtiyacına göre farklı biçimde gerçekleştirmesidir; böylece üst sınıf referansı üzerinden çağrılan metot, nesnenin gerçek türüne göre farklı sonuç üretir.",
+      "bulletPoints": [
+        "Java tabanlı Android geliştirmede bir sınıf `extends` ile yalnızca tek bir üst sınıftan kalıtım alabilir.",
+        "Alt sınıf, üst sınıfın `private` üyelerine doğrudan erişemez; ancak `protected` veya `public` getter/setter ile ulaşabilir.",
+        "Metot ezme (`@Override`) işleminde metot adı, parametre listesi ve dönüş tipi üst sınıftakiyle uyumlu olmalıdır.",
+        "Çokbiçimlilik sayesinde `Personel` dizisi içinde `Ogretmen` ve `Memur` nesneleri tutulup ortak `maasHesapla()` çağrısı yapılabilir."
+      ],
+      "examTip": "Sınavda 'Overloading ile Overriding farkı nedir?' klasik karşılaştırma sorusudur: Overloading aynı sınıfta farklı parametrelerle, Overriding ise kalıtım alan alt sınıfta aynı imzayla davranışı yeniden yazmaktır.",
+      "commonMistake": "Üst sınıfın `private` değişkenini alt sınıftan doğrudan değiştirmeye çalışıp derleme hatası almak veya `@Override` yazarken metot adını yanlış heceleyip farkında olmadan yeni metot tanımlamak.",
+      "codeExample": "public class BildirimAraci {\n    public String mesajGonder(String alici) {\n        return alici + \" kişisine genel bildirim hazırlandı.\";\n    }\n}\n\npublic class SmsBildirim extends BildirimAraci {\n    @Override\n    public String mesajGonder(String alici) {\n        return alici + \" numarasına SMS gönderildi.\";\n    }\n}"
+    },
+    {
+      "heading": "Sabit Boyutlu Diziler ve Dinamik ArrayList Kullanımı",
+      "coreIdea": "Mobil ekranlarda birden fazla öğrenci adını, sepet ürününü veya sensör ölçümünü tutmak için koleksiyon yapıları gerekir. Klasik diziler (`String[]`, `int[]`) oluşturulurken eleman sayısı sabitlenir ve indeksleme sıfırdan (`0`) başlar; eleman sayısı değişmeyecek küçük listelerde bellek açısından verimlidir. Ancak kullanıcı yeni kayıt ekledikçe büyüyen veya silindikçe küçülen listelerde `ArrayList<T>` tercih edilir. `ArrayList` nesne tipleriyle çalışır (`int` yerine `Integer` sarmalayıcı sınıfı kullanılır) ve `add()`, `get()`, `set()`, `remove()`, `size()` metotlarıyla esnek yönetim sunar.",
+      "bulletPoints": [
+        "Sabit dizilerde uzunluk `dizi.length` alanıyla okunurken, `ArrayList` boyutunda `liste.size()` metodu çağrılır.",
+        "Dizinin son geçerli indeksi `length - 1` olduğundan sınır dışı erişim `ArrayIndexOutOfBoundsException` hatası doğurur.",
+        "`ArrayList` yalnızca referans tipleri tutabildiği için temel veri tiplerinde `Integer`, `Double`, `Boolean` gibi wrapper sınıflar yazılır.",
+        "Döngü içinde gezerken klasik `for` indeks takibi sağlar; indeks gerekmiyorsa `for-each` yapısı daha okunaklıdır."
+      ],
+      "examTip": "Yazılılarda dizinin son elemanına erişim veya `ArrayList` üzerinden eleman ekleme/silme kod parçası verilir; `dizi.length` (parantezsiz) ile `liste.size()` (parantezli) farkını karıştırma.",
+      "commonMistake": "Döngü koşulunu `i <= dizi.length` biçiminde yazarak son adımda taşma hatası üretmek ya da `ArrayList<int>` şeklinde ilkel tip yazmaya çalışmak.",
+      "codeExample": "// Sabit boyutlu dizi\nString[] gunler = {\"Pazartesi\", \"Salı\", \"Çarşamba\"};\nint uzunluk = gunler.length; // 3\n\n// Dinamik ArrayList\nArrayList<String> gorevler = new ArrayList<>();\ngorevler.add(\"Veritabanı yedeği al\");\ngorevler.add(\"Arayüzü test et\");\ngorevler.set(1, \"XML yerleşimini kontrol et\");\ngorevler.remove(0);\nint toplam = gorevler.size(); // 1"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aynı sınıf içinde `hesapla` adlı bir metodu aşırı yüklemek (overload) isteyen bir geliştirici hangi değişikliği yapmalıdır?",
+      "options": [
+        "Yalnızca metodun dönüş tipini `void` yerine `double` yapmalıdır.",
+        "Metodun parametre sayısını veya parametre veri tiplerini farklılaştırmalıdır.",
+        "Metodun erişim belirleyicisini `private` yerine `public` yapmalıdır.",
+        "Metot içindeki yerel değişkenlerin adlarını değiştirmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Metot aşırı yükleme (overloading) yalnızca metot imzasındaki parametre sayısı, sırası veya veri tiplerinin farklı olmasıyla geçerli olur; dönüş tipi tek başına imza sayılmaz."
+    },
+    {
+      "question": "Bir `Ogrenci` sınıfında `notOrtalamasi` alanının 0 ile 100 aralığı dışında değer almasını önlemek için en doğru nesne tabanlı yaklaşım hangisidir?",
+      "options": [
+        "Değişkeni `public` tanımlayıp her Activity içinde `if` ile kontrol etmek",
+        "Değişkeni `private` yapıp değer kontrolünü `setNotOrtalamasi` metodu içinde gerçekleştirmek",
+        "Değişkeni `static` yaparak tüm sınıflardan doğrudan erişime açmak",
+        "Sınıfı `final` olarak işaretleyip yapıcı metodu silmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapsülleme (encapsulation) gereği alan `private` olarak gizlenir ve geçerlilik denetimi `setter` metodu içinde yapılarak hatalı veri girişi tek noktadan engellenir."
+    },
+    {
+      "question": "Kalıtım ilişkisi bulunan bir sınıfta üst sınıftan miras alınan metodun davranışını alt sınıfa özel biçimde yeniden yazarken hangi anahtar/ek kullanılmalıdır?",
+      "options": [
+        "`@Override` ek açıklaması ile aynı imzada metot yazmak",
+        "Alt sınıfa `import` komutuyla üst sınıfı tekrar eklemek",
+        "Üst sınıftaki metodun adını alt sınıfta tamamen değiştirmek",
+        "Alt sınıfın yapıcı metoduna `void` dönüş tipi eklemek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çokbiçimlilik kapsamında üst sınıf metodunu alt sınıfta yeniden tanımlamak (method overriding) için `@Override` kullanılır ve metot imzası korunur."
+    },
+    {
+      "question": "Kullanıcının alışveriş sepetine dinamik olarak yeni ürünler ekleyip çıkarabileceği bir mobil ekranda aşağıdaki veri yapılarından hangisi en uygundur?",
+      "options": [
+        "`ArrayList<String> sepet = new ArrayList<>();`",
+        "`String[] sepet = new String[3];`",
+        "`ArrayList<int> sepet = new ArrayList<>();`",
+        "`final String sepet = \"\";`"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eleman sayısı çalışma zamanında değişen listeler için `ArrayList` kullanılır ve jenerik tip olarak `String` gibi referans sınıflar verilir (`int` gibi ilkel tipler doğrudan yazılamaz)."
+    },
+    {
+      "question": "Aşağıdaki kod parçasında `dersler` dizisinin uzunluğu ile `notlar` ArrayList'inin eleman sayısını doğru veren ifade çifti hangisidir?",
+      "options": [
+        "`dersler.size()` ve `notlar.length`",
+        "`dersler.length()` ve `notlar.count()`",
+        "`dersler.length` ve `notlar.size()`",
+        "`dersler.count` ve `notlar.length()`"
+      ],
+      "correctIndex": 2,
+      "explanation": "Java'da sabit dizilerin uzunluğu `.length` özelliği (parantezsiz) ile, `ArrayList` koleksiyonlarının eleman sayısı ise `.size()` metodu (parantezli) ile alınır."
+    }
+  ]
+}

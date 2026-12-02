@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-wtug-u5",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 5,
+  "title": "Etkileşim (JavaScript)",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "JavaScript Yapısı, DOM Seçicileri, Değişkenler ve Operatörler",
+      "coreIdea": "HTML ve CSS ile hazırlanan statik sayfalar, JavaScript sayesinde kullanıcı tıklamalarına, klavye girişlerine ve zamanlayıcılara tepki veren dinamik uygulamalara dönüşür. Kodlar sayfa içi <script>...</script> bloğuna ya da haricî .js dosyasına yazılır. Sayfadaki HTML elemanlarının stilini, içeriğini veya değerini değiştirmek için dört temel DOM seçicisi kullanılır: getElementById (tekil eleman), getElementsByClassName, getElementsByTagName ve getElementsByName (eleman dizisi döndürür). Değişkenler aldığı değere göre sayısal, metinsel (string), mantıksal (boolean) veya nesne (object) tipinde tutulur.",
+      "bulletPoints": [
+        "getElementById('baslik') doğrudan tek bir elemanı döndürürken, ClassName, TagName ve Name seçicileri dizi döndürdüğü için indeks ([0]) gerektirir.",
+        "Sayısal ifadeler tırnaksız yazılır; metinsel birleştirmede '+' operatörü yan yana ekleme yapar (örneğin '19' + '88' -> '1988').",
+        "Aritmetik (+, -, *, /, %, ++, --), atama (=, +=, -=), karşılaştırma (==, !=, <, >) ve mantıksal (&&, ||, !) operatörler hesaplama ve karar üretir.",
+        "Nesne (object) veri tipi süslü parantez içinde anahtar: değer çiftleriyle birden fazla özelliği tek değişkende toplar."
+      ],
+      "examTip": "Yazılılarda 'document.getElementsByClassName' veya 'getElementsByTagName' kullanırken '[0]' indeksini unutma ve metin-sayı birleştirme çıktısı sorularına dikkat et.",
+      "commonMistake": "getElementsByClassName() ile seçilen koleksiyona [0] indeksi yazmadan doğrudan .style özelliği atamaya çalışıp kodun çalışmamasına yol açmak.",
+      "codeExample": "// DOM seçicileri ve değişken veri tipleri örneği\nvar sayi = 52;                  // number\nvar sehir = \"Ordu\";             // string\nvar aktif = true;               // boolean\nvar ogrenci = { ad: \"Elif\", sinif: 11 }; // object\n\n// ID ile tek eleman, ClassName ile indeksli eleman seçimi\ndocument.getElementById(\"sonuc\").innerHTML = \"Öğrenci: \" + ogrenci.ad;\ndocument.getElementsByClassName(\"kutu\")[0].style.backgroundColor = \"#1d4ed8\";"
+    },
+    {
+      "heading": "Olaylar (Events) ve Fonksiyon Türleri (return Dahil)",
+      "coreIdea": "JavaScript'te etkileşim genellikle bir olay (event) gerçekleştiğinde ilgili fonksiyonun tetiklenmesiyle çalışır. Tıklama (onclick), fare üzerine gelme (onmousemove/onmouseover), tuşa basma (onkeypress/onkeyup) veya sayfa yüklenmesi (onload) olaylarına fonksiyon bağlanır. Fonksiyonlar üç biçimde kurulur: dışarıdan veri almayan parametresiz fonksiyonlar, parantez içinde değer veya 'this' ile tetiklenen elemanın kendisini alan parametreli fonksiyonlar ve hesapladığı sonucu çağıran yere geri gönderen return komutlu fonksiyonlar.",
+      "bulletPoints": [
+        "Parametresiz fonksiyonlar tek sabit görev yapar; örneğin koyu/açık tema geçişi (darkMode / lightMode).",
+        "Olay içinde fonksiyonAdi(this) kullanıldığında, olayın gerçekleştiği HTML elemanının tüm özellikleri fonksiyona aktarılır.",
+        "return ifadesi fonksiyonun çalışmasını sonlandırır ve üretilen değeri bir değişkene atanabilecek şekilde dışarı döndürür.",
+        "Bir kez tanımlanan fonksiyon sayfanın farklı buton ve olaylarından tekrar tekrar çağrılarak kod tekrarını önler."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarında 'return kullanan parametreli fonksiyon yazınız' veya 'onclick olayına fonksiyon bağlayınız' soruları çok yaygındır.",
+      "commonMistake": "Fonksiyon içinde sonucu ekrana yazdırmak yerine başka yerde hesaplamaya katacakken return kullanmayı unutmak ve sonucun undefined çıkması.",
+      "codeExample": "// Parametreli ve return kullanan fonksiyon + olay kullanımı\nfunction kareAl(sayi) {\n  return sayi * sayi;\n}\n\nfunction hesapla(girisKutusu) {\n  var deger = Number(girisKutusu.value);\n  document.getElementById(\"cikti\").innerText = \"Karesi: \" + kareAl(deger);\n}"
+    },
+    {
+      "heading": "Kontrol Yapıları: if, if-else, else if ve switch-case",
+      "coreIdea": "Program akışını koşullara göre yönlendirmek için karar yapıları kullanılır. Yalnızca belirli bir şart doğru (true) olduğunda çalışacak kodlar için if; şart sağlandığında bir blok, sağlanmadığında alternatif blok çalıştırmak için if-else; ikiden fazla aralık veya olasılık varsa else if zinciri kurulur. Bir değişkenin alabileceği sabit ve net değerlere göre (örneğin haftanın 0–6 arası gün numaraları) dallanma yapılacaksa okunabilirliği artırmak için switch-case yapısı tercih edilir.",
+      "bulletPoints": [
+        "&& (VE) operatöründe tüm şartların doğru olması gerekir; || (VEYA) operatöründe şartlardan en az birinin doğru olması yeterlidir.",
+        "Radyo düğmesi veya onay kutusunun işaretli olup olmadığını denetlemek için elemanın .checked özelliği kontrol edilir.",
+        "switch-case bloğunda her case sonunda break yazılmazsa sonraki case blokları da çalışmaya devam eder; hiçbirine uymazsa default çalışır.",
+        "Form doğrulamalarında önce geçersiz veya boş değer kontrolü yapmak hatalı hesaplamaların önüne geçer."
+      ],
+      "examTip": "Yazılılarda switch-case yapısında 'break' komutunun görevini ve 'if-else if' ile aralık kontrolü (örneğin 0-49 Kaldı, 50-100 Geçti) yazmayı mutlaka bil.",
+      "commonMistake": "Karşılaştırma yaparken '==' yerine tek eşittir '=' atama operatörü kullanmak veya switch-case bloklarında break satırını unutmak.",
+      "codeExample": "function gunAdi(gunNo) {\n  var ad = \"\";\n  switch (gunNo) {\n    case 1: ad = \"Pazartesi\"; break;\n    case 2: ad = \"Salı\"; break;\n    case 3: ad = \"Çarşamba\"; break;\n    default: ad = \"Hafta sonu veya diğer\";\n  }\n  return ad;\n}"
+    },
+    {
+      "heading": "Diziler (Arrays), Döngüler (for, while, do-while) ve Zamanlayıcılar",
+      "coreIdea": "Birden fazla ilişkili veriyi (örneğin ders notlarını, şehirleri veya renkleri) ayrı değişkenlerde tutmak yerine tek bir köşeli parantezli dizi ([]) içinde indeks numarasıyla (0'dan başlayarak) saklarız. Dizilerde sıralama (sort), ters çevirme (reverse), sondan eleman ekleme/çıkarma (push, pop) ve arama (indexOf) metotları sık kullanılır. Tekrarlı işlemler ve dizi elemanlarını dolaşma için tekrar sayısı belliyse for, şarta bağlıysa while, şart sağlanmasa bile en az bir kez çalışması gerekiyorsa do-while döngüsü kurulur. Belirli gecikme veya aralıklarla kod çalıştırmak için ise setTimeout ve setInterval zamanlayıcıları kullanılır.",
+      "bulletPoints": [
+        "Dizi indeksleri 0'dan başlar; 5 elemanlı bir dizinin son elemanı dizi[4] konumundadır (dizi.length = 5).",
+        "while döngüsünde koşul başta denetlenir; do-while döngüsünde önce gövde bir kez çalışır, sonra koşul denetlenir.",
+        "setTimeout(fonksiyon, ms) belirtilen milisaniye sonra kodu bir kez çalıştırır; setInterval(fonksiyon, ms) her aralıkta sürekli tekrarlar.",
+        "clearInterval(zamanlayiciId) ile çalışan bir periyodik zamanlayıcı istenen anda durdurulabilir."
+      ],
+      "examTip": "Sınavda 'while ile do-while farkı nedir?', 'setTimeout ile setInterval farkı nedir?' ve 'iç içe for döngüsü çıktısı' soruları bankodur. 1000 ms = 1 saniye dönüşümünü unutma.",
+      "commonMistake": "while döngüsü içinde sayaç değişkenini (i++) artırmayı unutup tarayıcıyı kilitleyen sonsuz döngü oluşturmak.",
+      "codeExample": "var renkler = [\"Kırmızı\", \"Mavi\", \"Yeşil\"];\nrenkler.push(\"Sarı\");      // Sona eleman ekler\nrenkler.sort();             // Alfabetik sıralar\n\nfor (var i = 0; i < renkler.length; i++) {\n  console.log((i + 1) + \". renk: \" + renkler[i]);\n}\n\n// 3 saniye sonra reklam kutusunu gizle\nsetTimeout(function () {\n  document.getElementById(\"reklam\").style.display = \"none\";\n}, 3000);"
+    },
+    {
+      "heading": "Popüler JavaScript Kütüphaneleri ve jQuery Temelleri",
+      "coreIdea": "Modern web geliştirmede kod yazımını hızlandırmak ve tarayıcı uyumunu kolaylaştırmak için açık kaynaklı JavaScript kütüphaneleri ve çatıları (jQuery, React, Angular, Vue) kullanılır. jQuery ayrı bir dil değil, standart JavaScript kodlarını '$' seçici yapısıyla kısaltan bir kütüphanedir. Tüm jQuery işlemleri sayfa elemanları tamamen yüklendikten sonra çalışması için $(document).ready(function(){ ... }) bloğu içine yazılır. Bu yapı içinde eleman gizleme/gösterme (hide/show), özel animasyon (animate), olay yakalama (click), değer okuma (val), metin/HTML yazma (text/html) ve içerik ekleme (append/prepend) pratik biçimde yapılır.",
+      "bulletPoints": [
+        "jQuery seçicileri CSS ile aynıdır: $('#id'), $('.sinif'), $('p') biçiminde doğrudan elemana erişir.",
+        "Form elemanının değerini okumak için .val(), normal etiketin içine HTML eklemek için .html(), düz metin için .text() kullanılır.",
+        ".append() seçili elemanın sonuna, .prepend() ise başına yeni içerik veya HTML etiketi ekler.",
+        ".animate({ left: '250px', width: '150px' }, 1000) metodu belirtilen sürede akıcı CSS animasyonu oluşturur."
+      ],
+      "examTip": "jQuery sorularında '$()' işaretinin seçici olduğunu, form değerinin '.val()' ile okunduğunu ve 'append' (sona) ile 'prepend' (başa) farkını mutlaka bilmelisin.",
+      "commonMistake": "Sayfa içine jQuery kütüphane dosyasını (<script src='jquery...js'></script>) bağlamadan doğrudan '$' komutlarını yazıp '$ is not defined' hatası almak.",
+      "codeExample": "<script src=\"https://code.jquery.com/jquery-3.6.0.min.js\"></script>\n<script>\n$(document).ready(function () {\n  $(\"#ekleBtn\").click(function () {\n    var metin = $(\"#giris\").val();\n    $(\"#liste\").append(\"<li>\" + metin + \"</li>\");\n    $(\"#kutu\").hide(500).show(500);\n  });\n});\n</script>"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "HTML sayfasındaki class değeri 'kart' olan elemanlardan yalnızca ilkini seçip yazı rengini beyaza çevirmek isteyen bir öğrenci hangi JavaScript kodunu yazmalıdır?",
+      "options": [
+        "document.getElementById(\"kart\").style.color = \"white\";",
+        "document.getElementsByClassName(\"kart\")[0].style.color = \"white\";",
+        "document.getElementsByClassName(\"kart\").style.color = \"white\";",
+        "document.getElementsByName(\"kart\").color = \"white\";"
+      ],
+      "correctIndex": 1,
+      "explanation": "getElementsByClassName() eşleşen tüm elemanları bir dizi benzeri koleksiyon olarak döndürdüğü için ilk elemana [0] indeksiyle erişilir."
+    },
+    {
+      "question": "var a = \"20\"; var b = \"25\"; var toplam = a + b; kod parçası çalıştırıldığında toplam değişkeninin değeri ne olur?",
+      "options": [
+        "45",
+        "\"2025\"",
+        "\"45\"",
+        "undefined"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tırnak içindeki değerler metinsel (string) veri tipindedir; '+' operatörü iki string ifadeyi matematiksel toplamak yerine yan yana birleştirerek \"2025\" üretir."
+    },
+    {
+      "question": "Bir web sayfasında koşul başlangıçta yanlış (false) olsa bile döngü gövdesindeki komutların en az bir kez çalıştırılması isteniyorsa hangi döngü yapısı tercih edilmelidir?",
+      "options": [
+        "for döngüsü",
+        "while döngüsü",
+        "do-while döngüsü",
+        "switch-case yapısı"
+      ],
+      "correctIndex": 2,
+      "explanation": "do-while döngüsünde koşul kontrolü blok çalıştırıldıktan sonra yapıldığı için döngü gövdesi koşul yanlış olsa dahi en az 1 kez çalışır."
+    },
+    {
+      "question": "Ekrandaki bir sayacı her 2 saniyede bir otomatik olarak artırmak için kullanılması gereken JavaScript zamanlayıcı fonksiyonu ve süre değeri hangisidir?",
+      "options": [
+        "setTimeout(artir, 2)",
+        "setInterval(artir, 2000)",
+        "setTimeout(artir, 2000)",
+        "clearInterval(artir, 2)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zamanlayıcı süreleri milisaniye cinsinden verilir (2 saniye = 2000 ms) ve işlemi periyodik olarak tekrarlamak için setInterval kullanılır."
+    },
+    {
+      "question": "jQuery kütüphanesinde id değeri 'adInput' olan bir form giriş kutusunun içindeki metni okuyup, id değeri 'mesajAlani' olan <ul> listesinin en sonuna madde olarak ekleyen doğru kullanım hangisidir?",
+      "options": [
+        "var ad = $(\"#adInput\").val(); $(\"#mesajAlani\").append(\"<li>\" + ad + \"</li>\");",
+        "var ad = $(\".adInput\").text(); $(\"#mesajAlani\").prepend(ad);",
+        "var ad = $(\"#adInput\").html(); $(\"#mesajAlani\").hide(ad);",
+        "var ad = $(\"adInput\").value(); $(\".mesajAlani\").append(ad);"
+      ],
+      "correctIndex": 0,
+      "explanation": "jQuery'de id seçimi '#' ile yapılır, form alanı değeri .val() ile okunur ve seçili elemanın sonuna yeni HTML eklemek için .append() metodu kullanılır."
+    }
+  ]
+}

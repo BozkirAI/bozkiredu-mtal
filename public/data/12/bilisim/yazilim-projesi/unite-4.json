@@ -1,0 +1,198 @@
+{
+  "id": "12-bilisim-yp-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Yazılım Projesi",
+  "unitNumber": 4,
+  "title": "Web Tabanlı Uygulama Projesi Hazırlama",
+  "estimatedMinutes": 55,
+  "summaryCards": [
+    {
+      "heading": "Yazılım Geliştirme Planı, İhtiyacı ve Temel Planlama İlkeleri",
+      "coreIdea": "Web tabanlı bir yazılım projesini (ünitedeki E-Tercih uygulaması gibi) hedeflenen bütçe ve teslim tarihinde bitirebilmek için sağlam bir Yazılım Geliştirme Planı hazırlanır. Bu plan, gereksinim analiz belgesinin çalışan bir web ürününe nasıl dönüştürüleceğini anlatan yol haritasıdır. Birçok sözleşmede gecikme cezaları yer aldığından planlama aşamasında 6 temel soru (kimler yer alacak, niçin tamamlanmalı, amaç nedir, ne zaman teslim edilecek, kilometre taşları neler, hangi teknolojiler kullanılacak) yanıtlanır. Başarılı bir plan için 10 ilke izlenir; ilk adımlar iş akışını taslaklamak, projenin süresine göre kapsam kararı vermek ve tüm paydaşlarla çıktıları netleştirmektir.",
+      "bulletPoints": [
+        "Planlama öncesi tüm paydaşların katıldığı bir başlangıç toplantısıyla mevcut materyaller, keşif ihtiyaçları ve girdiler-çıktılar belirlenir.",
+        "Üst düzey iş akışı taslağı başlatma, planlama, gerçekleştirme, teslimat ve kapanış aşamalarından oluşur.",
+        "6 aydan kısa sürecek projeler baştan sona tek planda yönetilir; 6 aydan uzun projeler ise tahmin hatalarını azaltmak için 6'şar aylık dönemlere bölünerek aşamalı planlanır.",
+        "Başarılı bir son durumun tanımı proje başında paydaşlarla netleştirilmezse ileride maliyetli kapsam değişiklikleri doğar."
+      ],
+      "examTip": "Yazılılarda 6 aydan kısa ve uzun projelerin nasıl planlandığı kuralı ile yazılım geliştirme planının yanıtladığı 6 temel soru mutlaka çıkar.",
+      "commonMistake": "6 aydan uzun sürecek büyük bir web projesinin her ayrıntısını ilk günden kesin sabitmiş gibi tek blokta planlayıp uzun vadeli belirsizlikleri göz ardı etmek.",
+      "textDiagram": "YAZILIM GELİŞTİRME PLANI VE KAPSAM KURALI\n\n  Planın 6 Temel Sorusu:\n   1. Kimler yer alacak?        4. Ne zaman teslim edilecek?\n   2. Niçin tamamlanmalı?       5. Kilometre taşları neler?\n   3. Amaç / Çıktı nedir?       6. Hangi teknolojiler kullanılacak?\n\n  Kapsam Planlama Kuralı:\n   * Proje <= 6 Ay  ---> Baştan sona tek bütün plan\n   * Proje >  6 Ay  ---> 6'şar aylık dilimler hâlinde aşamalı planlama"
+    },
+    {
+      "heading": "İş Yükü Tahmini, Kilometre Taşları, Kaynaklar ve Değişiklik Payı",
+      "coreIdea": "Planlama ilkelerinin devamında projenin toplam iş yükü tüm ekip üyelerinin katkısıyla tahmin edilir ve bu tahminler açık uçlu sorularla sorgulanır. Beklenmedik teknik karmaşıklıklara karşı her projede %10 ile %25 arasında bir ek zaman/hata payı bırakılması önerilir. İlerlemeyi düzenli ölçmek için 'Tasarım tamamlandı', 'Prototip hazır' gibi kilometre taşları konur. Ardından hangi aşamada hangi kaynağa ihtiyaç duyulacağı hesaplanır (örneğin başta tasarım ekibi yoğunken geliştirme aşamasında yazılım ekibi ön plandadır) ve süreç içi olası değişikliklere karşı esnek önlemler tanımlanır.",
+      "bulletPoints": [
+        "En gerçekçi iş yükü tahmini, işi yapacak tüm ekip üyelerinin kendi süre tahminlerini paylaşmasıyla elde edilir.",
+        "Her projede öngörülemeyen aksaklıklar için %10-%25 arası beklenmedik durum payı ayırmak teslimat tarihini korur.",
+        "Kilometre taşları hem müşterinin takvim denetimini kolaylaştırır hem de ekibin ara hedeflere odaklanmasını sağlar.",
+        "Tüm ekip üyeleri projenin her gününde aynı yoğunlukta çalışmaz; kaynak dağılımı aşamaya göre planlanır."
+      ],
+      "examTip": "İş yükü tahminlerinde bırakılması önerilen beklenmedik durum yüzdesini (%10-%25) ve kilometre taşlarının sağladığı iki faydayı mutlaka hatırla.",
+      "commonMistake": "Hiç hata payı bırakmadan tam kapasiteyle takvim çizip en ufak bir aksaklıkta tüm teslimat zincirini aksatmak.",
+      "textDiagram": "İŞ YÜKÜ, KİLOMETRE TAŞLARI VE KAYNAK DENGESİ\n\n  [Tahmin Edilen İş Yükü] + [%10 - %25 Beklenmedik Durum Payı] = Gerçekçi Süre\n\n  Kilometre Taşları:\n   (KM-1: Gereksinim & Tasarım Onayı) ---> (KM-2: Prototip) ---> (KM-3: İlk Ürün Teslimi)\n\n  Aşamaya Göre Kaynak Yoğunluğu:\n   Planlama & Tasarım : Tasarım Ekibi + Paydaşlar (Yüksek) | Geliştiriciler (Düşük)\n   Kodlama & Kurulum  : Geliştiriciler (Yüksek)            | Tasarım Ekibi (Düşük)"
+    },
+    {
+      "heading": "Hizmete Geçiş Planlaması ve Proje Sonrası İnceleme",
+      "coreIdea": "İyi bir proje planı yazılımın müşteriye teslim edildiği gün bitmez; çünkü ürün canlıya alındığında kullanıcılara destek verilecek ve bakım yürütülecektir. Bu nedenle hizmete geçiş aşamasında ürünü devralacak destek ve bakım ekibine yeterli zaman ve kaynak ayrılmalıdır. Ayrıca teslimat sonrası ekipler hemen başka projelere dağıtılmadan önce bir 'Proje Sonrası İnceleme' (geriye dönük değerlendirme) yapılır. Bu incelemede projeden çıkarılan dersler, iyi işleyen uygulamalar, aksayan noktalar, hedeflere ulaşılma durumu ve işletmeye sağlanan faydalar açık uçlu sorularla kayıt altına alınır.",
+      "bulletPoints": [
+        "Tamamlanan yazılımı bakım ekibine devretmek için önceden kaynak ve devir süresi planlanmalıdır.",
+        "Canlı kullanım başladıktan sonra düzenli destek ve bakım sunmak müşteri ilişkisini sağlıklı sürdürmenin anahtarıdır.",
+        "Proje sonrası incelemede 5 temel soru sorulur: Çıkarılan dersler neler? İyi giden neydi? Beklenmeyen ne oldu? Hedeflere ulaşıldı mı? İşletmeye faydası ne oldu?",
+        "Bu inceleme çıktıları gelecekteki web projelerinde aynı hataların tekrarlanmasını önler."
+      ],
+      "examTip": "Proje teslim edildikten sonra ihmal edilmemesi gereken iki aşama (Hizmete Geçiş Devri ve Proje Sonrası İnceleme) yazılı sorusu olabilir.",
+      "commonMistake": "Yazılım yayına alındığı gün ekibi tamamen dağıtıp destek devri ve proje sonrası değerlendirme toplantısı yapmamak.",
+      "textDiagram": "TESLİMAT SONRASI HİZMETE GEÇİŞ VE İNCELEME\n\n  [Ürün Teslimatı] --> [Destek / Bakım Ekibine Devir] --> [Proje Sonrası İnceleme]\n                                                              |\n                                                              v\n                        5 Değerlendirme Sorusu:\n                        1. Hangi dersler çıkarıldı?\n                        2. İyi giden ve tekrarlanacak şeyler neler?\n                        3. Beklendiği gibi gitmeyenler neler?\n                        4. Proje hedeflerine ulaşıldı mı?\n                        5. İşletmeye ne gibi faydalar sağladı?"
+    },
+    {
+      "heading": "Web Projelerinde Risk Yönetimi: Tanımlama, Analiz, Planlama ve İzleme",
+      "coreIdea": "Risk yönetimi, olumsuz durumların proje süresine ve yazılım kalitesine vereceği zararı en aza indirmeyi hedefler. Birincil (doğrudan) faydaları hedeflere ulaşmak, krizlere hazırlıklı olmak ve düşük kaliteden doğan maliyeti azaltmak; ikincil (dolaylı) faydaları ise süreç alanlarını iyileştirmektir. Yönetim dört adımda yürütülür: riskin tanımlanması (beyin fırtınası, zihin haritalama gibi sezgisel veya kontrol listesi gibi geçmişe dayalı metotlarla), risk analizi ('Risk Değeri = Olma Olasılığı x Etki' formülüyle önceliklendirme), riskin planlanması (4 önlem stratejisi) ve proje boyunca riskin izlenmesi.",
+      "bulletPoints": [
+        "Risk Değerlendirme formülü: Risk Değeri = Olma Olasılığı × Etkisi; çarpım sonucuna göre riskler sıralanır.",
+        "Kaçınma: Riski doğuran nedeni tamamen ortadan kaldırmaktır.",
+        "Aktarma: Riski veya sorumluluğu üstesinden gelebilecek başka bir kişi/kuruma devretmektir.",
+        "Azaltma ve Kabullenme: Azaltma riskin etkisini kabul edilebilir düzeye indirirken, Kabullenme etkiyi tüm paydaşlarla bilerek üstlenmektir."
+      ],
+      "examTip": "'Risk Değeri = Olma Olasılığı × Etkisi' formülü ile 4 risk stratejisi (Kaçınma, Aktarma, Azaltma, Kabullenme) sınavların en net sorularındandır.",
+      "commonMistake": "Risk önleme stratejilerindeki 'Azaltma' ile 'Kaçınma' kavramlarını karıştırmak; kaçınma nedeni tamamen yok eder, azaltma etkiyi düşürür.",
+      "textDiagram": "RİSK YÖNETİMİ 4 ADIMI VE ÖNLEM STRATEJİLERİ\n\n  1. Tanımlama -> Sezgisel (Beyin fırtınası, Zihin haritası) + Geçmişe dayalı (Kontrol listesi)\n  2. Analiz    -> Risk Değeri = Olma Olasılığı × Etki\n  3. Planlama  -> +------------+------------------------------------------------+\n                  | Kaçınma    | Riski doğuran nedeni ortadan kaldır            |\n                  | Aktarma    | Riskin üstesinden gelecek tarafa devret        |\n                  | Azaltma    | Riskin etkisini kabul edilebilir düzeye düşür  |\n                  | Kabullenme | Riskin etkisini paydaşlarla bilerek üstlen     |\n                  +------------+------------------------------------------------+\n  4. İzleme    -> Mevcut riskleri takip et + Yeni doğan riskleri belirle"
+    },
+    {
+      "heading": "Web Projesi Tasarımı: Gereksinim Analizi ve Sistem Modelleme",
+      "coreIdea": "E-Tercih web uygulamasının tasarım aşaması gereksinim analizi ve sistemin modellenmesi adımlarından oluşur. E-Tercih projesi, internet üzerinden erişilen ve kullanıcıların kendilerine sunulan seçenekleri tercih sırasına koyup kaydedebildiği (ekleme, silme, güncelleme, listeleme, arama) bir web uygulamasıdır. Gereksinim analizinde paydaşlardan ihtiyaçlar toplanır, uygunluk/uygulanabilirlik yönünden incelenir ve belgelenir. Ardından Visio veya çevrimiçi diyagram araçları kullanılarak ekran taslakları, veri akış diyagramları, kullanım senaryoları ve iş akış diyagramlarıyla sistem modellenir.",
+      "bulletPoints": [
+        "Gereksinim analizinin 3 temel adımı: paydaşlardan ihtiyaçların toplanması, uygunluk ve uygulanabilirliğin analizi, ihtiyaçların belgelenmesidir.",
+        "ER (Varlık İlişki) diyagramlarında dikdörtgen varlığı, elips özniteliği, düz çizgi bağlantıyı temsil eder.",
+        "Planlama sonrasında E-Tercih uygulaması için de görev, sorumlu ve gün bazlı 10 günlük bir uygulama takvimi çıkarılır.",
+        "Visio gibi modelleme araçlarıyla çizilen akış ve ekran taslakları kodlamaya geçmeden önce paydaş onayına sunulur."
+      ],
+      "examTip": "Gereksinim analizinin 3 aşaması, sistem modellemede çizilen diyagram türleri ve ER diyagramında kullanılan şekiller yazılılarda sorulabilir.",
+      "commonMistake": "Veri tabanı tablolarını ve web ekranlarını hiçbir akış veya varlık diyagramı çizmeden doğrudan editörde oluşturmaya başlamak.",
+      "textDiagram": "WEB PROJESİ TASARIM ADIMLARI (E-TERCİH ÖRNEĞİ)\n\n  [Gereksinim Analizi]                    [Sistem Modelleme (Visio / Çevrimiçi)]\n   1. Paydaşlardan ihtiyaç toplama         - Ekran Taslakları\n   2. Uygunluk & Uygulanabilirlik analizi  - Veri Akış Diyagramları (DFD)\n   3. İhtiyaçların belgelenmesi            - Kullanım Senaryosu (Use Case)\n                                           - İş Akış & ER Diyagramları"
+    },
+    {
+      "heading": "Veri Tabanı Öncelikli vs Kod Öncelikli Yaklaşım ve MSSQL Kurulumu",
+      "coreIdea": "Web tabanlı uygulama projeleri kodlanırken veri tabanı ve sınıf yapısı iki farklı yaklaşımdan biriyle kurulabilir. 'Veri tabanı öncelikli' (Database-First) yaklaşımda önce VTYS üzerinde veri tabanı ve tablolar oluşturulur, ardından Scaffolding adı verilen otomatik kod üretme tekniğiyle bu tablolara karşılık gelen sınıf kodları oluşturulur. 'Kod öncelikli' (Code-First) yaklaşımda ise önce varlık sınıfları kodlanır, uygulama çalıştırıldığında veri tabanı otomatik oluşur. Ünitedeki E-Tercih uygulamasında Veri Tabanı Öncelikli yaklaşım seçilerek Microsoft SQL Server Management Studio üzerinde 'EtercihVT' veri tabanı ve içinde 'Etercih' ile 'TercihSecenekleri' tabloları kurulur.",
+      "bulletPoints": [
+        "Veri Tabanı Öncelikli (Database-First) yöntemde Scaffolding sihirbazı veri tabanından model sınıflarını otomatik üretir.",
+        "Kod Öncelikli (Code-First) yöntemde ise geliştirici önce C# sınıflarını yazar, sistem veri tabanını buna göre üretir.",
+        "SQL Server Management Studio'da 'Etercih' tablosunun 'EtercihID' alanı 'Set Primary Key' ve otomatik artan kimlik (Identity) olarak ayarlanır.",
+        "Ayrıca Okul Yönetimi, Sigorta Poliçesi Yönetimi ve İnşaat Yönetimi senaryolarıyla farklı varlık-ilişki diyagramlarının MSSQL'e aktarılması pekiştirilir."
+      ],
+      "examTip": "Veri Tabanı Öncelikli ile Kod Öncelikli yaklaşımların farkını ve 'Scaffolding' kavramının ne işe yaradığını mutlaka bil.",
+      "commonMistake": "Etercih veya TercihSecenekleri tablolarını oluştururken Primary Key ve Identity özelliklerini ayarlamayı unutup Scaffolding sırasında hata almak.",
+      "textDiagram": "VERİ TABANI YAKLAŞIMLARI VE ETERCİHVT YAPISI\n\n  Yaklaşım 1: Veri Tabanı Öncelikli ---> [MSSQL Tablolar] --(Scaffolding)--> [C# Model Sınıfları]\n  Yaklaşım 2: Kod Öncelikli         ---> [C# Model Sınıfları] --(Çalıştırma)--> [Otomatik DB]\n\n  EtercihVT Veri Tabanı Tabloları:\n   - Etercih           (EtercihID [PK, Identity], KullaniciID, SecenekID, Aciklama...)\n   - TercihSecenekleri (SecenekID [PK, Identity], SecenekAdi...)"
+    },
+    {
+      "heading": "ASP.NET Core MVC Mimarisi ve Scaffolding Altyapısı",
+      "coreIdea": "Veri tabanı kurulduktan sonra Visual Studio içinde 'ASP.NET Core Web App (Model-View-Controller)' şablonuyla web projesi oluşturulur. MVC mimarisinde uygulama üç katmana ayrılır: Model veri tabanı tablolarını, Controller veriye erişim ve iş kontrolünü, View ise kullanıcıya sunulan web sayfalarını temsil eder. Scaffolding ile veri tabanı tablolarını otomatik modele çevirebilmek için NuGet üzerinden 'Microsoft.EntityFrameworkCore.SqlServer' ve 'Microsoft.EntityFrameworkCore.Tools' paketleri kurulur. Ardından Server Explorer'dan kopyalanan 'Connection String' (Bağlantı Dizesi) kullanılarak Package Manager Console üzerinden Scaffolding komutu çalıştırılır.",
+      "bulletPoints": [
+        "MVC proje klasörleri: Models (veri tabanı varlık sınıfları ve Context), Controllers (kontrolcü sınıfları), Views (.cshtml web sayfaları).",
+        "NuGet paketleri kurulurken ekrana gelen değişiklik özeti (OK) ve lisans sözleşmesi (I Accept) onaylanır.",
+        "Server Explorer > Add Connection ile bağlantı test edilip ('Test connection succeeded') F4 Properties penceresinden Connection String kopyalanır.",
+        "Package Manager Console'da Scaffolding komutu çalıştırılıp 'Build succeeded.' görüldüğünde Models klasöründe Context ve tablo sınıfları oluşur."
+      ],
+      "examTip": "MVC açılımı (Model-View-Controller) ve her bir katmanın karşılığı (Model=Tablo/Sınıf, Controller=Kontrol/Erişim, View=Web Sayfası) yazılılarda kesin sorulur.",
+      "commonMistake": "Scaffolding komutunu çalıştırmadan önce EntityFrameworkCore.SqlServer veya Tools paketlerinden birini kurmayı unutup komutun tanınmaması.",
+      "codeExample": "// MVC Katmanları ve Package Manager Console Scaffolding komutu\n// 1) Models      -> Etercih.cs, TercihSecenekleri.cs, EtercihVTContext.cs\n// 2) Controllers -> EtercihsController.cs\n// 3) Views       -> Views/Etercihs/*.cshtml\n\n// Package Manager Console (PM>) üzerinden model üretme komutu:\nScaffold-DbContext \"Server=...;Database=EtercihVT;Trusted_Connection=True;\" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models"
+    },
+    {
+      "heading": "Controller, CRUD View Dosyaları ve Bağlantı Yapılandırması",
+      "coreIdea": "Models klasörü hazır olduktan sonra Solution Explorer'da Controllers klasörüne sağ tıklanıp 'MVC Controller with views, using Entity Framework' seçilerek ilgili model ve DbContext sınıfı belirtilir. Bu işlem hem Controller sınıfını hem de Views altında beş temel Razor sayfasını otomatik üretir: Create.cshtml, Delete.cshtml, Details.cshtml, Edit.cshtml ve Index.cshtml. Ardından uygulamanın veritabanına güvenli bağlanabilmesi için EtercihVTContext.cs içindeki bağlantı dizesi 'appsettings.json' dosyasına taşınır ve 'Program.cs' dosyasında Entity Framework DbContext servisi uygulamaya tanıtılır; F5 ile çalıştırılıp '/etercihs' rotası test edilir.",
+      "bulletPoints": [
+        "Otomatik üretilen 5 View dosyası: Index (listeleme), Create (kayıt oluşturma), Details (ayrıntı görme), Edit (güncelleme) ve Delete (silme).",
+        "Bağlantı dizesini kod içine gömmek yerine 'appsettings.json' dosyasında saklamak yapılandırma yönetimini kolaylaştırır.",
+        "'Program.cs' içine eklenen servis kaydı, Controller sınıflarının DbContext nesnesini otomatik olarak almasını (dependency injection) sağlar.",
+        "Tarayıcıda '/etercihs' adresine gidildiğinde veri tabanındaki kayıtların listelendiği ve CRUD linklerinin çalıştığı görülür."
+      ],
+      "examTip": "Views altında oluşan 5 cshtml dosyasının görevleri (Index, Create, Details, Edit, Delete) ve bağlantı dizesinin tutulduğu dosya (appsettings.json) önemlidir.",
+      "commonMistake": "Controller ve View'ları oluşturduktan sonra Program.cs içine DbContext bağlantısını eklemeyi unutup çalışma zamanı hatası almak.",
+      "codeExample": "// appsettings.json içinde ConnectionStrings tanımı\n{\n  \"ConnectionStrings\": {\n    \"EtercihBaglanti\": \"Server=web-server1;Database=EtercihVT;Trusted_Connection=True;\"\n  }\n}\n\n// Program.cs içinde DbContext servisini kaydetme mantığı\nbuilder.Services.AddDbContext<EtercihVTContext>(options =>\n    options.UseSqlServer(builder.Configuration.GetConnectionString(\"EtercihBaglanti\")));"
+    },
+    {
+      "heading": "Model ([DisplayName]) ve Razor View (CSHTML) Özelleştirme",
+      "coreIdea": "Otomatik üretilen web sayfalarında tablo sütunları veritabanındaki İngilizce karakterli alan adlarıyla ('KullaniciID', 'SecenekID', 'Aciklama') görünür ve işlem bağlantıları İngilizce ('Create New', 'Edit', 'Details', 'Delete') olarak gelir. Son kullanıcının daha anlaşılır bir arayüz görmesi için iki düzeyde özelleştirme yapılır: sütun başlıkları için Model sınıfı ('Etercih.cs', 'TercihSecenekleri.cs') içindeki özelliklerin üzerine '[DisplayName(\"...\")]' niteliği eklenir; buton ve bağlantı metinleri için ise 'CSHTML' dosyaları (C#, ASP.NET etiketleri ve HTML etiketlerini bir arada tutan Razor görünümleri) düzenlenir.",
+      "bulletPoints": [
+        "[DisplayName(\"Kullanıcı Numarası\")] gibi nitelikler Model üzerinde tanımlandığında tüm ilgili View sayfalarında başlıklar otomatik güncellenir.",
+        "CSHTML dosyaları C# kodları, ASP.NET tag helper etiketleri ve HTML etiketlerinin birleşiminden oluşur.",
+        "Views/Etercihs/Index.cshtml içinde 'Create New' -> 'Yeni Oluştur', 'Edit' -> 'Değiştir', 'Details' -> 'Ayrıntılar', 'Delete' -> 'Sil' olarak Türkçeleştirilir.",
+        "Yapılan değişiklikler F5 ile tarayıcıda yenilenerek son kullanıcı görünümü doğrulanır."
+      ],
+      "examTip": "CSHTML dosyalarının hangi bileşenlerden oluştuğu ve sütun başlıklarının neden View yerine Model üzerinde [DisplayName] ile değiştirildiği sorulabilir.",
+      "commonMistake": "Sütun başlıklarını değiştirmek için yalnızca veritabanı sütun adlarına Türkçe karakter koymaya çalışmak; oysa teknik adlar korunup Model üzerinde DisplayName kullanılır.",
+      "codeExample": "// Models/Etercih.cs içinde [DisplayName] kullanımı\nusing System.ComponentModel;\n\npublic partial class Etercih\n{\n    public int EtercihID { get; set; }\n    [DisplayName(\"Kullanıcı Numarası\")]\n    public int KullaniciID { get; set; }\n    [DisplayName(\"Seçenek Numarası\")]\n    public int SecenekID { get; set; }\n    [DisplayName(\"Açıklama\")]\n    public string Aciklama { get; set; }\n}"
+    },
+    {
+      "heading": "Web Uygulamasının Testi, Yayın Ortamı, Bakımı ve Proje Raporu",
+      "coreIdea": "Web projesi yayına alınmadan önce belirlenen görevleri ve performans ölçütlerini karşılayıp karşılamadığını görmek için Alfa testi, Beta testi ve Kabul testi aşamalarından geçirilir. Yayın aşamasında kullanıcı kitlesine göre karar verilir: yalnızca kurum içi kullanım için 'İntranet' yeterliyken, her yerden erişilecek projeler için web sunucusu (hosting) kiralanır ve benzersiz bir alan adı (domain) tescil edilir. Yayın sonrasında ise performansı, güvenilirliği ve güvenliği korumak için düzenli bakım yapılır ve güncellemeler yeni sürüm (versiyon) numaralarıyla yayımlanır. Son olarak müşteriye içindekiler tablosu, ihtiyaç-özellik karşılaştırma tablosu ve ekran görselli kullanım senaryoları içeren 'baş ucu kılavuzu' niteliğinde bir rapor sunulur.",
+      "bulletPoints": [
+        "Alfa testi geliştirici ekibin kendi ortamındaki testidir; Beta testi sınırlı gerçek kullanıcı grubuyla yapılır; Kabul testi ise müşterinin son onayıdır.",
+        "İntranet yalnızca kurum içi ağda çalışan uygulamalar için kullanılır; genel internet yayını için sunucu hizmeti ve alan adı kaydı gerekir.",
+        "Zamanla değişen ihtiyaçlara göre yapılan her yeni güncelleme aşaması 'sürüm' (versiyon) olarak adlandırılır.",
+        "Proje raporunun sunum versiyonu hazırlanırken canlı çalışan web uygulamasının müşteriye gösterilmesi ve soruların yanıtlanması büyük etki yaratır."
+      ],
+      "examTip": "İntranet vs genel sunucu farkı, Alfa-Beta-Kabul testi sıralaması, sürüm (versiyon) kavramı ve raporun 'baş ucu kılavuzu' niteliği sınavlarda sık çıkar.",
+      "commonMistake": "Kurum dışı müşterilerin de kullanacağı bir web projesini sadece yerel ağ (intranet) üzerinde yayımlamaya çalışıp dış erişimi sağlayamamak.",
+      "textDiagram": "WEB TEST, YAYIN VE RAPORLAMA SÜRECİ\n\n  Test Türleri : [Alfa Testi] --> [Beta Testi] --> [Kullanıcı Kabul Testi]\n                                                          |\n                        +---------------------------------+\n                        v\n  Yayın Seçimi :  Kurum İçi İse --> [İntranet]\n                  Herkese Açık  --> [Web Sunucusu (Hosting) + Benzersiz Alan Adı]\n                        |\n                        v\n  Bakım & Rapor:  [Sürüm (Versiyon) Güncellemeleri] + [Baş Ucu Kılavuzu Rapor & Canlı Sunum]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Altı aydan daha uzun sürmesi beklenen bir web tabanlı yazılım projesinde planlama nasıl yapılmalıdır?",
+      "options": [
+        "Proje hiç planlanmadan doğrudan kodlama aşamasına geçilmelidir.",
+        "Başlangıç tahminlerinin sapma ihtimaline karşı proje 6'şar aylık zaman dilimlerine ayrılarak aşamalı planlanmalıdır.",
+        "Tüm beklenmedik durum payları sıfırlanarak en kısa süre hedeflenmelidir.",
+        "Proje sonrası inceleme yapılmadan ekip hemen dağıtılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Altı ayı aşan projelerde uzun vadeli bilinmeyenler arttığı için projenin altışar aylık dilimler hâlinde aşamalı planlanması önerilir."
+    },
+    {
+      "question": "Risk yönetimi sürecinde belirlenen bir riskin gerçekleşme nedenini tamamen ortadan kaldırmayı hedefleyen önlem stratejisi aşağıdakilerden hangisidir?",
+      "options": [
+        "Aktarma",
+        "Kabullenme",
+        "Kaçınma",
+        "Azaltma"
+      ],
+      "correctIndex": 2,
+      "explanation": "Risk planlamasında 'Kaçınma' riski doğuran nedeni tamamen ortadan kaldırmak, 'Aktarma' başkasına devretmek, 'Azaltma' etkisini düşürmek, 'Kabullenme' ise etkiyi üstlenmektir."
+    },
+    {
+      "question": "ASP.NET Core MVC mimarisinde veri tabanı tablolarını temsil eden sınıfların tutulduğu 'Models' katmanına karşılık, kullanıcıya tarayıcıda gösterilen web sayfalarını ifade eden katman hangisidir?",
+      "options": [
+        "Controller",
+        "View",
+        "Scaffolding",
+        "Connection String"
+      ],
+      "correctIndex": 1,
+      "explanation": "MVC (Model-View-Controller) yapısında Model veri tabanı tablolarını/varlıkları, Controller veriye erişimi kontrol eden sınıfları, View ise web sayfa görünümlerini ifade eder."
+    },
+    {
+      "question": "Web tabanlı E-Tercih projesinde son kullanıcı ekranındaki tablo sütun başlıklarının 'Aciklama' yerine 'Açıklama' şeklinde Türkçe karakterle görünmesi için Model sınıfında kullanılan nitelik (attribute) hangisidir?",
+      "options": [
+        "[DisplayName(\"Açıklama\")]",
+        "[PrimaryKey(\"Açıklama\")]",
+        "[ScaffoldTable(\"Açıklama\")]",
+        "[ConnectionString(\"Açıklama\")]"
+      ],
+      "correctIndex": 0,
+      "explanation": "Model sınıfındaki özelliğin üzerine [DisplayName(\"...\")] niteliği eklenerek tarayıcıdaki View sayfalarında görünen sütun başlıkları kullanıcı dostu hâle getirilir."
+    },
+    {
+      "question": "Tüm testleri geçen bir web tabanlı yazılım projesinin yalnızca bir kurum içindeki çalışanlar tarafından kullanılacağı biliniyorsa hangi ortamda yayımlanması yeterlidir?",
+      "options": [
+        "Dünya çapında halka açık alan adıyla genel web sunucusu üzerinde",
+        "Yalnızca kurum içi ağ üzerinden erişilen intranet ortamında",
+        "Mobil uygulama marketleri üzerinden APK olarak",
+        "Sadece Package Manager Console içinde"
+      ],
+      "correctIndex": 1,
+      "explanation": "Proje yalnızca kurum içinden erişilip kullanılacaksa intranet üzerinden yayımlanması yeterlidir; dünya çapında erişim gerektiğinde genel sunucu ve alan adı kaydı gerekir."
+    }
+  ]
+}

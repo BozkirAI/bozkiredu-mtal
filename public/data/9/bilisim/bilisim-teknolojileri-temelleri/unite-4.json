@@ -1,0 +1,123 @@
+{
+  "id": "9-bilisim-btt-u4",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilişim Teknolojilerinin Temelleri",
+  "unitNumber": 4,
+  "title": "Ağ Temelleri, İnternet Güvenliği ve Bakım",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Bilgisayar Ağları, Topolojiler ve Ağ Cihazları",
+      "coreIdea": "İki veya daha fazla bilgisayarın veri ve kaynak paylaşımı amacıyla birbirine bağlanmasıyla bilgisayar ağı oluşur. Okul veya ev içi ağlar LAN (Yerel Alan Ağı), şehir/ülke çapındaki büyük ağlar ise WAN (Geniş Alan Ağı) olarak adlandırılır. Günümüzde en yaygın fiziksel düzen, tüm cihazların ortadaki bir Switch'e bağlandığı Yıldız (Star) topolojisidir. Switch aynı yerel ağdaki cihazları fiziksel MAC adresine göre haberleştirirken, Router (Yönlendirici) farklı ağları IP adresine göre birbirine ve internete bağlar.",
+      "examTip": "Yazılılarda Switch ve Router farkı kesinlikle sorulur: Switch -> yerel ağ içi ve MAC adresi (Katman 2), Router -> farklı ağlar arası yönlendirme ve IP adresi (Katman 3) anahtar kelimelerini yaz.",
+      "textDiagram": "[ PC-1 ]---+                       +---[ PC-3 ]\n           |                       |\n           v                       v\n     +-----------------------------------+\n     |         SWITCH (Yerel Ağ)         |  <-- MAC Adresi ile Dağıtım\n     +-----------------------------------+\n                       |\n                       v\n     +-----------------------------------+\n     |        ROUTER (Yönlendirici)      |  <-- IP Adresi / Ağ Geçidi\n     +-----------------------------------+\n                       |\n                       v\n                 [ İNTERNET (WAN) ]",
+      "commonMistakes": [
+        "Switch ile Router'ı aynı cihaz sanmak; ev modemleri aslında modem, router, switch ve kablosuz erişim noktasını tek kutuda birleştirir.",
+        "Yıldız topolojisinde bir bilgisayarın kablosu koptuğunda tüm ağın çökeceğini düşünmek; yalnızca merkezdeki Switch arızalanırsa ağ durur.",
+        "Hub ile Switch'i aynı hızda zannetmek; Hub veriyi tüm portlara gönderip çarpışmaya yol açarken Switch sadece hedef porta iletir."
+      ]
+    },
+    {
+      "heading": "IP Adresleme, MAC Adresi, DHCP ve DNS",
+      "coreIdea": "Her ağ kartının fabrikada üretilirken aldığı ve değişmeyen 48-bitlik fiziksel kimliğine MAC adresi denir. Ağ üzerinde iletişim kurmak için atanan mantıksal adrese ise IP adresi (örneğin IPv4: 192.168.1.25) adı verilir. Alt ağ maskesi (Subnet Mask) IP adresinin ağ ve cihaz kısmını ayırır; Varsayılan Ağ Geçidi (Default Gateway) ise diğer ağlara çıkış kapısı olan Router'ın IP'sidir. DHCP sunucusu cihazlara otomatik IP dağıtırken, DNS sunucusu yazdığımız alan adlarını (meb.gov.tr gibi) sayısal IP adreslerine çevirir.",
+      "examTip": "Sınavda bir senaryo verilir: 'IP ile siteye giriliyor ama alan adı yazınca açılmıyor, sorun hangi servistedir?' Cevap doğrudan DNS sunucusudur. Ayrıca `ipconfig /all` çıktısını yorumlamayı bil.",
+      "codeExample": "# Windows komut isteminde ağ yapılandırmasını (IP, Ağ Geçidi, DNS, MAC) görme\nipconfig /all\n\n# Alan adının hangi IP adresine çözümlendiğini test etme\nnslookup ogm.meb.gov.tr\n\n# Linux ortamında IP ve ağ arayüzlerini görüntüleme\nip addr show",
+      "commonMistakes": [
+        "IPv4 adresindeki dört sayı bölümünün (oktet) 255'ten büyük olabileceğini sanmak (192.168.1.300 geçersizdir, aralık 0-255'tir).",
+        "Aynı yerel ağda iki bilgisayara elle (statik) aynı IP adresini verip IP çakışması hatasına neden olmak.",
+        "DNS ile DHCP'yi karıştırmak: DHCP IP dağıtır, DNS alan adını IP'ye çevirir."
+      ]
+    },
+    {
+      "heading": "Kablolama (UTP/RJ45) ve Kablosuz Ağ Standartları",
+      "coreIdea": "Yerel ağlarda veri iletimi için genellikle içinde 4 çift (8 tel) bükümlü bakır tel bulunan Cat5e veya Cat6 UTP kablolar ve uçlarında RJ45 konnektör kullanılır. Bilişim atölyelerinde en yaygın düz kablo (Straight-Through) standardı her iki uçta da T568B renk dizilimini uygulamaktır; farklı uçları ezilmeden doğru sırayla konnektörün sonuna kadar itip sıkma pensesiyle (crimping tool) sabitlemek gerekir. Kablosuz ağlarda (Wi-Fi) günümüzde WPA2 veya daha güvenli olan WPA3 şifreleme protokolü tercih edilir.",
+      "examTip": "Atölye sınavında kablo çakma puanı direkt T568B renk sırasından gelir! Turuncu-Beyaz, Turuncu, Yeşil-Beyaz, Mavi, Mavi-Beyaz, Yeşil, Kahverengi-Beyaz, Kahverengi sırasını eksiksiz öğren.",
+      "textDiagram": "T568B RJ45 Kablo Renk Dizilimi (Mandalsız Düz Yüz Size Bakarken Soldan Sağa):\nPin 1: Turuncu - Beyaz\nPin 2: Turuncu\nPin 3: Yeşil - Beyaz\nPin 4: Mavi\nPin 5: Mavi - Beyaz\nPin 6: Yeşil\nPin 7: Kahverengi - Beyaz\nPin 8: Kahverengi",
+      "commonMistakes": [
+        "T568B diziliminde 3 ve 6 numaralı yeşil telleri ayırmak yerine Mavi çiftle yer değiştirmeyi unutmak.",
+        "Kablo dış kılıfını RJ45 konnektörün içine sokmadan telleri açıkta bırakıp kablonun kolayca kopmasına yol açmak.",
+        "Kablosuz modem güvenliği için eski ve kolay kırılan WEP şifreleme seçeneğini açık bırakmak."
+      ]
+    },
+    {
+      "heading": "İnternet Güvenliği, Zararlılar ve Sosyal Mühendislik",
+      "coreIdea": "Ağ güvenliği yalnızca antivirüs kurmaktan ibaret değildir; kullanıcı farkındalığı ve katmanlı savunma gerektirir. Truva atı (Trojan) faydalı bir program gibi gizlenirken, fidye yazılımı (Ransomware) dosyaları şifreleyerek para talep eder. Oltalama (Phishing) saldırılarında ise sahte banka veya okul e-postalarıyla parola çalınmaya çalışılır. Korunmak için güçlü ve benzersiz parolalar, iki faktörlü doğrulama (2FA), güncel güvenlik duvarı (Firewall) ve tarayıcı adres çubuğunda HTTPS bağlantısının doğrulanması şarttır.",
+      "examTip": "Yazılılarda 'Oltalama (Phishing) saldırısı nasıl anlaşılır?' ve 'Fidye yazılımına karşı en etkili önlem nedir?' soruları sık sorulur. Alan adı yazım hatası/aceleci tehdit dili (Phishing) ve çevrimdışı düzenli yedekleme (Ransomware) yanıtlarını ver.",
+      "textDiagram": "Katmanlı Güvenlik Kalkanı:\n[ Güçlü Parola + 2FA ] -> [ Bilinçli Kullanıcı (Phishing Kontrolü) ]\n          |\n          v\n[ Güvenlik Duvarı (Firewall) ] -> [ Güncel İşletim Sistemi & Antivirüs ]\n          |\n          v\n[ Düzenli Çevrimdışı Yedekleme (3-2-1 Kuralı) ]",
+      "commonMistakes": [
+        "Tarayıcıda kilit simgesi (HTTPS) görünce o sitenin kesinlikle güvenilir ve resmi site olduğunu sanmak; sahte siteler de ücretsiz SSL sertifikası alabilir, alan adı kontrol edilmelidir.",
+        "Tüm hesaplarda aynı basit parolayı kullanıp bir sitedeki sızıntıda tüm hesapları riske atmak.",
+        "Yedek diskini bilgisayara sürekli takılı bırakmak; fidye yazılımı bulaştığında takılı yedek diski de şifreler."
+      ]
+    },
+    {
+      "heading": "Önleyici Bakım ve Sistematik Arıza Giderme",
+      "coreIdea": "Donanımların ömrünü uzatmak için periyodik önleyici bakım yapılır: kasa içi tozların basınçlı hava ile (fan kanatlarını tutarak) temizlenmesi, hava akışının düzenlenmesi ve yazılımsal olarak gereksiz geçici dosyaların temizlenip güncellemelerin uygulanması gerekir. Ağ veya sistem arızalarında ise rastgele deneme yapmak yerine en alttan yukarıya sistematik ilerlenir: Önce kablo ve port ışığı kontrol edilir, ardından kendi ağ kartımız (127.0.0.1), sonra ağ geçidi (Router) ve en son internet IP'si/DNS test edilir.",
+      "examTip": "Uygulama ve yazılı sınavlarda `ping 127.0.0.1` komutunun anlamı (Loopback / yerel TCP-IP yığını testi) ve arıza tespit sırası mutlaka sorulur. Adımları katman sırasıyla yaz.",
+      "codeExample": "# Sistematik Ağ Arıza Giderme Adımları (Aşağıdan Yukarıya)\nping 127.0.0.1        # 1. Bilgisayarın kendi ağ protokolü (TCP/IP) sağlam mı?\nping 192.168.1.1      # 2. Yerel ağ geçidine (Modem/Router) erişilebiliyor mu?\nping 8.8.8.8          # 3. Dış internete IP üzerinden çıkış var mı?\nnslookup meb.gov.tr   # 4. DNS alan adı çözümlemesi çalışıyor mu?",
+      "commonMistakes": [
+        "İnternet kesildiğinde ilk iş ağ kablosunu kontrol etmeden bilgisayara format atmaya karar vermek.",
+        "Elektrikli süpürgeyle anakart yüzeyini temizlemeye çalışıp statik elektrik oluşturmak veya parça koparmak.",
+        "Fanları kompresörle temizlerken pervane kanatlarını parmakla sabitlememek (aşırı hızda dönen fan dinamo etkisiyle anakarta ters akım verebilir)."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir okul laboratuvarındaki bilgisayarların aynı yerel ağ içinde veri iletebilmesini sağlayan ve gelen paketleri hedef cihazın MAC adresine göre yalnızca ilgili porta gönderen ağ cihazı hangisidir?",
+      "options": [
+        "Switch (Anahtar)",
+        "Repeater (Tekrarlayıcı)",
+        "Modem (Yalnızca sinyal çevirici)",
+        "Güç Kaynağı (PSU)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Switch cihazı yerel ağdaki cihazları fiziksel MAC adreslerini tuttuğu tabloya göre eşleştirir ve veriyi sadece hedef porta iletir."
+    },
+    {
+      "question": "Bir öğrenci bilgisayarından `ping 8.8.8.8` komutunu çalıştırdığında başarılı yanıt alıyor ancak tarayıcıya bir web sitesinin alan adını yazdığında sayfaya ulaşamıyorsa sorun büyük olasılıkla hangi servis veya ayardadır?",
+      "options": [
+        "MAC adresi çakışması",
+        "DNS (Alan Adı Sistemi) ayarı",
+        "Ekran kartı sürücüsü",
+        "RJ45 kablo kopukluğu"
+      ],
+      "correctIndex": 1,
+      "explanation": "IP adresine ping atılabilmesi internet bağlantısının olduğunu gösterir; alan adının IP'ye çevrilememesi DNS sunucusu yapılandırma sorununa işaret eder."
+    },
+    {
+      "question": "Ağ bağlantısı kesilen bir bilgisayarda teknisyenin çalıştırdığı `ping 127.0.0.1` komutunun temel amacı nedir?",
+      "options": [
+        "Modemin internete bağlı olup olmadığını ölçmek",
+        "Bilgisayarın kendi ağ yazılımı (TCP/IP) katmanının düzgün çalışıp çalışmadığını test etmek",
+        "Karşıdaki sunucunun indirme hızını hesaplamak",
+        "Kablosuz ağ şifresini sıfırlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "127.0.0.1 özel geri döngü (loopback) adresidir; ağ kablosu takılı olmasa bile cihazın kendi TCP/IP yığınının çalışıp çalışmadığını doğrular."
+    },
+    {
+      "question": "T568B standardına göre düz bir UTP Ethernet kablosu hazırlanırken RJ45 konnektörün 1 ve 2 numaralı pinlerine hangi renk çifti yerleştirilmelidir?",
+      "options": [
+        "Yeşil-Beyaz, Yeşil",
+        "Mavi-Beyaz, Mavi",
+        "Turuncu-Beyaz, Turuncu",
+        "Kahverengi-Beyaz, Kahverengi"
+      ],
+      "correctIndex": 2,
+      "explanation": "T568B pin dizilimi Pin 1'de Turuncu-Beyaz ve Pin 2'de Turuncu ile başlar; ardından Yeşil-Beyaz, Mavi, Mavi-Beyaz, Yeşil, Kahverengi-Beyaz ve Kahverengi gelir."
+    },
+    {
+      "question": "Bir kullanıcının bilgisayarına bulaşarak tüm belgelerini şifreleyen ve dosyaları açmak için ücret talep eden zararlı yazılım türü ile buna karşı en etkili önlem hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Fidye yazılımı (Ransomware) - Düzenli çevrimdışı yedekleme yapmak",
+        "Reklam yazılımı (Adware) - Monitör parlaklığını azaltmak",
+        "Keylogger - Klavye tuşlarını değiştirmek",
+        "Solucan (Worm) - Ekran koruyucu kullanmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dosyaları şifreleyerek fidye isteyen zararlılara Ransomware denir. Sisteme sürekli bağlı olmayan (çevrimdışı) düzenli yedekler sayesinde dosyalar fidye ödenmeden kurtarılabilir."
+    }
+  ]
+}

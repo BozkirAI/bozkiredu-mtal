@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-wp-u6",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 6,
+  "title": "Hata Yakalama İşlemleri",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "PHP'de Hata Türleri ve İstisna (Exception) Yaklaşımı",
+      "coreIdea": "Web uygulamaları geliştirilirken hem yazılımcının kodlama hatalarından hem de kullanıcının beklenen türde veri girmemesinden kaynaklanan sorunlar yaşanır. PHP'de karşılaşılan hatalar temel olarak üç düzeyde incelenir: mantıksal hatalar (logical), ölümcül hatalar (fatal error) ve uyarı hataları (warning). Mantıksal hatada kod yazım kuralına uyduğu için derleyici hata vermez ancak yanlış algoritma veya formül yüzünden hatalı çıktı üretir. Ölümcül hatada ise örneğin tanımlanmamış bir fonksiyon çağrıldığında çalışma o satırda tamamen durur ve sayfanın geri kalanı yüklenmez. Uyarı düzeyindeki hatalarda (örneğin sıfıra bölme girişiminde) PHP bir uyarı mesajı üretse de sonraki satırları çalıştırmayı sürdürür; bu nedenle istisna (exception) mekanizması özellikle uyarı ve öngörülebilir çalışma zamanı hatalarını kontrollü biçimde yönetmek için kullanılır.",
+      "bulletPoints": [
+        "Mantıksal hatalar istisna fırlatılarak değil, algoritmanın ve işlem formülünün düzeltilmesiyle giderilir.",
+        "Ölümcül (fatal) hatalar istisna yapısıyla yakalanıp gizlenemez; doğrudan hatalı kod satırının onarılması gerekir.",
+        "Uyarı (warning) düzeyindeki durumlar için istisna tanımlanarak kullanıcıya karmaşık sistem yolu yerine anlaşılır bir mesaj sunulabilir.",
+        "Sıfıra bölünme kontrol altına alınmazsa PHP uyarı verir ve işlem sonucu ekranda tanımsız/sonsuz anlamına gelen 'INF' olarak görünür."
+      ],
+      "examTip": "Yazılı sınavlarda üç hata türünün (mantıksal, ölümcül, uyarı) farkları ve hangilerinin istisna (exception) ile kontrol altına alınabileceği mutlaka sorulur.",
+      "commonMistake": "Tanımlanmamış fonksiyon çağırmak gibi ölümcül (fatal) hataların try-catch ile yakalanıp sayfanın normal çalışmaya devam edeceğini sanmak.",
+      "textDiagram": "PHP HATA DÜZEYLERİ VE ÇÖZÜM YOLLARI\n+--------------------+---------------------------+------------------------------+\n| Hata Düzeyi        | Programın Davranışı       | Nasıl Çözülür?               |\n+--------------------+---------------------------+------------------------------+\n| Mantıksal (Logic)  | Hata vermez, yanlış sonuç | Algoritma / formül düzeltilir|\n| Ölümcül (Fatal)    | O satırda çalışma durur   | Kaynak koddaki hata onarılır |\n| Uyarı (Warning)    | Mesaj verir, devam eder   | Exception (istisna) kurulur  |\n+--------------------+---------------------------+------------------------------+"
+    },
+    {
+      "heading": "try-catch Bloku ve throw new Exception Yapısı",
+      "coreIdea": "PHP'de çalışma sırasında sorun çıkarabilecek işlemleri denetim altında tutmak için try-catch bloku kullanılır. Hata oluşma ihtimali taşıyan satırlar try { ... } süslü parantezleri içine alınır ve istenmeyen koşul gerçekleştiğinde throw new Exception(\"mesaj\", kod) ifadesiyle bir istisna nesnesi fırlatılır. İstisna fırlatıldığı anda try blokundaki kalan kodlar atlanır ve kontrol hemen ardından gelen catch (Exception $e) { ... } blokuna geçer. Eğer try içindeki kodlar sorunsuz tamamlanırsa catch bloku hiç çalıştırılmaz. Bu yapı sayesinde hem kullanıcının formdan metin veya sıfır gibi hatalı değer göndermesi engellenir hem de uygulamanın çökmeden kullanıcıyı uyarması sağlanır.",
+      "bulletPoints": [
+        "Bir try bloku içinde farklı koşullar için birden fazla throw new Exception(...) satırı yer alabilir.",
+        "throw komutu çalıştığında try blokunun devamındaki return veya echo gibi satırlar yürütülmez.",
+        "catch (Exception $e) parametresindeki $e nesnesi, yakalanan istisnaya ait tüm ayrıntıları taşır.",
+        "Matematiksel bölme işleminde bölenin sıfır olması veya sayı beklenen yere metin girilmesi try-catch ile kolayca denetlenir."
+      ],
+      "examTip": "Uygulama yazılılarında 'throw new Exception' ifadesinin try içinde tanımlandığını, catch blokunun ise yalnızca istisna oluştuğunda çalıştığını vurgula.",
+      "commonMistake": "try bloku içinde istisna koşulu sağlandığında throw kullanmadan yalnızca echo ile uyarı yazdırıp alttaki hatalı işlemin yine de çalışmasına yol açmak.",
+      "codeExample": "<?php\nfunction guvenliBolme($pay, $payda) {\n    try {\n        if (!is_numeric($pay) || !is_numeric($payda)) {\n            throw new Exception(\"Lütfen yalnızca sayısal değer giriniz.\", 101);\n        }\n        if ($payda == 0) {\n            throw new Exception(\"Bir sayı sıfıra bölünemez.\", 102);\n        }\n        return $pay / $payda;\n    } catch (Exception $e) {\n        return \"Hata: \" . $e->getMessage();\n    }\n}\n\necho guvenliBolme(48, 6) . \"<br>\";   // 8\necho guvenliBolme(48, 0) . \"<br>\";   // Hata: Bir sayı sıfıra bölünemez.\n?>"
+    },
+    {
+      "heading": "Exception Sınıfı Bilgi Metotları ve Hata Günlüğü",
+      "coreIdea": "catch (Exception $e) blokunda yakalanan $e nesnesi yalnızca hata mesajını göstermekle kalmaz, hatanın nerede ve neden çıktığını tespit etmek için hazır metotlar sunar. Büyük ölçekli web projelerinde kullanıcıların karşılaştığı sorunları takip edebilmek için bu bilgiler genellikle veri tabanına veya log dosyalarına kaydedilir. getMessage() fırlatılan açıklama metnini, getLine() istisnanın tetiklendiği satır numarasını, getCode() istisnaya atanan sıra/hata numarasını, getFile() ise hatanın oluştuğu PHP dosyasının sunucudaki tam yolunu döndürür. Özellikle aynı try bloku içinde birden çok istisna fırlatılıyorsa her birine farklı kod numarası vererek hangi durumun tetiklendiğini ayırt etmek çok pratik olur.",
+      "bulletPoints": [
+        "$e->getMessage(): Exception kurucusuna yazılan ilk parametre olan hata açıklamasını getirir.",
+        "$e->getLine(): throw ifadesinin bulunduğu kod satırının numarasını sayısal olarak döndürür.",
+        "$e->getCode(): Exception nesnesine ikinci parametre olarak verilen sayısal hata kodunu döndürür.",
+        "$e->getFile(): İstisnanın meydana geldiği PHP dosyasının dizin ve dosya adını verir."
+      ],
+      "examTip": "Yazılı sınavlarda '$e->' ile çağrılan dört temel metodun (getMessage, getLine, getCode, getFile) adı ve ne döndürdüğü boşluk doldurma veya açık uçlu soru olarak çıkar.",
+      "commonMistake": "getCode() ile getLine() metotlarını karıştırmak; getLine() kodun dosya içindeki satır numarasını, getCode() ise yazılımcının throw ederken belirlediği özel hata kodunu verir.",
+      "codeExample": "<?php\ntry {\n    $stok = -3;\n    if ($stok < 0) {\n        throw new Exception(\"Stok miktarı negatif olamaz.\", 2);\n    }\n} catch (Exception $e) {\n    echo \"Mesaj: \" . $e->getMessage() . \"<br>\";\n    echo \"Satır: \" . $e->getLine() . \"<br>\";\n    echo \"Hata Kodu: \" . $e->getCode() . \"<br>\";\n    echo \"Dosya Yolu: \" . $e->getFile() . \"<br>\";\n}\n?>"
+    },
+    {
+      "heading": "finally Bloku ve try-catch-finally Çalışma Akışı",
+      "coreIdea": "try ve catch bloklarının ardından isteğe bağlı olarak eklenebilen finally bloku, program akışında hata meydana gelse de gelmese de kesinlikle çalıştırılan bölümü temsil eder. Bir başka deyişle try bloku başarıyla tamamlansa da istisna fırlatılıp catch blokuna düşülse de kontrol son aşamada mutlaka finally blokuna uğrar. Bu özellik; işlem bitiminde kullanıcıya bilgilendirme mesajı göstermek, açılmış bir dosya akışını kapatmak veya veri tabanı bağlantısını sonlandırmak gibi her koşulda yapılması gereken temizlik görevleri için idealdir. Kullanımı zorunlu değildir; yalnızca kesin çalıştırılması gereken ortak kapanış adımları bulunduğunda eklenir.",
+      "bulletPoints": [
+        "finally bloku hem hatasız çalışmada (try -> finally) hem de hatalı çalışmada (try -> catch -> finally) yürütülür.",
+        "try-catch yapısında finally eklemek zorunlu değildir, geliştiricinin ihtiyacına göre isteğe bağlı kullanılır.",
+        "İstisna bir fonksiyon içinde fırlatılıp fonksiyon dışında yakalanabilir; bu durumda dışarıdaki catch sonrası finally yine çalışır.",
+        "catch bloku yalnızca hata olduğunda çalışırken, finally bloku hata durumundan bağımsız olarak her zaman devreye girer."
+      ],
+      "examTip": "'Hata oluşsa da oluşmasa da çalışan blok hangisidir?' ve 'try-catch ile finally farkı nedir?' soruları ünitenin en klasik yazılı sorularıdır.",
+      "commonMistake": "finally blokunun yalnızca hata yakalandığında (catch sonrasında) çalıştığını düşünmek; oysa hiç hata olmadığında da catch atlanır ama finally mutlaka çalışır.",
+      "codeExample": "<?php\nfunction yasHesapla($dogumYili) {\n    if (!is_numeric($dogumYili) || $dogumYili > 2025) {\n        throw new Exception(\"Geçerli bir doğum yılı giriniz.\");\n    }\n    return 2025 - $dogumYili;\n}\n\ntry {\n    echo \"Yaşınız: \" . yasHesapla(2007) . \"<br>\";\n    echo \"Yaşınız: \" . yasHesapla(\"iki bin\") . \"<br>\";\n} catch (Exception $e) {\n    echo \"Uyarı: \" . $e->getMessage() . \"<br>\";\n} finally {\n    echo \"Hesaplama işlemi tamamlandı.\";\n}\n?>"
+    },
+    {
+      "heading": "Veri Türü Doğrulama ve Uygulamalı İstisna Senaryoları",
+      "coreIdea": "Gerçek web projelerinde kullanıcıdan veya başka bir modülden gelen parametrelerin beklenen veri tipinde olup olmadığını denetlemek büyük önem taşır. Örneğin satır ve sütun sayısına göre dinamik HTML tablosu çizen bir fonksiyona sayı yerine metin gönderildiğinde döngü hataları oluşur. PHP'de is_numeric(), is_string() ve empty() gibi doğrulama fonksiyonları try bloku içinde kullanılarak bu tip veri uyumsuzlukları erken aşamada istisnaya dönüştürülür. Ayrıca iki farklı tasarım yaklaşımı uygulanabilir: fonksiyon kendi içinde try-catch barındırıp hatayı yerelde yönetebilir ya da yalnızca throw edip hatanın çağrıldığı ana blokta yakalanmasını sağlayabilir.",
+      "bulletPoints": [
+        "is_numeric($deger) sayısal karakter dizilerini ('12' gibi) ve sayıları true olarak doğrular; tablo veya hesaplama kontrollerinde güvenlidir.",
+        "is_string($deger) metin türünde yanlış girdi gelip gelmediğini sınamak için kullanılabilir.",
+        "HTML çıktısı üreten döngüler (ör. <table> oluşturma) yalnızca doğrulama geçildikten sonra çalıştırılmalıdır.",
+        "Fonksiyon dışarıya throw ettiğinde, try içinde ardışık yapılan çağrılardan ilki hata verirse sonraki çağrılar atlanıp doğrudan catch'e geçilir."
+      ],
+      "examTip": "Kod tamamlama sorularında 'is_numeric($a) && is_numeric($b)' kontrolünün tersi durumunda 'else { throw new Exception(...); }' kalıbını yazmaya dikkat et.",
+      "commonMistake": "Aynı try bloku içinde birden fazla fonksiyon çağrısı yapıldığında, ilk hatadan sonraki satırların da çalışmaya devam edeceğini varsaymak.",
+      "codeExample": "<?php\nfunction tabloOlustur($satir, $sutun) {\n    try {\n        if (!is_numeric($satir) || !is_numeric($sutun) || $satir <= 0 || $sutun <= 0) {\n            throw new Exception(\"Satır ve sütun değerleri pozitif sayı olmalıdır.\");\n        }\n        echo \"<table border='1'>\";\n        for ($i = 0; $i < $satir; $i++) {\n            echo \"<tr>\";\n            for ($j = 0; $j < $sutun; $j++) {\n                echo \"<td>$i,$j</td>\";\n            }\n            echo \"</tr>\";\n        }\n        echo \"</table>\";\n    } catch (Exception $e) {\n        echo \"<p style='color:red;'>\" . $e->getMessage() . \"</p>\";\n    }\n}\n\ntabloOlustur(3, 4);\ntabloOlustur(\"uc\", \"dort\");\n?>"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "PHP'de yazım kuralı bakımından doğru olan ancak yanlış formül kullanıldığı için beklenenden farklı sonuç üreten hata türü aşağıdakilerden hangisidir?",
+      "options": [
+        "Ölümcül hata (Fatal error)",
+        "Mantıksal hata (Logical error)",
+        "Uyarı hatası (Warning)",
+        "Sözdizimi hatası (Parse error)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mantıksal hatalarda derleyici bir hata mesajı üretmez; ancak yanlış algoritma veya formül nedeniyle program hatalı sonuç verir."
+    },
+    {
+      "question": "Aşağıdaki ifadelerden hangisi try bloku içinde manuel olarak bir istisna (exception) başlatmak için kullanılır?",
+      "options": [
+        "catch new Exception(\"Hata\");",
+        "return new Exception(\"Hata\");",
+        "throw new Exception(\"Hata\");",
+        "finally new Exception(\"Hata\");"
+      ],
+      "correctIndex": 2,
+      "explanation": "PHP'de yeni bir istisna nesnesi oluşturup akışı catch blokuna aktarmak için 'throw new Exception(...)' kalıbı kullanılır."
+    },
+    {
+      "question": "catch (Exception $e) blokunda yakalanan istisnanın kod içinde kaçıncı satırda fırlatıldığını öğrenmek için hangi metot kullanılır?",
+      "options": [
+        "$e->getFile()",
+        "$e->getCode()",
+        "$e->getMessage()",
+        "$e->getLine()"
+      ],
+      "correctIndex": 3,
+      "explanation": "getLine() istisnanın oluştuğu satır numarasını, getFile() dosya yolunu, getCode() istisna kodunu, getMessage() ise hata mesajını döndürür."
+    },
+    {
+      "question": "try-catch-finally yapısında finally blokunun çalışma kuralı ile ilgili aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "Yalnızca try blokunda istisna oluştuğunda çalışır.",
+        "Yalnızca try bloku hatasız tamamlandığında çalışır.",
+        "try blokunda istisna oluşsa da oluşmasa da her durumda çalışır.",
+        "Her try-catch yapısında yazılması zorunludur."
+      ],
+      "correctIndex": 2,
+      "explanation": "finally bloku isteğe bağlıdır; ancak eklendiğinde try içinde hata çıksın ya da çıkmasın mutlaka çalıştırılır."
+    },
+    {
+      "question": "Tanımlanmamış bir fonksiyonun çağrılması durumunda PHP'nin verdiği ölümcül (fatal) hata için en doğru değerlendirme nedir?",
+      "options": [
+        "Hata satırından sonraki kodlar çalışmayı durdurur ve sorun kaynak kod düzeltilerek giderilir.",
+        "PHP uyarı verir ve sonraki satırları çalıştırmaya devam eder.",
+        "finally bloku otomatik olarak hatayı düzeltir.",
+        "throw new Exception kullanılmadığı için mantıksal hata sayılır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ölümcül (fatal) hatalar oluştuğu noktadan sonraki kodların çalışmasını durdurur; istisna ile yakalanamaz, kodun düzeltilmesi gerekir."
+    }
+  ]
+}

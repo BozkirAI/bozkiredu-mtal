@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-asa-u2",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 2,
+  "title": "Yerel Ağ Sistemleri",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Bakır Ağ Kabloları: Koaksiyel, UTP/STP ve Cat Standartları",
+      "coreIdea": "Yerel alan ağlarında cihazlar arasındaki fiziksel taşıyıcı ortam olarak en yaygın biçimde bükümlü çift (Twisted Pair - TP) bakır kablolar kullanılır. Eski ağlarda kullanılan dört katlı koaksiyel kablolar yerini günümüzde elektromanyetik paraziti (EMI) telleri çiftler halinde bükerek dengeleyen TP kablolara bırakmıştır; çünkü iki tel birbirine sarılarak dış gürültüden eşit etkilenir ve alıcı farkı aldığında gürültü iptal olur. TP kablolar korumasız (UTP) ve metal örgü/folyo korumalı (STP) olarak ikiye ayrılır, tek parça maksimum kayıpsız çalışma mesafesi ortalama 100 metredir. Kablo seçiminde frekans (MHz), mesafe, bant genişliği ve kılıf yangın dayanımı (PVC, CM, CMR, CMP) dikkate alınır; ANSI/EIA/TIA kategorileri (Cat5e, Cat6, Cat6A, Cat7, Cat8) ile ISO/IEC sınıfları (Class D, E, EA, F, I, II) standartları tanımlar.",
+      "bulletPoints": [
+        "Çift bükümlü kablolar dört renk çiftinden oluşan toplam 8 bakır tel içerir: Mavi, Turuncu, Yeşil, Kahverengi ve bunların beyaz şeritli eşleri.",
+        "Cat5e (100 MHz) 1 Gb/s, Cat6 (250 MHz) 55 m'ye kadar 10 Gb/s, Cat6A (500 MHz) 100 m boyunca 10 Gb/s hız sunar ve RJ-45 konnektörle sonlandırılır.",
+        "Cat7 ve Cat8.2 kablolar standart RJ-45 yerine GG45, TERA veya ARJ45 konnektörlerle kullanılır.",
+        "Dış ortamda veya yüksek elektromanyetik gürültü olan atölye/fabrika hatlarında UTP yerine metal korumalı STP/FTP kablolar tercih edilmelidir."
+      ],
+      "examTip": "Yazılılarda tellerin neden çiftler halinde büküldüğü, UTP ile STP farkı, TP kabloların 100 metre sınır değeri ve Cat5e/Cat6/Cat6A farkları sıkça sorulur.",
+      "commonMistake": "Çift bükümlü kabloyu çekerken 100 metreyi aşmak ya da kılıfı gereğinden fazla soyup tellerin bükümünü açarak parazit ve hız kaybına yol açmak.",
+      "codeExample": ":: Kablo Kılıfı Üzerindeki İşaretlerin Okunması:\n:: UTP CAT.6 CABLE ISO/IEC 11801 TIA/EIA PVC 001M\n::\n:: UTP           -> Korumasız çift bükümlü kablo\n:: CAT.6         -> Kategori 6 (250 MHz, 1-10 Gbps)\n:: ISO/IEC 11801 -> Uluslararası yapısal kablolama standardı\n:: PVC           -> Kılıf malzemesi (CMR / CMP yangın sınıfları)\n:: 001M          -> Kablonun başlangıçtan itibaren metre işareti",
+      "textDiagram": "TP Kablo Standartları Özeti:\n+---------------+----------+---------+------------+--------------+\n| Kategori/Sınıf| Frekans  | Mesafe  | Hız        | Konnektör    |\n+---------------+----------+---------+------------+--------------+\n| Cat5e / Cl.D  | 100 MHz  | 100 m   | 1 Gbps     | RJ-45        |\n| Cat6  / Cl.E  | 250 MHz  | 100m*   | 1-10 Gbps  | RJ-45        |\n| Cat6A / Cl.EA | 500 MHz  | 100 m   | 10 Gbps    | RJ-45        |\n| Cat7  / Cl.F  | 600 MHz  | 100 m   | 10 Gbps    | GG45 / TERA  |\n| Cat8.1/ Cl.I  | 2000 MHz | 30 m    | 25-40 Gbps | RJ-45        |\n+---------------+----------+---------+------------+--------------+"
+    },
+    {
+      "heading": "T568A / T568B Kablo Hazırlama (RJ-45) ve Kablo Test Cihazları",
+      "coreIdea": "Bir ağ kablosunun RJ-45 konnektörle sağlıklı sonlandırılması için önce dış plastik kılıf kablo soyucu ile yaklaşık 1,5-2 cm açılır, ardından 8 tel EIA/TIA-T568 standardına uygun dizilir ve kablo sıkma pensesiyle konnektör pimleri bakıra bastırılır. Günümüzde en yaygın renk düzeni T568B'dir; T568A ile arasındaki tek fark 1-2 (Turuncu çifti) ve 3-6 (Yeşil çifti) pinlerinin yer değiştirmiş olmasıdır. Bilgisayar ile switch gibi farklı türden cihazları bağlamak için iki ucu aynı standartta olan düz (straight) kablo (T568B-T568B), aynı türdeki iki cihazı (PC-PC) doğrudan bağlamak için ise verici (TX) ve alıcı (RX) uçları eşleştiren çapraz (cross) kablo (T568A-T568B) hazırlanır. Çakılan kablo kullanılmadan önce mutlaka LED lambalı test cihazı, dijital kablo test cihazı veya sertifikasyon için Fluke testiyle kontrol edilir.",
+      "bulletPoints": [
+        "Kablo kılıfı 1,5 cm'den az soyulursa telleri dizmek zorlaşır, 2 cm'den fazla soyulursa konnektör mandalı dış kılıfı sıkıştıramaz ve teller yerinden çıkar.",
+        "RJ-45'te 1-2 pinleri TX (veri gönderme), 3-6 pinleri RX (veri alma) görevini üstlenir; 4-5 ve 7-8 pinleri Gigabit Ethernet ve PoE güç iletiminde kullanılır.",
+        "LED'li test cihazları ~300 m'ye kadar 1'den 8'e sıra takibi yaparken, dijital test cihazları kopuk tel, kısa devre, çapraz bağlantı ve ağ haritası tespiti yapabilir.",
+        "RJ-11 konnektörü telefon/ADSL hatlarında (4 veya 6 pin), RJ-45 konnektörü ise 8 pinli Ethernet ağ kablolarında kullanılır."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda T568B renk sırası (Beyaz/Turuncu, Turuncu, Beyaz/Yeşil, Mavi, Beyaz/Mavi, Yeşil, Beyaz/Kahve, Kahve) ile düz/çapraz kablo farkı kesinlikle sorulur.",
+      "commonMistake": "RJ-45 konnektörün mandalı aşağı bakacak şekilde telleri soldan sağa dizmeyi karıştırmak veya dış plastik kılıfı konnektörün sıkma tırnağının içine sokmadan sıkmak.",
+      "codeExample": ":: T568A ve T568B Pin Dizilimi (1 -> 8)\n:: Pin | Görev | T568A              | T568B (En Yaygın)\n:: ----+-------+--------------------+-------------------\n::  1  | TX+   | Beyaz / Yeşil      | Beyaz / Turuncu\n::  2  | TX-   | Yeşil              | Turuncu\n::  3  | RX+   | Beyaz / Turuncu    | Beyaz / Yeşil\n::  4  | -     | Mavi               | Mavi\n::  5  | -     | Beyaz / Mavi       | Beyaz / Mavi\n::  6  | RX-   | Turuncu            | Yeşil\n::  7  | -     | Beyaz / Kahverengi | Beyaz / Kahverengi\n::  8  | -     | Kahverengi         | Kahverengi",
+      "textDiagram": "Kablo Bağlantı Türleri:\n\nDüz Bağlantı (PC <-> Switch / Router):\n  [T568B] ================================ [T568B]  (veya T568A - T568A)\n\nÇapraz Bağlantı (PC <-> PC):\n  [T568A] ============= X ================ [T568B]  (TX+ <-> RX+ , TX- <-> RX-)"
+    },
+    {
+      "heading": "LAN Cihazları, OSI Katmanları ve Hub vs Switch Çalışması",
+      "coreIdea": "Yerel ağların verimli çalışması farklı OSI katmanlarında görev yapan ağ cihazlarının doğru seçilmesine bağlıdır. Fiziksel katmanda (Katman 1) çalışan tekrarlayıcı (Repeater) zayıflayan sinyalleri güçlendirir; çok portlu bir tekrarlayıcı olan Hub ise gelen veriyi ayırt etmeksizin bütün portlarına dağıtır, bu yüzden tüm ağ tek bir çarpışma etki alanı (collision domain) haline gelir ve güvenlik ile hız düşer. Veri Bağı katmanında (Katman 2) çalışan Ağ Arabirim Kartı (NIC) 48 bitlik benzersiz MAC adresini ROM'unda taşır; Köprü (Bridge) ve Anahtar (Switch) ise dinamik MAC adres tabloları oluşturarak çerçeveleri yalnızca hedef portlara iletir. Switch her portu ayrı bir çarpışma alanına ayırdığı için aynı anda birden fazla cihaz çakışmasız iletişim kurabilir.",
+      "bulletPoints": [
+        "Switch başlangıçta boş olan MAC tablosunu gelen her çerçevenin kaynak MAC adresini ve geldiği port numarasını kaydederek dinamik olarak öğrenir.",
+        "Hedef MAC adresi tabloda henüz yoksa switch çerçeveyi geldiği port hariç diğer tüm portlara gönderir (bilinmeyen tekil yayın); hedef yanıt verdiğinde onun MAC adresini de öğrenir.",
+        "Güvenlik Duvarı (Firewall) Katman 3 ve Katman 7'de paketleri kurallara göre süzerek zararlı trafiği engeller.",
+        "Hub cihazları çarpışma ve güvenlik zafiyeti nedeniyle günümüzde artık üretilmemekte, yerini tamamen Switch'lere bırakmaktadır."
+      ],
+      "examTip": "Yazılılarda LAN cihazlarının OSI katmanları (Hub/Repeater=Katman 1, Switch/Bridge/NIC/AP=Katman 2, Router=Katman 3) ve Switch'in MAC adresi öğrenme adımları mutlaka sorulur.",
+      "commonMistake": "Switch'in gelen paketi ilk anda sadece hedef MAC adresine bakarak öğrendiğini sanmak (Switch tabloyu kaynak MAC adresine bakarak öğrenir, hedef MAC adresine bakarak iletir).",
+      "codeExample": ":: Switch Dinamik MAC Tablosu Öğrenme Adımları\n:: Port 1: PC2 (01:1A:0F:AC:21:AA) ---> Port 4: PC1 (01:1A:0F:AC:21:DD)\n:: 1) PC2, PC1'e çerçeve yollar. Tablo boş -> Switch Port 1'e AA'yı kaydeder, tüm portlara yayar.\n:: 2) PC1 yanıt verir. Switch Port 4'e DD'yi kaydeder.\n:: 3) Artık iletişim yalnız Port 1 <-> Port 4 arasında gerçekleşir.",
+      "textDiagram": "LAN Cihazları ve OSI Katman Eşleşmesi:\n+--------------------+-----------------------+----------------------------------+\n| Cihaz              | OSI Katmanı           | Temel İşlevi                     |\n+--------------------+-----------------------+----------------------------------+\n| Repeater / Hub     | Katman 1 (Fiziksel)   | Sinyal yenileme / Tüm port yayını|\n| NIC / Bridge       | Katman 2 (Veri Bağı)  | 48-bit MAC kimliği / Segmentasyon|\n| Switch / AP        | Katman 2 (ve L3)      | MAC tablosu ile akıllı iletim    |\n| Router             | Katman 3 (Ağ)         | IP ile ağlar arası yönlendirme   |\n| Firewall           | Katman 3 / Katman 7   | Kural tabanlı trafik filtreleme  |\n+--------------------+-----------------------+----------------------------------+"
+    },
+    {
+      "heading": "Yönlendiriciler (Router), RIP ve OSPF Protokolleri",
+      "coreIdea": "Yönlendirici (Router), OSI modelinin Ağ katmanında (Katman 3) çalışan ve fiziksel ya da mantıksal olarak birbirinden farklı ağları (örneğin LAN-LAN veya LAN-WAN) IP adreslerine göre birbirine bağlayan cihazdır. Gelen paketin hedef IP adresini kendi yönlendirme tablosuyla karşılaştırarak en düşük maliyetli çıkış yolunu seçer. Yönlendirme tablolarının komşu yönlendiriciler arasında otomatik öğrenilmesi için dinamik yönlendirme protokolleri kullanılır. Uzaklık-vektör tabanlı RIP protokolü yaklaşık 30 saniyede bir tüm tabloyu komşulara yollar ve en iyi yolu atlama (hop) sayısına göre seçer; en fazla 15 atlama destekler (16 ulaşılamazdır). Bağlantı-durumu tabanlı OSPF protokolü ise Shortest Path First (SPF) algoritmasıyla en kısa yolu hesaplar, her 10 saniyede küçük 'hello' paketleriyle komşuları kontrol eder ve atlama sınırı olmaksızın büyük ağlarda hızlı yakınsama sağlar.",
+      "bulletPoints": [
+        "RIP kurulumu küçük ağlarda basittir ancak tüm tabloyu periyodik yayınladığı için ağ trafiğini artırır ve 15 atlama sınırıyla büyük ağlarda yetersiz kalır.",
+        "OSPF yapılandırmasında ağ adresi ile birlikte ters maske (wildcard mask, örneğin /24 için 0.0.0.255) ve alan numarası (area 0) belirtilir.",
+        "Yönlendiriciler IOS adı verilen yerleşik işletim sistemine sahiptir ve komut satırı (CLI) üzerinden yapılandırılır.",
+        "Büyük ağları performansı koruyacak küçük alt ağlara böldükten sonra bu alt ağları birbirine bağlamak için yönlendirici veya L3 switch gerekir."
+      ],
+      "examTip": "Yazılılarda RIP ile OSPF protokollerinin karşılaştırılması (RIP: 15 hop sınırı, 30 sn güncelleme; OSPF: SPF algoritması, 10 sn hello, sınır yok) çok sık sorulur.",
+      "commonMistake": "Router'ın MAC adresine göre, Switch'in ise IP adresine göre yönlendirme yaptığını söylemek (tam tersidir: L2 Switch MAC ile, Router IP ile çalışır).",
+      "codeExample": "! Üç yönlendiricili ağda temel OSPF yapılandırma komutları (Router CLI)\nRouter> enable\nRouter# configure terminal\nRouter(config)# router ospf 10\nRouter(config-router)# network 192.168.1.0 0.0.0.255 area 0\nRouter(config-router)# network 10.1.1.0 0.0.0.3 area 0\nRouter(config-router)# end",
+      "textDiagram": "RIP vs OSPF Karşılaştırması:\n+----------------+------------------------+---------------------------+\n| Özellik        | RIP                    | OSPF                      |\n+----------------+------------------------+---------------------------+\n| Tür            | Uzaklık-Vektör         | Bağlantı-Durumu (SPF)     |\n| Ölçüt (Metrik) | Atlama sayısı (Max 15) | Bant genişliği / Maliyet  |\n| Güncelleme     | ~30 sn tüm tablo       | 10 sn Hello + Değişimde   |\n| Ölçek          | Küçük ağlar            | Büyük kurumsal ağlar      |\n+----------------+------------------------+---------------------------+"
+    },
+    {
+      "heading": "Kablosuz Erişim Noktaları (AP), PoE ve Modem Türleri",
+      "coreIdea": "Kablosuz Erişim Noktası (Access Point - AP / WAP), mevcut kablolu yerel ağa dizüstü, tablet ve telefonların 802.11 Wi-Fi standardıyla bağlanmasını sağlayan Katman 2 cihazıdır. Gücünü ayrı bir adaptör yerine doğrudan Ethernet kablosu üzerinden alabilen PoE (Power Over Ethernet) destekli modeller tavan ve koridor montajında kablo tasarrufu sağlar. İstemcilerin ağa bağlanabilmesi için AP üzerinde benzersiz bir ağ adı (SSID) tanımlanır; güvenlik için üretici varsayılan şifreleri değiştirilmeli, güçlü şifreleme açılmalı, gerekiyorsa MAC filtreleme eklenmeli ve yan yana çalışan AP'ler çakışmayan radyo kanallarına ayarlanmalıdır. Yerel ağı telefon veya geniş bant hatlarına bağlamada ise bilgisayardaki dijital veriyi telefon hattı için analog sinyale çeviren ADSL modemler (Splitter ile telefon/veri hattını ayıran) ve LAN-WAN arası dijital çerçeve dönüşümü yapan CSU/DSU modemler kullanılır.",
+      "bulletPoints": [
+        "AP, kablosuz tarafta radyo frekansını (RF) bağlı tüm istemciler arasında paylaştırdığı için bu yönüyle hub mantığına benzer.",
+        "PoE teknolojisi tek bir bükümlü çift Ethernet kablosu üzerinden hem veri hem de elektrik enerjisi taşır.",
+        "Birden fazla erişim noktası aynı kapsama alanında çalışıyorsa girişimi (paraziti) önlemek için farklı kanallar seçilmelidir.",
+        "CSU/DSU modemler yerel ağ çerçevelerini geniş alan ağı (WAN) dijital sinyallerine dönüştürür ve fiziksel katman hata tespiti yapar."
+      ],
+      "examTip": "Yazılılarda PoE kısaltmasının açılımı ve işlevi, SSID'nin ne olduğu, AP güvenlik adımları ve ADSL ile CSU/DSU modem farkı sorulur.",
+      "commonMistake": "Erişim noktalarını (AP) yönlendirici (Router) ile karıştırmak veya AP'yi kutudan çıkan varsayılan yönetici şifresi ve varsayılan SSID ile ağa bırakmak.",
+      "codeExample": ":: Access Point (AP) Temel Kurulum Adımları:\n:: 1) Ethernet kablosuyla bağla (PoE varsa adaptör gerekmez).\n:: 2) Tarayıcıdan varsayılan yönetim IP'sine gir (ör. 192.168.1.1 / 192.168.0.1).\n:: 3) Varsayılan admin şifresini değiştir, özel bir SSID adı tanımla.\n:: 4) Güçlü kablosuz şifreleme ve gerekirse MAC filtreleme etkinleştir.\n:: 5) Yakın AP'lerle çakışmayacak kanal seç.",
+      "textDiagram": "ADSL Modem ve Access Point Bağlantı Şeması:\n\n[Telefon Hattı] --> [ADSL Splitter] --(Ses)--> [Telefon]\n                          |\n                        (Veri)\n                          v\n                    [ADSL Modem] ---> [Switch] ---> [PoE AP] ~~~Wi-Fi~~~> [İstemciler]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "T568B standardına göre hazırlanacak bir RJ-45 Ethernet kablosunda 1, 2 ve 3 numaralı pinlere sırasıyla hangi renk teller yerleştirilmelidir?",
+      "options": [
+        "Beyaz/Yeşil, Yeşil, Beyaz/Turuncu",
+        "Beyaz/Turuncu, Turuncu, Beyaz/Yeşil",
+        "Turuncu, Beyaz/Turuncu, Mavi",
+        "Beyaz/Mavi, Mavi, Beyaz/Yeşil"
+      ],
+      "correctIndex": 1,
+      "explanation": "T568B diziliminde 1. pin Beyaz/Turuncu, 2. pin Turuncu ve 3. pin Beyaz/Yeşil şeklindedir. Bir ucu T568A diğer ucu T568B yapılırsa çapraz kablo elde edilir."
+    },
+    {
+      "question": "Aynı ağ teknolojisine sahip cihazların haberleşmesinde tek bir bükümlü çift Ethernet kablosu üzerinden hem veri hem de elektrik gücü iletilmesini sağlayan teknoloji nedir?",
+      "options": [
+        "ADSL",
+        "PoE (Power Over Ethernet)",
+        "SSID",
+        "OSPF"
+      ],
+      "correctIndex": 1,
+      "explanation": "PoE (Power Over Ethernet) desteği bulunan erişim noktaları, IP kameralar ve IP telefonlar ek elektrik kablosuna ihtiyaç duymadan Ethernet kablosundan enerji alır."
+    },
+    {
+      "question": "OSI modelinin 2. katmanında (Veri Bağı) çalışan ve gelen veri çerçevelerini yalnızca hedef MAC adresinin bağlı olduğu porta ileterek çarpışma alanlarını ayıran LAN cihazı hangisidir?",
+      "options": [
+        "Dağıtıcı (Hub)",
+        "Tekrarlayıcı (Repeater)",
+        "Anahtar (Switch)",
+        "ADSL Splitter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anahtar (Switch), dinamik MAC adres tablosu tutarak her portu ayrı çarpışma etki alanı haline getirir; Hub ise veriyi tüm portlara yayar."
+    },
+    {
+      "question": "Yönlendiricilerde kullanılan RIP ve OSPF dinamik yönlendirme protokolleriyle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "RIP protokolü en fazla 15 atlama (hop) sayısını destekler, 16 ulaşılamaz kabul edilir.",
+        "OSPF protokolü yalnızca 15 atlamaya kadar olan küçük ağlarda çalışır.",
+        "RIP her 10 saniyede yalnızca küçük 'hello' paketleri gönderir.",
+        "OSPF uzaklık-vektör algoritması kullanır ve yönlendirme tablosu tutmaz."
+      ],
+      "correctIndex": 0,
+      "explanation": "RIP uzaklık-vektör tabanlıdır ve maksimum 15 atlama sınırına sahiptir. OSPF ise SPF algoritmasını kullanır, 10 saniyede bir hello paketi gönderir ve atlama sınırı yoktur."
+    },
+    {
+      "question": "Hazırlanan bir Cat6 Ethernet kablosunda kopuk tel, kısa devre veya pin dizilim hatası olup olmadığını ağ haritasıyla birlikte en ayrıntılı biçimde ölçen araç hangisidir?",
+      "options": [
+        "Kablo sıkma pensesi",
+        "Dijital kablo test cihazı / Fluke testi",
+        "Kablo soyucu",
+        "CSU/DSU dönüştürücü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dijital kablo test cihazları açık devre, çapraz bağlantı ve kopuk tel tespiti yapabilir; Fluke testi ise standartlara uygunluk ve kablo kalitesi ölçümünde kullanılır."
+    }
+  ]
+}

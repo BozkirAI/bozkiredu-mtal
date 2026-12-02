@@ -1,0 +1,120 @@
+{
+  "id": "10-bilisim-ntp-u2",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesne Tabanlı Programlama",
+  "unitNumber": 2,
+  "title": "Kapsülleme ve Erişim Belirleyiciler",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Kapsülleme (Encapsulation) ve Veri Gizleme",
+      "coreIdea": "Kapsülleme, bir sınıfın içindeki verilerin dış dünyadan doğrudan ve kontrolsüz biçimde değiştirilmesini engelleyip, bu verilere yalnızca belirli kurallar çerçevesinde erişim sağlamaktır. Örneğin bir banka hesabının bakiyesi veya bir öğrencinin sınav notu dışarıdan doğrudan eksi değer olarak atanmamalıdır. Alanlar gizlenir (private yapılır), dışarıyla iletişim ise denetimli metotlar veya özellikler (property) aracılığıyla kurulur.",
+      "examTip": "Yazılılarda kapsüllemenin amacı sorulduğunda 'veri güvenliği, hatalı veri girişini engelleme ve sınıf içi değişimi dışarıdan gizleme' maddelerini vurgula.",
+      "codeExample": "class BankaHesabi\n{\n    private double _bakiye;\n\n    public void ParaYatir(double miktar)\n    {\n        if (miktar > 0)\n            _bakiye += miktar;\n    }\n\n    public double BakiyeGetir()\n    {\n        return _bakiye;\n    }\n}",
+      "textDiagram": "  Dış Kod ---> [ public Bakiye Property / Metot ] ---> (Kontrol: >= 0 mı?)\n                                                             |\n                                                             v\n                                                    [ private _bakiye ]",
+      "commonMistakes": [
+        "Tüm alanları kolaylık olsun diye 'public' yapıp kapsülleme ilkesini tamamen bozmak.",
+        "Sınıf içinde doğrulama yazmadan gelen değeri doğrudan alana aktarmak."
+      ]
+    },
+    {
+      "heading": "Erişim Belirleyiciler (Access Modifiers)",
+      "coreIdea": "Erişim belirleyiciler, bir sınıfın veya sınıf üyelerinin programın hangi bölümlerinden görülebileceğini belirler. 'public' her yerden erişime izin verir. 'private' yalnızca tanımlandığı sınıfın süslü parantezleri içinden erişilmesini sağlar. 'protected' tanımlandığı sınıf ve ondan kalıtım alan alt sınıflara açıktır. 'internal' ise yalnızca aynı proje (derleme birimi) içindeki kodların erişimine izin verir.",
+      "examTip": "C# sınavlarında en çok sorulan detaylardan biri varsayılan erişim belirleyicidir: sınıf üyeleri yazılmazsa 'private', en dış sınıflar yazılmazsa 'internal' kabul edilir.",
+      "codeExample": "class Personel\n{\n    private string _tcKimlik;      // Sadece Personel içinden erişilir\n    protected int _tabanMaas;      // Personel ve alt sınıflardan erişilir\n    internal string SubeKodu;      // Aynı proje içinden erişilir\n    public string AdSoyad;         // Her yerden erişilir\n}",
+      "textDiagram": "+-------------+-------------+------------------+---------------+\n| Belirleyici | Aynı Sınıf  | Türeyen Alt Sınıf| Dış Proje     |\n+-------------+-------------+------------------+---------------+\n| private     | Evet        | Hayır            | Hayır         |\n| protected   | Evet        | Evet             | Hayır         |\n| internal    | Evet        | Aynı proje ise   | Hayır         |\n| public      | Evet        | Evet             | Evet          |\n+-------------+-------------+------------------+---------------+",
+      "commonMistakes": [
+        "Erişim belirleyici yazılmamış bir sınıf alanının otomatik 'public' olduğunu sanmak (aslında 'private' olur).",
+        "'private' ve 'protected' farkını karıştırıp alt sınıftan 'private' alana erişmeye çalışmak."
+      ]
+    },
+    {
+      "heading": "C# Property (Özellik) Yapısı: get ve set",
+      "coreIdea": "C# dilinde her alan için ayrı Get ve Set metotları yazmak yerine Property (Özellik) yapısı kullanılır. Property dışarıdan bir değişken gibi okunup yazılır ama arka planda iki blok çalıştırır: 'get' bloğu değeri okumak için 'return' kullanır, 'set' bloğu ise dışarıdan atanan yeni değeri temsil eden 'value' anahtar sözcüğünü kontrol ederek gizli alana (backing field) aktarır.",
+      "examTip": "Bir property içinde 'set' bloğunun sağdaki yeni değeri 'value' anahtar sözcüğüyle yakaladığını ve alan adıyla property adının büyük/küçük harfle ayrıldığını unutma.",
+      "codeExample": "class OgrenciNotu\n{\n    private int _not;\n\n    public int Not\n    {\n        get { return _not; }\n        set\n        {\n            if (value >= 0 && value <= 100)\n                _not = value;\n            else\n                _not = 0;\n        }\n    }\n}",
+      "commonMistakes": [
+        "Property içindeki 'get' veya 'set' bloğunda gizli alan (_not) yerine property adının kendisini (Not) yazarak sonsuz özyineleme (StackOverflowException) oluşturmak.",
+        "'set' bloğu içinde gelen değeri almak için 'value' yerine parametre adı uydurmaya çalışmak."
+      ]
+    },
+    {
+      "heading": "Otomatik Özellikler, Salt Okunur Alanlar ve Sabitler",
+      "coreIdea": "Özel bir doğrulama kuralı gerekmiyorsa C# gizli alanı arka planda kendisi oluşturur; buna otomatik özellik (auto-implemented property) denir ve '{ get; set; }' şeklinde yazılır. Sadece sınıf içinden değiştirilip dışarıdan yalnızca okunmasını istediğimiz veriler için '{ get; private set; }' kullanılır. Ayrıca program boyunca hiç değişmeyecek sabitler için 'const', yalnızca yapıcı metotta bir kez atanabilen değerler için 'readonly' tercih edilir.",
+      "examTip": "Sadece okunabilir (read-only) özellik istendiğinde 'set' bloğunu tamamen kaldırmak ya da 'private set' yapmak arasındaki farkı bilmek büyük avantaj sağlar.",
+      "codeExample": "class UrunKarti\n{\n    public const double KdvOrani = 0.20;      // Derleme zamanı sabiti\n    public readonly string Barkod;            // Sadece yapıcıda atanır\n\n    public string Ad { get; set; }            // Otomatik özellik\n    public int Stok { get; private set; }     // Dışarıya salt okunur\n\n    public UrunKarti(string barkod, int ilkStok)\n    {\n        Barkod = barkod;\n        Stok = ilkStok;\n    }\n}",
+      "commonMistakes": [
+        "'const' ile tanımlanan bir sabitin değerini yapıcı metot içinde değiştirmeye çalışmak.",
+        "'{ get; private set; }' olan bir özelliğe sınıf dışından değer atamaya çalışmak."
+      ]
+    },
+    {
+      "heading": "Yapıcı Metot ve Özellik Doğrulamasının Birlikte Kullanımı",
+      "coreIdea": "Sınıf tasarlanırken sık yapılan bir hata, doğrulama kurallarını sadece özellik (property) içine yazıp yapıcı metotta doğrudan gizli alana atama yapmaktır. Bu durum, nesne oluşturulurken geçersiz verinin sızmasına yol açar. Doğru yaklaşımda yapıcı metot içinde gizli alan yerine doğrudan özellik (this.Yas = yas;) üzerinden atama yapılır; böylece nesne ilk oluşturulduğu anda da aynı doğrulama kuralı çalışır.",
+      "examTip": "Atölye uygulamalarında yapıcı metot üzerinden hatalı veri gönderildiğinde de sınıfın kendini koruduğunu göstermek için atamayı Property üzerinden yap.",
+      "codeExample": "class Oyuncu\n{\n    private int _can;\n\n    public int Can\n    {\n        get { return _can; }\n        set { _can = (value < 0) ? 0 : value; }\n    }\n\n    public Oyuncu(int baslangicCan)\n    {\n        // _can = baslangicCan yerine Property çağrılır:\n        Can = baslangicCan;\n    }\n}",
+      "commonMistakes": [
+        "Doğrulama kodunu hem yapıcı metotta hem de 'set' bloğunda iki kez yazarak kod tekrarı yapmak.",
+        "Yapıcı metotta doğrudan '_can = baslangicCan;' yazıp Property doğrulamasını atlamak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "C# dilinde bir sınıfın içinde erişim belirleyici yazılmadan tanımlanan bir alan (field) varsayılan olarak hangi erişim düzeyine sahip olur?",
+      "options": [
+        "public",
+        "private",
+        "protected",
+        "internal"
+      ],
+      "correctIndex": 1,
+      "explanation": "C# kuralına göre bir sınıf içindeki üyeler (alanlar, metotlar) erişim belirleyici yazılmadığında varsayılan olarak 'private' kabul edilir."
+    },
+    {
+      "question": "Bir property (özellik) tanımlanırken 'set' bloğuna dışarıdan gönderilen yeni değeri yakalamak için hangi özel anahtar sözcük kullanılır?",
+      "options": [
+        "this",
+        "param",
+        "value",
+        "return"
+      ],
+      "correctIndex": 2,
+      "explanation": "C# özelliklerinin 'set' erişimcisi içinde atanan değeri otomatik olarak temsil eden örtük değişken adı 'value'dur."
+    },
+    {
+      "question": "Aşağıdaki özellik tanımlarından hangisi sınıf dışından yalnızca okunabilir, ancak sınıf içindeki metotlardan değiştirilebilir bir yapı sağlar?",
+      "options": [
+        "public int Puan { get; set; }",
+        "public int Puan { private get; set; }",
+        "public int Puan { get; private set; }",
+        "private int Puan { get; set; }"
+      ],
+      "correctIndex": 2,
+      "explanation": "'{ get; private set; }' tanımında okuma işlemi (get) herkese açık, yazma işlemi (private set) ise yalnızca tanımlandığı sınıfın içine açıktır."
+    },
+    {
+      "question": "Aşağıdaki property kodunda program çalıştırıldığında ne olur?\n\npublic int Yas\n{\n    get { return Yas; }\n    set { Yas = value; }\n}",
+      "options": [
+        "Değeri normal şekilde okur ve yazar",
+        "Yas alanı otomatik 0 değerini alır",
+        "Sonsuz döngüye girerek StackOverflowException hatası verir",
+        "Yalnızca okunabilir bir özellik oluşturur"
+      ],
+      "correctIndex": 2,
+      "explanation": "'get' veya 'set' bloğu gizli bir alan (_yas) yerine yine aynı property adını (Yas) çağırırsa metot sürekli kendini çağırır ve yığın taşması (StackOverflowException) hatası oluşur."
+    },
+    {
+      "question": "Değeri sadece nesne oluşturulurken yapıcı metot içinde bir kez atanabilen ve sonrasında değiştirilemeyen sınıf alanı hangi anahtar sözcükle tanımlanır?",
+      "options": [
+        "static",
+        "readonly",
+        "internal",
+        "protected"
+      ],
+      "correctIndex": 1,
+      "explanation": "'readonly' alanlar tanımlandıkları satırda veya sınıfın yapıcı metodunda değer alabilir, ardından değiştirilemez. 'const' ise yalnızca tanımlandığı yerde sabit değer alabilir."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "11-bilisim-sis-u4",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sunucu İşletim Sistemleri",
+  "unitNumber": 4,
+  "title": "Sunucu Dizin Hizmeti (Active Directory) Yapısı",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Active Directory Kavramları ve Hiyerarşik Mimari",
+      "coreIdea": "Active Directory Domain Services (AD DS), kurumsal ağdaki kullanıcıları, bilgisayarları, yazıcıları ve güvenlik izinlerini tek bir merkezî veritabanı üzerinden yönetip kimlik doğrulaması sağlayan dizin hizmetidir.",
+      "bulletPoints": [
+        "Etki alanı (Domain), aynı güvenlik politikalarını ve veritabanını paylaşan nesnelerin mantıksal sınırıdır; adı İngilizce karakterlerle, en az iki parçalı ve nokta ile ayrılmış biçimde (ör. kampus.local) tanımlanır.",
+        "Üst etki alanının (Parent Domain) ad kökünü devralarak genişleyen alt etki alanları (Child Domain) bir araya gelerek Ağaç (Tree) yapısını oluşturur.",
+        "Farklı ad köklerine sahip birden çok ağacın ortak güven ilişkisi ve ilk yönetici otoritesi altında birleştiği en kapsamlı yapı Orman (Forest) olarak adlandırılır.",
+        "Domain Controller (DC) dizin veritabanını barındırıp kimlik doğrulaması yapar; Additional DC (ADC) ise DC'nin birebir kopyasını eş zamanlı tutarak olası arızalarda hizmetin kesintisiz sürmesini sağlar.",
+        "Global Catalog (Genel Katalog), orman içindeki tüm nesnelere ait temel nitelikleri özetleyerek etki alanları arası hızlı sorgulamaları yürütür."
+      ],
+      "examTip": "Okul yazılılarında en sık karşılaştırılan üçlü ADC, Tree ve Forest'tır: ADC bir sunucu rolüdür (DC yedeğidir); aynı isim kökünü paylaşan etki alanı grubu Tree, farklı isim köklerini bile kapsayan en geniş çatı ise Forest'tır.",
+      "commonMistake": "Additional DC (ADC) sunucusunun pasif bir dosya yedeği gibi beklediğini sanmak hatalıdır; ADC aktif biçimde DC ile çoğaltma (replikasyon) yapar ve DC devre dışı kaldığında kimlik doğrulamayı sürdürür.",
+      "textDiagram": "[ FOREST (Orman) - En Geniş Yönetim Sınırı ]\n  |\n  +-- [ TREE 1: kampus.local ]\n  |     |-- Parent Domain : kampus.local  <-- DC (Global Catalog) <==> ADC (Yedek DC)\n  |     +-- Child Domain  : lab.kampus.local\n  |\n  +-- [ TREE 2: atolye.local ]  (Farklı isim kökü, aynı Forest içinde)"
+    },
+    {
+      "heading": "Active Directory (AD DS) Kurulumu ve Yapılandırma Adımları",
+      "coreIdea": "Bir Windows Server makinesinin Domain Controller (DC) hâline getirilmesi için önce sabit IP/DNS yapılandırması yapılmalı, ardından AD DS rolü yüklenip sunucu yükseltme sihirbazı tamamlanmalıdır.",
+      "bulletPoints": [
+        "Kurulum öncesinde sunucuya statik IP verilmeli ve birincil DNS adresi olarak sunucunun kendi IP'si veya 127.0.0.1 geri döngü adresi tanımlanmalıdır.",
+        "Sunucu Yöneticisi üzerinden 'Active Directory Domain Services' rolü kurulduktan sonra uyarı bayrağından 'Bu sunucuyu etki alanı denetleyicisi olarak yükselt' adımı başlatılır.",
+        "Dağıtım sihirbazında ortama göre 'Yeni orman ekle' (ilk DC), 'Var olan ormana yeni etki alanı ekle' (Child/Tree) veya 'Var olan etki alanına etki alanı denetleyicisi ekle' (ADC) seçilir.",
+        "Orman ve etki alanı işlev düzeyleri, ortamda çalışacak en eski DC işletim sistemine göre belirlenir; DNS Sunucusu, Genel Katalog ve kurtarma modu için DSRM parolası tanımlanır.",
+        "Dizin veritabanı ile günlükler varsayılan olarak C:\\Windows\\NTDS, ilke ve oturum betikleri ise C:\\Windows\\SYSVOL klasöründe saklanır; DC üzerinde yalnızca yönetici grubu üyeleri oturum açabilir."
+      ],
+      "examTip": "Yazılılarda ve laboratuvar uygulamalarında iki kritik klasör yolu mutlaka sorulur: AD veritabanı ve günlükleri 'C:\\Windows\\NTDS' altında, Grup İlkesi şablonları ve betikler ise 'C:\\Windows\\SYSVOL' altında tutulur.",
+      "commonMistake": "Sunucuya dinamik (DHCP) IP bırakarak veya DNS adresini boş geçerek AD DS kurmaya çalışmak önkoşul denetiminde ya da istemci katılımında ad çözümleme hatalarına yol açar.",
+      "codeExample": "# PowerShell ile AD DS Rolünü Kurma ve Yeni Orman (kampus.local) Oluşturma\nInstall-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools\n\n# Sunucuyu ilk Domain Controller olarak yükseltme (DSRM parolası istenir)\nInstall-ADDSForest `\n  -DomainName \"kampus.local\" `\n  -DomainNetbiosName \"KAMPUS\" `\n  -DatabasePath \"C:\\Windows\\NTDS\" `\n  -LogPath \"C:\\Windows\\NTDS\" `\n  -SysvolPath \"C:\\Windows\\SYSVOL\" `\n  -InstallDns:$true"
+    },
+    {
+      "heading": "İstemci Bilgisayarı Etki Alanına (Domain) Üye Yapma",
+      "coreIdea": "İstemci bilgisayarların Active Directory kaynaklarını ve merkezi oturum açmayı kullanabilmesi için ağ üzerinden DC ile haberleşmesi, doğru DNS sunucusunu göstermesi ve etki alanına katılması gerekir.",
+      "bulletPoints": [
+        "İstemci bilgisayarın TCP/IP ayarlarında tercih edilen DNS sunucusu adresi, AD etki alanı adını çözümleyen DC/DNS sunucusunun IP adresiyle birebir aynı olmalıdır.",
+        "Etki alanına katılacak istemcide etki alanı desteğine sahip (Pro, Enterprise veya Education gibi) bir işletim sistemi sürümü bulunmalıdır; Home sürümleri domain üyesi olamaz.",
+        "Sistem Özellikleri -> Bilgisayar Adı -> Değiştir penceresinde 'Etki Alanı' kutusuna 'kampus.local' yazılıp onaylandığında DC'deki yetkili yönetici kimlik bilgileri istenir.",
+        "Katılım onayından sonra istemci yeniden başlatılır ve oturum açma ekranında 'ETKI_ALANI\\kullanici' (NetBIOS) ya da 'kullanici@etki_alani' (UPN) biçiminde giriş yapılır."
+      ],
+      "examTip": "Laboratuvarda istemci bilgisayarı domaine alırken 'Etki alanı denetleyicisine ulaşılamadı' hatası alıyorsan ilk bakacağın yer istemcinin DNS IP adresidir; ağ geçidi veya dış DNS yazılıysa DC bulunamaz.",
+      "commonMistake": "İstemcinin DNS sunucusu alanına modem/ISP DNS'ini (ör. 8.8.8.8) yazmak, '.local' gibi yerel AD etki alanı adlarının çözümlenememesine ve domaine katılamamaya neden olur.",
+      "codeExample": "# İstemcide PowerShell ile DNS ayarlama ve Etki Alanına Katılma\nSet-DnsClientServerAddress -InterfaceAlias \"Ethernet\" -ServerAddresses \"192.168.1.254\"\n\n# Bilgisayar adını 'istemci1' yapıp 'kampus.local' etki alanına ekleme ve yeniden başlatma\nAdd-Computer -DomainName \"kampus.local\" -NewName \"istemci1\" -Credential KAMPUS\\Administrator -Restart"
+    },
+    {
+      "heading": "Active Directory Kullanıcı Hesapları ve Parola Yönetimi",
+      "coreIdea": "AD etki alanında çalışan kullanıcıların kimlik bilgileri, oturum açma kısıtlamaları ve parola güvenlik kuralları 'Active Directory Kullanıcı ve Bilgisayarları' (dsa.msc) veya komut satırı araçlarıyla yönetilir.",
+      "bulletPoints": [
+        "Yeni kullanıcı oluştururken 'Tam adı' ve etki alanında girişte kullanılacak 'Kullanıcı oturum açma adı' alanlarının doldurulması zorunludur.",
+        "Parola ekranında güvenlik ihtiyacına göre 'Kullanıcı bir sonraki oturumda parola değiştirmeli', 'Kullanıcı parolayı değiştiremez' veya 'Parola her zaman geçerli olsun' seçenekleri işaretlenebilir.",
+        "İşten ayrılan ya da geçici olarak engellenen personel için 'Hesap devre dışı' seçeneği kullanılarak kullanıcının dosyaları korunup oturum açması durdurulabilir.",
+        "Kullanıcı Özellikleri -> Hesap sekmesi altından personelin yalnızca belirli mesai saatlerinde (Oturum Açma Saatleri) veya belirli bilgisayarlarda oturum açması sınırlandırılabilir.",
+        "Çok sayıda kullanıcı hesabı grafik arayüz yerine PowerShell veya komut satırındaki 'net user', 'dsadd user' ve 'New-ADUser' komutlarıyla hızlıca oluşturulabilir."
+      ],
+      "examTip": "Okul sınavlarında 'Kullanıcıya ilk girişte kendi şifresini belirletmek için hangi seçenek işaretlenir?' sorusunun cevabı 'Kullanıcı bir sonraki oturumda parola değiştirmeli' seçeneğidir.",
+      "commonMistake": "Kullanıcıyı geçici olarak engellemek için hesabı tamamen silmek büyük risk taşır; hesabın SID kimliği ve erişim izinleri kaybolacağı için silmek yerine 'Hesap Devre Dışı' yapılmalıdır.",
+      "codeExample": "# Komut Satırı ve PowerShell ile Kullanıcı Oluşturma Örnekleri\nnet user kullanici1 Password1 /add\n\n# Belirli bir OU içine dsadd ile kullanıcı ekleme\ndsadd user \"cn=kullanici3,ou=B_Binasi,ou=Kampus,dc=kampus,dc=local\" -pwd Password1\n\n# PowerShell ActiveDirectory modülü ile kullanıcı oluşturma\nNew-ADUser -Name \"Cahit Arf\" -SamAccountName \"cahitarf\" -AccountPassword (ConvertTo-SecureString \"Password1\" -AsPlainText -Force) -Enabled $true"
+    },
+    {
+      "heading": "AD Grup Hesapları, Yerleşik Gruplar ve Üye Bilgisayarlar",
+      "coreIdea": "Grup hesapları, kullanıcıları ve bilgisayarları ortak yetki kümeleri altında toplayarak klasör, yazıcı ve yönetim izinlerini tek tek kullanıcılar yerine toplu biçimde atamayı sağlar.",
+      "bulletPoints": [
+        "Grup Kapsamı (Scope) grubun etki sınırını belirler: Yerel Etki Alanı (yalnızca kendi domaini), Genel/Global (güvenilir diğer domainler) ve Evrensel/Universal (tüm orman).",
+        "Grup Türü (Type) kullanım amacını ayırır: Güvenlik (Security) grupları kaynaklara izin ve yetki atamak için, Dağıtım (Distribution) grupları ise e-posta dağıtım listeleri için kullanılır.",
+        "Enterprise Admins tüm orman genelinde, Domain Admins yalnızca kendi etki alanında tam yetkiye sahiptir; Domain Users ise standart yetkilerle kısıtlı çalışanları barındırır.",
+        "Domain Computers grubu etki alanına katılmış makineleri içerir; Group Policy Creator Owners grubu ise GPO oluşturma, düzenleme ve silme yetkisi taşır.",
+        "Etki alanına katılan istemciler varsayılan olarak 'Computers' dizinine düşer ve yönetici tarafından ilgili yapısal birimlere taşınarak bilgisayar ilkeleriyle denetlenebilir."
+      ],
+      "examTip": "Yazılılarda Dağıtım (Distribution) ve Güvenlik (Security) grubu farkı sık sorulur: Paylaşılan klasöre veya yazıcıya izin vereceksen kesinlikle 'Güvenlik' grubu seçilmelidir; Dağıtım grubuna NTFS/paylaşım yetkisi verilemez.",
+      "commonMistake": "Standart bir çalışana yalnızca bir dosya paylaşım izni vermek için onu 'Domain Admins' grubuna eklemek tüm etki alanı güvenliğini tehlikeye atar; bunun yerine ayrı bir güvenlik grubu oluşturulmalıdır.",
+      "textDiagram": "+---------------------------+----------------------------------------------------+\n| Yerleşik AD Grubu         | Yetki ve Sorumluluk Sınırı                         |\n+---------------------------+----------------------------------------------------+\n| Enterprise Admins         | Tüm Orman (Forest) ve alt domainlerde tam yetki    |\n| Domain Admins             | Yalnızca kendi Domain'i içinde tam yönetim yetkisi |\n| Domain Users              | Etki alanındaki standart (kısıtlı) kullanıcılar    |\n| Domain Computers          | Etki alanına üye tüm istemci ve sunucu makineler   |\n| Group Policy Creator Own. | Grup İlkesi Nesneleri (GPO) oluşturma/düzenleme    |\n+---------------------------+----------------------------------------------------+\nGrup Kapsamları: Domain Local (Tek domain) | Global (Güvenli domainler) | Universal (Tüm Forest)"
+    },
+    {
+      "heading": "Yapısal Birimler (Organizational Unit - OU) Tasarımı",
+      "coreIdea": "Yapısal birimler (OU), kullanıcı, grup ve üye bilgisayarları kurumun fiziksel binalarına veya departmanlarına göre düzenleyerek Grup İlkesi (GPO) ve yetki devrinin uygulanmasını sağlayan mantıksal kapsayıcılardır.",
+      "bulletPoints": [
+        "Varsayılan 'Users' ve 'Computers' klasörlerine doğrudan GPO bağlanamadığı için yöneticiler kendi OU hiyerarşisini oluşturup nesneleri bu birimlere taşır veya doğrudan içinde üretir.",
+        "OU oluştururken 'Kapsayıcıyı yanlışlıkla silmeye karşı koru' kutucuğunun işaretlenmesi, içinde yüzlerce hesap bulunan birimlerin kazara silinmesini önler.",
+        "Büyük yapılarda 'Kampus' ana OU'su altında 'A_Binasi', 'B_Binasi', 'Merkez' gibi alt OU'lar ve bunların içinde 'BilgiIslem', 'Muhasebe' gibi iç içe birimler kurulabilir.",
+        "OU'lar hem 'Active Directory Kullanıcı ve Bilgisayarları' grafik arayüzünden hem de komut satırından 'dsadd ou' veya PowerShell 'New-ADOrganizationalUnit' ile oluşturulabilir."
+      ],
+      "examTip": "Sınavlarda 'Users' dizini ile 'OU' arasındaki en önemli fark sorulabilir: Yapısal birimlere (OU) doğrudan Grup İlkesi (GPO) bağlanabilir ve yönetim yetkisi devredilebilir, standart 'Users' ve 'Computers' konteynerlerine GPO bağlanamaz.",
+      "commonMistake": "İç içe OU yapısını yalnızca görsel düzen için kurup GPO'ları hep en üstteki etki alanına bağlamak, departmanlara özel kısıtlama yapmayı zorlaştırır.",
+      "codeExample": "# Komut Satırı (dsadd) ve PowerShell ile OU ve Alt OU Oluşturma\ndsadd ou \"ou=C_Binasi,ou=Kampus,dc=kampus,dc=local\"\n\n# PowerShell ile Kampus ve altinda A_Binasi OU'su oluşturma\nNew-ADOrganizationalUnit -Name \"Kampus\" -Path \"DC=kampus,DC=local\" -ProtectedFromAccidentalDeletion $true\nNew-ADOrganizationalUnit -Name \"A_Binasi\" -Path \"OU=Kampus,DC=kampus,DC=local\""
+    },
+    {
+      "heading": "Grup İlkelerinde Yetki Önceliği (LSDOU), Devralma ve Zorlama",
+      "coreIdea": "Active Directory ortamında birden fazla Grup İlkesi Nesnesi (GPO) aynı nesneyi etkileyebilir; çakışma durumunda hangi ayarın geçerli olacağını LSDOU uygulama sırası ve devralma kuralları belirler.",
+      "bulletPoints": [
+        "İlkeler sırasıyla Yerel (Local) -> Site -> Etki Alanı (Domain) -> Yapısal Birim (OU) yönünde, yani dıştan içe doğru uygulanır; son uygulanan ilke öncekiyle çelişirse onu ezer.",
+        "Etki alanında özel bir GPO yoksa tüm kullanıcı ve bilgisayarlara varsayılan 'Default Domain Policy' ayarları uygulanır; DC sunucularına özel ayarlar ise 'Default Domain Controllers Policy' içindedir.",
+        "Bir alt OU'nun üst birimlerden gelen ilkeleri alması istenmiyorsa o OU üzerinde 'Devralmayı Engelle' (Block Inheritance) etkinleştirilir ve simge üzerinde mavi ünlem (!) görünür.",
+        "Üst birimdeki bir GPO'nun 'Devralmayı Engelle' ayarına takılmadan alt OU'lara ulaşması için o GPO bağlantısında 'Zorlanmış' (Enforced) seçeneği işaretlenir ve kilit simgesi belirir."
+      ],
+      "examTip": "Yazılı sınavlarda LSDOU çakışma tablosu soruları çok çıkar: Yerel -> Domain -> Dış OU -> İç OU sırasında en son uygulanan (kullanıcı/bilgisayara en yakın iç OU) ilke, çakışan ayarlarda önceliklidir; ancak farklı ayarlar birleşerek (kümülatif) uygulanır.",
+      "commonMistake": "'Devralmayı Engelle' seçeneğinin üstten gelen Zorlanmış (Enforced) GPO'ları da durduracağını sanmak yanlıştır; Zorlanmış bağlantılar devralma engelini aşarak alt birimlere etki etmeyi sürdürür.",
+      "textDiagram": "[LSDOU Uygulama Sırası: Yerel -> Site -> Domain -> Dış OU -> İç OU]\n\n  (1) Yerel İlke     : A İzinli | B Yasak  | C İzinli\n  (2) Domain Policy  : A İzinli | B Yasak  | C İzinli | D Yasak\n  (3) Kampus (Dış OU): A İzinli | B İzinli | E Yasak\n  (4) A_Binasi(İç OU): A Yasak  | B İzinli | C İzinli\n  ----------------------------------------------------------\n  SONUÇ (kullanici1) : A Yasak  | B İzinli | C İzinli | D Yasak | E Yasak\n\n  [!] Mavi Ünlem = Devralmayı Engelle (Üst GPO'ları keser)\n  [Kilit]        = Zorlanmış / Enforced (Devralma engelini aşar)"
+    },
+    {
+      "heading": "Grup İlkesi Yönetimi (GPMC), GPO Düzenleme ve Sorun Giderme",
+      "coreIdea": "Grup İlkesi Yönetimi konsolu (gpmc.msc), GPO oluşturup OU'lara bağlamanın yanı sıra bilgisayar/kullanıcı bazlı politikaları düzenlemeyi ve istemcilere hangi ilkelerin yansıdığını test etmeyi sağlar.",
+      "bulletPoints": [
+        "GPO düzenleyicisi iki ana bölümden oluşur: 'Bilgisayar Yapılandırması' makinede kimin oturum açtığından bağımsız ayarları (ör. oturum açma uyarı mesajı), 'Kullanıcı Yapılandırması' ise kullanıcının girdiği tüm bilgisayarları etkileyen ayarları (ör. saati gizleme) yönetir.",
+        "Her ilke ayarında üç durum vardır: 'Yapılandırılmadı' (varsayılan sistem davranışı), 'Etkin' (ilke uygulanır) ve 'Devre Dışı Bırakıldı' (varsayılan özellik kapatılır).",
+        "İstemci bilgisayarda ilke değişikliklerini beklemeden hemen uygulamak için komut satırında 'gpupdate /force' komutu çalıştırılır.",
+        "İstemci üzerinde aktif olan GPO'ları metin olarak görmek için 'gpresult /r', grafiksel İlke Sonuç Kümesi için 'rsop.msc' kullanılır.",
+        "GPMC içindeki 'Grup İlkesi Modelleme' olası bir kullanıcı-bilgisayar eşleşmesini önceden simüle ederken, 'Grup İlkesi Sonuçları' ise gerçekleşmiş oturumların kesin raporunu sunar."
+      ],
+      "examTip": "Komutların görevlerini karıştırma: 'gpupdate /force' yeni ilkeleri istemciye hemen çeker, 'gpresult /r' ve 'rsop.msc' ise o istemciye hangi GPO'ların ve ayarların etki ettiğini raporlar.",
+      "commonMistake": "Kullanıcı Yapılandırması altında yapılan bir GPO'yu, içinde yalnızca bilgisayar hesaplarının bulunduğu bir OU'ya bağlamak; kullanıcı nesnesi o OU'da olmadığı sürece kullanıcı ayarları uygulanmaz.",
+      "codeExample": "# Sunucu ve İstemcide Grup İlkesi Yönetim / Teşhis Komutları\ngpmc.msc                  # Grup İlkesi Yönetimi konsolunu açar (Sunucu)\ngpupdate /force           # Değişen GPO'ları istemcide anında yeniler\ngpresult /r               # Uygulanan GPO özetini komut satırında listeler\ngpresult /h C:\\rapor.html # Ayrıntılı HTML GPO raporu üretir\nrsop.msc                  # İlke Sonuç Kümesi (RSoP) grafik aracını açar"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir Active Directory ormanında ana DC sunucusunun arızalanması durumunda hizmetin kesintiye uğramaması için onunla eş zamanlı çalışıp dizin veritabanının birebir kopyasını barındıran sunucu aşağıdakilerden hangisidir?",
+      "options": [
+        "Additional DC (ADC)",
+        "Global Katalog İstemcisi",
+        "Alt Etki Alanı (Child Domain)",
+        "Varsayılan Ağ Geçidi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Additional DC (ADC), mevcut Domain Controller ile eş zamanlı çoğaltma yaparak veritabanı kopyasını tutar ve birincil DC devre dışı kaldığında etki alanı görevlerini sürdürür."
+    },
+    {
+      "question": "Active Directory etki alanına katılmaya çalışan bir istemci bilgisayarda 'Etki alanı denetleyicisine ulaşılamadı' hatası alınıyorsa öncelikle hangi ağ ayarı kontrol edilmelidir?",
+      "options": [
+        "İstemcinin ekran çözünürlüğü ve masaüstü teması",
+        "İstemcinin tercih edilen DNS sunucusu IP adresinin DC/DNS sunucusuyla eşleşip eşleşmediği",
+        "İstemcideki yerel kullanıcı hesaplarının parola uzunluğu",
+        "Sunucuda C:\\inetpub\\wwwroot klasörünün varlığı"
+      ],
+      "correctIndex": 1,
+      "explanation": "İstemci bilgisayar etki alanı adını çözümleyip DC'yi bulabilmek için DNS sunucusu olarak AD etki alanını barındıran DNS/DC sunucusunun IP adresini kullanmalıdır."
+    },
+    {
+      "question": "Yalnızca kendi etki alanında geçerli olan ve paylaşılan klasörlere/yazıcılara erişim yetkisi atamak amacıyla oluşturulan bir Active Directory grubunun kapsamı ve türü nasıl seçilmelidir?",
+      "options": [
+        "Kapsam: Evrensel — Tür: Dağıtım",
+        "Kapsam: Genel — Tür: Dağıtım",
+        "Kapsam: Yerel Etki Alanı — Tür: Güvenlik",
+        "Kapsam: Evrensel — Tür: Geçici"
+      ],
+      "correctIndex": 2,
+      "explanation": "İzin ve yetkilendirme atamak için Güvenlik (Security) türü seçilir; yalnızca bulunulan etki alanıyla sınırlı kullanım için ise Yerel Etki Alanı (Domain Local) kapsamı tercih edilir."
+    },
+    {
+      "question": "Kampus OU'su içinde yer alan A_Binasi alt OU'sundaki bir kullanıcıya hem KampusGPO hem de A_BinasiGPO uygulanmaktadır. İki GPO aynı ayarı çelişecek şekilde yapılandırdığında (zorlama yokken) hangi ayar geçerli olur?",
+      "options": [
+        "Yerel ilke ayarı her zaman etki alanı ilkelerini ezer",
+        "A_BinasiGPO içindeki ayar, kullanıcıya en yakın iç yapısal birim olduğu için geçerli olur",
+        "İki ayar birbirini iptal eder ve sistem varsayılana döner",
+        "Default Domain Controllers Policy otomatik olarak devreye girer"
+      ],
+      "correctIndex": 1,
+      "explanation": "LSDOU kuralına göre ilkeler Yerel -> Site -> Domain -> Dış OU -> İç OU sırasıyla uygulanır; çelişen ayarlarda kullanıcıya en yakın son ilke (A_BinasiGPO) öncelik kazanır."
+    },
+    {
+      "question": "İstemci bilgisayarda yeni düzenlenen Grup İlkesi Nesnesi (GPO) ayarlarını beklemeden hemen uygulamak ve ardından etki eden politikaları komut satırında listelemek için sırasıyla hangi komutlar kullanılır?",
+      "options": [
+        "ipconfig /flushdns ve net user",
+        "gpupdate /force ve gpresult /r",
+        "dsa.msc ve dsadd ou",
+        "gpmc.msc ve mstsc"
+      ],
+      "correctIndex": 1,
+      "explanation": "'gpupdate /force' komutu güncel GPO ayarlarını istemciye anında çeker; 'gpresult /r' ise o oturuma uygulanan GPO ve güvenlik bilgilerini komut satırında özetler."
+    }
+  ]
+}

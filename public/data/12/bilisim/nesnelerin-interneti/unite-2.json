@@ -1,0 +1,146 @@
+{
+  "id": "12-bilisim-iot-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesnelerin İnterneti",
+  "unitNumber": 2,
+  "title": "Devre Elemanları, Mikrodenetleyiciler ve Sensörler",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Direnç, Renk Kodları ve LED Ön Direnci Hesabı",
+      "coreIdea": "Direnç (R), devredeki elektrik akımını sınırlandırmak ve gerilimi bölmek için kullanılan temel pasif devre elemanıdır ve birimi Ohm'dur (Ω). 4 bantlı dirençlerde ilk iki bant sayı değerini, üçüncü bant çarpanı, ayrı duran son bant ise toleransı gösterir; 5 ve 6 bantlı dirençlerde ilk üç bant sayı değeridir. İki direnç veya potansiyometre ile oluşturulan gerilim bölücü devresinde çıkış gerilimi V2 = Vs * R2 / (R1 + R2) formülüyle hesaplanır. Diyot yapısındaki LED'ler ise akımı tek yönde (anottan katoda) geçirir ve aşırı akımdan yanmamaları için mutlaka uygun ön dirençle bağlanır.",
+      "bulletPoints": [
+        "4 bantlı dirençte 3. bant çarpan, 5 bantlı dirençte 4. bant çarpandır; 6. bant sıcaklık katsayısını belirtir.",
+        "LED'in uzun bacağı anot (+), kısa bacağı katot (-) olup ters bağlandığında üzerinden akım geçmez ve ışık vermez.",
+        "Bir LED için ön direnç hesabı R = (Kaynak Gerilimi - LED Gerilimi) / LED Akımı formülüyle yapılır.",
+        "Seri bağlantıda LED gerilimleri toplanırken akım sabit kalır; paralel bağlantıda ise her kola akım bölünür."
+      ],
+      "examTip": "Yazılılarda 4 veya 5 bantlı bir direncin renkleri verilip Ohm değerini bulman ya da 5V/9V kaynakla çalışan kırmızı bir LED için ön direnç hesaplaman istenir; birimleri (mA -> A çevirmeyi) asla unutma.",
+      "commonMistake": "LED akımını mA (örneğin 20 mA) yerine doğrudan 20 Amper alarak ön direnç değerini bin kat küçük hesaplamak.",
+      "codeExample": "// Kırmızı LED için Ön Direnç Hesabı (5V Kaynak, V_led = 2V, I = 20 mA = 0.02 A)\nR = (5 - 2) / 0.02 = 150 Ohm\n\n// Gerilim Bölücü (4.5V kaynaktan 3.3V Wi-Fi modülü besleme, R1 = 1 kOhm)\n// 3.3 = 4.5 * R2 / (1 + R2)  =>  3.3 + 3.3*R2 = 4.5*R2  =>  1.2*R2 = 3.3\nR2 = 3.3 / 1.2 = 2.75 kOhm"
+    },
+    {
+      "heading": "Buzzer, Transistör, Röle, Motor Sürücü ve Optokuplör",
+      "coreIdea": "Mikrodenetleyici pinleri düşük akım ve gerilim (genellikle 3.3V veya 5V) sağladığı için yüksek güç çeken veya ses/hareket üreten yükler yardımcı elemanlarla sürülür. Buzzerlar sesli uyarı üretir: aktif buzzer sabit frekansta kendi devresiyle öterken, pasif buzzer farklı frekans sinyalleriyle melodi çalabilir. Transistörler (NPN, PNP) düşük akımla anahtarlama yaparken, röleler içindeki bobin mıknatıslandığında COM ucunu NC'den NO ucuna çekerek yüksek gerilimli cihazları izole biçimde kontrol eder. DC ve step motorların hız ve yön kontrolünde L293D/L293B gibi motor sürücüler, devreyi yüksek gerilim arızalarından tamamen ışıkla ayırmak içinse optokuplörler kullanılır.",
+      "bulletPoints": [
+        "Aktif buzzer sadece lojik 1 verildiğinde tek ton ses çıkarır; melodi ve farklı notalar için pasif buzzer gerekir.",
+        "Rölede COM ortak uç, NC normalde kapalı uç, NO ise bobin enerjilendiğinde temas edilen normalde açık uçtur.",
+        "L293D motor sürücü entegresi ile iki DC motorun hem dönüş yönü hem de PWM ile hızı bağımsız ayarlanabilir.",
+        "Optokuplör içindeki LED ve fototransistör sayesinde mikrodenetleyici ile yüksek güçlü yük arasında elektriksel yalıtım sağlar."
+      ],
+      "examTip": "Sınavda 'Mikrodenetleyici ile melodi çalmak için hangisi kullanılır?' sorusuna 'Pasif buzzer', 'Yüksek güç çeken devreyi ışıkla izole eden eleman nedir?' sorusuna 'Optokuplör' yanıtını vermeyi unutma.",
+      "commonMistake": "Röle bağlantısında yükün her zaman NC ucuna bağlandığını sanmak; cihazın tetiklendiğinde çalışması için COM ile NO uçları kullanılır.",
+      "textDiagram": "MİKRODENETLEYİCİ YÜK SÜRME MİMARİSİ:\n[MCU Pini (5V)] --> [Optokuplör (Işık Yalıtımı)] --> [Transistör] --> [Röle Bobini]\n                                                                          |\n                                                      (COM --- NO) ---> [220V Lamba / Motor]"
+    },
+    {
+      "heading": "Buton, Anahtar, Pull-Up/Pull-Down ve Breadboard",
+      "coreIdea": "Butonlar basıldığı sürece iki ucu birbirine bağlayan, bırakıldığında eski konumuna dönen giriş elemanlarıdır; anahtarlar ise konumunu kalıcı olarak korur. Mikrodenetleyici giriş pinlerinin boşta kalıp elektriksel gürültüden rastgele 0 veya 1 okumaması (kararsız durum) için Pull-Up ya da Pull-Down dirençleri kullanılır. Pull-Up bağlantısında butona basılmadığında pin lojik 1 (5V), basıldığında lojik 0 (GND) okur; Pull-Down bağlantısında ise tam tersi gerçekleşir. Devre kurulumları lehim gerektirmeyen breadboard üzerinde yapılır: kenarlardaki bus şeritleri güç dağıtımı için uzunlamasına bağlıyken, ortadaki soket şeritleri beşer delikli gruplar hâlinde bağlantılıdır.",
+      "bulletPoints": [
+        "Dört pinli butonlarda karşılıklı yakın iki bacak kendi içinde kısa devredir; bağlantı çapraz bacaklar arasında yapılır.",
+        "Pull-Up devresinde normal durum HIGH (1), basılı durum LOW (0); Pull-Down'da normal durum LOW (0), basılı durum HIGH (1)'dir.",
+        "Breadboard üzerindeki bus şeritler (+ ve - hatları) dikey/yatay güç beslemesi, orta soket şeritler ise eleman montajı içindir.",
+        "Fiziksel kurulum öncesi Tinkercad gibi simülatörlerde devre denemesi yapmak kısa devre ve yanma riskini ortadan kaldırır."
+      ],
+      "examTip": "Yazılı sınavlarda breadboard görseli üzerinde kırmızı ile işaretlenen güç hattının adı (Bus şerit) ile eleman takılan 5'li bölümün adı (Soket şerit) sıkça sorulur.",
+      "commonMistake": "Butonu breadboard'a dirençsiz doğrudan bağlayarak giriş pinini kararsız (floating) bırakmak ya da 5V ile GND'yi kısa devre etmek.",
+      "textDiagram": "PULL-UP ve PULL-DOWN MANTIK KARŞILAŞTIRMASI:\nPull-Up:    5V ---[10k]---+---[Buton]--- GND   (Basılı değil: 1 | Basılı: 0)\n                          |\n                       MCU Pin\n\nPull-Down:  GND --[10k]---+---[Buton]--- 5V    (Basılı değil: 0 | Basılı: 1)\n                          |\n                       MCU Pin"
+    },
+    {
+      "heading": "Mikrodenetleyici Mimarisi ve IoT Geliştirme Kartları",
+      "coreIdea": "Mikrodenetleyici; merkezî işlem birimi (MİB/mikroişlemci), RAM, programın kalıcı saklandığı ROM/Flash bellek, giriş/çıkış (G/Ç) portları, ADC/DAC çeviriciler ve zamanlayıcıları tek bir yongada birleştiren gömülü sistem yapısıdır. Harvard veya Von Neumann mimarisini temel alabilir. IoT uygulamalarında en yaygın kullanılan kartlar Arduino UNO, Arduino UNO Wi-Fi, NodeMCU ve ESP32'dir. Arduino UNO 16 MHz hızında, 32 KB Flash belleğe sahip olup ağ bağlantısı için harici modüle ihtiyaç duyar. NodeMCU (ESP8266 tabanlı) dahili Wi-Fi modülü ile öne çıkarken, ESP32 daha yüksek işlem gücü, Wi-Fi + Bluetooth desteği ve dahili sıcaklık, dokunma, Hall etkisi sensörleriyle profesyonel IoT projelerinde tercih edilir.",
+      "bulletPoints": [
+        "Mikroişlemci tek başına harici bellek ve G/Ç isterken, mikrodenetleyici tüm temel birimleri kendi içinde barındırır.",
+        "Arduino UNO USB üzerinden beslenir ve PWM destekler; ancak Wi-Fi özelliği olmadığı için doğrudan ağa çıkamaz.",
+        "NodeMCU (ESP8266), GPIO, PWM ve ADC pinlerinin yanında dahili Wi-Fi desteğiyle düşük maliyetli IoT çözümleri sunar.",
+        "ESP32, ESP8266'nın geliştirilmiş sürümü olup Wi-Fi ile birlikte Bluetooth ve dahili manyetik alan (Hall) sensörü içerir."
+      ],
+      "examTip": "Karşılaştırma sorularında 'Arduino UNO ile NodeMCU/ESP32 arasındaki en belirgin fark nedir?' denildiğinde dahili Wi-Fi/Bluetooth desteği ve saat hızı/bellek kapasitesi farklarını mutlaka yaz.",
+      "commonMistake": "Mikroişlemci (CPU) ile mikrodenetleyiciyi (MCU) aynı kavram sanmak ve Arduino UNO'nun üzerinde dahili Wi-Fi modülü bulunduğunu düşünmek.",
+      "textDiagram": "+-------------------------------------------------------+\n|              MİKRODENETLEYİCİ İÇ YAPISI               |\n|  +-----------+   +-------------+   +---------------+  |\n|  | Mikroişlemci| | RAM / Flash |   | Zamanlayıcı / |  |\n|  |   (MİB)   |   |   Bellek    |   | Sayıcılar     |  |\n|  +-----------+   +-------------+   +---------------+  |\n|        |                |                  |          |\n|  +-------------------------------------------------+  |\n|  |   G/Ç Portları (GPIO, PWM, ADC/DAC, UART/I2C)   |  |\n|  +-------------------------------------------------+  |\n+-------------------------------------------------------+"
+    },
+    {
+      "heading": "Sıcaklık, Ses, Işık ve Mesafe Sensörleri",
+      "coreIdea": "Sensörler ortamdaki fiziksel değişimleri elektriksel sinyallere dönüştürerek mikrodenetleyicinin dış dünyayı algılamasını sağlar. Çıkış türlerine göre analog (sürekli değişen gerilim) ve dijital (0/1 veya sayısal paket) olarak ayrılırlar. LM35 analog sıcaklık sensörü her 1 °C artışta 10 mV gerilim üretirken, DHT11 sensörü hem sıcaklığı (0-50 °C) hem de nemi dijital olarak ölçer ve Arduino IDE'de kütüphane eklenerek kullanılır. Ses sensörü modülleri D0 piniyle eşik üstü dijital tetikleme, A0 piniyle analog ses şiddeti ölçümü verir. Işık şiddeti ölçümünde LDR foto direnci, temassız uzaklık ölçümünde ise ses dalgası yansımasıyla çalışan ultrasonik mesafe sensörleri kullanılır.",
+      "bulletPoints": [
+        "LM35 analog verisi 0-1023 aralığında okunur; 5V referansla sıcaklık (okunan * 5000 / 1024) / 10 formülüyle bulunur.",
+        "DHT11 kullanımı için editörde Taslak > Library Ekle > Kütüphaneleri Yönet yoluyla ilgili DHT kütüphanesi kurulur.",
+        "Ses ve ışık modüllerindeki potansiyometre, D0 dijital çıkışının hangi eşik değerinde tetikleneceğini ayarlar.",
+        "Ultrasonik mesafe sensörü gönderdiği ses dalgasının geri dönüş süresinden yararlanarak santimetre cinsinden mesafe hesaplar."
+      ],
+      "examTip": "Uygulama yazılılarında DHT11 nesne tanımlaması (DHT dht(pin, DHT11);) veya LM35 analog değerden santigrat dereceye dönüşüm formülü sıkça sorulur.",
+      "commonMistake": "DHT11 dijital sensörünü analog pine bağlayıp analogRead() ile doğrudan sıcaklık okumaya çalışmak.",
+      "codeExample": "// LM35 Analog Sıcaklık Okuma ve DHT11 Dijital Tanımlama\nint hamDeger = analogRead(A0);\nfloat gerilim_mV = (hamDeger / 1023.0) * 5000.0;\nfloat sicaklikC = gerilim_mV / 10.0; // LM35 her 10 mV = 1 C\n\n// DHT11 Kütüphane Kullanımı:\n#include \"DHT.h\"\nDHT dht(2, DHT11);\nfloat nem = dht.readHumidity();\nfloat isi = dht.readTemperature();"
+    },
+    {
+      "heading": "Gaz, Alev, Su Seviyesi, Manyetik Alan ve Buluta Veri Aktarımı",
+      "coreIdea": "Endüstriyel güvenlik ve akıllı ortam projelerinde özel amaçlı sensörler kullanılır. MQ serisi gaz sensörleri (LPG ve duman için MQ-2, alkol için MQ-3, hava kalitesi için MQ-135) içlerindeki ısıtıcı tel sayesinde çalışır; doğru ölçüm için çalıştırmadan sonra yaklaşık 20 saniye ısınma süresi gerektirir. Alev sensörleri 760-1100 nm aralığındaki kızılötesi ışığı algılar, su seviye sensörleri iletken hatlar üzerinden sıvı temasını ölçer, manyetik alan sensörleri (Hall etkisi) ise mıknatıs yakınlığını tespit eder. NodeMCU gibi kartlarla MQ-135 gibi sensörlerden okunan veriler ThingSpeak gibi IoT bulut platformlarına aktarılarak uzaktan grafik hâlinde izlenebilir.",
+      "bulletPoints": [
+        "MQ gaz sensörlerinde algılama öncesi ön ısıtma beklemesi yapılmazsa başlangıçta hatalı yüksek/düşük değerler okunur.",
+        "Alev ve manyetik alan modüllerinde eşik aşımında D0 pini genellikle lojik 0'a düşerken, A0 pini hassas analog veri verir.",
+        "NodeMCU'ya kod yüklerken doğru kart (NodeMCU 1.0) ve baud hızı (115200) seçilmeli, gerekirse Flash/Reset tuşları kullanılmalıdır.",
+        "MQ-135 verileri analogdan dijitale çevrilip Wi-Fi üzerinden ThingSpeak kanalına gönderilerek hava kalitesi takip edilir."
+      ],
+      "examTip": "Yazılılarda MQ serisi sensörlerin ön ısıtma ihtiyacı, alev sensörünün kızılötesi (760-1100 nm) algılama yaptığı ve D0/A0 pin farkı mutlaka bilinmelidir.",
+      "commonMistake": "Alev veya manyetik alan sensörlerinin dijital D0 çıkışının algılama anında mutlaka lojik 1 vereceğini varsaymak (çoğu modül aktif LOW / lojik 0 verir).",
+      "textDiagram": "IoT HAVA KALİTESİ İZLEME AKIŞI:\n[MQ-135 Sensör] --Analog (A0)--> [NodeMCU (ESP8266) ADC] --Wi-Fi (HTTP/API Key)--> [ThingSpeak Bulut]\n                                          |\n                                          v\n                                  [I2C LCD Panel (Yerel Gösterim)]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "5 bantlı bir direncin renkleri sırasıyla kırmızı, kırmızı, siyah, kırmızı ve altın olarak okunmuştur. Bu direncin nominal değeri aşağıdakilerden hangisidir?",
+      "options": [
+        "220 Ω",
+        "2,2 kΩ",
+        "22 kΩ",
+        "220 kΩ"
+      ],
+      "correctIndex": 2,
+      "explanation": "5 bantlı dirençte ilk üç bant katsayıdır: kırmızı (2), kırmızı (2), siyah (0) => 220. Dördüncü bant çarpan (kırmızı = 10^2 = 100) olduğu için 220 x 100 = 22.000 Ω = 22 kΩ elde edilir."
+    },
+    {
+      "question": "Mikrodenetleyici kullanarak farklı notalarda melodi çalmak isteyen bir öğrenci devresinde aşağıdaki elemanlardan hangisini tercih etmelidir?",
+      "options": [
+        "Aktif (devreli) buzzer",
+        "Pasif (devresiz) buzzer",
+        "Optokuplör",
+        "Tek kutuplu röle"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aktif buzzer içinde sabit frekans üreten osilatör devresi bulunduğu için tek ton ses verir; farklı frekanslarda PWM sinyaliyle melodi çalmak için pasif buzzer kullanılır."
+    },
+    {
+      "question": "Bir butonu mikrodenetleyicinin dijital giriş pinine Pull-Up yöntemiyle bağladığımızda, butona basılmadığı normal durumda ve butona basıldığı anda okunan mantıksal değerler sırasıyla nasıl olur?",
+      "options": [
+        "Basılı değilken 0, basılıyken 1",
+        "Basılı değilken 1, basılıyken 0",
+        "Her iki durumda da 1",
+        "Basılı değilken kararsız (floating), basılıyken 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pull-Up direnci giriş pinini normalde besleme gerilimine (lojik 1) çeker; butona basıldığında hat şaseye (GND) bağlandığı için pin lojik 0 okur."
+    },
+    {
+      "question": "Aşağıdaki mikrodenetleyici kartlarından hangisi ESP8266'nın devamı olarak geliştirilmiş olup yerleşik Wi-Fi ve Bluetooth bağlantısının yanında dahili dokunma ve Hall etkisi sensörlerine de sahiptir?",
+      "options": [
+        "Arduino UNO",
+        "NodeMCU",
+        "ESP32",
+        "ATmega328P"
+      ],
+      "correctIndex": 2,
+      "explanation": "ESP32, ESP8266 (NodeMCU) tabanının daha hızlı işlemci, daha fazla bellek, Wi-Fi + Bluetooth ve dahili sıcaklık, dokunma ve manyetik alan (Hall) sensörleriyle geliştirilmiş halidir."
+    },
+    {
+      "question": "Arduino ile MQ-2 gaz sensörü kullanan bir projede program çalışmaya başladıktan hemen sonra yanlış uyarı verilmesini önlemek için ilk 20 saniye ölçüm bekletilmektedir. Bu beklemenin temel nedeni nedir?",
+      "options": [
+        "Seri monitörün bilgisayarla USB bağlantısını tamamlaması",
+        "Sensör içindeki ısıtıcı telin ölçüm için gereken çalışma sıcaklığına ulaşması",
+        "Breadboard üzerindeki akımın yönünün tersine çevrilmesi",
+        "Mikrodenetleyicinin Flash belleğinin sıfırlanması"
+      ],
+      "correctIndex": 1,
+      "explanation": "MQ serisi gaz sensörleri içlerindeki ısıtma elemanıyla çalışır; tel yeterince ısınmadan ortam gaz yoğunluğuna bağlı direnç değişimi kararlı hâle gelmez."
+    }
+  ]
+}

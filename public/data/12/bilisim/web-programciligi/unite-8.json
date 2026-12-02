@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-wp-u8",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 8,
+  "title": "Oturum Yönetimi",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Çerez (Cookie) Kavramı, Kullanım Amaçları ve Güvenlik Sınırları",
+      "coreIdea": "HTTP protokolü doğası gereği her isteği birbirinden bağımsız işler; yani bir ziyaretçinin önceki sayfada yaptığı seçimleri kendiliğinden hatırlamaz. Web uygulamalarında kullanıcıya ait tercihleri, ziyaret sıklığını veya kategori ilgilerini sonraki sayfalara taşımak için çerez (cookie) mekanizması kullanılır. Çerez dosyaları sunucuda değil doğrudan kullanıcının kendi bilgisayarındaki tarayıcı dizininde saklanır. Bu nedenle kullanıcı veya üçüncü taraf araçlar bu dosyaları kolayca görüntüleyebilir ve değerlerini değiştirebilir. Kişisel verilerin korunması yasaları gereği pek çok sitede çerez kaydı öncesinde kullanıcıdan açık onay istenir ve kullanıcı dilerse tarayıcı ayarlarından çerezleri engelleyebilir; ayrıca kullanıcı adı ve şifre gibi kritik bilgiler kesinlikle çerez içinde tutulmamalıdır.",
+      "bulletPoints": [
+        "Çerezler istemci (kullanıcı) bilgisayarında saklandığı için erişilmesi ve değiştirilmesi kolaydır.",
+        "Reklam hedefleme, tema/dil tercihi hatırlama ve ziyaret sayacı gibi güvenlik riski taşımayan veriler çerezle tutulabilir.",
+        "Giriş şifresi veya gizli kullanıcı bilgileri 'Beni Hatırla' gibi gerekçelerle bile çereze düz metin olarak yazılmamalıdır.",
+        "Kullanıcı tarayıcı ayarlarından çerez kullanımını istediği zaman kapatabilir veya mevcut çerezleri silebilir."
+      ],
+      "examTip": "Yazılı sınavlarda 'Çerezler nerede saklanır?' ve 'Neden şifre gibi hassas bilgiler çerezde tutulmaz?' soruları temel kavram sorusu olarak gelir.",
+      "commonMistake": "Kullanıcı giriş şifresini veya yetki rolünü doğrudan $_COOKIE içinde saklayıp güvenlik açığına yol açmak.",
+      "textDiagram": "ÇEREZ (COOKIE) İSTEMCİ-SUNUCU AKIŞI\n  1. Tarayıcı İsteği  --->  [Sunucu: setcookie() ile HTTP başlığı gönderir]\n  2. Tarayıcı Kaydı   <---  Kullanıcı bilgisayarında çerez dosyası saklanır\n  3. Sonraki İstek    --->  Tarayıcı sakladığı çerezi $_COOKIE dizisinde sunucuya iletir"
+    },
+    {
+      "heading": "PHP'de Çerez Oluşturma, Okuma, Güncelleme ve Silme (setcookie)",
+      "coreIdea": "PHP'de kullanıcının tarayıcısında yeni bir çerez oluşturmak için setcookie() fonksiyonu kullanılır. En yaygın kullanımda üç parametre alır: çerezin adı, değeri ve saniye cinsinden geçerlilik süresi (örneğin bir gün için time() + 60*60*24). Yalnızca var olan bir çerezin değerini değiştirmek için iki parametreyle çağrılması da yeterlidir. Oluşturulan çerezlere sonraki isteklerde $_COOKIE['cerez_adi'] süper global dizisi üzerinden ulaşılır; ancak çerez henüz hiç oluşturulmamış olabileceği için okumadan önce isset() kontrolü yapılmalıdır. Bir çerezin süresi dolduğunda tarayıcı onu otomatik siler; süresinden önce yazılımla kaldırmak içinse geçerlilik zamanı geçmiş bir değer (örneğin time() - 1) verilerek setcookie() tekrar çağrılır.",
+      "bulletPoints": [
+        "setcookie($ad, $deger, time() + 3600) çerezi mevcut zamandan itibaren 1 saat (3600 saniye) geçerli kılar.",
+        "setcookie($ad, $deger, time() - 1) geçmiş zaman damgası vererek çerezin tarayıcıdan silinmesini sağlar.",
+        "$_COOKIE[$ad] dizisi yalnızca kullanıcının gönderdiği mevcut çerezleri içerir; isset() ile varlığı doğrulanmalıdır.",
+        "Ziyaret sayacı, kategori seçimi takibi veya kısa süreli tahmin oyunlarında tutulan değerler çereze kaydedilebilir."
+      ],
+      "examTip": "Sınavlarda sıkça '90 gün geçerli çerez oluşturma' veya 'mevcut bir çerezi silme' kodu istenir: 60*60*24*90 ve time() - 1 kalıplarını ezberle.",
+      "commonMistake": "Aynı sayfa çalıştırıldığı anda setcookie() çağırdıktan hemen sonraki satırda $_COOKIE değerinin dolu olacağını sanmak; oysa $_COOKIE bir sonraki HTTP isteğinde görünür.",
+      "codeExample": "<?php\n$cerezAdi = \"ziyaret_sayisi\";\n\nif (isset($_COOKIE[$cerezAdi])) {\n    $sayac = $_COOKIE[$cerezAdi] + 1;\n    setcookie($cerezAdi, $sayac, time() + (60 * 60 * 24)); // 1 gün\n    echo \"Toplam ziyaretiniz: \" . $_COOKIE[$cerezAdi];\n} else {\n    setcookie($cerezAdi, 1, time() + (60 * 60 * 24));\n    echo \"İlk ziyaretiniz kaydedildi.\";\n}\n\n// Çerezi süresinden önce kaldırmak için:\n// setcookie($cerezAdi, \"\", time() - 1);\n?>"
+    },
+    {
+      "heading": "Oturum (Session) Mimarisi ve Çerez ile Farkları",
+      "coreIdea": "Oturum (session) mimarisi, tıpkı çerezler gibi kullanıcıya ait bilgileri sayfa geçişleri boyunca saklamaya yarar; ancak aralarındaki en kritik fark verinin saklandığı konumdur. Çerezler kullanıcı bilgisayarında tutulurken oturum bilgileri PHP sayfasının çalıştığı sunucu (server) tarafında depolanır. Kullanıcılar sunucudaki oturum dosyalarına doğrudan erişip değerlerini değiştiremediği için oturum yapısı çok daha yüksek güvenlik sunar. Bu nedenle kullanıcı girişi, yetki denetimi, sepet bilgisi veya kullanıcı adı gibi hassas veriler oturumlarda saklanır. Oluşturulan bir oturum varsayılan olarak web sayfasının açık olduğu sekme ya da tarayıcı tamamen kapatıldığında sona erer.",
+      "bulletPoints": [
+        "Oturum verileri web sunucusunda tutulur; istemci tarafında yalnızca bu oturumu tanıtan kimlik anahtarı bulunur.",
+        "Dışarıdan müdahale edilmesi çok zor olduğundan kimlik doğrulama süreçlerinde çerez yerine oturum tercih edilir.",
+        "Çerezlerde geçerlilik süresi time() ile belirlenirken oturumlar tarayıcı/sekme kapatıldığında sonlanır.",
+        "Aynı kullanıcının giriş saati veya IP adresi gibi kayıtları da oturum değişkenlerinde güvenle saklanabilir."
+      ],
+      "examTip": "Yazılılarda çerez (cookie) ve oturum (session) kavramlarının karşılaştırması (saklandığı yer, güvenlik seviyesi, ömür süresi) mutlaka sorulur.",
+      "commonMistake": "Oturum verilerinin de tarayıcıda saklandığını ve kullanıcı tarafından kolayca düzenlenebildiğini düşünmek.",
+      "textDiagram": "ÇEREZ (COOKIE) vs OTURUM (SESSION) KARŞILAŞTIRMASI\n+----------------------+----------------------------+----------------------------+\n| Özellik              | Çerez ($_COOKIE)           | Oturum ($_SESSION)         |\n+----------------------+----------------------------+----------------------------+\n| Saklandığı Yer       | Kullanıcının bilgisayarı   | Web sunucusu (Server)      |\n| Güvenlik Düzeyi      | Düşük (düzenlenebilir)     | Yüksek (erişimi zor)       |\n| Kullanım Alanı       | Tercih, sayaç, reklam      | Giriş, yetki, hassas veri  |\n| Geçerlilik Süresi    | setcookie() zaman damgası  | Tarayıcı/sekme kapanana dek|\n+----------------------+----------------------------+----------------------------+"
+    },
+    {
+      "heading": "$_SESSION Genel Değişkeni, session_start() ve Oturum Silme",
+      "coreIdea": "PHP'de sunucu tarafında oturum verilerini saklamak, okumak ve güncellemek için $_SESSION süper global dizisi kullanılır. Ancak $_SESSION dizisinin çalışabilmesi için oturum kullanılacak her PHP sayfasının en başında mutlaka session_start(); komutu çalıştırılmalıdır; aksi durumda sayfalar arasında oturum bilgisi taşınamaz. Yeni bir oturum değeri $_SESSION[\"anahtar\"] = $deger; biçiminde atanır ve varlığı isset($_SESSION[\"anahtar\"]) ile denetlenir. Oturum sonlandırılmak istendiğinde iki farklı yöntem bulunur: yalnızca tek bir oturum değişkenini kaldırmak için unset($_SESSION[\"anahtar\"]), sistemdeki tüm oturum verilerini tamamen silmek içinse session_destroy() fonksiyonu kullanılır.",
+      "bulletPoints": [
+        "session_start() komutu $_SESSION okuyacak veya yazacak her PHP dosyasının başında yer almalıdır.",
+        "$_SESSION['oturum_sahibi'] gibi anahtarlarla birden fazla oturum bilgisi aynı anda saklanabilir.",
+        "unset($_SESSION['ad']) yalnızca belirtilen tek oturum değişkenini kaldırır, diğerlerini korur.",
+        "session_destroy() aktif oturuma ait tüm kayıtları topluca sonlandırır."
+      ],
+      "examTip": "Kod sorularında 'session_start()' yazmayı unutma; ayrıca 'tek değişkeni silen unset()' ile 'tüm oturumu silen session_destroy()' ayrımını net bil.",
+      "commonMistake": "Çıkış sayfasında yalnızca session_destroy() yazıp başında session_start() çağırmayı unutmak; oturum başlatılmadan yok edilemez.",
+      "codeExample": "<?php\nsession_start();\n\n// Oturum değişkeni tanımlama ve güncelleme\n$_SESSION[\"kullanici\"] = \"deniz_12b\";\n$_SESSION[\"giris_ip\"] = $_SERVER[\"REMOTE_ADDR\"];\n\n// Tek bir oturum değişkenini silme\nunset($_SESSION[\"giris_ip\"]);\n\n// Tüm oturumları sonlandırma\nsession_destroy();\n?>"
+    },
+    {
+      "heading": "Oturum Tabanlı Giriş-Çıkış Akışı ve Çoklu Dil Yönetimi",
+      "coreIdea": "Oturum yönetiminin en yaygın iki uygulaması kimlik doğrulama (login-logout) sistemi ve çoklu dil tercihidir. Giriş akışında kullanıcı adı ve şifre HTML formundan POST metoduyla kontrol sayfasına gönderilir; bilgiler doğruysa $_SESSION[\"oturum_sahibi\"] tanımlanır ve header(\"Location: panel.php\") ile ana sayfaya yönlendirilir. Ana sayfa her açıldığında isset($_SESSION[\"oturum_sahibi\"]) kontrolü yaparak yetkili kişiye karşılama mesajı gösterir, yetkisiz kişiyi uyarır veya girişe yönlendirir. Çoklu dil uygulamasında ise kullanıcı bayrak veya dil bağlantısına tıkladığında URL'den $_GET[\"dil\"] ile gelen değer $_SESSION[\"dil\"] içine kaydedilir; böylece oturum devam ettiği sürece site seçilen dilde içerik sunar.",
+      "bulletPoints": [
+        "Giriş doğrulaması başarılı olduğunda kullanıcı bilgileri session değişkenine yazılıp header('location: ...') ile yönlendirme yapılır.",
+        "Çıkış bağlantısı ayrı bir PHP dosyasına (ör. oturumKapat.php) gider; burada oturum silinip başlangıç sayfasına dönülür.",
+        "Çoklu dil desteğinde $_GET['dil'] her tıklandığında $_SESSION['dil'] güncellenir, tıklanmadığında mevcut oturum dili korunur.",
+        "Henüz dil seçilmemişse else dalında varsayılan bir dil (örneğin Türkçe) atanmalıdır."
+      ],
+      "examTip": "Çoklu sayfa içeren giriş-çıkış uygulamalarında her PHP sayfasının başına session_start() ve yönlendirme sonrası gereksiz kod çalışmaması için exit() eklemeyi unutma.",
+      "commonMistake": "header('Location: ...') fonksiyonundan önce ekrana echo veya HTML çıktısı bastırıp 'headers already sent' hatası almak.",
+      "codeExample": "<?php\n// dil_secimi.php - Oturum süresince dil tercihi koruma\nsession_start();\nif (isset($_GET[\"dil\"])) {\n    $_SESSION[\"dil\"] = $_GET[\"dil\"];\n}\n\n$aktifDil = isset($_SESSION[\"dil\"]) ? $_SESSION[\"dil\"] : \"tr\";\n$mesaj = ($aktifDil === \"en\") ? \"Welcome to our website.\" : \"Web sayfamıza hoş geldiniz.\";\necho \"<h2>\" . $mesaj . \"</h2>\";\n?>"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "PHP'de çerez (cookie) ve oturum (session) verilerinin saklandığı yerler sırasıyla hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Sunucu bilgisayarı - Kullanıcı bilgisayarı",
+        "Kullanıcı bilgisayarı - Web sunucusu",
+        "Yalnızca MySQL veri tabanı - Tarayıcı önbelleği",
+        "İkisi de yalnızca kullanıcının bilgisayarında saklanır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çerez dosyaları kullanıcının kendi bilgisayarında (tarayıcıda), oturum verileri ise PHP sayfalarının bulunduğu web sunucusunda saklanır."
+    },
+    {
+      "question": "Kullanıcı bilgisayarında 'sitedili' adlı, değeri 'tr' olan ve geçerlilik süresi 1 gün sürecek çerezi oluşturan doğru komut aşağıdakilerden hangisidir?",
+      "options": [
+        "setcookie('sitedili', 'tr', time() - 86400);",
+        "session_start('sitedili', 'tr', 86400);",
+        "setcookie('sitedili', 'tr', time() + (60 * 60 * 24));",
+        "$_COOKIE['sitedili'] = 'tr' + time();"
+      ],
+      "correctIndex": 2,
+      "explanation": "setcookie() fonksiyonunun 3. parametresine mevcut zaman damgası time() üzerine eklenecek saniye miktarı (60*60*24 = 86400 sn = 1 gün) yazılır."
+    },
+    {
+      "question": "Daha önce oluşturulmuş bir çerezi geçerlilik süresi dolmadan PHP koduyla kaldırmak için setcookie() fonksiyonunun 3. parametresine nasıl bir değer verilmelidir?",
+      "options": [
+        "time() - 1 gibi geçmiş bir zaman damgası",
+        "time() + 3600 gibi ileri bir zaman damgası",
+        "Boş metin ('') değeri",
+        "true mantıksal değeri"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çerezin bitiş zamanı şimdiki zamandan geriye (örneğin time() - 1) ayarlandığında tarayıcı çerezin süresinin dolduğunu görür ve çerezi siler."
+    },
+    {
+      "question": "Bir PHP sayfasında $_SESSION genel değişkenini okuyabilmek veya yeni bir oturum verisi atayabilmek için PHP kodlarının en başında hangi komut bulunmalıdır?",
+      "options": [
+        "session_destroy();",
+        "session_start();",
+        "setcookie();",
+        "isset($_SESSION);"
+      ],
+      "correctIndex": 1,
+      "explanation": "$_SESSION dizisini kullanacak her sayfanın başında oturumu başlatan veya mevcut oturumu sürdüren session_start(); komutu çağrılmalıdır."
+    },
+    {
+      "question": "Aktif oturumdaki tüm oturum değişkenlerini topluca temizleyip oturumu sonlandırmak ile yalnızca tek bir oturum anahtarını silmek için kullanılan yapılar sırasıyla hangileridir?",
+      "options": [
+        "unlink() ve rmdir()",
+        "session_start() ve setcookie()",
+        "session_destroy() ve unset($_SESSION['anahtar'])",
+        "unset($_SESSION['anahtar']) ve session_destroy()"
+      ],
+      "correctIndex": 2,
+      "explanation": "session_destroy() tüm oturumu sonlandırır; belirli bir oturum değişkenini tekil olarak kaldırmak için ise unset($_SESSION['anahtar']) kullanılır."
+    }
+  ]
+}

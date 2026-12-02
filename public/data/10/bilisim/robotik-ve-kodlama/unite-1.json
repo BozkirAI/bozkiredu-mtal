@@ -1,0 +1,139 @@
+{
+  "id": "10-bilisim-rvk-u1",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Robotik ve Kodlama",
+  "unitNumber": 1,
+  "title": "Robotik İçin Mikrodenetleyici Kart",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Mikrodenetleyici Yapısı ve İç Birimleri",
+      "coreIdea": "Mikrodenetleyici, içine yüklenen programı çalıştırarak elektronik sistemleri gerçek zamanlı kontrol eden tek yongalı küçük bir bilgisayardır; sağlık, otomotiv ve akıllı ev cihazlarının beyni gibi çalışır. Yapısında komutları işleyen Merkezi İşlem Birimi (MİB), geçici verileri saklayan RAM ve kalıcı program kodlarını barındıran ROM bulunur. Dış dünyayla etkileşim için Giriş/Çıkış (G/Ç) portları, sensörlerden gelen sürekli sinyalleri sayısal değerlere çeviren A/D (Analog-Dijital) ve D/A çeviriciler, seri/paralel haberleşme birimleri ile kesme (interrupt) görevlerini yöneten zamanlayıcı/sayıcı birimleri aynı çip üzerinde yer alır. Bir proje için mikrodenetleyici seçerken maliyeti, temin kolaylığı, programlama rahatlığı, geniş kütüphane desteği ve uyumlu ek modüllerin (shield) bulunması dikkate alınır.",
+      "bulletPoints": [
+        "MİB (CPU), bellekteki talimatları okuyup yorumlar ve tüm alt birimleri koordine eder.",
+        "RAM çalışma sırasındaki değişkenleri geçici olarak tutarken, ROM sistemin çalışması için yazılan program kodunu enerji kesilse bile saklar.",
+        "A/D çeviriciler çevresel sensörlerden gelen analog gerilimleri mikrodenetleyicinin işleyebileceği ikilik sayısal verilere dönüştürür.",
+        "Zamanlayıcı/Sayıcı birimi ana program akışını bozmadan belirli aralıklarla kesme işlemlerini yürütür.",
+        "Tüm temel bilgisayar bileşenlerini tek bir yongada topladıkları için mikrodenetleyiciler gömülü sistem olarak da adlandırılır."
+      ],
+      "examTip": "Yazılılarda RAM ile ROM'un mikrodenetleyicideki görev farkı, A/D çeviricinin ne işe yaradığı ve mikrodenetleyici seçim ölçütleri sıkça sorulur.",
+      "commonMistake": "RAM ve ROM belleklerin görevlerini karıştırıp kalıcı program kodunun RAM'de saklandığını düşünmek.",
+      "codeExample": "// Temel mikrodenetleyici kart test kodu (Dahili LED - Pin 13)\nvoid setup()\n{\n    pinMode(13, OUTPUT); // 13 numaralı G/Ç pinini çıkış olarak ayarla\n}\n\nvoid loop()\n{\n    digitalWrite(13, HIGH); // 5V çıkış ver (LED yanar)\n    delay(1000);            // 1000 ms (1 saniye) bekle\n    digitalWrite(13, LOW);  // 0V çıkış ver (LED söner)\n    delay(1000);\n}",
+      "textDiagram": "+---------------------------------------------------+\n|          MİKRODENETLEYİCİ İÇ YAPISI               |\n|                                                   |\n|  [ MİB (CPU) ] <---> [ RAM (Geçici) / ROM (Kod) ] |\n|        |                                          |\n|        +---> [ Zamanlayıcı / Sayıcı ]             |\n|        +---> [ Seri / Paralel İletişim ]          |\n|        +---> [ A/D ve D/A Çeviriciler ]           |\n|        +---> [ G/Ç Portları (Sensör & Motor) ]    |\n+---------------------------------------------------+"
+    },
+    {
+      "heading": "Uygulama Kartları ve Devre Simülasyon Ortamları",
+      "coreIdea": "Mikrodenetleyici çipini tek başına devreye bağlayıp programlamak yerine üzerinde voltaj regülatörü, USB-Seri dönüştürücü, reset butonu, hata ayıklama LED'leri ve etiketlenmiş G/Ç pinleri barındıran uygulama kartları (örneğin ATmega328 tabanlı açık kaynak geliştirme kartları) kullanılır. Projeye göre üzerinde dahili ışık/sıcaklık sensörü bulunan kartlar, bilgisayara klavye-fare gibi bağlanabilen USB destekli kartlar veya kumaşa dikilebilen giyilebilir e-tekstil kartları tercih edilebilir. Atölyede fiziksel kart ve malzeme olmadan da Tinkercad Circuits gibi çevrimiçi devre simülasyon araçlarıyla breadboard üzerine LED, 220 ohm direnç ve buton bağlanıp blok ya da metin kodlarıyla devreler güvenle test edilebilir.",
+      "bulletPoints": [
+        "Uygulama kartındaki TX ve RX LED'leri bilgisayar ile kart arasındaki veri gönderim ve alım trafiğini gösterir.",
+        "ICSP (In-Circuit Serial Programmer) pinleri, çipin devre üzerinden doğrudan seri programlanmasına olanak tanır.",
+        "LED'ler yaklaşık 3V ile çalıştığı için 5V çıkış veren pinlere doğrudan bağlanmamalı, mutlaka seri bir akım sınırlama direnci (ör. 220Ω) eklenmelidir.",
+        "Simülasyon yazılımları fiziksel bileşenleri yakma riski olmadan pin bağlantılarını ve kod mantığını doğrulamayı sağlar."
+      ],
+      "examTip": "Yazılılarda uygulama kartının mikrodenetleyiciye eklediği donanımlar (USB dönüştürücü, regülatör, reset, ICSP) ve LED devresinde neden direnç kullanıldığı sorulur.",
+      "commonMistake": "Simülasyonda veya gerçek breadboard üzerinde LED'in uzun bacağını (anot +) direnç koymadan doğrudan 5V çıkışa bağlamak ya da kısa bacağı (katot -) GND'ye bağlamayı unutmak.",
+      "codeExample": "// Simülasyon ortamında buton ile dahili LED kontrolü\nint butonDurumu = 0;\n\nvoid setup()\n{\n    pinMode(2, INPUT);   // D2 pini buton girişi\n    pinMode(13, OUTPUT); // D13 pini LED çıkışı\n}\n\nvoid loop()\n{\n    butonDurumu = digitalRead(2);\n    if (butonDurumu == HIGH)\n        digitalWrite(13, HIGH);\n    else\n        digitalWrite(13, LOW);\n    delay(10);\n}",
+      "textDiagram": "Açık Kaynak Uygulama Kartı Bileşenleri:\n\n  [USB Portu] ---> [USB-Seri Dönüştürücü] ---> [MCU (ATmega328)]\n  [Güç Girişi] --> [Voltaj Regülatörü] ------> [5V / 3.3V / GND]\n                                                   |\n  [Reset Butonu] + [TX/RX LED] + [ICSP] + [Dijital / Analog Pinler]"
+    },
+    {
+      "heading": "Robot Kavramı, Kontrol Yöntemleri ve Robot Türleri",
+      "coreIdea": "İlk kez Karel Capek'in 1921 tarihli eserinde geçen robot kavramı, günümüzde sensörlerle çevresini algılayan, topladığı veriyi yazılımla işleyen ve elektromekanik parçalarla fiziksel tepki üreten otonom veya yarı otonom sistemleri tanımlar. Kontrol mantığına göre robotlar dört gruba ayrılır: yalnızca etki-tepki kuralıyla çalışan Tepkisel (Deep Blue örneği), algılama-planlama-hareket adımlarını izleyen Bilinçli (Shakey robot), düşünme ile hareketi eşzamanlı yürüten Karma (Hibrit) ve davranışsal kontrol robotları. Kullanım alanlarına göre ise fabrikalarda kaynak/montaj yapan endüstriyel robotlar, robot süpürge gibi ev robotları, cerrahi tıbbi robotlar, Mars keşif aracı Perseverance gibi uzay robotları, çizgi izleyen/sumo gibi yarışma robotları ve yazılımsal sanal robotlar öne çıkar.",
+      "bulletPoints": [
+        "Eğitsel amaçlı robotlar; blok tabanlı montaj setleri, düşük maliyetli mobil kitler, açık kaynak platformlar, tam monte mobil robotlar ve sürü robotları şeklinde sınıflandırılır.",
+        "Tepkisel (Reactive) kontrolde önceden uzun planlama yapılmaz, doğrudan algılanan duruma göre hızlı tepki verilir.",
+        "Bilinçli (Deliberative) robotların ilk genel amaçlı örneği olan Shakey, çevresini algılayıp hareket planı üretebiliyordu.",
+        "Sanal robotlar fiziksel donanım gerektirmeden çağrı merkezi veya web otomasyonlarında yazılımsal görevleri yürütür."
+      ],
+      "examTip": "Yazılılarda tepkisel ve bilinçli robot kontrol farkı (Shakey ve Deep Blue örnekleri) ile endüstriyel, tıbbi, hobi ve eğitsel robot türlerinin eşleştirilmesi sorulur.",
+      "commonMistake": "Yalnızca insana benzeyen makineleri robot sanmak; oysa endüstriyel robot kollar, robot süpürgeler ve yazılımsal sanal robotlar da robot sınıfına girer.",
+      "codeExample": "// Algılama - Karar - Tepki döngüsü (Temel Otonom Robot Mantığı)\nvoid loop()\n{\n    int engelMesafesi = mesafeOku(); // 1. Algılama\n    if (engelMesafesi < 20)          // 2. Karar / Planlama\n        sagaDon();                   // 3. Hareket (Tepki)\n    else\n        ileriGit();\n}",
+      "textDiagram": "Kontrol Yaklaşımları ve Kullanım Alanları:\n\nKontrol Türleri:                  Kullanım Alanları:\n - Tepkisel   (Etki -> Tepki)     - Endüstriyel (Kaynak, montaj)\n - Bilinçli   (Algı->Plan->Hareket) - Ev / Tıbbi  (Süpürge, cerrahi)\n - Karma/Hibrit (Paralel işlem)   - Uzay / Yarışma (Rover, çizgi izleyen)\n - Davranışsal                    - Eğitsel / Sanal"
+    },
+    {
+      "heading": "Robotta Mekanik ve Elektromekanik Bileşenler",
+      "coreIdea": "Bir robotun yazılımsal kararları fiziksel harekete dönüştürebilmesi için sağlam ve uyumlu mekanik bileşenlere ihtiyacı vardır. Tüm parçaları taşıyan robot gövdesi plastik, pleksiglas, ahşap veya 3B yazıcı çıktısı gibi hafif ve dayanıklı malzemelerden üretilir. Hareket gücü, elektrik enerjisini mekanik dönmeye çeviren DC motorlar tarafından sağlanır ve bu hareket yüzeye tekerlekler, yürüyen ayaklar veya engebeli arazide kaymayı önleyen paletlerle aktarılır. Parçaları sabitlemek için eklenti aparatları, vida, somun ve rondelalar; sarsıntıyı emip devrilmeyi önlemek için yay ve amortisörler; nesne kavrayıp taşımak için ise motorlu mekanik tutucular (gripper) veya hava basıncıyla çalışan pnömatik vakumlu tutucular kullanılır.",
+      "bulletPoints": [
+        "Engebeli veya kaygan zeminlerde standart tekerlekler yerine paletli veya çok ayaklı mekanizmalar tercih edilir.",
+        "Motor ve gövde birleşiminde kullanılan vida, somun ve rondelalar titreşim nedeniyle gevşemeyi önleyecek şekilde seçilir.",
+        "Amortisör ve esnek yay elemanları arazi ve yürüyen robotlarda şoku sönümleyerek hem mekaniği hem elektroniği korur.",
+        "Mekanik tutucular (gripper) servo veya DC motorla parmakları açıp kapatırken, vakumlu tutucular kompresör emiş gücüyle düz yüzeyli parçaları taşır."
+      ],
+      "examTip": "Yazılılarda robot gövdesinde kullanılan malzemeler, tekerlek/palet/ayak seçim nedeni ve mekanik tutucu ile vakumlu tutucu arasındaki fark sorulur.",
+      "commonMistake": "Elektronik sensörleri ve mikrodenetleyiciyi mekanik bileşen sanmak; sensör ve sürücü kartları elektronik, gövde-tekerlek-vida-tutucu ise mekanik gruptadır.",
+      "codeExample": "// Mekanik tutucu (Gripper) hareket mantığı\n#include <Servo.h>\nServo tutucu;\n\nvoid setup()\n{\n    tutucu.attach(9); // Tutucu servo motoru D9 pininde\n}\n\nvoid loop()\n{\n    tutucu.write(20);  // Nesneyi yakalamak için ağzı kapat\n    delay(1500);\n    tutucu.write(100); // Nesneyi bırakmak için ağzı aç\n    delay(1500);\n}",
+      "textDiagram": "Robot Mekanik & Elektromekanik Katmanları:\n\n[ Robot Gövdesi (3B Baskı / Pleksiglas / Metal) ]\n   |-- Sabitleme: Vida, somun, rondela, bağlantı aparatları\n   |-- Tahrik:    DC Motorlar ---> Tekerlek / Ayak / Palet\n   |-- Süspansiyon: Yay ve amortisörler\n   |-- İşlev Ucu: Mekanik Tutucu (Gripper) veya Vakumlu Tutucu"
+    },
+    {
+      "heading": "Robotta Elektronik Bileşenler: Sürücüler, Sensörler ve Kablosuz Modüller",
+      "coreIdea": "Mikrodenetleyici pinleri yalnızca düşük akımlı kontrol sinyalleri üretebilir; bu nedenle DC motorları doğrudan pine bağlamak karta kalıcı zarar verir. Bu sorunu aşmak için mikrodenetleyiciden gelen yön ve hız sinyallerini yüksek akımlı güce dönüştüren L293 veya L298N gibi DC motor sürücü kartları kullanılır; çok sayıda servo motor içeren insansı veya örümcek robotlarda ise 16 ya da 32 kanallı özel servo sürücü kartları tercih edilir. Robotun çevresindeki fiziksel değişimleri (mesafe, ışık, renk, çizgi, ısı, gaz, ivme) algılaması için ultrasonik mesafe, TCRT5000 çizgi izleme veya renk sensörleri kullanılır. Uzaktan haberleşme gerektiğinde ise Bluetooth, ESP8266 Wi-Fi veya iki kart arası kablosuz iletişim sunan NRF24L01 modülleri sisteme eklenir.",
+      "bulletPoints": [
+        "L298N ve L293D gibi motor sürücüler, harici pil gücünü motorlara aktarırken mikrodenetleyicinin aşırı akımdan yanmasını engeller.",
+        "Bazı özel robot kontrol kartları mikrodenetleyici, motor sürücü, buzzer, RGB LED ve IR alıcıyı tek kartta birleştirir.",
+        "Ultrasonik mesafe sensörü ses dalgalarıyla engel uzaklığını, çizgi izleme sensörü ise kızılötesi yansımayla zemin kontrastını ölçer.",
+        "ESP8266 Wi-Fi ve Bluetooth modülleri robotun cep telefonu, tablet veya bilgisayardan kablosuz yönetilmesini sağlar."
+      ],
+      "examTip": "Yazılıların klasik sorusu 'Motorlar neden doğrudan mikrodenetleyici pinine bağlanmaz, neden motor sürücü kartı kullanılır?' sorusudur.",
+      "commonMistake": "Motoru doğrudan mikrodenetleyicinin dijital pinine bağlayıp kartın çıkış pinlerini yakmak veya Bluetooth/Wi-Fi modüllerini sensör sınıfına yazmak.",
+      "codeExample": "// Motor sürücü kontrol pinleri ve mesafe sensörü örneği\nconst int sagIleri = 5, sagGeri = 6;\nconst int trigPin = 7, echoPin = 8;\n\nvoid setup()\n{\n    pinMode(sagIleri, OUTPUT);\n    pinMode(sagGeri, OUTPUT);\n    pinMode(trigPin, OUTPUT);\n    pinMode(echoPin, INPUT);\n}",
+      "textDiagram": "Robot Elektronik Haberleşme Şeması:\n\n[Sensörler] --(Algı)--> [Mikrodenetleyici] --(Düşük Akım)--> [Motor Sürücü] --(Güç)--> [Motorlar]\n  (Ultrasonik,             ^                                     ^\n   Çizgi, Renk)            | (Kablosuz Veri)                     |\n                    [Bluetooth / ESP8266 / NRF24L01]        [Harici Pil]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Mikrodenetleyicilerde sistemin çalışması için yüklenen program kodlarını enerji kesilse bile kalıcı olarak saklayan bellek birimi hangisidir?",
+      "options": [
+        "RAM",
+        "ROM",
+        "A/D Çevirici",
+        "Zamanlayıcı"
+      ],
+      "correctIndex": 1,
+      "explanation": "ROM (Sadece Okunabilir Bellek) sisteme yüklenen programı kalıcı olarak saklarken, RAM çalışma sırasındaki geçici verileri tutar."
+    },
+    {
+      "question": "Bir LED devresi kurarken LED'in uzun (anot) bacağına seri olarak 220Ω direnç bağlanmasının temel nedeni nedir?",
+      "options": [
+        "LED'in daha yavaş yanıp sönmesini sağlamak",
+        "Mikrodenetleyici çıkışındaki 5V gerilimi sınırlayarak LED'in yanmasını önlemek",
+        "Analog sinyali dijital sinyale çevirmek",
+        "Breadboard üzerindeki kısa devreyi artırmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Standart LED'ler yaklaşık 2-3V ile çalışır; 5V çıkış veren dijital pine direnç olmadan bağlanırsa aşırı akım nedeniyle LED bozulur."
+    },
+    {
+      "question": "Algılama-Planlama-Hareket prensibiyle çalışan ve kendi eylemleri hakkında mantık yürütebilen bilinçli (deliberative) robotların öncüsü kabul edilen robot hangisidir?",
+      "options": [
+        "Deep Blue",
+        "Shakey",
+        "Perseverance",
+        "TCRT5000"
+      ],
+      "correctIndex": 1,
+      "explanation": "1966-1972 arasında geliştirilen Shakey, çevresini algılayıp plan oluşturabilen ilk genel amaçlı bilinçli mobil robottur."
+    },
+    {
+      "question": "DC motorların mikrodenetleyici pinlerine doğrudan bağlanmayıp L298N veya L293 gibi motor sürücü kartları üzerinden sürülmesinin sebebi aşağıdakilerden hangisidir?",
+      "options": [
+        "Motorların yalnızca analog pinlerden çalışması",
+        "Mikrodenetleyici çıkış akımının motoru döndürmeye yetmemesi ve karta zarar verme riski",
+        "Motor sürücülerin robot gövdesini hafifletmesi",
+        "Seri port hızını 9600 bps'ye sabitlemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mikrodenetleyici pinleri çok düşük akım verebilir; motorun çekeceği yüksek akım kartı yakacağından aradaki güç aktarımı motor sürücü ile yapılır."
+    },
+    {
+      "question": "İki farklı mikrodenetleyici kartı birbiriyle kablosuz haberleştirmek veya robotu telefonla uzaktan yönetmek için aşağıdaki bileşenlerden hangisi kullanılır?",
+      "options": [
+        "Pnömatik vakumlu tutucu",
+        "Amortisör ve yay",
+        "NRF24L01, ESP8266 veya Bluetooth modülü",
+        "Redüktör dişli kutusu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bluetooth, ESP8266 Wi-Fi ve NRF24L01 modülleri robotik projelerde kablosuz veri iletişimi ve uzaktan kontrol sağlayan elektronik haberleşme kartlarıdır."
+    }
+  ]
+}

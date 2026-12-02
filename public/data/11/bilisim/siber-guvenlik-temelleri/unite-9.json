@@ -1,0 +1,147 @@
+{
+  "id": "11-bilisim-sgt-u9",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 9,
+  "title": "Kablosuz Ağ Güvenliği",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Kablosuz Ağ Temelleri, Bağlantı Çeşitleri ve IEEE 802.11",
+      "coreIdea": "Kablosuz ağlar verileri kablolar yerine radyo frekanslarıyla ilettiği için kurulum kolaylığı ve hareketlilik sunar; ancak sinyal ortamda herkes tarafından yakalanabildiği için standartlar ve erişim denetimi kritik önem taşır.",
+      "bulletPoints": [
+        "Başlıca kablosuz bağlantı çeşitleri: Wi-Fi, Kızılötesi (IrDA - birkaç metre, 1-4 Mbps), Bluetooth (kısa mesafe WPAN) ve Uydu bağlantısıdır.",
+        "Kapsama alanına göre ağlar WPAN (6-9 m kişisel alan), WLAN (~95 m yerel alan, ev/okul) ve WMAN (şehir alanı) olarak ayrılır.",
+        "IEEE 802.11 kablosuz LAN standartlarıdır: 802.11a (5 GHz, 54 Mbps), 802.11b (2.4 GHz, 11 Mbps), 802.11g ve 802.11n yaygın bilinen sürümlerdir.",
+        "Çalışma modelleri Ad-Hoc (AP olmadan doğrudan cihazlar arası) ve Altyapı/Client-Server (Access Point üzerinden merkezî) şeklindedir; istemci ağa katılırken önce Kimlik Doğrulama (Authentication), sonra Ağa Kaydolma (Association) adımlarından geçer."
+      ],
+      "examTip": "Yazılılarda 802.11a (5 GHz, 54 Mbps) ile 802.11b (2.4 GHz, 11 Mbps) farkı ve ağa bağlanma sırası (önce Authentication, ardından Association) sık sorulan bilgilerdendir.",
+      "commonMistake": "WLAN kavramını bir şifreleme protokolü sanmak yanlıştır; WLAN (Kablosuz Yerel Alan Ağı) bir ağ türüdür, güvenliği sağlayan protokoller ise WPA2/WPA3'tür.",
+      "textDiagram": "[Kablosuz Ağ Türleri]   WPAN (6-9 m, Bluetooth) < WLAN (~95 m, 802.11) < WMAN (Şehir)\n\n[İstemcinin AP'ye Bağlanma Sırası]\n  1. Tarama (SSID Keşfi) --> 2. Kimlik Doğrulama (Authentication) --> 3. Ağa Kaydolma (Association)"
+    },
+    {
+      "heading": "Kablosuz Ağ Güvenlik Protokolleri: WEP, WPA, WPA2 ve WPA3",
+      "coreIdea": "Kablosuz ağ şifreleme protokolleri zayıf kalan eski yöntemlerden güçlü modern standartlara evrilmiştir; günümüzde güvenli kabul edilen minimum yapılandırma AES tabanlı WPA2 ve daha güncel olan WPA3'tür.",
+      "bulletPoints": [
+        "WEP (Wired Equivalent Privacy): İlk güvenlik protokolüdür; zayıf anahtarlama yapısı nedeniyle günümüzde dakikalar içinde kırılabilir ve kullanılmamalıdır.",
+        "WPA (Wi-Fi Protected Access): Geçici Anahtar Bütünlüğü Protokolü (TKIP) kullanarak her paket için 128 bitlik yeni anahtar üretir; geçici bir ara çözüm olarak çıkmıştır.",
+        "WPA2: 2004'ten beri yaygın standarttır; güçlü AES şifrelemesini ve veri gizliliği ile kimlik doğrulama sağlayan CCMP protokolünü zorunlu kılar.",
+        "WPA3: Kaba kuvvet saldırılarına karşı gelişmiş koruma (SAE) ve şifresiz açık ağlarda dahi kişiselleştirilmiş veri şifrelemesi sunan en güncel standarttır."
+      ],
+      "examTip": "Protokol-algoritma eşleşmelerini mutlaka bil: WPA = TKIP, WPA2 = AES / CCMP, WPA3 = Kaba kuvvet koruması ve açık ağ gizliliği.",
+      "commonMistake": "WEP veya TKIP kullanan eski bir kablosuz ağın yalnızca SSID adı gizlenerek güvenli hâle getirilebileceğini sanmak büyük bir yanılgıdır.",
+      "textDiagram": "[Kablosuz Güvenlik Evrimi]\n  WEP (Zayıf/Kırılır) ---> WPA (TKIP, 128-bit) ---> WPA2 (AES-CCMP Zorunlu) ---> WPA3 (SAE + Açık Ağ Gizliliği)"
+    },
+    {
+      "heading": "Kablosuz Ağ Kartı Çalışma Modları ve Monitör Mod",
+      "coreIdea": "Bir kablosuz ağ bağdaştırıcısı kullanım amacına göre farklı çalışma modlarında görev yapar; güvenlik denetimi ve paket analizi için kartın Monitör Moduna alınması gerekir.",
+      "bulletPoints": [
+        "Master Modu: Cihazın kendisinin bir Erişim Noktası (Access Point) gibi davranarak diğer istemcilere yayın yapmasını sağlar.",
+        "Managed Modu: İstemci bilgisayarların günlük kullanımda bir erişim noktasına bağlanarak ağ hizmeti aldığı standart moddur.",
+        "Monitör Modu: Herhangi bir ağa bağlanmadan bulunduğu radyo kanalındaki tüm kablosuz çerçeveleri pasif olarak dinlemeye imkân verir.",
+        "Ad-Hoc Modu: Ortada Access Point olmadan iki kablosuz cihazın doğrudan birbirine bağlanmasını sağlar.",
+        "Kali Linux'ta donanım sürücüsü 'dmesg' ile, kart modu 'iwconfig' ile kontrol edilir; 'sudo airmon-ng start wlan0' komutu kartı monitör moda geçirir."
+      ],
+      "examTip": "Sınavda dört çalışma modunun tanımı ve iki temel Linux komutu sorulur: Monitör moda geçirmek için 'airmon-ng start wlan0', mevcut modu görmek için 'iwconfig' kullanılır.",
+      "commonMistake": "Normal Managed moddaki bir ağ kartıyla etraftaki tüm erişim noktalarının el sıkışma (handshake) paketlerinin dinlenebileceğini sanmak yanlıştır; bunun için Monitör Mod şarttır.",
+      "codeExample": "# Kablosuz Ağ Kartı Durum Kontrolü ve Monitör Moda Geçiş (Kali Lab)\ndmesg | grep -i wlan              # USB/kablosuz kartın sistemce tanındığını doğrula\nsudo iwconfig                     # Kartın Mode:Managed veya Mode:Monitor durumunu gör\nsudo airmon-ng start wlan0        # Kartı pasif dinleme (Monitör) moduna geçir\nsudo iwlist wlan0 scan            # Çevredeki AP'lerin SSID, kanal ve şifrelemesini listele"
+    },
+    {
+      "heading": "Kablosuz Ağ Keşfi ve Aircrack-ng Ekosistemi",
+      "coreIdea": "Kablosuz ağ keşfi çevredeki erişim noktalarının güvenlik yapılandırmasını, şifreleme türünü ve sinyal kapsamını denetlemeye yarar; zayıf parolaların neden risk oluşturduğu el sıkışma analiziyle anlaşılır.",
+      "bulletPoints": [
+        "Aktif keşifte araçlar AP'ye sorgu sinyali göndererek kendini belli ederken, pasif keşifte (Kismet, Wireshark, airodump-ng) yalnızca havadaki yayınlar dinlenir.",
+        "Keşif çıktılarında SSID (ağ adı), BSSID (AP'nin MAC adresi), kanal numarası, şifreleme türü (WEP/WPA2) ve dBm cinsinden sinyal gücü (-30 dBm çok güçlü, -90 dBm çok zayıf) görülür.",
+        "airodump-ng gizlenmiş SSID'leri bağlı istemcilerin (STATION) trafiklerinden ve el sıkışma (4-way handshake) çerçevelerinden tespit edebilir.",
+        "İzinli denetimlerde yakalanan handshake paketi (.cap) üzerinde parola dayanıklılığı aircrack-ng ile sözlük üzerinden test edilerek zayıf Wi-Fi parolaları raporlanır."
+      ],
+      "examTip": "Yazılılarda temel terimleri karıştırma: SSID kablosuz ağın adıdır, BSSID ise erişim noktasının MAC adresidir; dBm değeri 0'a yaklaştıkça (-30 dBm) sinyal güçlenir.",
+      "commonMistake": "SSID yayınını gizlemenin kablosuz ağı görünmez ve erişilemez yaptığını sanmak yanlıştır; istemciler bağlanırken gönderilen probe çerçeveleriyle gizli SSID kolayca tespit edilebilir.",
+      "codeExample": "# Yetkili Kablosuz Ağ Denetimi ve Parola Gücü Testi (Lab)\nsudo airodump-ng wlan0mon                         # Çevredeki BSSID, kanal ve şifrelemeleri gör\nsudo airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF -w denetim wlan0mon\n# İstemci yeniden bağlandığında yakalanan handshake dosyasında sözlük testi:\naircrack-ng -w test_sozluk.txt denetim-01.cap"
+    },
+    {
+      "heading": "Kablosuz Ağ Zafiyetleri: Sahte AP, MAC Taklidi ve ARP Zehirlenmesi",
+      "coreIdea": "Kablosuz ağların fiziksel duvarların dışına taşabilen yapısı; trafik dinleme, sahte erişim noktası kurma, MAC filtresi atlatma ve ağ içi ARP zehirlenmesi gibi ciddi zafiyetlere kapı aralar.",
+      "bulletPoints": [
+        "Sahte Kablosuz Ağ (Evil Twin / Fake AP): Yetkisiz kişiler aynı veya benzer isimde sahte bir erişim noktası açarak bağlanan cihazların DNS ve HTTP trafiğini izleyebilir.",
+        "MAC Adresi Değiştirme (Spoofing): MAC filtrelemesi aktif olan bir ağda, yetkili bir istemcinin MAC adresi 'macchanger' komutuyla taklit edilerek filtre aşılabilir.",
+        "Ağa sızan saldırgan Ettercap gibi araçlarla kablosuz yerel ağ içinde ARP zehirlenmesi yaparak tüm istemci-ağ geçidi trafiğini dinleyebilir.",
+        "De-authentication çerçeveleriyle kullanıcıların ağdan düşürülmesi verilen kablosuz hizmetin aksamasına ve IP adreslerinin kötüye kullanılmasına yol açar."
+      ],
+      "examTip": "Sınavda MAC adresini değiştirmek için kullanılan aracın 'macchanger' olduğu ve yalnızca MAC filtrelemesinin tek başına neden yeterli güvenlik sağlamadığı sorulabilir.",
+      "commonMistake": "Modemde yalnızca 'MAC Adresi Filtreleme' açmanın kablosuz ağa yetkisiz girişleri kesin olarak engelleyeceğine güvenmek büyük bir hatadır; MAC adresleri kolayca taklit edilebilir.",
+      "textDiagram": "[MAC Filtrelemenin Neden Yetersiz Olduğu]\n  1. Pasif dinleme (airodump-ng) -> İzinli istemci MAC'i (AA:11:22:33:44:55) görülür\n  2. macchanger --mac=AA:11:22:33:44:55 wlan0 -> Kartın MAC'i taklit edilir\n  3. Sonuç: Yalnızca MAC filtresi koruma sağlamaz; güçlü WPA2-AES / WPA3 şifrelemesi şarttır!"
+    },
+    {
+      "heading": "Kablosuz Ağlarda Sertleştirme Önlemleri ve WIDS / WIPS",
+      "coreIdea": "Güvenli bir kablosuz ağ kurmak için donanım yerleşiminden şifreleme ayarlarına kadar çok yönlü önlemler alınmalı ve kurumsal ortamlarda Kablosuz Saldırı Tespit/Önleme sistemlerinden yararlanılmalıdır.",
+      "bulletPoints": [
+        "Erişim noktalarının aygıt yazılımları (firmware) güncel tutulmalı, varsayılan yönetici kullanıcı adı/parolaları değiştirilmeli ve yönetim paneline yalnızca HTTPS üzerinden erişilmelidir.",
+        "AP cihazı sinyalin bina dışına gereksiz taşmasını azaltacak merkezi bir konuma yerleştirilmeli, yayın gücü ayarlanmalı ve güvenlik duvarı etkinleştirilmelidir.",
+        "Şifreleme olarak mutlaka AES kullanan WPA2 veya WPA3 seçilmeli, uzun ve karmaşık parola (WPA2'de 63/64 karaktere kadar) belirlenmeli ve PIN saldırılarına açık olan WPS özelliği kapatılmalıdır.",
+        "WIDS (Kablosuz Ağ Saldırı Tespit Sistemi) sahte erişim noktalarını ve yetkisiz sinyalleri algılayıp uyarırken, WIPS (Kablosuz Ağ Saldırı Önleme Sistemi) bu tehditleri otomatik olarak engeller."
+      ],
+      "examTip": "Yazılılarda WPS'in neden kapatılması gerektiği (kısa PIN yapısının kaba kuvvetle kırılabilmesi) ile WIDS (tespit/uyarı) ve WIPS (otomatik engelleme) farkını net biçimde yaz.",
+      "commonMistake": "Yeni alınan bir Wi-Fi yönlendiricinin fabrika çıkışı yönetici parolası ve açık WPS ayarıyla bırakılmasının şifre güçlü olduğu sürece sorun yaratmayacağını sanmak yanlıştır.",
+      "textDiagram": "[Kablosuz Ağ Savunma Kontrol Listesi]\n  [+] Firmware Güncel + Varsayılan Admin Parolası Değişmiş\n  [+] Yönetim Arayüzü HTTPS + WPS Devre Dışı\n  [+] WPA2-AES veya WPA3 + Uzun/Karmaşık Parola\n  [+] Kurumsal İzleme: WIDS (Sahte AP/Anormallik Tespit) + WIPS (Otomatik Engelleme)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "IEEE 802.11 kablosuz ağ standartları içinde 2.4 GHz frekans bandında çalışıp en fazla 11 Mbps veri iletim hızı sunan standart aşağıdakilerden hangisidir?",
+      "options": [
+        "IEEE 802.11a",
+        "IEEE 802.11b",
+        "IEEE 802.11n",
+        "IrDA"
+      ],
+      "correctIndex": 1,
+      "explanation": "IEEE 802.11b standardı 2.4 GHz bandında 11 Mbps bant genişliği sunarken, 802.11a 5 GHz bandında 54 Mbps hız sağlar."
+    },
+    {
+      "question": "Kablosuz ağ güvenlik protokollerinden WPA2 ile ilgili aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "Yalnızca 40 bitlik statik WEP anahtarlarını kullanır.",
+        "AES şifreleme algoritmasını ve CCMP protokolünü zorunlu kılar.",
+        "Şifreleme yapmadan yalnızca MAC adresine göre izin verir.",
+        "Sadece kızılötesi (IrDA) bağlantılarda çalışır."
+      ],
+      "correctIndex": 1,
+      "explanation": "WPA2, eski TKIP yönteminin yerine güçlü AES algoritmasını ve CCMP (Counter Mode CBC-MAC Protocol) yapısını zorunlu kılar."
+    },
+    {
+      "question": "Kali Linux üzerinde 'wlan0' kablosuz ağ kartını herhangi bir ağa bağlanmadan kanaldaki tüm trafiği dinleyebilen Monitör Moduna geçirmek için hangi komut kullanılır?",
+      "options": [
+        "sudo airmon-ng start wlan0",
+        "sudo macchanger -s wlan0",
+        "sudo iwconfig wlan0 managed",
+        "sudo aircrack-ng wlan0"
+      ],
+      "correctIndex": 0,
+      "explanation": "'sudo airmon-ng start wlan0' komutu kablosuz ağ kartını monitör moda alır; sonrasında 'iwconfig' ile modun değiştiği doğrulanır."
+    },
+    {
+      "question": "Kablosuz ağ taraması sonucunda görülen BSSID değeri aşağıdakilerden hangisini ifade eder?",
+      "options": [
+        "Kablosuz ağın kullanıcıya görünen adını",
+        "Sinyal gücünün dBm cinsinden seviyesini",
+        "Kablosuz yayını yapan modem veya Access Point'in MAC adresini",
+        "Ağda kullanılan şifreleme anahtarının uzunluğunu"
+      ],
+      "correctIndex": 2,
+      "explanation": "SSID kablosuz ağın adını, BSSID ise kablosuz erişim noktasının (AP/modem) fiziksel MAC adresini gösterir."
+    },
+    {
+      "question": "Kurumsal bir kablosuz ağda ortama izinsiz eklenen sahte erişim noktalarını tespit etmenin yanı sıra bunları otomatik olarak engelleyip ağdan izole eden sistem aşağıdakilerden hangisidir?",
+      "options": [
+        "WIPS (Kablosuz Ağ Saldırı Önleme Sistemi)",
+        "WPAN",
+        "Ad-Hoc Modu",
+        "WPS"
+      ],
+      "correctIndex": 0,
+      "explanation": "WIDS sahte AP ve saldırıları tespit edip uyarı üretirken, WIPS (Wireless Intrusion Prevention System) tespit edilen tehditleri aktif biçimde engeller."
+    }
+  ]
+}

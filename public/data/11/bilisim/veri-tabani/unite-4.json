@@ -1,0 +1,121 @@
+{
+  "id": "11-bilisim-vt-u4",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Veri Tabanı",
+  "unitNumber": 4,
+  "title": "Tablo Birleştirme (JOIN), Alt Sorgular ve Veri Güvenliği",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Tablo Birleştirme: INNER, LEFT ve RIGHT JOIN",
+      "coreIdea": "Normalizasyon sayesinde bölünen tabloları anlamlı raporlara dönüştürmek için JOIN kullanılır. INNER JOIN yalnızca her iki tabloda da eşleşen kayıtları getirir; örneğin sadece siparişi olan müşteriler listelenir. LEFT JOIN (veya LEFT OUTER JOIN) sol taraftaki tablonun tüm satırlarını korur, sağ tabloda karşılığı yoksa o sütunları NULL olarak gösterir; bu sayede 'hiç sipariş vermemiş müşteriler' kolayca bulunur. RIGHT JOIN ise aynı mantığı sağ tablo için uygular. Birleştirme şartı ON anahtar kelimesiyle yazılır ve genellikle bir tablonun PK'sı ile diğerinin FK'sı eşitlenir.",
+      "examTip": "Yazılılarda 'Hiç kitabı ödünç alınmamış yazarları veya hiç siparişi olmayan müşterileri listele' sorusu geldiğinde INNER JOIN değil, LEFT JOIN + WHERE sag_tablo.id IS NULL kalıbını kullanmalısın.",
+      "textDiagram": "JOIN TÜRLERİ (A = Sol Tablo, B = Sağ Tablo)\n\nINNER JOIN:  [ A ∩ B ]  -> Sadece iki tabloda eşleşenler\nLEFT JOIN:   [ A ] + (B eşleşenleri, yoksa NULL)\nRIGHT JOIN:  (A eşleşenleri, yoksa NULL) + [ B ]",
+      "codeExample": "-- Öğrenci adı ve kayıtlı olduğu bölüm adını getirme\nSELECT o.ad_soyad, b.bolum_adi\nFROM ogrenciler o\nINNER JOIN bolumler b ON o.bolum_id = b.bolum_id;\n\n-- Hiç siparişi olmayan müşterileri bulma\nSELECT m.musteri_id, m.ad\nFROM musteriler m\nLEFT JOIN siparisler s ON m.musteri_id = s.musteri_id\nWHERE s.siparis_id IS NULL;",
+      "commonMistakes": [
+        "JOIN yazarken ON koşulunu unutmak ve tüm satırların birbiriyle çarpılmasına (Kartezyen çarpım) neden olmak.",
+        "Her iki tabloda da aynı isimde sütun varken (örneğin id) tablo takma adı (o.id, b.id) yazmayıp belirsizlik (ambiguous column) hatası almak.",
+        "Eşleşmeyen kayıtları da görmek istediği halde LEFT JOIN yerine INNER JOIN kullanmak."
+      ]
+    },
+    {
+      "heading": "Alt Sorgular (Subqueries) ve IN / EXISTS Kullanımı",
+      "coreIdea": "Bir sorgunun ürettiği sonucu başka bir sorgunun içinde girdi olarak kullanmaya alt sorgu (subquery) denir. Örneğin ortalamanın üzerinde not alan öğrencileri bulmak için önce ortalama hesaplanır, sonra ana sorguda bu değerden büyük olanlar süzülür. Alt sorgu tek bir değer döndürüyorsa =, >, < operatörleriyle; birden çok değer listesi döndürüyorsa IN veya NOT IN ile kullanılır. Büyük tablolarda yalnızca varlık kontrolü yapılacaksa EXISTS operatörü ilk eşleşmede durduğu için çok hızlı çalışır.",
+      "examTip": "Sınavda 'Ortalama fiyatın üzerindeki ürünleri listeleyiniz' gibi sorularda WHERE fiyat > AVG(fiyat) yazmak en büyük tuzaktır! Doğrusu WHERE fiyat > (SELECT AVG(fiyat) FROM urunler) şeklinde alt sorgu kullanmaktır.",
+      "codeExample": "-- Sınıf ortalamasının üstünde not alan öğrenciler (Tek değer döndüren alt sorgu)\nSELECT ad_soyad, puan\nFROM sinav_notlari\nWHERE puan > (SELECT AVG(puan) FROM sinav_notlari);\n\n-- En az bir siparişi olan müşteriler (EXISTS kullanımı)\nSELECT m.ad\nFROM musteriler m\nWHERE EXISTS (\n  SELECT 1 FROM siparisler s WHERE s.musteri_id = m.musteri_id\n);",
+      "commonMistakes": [
+        "Birden fazla satır döndüren bir alt sorguyu '=' operatörüyle karşılaştırmak (= yerine IN kullanılmalı).",
+        "Alt sorguda NOT IN kullanırken dönen listede NULL değer varsa tüm sonucun boş çıkacağını unutmak.",
+        "WHERE içinde doğrudan AVG() yazıp alt sorgu parantezini açmamak."
+      ]
+    },
+    {
+      "heading": "Görünümler (VIEW) ile Karmaşık Sorguları Basitleştirme",
+      "coreIdea": "Birden çok JOIN ve hesaplama içeren uzun bir sorguyu her seferinde baştan yazmak yerine CREATE VIEW ile kaydedebiliriz. Görünüm (View) veriyi fiziksel olarak kopyalamayan sanal bir tablodur; çalıştırıldığında arkasındaki SELECT sorgusunu dinamik olarak yürütür. Görünümler hem tekrar eden raporları sadeleştirir hem de kullanıcıya tablonun tamamı yerine sadece izin verilen sütunları (örneğin maaş sütunu hariç personel bilgilerini) sunarak veri gizliliğini destekler.",
+      "examTip": "Yazılılarda 'View gerçek veri saklar mı?' sorusuna dikkat et: Standart VIEW veriyi kopyalamaz, yalnızca tanımlı SELECT sorgusunu saklayan sanal bir penceredir.",
+      "codeExample": "-- Sık kullanılan bir raporu VIEW olarak tanımlama\nCREATE VIEW vw_ogrenci_ozet AS\nSELECT o.okul_no, o.ad_soyad, b.bolum_adi\nFROM ogrenciler o\nINNER JOIN bolumler b ON o.bolum_id = b.bolum_id;\n\n-- Kullanımı normal tablo gibidir\nSELECT * FROM vw_ogrenci_ozet WHERE bolum_adi = 'Bilişim Teknolojileri';",
+      "commonMistakes": [
+        "VIEW oluştururken içinde ORDER BY veya sütun takma adı olmayan hesaplanmış sütun bırakıp hata almak.",
+        "View silindiğinde (DROP VIEW) alttaki gerçek tabloların da silineceğini sanmak."
+      ]
+    },
+    {
+      "heading": "Transaction (İşlem Bütünlüğü) ve ACID İlkeleri",
+      "coreIdea": "Banka havalesi gibi işlemlerde bir hesaptan para düşülüp diğerine eklenir. İlk adım gerçekleşip ikinci adımda elektrik kesilirse sistem bozulur. İşte birden fazla SQL adımını 'ya hep ya hiç' mantığıyla tek bir paket halinde yürüten yapıya Transaction denir. BEGIN / START TRANSACTION ile işlem başlatılır, tüm adımlar sorunsuz biterse COMMIT ile kalıcı hale getirilir, herhangi bir hata olursa ROLLBACK ile başlangıç noktasına geri sarılır. Güvenilir bir veri tabanı transaction'ları ACID (Atomicity-Bölünmezlik, Consistency-Tutarlılık, Isolation-Yalıtım, Durability-Kalıcılık) ilkeleriyle güvence altına alır.",
+      "examTip": "Sınavlarda ACID'in dört harfinin Türkçe anlamını ve COMMIT ile ROLLBACK komutlarının ne işe yaradığını mutlaka sorarlar. Banka havalesi örneğini vererek açıklamak tam puan getirir.",
+      "textDiagram": "TRANSACTION AKIŞI\nSTART TRANSACTION;\n  1) UPDATE hesaplar SET bakiye = bakiye - 500 WHERE id = 1;\n  2) UPDATE hesaplar SET bakiye = bakiye + 500 WHERE id = 2;\n       |\n       +---> Her şey yolunda -> COMMIT;   (Kalıcı olarak kaydet)\n       +---> Hata oluştu     -> ROLLBACK; (İki işlemi de geri al)",
+      "commonMistakes": [
+        "COMMIT edildikten sonra ROLLBACK ile işlemin geri alınabileceğini düşünmek (COMMIT sonrası kalıcıdır).",
+        "Otomatik onay (autocommit) açıkken transaction başlatmadan yapılan DELETE işleminin geri sarılabileceğini sanmak."
+      ]
+    },
+    {
+      "heading": "Veri Güvenliği: Yetkilendirme (DCL) ve SQL Injection Önlemi",
+      "coreIdea": "Veri güvenliği iki katmanda sağlanır: Veri tabanı yöneticisi katmanında DCL (Veri Kontrol Dili) komutlarıyla her kullanıcıya yalnızca ihtiyacı kadar yetki verilir (en az yetki ilkesi); GRANT yetki verir, REVOKE yetkiyi geri alır. Uygulama geliştirici katmanında ise en kritik tehdit SQL Injection (SQL Enjeksiyonu) saldırısıdır. Kullanıcıdan gelen metni doğrudan SQL cümlesine birleştirmek saldırganın sorguyu bozup yetkisiz veri çekmesine veya tablo silmesine yol açar; bu yüzden her zaman parametreli sorgular (Prepared Statements) kullanılmalıdır.",
+      "examTip": "Yazılılarda 'SQL Injection nasıl engellenir?' sorusunun kesin cevabı 'kullanıcı girdilerini metin birleştirme ile sorguya eklememek, bunun yerine parametreli sorgu (Prepared Statement) kullanmak ve girdileri doğrulamaktır'.",
+      "codeExample": "-- DCL: Rapor kullanıcısına sadece okuma (SELECT) yetkisi verme ve geri alma\nGRANT SELECT ON okul_vt.vw_ogrenci_ozet TO 'rapor_kul'@'localhost';\nREVOKE SELECT ON okul_vt.vw_ogrenci_ozet FROM 'rapor_kul'@'localhost';\n\n-- GÜVENSİZ (SQL Injection'a açık):\n-- \"SELECT * FROM kullanicilar WHERE ad = '\" + kullaniciGirdisi + \"'\"\n\n-- GÜVENLİ (Parametreli Sorgu mantığı):\n-- PREPARE stmt FROM 'SELECT * FROM kullanicilar WHERE ad = ?';",
+      "commonMistakes": [
+        "Uygulamaların veri tabanına 'root' veya tam yetkili yönetici hesabıyla bağlanması.",
+        "Sadece JavaScript veya HTML tarafında form kontrolü yapmanın SQL Injection'ı önleyeceğini düşünmek."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir kütüphane veri tabanında tüm kitapları listelemek ve eğer ödünç verilmişse üye adını yanında göstermek, hiç ödünç verilmemiş kitapların ise üye adı kısmının NULL kalmasını sağlamak için hangi JOIN türü kullanılmalıdır?",
+      "options": [
+        "INNER JOIN",
+        "LEFT JOIN (kitaplar sol tabloda iken)",
+        "CROSS JOIN",
+        "NATURAL DELETE"
+      ],
+      "correctIndex": 1,
+      "explanation": "LEFT JOIN sol tablodaki (kitaplar) tüm satırları korur ve sağ tabloda (ödünç kayıtları) eşleşme yoksa ilgili sütunları NULL döndürür."
+    },
+    {
+      "question": "Ortalama maaşın üzerinde kazanan çalışanları bulmak isteyen bir öğrenci aşağıdaki ifadelerden hangisini doğru yazmıştır?",
+      "options": [
+        "SELECT ad FROM personel WHERE maas > AVG(maas);",
+        "SELECT ad FROM personel HAVING maas > AVG(maas);",
+        "SELECT ad FROM personel WHERE maas > (SELECT AVG(maas) FROM personel);",
+        "SELECT ad FROM personel GROUP BY maas > AVG(maas);"
+      ],
+      "correctIndex": 2,
+      "explanation": "WHERE içinde doğrudan kümeleme fonksiyonu kullanılamaz; ortalama değeri önce bir alt sorguyla hesaplayıp karşılaştırma yapmak gerekir."
+    },
+    {
+      "question": "Bir e-ticaret uygulamasında sipariş oluşturulurken hem sipariş kaydı eklenmekte hem de ürün stoğu düşülmektedir. Stok düşme adımında hata çıktığında sipariş kaydının da iptal edilmesi için hangi komut kullanılır?",
+      "options": [
+        "COMMIT",
+        "ROLLBACK",
+        "GRANT",
+        "TRUNCATE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Transaction içinde bir hata oluştuğunda o ana kadar yapılan tüm değişiklikleri başlangıç durumuna geri alan komut ROLLBACK'tir."
+    },
+    {
+      "question": "Bir veri tabanı yöneticisi, stajyer kullanıcısına 'ogrenciler' tablosunda yalnızca veri okuma yetkisi verip ekleme ve silme yapmasını engellemek istemektedir. Hangi komutu kullanmalıdır?",
+      "options": [
+        "GRANT SELECT ON ogrenciler TO 'stajyer'@'localhost';",
+        "REVOKE ALL ON ogrenciler FROM 'stajyer'@'localhost';",
+        "ALLOW READ ON ogrenciler FOR 'stajyer';",
+        "CREATE VIEW ogrenciler AS SELECT * FROM stajyer;"
+      ],
+      "correctIndex": 0,
+      "explanation": "DCL komutlarından GRANT kullanıcıya belirtilen nesne üzerinde yalnızca istenen yetkiyi (burada SELECT) tanımlar."
+    },
+    {
+      "question": "Giriş formunda kullanıcı adını doğrudan SQL metnine '+' ile ekleyen bir yazılımcı hangi güvenlik açığına davetiye çıkarmış olur ve bunun temel çözümü nedir?",
+      "options": [
+        "Veri tekrarı açığı — Normalizasyon ile çözülür",
+        "SQL Injection açığı — Parametreli sorgular (Prepared Statements) ile çözülür",
+        "Referans bütünlüğü açığı — FOREIGN KEY ile çözülür",
+        "Döngü hatası — ORDER BY ile çözülür"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kullanıcı girdisinin doğrudan SQL sorgu metnine eklenmesi SQL Injection zafiyeti doğurur; girdiyi komuttan ayıran parametreli sorgularla kesin olarak önlenir."
+    }
+  ]
+}

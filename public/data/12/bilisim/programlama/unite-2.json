@@ -1,0 +1,185 @@
+{
+  "id": "12-bilisim-prog-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Programlama",
+  "unitNumber": 2,
+  "title": "Nesnelerin İnterneti",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Nesnelerin İnterneti (IoT) ve Temel Devre Elemanları: Kondansatör ve Direnç",
+      "coreIdea": "Günlük yaşamda kullandığımız akıllı saat, kombi, buzdolabı ve robot süpürge gibi elektronik aygıtların internete bağlanarak uzaktan izlenebilmesi ve kontrol edilebilmesi Nesnelerin İnterneti (IoT - Internet of Things) olarak adlandırılır. Tüm IoT cihazlarının temelinde elektronik devreler bulunur. Bu devrelerin en yaygın iki pasif elemanı kondansatör ve dirençtir. Kondansatör (kapasitör) devre içinde elektrik enerjisini depolar ve üzerinde dayanabileceği gerilim ile yük miktarı yazılıdır. Direnç ise elektrik akımına zorluk göstererek iki ucu arasında gerilim düşümü sağlar; sabit ve ayarlı türleri vardır, değeri üzerindeki renk halkalarından okunur.",
+      "bulletPoints": [
+        "2020 yılı itibarıyla dünyada internete bağlı cihaz sayısı 30 milyarı, kişi başı ortalama ise 4'ü aşmıştır.",
+        "Kondansatörler devrede enerji depolama, filtreleme ve ani gerilim dalgalanmalarını dengeleme işlevi görür.",
+        "Sabit dirençlerin değeri değişmezken ayarlı dirençler (potansiyometre gibi) direnç miktarını ayarlamaya izin verir.",
+        "LED gibi hassas elemanların yanmaması için devreye uygun değerde seri direnç bağlanır."
+      ],
+      "examTip": "Yazılılarda temel devre elemanlarının görevleri mutlaka sorulur; kondansatörü 'elektrik enerjisi depolar', direnci 'akımı sınırlar / gerilim düşümü sağlar' şeklinde net ayırt et.",
+      "commonMistake": "LED devresini direnç bağlamadan doğrudan yüksek gerilimli pile bağlayarak LED'in aşırı akımdan bozulmasına yol açmak.",
+      "textDiagram": "TEMEL PASİF ELEMANLAR VE BASİT LED DEVRESİ\n  [Pil (+)] ----[ Direnç (Akım Sınırlar) ]----[ LED (Diyot) ]---- [Pil (-)]\n\n  * Kondansatör (Kapasitör): Elektrik yükünü geçici olarak depolar.\n  * Direnç (Rezistör): Akıma karşı direnç gösterir, gerilim düşümü sağlar."
+    },
+    {
+      "heading": "Bobin (İndüktör) ve Diyot (LED) Elemanlarının Çalışma Mantığı",
+      "coreIdea": "Elektrik motorları ve transformatörlerin (trafoların) temelinde yer alan bobin, iletken bir telin yay biçiminde sarılmasıyla elde edilir. Bobinin üzerinden akım geçtiğinde çevresinde manyetik alan oluşur; tersine, bobin manyetik alan içinde hareket ettirildiğinde ise elektrik akımı üretir. Diyot ise yarı iletken bir devre elemanıdır ve elektrik akımını yalnızca tek yönde geçirir. İletim yönünde direnci yok denecek kadar azken ters yönde çok yüksek direnç gösterir. Bu özelliği sayesinde alternatif akımı (AC) doğru akıma (DC) çevirmede ve gösterge panellerinde kullanılır; günlük hayatta sıkça görülen LED'ler de ışık yayan birer diyottur.",
+      "bulletPoints": [
+        "Bobin, manyetik alan ile elektrik enerjisi arasında çift yönlü dönüşüm sağlayarak motor ve trafolarda kullanılır.",
+        "Diyotlar akımı tek yönde geçirdiği için devreleri ters bağlantıdan koruma ve doğrultma görevini üstlenir.",
+        "LED (Light Emitting Diode), üzerinden doğru yönde akım geçtiğinde ışık yayan özel bir diyot türüdür.",
+        "Diyot ve transistörler elektronik sınıflandırmada yarı iletken elemanlar grubuna girer."
+      ],
+      "examTip": "'Elektrik akımını yalnızca tek yönde geçiren devre elemanı hangisidir?' sorusu testlerin en klasik sorusudur; doğru cevap Diyot'tur.",
+      "commonMistake": "LED'in anot (+) ve katot (-) bacaklarını dikkate almadan ters bağlayıp devrede hata aramak (diyot ters yönde akım geçirmez).",
+      "textDiagram": "BOBİN VE DİYOT ÖZELLİKLERİ\n  [Bobin]  : Akım geçerse -> Manyetik Alan | Manyetik alan değişirse -> Akım\n  [Diyot]  : (+) --->|--- (-)  Akım GEÇER  |  (-) ---|<--- (+)  Akım GEÇMEZ\n  [LED]    : Doğru kutupta ışık veren yarı iletken diyot"
+    },
+    {
+      "heading": "Mikroçip, Transistör ve Çevrimiçi Devre Simülasyonu",
+      "coreIdea": "Modern akıllı cihazların beyni sayılan mikroçip (entegre devre / yonga), çok sayıda devre elemanının belirli bir görevi yerine getirmek üzere tek bir küçük pakette birleştirilmesiyle oluşur. Transistör ise üç bacaklı bir yarı iletken elemandır; bir uçtan girip diğer uçtan çıkan büyük akım veya gerilimi üçüncü uca uygulanan çok küçük bir sinyalle anahtarlar ya da yükseltir. Bilgisayar bellekleri, işlemciler ve yükselteç devreleri transistörlerden oluşur. Fiziksel parçalara zarar vermeden devre kurup test etmek için tarayıcı tabanlı çevrimiçi devre simülasyon araçları (örneğin Tinkercad Circuits) kullanılır; sanal ortamda pil, direnç ve farklı renklerde LED'lerle simülasyon başlatılabilir.",
+      "bulletPoints": [
+        "Mikroçip (entegre devre), bağımsız çalışabilir veya daha büyük elektronik sistemlerin parçası olabilir.",
+        "Transistörün üç ucu bulunur; küçük kontrol sinyaliyle büyük akımları yönetir veya yükseltir.",
+        "Çevrimiçi devre simülatörleri hesap açılıp doğrulandıktan sonra ücretsiz sanal devre tasarımı sunar.",
+        "Simülasyon modunda bileşenlerin renk ve değerleri değiştirilerek gerçek zamanlı davranış gözlemlenir."
+      ],
+      "examTip": "Üç bacaklı olduğu özellikle vurgulanan ve küçük akımla büyük akımı kontrol eden elemanın Transistör, birden fazla elemanı barındıran entegre yapının Mikroçip olduğunu aklında tut.",
+      "commonMistake": "Transistörü iki uçlu pasif eleman sanmak; transistör kontrol ucuyla birlikte üç bacaklı aktif bir yarı iletkendir.",
+      "textDiagram": "YARI İLETKEN VE ENTEGRE BİLEŞENLER\n  [Transistör (3 Uçlu)] -> Küçük taban sinyaliyle büyük akımı kontrol eder/yükseltir.\n  [Mikroçip (Entegre)]  -> Yüzlerce/milyonlarca eleman tek bir yonga içinde.\n  [Sanal Devre Testi]   -> Hesap Aç -> Devre Kur -> Start Simulating -> Rengi/Değeri Test Et"
+    },
+    {
+      "heading": "Blok Temelli IoT Programlama Ortamı: Cisco Packet Tracer Arayüzü",
+      "coreIdea": "IoT sistemlerini hem ağ bağlantıları hem de mikrodenetleyici programlama açısından bütçe harcamadan tasarlamak için Cisco Packet Tracer simülasyon aracı kullanılır. Kurulum sonrası hesaba giriş yapılarak (veya kayıt sınırı bulunan misafir moduyla) açılan pencere dört temel bölümden oluşur: tasarımların yapıldığı Çalışma Alanı, sol altta Ana Aygıt Kategorisi, onun yanında Alt Aygıt Kategorisi ve sağda çalışma alanına sürüklenen Bileşenler listesi. Çalışma alanına bir mikrodenetleyici kart (MCU Board) ile LED eklenip IoT Custom Cable ile ikisinin D0 pinleri bağlandığında sanal bir IoT devresi hazır hâle gelir.",
+      "bulletPoints": [
+        "Misafir girişinde dosya kaydetme sayısı sınırlı olduğu için hesapla oturum açmak önerilir.",
+        "Ana ve alt aygıt kategorilerinden Components -> Boards (MCU) ve Actuators (LED) seçilir.",
+        "Bileşenler arası sinyal bağlantıları Connections altındaki IoT Custom Cable ile port seçilerek yapılır.",
+        "Çalışma alanından silinmek istenen bileşen Delete tuşu seçilip üzerine tıklanarak kaldırılır."
+      ],
+      "examTip": "Yazılılarda Packet Tracer ana penceresinin 4 temel bölümü (Çalışma Alanı, Ana Aygıt Kategorisi, Alt Aygıt Kategorisi, Bileşenler) sıkça sorulur.",
+      "commonMistake": "Klasik ağ kablosu (Copper Straight-Through) ile MCU Board'u LED'e bağlamaya çalışmak; dijital/analog pin bağlantısı için 'IoT Custom Cable' seçilmelidir.",
+      "textDiagram": "PACKET TRACER ANA PENCERE BÖLÜMLERİ VE İLK DEVRE\n+-------------------------------------------------------+\n| 1. ÇALIŞMA ALANI                                      |\n|    [MCU Board (D0)] <--- IoT Custom Cable ---> [LED (D0)] |\n+--------------------+-----------------+----------------+\n| 2. Ana Kategori    | 3. Alt Kategori | 4. Bileşenler  |\n| (Network, End,     | (Boards,        | (MCU, LED,     |\n|  Components, Conn.)|  Actuators...)  |  RGB LED...)   |\n+--------------------+-----------------+----------------+"
+    },
+    {
+      "heading": "Simülasyon Ortamında Blok Temelli MCU Programlama",
+      "coreIdea": "Packet Tracer içindeki MCU Board yalnızca fiziksel bağlantıyla çalışmaz; üzerine program yazılması gerekir. Kartın Programming sekmesinden yeni bir proje açılıp şablon olarak 'Empty - Visual' seçildiğinde blok temelli kodlama editörü açılır. Bu ortamda Pin Access ve Math kategorilerindeki bloklar üst üste yerleştirilerek donanım pinleri yönetilir. Dijital pinlere çıkış verebilmek için önce pin modu OUTPUT olarak ayarlanır, ardından yazma bloğuyla 255 değeri gönderildiğinde LED yanar, 0 değeri gönderildiğinde söner. Araya 1000 ms (1 saniye) bekleme ve tekrar döngüsü eklenerek LED'in yanıp sönmesi sağlanır.",
+      "bulletPoints": [
+        "'Empty - Visual' şablonu seçildiğinde 'main visual' dosyası üzerinden blok kodlama yapılır.",
+        "Pin Access kategorisinde pin modu (INPUT/OUTPUT) belirlenir ve pine dijital değer yazılır.",
+        "Packet Tracer simülasyonunda dijital çıkışta LED'i yakmak için 255 (yüksek), söndürmek için 0 (düşük) değeri kullanılır.",
+        "Repeat (tekrarla) bloğu ile yanıp sönme işlemi istenen sayıda veya sürekli tekrarlanabilir."
+      ],
+      "examTip": "Simülasyondaki LED yakma bloklarında slot numarasının kablonun takıldığı D0 pini için '0', modun 'OUTPUT' ve yakma değerinin '255' olduğunu unutma.",
+      "commonMistake": "Pin değerini 255 yaptıktan sonra pin modunu OUTPUT olarak tanımlamayı unutmak veya kabloyu D1'e takıp kodda slot 0'ı sürmek.",
+      "codeExample": "// MCU Blok Programlama Mantığı (Empty - Visual)\npinMode(slot: 0, mode: OUTPUT)\nrepeat 5 times:\n  digitalWrite(slot: 0, value: 255)  // LED yanar (yeşil)\n  delay(1000 ms)\n  digitalWrite(slot: 0, value: 0)    // LED söner (siyah)\n  delay(1000 ms)"
+    },
+    {
+      "heading": "Nesnelerin İnternetinde Python Programlama ve RGB LED Kontrolü",
+      "coreIdea": "Blok temelli araçlar başlangıç için ideal olsa da gerçek donanımlarda ve karmaşık IoT projelerinde JavaScript ve özellikle öğrenmesi kolay olan Python dili programcıya çok daha fazla esneklik sağlar. Packet Tracer'da MCU Board üzerinden 'Blink - Python' şablonu seçilerek main.py dosyası düzenlenebilir. Tek renk LED'in yanında kırmızı, yeşil ve mavi kanalları bir arada barındıran RGB LED bileşeninin A0, A1 ve A2 uçları sırasıyla MCU'nun D0, D1 ve D2 dijital pinlerine bağlanarak Python koduyla trafik lambası gibi çok renkli ışık senaryoları yazılabilir.",
+      "bulletPoints": [
+        "Python ve JavaScript, IoT projelerinde yaygın kullanılan metin tabanlı programlama dilleridir.",
+        "Blink - Python şablonunda gpio kütüphanesi ile pinMode, digitalWrite ve delay fonksiyonları kullanılır.",
+        "RGB LED'in üç giriş bacağı (A0, A1, A2) MCU üzerinde üç ayrı dijital çıkış pinine (D0, D1, D2) bağlanır.",
+        "Kırmızı, sarı ve yeşil yanma süreleri delay(milisaniye) değeri değiştirilerek trafik ışığı gibi ayarlanır."
+      ],
+      "examTip": "Uygulama sınavlarında RGB LED bağlantısının A0->D0, A1->D1, A2->D2 şeklinde eşlendiğini ve Python'da bekleme süresinin milisaniye (1000 ms = 1 sn) cinsinden yazıldığını bil.",
+      "commonMistake": "RGB LED'in üç bacağının tamamını tek bir D0 pinine bağlamaya çalışmak veya delay(5) yazarak 5 saniye beklediğini sanmak (5 milisaniye bekler).",
+      "codeExample": "# Packet Tracer MCU main.py - RGB LED Trafik Işığı Örneği\nfrom gpio import *\nfrom time import *\n\ndef main():\n    pinMode(0, OUT)  # A0 - Kırmızı kanal\n    pinMode(1, OUT)  # A1 - Yeşil/Sarı kontrolü\n    pinMode(2, OUT)  # A2 - Mavi kanal\n    while True:\n        digitalWrite(0, HIGH); digitalWrite(1, LOW); digitalWrite(2, LOW)\n        delay(5000)  # 5 saniye kırmızı\n        digitalWrite(0, HIGH); digitalWrite(1, HIGH); digitalWrite(2, LOW)\n        delay(1000)  # 1 saniye sarı (kırmızı + yeşil)\n        digitalWrite(0, LOW); digitalWrite(1, HIGH); digitalWrite(2, LOW)\n        delay(5000)  # 5 saniye yeşil"
+    },
+    {
+      "heading": "Mikrodenetleyici Kart Yapısı, Pin Türleri ve Arduino IDE",
+      "coreIdea": "Mikrodenetleyici kartlar, tek bir gömülü uygulamayı çalıştırarak elektrikli nesneleri akıllı hâle getiren mini bilgisayarlardır. Örneğin Arduino Nano kartının bir yanında A0, A1... şeklinde analog giriş pinleri, diğer yanında ise D0, D1... şeklinde dijital giriş-çıkış pinleri bulunur. Dijital pinler iki seviyeli değer (0 veya yüksek/255) alıp verirken analog pinler 0 ile 255 arasındaki tüm ara değerleri okuyabilir; dijital pinler ayrıca PWM (Darbe Genişlik Modülasyonu) tekniğiyle analog çıkış gibi sürülebilir. Kart üzerindeki POW (güç), RX (veri alma) ve TX (veri gönderme) LED'leri kartın durumunu gösterir; Arduino Nano 33 IoT modeli ise dâhilî Wi-Fi ve Bluetooth modülleri taşır. Kod yüklemek için Arduino IDE kurulur ve Araçlar menüsünden doğru kart ile COM portu seçilir.",
+      "bulletPoints": [
+        "Mikroişlemcilerden farklı olarak mikrodenetleyiciler genellikle tek bir görev programını sürekli çalıştırır.",
+        "PWM (Pulse Width Modulation), dijital pinlerden değişken güç çıkışı üreterek parlaklık veya motor hızı kontrol eder.",
+        "RX veri girişini, TX veri çıkışını, POW ise kartın enerji aldığını belirten durum LED'leridir.",
+        "Kod yüklemeden önce Arduino IDE > Araçlar menüsünden hem kart modeli hem de USB port numarası seçilmelidir."
+      ],
+      "examTip": "Yazılılarda RX, TX, POW LED'lerinin anlamları ile Dijital, Analog ve PWM pin farkları mutlaka sorulur.",
+      "commonMistake": "Arduino kartını USB ile bağladıktan sonra Araçlar > Port ve Kart seçimini yapmadan 'Yükle' düğmesine basıp aktarım hatası almak.",
+      "textDiagram": "ARDUINO NANO KART YAPISI VE DURUM LED'LERİ\n  +-------------------------------------------+\n  | [USB] -> Arduino IDE'den kod yükleme      |\n  |  LED'ler: [POW: Güç] [RX: Alım] [TX: Gönderim] |\n  |  Analog Pinler : A0, A1 ... (0..255 giriş)|\n  |  Dijital Pinler: D0, D1 ... (I/O + PWM)   |\n  +-------------------------------------------+\n  * Arduino Nano 33 IoT: Dâhilî Wi-Fi + Bluetooth modüllü"
+    },
+    {
+      "heading": "Simülasyon Aracı ile Ağ Geçidi ve Akıllı Pencere Tasarımı",
+      "coreIdea": "Simülasyon ortamında yalnızca devre değil, ev ve şehir ölçeğinde kablosuz IoT ağları da kurulabilir. Bir akıllı ev sisteminin merkezinde cihazların birbirine ve uygulamaya bağlanmasını sağlayan Ev Ağ Geçidi (Home Gateway) yer alır; bu aygıt aynı zamanda IoT sunucusu görevini üstlenir. Örneğin cep telefonuyla açılıp kapatılan akıllı pencere projesinde çalışma alanına Home Gateway, Smart Device (Akıllı Telefon) ve Window (Pencere) eklenir. Pencerenin ağ adaptörü kablosuz türe çevrilir; hem akıllı telefon hem pencere Home Gateway'in kablosuz ağ adına (SSID) bağlanır ve pencerenin IoT sunucusu olarak Home Gateway seçilir. Telefonun Desktop > IoT Monitor uygulamasından ağ geçidinin IPv4 adresiyle oturum açılınca pencere uzaktan kontrol edilir.",
+      "bulletPoints": [
+        "Home Gateway kablosuz yönlendirme sağlarken aynı zamanda IoT cihazlarının kayıt olduğu sunucudur.",
+        "Pencere gibi uç aygıtların kablosuz bağlanabilmesi için Config ayarlarından kablosuz ağ adaptörü seçilmelidir.",
+        "Tüm kablosuz cihazların aynı ağa katılabilmesi için SSID (kablosuz ağ adı) değerinin eşleşmesi gerekir.",
+        "Akıllı telefonun IoT Monitor uygulamasına Home Gateway'in IPv4 adresi, kullanıcı adı ve parolası girilir."
+      ],
+      "examTip": "Sınavda 'Packet Tracer'da akıllı ev cihazlarının merkezi olarak bağlandığı IoT sunucu bileşeni hangisidir?' sorusuna 'Home Gateway (Ev Ağ Geçidi)' cevabını ver.",
+      "commonMistake": "Akıllı telefonu Home Gateway'e kablosuz bağlayıp pencerenin özelliklerinden 'IoT Server -> Home Gateway' seçeneğini işaretlemeyi unutmak (cihaz IoT Monitor listesinde görünmez).",
+      "textDiagram": "AKILLI EV KABLOSUZ IoT MİMARİSİ\n  [Akıllı Telefon (Smartphone)] <--- Wi-Fi (SSID) ---> [Home Gateway (IoT Sunucu)]\n        (Desktop > IoT Monitor)                                 ^\n        IPv4 + Kullanıcı/Parola                                 | Wi-Fi (SSID)\n                                                                v\n                                                    [Akıllı Pencere (Window)]"
+    },
+    {
+      "heading": "Otomatik İklimlendirme ve Sensör-Eyleyici Bağlantısı",
+      "coreIdea": "IoT sistemleri yalnızca kullanıcının düğmeye basmasıyla değil, ortam verilerine göre kendi kendine karar vererek de çalışır. Otomatik ısıtma ve soğutma yapan akıllı ev senaryosunda çalışma alanına Home Gateway ve akıllı telefonun yanında Isı Monitörü (Temperature Monitor), Termostat (Thermostat), Klima (Air Conditioner) ve Isıtıcı (Furnace) bileşenleri eklenir. Tüm aygıtlar kablosuz olarak Home Gateway'e bağlanıp IoT sunucusu olarak ağ geçidi seçilir. Ayrıca Termostatın kontrolü doğrudan sağlayabilmesi için IoT Custom Cable ile Isıtıcının D0 portu Termostatın D1 portuna, Klimanın D0 portu ise Termostatın D2 portuna bağlanır. Akıllı telefondaki IoT Monitor üzerinden alt sınır 20 °C, üst sınır 22 °C ayarlandığında sıcaklık 20 °C altına düşerse ısıtıcı, 22 °C üstüne çıkarsa klima otomatik devreye girer.",
+      "bulletPoints": [
+        "Temperature Monitor ortamın anlık sıcaklık değerini gösterir ve sistemin davranışını doğrulamayı sağlar.",
+        "Isıtıcı ve klima, kablosuz ağın yanında termostata IoT özel kablosuyla (D0->D1 ve D0->D2) bağlanır.",
+        "IoT Monitor üzerinden termostatın düşük ve yüksek sıcaklık eşikleri (Set) uzaktan belirlenebilir.",
+        "Belirlenen alt ve üst eşik değerleri (örneğin 10 °C – 30 °C veya 20 °C – 22 °C) otomasyon kuralını oluşturur."
+      ],
+      "examTip": "Uygulamalı sınavlarda ısıtıcı ile klimanın termostata IoT Custom Cable ile bağlandığını (Isıtıcı D0 -> Termostat D1, Klima D0 -> Termostat D2) ve eşik ayarlarının akıllı telefon IoT Monitor'den yapıldığını unutma.",
+      "commonMistake": "Termostat ile ısıtıcı/klima arasına IoT özel kablo çekmeden yalnızca Wi-Fi bağlantısıyla otomatik tetiklenme beklemek.",
+      "textDiagram": "OTOMATİK İKLİMLENDİRME BAĞLANTILARI VE KURALI\n  [Isıtıcı (D0)] --- IoT Cable ---> (D1) [Termostat] (D2) <--- IoT Cable --- [Klima (D0)]\n                                            ^\n                                            | Wi-Fi + IoT Server\n                                     [Home Gateway] <---> [Smartphone IoT Monitor]\n\n  Kural: Sıcaklık < 20°C -> Isıtıcı AÇIK | Sıcaklık > 22°C -> Klima AÇIK"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Elektrik akımını yalnızca tek bir yönde geçirip ters yönde geçirmeyen, LED lambaların da temelini oluşturan yarı iletken devre elemanı aşağıdakilerden hangisidir?",
+      "options": [
+        "Kondansatör",
+        "Bobin",
+        "Diyot",
+        "Sabit direnç"
+      ],
+      "correctIndex": 2,
+      "explanation": "Diyot akımı tek yönde geçiren yarı iletken bir devre elemanıdır; LED'ler de ışık yayan özel diyotlardır."
+    },
+    {
+      "question": "Arduino Nano mikrodenetleyici kartı üzerinde bulunan RX, TX ve POW LED'lerinin görevleri sırasıyla hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Güç durumu, analog okuma, kablosuz bağlantı",
+        "Veri alma, veri gönderme, güç beslemesi",
+        "Veri gönderme, veri alma, hata uyarısı",
+        "PWM sinyali, sıfırlama, veri alma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kart üzerindeki RX (Receive) veri girişini, TX (Transmit) veri çıkışını, POW (Power) ise kartın elektrik kaynağından beslendiğini gösterir."
+    },
+    {
+      "question": "Cisco Packet Tracer ile bir mikrodenetleyici kart (MCU Board) ve LED bağlanıp blok tabanlı kodlama yapılırken dijital çıkışta LED'i yakmak için hangi slot ve değer ayarı kullanılır?",
+      "options": [
+        "mode: INPUT, value: 1",
+        "mode: OUTPUT, value: 255",
+        "mode: ANALOG, value: 128",
+        "mode: OUTPUT, value: 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Packet Tracer'da MCU üzerinden LED'e gerilim göndermek için pin modu OUTPUT yapılır ve LED'i yakmak için value değeri 255 olarak ayarlanır (0 söndürür)."
+    },
+    {
+      "question": "Packet Tracer akıllı ev simülasyonunda akıllı telefon, akıllı pencere ve iklimlendirme cihazlarının IoT sunucu olarak yapılandırılıp bağlandığı merkezi ağ bileşeni hangisidir?",
+      "options": [
+        "MCU Board",
+        "Temperature Monitor",
+        "Home Gateway",
+        "Furnace"
+      ],
+      "correctIndex": 2,
+      "explanation": "Home Gateway (Ev Ağ Geçidi), simülasyon ortamında hem kablosuz ağı sağlar hem de IoT uç aygıtlarının kayıt olduğu IoT sunucu görevini yürütür."
+    },
+    {
+      "question": "Arduino dijital pinlerinden PWM (Darbe Genişlik Modülasyonu) tekniği kullanılmasının temel amacı aşağıdakilerden hangisidir?",
+      "options": [
+        "Kartın USB port numarasını değiştirmek",
+        "Dijital pinlerden analog çıkış benzeri ara güç/sinyal seviyeleri üretebilmek",
+        "Kartı internete kablosuz olarak bağlamak",
+        "Kondansatördeki yükü sıfırlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dijital pinler normalde yalnızca iki durum (0/1) üretir; PWM tekniği sayesinde darbe genişliği değiştirilerek analog çıkış gibi değişken değerler elde edilir."
+    }
+  ]
+}

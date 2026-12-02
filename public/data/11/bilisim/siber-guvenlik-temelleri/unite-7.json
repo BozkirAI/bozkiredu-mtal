@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-sgt-u7",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 7,
+  "title": "DoS ve DDoS Atakları",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "DoS ve DDoS Kavramları, Zombi Ağlar ve Erişilebilirlik",
+      "coreIdea": "DoS (Hizmet Reddi) ve DDoS (Dağıtılmış Hizmet Reddi) saldırıları, bir sunucunun veya ağın bant genişliğini, işlemcisini, belleğini ya da bağlantı kapasitesini tüketerek gerçek kullanıcıların hizmete ulaşmasını engellemeye çalışır.",
+      "bulletPoints": [
+        "CIA bilgi güvenliği üçlüsünde DoS/DDoS saldırılarının doğrudan hedef aldığı temel ilke Erişilebilirlik (Availability) ilkesidir.",
+        "DoS tek bir kaynaktan başlatılırken, DDoS saldırganın zararlı yazılımla ele geçirdiği zombi bilgisayarlardan oluşan Botnet ordusuyla eş zamanlı ve çok kaynaktan yürütülür.",
+        "Bu saldırılar hem doğrudan maddi ve itibar kaybına yol açar hem de bazen arka planda yürütülen başka bir sızma veya fidye saldırısını gizlemek (dikkat dağıtmak) için kullanılır.",
+        "Saldırılar genellikle sistemdeki donanım/yazılım darboğazlarını (RAM, CPU, bağlantı havuzu, hat kapasitesi) hedef alır."
+      ],
+      "examTip": "Yazılılarda DoS ile DDoS farkı (tek kaynak vs Botnet/zombi ordusu) ve etkilenen CIA bileşeni (Erişilebilirlik) neredeyse her sınavda sorulur.",
+      "commonMistake": "DoS/DDoS saldırılarının amacının hedef sunucudaki dosyaları şifrelemek veya parolaları çalmak olduğunu düşünmek yanlıştır; temel amaç hizmeti erişilemez kılmaktır.",
+      "textDiagram": "[DoS Saldırısı]    Tek Saldırgan ==========================> [Hedef Sunucu]\n\n[DDoS Saldırısı]   Saldırgan (Komuta) --> [Zombi / Botnet Ağı]\n                                           |-- Zombi 1 ---+\n                                           |-- Zombi 2 ---+--> [Hedef Sunucu Çöker]\n                                           |-- Zombi N ---+"
+    },
+    {
+      "heading": "Bant Genişliği ve Yük Testi Araçları: LOIC, SwitchBlade, HULK",
+      "coreIdea": "Ağ ve web sunucularının yoğun trafik altındaki dayanıklılığını ölçmek için geliştirilen stres testi araçları, yetkisiz kullanıldığında hedef hattı veya sunucu kaynaklarını hızla tüketebilir.",
+      "bulletPoints": [
+        "LOIC (Low Orbit Ion Cannon), belirlenen URL veya IP adresine TCP, UDP veya HTTP protokolleriyle yüksek hızda istek gönderen grafik arayüzlü bir yük oluşturucudur.",
+        "OWASP SwitchBlade, Slow Headers, Slow POST ve SSL Renegotiation seçenekleriyle web sunucularının bağlantı işleme kapasitesini test eder.",
+        "HULK (HTTP Unbearable Load King), Python tabanlıdır ve önbellek mekanizmalarını atlatan benzersiz HTTP istekleri üreterek CPU ve RAM kullanımını zorlar.",
+        "HULK kullanımında HULKMAXPROCS (varsayılan 1024 bağlantı havuzu) ve GOMAXPROCS (kullanılacak işlemci çekirdeği sayısı) parametreleriyle yük düzeyi ayarlanır."
+      ],
+      "examTip": "OWASP SwitchBlade aracının üç saldırı modu (Slow Headers, Slow POST, SSL Renegotiation) ve HULK'un HULKMAXPROCS / GOMAXPROCS parametreleri sınavda ayırt edici detaylardır.",
+      "commonMistake": "Yük ve stres testi araçlarını izole laboratuvar veya izinli test ortamı dışında kamuya açık sunucularda denemenin sadece 'test' sayılacağını düşünmek suç teşkil eden ciddi bir hatadır.",
+      "codeExample": "# İzole Lab Sunucusunda Yük Dayanıklılık Kontrolü ve Kaynak İzleme\n# Yerel test sunucusunda işlemci/bellek yükünü canlı gözlemleme:\nhtop\n# Apache/Nginx aktif bağlantı durumunu denetleme:\nss -tan | grep :80 | wc -l\n# HULK lab parametre örneği (yalnızca yerel test ortamında):\n# HULKMAXPROCS=2048 GOMAXPROCS=2 python3 hulk.py http://192.168.56.102/"
+    },
+    {
+      "heading": "TCP Üç Yollu El Sıkışma ve SYN Taşması (SYN Flood)",
+      "coreIdea": "SYN Taşması, TCP bağlantısı kurulurken sunucunun son onay (ACK) paketini beklemesi mekanizmasını istismar ederek sunucunun yarı-açık bağlantı tablosunu doldurur ve meşru kullanıcıları reddeder.",
+      "bulletPoints": [
+        "Normal TCP üç yollu el sıkışması sırasıyla İstemci->Sunucu (SYN), Sunucu->İstemci (SYN/ACK) ve İstemci->Sunucu (ACK) adımlarından oluşur.",
+        "SYN Flood sırasında sahte veya yanıtsız kaynaklardan art arda SYN paketleri gönderilir, sunucunun döndüğü SYN/ACK paketlerine ise hiçbir zaman ACK cevabı verilmez.",
+        "Sunucu açık kalan yarı-bağlantıları bellekte bekletirken kuyruk dolar, işlemci yükü %100'e yaklaşır ve yeni istemciler bağlanamaz.",
+        "Laboratuvarlarda hping3 aracı (-S SYN bayrağı, --flood hızlı gönderim, -p hedef port) ile yapılan testlerin Wireshark'ta çok yüksek sayıda tek yönlü SYN paketi ürettiği gözlemlenir."
+      ],
+      "examTip": "SYN Flood sorusunda el sıkışmanın hangi paketinin gönderilmediği sık sorulur: Saldırgan SYN gönderir, sunucu SYN/ACK döner, saldırgan ise beklenen son 'ACK' paketini göndermez.",
+      "commonMistake": "SYN taşmasının TCP bağlantısı tamamen kurulup veri aktarımı başladıktan sonra gerçekleştiğini sanmak yanlıştır; saldırı bağlantı kurulum (el sıkışma) aşamasında yapılır.",
+      "textDiagram": "[Normal TCP Üç Yollu El Sıkışma]          [SYN Taşması (SYN Flood)]\n  İstemci ------------ SYN -----------> Sunucu   Saldırgan ------ SYN (x10000) -----> Sunucu\n  İstemci <--------- SYN/ACK ---------- Sunucu   Saldırgan <-- SYN/ACK (Yanıtsız) --- Sunucu\n  İstemci ------------ ACK -----------> Sunucu   (ACK GELMEZ -> Yarı-açık kuyruk dolar!)"
+    },
+    {
+      "heading": "Uygulama Katmanı Yavaş DDoS Teknikleri: Slowloris ve RUDY",
+      "coreIdea": "Yüksek bant genişliği gerektiren hacimsel taşmaların aksine, Slowloris ve RUDY gibi düşük ve yavaş (low-and-slow) teknikler çok az trafikle web sunucusunun eşzamanlı oturum soketlerini kilitler.",
+      "bulletPoints": [
+        "Slowloris, Python ile geliştirilmiş olup bir HTTP isteğini tek seferde tamamlamak yerine küçük başlık parçalarını aralıklarla göndererek sunucu soketlerini açık tutar.",
+        "Slowloris parametresiz çalıştırıldığında varsayılan olarak 150 soket açar; '-s' parametresiyle soket sayısı (örneğin 500) artırılabilir ve Apache erişim günlüklerinde çok sayıda eksik istek görülür.",
+        "RUDY (RU-Dead-Yet) ise web sayfalarındaki HTML formlarını hedef alır; uzun bir HTTP POST içeriği bildirdikten sonra form verisini 1 Byte ile 10 KB arası çok küçük parçalar hâlinde gönderir.",
+        "RUDY komutunda '-t' hedef adresi (zorunlu), '-d' paketler arası gecikme süresini ve '-n' en fazla bağlantı sayısını belirler."
+      ],
+      "examTip": "Slowloris ile RUDY arasındaki farkı unutma: Slowloris eksik HTTP GET başlıklarıyla soketleri meşgul eder; RUDY ise web formlarını hedef alıp HTTP POST gövdesini 1 Byte'lık parçalarla çok yavaş yollar.",
+      "commonMistake": "Yalnızca düşük bant genişliğine sahip bağlantıların DDoS oluşturamayacağını düşünmek yanlıştır; Slowloris ve RUDY tek bir bilgisayardan bile zayıf yapılandırılmış Apache sunucusunu kilitleyebilir.",
+      "textDiagram": "[Hacimsel Flood (HULK / SYN)]           [Düşük ve Yavaş (Slowloris / RUDY)]\n  Çok yüksek paket/saniye                 Çok düşük trafik, uzun süreli açık bağlantı\n  Hedef: Bant genişliği ve CPU            Hedef: Sunucunun maksimum soket/iş parçacığı\n\nSlowloris: Eksik HTTP Header'ı bekletir  |  RUDY: HTTP POST Form verisini 1 Byte'ta bir yollar"
+    },
+    {
+      "heading": "DoS ve DDoS Saldırılarına Karşı Alınacak Savunma Tedbirleri",
+      "coreIdea": "DoS/DDoS saldırıları meşru iletişim protokollerini (TCP, HTTP, ICMP) kötüye kullandığı için etkili savunma; İSS koruması, ağ cihazı kuralları, sunucu zaman aşımı ayarları ve özel savunma sistemlerinin birleşimiyle sağlanır.",
+      "bulletPoints": [
+        "İnternet Servis Sağlayıcı (İSS) seviyesinde trafik filtreleme ve temizleme hizmeti almak, hat dolmadan saldırıyı dışarıda durdurur.",
+        "Yönlendirici ve güvenlik duvarlarında Erişim Kontrol Listeleri (ACL) ve hız sınırlama (rate limiting) kuralları tanımlanmalıdır.",
+        "Aşırı saldırı anında trafiği Black Hole (Kara Delik) adı verilen boş bir yönlendirmeye almak ağı rahatlatabilir ancak geçici olarak gerçek kullanıcı erişimini de keser.",
+        "DoS Savunma Sistemleri (DDS / özelleşmiş IPS), SYN Cookie mekanizması ve web sunucusunda bağlantı/başlık zaman aşımı (timeout) sürelerini kısaltmak yavaş ve SYN saldırılarını önlemede etkilidir."
+      ],
+      "examTip": "Yazılılarda 'Black Hole (Kara Delik)' yönlendirmesinin tanımı ve yan etkisi (saldırı trafiğini keserken meşru kullanıcıları da olumsuz etkilemesi) önemli bir değerlendirme noktasıdır.",
+      "commonMistake": "TCP veya HTTP protokollerinin kendisini silip yeniden yazarak DoS saldırılarının önlenebileceğini düşünmek yanlıştır; internet standartları korunarak hız/zaman aşımı ve DDS filtreleme uygulanır.",
+      "codeExample": "# Linux ve Web Sunucusunda Temel DoS Sertleştirme Örnekleri\n# 1. Çekirdek düzeyinde SYN Flood koruması (SYN Cookies etkinleştirme):\nsudo sysctl -w net.ipv4.tcp_syncookies=1\n\n# 2. Nginx/Apache savunması: Yavaş HTTP başlık/gövde zaman aşımını düşürme\n# client_header_timeout 10s;\n# client_body_timeout 10s;"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir kurumun web sitesine yapılan yoğun DDoS saldırısı sonucunda sunucu meşru müşterilere yanıt veremez hâle gelmiştir. Bu olayda Bilgi Güvenliği üçlüsünün hangi temel unsuru doğrudan zarar görmüştür?",
+      "options": [
+        "Gizlilik (Confidentiality)",
+        "Bütünlük (Integrity)",
+        "Erişilebilirlik (Availability)",
+        "Kimlik Doğrulama (Authentication)"
+      ],
+      "correctIndex": 2,
+      "explanation": "DoS ve DDoS saldırıları sistem kaynaklarını tüketerek yetkili kullanıcıların hizmete erişmesini engellediği için Erişilebilirlik (Availability) ilkesini hedef alır."
+    },
+    {
+      "question": "TCP üç yollu el sıkışma sürecinden yararlanan SYN Taşması (SYN Flood) saldırısında sunucunun yarı-açık bağlantı kuyruğunun dolmasına neden olan durum nedir?",
+      "options": [
+        "Sunucunun hiç SYN/ACK paketi üretememesi",
+        "Saldırganın gönderdiği SYN paketlerine karşılık dönen SYN/ACK yanıtlarına son ACK onayını göndermemesi",
+        "İstemcinin bağlantıyı kapatmak için sürekli FIN paketi iletmesi",
+        "DNS sunucusunun IP adresini yanlış çözümlemesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "SYN Flood saldırısında saldırgan SYN gönderdikten sonra sunucunun SYN/ACK cevabına son ACK paketini yollamaz; böylece sunucu bekleyen açık soketlerle dolar."
+    },
+    {
+      "question": "Hedef web sitesindeki form alanlarını bulup uzun bir HTTP POST isteği başlatan, ardından form verilerini 1 Byte ile 10 KB arası çok küçük parçalar hâlinde gecikmeli göndererek sunucuyu meşgul eden araç hangisidir?",
+      "options": [
+        "RUDY (RU-Dead-Yet)",
+        "hping3",
+        "Nmap",
+        "TheHarvester"
+      ],
+      "correctIndex": 0,
+      "explanation": "RUDY aracı web formlarını hedef alarak HTTP POST gövdesini çok küçük parçalar ve belirli gecikmelerle (-d) gönderip sunucu bağlantılarını açık tutar."
+    },
+    {
+      "question": "Slowloris aracının klasik yüksek hacimli bant genişliği saldırılarından ayrılan temel çalışma prensibi aşağıdakilerden hangisidir?",
+      "options": [
+        "Sadece UDP portlarına rastgele büyük dosyalar gönderir.",
+        "Tamamlanmayan kısmi HTTP başlıklarını aralıklarla göndererek sunucunun açık soket sınırını tüketir.",
+        "Hedef makinedeki dosyaları şifreleyip fidye mesajı gösterir.",
+        "Switch'in MAC adres tablosunu doldurarak ağı hub'a çevirir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Slowloris istekleri tamamlamadan kısmi HTTP paketleri göndererek sunucunun bağlantıyı sonlandırmamasını sağlar ve tüm soket havuzunu doldurur."
+    },
+    {
+      "question": "Yoğun bir DDoS saldırısı altında ağ omurgasının tamamen çökmesini önlemek için şüpheli hedefe gelen trafiğin boş bir yönlendirmeye aktarılması yöntemine ne ad verilir?",
+      "options": [
+        "Tuzlama (Salting)",
+        "Bal Küpü (Honeypot)",
+        "Kara Delik (Black Hole) yönlendirmesi",
+        "Steganografi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kara delik (black hole) yönlendirmesi, saldırı trafiğini boş bir adrese düşürerek ağ altyapısını rahatlatır ancak meşru erişimi de geçici olarak durdurur."
+    }
+  ]
+}

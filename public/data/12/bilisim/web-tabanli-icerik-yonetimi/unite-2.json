@@ -1,0 +1,160 @@
+{
+  "id": "12-bilisim-wtiy-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı İçerik Yönetimi",
+  "unitNumber": 2,
+  "title": "Yönetim Paneli",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Yönetim Paneline Erişim Yolları ve İlk Görünüm",
+      "coreIdea": "WordPress yönetici paneli, sitenin tüm içerik, tasarım, eklenti ve kullanıcı ayarlarının yönetildiği merkezi kontrol alanıdır. Bu panele giriş bilgileri kurulum aşamasında belirlenir; dolayısıyla hosting kontrol paneli şifresinden tamamen bağımsızdır. WordPress alan adının kök klasörüne (public_html) kurulduğunda tarayıcıdan /wp-admin, /admin veya /login uzantılarıyla oturum ekranına ulaşılır; yerel kurulumlarda ise alan adı yerine localhost yazılır.",
+      "bulletPoints": [
+        "Canlı sunucuda giriş adresleri: siteismi.com/wp-admin, siteismi.com/admin veya siteismi.com/login şeklindedir.",
+        "Yerel bilgisayardaki sanal sunucu kurulumlarında adres başına siteismi.com yerine localhost/klasorAdi getirilir.",
+        "Giriş yapıldıktan sonra sol üstteki Ev simgesi (Siteyi Görüntüle) tıklanarak ziyaretçilerin gördüğü ön yüze hızlıca geçilir.",
+        "WordPress kurulumunda standart bir başlangıç teması (örneğin Yirmi Yirmi İki) gelir ve istenirse sonradan değiştirilebilir."
+      ],
+      "examTip": "Yazılı sınavlarda yönetim paneline erişim için kullanılan üç URL uzantısı (/wp-admin, /admin, /login) ve yerel kurulumdaki localhost farkı sıkça sorulur.",
+      "commonMistake": "Hosting paneli (cPanel) kullanıcı adı ve şifresiyle WordPress wp-admin paneline giriş yapmaya çalışmak.",
+      "textDiagram": "YÖNETİM PANELİ ERİŞİM VE GEÇİŞ YAPISI\n  Canlı Site  : https://siteismi.com/wp-admin  (veya /admin, /login)\n  Yerel Sunucu: http://localhost/wordpress/wp-admin\n                       |\n                       v\n  [WordPress Başlangıç Paneli] <--(Sol üst Ev ikonu: Siteyi Görüntüle)--> [Site Ön Yüzü]"
+    },
+    {
+      "heading": "WordPress Kullanıcı Rolleri ve Yetki Sınırları",
+      "coreIdea": "Çok yazarlı web projelerinde herkesin site ayarlarına müdahale etmesini önlemek için görev paylaşımı roller üzerinden yapılır. WordPress varsayılan olarak yetkileri büyükten küçüğe doğru Yönetici, Editör, Yazar, İçerik Sağlayıcı ve Abone olmak üzere beş standart rol sunar. Standart rollerin yeterli olmadığı projelerde ise özel kullanıcı rolü eklentileri kurularak daha ayrıntılı izin tanımlamaları yapılabilir.",
+      "bulletPoints": [
+        "Yönetici: Site sahibine özel en üst roldür; eklenti, tema, ayar ve tüm kullanıcılar üzerinde tam yetkiye sahiptir.",
+        "Editör: Kendisinin ve tüm yazarların yazılarını yayımlayıp silebilir, yorumları yönetir; ancak ayar, tema ve eklentilere erişemez.",
+        "Yazar: Yalnızca kendi yazılarını yazar, medya yükler ve yayımlar; yeni kategori oluşturamaz ve başkalarının yazılarını değiştiremez.",
+        "İçerik Sağlayıcı: Kendi yazısını oluşturur fakat doğrudan yayımlayamaz ve görsel/medya dosyası yükleyemez; onaya gönderir.",
+        "Abone: Yalnızca oturum açıp kendi profil bilgilerini ve şifresini günceller; gönderi ekleme veya düzenleme hakkı yoktur."
+      ],
+      "examTip": "Rol karşılaştırma soruları bu ünitenin vazgeçilmezidir: 'Görsel yükleyemeyen ve yazısını yayımlayamayan rol hangisidir?' -> İçerik Sağlayıcı; 'Kendi yazısını yayımlayıp kategori açamayan?' -> Yazar.",
+      "commonMistake": "Editör rolünün tema veya eklenti yükleyebildiğini sanmak ya da İçerik Sağlayıcı rolünün yazılarına resim ekleyebildiğini düşünmek.",
+      "textDiagram": "WORDPRESS KULLANICI ROLLERİ YETKİ MATRİSİ\n+--------------------+-------+--------+--------+----------+--------+\n| Yetki / Rol        | Yön.  | Editör | Yazar  | İç. Sağ. | Abone  |\n+--------------------+-------+--------+--------+----------+--------+\n| Ayar / Tema / Ekl. |  Evet |  Hayır |  Hayır |  Hayır   |  Hayır |\n| Başka Yazı Düzenle |  Evet |  Evet  |  Hayır |  Hayır   |  Hayır |\n| Kendi Yazı Yayımla |  Evet |  Evet  |  Evet  |  Hayır   |  Hayır |\n| Medya / Resim Yükle|  Evet |  Evet  |  Evet  |  Hayır   |  Hayır |\n| Profil Güncelleme  |  Evet |  Evet  |  Evet  |  Evet    |  Evet  |\n+--------------------+-------+--------+--------+----------+--------+"
+    },
+    {
+      "heading": "Kullanıcı Ekleme, Düzenleme, Silme ve Yetkilendirme",
+      "coreIdea": "Yönetici rolüne sahip kişi, yönetim panelindeki Kullanıcılar sekmesi aracılığıyla ekibe yeni üyeler dahil edebilir, mevcut hesapların bilgilerini güncelleyebilir veya artık ihtiyaç duyulmayan hesapları kaldırabilir. Yeni kullanıcı formunda kullanıcı adı ve e-posta alanı zorunludur; diğer bilgiler isteğe bağlıdır. Hesap oluşturulduktan sonra şifre, ad-soyad, e-posta ve rol dahil tüm ayrıntılar değiştirilebilirken yalnızca kullanıcı adı sonradan değiştirilemez.",
+      "bulletPoints": [
+        "Kullanıcılar -> Yeni Ekle formunda güçlü parola üretilebilir ve oturum bilgilerinin e-postayla gönderilmesi seçilebilir.",
+        "Kullanıcı listesinde bir hesabın üzerine gelindiğinde Düzenle, Sil, Görüntüle ve Sıfırlama bağlantısı gönder seçenekleri çıkar.",
+        "Düzenleme ekranında sitenin üstündeki siyah araç çubuğunun görünüp görünmeyeceği de kullanıcı bazlı ayarlanabilir.",
+        "Yönetici, Kullanıcılar listesinde bir veya birden fazla kişiyi seçip üstteki 'Rolü Değiştir' menüsüyle toplu rol güncellemesi yapabilir."
+      ],
+      "examTip": "Sınavda sık sorulan kritik bilgi: 'WordPress'te kullanıcı oluşturulduktan sonra değiştirilemeyen tek alan Kullanıcı Adı'dır.' Ayrıca kullanıcıların kendi rollerini değiştiremeyeceğini unutma.",
+      "commonMistake": "Kullanıcı adını sonradan Düzenle ekranından değiştirilebileceğini sanmak veya silme işleminde onay adımı olmadığını düşünmek.",
+      "textDiagram": "KULLANICI YÖNETİM İŞLEMLERİ AKIŞI\n  [Kullanıcılar Menüsü]\n     |-- Yeni Ekle   -> Kullanıcı adı (sabit) + E-posta + Parola + Rol\n     |-- Düzenle     -> Kişisel bilgi, parola, araç çubuğu görünürlüğü\n     |-- Sil         -> Güvenlik onayı sonrası hesabı kaldırma\n     +-- Rol Değiştir-> Tekli veya toplu seçim -> Yeni rol -> Değiştir"
+    },
+    {
+      "heading": "Açık Kayıt Ayarı ve Ücretli Üyelik Sistemleri",
+      "coreIdea": "Kalabalık topluluk veya okul sitelerinde her ziyaretçiyi yöneticinin tek tek kaydetmesi zaman kaybına yol açar. Bunun yerine Ayarlar -> Genel bölümündeki 'İsteyen herkes kayıt olabilsin' seçeneği işaretlenerek ziyaretçilerin kendi hesaplarını açmasına izin verilebilir. Ayrıca çevrimiçi kurslar veya abonelere özel içerikler sunmak isteyen siteler, WordPress üyelik eklentileri veya LMS (Öğrenme Yönetim Sistemi) eklentileri kurarak ücretli üyelik modelleri oluşturabilir.",
+      "bulletPoints": [
+        "Açık kayıt aktif edildiğinde yeni kayıt olan her kişiye atanan varsayılan rol genellikle Abone veya İçerik Sağlayıcı olmalıdır.",
+        "Yeni üyelere varsayılan olarak Yazar rolü verilirse herkes onay almadan içerik yayımlayabilir; Yönetici ise kesinlikle seçilmemelidir.",
+        "Ücretli içerik veya eğitim satışı için Abone rolüyle entegre çalışan üyelik ya da LMS eklentileri sisteme dahil edilir.",
+        "Varsayılan rol değişikliği sonrası sayfa altındaki 'Değişiklikleri Kaydet' butonuna basılmadan ayar geçerli olmaz."
+      ],
+      "examTip": "Güvenlik sorusu olarak 'İsteyen herkes kayıt olabilsin seçeneği aktifse varsayılan rol ne olmalıdır?' diye sorulursa Abone (en güvenli) cevabını ver; Yazar ve Yönetici riskini açıkla.",
+      "commonMistake": "Herkesin kayıt olabildiği bir sitede yeni kullanıcının varsayılan rolünü yanlışlıkla Yazar veya Yönetici olarak bırakmak.",
+      "textDiagram": "OTOMATİK KAYIT VE ÜYELİK GÜVENLİĞİ\n  Ayarlar -> Genel -> [x] İsteyen herkes kayıt olabilsin\n                            |\n         Yeni Kullanıcının Varsayılan Rolü:\n           (OK) Abone             -> En güvenli, sadece profil & yorum\n           (OK) İçerik Sağlayıcı  -> Yazı taslağı gönderir, yayımlayamaz\n           (!!) Yazar / Editör    -> Onaysız yayın riski!\n           (XX) Yönetici          -> ASLA seçilmemelidir!"
+    },
+    {
+      "heading": "Genel Site Ayarları: Başlık, Slogan ve Adres Alanları",
+      "coreIdea": "Yönetim panelindeki Ayarlar -> Genel sayfası, web sitesinin kimliğini ve temel çalışma adreslerini belirleyen merkezdir. Site Başlığı tarayıcı sekmesinde ve tema üst alanında görünürken, Slogan sitenin amacını özetleyen kısa cümleyi taşır. WordPress Adresi (URL) çekirdek dosyaların bulunduğu dizini, Site Adresi ise ziyaretçilerin tarayıcıda göreceği ana adresi tanımlar; site başlığını değiştirmek sitenin URL adresini değiştirmez.",
+      "bulletPoints": [
+        "Site Başlığı, tarayıcı başlık çubuğunda, kontrol panelinde ve bildirim e-postalarında gönderen adı olarak görünür.",
+        "Slogan alanı kısa ve akılda kalıcı olmalıdır; pek çok tema bu ifadeyi başlık veya kenar çubuğunda gösterir.",
+        "Ana sayfanın WordPress kurulum klasöründen farklı bir adreste açılması istenirse ilgili adres 'Site Adresi' kutusuna yazılır.",
+        "Yönetim e-posta adresi değiştirildiğinde yeni adresin aktifleşmesi için gelen doğrulama bağlantısının onaylanması zorunludur."
+      ],
+      "examTip": "Sınavda 'Site başlığı değişirse site adresi (URL) değişir mi?' sorusuna kesinlikle 'Hayır, değişmez' yanıtını ver ve WordPress Adresi ile Site Adresi farkını belirt.",
+      "commonMistake": "Yönetim e-posta adresini değiştirdikten sonra gelen onay e-postasındaki linke tıklamayı unutmak veya Site Başlığı kutusuna alan adı yazmak zorunda olduğunu sanmak.",
+      "textDiagram": "GENEL AYARLAR TEMEL KİMLİK ALANLARI\n  Site Başlığı          -> Tarayıcı sekmesi & tema başlığı (URL'yi etkilemez)\n  Slogan                -> Sitenin amacını anlatan kısa açıklama\n  WordPress Adresi (URL)-> WordPress çekirdek dosyalarının kurulu olduğu klasör\n  Site Adresi (URL)     -> Ziyaretçilerin tarayıcıda açacağı ana sayfa adresi\n  Yönetim E-posta       -> Değişince e-posta doğrulama linki onayı ister"
+    },
+    {
+      "heading": "Dil (Lisan) ve Bölgesel Tarih-Zaman Ayarları",
+      "coreIdea": "Çok dilli veya yerel odaklı yayın yapan web sitelerinde arayüz metinlerinin, saat diliminin ve tarih formatının hedef kitleye uygun ayarlanması gerekir. Genel ayarlar ekranında Site Lisanı seçildiğinde tema metinleri ilgili dile çevrilir; hatta Arapça veya İbranice gibi sağdan sola (RTL) yazılan bir dil seçilirse tema düzeni otomatik olarak aynalanır. Türkiye'de yayın yapan siteler için saat dilimi varsayılan UTC yerine UTC+3, haftanın ilk günü ise Pazartesi olarak ayarlanır.",
+      "bulletPoints": [
+        "Site Lisanı ayarı yönetim panelinin ve ziyaretçiye görünen standart tema ifadelerinin dilini belirler.",
+        "RTL (sağdan sola) diller seçildiğinde sayfa yerleşimi ve metin akışı otomatik olarak sağdan sola döner.",
+        "Zaman Dilimi varsayılan olarak Londra (UTC) gelir; Türkiye için UTC+3 seçeneği işaretlenmelidir.",
+        "Tarih Biçimi, Zaman Biçimi ve Haftanın Başladığı Gün ayarları yazıların yayımlanma saatini ve takvimi düzenler."
+      ],
+      "examTip": "Pratik ve yazılı sınavlarda Türkiye'nin yerel saat dilimi ayarı olan 'UTC+3' ve RTL dillerin (sağdan sola yazım) tema yönünü değiştirmesi sorulabilir.",
+      "commonMistake": "Zaman dilimini varsayılan UTC'de bırakıp zamanlanmış yazıların Türkiye saatine göre 3 saat erken veya geç yayımlanmasına neden olmak.",
+      "textDiagram": "BÖLGESEL AYARLAR ÖZETİ (TÜRKİYE STANDARTI)\n  Site Lisanı            : Türkçe (RTL dillerde arayüz sağdan sola döner)\n  Zaman Dilimi           : UTC+3 (Varsayılan UTC Londra yerine)\n  Tarih / Zaman Biçimi   : Örn. 15 Ekim 2026 / 14:30\n  Haftanın Başladığı Gün : Pazartesi"
+    },
+    {
+      "heading": "Canlı Ön İzleme, Yayınlama ve Güncelleme İş Akışı",
+      "coreIdea": "WordPress Gutenberg editörü, içerik hazırlanırken sonucun sitede nasıl duracağını anlık olarak izlemeye olanak tanıyan canlı ön izleme özelliğine sahiptir. Düzenleme ekranının sağ üst köşesindeki 'Ön izle' düğmesine basıldığında içeriğin masaüstü, tablet veya mobil ortamlarda nasıl görüneceği seçilerek test edilebilir. Yeni hazırlanan içerik veya sayfalar 'Yayımla' düğmesiyle ziyarete açılırken, daha önce yayımlanmış içeriklerdeki değişiklikler 'Güncelle' düğmesiyle canlıya alınır.",
+      "bulletPoints": [
+        "Gutenberg editöründeki canlı ön izleme, içeriği yayına almadan önce tasarım hatalarını görmeyi sağlar.",
+        "Ön izleme menüsünden masaüstü, tablet veya mobil cihaz görünümleri arasında kolayca geçiş yapılabilir.",
+        "İlk kez yayına alınacak içeriklerde 'Yayımla', mevcut bir yayındaki değişiklikleri kaydetmek için 'Güncelle' butonu kullanılır.",
+        "Genel ayarlar ve içerik düzenlemeleri kaydedilmeden sekme kapatılırsa yapılan değişiklikler site ön yüzüne yansımaz."
+      ],
+      "examTip": "Yeni içerik için 'Yayımla', mevcut yayındaki değişiklikler için 'Güncelle' butonunun kullanıldığını ve 'Ön izle' ile farklı ekran boyutlarının kontrol edildiğini bilmek önemlidir.",
+      "commonMistake": "Daha önce yayımlanmış bir sayfayı düzenledikten sonra 'Güncelle' butonuna basmadan pencereyi kapatıp değişikliğin siteye yansımadığını düşünmek.",
+      "textDiagram": "GUTENBERG ÖN İZLEME VE YAYIN AKIŞI\n  [İçerik Düzenleme] ---> [Ön izle (Masaüstü / Tablet / Mobil)]\n                                  |\n               +------------------+------------------+\n               v                                     v\n     (İlk kez yayınlanacaksa)              (Zaten yayındaysa)\n           [Yayımla]                             [Güncelle]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "WordPress site yönetimine yeni eklenen bir kullanıcı profilinde sonradan değiştirilmesi mümkün olmayan tek bilgi aşağıdakilerden hangisidir?",
+      "options": [
+        "E-posta adresi",
+        "Kullanıcı adı",
+        "Kullanıcı rolü",
+        "Parola"
+      ],
+      "correctIndex": 1,
+      "explanation": "WordPress'te bir kullanıcı hesabı oluşturulduktan sonra parola, e-posta, ad-soyad ve rol bilgileri güncellenebilir ancak 'Kullanıcı adı' alanı değiştirilemez."
+    },
+    {
+      "question": "Kendi yazılarını yazabilen, düzenleyebilen ve yayımlayabilen fakat başkalarının yazılarını değiştiremeyen ve yeni kategori oluşturamayan WordPress kullanıcı rolü hangisidir?",
+      "options": [
+        "Editör",
+        "Yazar",
+        "İçerik Sağlayıcı",
+        "Abone"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yazar rolü kendi yazılarını yazıp medya ekleyerek yayımlayabilir; ancak yeni kategori açamaz ve başka kullanıcıların gönderilerine müdahale edemez."
+    },
+    {
+      "question": "Ayarlar > Genel ekranında 'İsteyen herkes kayıt olabilsin' kutucuğunu işaretleyen bir site yöneticisinin, güvenlik açısından yeni kullanıcılara atayacağı varsayılan rol hangisi olmalıdır?",
+      "options": [
+        "Yönetici",
+        "Editör",
+        "Yazar",
+        "Abone"
+      ],
+      "correctIndex": 3,
+      "explanation": "Açık kayıt aktifken yeni üyelere onay olmadan içerik yayımlamayı önlemek için en düşük yetkili rol olan Abone (veya en fazla İçerik Sağlayıcı) atanmalıdır."
+    },
+    {
+      "question": "Türkiye saatiyle uyumlu çalışacak bir WordPress sitesinde Ayarlar > Genel bölümündeki Zaman Dilimi hangi değere ayarlanmalıdır?",
+      "options": [
+        "UTC",
+        "UTC-3",
+        "UTC+3",
+        "UTC+0"
+      ],
+      "correctIndex": 2,
+      "explanation": "WordPress varsayılan olarak UTC (Londra) saat dilimiyle gelir; Türkiye'nin yerel saati için UTC+3 seçeneği belirlenmelidir."
+    },
+    {
+      "question": "Yönetici panelinde oturum açan bir kişi sitenin ziyaretçilere görünen ön yüzünü tek tıkla görüntülemek için hangi bağlantıyı kullanabilir?",
+      "options": [
+        "Sol üst köşedeki Ev simgesi (Siteyi Görüntüle)",
+        "Kullanıcılar > Profil > Çıkış Yap bağlantısı",
+        "Ayarlar > Genel > Zaman Biçimi alanı",
+        "Eklentiler > Yüklü Eklentiler düğmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yönetim panelinin sol üst köşesinde yer alan Ev ikonu ve 'Siteyi Görüntüle' bağlantısı, doğrudan sitenin ana sayfasına geçiş sağlar."
+    }
+  ]
+}

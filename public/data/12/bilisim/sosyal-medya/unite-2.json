@@ -1,0 +1,211 @@
+{
+  "id": "12-bilisim-sm-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sosyal Medya",
+  "unitNumber": 2,
+  "title": "Sosyal Medya",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Etik Kavramı, Bilişim Etiği ve Ortaya Çıkan Etik Sorunlar",
+      "coreIdea": "Etik, insan davranışlarını ahlaki değerler ışığında inceleyen bir disiplindir; en temel altı ilkesi dürüstlük, adalet, ahlak, vicdan, onur ve sorumluluktur. Bilişim etiği ise bilgisayar, ağ ve internet ortamlarında çalışanların ve kullanıcıların dünyanın her yerinde ortak kabul gören normlara uygun hareket etmesini sağlayan kurallar bütünüdür. Dijital teknolojilerin hızla yaygınlaşmasıyla birlikte bilginin doğruluğu, özel hayatın gizliliği, siber suçlar, fikrî mülkiyet ve yapay zekâ kullanımı gibi yeni etik tartışma alanları ortaya çıkmıştır.",
+      "bulletPoints": [
+        "Altı temel etik ilke: Dürüstlük, adalet, ahlak, vicdan, onur ve sorumluluk.",
+        "Bilişim alanındaki başlıca etik sorunlar: Bilgi doğruluğunun sorgulanması, özel yaşam ihlalleri, siber suçlar ve fikrî mülkiyet hakları.",
+        "Teknolojinin yan etkileri arasında işsizlik kaygıları, ekran kaynaklı sağlık sorunları ve aile/sosyal ilişkilerin zayıflaması da sayılır.",
+        "Sanal ilişkilerin gerçek iletişimin yerini alması ve yapay zekânın doğurduğu belirsizlikler güncel bilişim etiği başlıklarıdır."
+      ],
+      "examTip": "Yazılılarda altı temel etik ilke ile bilişim sektörünün gelişmesiyle doğan etik problemlerden en az dört tanesini sayman istenebilir.",
+      "commonMistake": "Bilişim etiğini yalnızca teknik güvenlik yazılımları kurmakla sınırlı sanmak; oysa işsizlik, sağlık ve yapay zekâ gibi toplumsal boyutları da kapsar.",
+      "textDiagram": "TEMEL ETİK İLKELER VE BİLİŞİM ETİĞİ SORUN ALANLARI\n  6 TEMEL İLKE : Dürüstlük | Adalet | Ahlak | Vicdan | Onur | Sorumluluk\n\n  BİLİŞİMDE ETİK SORUNLAR\n   |- Bilgi ve Gizlilik : Bilgi doğruluğu, özel yaşam, siber suçlar, fikrî mülkiyet\n   |- İnsan ve Toplum   : Sağlık sorunları, aile/sosyal ilişkiler, sanal ilişkiler\n   +- Teknoloji ve İş   : İşsizlik sorunları, yapay zekâ kaynaklı sıkıntılar"
+    },
+    {
+      "heading": "Bilişimde Temel Hak ve Özgürlükler, Sosyal Medya ve İnternet Etiği",
+      "coreIdea": "Anayasalar ve uluslararası sözleşmelerle korunan insanca yaşama, düşünce ve ifade özgürlüğü, haberleşme özgürlüğü ve özel hayatın gizliliği dijital dünyada da geçerlidir. İnternet etiği, gerçek hayatta insanlara duyulan saygının sanal ortama taşınmasıdır; sosyal medya etiği ise paylaşımlarda tarafsız, nazik, doğru sözlü ve başkalarının özeline saygılı olmayı gerektirir. Başkalarının dosyalarına izinsiz erişmek, korsan yazılım kullanmak, şifre kırmak veya doğrulanmamış iddiaları yaymak hem etik dışı hem de hukuki ihlal sayılır.",
+      "bulletPoints": [
+        "Bilişim hak ihlalleri: Başkasının bilgisayarına zarar verme, çalışmaları engelleme, izinsiz dosya/bilgi alma, korsan yazılım ve kötü amaçlı yazılım üretme.",
+        "Sosyal medya etiği kuralları: Taraf tutmama, yalan veya asılsız beyanda bulunmama, kendini farklı göstermeme ve argo/küfürden kaçınma.",
+        "Sosyal medyada paylaşım yaparken bağlı olunan kurum, grup veya zümreyi bağlayıcı ifadelerden uzak durmak gerekir.",
+        "İnternet etiği gereği yazılımlar lisanslı kullanılmalı, doğruluğu kanıtlanmamış bilgiler desteklenmemeli ve başkalarının e-iletişim kaynakları izinsiz kullanılmamalıdır."
+      ],
+      "examTip": "Sınavlarda sosyal medya etiğine uygun olan ve olmayan davranış örnekleri verilir; 'doğruluğu kanıtlanmamış bilgiyi yaymak' veya 'kurumu bağlayıcı açıklama yapmak' etik dışıdır.",
+      "commonMistake": "Sosyal medya hesabından yapılan paylaşımların anonimlik nedeniyle gerçek hayattaki saygı ve hukuk kurallarından muaf olduğunu düşünmek.",
+      "textDiagram": "DİJİTAL ETİK KURALLARIN ÜÇ AYAĞI\n+---------------------------+-----------------------------------------+\n| Alan                      | Uyulması Gereken Temel Davranışlar      |\n+---------------------------+-----------------------------------------+\n| Bilişim Temel Hakları     | Özel hayata saygı, lisanslı yazılım,    |\n|                           | izinsiz şifre/dosya erişimi yapmama     |\n| Sosyal Medya Etiği        | Yalan beyan vermeme, tarafsız ve açık   |\n|                           | dil, kurum adına bağlayıcı konuşmama    |\n| İnternet Etiği            | Çalışmaları engellememe, doğrulanmamış  |\n|                           | bilgiyi yaymama, zarar verici dil yok   |\n+---------------------------+-----------------------------------------+"
+    },
+    {
+      "heading": "Bilgi Güvenliği İlkeleri ve Güçlü Şifre Oluşturma",
+      "coreIdea": "Bilişim araçlarıyla işlenen verilerin sahibinin izni olmadan ele geçirilmesini, değiştirilmesini, sızdırılmasını veya zarar görmesini önleyen tedbirlerin bütününe bilgi güvenliği denir. Bilgi güvenliği Gizlilik, Bütünlük ve Erişilebilirlik olmak üzere üç temel ilkeye dayanır; bu üç ögeden biri zarar gördüğünde güvenlik zafiyeti doğar. Kişisel hesapları korumak için ise tahmin edilmesi güç, karmaşık şifreler kullanmak ve iki aşamalı doğrulamayı etkinleştirmek gerekir.",
+      "bulletPoints": [
+        "Gizlilik: Bilginin yetkisiz kişilerin eline geçmesini önlemektir; örneğin banka hesap bilgilerinin saldırgana sızması gizlilik ihlalidir.",
+        "Bütünlük: Verinin yetkisiz kişilerce değiştirilmemesidir; bir web sitesinin içeriğinin dışarıdan değiştirilmesi bütünlük ihlalidir.",
+        "Erişilebilirlik: Yetkili kullanıcıların ihtiyaç duyduğunda bilgiye ulaşabilmesidir; bir web sayfasına erişimin saldırıyla kesilmesi bu ilkeyi bozar.",
+        "Şifre güvenliği kuralları: En az 8 karakter (büyük/küçük harf, rakam, noktalama), doğum tarihi gibi kişisel bilgi içermeme, her hesapta farklı şifre, düzenli değişim ve iki aşamalı doğrulama."
+      ],
+      "examTip": "Yazılılarda bir ihlal örneği verilip hangi bilgi güvenliği ilkesinin bozulduğu sorulur: Ele geçirme -> Gizlilik, Değiştirme -> Bütünlük, Hizmeti durdurma -> Erişilebilirlik.",
+      "commonMistake": "Bütünlük ilkesini gizlilikle karıştırmak; verinin görülmesi gizlilik, içeriğinin bozulup değiştirilmesi ise bütünlük ihlalidir.",
+      "textDiagram": "BİLGİ GÜVENLİĞİ ÜÇGENİ VE ŞİFRE KURALLARI\n           [ GİZLİLİK ]\n      (Yetkisiz erişimi önle)\n          /             \\\n         /               \\\n  [BÜTÜNLÜK] -------- [ERİŞİLEBİLİRLİK]\n  (Değişimi engelle)   (İhtiyaçta ulaşılabilsin)\n\n  GÜÇLÜ ŞİFRE KONTROL LİSTESİ:\n  [x] En az 8 karakter (Büyük/küçük + rakam + sembol)\n  [x] Kişisel bilgi / sıralı tuş yok  [x] Her platformda farklı şifre\n  [x] İki aşamalı doğrulama (2FA) açık [x] Belirli aralıklarla güncelle"
+    },
+    {
+      "heading": "Siber Zorbalık, Güvenlik Yazılımları ve Korunma Yöntemleri",
+      "coreIdea": "Siber zorbalık; internet ve sosyal medya üzerinden kişi veya topluluklara yönelik yalan haber, aşağılayıcı yorum, tehdit ya da utandırıcı görsellerle psikolojik ve duygusal zarar verme davranışıdır. Zorbalar kimliklerini gizlese bile çevrimiçi yapılan her paylaşım parmak izi gibi dijital bir iz bırakır. Zorbalığa maruz kalındığında atılacak ilk ve en önemli adım durumu ebeveynlere ya da sorumlu bir yetişkine bildirmektir; ayrıca platformların şikâyet araçları ve Ebeveyn Rehberleri de kullanılmalıdır.",
+      "bulletPoints": [
+        "Korunma önlemleri: Adres, telefon, kimlik ve hassas fotoğraf/ses içeriklerini paylaşmamak; gizlilik ayarlarını sıkılaştırmak; gerçekte tanınmayan kişileri eklememek.",
+        "Saldırgan hesaplar engellenmeli, kişilik haklarına yönelik içerikler platformun 'Şikâyet Et' mekanizmasıyla bildirilmelidir.",
+        "Güvenlik yazılımları: Cihazlarda güncel antivirüs ve güvenlik duvarı çalıştırmak, e-posta denetleyici eklentiler kullanmak ve lisanslı yazılım tercih etmek.",
+        "Haricî sabit disk ve USB bellek gibi depolama birimleri bilgisayara takıldığında mutlaka güvenlik taramasından geçirilmelidir."
+      ],
+      "examTip": "Siber zorbalık durumunda ilk yapılacak adımın 'ebeveyne veya sorumlu bir yetişkine haber vermek' olduğu ve her çevrimiçi eylemin dijital iz bıraktığı sınavlarda sık sorulur.",
+      "commonMistake": "Siber zorbalık yapan kişiyi mesajlaşarak ikna etmeye çalışmak veya profil paylaşımlarını herkese açık bırakmak.",
+      "textDiagram": "SİBER ZORBALIĞA KARŞI SAVUNMA HAREKET PLANI\n  ÖNLEME (Proaktif)                     MÜDAHALE (Reaktif)\n  - Kişisel veri/konum paylaşma         1. Ebeveyne / sorumlu yetişkine bildir\n  - Gizlilik ayarlarını sınırla         2. Hesabı engelle ve 'Şikâyet Et' kullan\n  - Tanımadığın kişileri ekleme         3. Hukuki haklar için kanıt/iz sakla\n  - Antivirüs + Firewall + USB tarama   4. Platformun Ebeveyn Rehberinden yararlan"
+    },
+    {
+      "heading": "Dijital Marka Yönetimi ve Dijital Dönüşüm Stratejileri",
+      "coreIdea": "Dijital marka yönetimi, üretilen mal veya hizmetin sanal dünyada bırakmak istediği imajın planlı biçimde oluşturulması ve sürdürülmesidir. Markanın dijital dönüşüme geçirilmesi tüm medya kanallarında görünürlüğü artırır; ancak dijital ortamdaki olumsuz algılar çok hızlı yayılıp kalıcı iz bırakabildiği için sosyal medya hesaplarının anlık takibi şarttır. Günümüzde tüketiciler yaşadıkları sorunları iletmek için ilk olarak markaların sosyal medya hesaplarına başvurmaktadır.",
+      "bulletPoints": [
+        "Dijital dönüşüm ölçütleri: Müşteri profili beklentilerini karşılama, marka vizyonunu yansıtma, ürün güncellemelerinde müşteri ihtiyacını gözetme ve sürdürülebilir strateji.",
+        "Müşteri yorum ve şikâyetlerine yanıt verirken dört temel ilke izlenir: Dürüstlük, şeffaflık, hızlı geri dönüş ve soruna çözüm odaklı cevap.",
+        "Etkili dijital marka yönetimi adımları: Paylaşım içeriği üretme, planlama, kampanya/etkinlik düzenleme, strateji kurma, reklam yönetimi ve etkileşim raporlama.",
+        "Anlık kontrol edilmeyen sosyal medya hesapları, çözümsüz bırakılan yorumlar nedeniyle marka itibarının hızla sarsılmasına yol açar."
+      ],
+      "examTip": "Müşteri beklentilerine yanıt verirken izlenecek 4 strateji basamağını (Dürüstlük, Şeffaflık, Hızlı geri dönüş, Çözüm odaklı cevap) mutlaka ezbere bil.",
+      "commonMistake": "Dijital marka yönetimini yalnızca logo paylaşmak veya tek seferlik web sitesi açmak sanmak; oysa sürekli güncellenen canlı bir etkileşim sürecidir.",
+      "textDiagram": "DİJİTAL MARKA YÖNETİM DÖNGÜSÜ\n  [Marka Vizyonu & Dönüşüm] -> [İçerik Üretimi & Planlama] -> [Kampanya & Reklam]\n              ^                                                       |\n              |                                                       v\n  [Güncelleme & İyileştirme] <- [Etkileşim Raporlama] <- [Anlık Müşteri İletişimi]\n                                                         (Dürüst, Şeffaf, Hızlı, Çözümcül)"
+    },
+    {
+      "heading": "Sosyal Medya Araçları, Platform Türleri ve İçerik Üretimi",
+      "coreIdea": "Sosyal medya; televizyon, radyo ve gazete gibi tek merkezden yayın yapan standart medya araçlarının aksine, hesabı olan tüm kullanıcıların anlık olarak metin, ses, görsel ve video üretebildiği çok kaynaklı yayın ortamıdır. Sosyal ağlar, günlük yazılar için bloglar, kısa mesajlar için microbloglar, bilgi derleyen çevrimiçi ansiklopediler, tartışma ortamı sunan forumlar, görsel/video odaklı içerik toplulukları ve mobil mesajlaşma ağları başlıca platform türleridir.",
+      "bulletPoints": [
+        "Sosyal ağlar günlük yaşam ve düşüncelerin paylaşımını; bloglar uzun günlük yazıları; microbloglar ise kısa ve anlık duyuruları destekler.",
+        "Çevrimiçi ansiklopediler derlenmiş bilgi sunarken, forumlar belirli konularda fikir alışverişi ve tartışma zemini oluşturur.",
+        "Video yükleme sürecinde ön izleme sonrası müzik ve ses düzeyi ayarlanır, metin ve filtre uygulanır, zamanlama yapılır, başlık/gizlilik ve çocuklara uygunluk (kitle) seçilir.",
+        "Görsel içerik üretiminde şablon (template) seçimi, arka plan rengi, metin animasyonu, kenarlık (border) ve yayınlanacak platform kategorisi belirlenir."
+      ],
+      "examTip": "Geleneksel medya (tek kaynaktan yayın) ile sosyal medya (tüm kullanıcılardan anlık, çoklu ortam içerik üretimi) arasındaki temel farkı ve 7 platform türünü ayırt et.",
+      "commonMistake": "Blog ile microblog kavramlarını karıştırmak; bloglar uzun makale/günlük yapısındayken microbloglar kısa cümlelerle hızlı paylaşım yapılan mecralardır.",
+      "textDiagram": "SOSYAL MEDYA PLATFORM TÜRLERİ VE İÇERİK ÜRETİM AKIŞI\n  1. Sosyal Ağlar        (Yaşam, duygu, görsel paylaşımı)\n  2. Bloglar             (Uzun yazı ve günlük biçimi)\n  3. Microbloglar        (Kısa cümlelerle anlık paylaşım)\n  4. Çevrimiçi Ansiklopedi (Derlenmiş bilgi paylaşımı)\n  5. Forumlar            (Konu bazlı fikir tartışma)\n  6. İçerik Toplulukları (Görsel, hareketli resim, video etkileşimi)\n  7. Mobil Sosyal Ağlar  (Telefon/tablet odaklı mesaj ve paylaşım)\n\n  VİDEO/GÖRSEL YAYINLAMA: Seç -> Düzenle (Ses/Metin/Zaman/Filtre) -> Başlık & Gizlilik -> Kitle -> Yayınla"
+    },
+    {
+      "heading": "Sosyal Medya Platformu Yardımcı Araçları",
+      "coreIdea": "Sosyal medya platformlarının kendi içinde sunduğu beğenme, yorum yapma ve mesajlaşma gibi temel işlevler kurumsal dijital marka yönetimi için tek başına yeterli değildir. Bu nedenle erişim sayılarını ölçen, paylaşımların coğrafi dağılımını çıkaran, çoklu hesapları senkronize eden ve içerik trafiğini analiz eden yardımcı yazılım paketleri kullanılır. Bu ek araçlar sayesinde pazarlama ekipleri zaman kazanır, doğru saatlerde paylaşım yapar ve markanın dijital algısını sürekli takip edebilir.",
+      "bulletPoints": [
+        "Takvim ve otomasyon araçları, birden fazla sosyal medya hesabını birbirine bağlayarak belirlenen gün ve saatlerde otomatik gönderi/hikâye paylaşır.",
+        "Analiz ve raporlama araçları; en yüksek etkileşim alınan saatleri, erişilen kişi sayısını ve öne çıkan içerikleri çok dilli raporlara dönüştürür.",
+        "Algı ve uzman arama araçları; markanın dijital imajını izler, kullanıcı görüşlerini tespit eder ve ilgili alanın uzmanlarına ulaşmayı sağlar.",
+        "Tasarım şablonu uygulamaları ile uzun web adreslerini sadeleştiren link kısaltma servisleri de yaygın yardımcı araçlar arasındadır."
+      ],
+      "examTip": "Yardımcı araçların işlevleri sorulduğunda en az dört kategori örneği ver: Zamanlı paylaşım (takvim), çoklu hesap senkronizasyonu, erişim/etkileşim raporu ve link kısaltma/tasarım.",
+      "commonMistake": "Sosyal medya platformlarının standart beğen/yorumla butonlarını gelişmiş yardımcı analiz yazılımlarıyla aynı kefeye koymak.",
+      "textDiagram": "SOSYAL MEDYA YARDIMCI ARAÇ KATEGORİLERİ\n  [Yönetim & Otomasyon] -> Çoklu hesap senkronizasyonu, takvimli otomatik yayın\n  [Ölçüm & Raporlama]   -> Erişim sayısı, coğrafi harita, en iyi saat analizi\n  [Algı & Keşif]        -> Dijital imaj/algı takibi, alan uzmanlarına erişim\n  [Üretim & Bağlantı]   -> Şablon/animasyon tasarımı, URL (link) kısaltma"
+    },
+    {
+      "heading": "İçerik Planlaması: Hedef Kitle Tespiti ve İçerik Kategorileri",
+      "coreIdea": "Sosyal medyada rastgele paylaşım yapmak yerine markayı en doğru biçimde ifade eden bir içerik planı hazırlanmalıdır. Planlamanın ilk adımı, içeriğin hitap edeceği topluluk olan hedef kitleyi yaş, cinsiyet, eğitim durumu, yaşadığı bölge, alışveriş alışkanlıkları, zevkler, beklentiler ve aktif kullandığı platformlar açısından netleştirmektir. Ardından marka profiline uygun metinsel, görsel, reklam/tanıtım, uzman yardımı, güncel, etkileşimli veya özel gün kategorilerinden uygun olanlar seçilir.",
+      "bulletPoints": [
+        "Hedef kitle analizinde demografik bilgiler (yaş, cinsiyet, eğitim, konum) kadar davranışsal veriler (alışveriş alışkanlığı, tercih, mecra) de incelenir.",
+        "Metinsel içerikler yazım kurallarına uygun, akıcı ve anahtar kavramları vurgulayan blog/rehber metinleridir; görsel içerikler fotoğraf, video ve infografikleri kapsar.",
+        "Etkileşimli içerikler (soru-cevap, anket) takipçi bağını güçlendirirken; güncel içerikler doğrulanmış haber ve sektör gelişmelerini sunar.",
+        "Özel gün içerikleri toplumun değerlerine uygun kutlama ve anma paylaşımlarını; uzman yardımı ise profesyonel reklam ve strateji içeriklerini ifade eder."
+      ],
+      "examTip": "Hedef kitlenin tanımını ('içeriğin hitap etmesi istenen topluluk'), belirleme sorularını ve infografik kavramının ('bilgiyi grafik/görselle anlatan içerik') anlamını iyi öğren.",
+      "commonMistake": "Hedef kitleyi yalnızca 'tüm müşteriler' şeklinde genelleyip yaş, beklenti ve platform alışkanlığı sorularını atlamak.",
+      "textDiagram": "HEDEF KİTLE SORULARI VE 7 İÇERİK KATEGORİSİ\n  HEDEF KİTLE: Kim (Yaş/Cinsiyet/Eğitim/Yer) + Nasıl (Alışkanlık/Zevk/Beklenti/Kanal)?\n\n  İÇERİK KATEGORİLERİ:\n   1. Metinsel (Blog, liste, rehber)     5. Güncel (Doğrulanmış haber/gelişme)\n   2. Görsel (Foto, video, infografik)   6. Etkileşimli (Soru-cevap, beğeni/anket)\n   3. Reklam & Tanıtım (Bülten, broşür)  7. Özel Gün (Belirli gün ve haftalar)\n   4. Uzman Yardımı (Strateji/reklam içeriği)"
+    },
+    {
+      "heading": "Sosyal Medya İçerik Planı Takvimi Hazırlama Adımları",
+      "coreIdea": "Dijital marka profili, hedef kitle, platform, araç ve içerik kategorisi belirlendikten sonraki aşama içerik yayın takviminin oluşturulmasıdır. Bu takvim; paylaşımların hangi sıklıkta ve sayıda yapılacağını, içeriklerin konusunu ve eğlendirici ya da bilgilendirici olma niteliğini, gün-hafta-ay bazında saatlik yayın zamanlarını ve her içeriğin hangi platformda paylaşılacağını düzenler. Bir markanın birden fazla platformda hesabı olsa bile her gönderinin tüm mecralarda aynı anda paylaşılması zorunlu değildir.",
+      "bulletPoints": [
+        "Yayın sıklığı ve sayısı belirlenirken içerik üretiminin gerektirdiği iş gücü, sektör beklentisi, hedef kitle talebi ve marka hedefleri gözetilir.",
+        "İçeriğin uyandıracağı duygu ve düşünce (eğlendirici mi yoksa bilgi verici mi olacağı) üretim öncesinde kararlaştırılır.",
+        "Günlük, haftalık, aylık ve özel günlere yönelik periyodik paylaşımlar net tarih ve saatlerle takvime işlenir.",
+        "Kapsamlı bir Sosyal Medya İçerik Planı Tablosu; marka adı, ürün tanımı, hedef kitle, imaj, pazarlama yöntemi, platformlar, kategoriler, takvim, analiz ve kriz planını içerir."
+      ],
+      "examTip": "İçerik planı takvimi oluştururken izlenen işlem basamaklarını (sıklık/sayı -> konu/tür -> duygu/düşünce -> yayın zamanı -> platform seçimi) sırasıyla yazabilmelisin.",
+      "commonMistake": "Hazırlanan tek bir içeriği hedef kitle ve mecra uyumuna bakmadan markanın tüm sosyal medya hesaplarında birebir paylaşmak.",
+      "textDiagram": "İÇERİK PLANI TAKVİMİ İŞLEM BASAMAKLARI\n  [Marka Profili & Hedef Kitle & Kategori]\n                     |\n                     v\n  1. Yayın Sıklığı & Sayısı (İş gücü + sektör beklentisi)\n  2. Konu & İçerik Türü     (Dijital marka stratejisine uygun)\n  3. Duygu & Düşünce        (Eğlendirici mi? Bilgi verici mi?)\n  4. Yayın Zamanı           (Gün / Hafta / Ay / Saat & Özel günler)\n  5. Platform Seçimi        (Her içerik her mecrada paylaşılmaz)"
+    },
+    {
+      "heading": "Sosyal Medya Analizi, Raporlama ve Hedef Kitle ile İletişim",
+      "coreIdea": "Sosyal medya çalışmalarının hedef kitle üzerinde bıraktığı etkiyi somut olarak görebilmek için düzenli analiz ve raporlama yapılmalıdır. Analiz hizmetleri, marka hesaplarının aldığı etkileşimleri sınıflandırıp grafik ve raporlara dönüştürerek eksiklerin dış gözle görülmesini sağlar. Hedef kitleyle kurulan iletişimin olumlu seyretmesi için yalnızca kampanya duyurmak yetmez; müşteri memnuniyetini ölçmek, sorunları çözmek ve ulusal, yerel ya da uluslararası hassasiyet taşıyan durumlarda (örneğin doğal afetlerde geçmiş olsun mesajları) duyarlı paylaşımlar yapmak gerekir.",
+      "bulletPoints": [
+        "Sosyal medya analizi, marka imajının dışarıdan nasıl göründüğünü ve paylaşımların hedef kitledeki karşılığını ölçmeyi sağlar.",
+        "Bazı markalar günlük ayrıntılı analiz ve stratejik rehberlik isterken, bazıları aylık etkileşim sayısı ve coğrafi dağılım raporunu yeterli görür.",
+        "Analiz aracı veya danışmanlık hizmeti seçilirken dijital marka stratejisinin ihtiyaç duyduğu rapor kapsamı ve ayrılan bütçe belirleyici olur.",
+        "Hedef kitleyle güvene dayalı bağ kurmak için demografik analiz kadar toplumsal ve yerel hassasiyetlere duyarlı, yapıcı iletişim de önemlidir."
+      ],
+      "examTip": "Sosyal medya analiz ve raporlamanın temel faydasının 'sosyal medyada marka imajının nasıl göründüğünün öğrenilmesi ve eksiklerin giderilmesi' olduğunu unutma.",
+      "commonMistake": "Sosyal medya analizinin yalnızca satış gerçekleştikten sonra yapılan bir muhasebe işlemi olduğunu sanmak; oysa marka yönetiminin her adımında gereklidir.",
+      "textDiagram": "SOSYAL MEDYA ANALİZ VE İLETİŞİM SÜRECİ\n  [Hedef Kitle Analizi] ---> [Olumlu İletişim & Duyarlılık]\n  (Yaş, cinsiyet, ekonomi,    (Memnuniyet takibi, sorun çözme,\n   sosyo-kültürel beklenti)   ulusal/yerel hassasiyet paylaşımları)\n           |\n           v\n  [Ölçüm & Raporlama Profili Seçimi]\n   |- Günlük Detaylı Profil : Anlık etkileşim + stratejik rehberlik\n   +- Aylık Özet Profil     : Etkileşim sayısı + coğrafi dağılım"
+    },
+    {
+      "heading": "Sosyal Medyada Kriz İletişimi ve Örnek Olay Çözüm Süreci",
+      "coreIdea": "Çok sayıda kullanıcının anlık yorum ve paylaşım yapabildiği sosyal medyada markalar beklenmedik krizlerle karşılaşabilir ve olumsuz algı hızla büyüyebilir. Marka itibarının kalıcı zarar görmesini engellemek için önceden tutarlı bir sosyal medya politikası ve kriz iletişimi planı hazırlanmalıdır. Kriz anında müşteri profiline ayrım yapılmaksızın krizin nedeni araştırılır, olumlu ve çözüm odaklı bir dille sorun hızla giderilir, gerekirse kamuoyu bilgilendirilir ve marka kaynaklı bir ihmal varsa tekrarlanmaması için kalıcı önlem alınır.",
+      "bulletPoints": [
+        "Kriz yönetim sırası: Krizin nedenini ve sürecini öğrenme -> Çözüm odaklı hızlı aksiyon -> Müşteri güvenini tazeleme -> Kamuoyu bilgilendirmesi.",
+        "Süreç sonunda krize markanın kendi ihmali yol açmışsa bu aksaklığı giderecek yapısal düzeltmeler mutlaka yapılmalıdır.",
+        "Örnek olay (kusurlu bileklik krizi): Şikâyet eden müşterilerle iletişime geçilir ve tamir garantisi verilerek ürünler markaca teslim alınır.",
+        "Tamiri mümkünse onarılıp hızla gönderilir, mümkün değilse müşteriyle anlaşılarak ücret iadesi yapılır ve son adımda süreç müşteriye değerlendirtilir."
+      ],
+      "examTip": "Kriz iletişiminde mutlaka 'çözüm odaklı ve olumlu yaklaşım', 'ihmalin giderilmesi' ve örnek olaydaki 'iletişim -> teslim alma -> tamir/iade -> süreç değerlendirme' sırasını yaz.",
+      "commonMistake": "Sosyal medyadaki olumsuz eleştiri ve şikâyet yorumlarını görmezden gelmek veya müşterinin profiline göre farklı muamele yapmak.",
+      "textDiagram": "SOSYAL MEDYADA KRİZ İLETİŞİMİ AKIŞI\n  1. Tespit & Analiz  : Krizin kaynağını ve sürecini hızla araştır\n  2. Müşteri Teması   : Olumlu, yapıcı dille sorun yaşayanlarla iletişime geç\n  3. Somut Çözüm      : Ürünü teslim al -> Tamir et veya ücret iadesi yap\n  4. Şeffaf Paylaşım  : Gerektiğinde kamuoyunu çözüm hakkında bilgilendir\n  5. İyileştirme      : Marka ihmalini kalıcı düzelt, müşteriden geri bildirim al"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir e-ticaret sitesinin ana sayfasının saldırganlar tarafından değiştirilerek yerine başka bir görüntünün konulması, bilgi güvenliğinin hangi temel ilkesinin doğrudan ihlalidir?",
+      "options": [
+        "Gizlilik",
+        "Bütünlük",
+        "Erişilebilirlik",
+        "Şeffaflık"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bütünlük ilkesi, bilginin yetkisiz kişiler tarafından değiştirilmemesini ifade eder; bir web sayfasının içeriğinin izinsiz değiştirilmesi bütünlük ihlalidir."
+    },
+    {
+      "question": "Siber zorbalığa maruz kaldığını düşünen bir lise öğrencisinin yapması gereken ilk ve en önemli adım aşağıdakilerden hangisidir?",
+      "options": [
+        "Zorbalık yapan hesaba aynı üslupla yanıt vererek ikna etmeye çalışmak",
+        "Ebeveynlerine veya güvendiği sorumlu bir yetişkine durumu bildirmek",
+        "Tüm sosyal medya paylaşımlarını herkese açık hâle getirmek",
+        "Bilgisayarındaki tüm güvenlik yazılımlarını devre dışı bırakmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Siber zorbalık durumunda ilk ve en kritik adım ebeveynlere veya sorumlu bir yetişkine bilgi vermektir; ardından platform şikâyet araçları ve hukuki koruma yolları işletilir."
+    },
+    {
+      "question": "İnternet hesaplarında şifre güvenliğini sağlamak için aşağıdakilerden hangisi doğru bir uygulamadır?",
+      "options": [
+        "Kolay hatırlanması için tüm platformlarda aynı şifreyi kullanmak",
+        "Şifre içinde doğum tarihi ve yakınların isimlerine yer vermek",
+        "En az sekiz karakterli, harf-rakam-noktalama içeren karmaşık şifre ve iki aşamalı doğrulama kullanmak",
+        "Sadece klavyede yan yana duran harflerden oluşan kısa bir şifre belirlemek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Güvenli şifre en az 8 karakterli olmalı, büyük-küçük harf, rakam ve sembol içermeli, her platform için farklı seçilmeli ve iki aşamalı doğrulamayla desteklenmelidir."
+    },
+    {
+      "question": "Sosyal medya içerik kategorilerinden hangisi bir bilgiyi görseller ve grafiklerle anlaşılır biçimde sunan 'infografik' içerikleri kapsar?",
+      "options": [
+        "Metinsel içerikler",
+        "Görsel içerikler",
+        "Özel gün içerikleri",
+        "Uzman yardımı içerikleri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fotoğraf, video, afiş ve bilgiyi grafiklerle anlatan infografikler sosyal medya içerik planında görsel içerikler kategorisinde yer alır."
+    },
+    {
+      "question": "Sosyal medyada ürün kalitesiyle ilgili olumsuz yorumların hızla yayıldığı bir kriz durumunda markanın izlemesi gereken doğru yaklaşım hangisidir?",
+      "options": [
+        "Krizin kendiliğinden unutulmasını bekleyip yorumlara yanıt vermemek",
+        "Krizin nedenini analiz edip müşterilerle çözüm odaklı iletişim kurmak, tamir/iade sürecini yönetip ihmali gidermek",
+        "Yalnızca yüksek takipçili müşterilerin şikâyetlerini dikkate almak",
+        "Kamuoyu bilgilendirmesi yapmadan tüm sosyal medya hesaplarını kapatmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sosyal medya kriz iletişiminde müşteri profili ayırt etmeden hızlı ve çözüm odaklı hareket edilir, sorun giderilir, gerekirse kamuoyu bilgilendirilir ve marka ihmali düzeltilir."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "12-bilisim-eu-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 2,
+  "title": "Temel Devre Uygulamaları",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Seri Bağlı Devrelerin Özellikleri ve Matematiksel Analizi",
+      "coreIdea": "Seri bağlı devreler, devre elemanlarının aynı iletken hat üzerinde birbirinin çıkışı bir sonrakinin girişine gelecek şekilde peş peşe bağlanmasıyla oluşturulur. Tüm elemanlar tek bir akım yolu üzerinde bulunduğu için devreden akan toplam akım (I) her direnç üzerinden eşit miktarda geçer. Dirençler ardı ardına eklendiğinden devrenin toplam (eş değer) direnci (`RT`) tüm dirençlerin toplamına eşittir ve tek tek dirençlerden daha büyük bir değer alır. Kaynak gerilimi ise Ohm Kanunu'na göre her bir direncin kendi değerine orantılı olarak `VR1`, `VR2` şeklinde paylaşılır.",
+      "bulletPoints": [
+        "Toplam (eş değer) direnç formülü: RT = R1 + R2 + ... + Rn şeklindedir; seri eleman eklendikçe toplam direnç artar.",
+        "Devrede akımın izleyeceği tek bir yol olduğu için bütün dirençlerden aynı akım geçer (I = I1 = I2).",
+        "Her direnç üzerine düşen gerilim `VR = I x R` formülüyle hesaplanır ve farklı dirençlerde farklı olabilir.",
+        "Dirençler üzerindeki gerilim düşümlerinin toplamı güç kaynağı gerilimine eşittir (V = VR1 + VR2)."
+      ],
+      "examTip": "Yazılı sınavlarda 3 dirençli bir seri devrenin RT değerini, toplam devre akımını (I = V / RT) ve her direncin kendi gerilim düşümünü (VR1, VR2, VR3) adım adım hesaplaman istenir.",
+      "commonMistake": "Seri devrede gerilimin her direnç üzerinde eşit olduğunu, akımın ise dirençlere bölündüğünü sanmak; oysa seri devrede akım eşit, gerilim bölünür.",
+      "textDiagram": "SERİ BAĞLI DEVRE ŞEMASI VE FORMÜLLER\n\n   (+) ---[ R1 ]---[ R2 ]---[ R3 ]--- (-)\n           VR1      VR2      VR3\n     -----> I (Tüm dirençlerden aynı akım geçer)\n\n  * RT  = R1 + R2 + R3\n  * I   = V / RT\n  * VR1 = I x R1,  VR2 = I x R2\n  * V   = VR1 + VR2 + VR3"
+    },
+    {
+      "heading": "Seri Devrenin Çizim Programında Kurulması ve Ölçülmesi",
+      "coreIdea": "Elektronik devre çizim programları, fiziksel kuruluma geçmeden önce seri devrelerin akım ve gerilim değerlerini hatasız biçimde test etme imkânı sunar. Simülasyonda devre kurarken önce 'P' (Pick Devices) kütüphane menüsünden 'keywords' arama kutusuna `minres` yazılarak dirençler, ardından `battery` yazılarak DC güç kaynağı parça listesine eklenir. Akım ve gerilim ölçümü yapabilmek için sol araç çubuğundaki 'Virtual Instrument Mode' sekmesinden DC Ammeter ve DC Voltmeter çalışma alanına yerleştirilir. Kablo bağlantıları tamamlanıp sol alttaki 'Play' butonuna tıklandığında devre canlı olarak çalışır ve her direncin akım-gerilim değerleri okunur.",
+      "bulletPoints": [
+        "Direnç eklemek için 'P' menüsü -> `minres`; güç kaynağı eklemek için `battery` anahtar kelimesi kullanılır.",
+        "Akımı ölçmek için DC ampermetre devre hattına seri olarak (akımın geçtiği yolu kesip araya girerek) bağlanır.",
+        "Gerilim ölçmek için DC voltmetre ise gerilimi okunacak direncin veya kaynağın iki ucuna paralel bağlanır.",
+        "Simülasyonda Play butonuna basılmadan ölçü aletleri üzerinde değer okunamaz."
+      ],
+      "examTip": "Uygulama sınavında çizim programında eleman çağırma (`minres`, `battery`), `Virtual Instrument Mode` üzerinden DC ölçü aleti seçme ve ampermetreyi seri / voltmetreyi paralel bağlama adımları puanlanır.",
+      "commonMistake": "Simülasyon çiziminde ampermetreyi dirence paralel bağlayıp kısa devre oluşturmak veya voltmetreyi hatta seri bağlayıp akımı kesmek.",
+      "textDiagram": "SİMÜLASYONDA ÖLÇÜ ALETİ BAĞLANTISI (SERİ DEVRE)\n\n   +---( A: Seri )---+---[ R1 ]---+---[ R2 ]---+\n   |                 |            |            |\n  (V_kaynak)       ( V1 )       ( V2 )         |\n   |                 | (Paralel)  | (Paralel)  |\n   +-----------------+------------+------------+\n  Adım 1: 'P' -> minres, battery ekle\n  Adım 2: Virtual Instrument Mode -> DC Ammeter & DC Voltmeter\n  Adım 3: Play ile çalıştır ve tabloyu doldur"
+    },
+    {
+      "heading": "Paralel Bağlı Devrelerin Özellikleri ve Akım Bölünmesi",
+      "coreIdea": "Paralel bağlı devreler, birden fazla devre elemanının her iki ucunun da ortak düğüm noktalarında birleştirilerek alt alta bağlanmasıyla elde edilir. Bütün elemanların uçları doğrudan aynı ortak noktalara ve güç kaynağına bağlı olduğu için tüm dirençlerin üzerine düşen gerilim birbiriyle aynı ve kaynak gerilimine eşittir (`V = VR1 = VR2`). Paralel kol sayısı arttıkça akımın geçebileceği alternatif yollar çoğaldığından toplam eş değer direnç azalır ve devredeki en küçük direnç değerinden bile daha küçük çıkar. Kaynaktan çekilen ana kol akımı (`I`), paralel kollara direnç değerleriyle ters orantılı olarak `I1` ve `I2` şeklinde bölünür.",
+      "bulletPoints": [
+        "Eş değer direnç hesabı `1/RT = 1/R1 + 1/R2 + ...` formülüyle yapılır; iki direnç için `RT = (R1 x R2) / (R1 + R2)` pratik formülü kullanılır.",
+        "Tüm paralel kollardaki gerilimler birbirine ve kaynak gerilimine eşittir (V = VR1 = VR2).",
+        "Ana kol akımı paralel kol akımlarının toplamına eşittir (I = I1 + I2) ve direnci küçük olan koldan daha büyük akım geçer.",
+        "Akım bölme formülleri: I1 = I x R2 / (R1 + R2) ve I2 = I x R1 / (R1 + R2) şeklindedir."
+      ],
+      "examTip": "Yazılılarda paralel bağlı iki veya üç direncin eş değerini bulurken `1/RT` sonucunu ters çevirmeyi (payda eşitleyip `RT = ...` bulmayı) unutma; en çok puan kesilen hata budur.",
+      "commonMistake": "`1/RT = 1/R1 + 1/R2` işlemini yaptıktan sonra bulduğu kesri ters çevirmeden doğrudan toplam direnç değeri sanmak.",
+      "textDiagram": "PARALEL BAĞLI DEVRE ŞEMASI VE FORMÜLLER\n\n         +--- I1 ---> [ R1 ] ---+   (VR1 = V)\n   I --->|                      |\n         +--- I2 ---> [ R2 ] ---+   (VR2 = V)\n         |                      |\n        (+)--------[ V ]-------(-)\n\n  * 1/RT = 1/R1 + 1/R2   |   I = V / RT = I1 + I2\n  * I1 = I x R2 / (R1 + R2)   |   I2 = I x R1 / (R1 + R2)"
+    },
+    {
+      "heading": "Paralel Devrenin Çizim Programında Kurulması",
+      "coreIdea": "Paralel devreyi elektronik çizim programında oluştururken kütüphaneden seçilen dirençler çalışma sayfasına alt alta yerleştirilir ve tüm dirençlerin sol uçları bir düğümde, sağ uçları ise diğer düğümde birleştirilir. Hem ana koldan çekilen toplam akımı hem de her bir direnç kolundan geçen akımları ayrı ayrı gözlemlemek için toplam hat üzerine bir adet ve her paralel kola birer adet DC ampermetre seri bağlanır. Gerilimlerin eşitliğini doğrulamak amacıyla da paralel kolların uçlarına paralel olarak DC voltmetreler eklenir. Simülasyon çalıştırıldığında paralel kollardaki voltmetrelerin aynı gerilimi gösterdiği ve kol akımlarının toplamının ana ampermetredeki değere eşit olduğu doğrulanır.",
+      "bulletPoints": [
+        "Paralel devrede her kolun akımını ayrı görmek için o koldaki dirençle seri bağlı ayrı bir DC ampermetre yerleştirilir.",
+        "Her paralel direncin üzerindeki voltmetre okumasının güç kaynağı voltajıyla eşit çıktığı gözlemlenir.",
+        "Ana koldaki ampermetre değerinin `I1 + I2 + I3` toplamına eşit olması Kirchhoff Akım Yasasını pratikte doğrular.",
+        "Ölçüm sonuçları deney tablosuna aktarılarak teorik hesaplamayla kıyaslanır."
+      ],
+      "examTip": "Uygulama çalışmasında `I = I1 + I2 + I3` eşitliğini ölçüm tablosunda gösterip paralel kollardaki voltmetrelerin eşit voltaj okuduğunu raporlamak tam puan getirir.",
+      "commonMistake": "Paralel devrede kol akımlarını ölçmek isterken tüm kolları tek bir ortak ampermetre üzerinden değil, kol uçlarına paralel bağlamak.",
+      "textDiagram": "PARALEL DEVRE ÖLÇÜM YERLEŞİMİ (SİMÜLASYON)\n\n   +--( A_toplam )--+--( A1 )--[ R1 ]--+---( V1 )---+\n   |                |                  |            |\n  (V_pil)           +--( A2 )--[ R2 ]--+---( V2 )---+\n   |                |                  |            |\n   +----------------+--( A3 )--[ R3 ]--+------------+\n  Doğrulama: V1 = V2 = V_pil   ve   A_toplam = A1 + A2 + A3"
+    },
+    {
+      "heading": "Seri-Paralel (Karışık) Devrelerin Çözüm Yöntemi",
+      "coreIdea": "Seri-paralel (karışık) devreler, aynı devre içinde hem seri hem de paralel bağlantı gruplarının bir arada bulunmasıyla oluşur. Bu tür devrelerin elektriksel analizini yapmak için izlenecek temel kural, devreyi basitten karmaşığa doğru adım adım sadeleştirmektir. İlk aşamada paralel bağlı koldaki dirençlerin eş değeri (`RP`) hesaplanarak o paralel grup tek bir dirence indirgenir. Ardından elde edilen `RP` direnci, kendisiyle aynı hat üzerindeki seri direnç (`R1`) ile toplanarak tüm devrenin toplam direnci (`RT = R1 + RP`) bulunur; böylece ana akım (`I = V / RT`), gerilim paylaşımı ve paralel kollara ayrılan akımlar kolayca çözülür.",
+      "bulletPoints": [
+        "Adım 1: Önce paralel kolun eş değer direncini hesapla: 1/RP = 1/R2 + 1/R3.",
+        "Adım 2: Bulunan RP değerini seri bağlı R1 ile topla: RT = R1 + RP.",
+        "Adım 3: Ana akımı bul: I = V / RT (Bu akımın tamamı seri bağlı R1 üzerinden geçer).",
+        "Adım 4: Seri gerilim VR1 = I x R1 ve paralel grup gerilimi VP = I x RP (VR2 = VR3 = VP) hesaplanır.",
+        "Adım 5: Ana akım I, paralel kollarda I2 = I x R3 / (R2 + R3) ve I3 = I x R2 / (R2 + R3) şeklinde bölünür."
+      ],
+      "examTip": "Yazılı sınavlarda seri-paralel karışık devre sorularında önce paralel bölümü çözüp devreyi basit seri hâle indirgeyerek yeni şemayı kenara çizmek işlem hatasını sıfıra indirir.",
+      "commonMistake": "Paralel kolları çözmeden tüm dirençleri doğrudan toplayıp seri gibi hesaplamak veya paralel kollardaki gerilimleri birbirinden farklı almak.",
+      "codeExample": "# Seri-Paralel (Karışık) Devre Örnek Çözümü\nVerilenler: V = 12 V, Seri R1 = 2 Ω, Paralel kol R2 = 6 Ω ve R3 = 3 Ω\n\n1) Paralel kol eş değeri (RP):\n   RP = (R2 x R3) / (R2 + R3) = (6 x 3) / (6 + 3) = 18 / 9 = 2 Ω\n2) Toplam direnç (RT):\n   RT = R1 + RP = 2 + 2 = 4 Ω\n3) Ana kol akımı (I):\n   I  = V / RT = 12 / 4 = 3 A  (R1 üzerinden 3 A geçer)\n4) Gerilim paylaşımı:\n   VR1 = I x R1 = 3 x 2 = 6 V\n   VP  = I x RP = 3 x 2 = 6 V  (VR2 = VR3 = 6 V)\n5) Paralel kol akımları:\n   I2 = VP / R2 = 6 / 6 = 1 A  |  I3 = VP / R3 = 6 / 3 = 2 A  (I2+I3 = 3 A)"
+    },
+    {
+      "heading": "Seri-Paralel Devrenin Çizimi ve Simülasyon Analizi",
+      "coreIdea": "Seri-paralel bağlı bir devreyi elektronik çizim programında kurarken, paralel çalışacak dirençler alt alta yerleştirilip düğümleri birleştirilirken, seri bağlı dirençler ise bu paralel bloğun giriş veya çıkış hattına peş peşe eklenir. Ölçüm doğruluğu için ana koldaki seri direnç hattına toplam akımı okuyan bir DC ampermetre, paralel kolların her birine ise bölünen akımları görmek için ayrı birer DC ampermetre yerleştirilir. Gerilim dağılımını gözlemlemek amacıyla seri direnç uçlarına ayrı, paralel bloğun uçlarına ayrı DC voltmetre bağlanır. Play ile devre çalıştırıldığında `VR1` geriliminin paralel blok geriliminden farklı olabileceği, ancak paralel koldaki `R2` ve `R3` gerilimlerinin eşit kaldığı net şekilde görülür.",
+      "bulletPoints": [
+        "Paralel kollar alt alta, seri elemanlar paralel kolların yanına (ana hat üzerine) yerleştirilir.",
+        "Seri direnç üzerindeki VR1 ile paralel kol üzerindeki VP gerilimlerinin toplamı kaynak voltajına eşittir.",
+        "Paralel kollardaki R2 ve R3 dirençlerinin üzerine düşen gerilimler her zaman birbirine eşittir.",
+        "Eşit değerli dirençler (örneğin 3 adet 20 Ω direnç) kullanıldığında paralel kollardaki akımlar birbirine eşit ve ana akımın yarısı kadar çıkar."
+      ],
+      "examTip": "Simülasyon uygulamasında 20 Ω dirençlerle kurulan karışık devrede paralel kol akımlarının eşit paylaşılmasını ve gerilimlerin toplamının pil gerilimini verdiğini kontrol et.",
+      "commonMistake": "Seri-paralel devrede paralel kolların voltmetrelerini yanlış düğümlere bağlayıp seri direnç gerilimini de ölçüme dahil etmek.",
+      "textDiagram": "SERİ-PARALEL DEVRE SİMÜLASYON YERLEŞİMİ\n\n                  ( V_R1 )                 ( V_P )\n                +----------+           +--------------+\n   +--( A_ana )-|---[ R1 ]-+--( A2 )---|----[ R2 ]----+---+\n   |                       |           |              |   |\n  (V_kaynak)               +--( A3 )---|----[ R3 ]----+   |\n   |                                                      |\n   +------------------------------------------------------+\n  Kontrol: V_kaynak = V_R1 + V_P   |   A_ana = A2 + A3"
+    },
+    {
+      "heading": "Temel Devrelerde Eş Değer Direnç ve Ölçüm Özeti",
+      "coreIdea": "Seri, paralel ve karışık devrelerin karşılaştırmalı mantığını kavramak, hem teorik devre çözümlemelerinde hem de atölyede arıza tespitinde hız kazandırır. Seri bağlantıda direnç artar, akım sabit kalır ve gerilim paylaşılır; paralel bağlantıda direnç küçülür, gerilim sabit kalır ve akım paylaşılır. Karışık devreler bu iki davranışın birleşimidir ve simülasyon programındaki ölçümlerle teorik hesapların uyuşması gerekir. Her ölçümde ampermetrenin seri (iç direnci çok küçük), voltmetrenin ise paralel (iç direnci çok büyük) bağlanması devrenin çalışmasını bozmamak adına vazgeçilmez bir kuraldır.",
+      "bulletPoints": [
+        "Seri devrede tek eleman arızalanıp açık devre olursa tüm devreden geçen akım kesilir.",
+        "Paralel devrede bir kol kopsa bile diğer paralel kollar aynı kaynak gerilimi altında çalışmaya devam eder.",
+        "Eşit iki direnç seri bağlanırsa toplam direnç 2R, paralel bağlanırsa toplam direnç R/2 olur.",
+        "Ampermetre kesinlikle devreye seri, voltmetre kesinlikle ölçülecek elemana paralel bağlanır."
+      ],
+      "examTip": "Yazılı sınavlardaki Doğru-Yanlış ve boşluk doldurma sorularında 'Seri devrede toplam direnç artar, paralel devrede azalır' ve 'Paralel koldaki akımların toplamı ana akımı verir' cümlelerini hatırla.",
+      "commonMistake": "Paralel bağlı iki eşit direncin toplam direncini yine R sanmak veya seri bağlı dirençlerden akımın azalarak geçtiğini düşünmek.",
+      "textDiagram": "SERİ - PARALEL - KARIŞIK DEVRE KARŞILAŞTIRMASI\n+----------------+----------------------+----------------------+---------------------+\n| Özellik        | Seri Devre           | Paralel Devre        | Seri-Paralel        |\n+----------------+----------------------+----------------------+---------------------+\n| Eş Değer (RT)  | Büyür (R1+R2)        | Küçülür (1/R1+1/R2)  | RT = R_seri + RP    |\n| Akım (I)       | Her yerde EŞİT       | Kollara BÖLÜNÜR      | Seri eşit, kol böl. |\n| Gerilim (V)    | Dirençlere BÖLÜNÜR   | Her kolda EŞİT       | V = V_seri + V_P    |\n| Açık Devre     | Tüm devre durur      | Diğer kollar çalışır | Koptuğu kola bağlı  |\n+----------------+----------------------+----------------------+---------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "R1 = 300 Ω, R2 = 400 Ω ve R3 = 500 Ω değerindeki üç direnç birbiri ardına seri olarak bağlanırsa A-B uçları arasındaki eş değer direnç kaç Ω olur?",
+      "options": [
+        "900 Ω",
+        "1000 Ω",
+        "1200 Ω",
+        "1500 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "Seri bağlı devrelerde toplam (eş değer) direnç tüm dirençlerin aritmetik toplamına eşittir: RT = 300 + 400 + 500 = 1200 Ω."
+    },
+    {
+      "question": "6 kΩ ve 3 kΩ değerindeki iki direnç paralel bağlandığında toplam eş değer direnç kaç kΩ olur?",
+      "options": [
+        "1,5 kΩ",
+        "2 kΩ",
+        "4,5 kΩ",
+        "9 kΩ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paralel bağlı iki direncin eş değeri RT = (R1 x R2) / (R1 + R2) = (6 x 3) / (6 + 3) = 18 / 9 = 2 kΩ olarak bulunur."
+    },
+    {
+      "question": "24 V gerilim kaynağına 4 Ω değerinde R1 direnci seri, buna da 12 Ω'luk R2 ve 6 Ω'luk R3 paralel direnç grubu bağlıdır. Ana koldan (R1 üzerinden) geçen toplam akım kaç Amperdir?",
+      "options": [
+        "1 A",
+        "2 A",
+        "3 A",
+        "4 A"
+      ],
+      "correctIndex": 2,
+      "explanation": "Önce paralel kol eş değeri bulunur: RP = (12 x 6) / (12 + 6) = 4 Ω. Toplam direnç RT = R1 + RP = 4 + 4 = 8 Ω olur. Ana akım I = V / RT = 24 / 8 = 3 A'dir."
+    },
+    {
+      "question": "Elektronik devre çizim programında dirençleri kütüphaneden eklemek için 'P' menüsündeki arama (keywords) kısmına hangi ifade yazılır ve ampermetre devreye nasıl bağlanır?",
+      "options": [
+        "battery yazılır; ampermetre devreye paralel bağlanır",
+        "minres yazılır; ampermetre devreye seri bağlanır",
+        "minres yazılır; ampermetre devreye paralel bağlanır",
+        "oscilloscope yazılır; ampermetre devreye seri bağlanır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çizim programında dirençler için kütüphanede 'minres', pil/kaynak için 'battery' aranır; akım ölçen ampermetre her zaman devreye seri bağlanır."
+    },
+    {
+      "question": "Paralel bağlı devrelerle ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+      "options": [
+        "Tüm paralel kollardaki dirençler üzerindeki gerilimler birbirine eşittir",
+        "Devreye yeni bir paralel direnç eklendikçe toplam eş değer direnç azalır",
+        "Paralel kollardaki tüm dirençlerden her zaman aynı miktarda akım geçer",
+        "Paralel kolların akımlarının toplamı ana kol akımına eşittir"
+      ],
+      "correctIndex": 2,
+      "explanation": "Paralel devrede tüm kollarda gerilim aynıdır ancak akım direnç değerleriyle ters orantılı paylaşılır; dirençler farklıysa kollardan farklı akımlar geçer."
+    }
+  ]
+}

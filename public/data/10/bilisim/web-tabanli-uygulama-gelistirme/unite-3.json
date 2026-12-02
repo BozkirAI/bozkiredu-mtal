@@ -1,0 +1,121 @@
+{
+  "id": "10-bilisim-wtug-u3",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 3,
+  "title": "JavaScript Temelleri ve DOM Manipülasyonu",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Modern Değişkenler (let, const) ve Sıkı Karşılaştırma",
+      "coreIdea": "Modern JavaScript kodlarında eski 'var' yerine blok kapsamlı 'const' ve 'let' kullanılır. Yeniden atanmayacak değerler için her zaman 'const', değeri sonradan değişecek sayaç veya durumlar için 'let' seçilir. Metin birleştirmede ters tırnaklı şablon dizgileri (`Merhaba ${ad}`) okunabilirliği artırır. Karşılaştırmalarda ise tür dönüşümü yapıp sürpriz sonuçlar üreten '==' yerine hem değeri hem veri tipini denetleyen sıkı eşitlik ('===') kullanılır.",
+      "examTip": "Yazılılarda '5 == \"5\"' ifadesinin true, '5 === \"5\"' ifadesinin ise tipler farklı olduğu için false döndüğünü bilmek çok kritik bir soruyu kurtarır.",
+      "codeExample": "const okulAdi = \"MTAL Bilişim\";\nlet puan = 85;\npuan += 10;\n\nconst mesaj = `${okulAdi} öğrencisi puanı: ${puan}`;\nconsole.log(5 == \"5\");   // true (tip zorlaması yapar)\nconsole.log(5 === \"5\");  // false (number !== string)",
+      "commonMistakes": [
+        "Değişmeyecek değişkenler dahil her şeyi 'var' ile tanımlayıp kapsam hatalarına yol açmak.",
+        "'const' ile tanımlanmış bir değişkene sonradan '=' ile yeni bir değer atamaya çalışmak.",
+        "Kullanıcıdan gelen 'prompt()' veya '<input>' değerini sayıya çevirmeden '+' ile toplayıp yan yana metin birleştirmek (\"10\" + \"5\" = \"105\")."
+      ]
+    },
+    {
+      "heading": "Fonksiyonlar, Diziler ve Nesneler",
+      "coreIdea": "JavaScript'te tekrarlayan işlemler fonksiyonlarla paketlenir; ok fonksiyonları (arrow functions) kısa ve temiz sözdizimi sunar. Birden fazla veriyi saklamak için diziler ('[]'), bir varlığın özelliklerini adlandırılmış anahtarlarla tutmak için nesneler ('{}') kullanılır. Diziler üzerinde 'forEach', dönüştürme için 'map' ve süzme için 'filter' metotları modern kodlamada döngülerin yerini alır.",
+      "examTip": "'map' metodunun eleman sayısını koruyarak yeni bir dizi döndürdüğünü, 'filter' metodunun ise yalnızca koşulu sağlayan elemanlardan yeni bir dizi oluşturduğunu karıştırma.",
+      "codeExample": "const kdvEkle = (fiyat) => fiyat * 1.20;\n\nconst urunler = [\n  { ad: \"Monitör\", fiyat: 4500 },\n  { ad: \"Mouse\", fiyat: 350 }\n];\n\nconst pahalilar = urunler.filter(u => u.fiyat > 1000);\nconst isimler = urunler.map(u => u.ad);",
+      "commonMistakes": [
+        "Ok fonksiyonunda süslü parantez '{ }' açtıktan sonra 'return' yazmayı unutmak.",
+        "Dizinin orijinalini değiştirmek istemediği halde 'filter' sonucunu bir değişkene atamadan dizinin değiştiğini sanmak."
+      ]
+    },
+    {
+      "heading": "DOM Ağacı ve HTML Öğelerini Seçme",
+      "coreIdea": "Tarayıcı bir HTML sayfasını yüklediğinde tüm etiketleri bellek içinde bir ağaç yapısına dönüştürür; buna Belge Nesne Modeli (DOM) denir. JavaScript, 'document' nesnesi üzerinden bu ağaca erişir. 'document.querySelector()' CSS seçicisiyle eşleşen ilk öğeyi döndürürken, 'document.querySelectorAll()' eşleşen tüm öğelerin listesini (NodeList) verir. HTML yüklenmeden script çalışmasın diye '<script src=\"app.js\" defer></script>' kullanılır.",
+      "examTip": "JavaScript dosyasını '<head>' içine koyduğunda 'defer' niteliğini eklersen DOM elemanları null dönmez; bu detay uygulama sınavlarında hata çıkmasını önler.",
+      "codeExample": "<!-- HTML içinde: <script src=\"app.js\" defer></script> -->\nconst baslik = document.querySelector(\"#anaBaslik\");\nconst kartlar = document.querySelectorAll(\".urun-karti\");\n\nkartlar.forEach((kart, indeks) => {\n  console.log(indeks + 1, kart.textContent);\n});",
+      "textDiagram": "  document\n     |\n   <html>\n   +-- <head>\n   +-- <body>\n         +-- <h1 id=\"anaBaslik\">Metin</h1>\n         +-- <ul class=\"liste\">\n               +-- <li>Öğe 1</li>",
+      "commonMistakes": [
+        "'querySelector' içine ID yazarken başına '#' veya sınıf yazarken '.' koymayı unutmak.",
+        "'querySelectorAll' dönüşüne tek bir eleman gibi doğrudan '.textContent' yazmaya çalışmak."
+      ]
+    },
+    {
+      "heading": "İçerik, Sınıf ve Yeni Öğe Oluşturma",
+      "coreIdea": "Seçilen bir DOM elemanının yazısını değiştirmek için 'textContent' kullanılır. 'innerHTML' HTML etiketlerini de işleyebildiği için kullanıcıdan gelen güvensiz metinlerde asla doğrudan kullanılmamalıdır (XSS güvenlik açığı riski). Görünümü değiştirmek için satır içi 'style' yazmak yerine CSS sınıflarını yöneten 'classList.add', 'classList.remove' ve 'classList.toggle' metotları tercih edilir. Yeni öğeler 'document.createElement' ile üretilip 'appendChild' ile eklenir.",
+      "examTip": "Kullanıcı girdisini ekrana basarken neden 'innerHTML' yerine 'textContent' tercih edildiği hem güvenlik hem performans sorularında sorulur.",
+      "codeExample": "const kutu = document.querySelector(\"#bildirim\");\nkutu.textContent = \"Kayıt başarıyla eklendi.\";\nkutu.classList.toggle(\"aktif\");\n\nconst liste = document.querySelector(\"#gorevListesi\");\nconst yeniMadde = document.createElement(\"li\");\nyeniMadde.textContent = \"Veri tabanı yedeği al\";\nliste.appendChild(yeniMadde);",
+      "commonMistakes": [
+        "Kullanıcının girdiği yazıyı doğrudan 'element.innerHTML = input.value' ile sayfaya basarak güvenlik açığı oluşturmak.",
+        "CSS sınıfı eklerken 'classList.add(\".aktif\")' şeklinde başına nokta koymak (sadece sınıf adı yazılır)."
+      ]
+    },
+    {
+      "heading": "Olay Dinleyiciler (addEventListener) ve Form Kontrolü",
+      "coreIdea": "Sayfayı etkileşimli hale getirmek için kullanıcının tıklama ('click'), form gönderme ('submit') veya klavye girişi ('input') eylemlerine 'addEventListener' ile dinleyici bağlanır. Form gönderildiğinde tarayıcı varsayılan olarak sayfayı yeniler; bunu durdurup veriyi JavaScript ile işlemek için ilk satırda 'event.preventDefault()' çağrılır. Çok sayıda eleman için tek tek dinleyici eklemek yerine üst kapsayıcıda 'event.target' ile olay yakalama (delegation) uygulanabilir.",
+      "examTip": "Form 'submit' olayında 'event.preventDefault()' yazmayı unutursan sayfa hemen yenilenir ve yazdığın JavaScript çıktısı ekrandan kaybolur!",
+      "codeExample": "const form = document.querySelector(\"#uyeForm\");\nconst adInput = document.querySelector(\"#ad\");\nconst cikti = document.querySelector(\"#sonuc\");\n\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const ad = adInput.value.trim();\n  if (ad === \"\") {\n    cikti.textContent = \"Ad alanı boş bırakılamaz!\";\n    return;\n  }\n  cikti.textContent = `Hoş geldin, ${ad}`;\n});",
+      "commonMistakes": [
+        "'addEventListener(\"click\", fonk())' yazarak fonksiyonun referansını vermek yerine sayfa açılır açılmaz fonksiyonu çalıştırmak.",
+        "Input içindeki yazıyı okurken '.textContent' yazmaya çalışmak (form girdilerinde '.value' kullanılır).",
+        "Formun 'submit' olayında 'event.preventDefault()' çağırmayı unutup sayfanın yenilenmesiyle tüm DOM değişikliklerini kaybetmek."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "JavaScript'te hem değerlerin hem de veri tiplerinin aynı olup olmadığını kontrol eden operatör hangisidir?",
+      "options": [
+        "=",
+        "==",
+        "===",
+        "!="
+      ],
+      "correctIndex": 2,
+      "explanation": "'==' operatörü karşılaştırmadan önce otomatik tür dönüşümü yapabilir. '===' (sıkı eşitlik) ise dönüşüm yapmadan hem değerin hem de veri tipinin eşitliğini kontrol eder."
+    },
+    {
+      "question": "HTML öğelerini CSS seçici kurallarıyla seçip eşleşen tüm öğeleri bir liste (NodeList) halinde döndüren DOM metodu hangisidir?",
+      "options": [
+        "document.getElementById()",
+        "document.querySelector()",
+        "document.querySelectorAll()",
+        "document.createElement()"
+      ],
+      "correctIndex": 2,
+      "explanation": "'querySelector' yalnızca eşleşen ilk öğeyi döndürürken, 'querySelectorAll' belirtilen CSS seçicisine uyan tüm öğeleri bir NodeList olarak döndürür."
+    },
+    {
+      "question": "Kullanıcıdan alınan metni bir HTML öğesinin içine yazdırırken XSS (zararlı kod enjeksiyonu) riskini önlemek için 'innerHTML' yerine hangisi kullanılmalıdır?",
+      "options": [
+        "textContent",
+        "outerHTML",
+        "style.content",
+        "document.write"
+      ],
+      "correctIndex": 0,
+      "explanation": "'textContent' verilen metni HTML etiketi olarak yorumlamaz, düz yazı olarak işler; böylece kullanıcının yazdığı zararlı '<script>' etiketlerinin çalışmasını engeller."
+    },
+    {
+      "question": "Bir '<form>' elemanının 'submit' olayında sayfanın yenilenmesini engellemek için olay dinleyici içinde hangi metot çağrılır?",
+      "options": [
+        "event.stopReload()",
+        "event.preventDefault()",
+        "form.cancel()",
+        "window.stop()"
+      ],
+      "correctIndex": 1,
+      "explanation": "'event.preventDefault()' tarayıcının o olay için tanımlı varsayılan davranışını (form gönderiminde sayfa yenileme veya linke tıklamada yönlendirme) durdurur."
+    },
+    {
+      "question": "Bir '<input type=\"text\" id=\"isim\">' kutusunun içine kullanıcının yazdığı metni JavaScript ile okumak için hangi özellik kullanılır?",
+      "options": [
+        "isim.textContent",
+        "isim.innerText",
+        "isim.value",
+        "isim.placeholder"
+      ],
+      "correctIndex": 2,
+      "explanation": "Normal metin etiketlerinde '.textContent' kullanılırken, '<input>', '<select>' ve '<textarea>' gibi form kontrollerinin içeriği '.value' özelliği üzerinden okunur ve değiştirilir."
+    }
+  ]
+}

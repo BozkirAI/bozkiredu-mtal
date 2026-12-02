@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <link rel="icon" type="image/png" href="./brand/favicon.png" />
+    <link rel="apple-touch-icon" href="./brand/favicon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      try {
+        var preset = localStorage.getItem("bozkiredu-theme-preset");
+        var legacy = localStorage.getItem("color-scheme");
+        var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var chosen = preset || (legacy === "dark" ? "bw-dark" : legacy === "light" ? "bw-light" : osDark ? "bw-dark" : "bw-light");
+        var darkPresets = { "bw-dark": "#000000", midnight: "#0b0f17", terminal: "#070c09" };
+        var lightPresets = { "bw-light": "#ffffff", paper: "#f7f4ec" };
+        var isDark = Boolean(darkPresets[chosen]);
+        var mode = isDark ? "dark" : "light";
+        var tcColor = darkPresets[chosen] || lightPresets[chosen] || (osDark ? "#000000" : "#ffffff");
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.dataset.preset = chosen;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute("content", mode);
+        var tc = document.createElement("meta");
+        tc.name = "theme-color";
+        tc.id = "theme-color-override";
+        tc.content = tcColor;
+        document.head.appendChild(tc);
+        var rawStore = localStorage.getItem("mtal-kampus-progress-v1");
+        if (rawStore) {
+          var parsed = JSON.parse(rawStore);
+          if (parsed && parsed.settings) {
+            if (parsed.settings.animationsEnabled === false) {
+              document.documentElement.dataset.animations = "off";
+            }
+            if (parsed.settings.visualEffectsEnabled === false) {
+              document.documentElement.dataset.effects = "off";
+            }
+          }
+        }
+      } catch (e) {}
+    </script>
+    <title>BozkırEdu — MTAL Bilişim Ders Özeti ve Etkinlik Platformu</title>
+    <meta
+      name="description"
+      content="BozkırEdu: Türkiye MTAL 9-12. sınıf Bilişim Teknolojileri ve Mesleki Gelişim Atölyesi ders özetleri, bilgi kartları, eşleştirme etkinlikleri, PDF kütüphanesi ve yazılı provaları."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

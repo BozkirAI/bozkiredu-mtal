@@ -1,0 +1,121 @@
+{
+  "id": "11-bilisim-mu-u3",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mobil Uygulamalar",
+  "unitNumber": 3,
+  "title": "Ekranlar Arası Geçiş, Durum Yönetimi ve Etkileşim",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Bileşenlere Erişim: ViewBinding ve Tıklama Olayları",
+      "coreIdea": "XML dosyasında tasarlanan bir butona veya metin kutusuna Kotlin kodundan ulaşmak gerekir. Eski yöntem olan findViewById() yanlış id yazıldığında çalışma anında çökme riski taşırken, modern yöntem olan ViewBinding her layout dosyası için otomatik ve tip güvenli bir bağlama sınıfı üretir (örneğin ActivityMainBinding). Böylece var olmayan bir bileşene erişmek derleme aşamasında yakalanır ve null güvenliği sağlanır. Etkileşim ise setOnClickListener { ... } gibi olay dinleyicileriyle (Event Listeners) kurulur; kullanıcı butona dokunduğunda kod bloğu tetiklenir.",
+      "examTip": "Uygulama sınavlarında findViewById yerine ViewBinding'in tercih edilme sebebini sorarlarsa iki kelimeyi mutlaka yaz: 'Null güvenliği (null safety) ve tip güvenliği (type safety)'.",
+      "codeExample": "class MainActivity : AppCompatActivity() {\n    private lateinit var binding: ActivityMainBinding\n\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        binding = ActivityMainBinding.inflate(layoutInflater)\n        setContentView(binding.root)\n\n        binding.btnHesapla.setOnClickListener {\n            val ad = binding.edtAd.text.toString().trim()\n            if (ad.isEmpty()) {\n                binding.edtAd.error = \"Ad alanı boş bırakılamaz\"\n            } else {\n                binding.txtSonuc.text = \"Merhaba, $ad!\"\n            }\n        }\n    }\n}",
+      "commonMistakes": [
+        "ViewBinding kullanırken setContentView(R.layout.activity_main) yazıp binding.root vermeyi unutmak (tıklama olayları çalışmaz!).",
+        "EditText.text değerini doğrudan String sanıp .toString() çağırmamak (EditText.text Editable tipindedir).",
+        "Kullanıcı girdisini alırken trim() ve boş kontrolü yapmayıp sayısal dönüşümde NumberFormatException almak."
+      ]
+    },
+    {
+      "heading": "Intent ile Ekranlar Arası Geçiş ve Veri Taşıma",
+      "coreIdea": "Mobil uygulamalar birden çok ekrandan (Activity) oluşur. Bir ekrandan diğerine geçmek ve veri aktarmak için Intent mekanizması kullanılır. Açık (Explicit) Intent, hedef sınıfı doğrudan belirterek uygulama içi geçiş yapar: Intent(this, DetayActivity::class.java). Veri taşımak için putExtra(\"anahtar\", deger) metoduyla bilgi eklenir, hedef ekranda ise intent.getStringExtra(\"anahtar\") veya getIntExtra(\"anahtar\", 0) ile okunur. Örtük (Implicit) Intent ise 'bir web sayfasını aç' veya 'paylaş' gibi işi cihazdaki uygun bir dış uygulamaya devreder.",
+      "examTip": "Yazılılarda 'Explicit Intent ve Implicit Intent farkı nedir?' sorusu sık sorulur. Explicit uygulama içi hedef sınıfı doğrudan açar; Implicit ise ACTION_VIEW veya ACTION_SEND gibi bir eylem belirterek uygun dış uygulamayı başlatır.",
+      "codeExample": "// 1. Ekranda veri göndererek geçiş yapma\nval intent = Intent(this, DetayActivity::class.java)\nintent.putExtra(\"ogrenci_ad\", \"Elif Yılmaz\")\nintent.putExtra(\"sinif\", 11)\nstartActivity(intent)\n\n// 2. Ekranda (DetayActivity onCreate içinde) veriyi okuma\nval ad = intent.getStringExtra(\"ogrenci_ad\") ?: \"Bilinmiyor\"\nval sinif = intent.getIntExtra(\"sinif\", 0)\nbinding.txtBilgi.text = \"$ad - $sinif. Sınıf\"",
+      "commonMistakes": [
+        "putExtra ile gönderilen anahtar ismiyle getStringExtra'da okunan anahtar ismini farklı yazmak (büyük/küçük harf duyarlıdır).",
+        "Veri gönderirken Int koyup alırken getStringExtra ile okumaya çalışmak (varsayılan/null değer döner).",
+        "Yeni açılan Activity'yi AndroidManifest.xml içine eklemeyi unutmak ve ActivityNotFoundException hatası almak."
+      ]
+    },
+    {
+      "heading": "Durum Yönetimi (State Management) ve Ekran Döndürme",
+      "coreIdea": "Bir kullanıcı form doldururken veya sayaç artırırken telefonu yan çevirdiğinde Android varsayılan olarak Activity'yi yok edip (onDestroy) yeni ekran yönüyle baştan kurar (onCreate). Eğer veriler yalnızca sıradan bir değişkende tutuluyorsa ekran döndüğünde sıfırlanır! Küçük arayüz verileri onSaveInstanceState ile kurtarılabilir; ancak kalıcı ve temiz çözüm ViewModel kullanmaktır. ViewModel, Activity yeniden oluşturulsa bile yaşamaya devam eden bir veri tutucudur. LiveData veya StateFlow ile birleştirildiğinde veri değiştiğinde arayüz otomatik güncellenir.",
+      "examTip": "Sınavda 'Telefon yan çevrildiğinde sayaç neden sıfırlanır ve ViewModel bunu nasıl çözer?' sorusu gelirse: Yapılandırma değişikliğinde Activity yeniden yaratılır, ViewModel ise yaşam döngüsünden bağımsız olarak veriyi korur cevabını ver.",
+      "textDiagram": "EKRAN DÖNDÜRMEDE DURUM KORUMA\n[Activity v1] --(Ekran Döndü)--> onDestroy() --> [Activity v2 (Yeni)]\n      |                                                  ^\n      +----------> [ ViewModel (Yaşamaya Devam Eder) ] --+\n                   (Sayaç / Liste / Form Durumu Korunur)",
+      "codeExample": "class SayacViewModel : ViewModel() {\n    private val _sayac = MutableLiveData(0)\n    val sayac: LiveData<Int> = _sayac\n\n    fun artir() {\n        _sayac.value = (_sayac.value ?: 0) + 1\n    }\n}\n\n// Activity içinde gözlemleme:\n// viewModel.sayac.observe(this) { deger -> binding.txtSayac.text = deger.toString() }",
+      "commonMistakes": [
+        "ViewModel içinde Activity veya View referansı (context) tutmak (bellek sızıntısına yol açar!).",
+        "Veri akışını MutableLiveData olarak dışarı açıp arayüzün yanlışlıkla veriyi değiştirmesine izin vermek."
+      ]
+    },
+    {
+      "heading": "Fragment ve Alt Gezinme (Navigation) Mantığı",
+      "coreIdea": "Modern uygulamalarda her sekme için ayrı Activity açmak yerine tek bir Ana Activity içinde alt parçalar (Fragment) değiştirilir. Fragment, kendi arayüzüne ve yaşam döngüsüne sahip modüler bir ekran parçasıdır; örneğin alt gezinme çubuğundaki (BottomNavigationView) Ana Sayfa, Arama ve Profil sekmelerinin her biri birer Fragment olabilir. Jetpack Navigation bileşeniyle ekranlar arası geçişler görsel bir grafik (nav_graph.xml) üzerinde tanımlanır ve geri tuşu (Back Stack) yönetimi otomatik olarak düzenli çalışır.",
+      "examTip": "Activity ve Fragment farkı sorulduğunda: Activity uygulamanın bağımsız tam ekran penceresidir; Fragment ise mutlaka bir Activity içinde yaşayan, yeniden kullanılabilir modüler ekran bölümüdür.",
+      "textDiagram": "TEK ACTIVITY - ÇOK FRAGMENT MİMARİSİ\n+-----------------------------------+\n| MainActivity                      |\n|  +-----------------------------+  |\n|  | FragmentContainerView       |  |\n|  |  [AnaSayfaFragment]   <--+  |  |\n|  |  [DerslerFragment]    <--+  |  |\n|  +--------------------------|--+  |\n|  [Ana]   [Dersler]  [Profil]|     |\n|       BottomNavigationView        |\n+-----------------------------------+",
+      "commonMistakes": [
+        "Fragment içinde context gerektiğinde doğrudan 'this' yazmak (Activity yerine requireContext() kullanılmalıdır).",
+        "Fragment'ın onCreateView içinde oluşturduğu binding nesnesini onDestroyView içinde null yapmayı unutmak."
+      ]
+    },
+    {
+      "heading": "Kullanıcı Geri Bildirimi: Toast, Snackbar ve AlertDialog",
+      "coreIdea": "Kullanıcı bir işlem yaptığında arayüz sessiz kalmamalı, anlaşılır bir geri bildirim vermelidir. Toast, ekranın alt kısmında kısa süre görünüp kaybolan basit bilgi mesajıdır ('Kayıt eklendi'). Snackbar ise Toast'a benzer ama üzerinde 'Geri Al' gibi bir aksiyon butonu barındırabilir. Kritik kararlarda (örneğin 'Bu kaydı silmek istediğinize emin misiniz?') kullanıcının onayını almak için AlertDialog penceresi açılır.",
+      "examTip": "Pratik sınavlarda silme işlemi öncesi mutlaka AlertDialog ile onay istemek ve işlem sonrası Toast veya Snackbar göstermek iyi kullanıcı deneyimi puanı kazandırır.",
+      "codeExample": "// Toast ile hızlı bildirim\nToast.makeText(this, \"Not kaydedildi\", Toast.LENGTH_SHORT).show()\n\n// AlertDialog ile silme onayı\nAlertDialog.Builder(this)\n    .setTitle(\"Kayıt Silme\")\n    .setMessage(\"Seçili öğrenci kaydı silinsin mi?\")\n    .setPositiveButton(\"Evet\") { _, _ -> /* silme işlemi */ }\n    .setNegativeButton(\"Vazgeç\", null)\n    .show()",
+      "commonMistakes": [
+        "Toast.makeText(...) veya AlertDialog.Builder(...) yazdıktan sonra sondaki .show() çağrısını unutmak.",
+        "Kritik silme işlemlerini onay penceresi sormadan tek dokunuşla gerçekleştirmek."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Android projelerinde findViewById() yerine ViewBinding kullanılmasının en önemli avantajı aşağıdakilerden hangisidir?",
+      "options": [
+        "İnternet bağlantısı olmadan sunucudan veri çekebilmesi",
+        "XML bileşenlerine derleme zamanında tip güvenli ve null güvenli erişim sağlaması",
+        "AndroidManifest.xml dosyasını tamamen ortadan kaldırması",
+        "Uygulama dosya boyutunu her zaman 1 MB'ın altına düşürmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "ViewBinding her layout dosyası için derleme anında bağlama sınıfı ürettiğinden yanlış ID veya yanlış bileşen türü kaynaklı çalışma zamanı çökmelerini önler."
+    },
+    {
+      "question": "Bir ekrandan diğerine geçerken putExtra(\"puan\", 95) ile gönderilen tamsayı değerini hedef Activity içinde doğru şekilde okumak için hangi kod yazılmalıdır?",
+      "options": [
+        "val puan = intent.getStringExtra(\"puan\")",
+        "val puan = intent.getIntExtra(\"puan\", 0)",
+        "val puan = binding.puan.text",
+        "val puan = startActivity(\"puan\")"
+      ],
+      "correctIndex": 1,
+      "explanation": "putExtra ile Int türünde gönderilen veri, hedef ekranda yine aynı anahtar ve uygun tip metodu olan getIntExtra(\"anahtar\", varsayilanDeger) ile okunur."
+    },
+    {
+      "question": "Kullanıcı ekranı dikeyden yataya çevirdiğinde sayaç veya liste verilerinin kaybolmasını önlemek için kullanılan Jetpack mimari bileşeni hangisidir?",
+      "options": [
+        "Toast",
+        "ViewModel",
+        "ImageView",
+        "Implicit Intent"
+      ],
+      "correctIndex": 1,
+      "explanation": "ViewModel, ekran döndürme gibi yapılandırma değişikliklerinde Activity yeniden oluşturulsa bile verileri bellekte korur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir örtük (Implicit) Intent kullanımına örnektir?",
+      "options": [
+        "MainActivity içinden DetayActivity sınıfını açmak",
+        "Bir internet adresini cihazdaki varsayılan tarayıcıda açmak (ACTION_VIEW)",
+        "ViewBinding ile buton metnini değiştirmek",
+        "onPause metodunun içinde müzik çaları duraklatmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Örtük (Implicit) Intent belirli bir sınıf adı vermez; gerçekleştirilecek eylemi (örneğin ACTION_VIEW ile URL açma) bildirir ve Android uygun uygulamayı açar."
+    },
+    {
+      "question": "Aşağıdaki kod parçasında Toast mesajının ekranda hiç görünmemesinin sebebi nedir?\nToast.makeText(this, \"İşlem başarılı\", Toast.LENGTH_SHORT)",
+      "options": [
+        "Metin çok kısadır.",
+        "LENGTH_SHORT yerine sıfır yazılmalıdır.",
+        "Sonunda .show() metodu çağrılmamıştır.",
+        "this yerine null yazılmalıdır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Toast.makeText() yalnızca Toast nesnesini hazırlar; ekranda görüntülenmesi için mutlaka .show() metodu çağrılmalıdır."
+    }
+  ]
+}

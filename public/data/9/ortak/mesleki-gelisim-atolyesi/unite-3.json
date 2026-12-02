@@ -1,0 +1,172 @@
+{
+  "id": "9-ortak-mga-u3",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 3,
+  "title": "İş Sağlığı ve Güvenliği",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "İSG Temel Kavramları: Tehlike, Risk, Kaza ve Ramak Kala",
+      "coreIdea": "İş sağlığı ve güvenliği (İSG) çalışanların bedensel, ruhsal ve sosyal iyilik hâlini korumayı amaçlar; bunun ilk adımı tehlike, risk, iş kazası, meslek hastalığı ve ramak kala kavramlarını doğru ayırt etmektir.",
+      "bulletPoints": [
+        "Tehlike, çalışma ortamında bulunan veya dışarıdan gelen zarar verme potansiyelidir (örneğin açıkta bırakılmış elektrik kablosu veya kaygan zemin).",
+        "Risk, tehlikeden kaynaklanabilecek yaralanma, hastalık veya kaybın gerçekleşme ihtimali ve sonucunun birleşimidir.",
+        "İş kazası işin yürütümü sırasında aniden meydana gelen ve zarar veren olayken, meslek hastalığı risklere uzun süre maruz kalma sonucu gelişir.",
+        "Ramak kala olay, zarara yol açma potansiyeli taşıdığı hâlde kimseye zarar vermeden atlatılan durumdur ve gelecekteki ciddi kazaların erken uyarısıdır."
+      ],
+      "examTip": "Yazılı sınavlarda tehlike ile risk farkı mutlaka sorulur: 'Yerdeki ıslak zemin' tehlikedir, 'çalışanın o ıslak zeminde kayıp düşme ve yaralanma ihtimali' ise risktir.",
+      "commonMistake": "Ramak kala olayları 'nasılsa kimseye bir şey olmadı' diyerek bildirmemek büyük bir hatadır; önlenmeyen ramak kalalar kısa süre sonra gerçek iş kazasına dönüşür.",
+      "textDiagram": "+--------------------+--------------------------------------+------------------------------------+\n| Kavram             | Tanımı                               | Atölye Örneği                      |\n+--------------------+--------------------------------------+------------------------------------+\n| Tehlike            | Zarar verme potansiyeli              | Koruyucusu sökülmüş kesim makinesi |\n| Risk               | Zararın gerçekleşme ihtimali         | El kesilmesi / yaralanma olasılığı |\n| İş Kazası          | Aniden oluşan, zarar veren olay      | Kaygan zeminde düşüp kol kırmak    |\n| Meslek Hastalığı   | Uzun süreli maruziyet kaynaklı sorun | Yüksek gürültüyle işitme kaybı     |\n| Ramak Kala         | Zarar vermeden atlatılan tehlike     | Kabloya takılıp düşmeden toparlanma|\n+--------------------+--------------------------------------+------------------------------------+"
+    },
+    {
+      "heading": "6331 Sayılı Kanun, Hak ve Sorumluluklar ile İSG Gözlemi",
+      "coreIdea": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu işveren ve çalışanlara karşılıklı sorumluluklar yükler; iş yerindeki risklerin tespiti ise belirlenmiş ölçütlere göre düzenli veri toplanmasıyla yapılır.",
+      "bulletPoints": [
+        "İşverenler risk değerlendirmesi yaptırmak, gerekli güvenlik tedbirlerini almak, çalışanlara eğitim vermek ve uygun kişisel koruyucu donanım (KKD) sağlamakla yükümlüdür.",
+        "Çalışanlar İSG kurallarına uymak, kendilerinin ve arkadaşlarının hayatını tehlikeye atmamak, KKD'leri doğru kullanmak ve ciddi tehlikeleri bildirmekle sorumludur.",
+        "Atölye denetimlerinde çalışma alanı, elektrik, makine, KKD, kimyasal, ergonomi, yangın, işaretler, davranış ve temizlik gibi net gözlem ölçütleri kullanılır.",
+        "Gözlem verileri yalnızca 'güvenli/tehlikeli' diye yazılmaz; olayın yeri, türü, etkilenen kişiler ve alınacak tedbirle birlikte sınıflandırılarak kaydedilir."
+      ],
+      "examTip": "Sınavda 'Çalışanın İSG sorumlulukları nelerdir?' diye sorulursa yalnızca 'baret takmak' yazma; ekipmanı doğru kullanmayı ve gördüğü tehlikeyi yetkiliye bildirmeyi de mutlaka ekle.",
+      "commonMistake": "İş sağlığı ve güvenliğini yalnızca işverenin veya İSG uzmanının görevi sanmak yanlıştır; güvenlik kültürü tüm çalışanların ortak katılımıyla oluşur.",
+      "textDiagram": "[6331 Sayılı İSG Kanunu Sorumluluk Paylaşımı]\n  |-- İşveren  : Risk değerlendirmesi + Eğitim + KKD temini + Güvenli ortam\n  |-- Çalışan  : Kurallara uyma + KKD kullanımı + Araç koruma + Tehlike bildirimi\n\n[Gözlem -> Kayıt Döngüsü]\n  Ölçüt Seç (Elektrik/Makine/Zemin) -> Veriyi Topla -> Risk Türüne Göre Sınıfla -> Önlem Al"
+    },
+    {
+      "heading": "Sağlık ve Güvenlik İşaretleri ile Yedi Risk Türü",
+      "coreIdea": "İş yerlerindeki sağlık ve güvenlik işaretleri renk ve sembolleriyle hızlı uyarı sağlarken, risklerin yedi sınıfa ayrılması önlemlerin öncelik sırasına konulmasını kolaylaştırır.",
+      "bulletPoints": [
+        "Kırmızı işaretler yasak ve yangınla mücadele ekipmanlarını (sigara içilmez), sarı işaretler uyarıyı (elektrik tehlikesi, kaygan zemin) belirtir.",
+        "Mavi işaretler uyulması zorunlu davranışı (baret tak, gözlük kullan), yeşil işaretler ise acil çıkış ve ilk yardım noktalarını gösterir.",
+        "Fiziksel (gürültü, aydınlatma), kimyasal (etiketsiz çözücü, toz-gaz) ve biyolojik (virüs, bakteri, tıbbi atık) riskler çalışma ortamından kaynaklanır.",
+        "Ergonomik (yanlış duruş, ağır yük), elektrik, yangın-patlama ve psikososyal (aşırı baskı, stres, mobbing) riskler de İSG sınıflandırmasında yer alır."
+      ],
+      "examTip": "Renk-anlam eşleştirmesi yazılıların klasik sorusudur: Kırmızı=Yasak/Yangın, Sarı=Uyarı, Mavi=Zorunluluk, Yeşil=Acil Çıkış/İlk Yardım kodlamasını aklında tut.",
+      "commonMistake": "Mobbing, aşırı iş yükü ve sürekli zaman baskısını İSG dışı bir iletişim sorunu sanmak hatalıdır; bunlar 'psikososyal risk' sınıfına girer.",
+      "textDiagram": "+--------+-------------------------+-----------------------------------+\n| Renk   | İSG Anlamı              | Örnek Levha                       |\n+--------+-------------------------+-----------------------------------+\n| Kırmızı| Yasak / Alarm / Yangın  | Girmek yasaktır, Yangın söndürücü |\n| Sarı   | Uyarı (Dikkat!)         | Elektrik tehlikesi, Kaygan zemin  |\n| Mavi   | Zorunlu Davranış        | Koruyucu gözlük tak, Baret tak    |\n| Yeşil  | Acil Çıkış / İlk Yardım | Acil çıkış yönü, İlk yardım dolabı|\n+--------+-------------------------+-----------------------------------+"
+    },
+    {
+      "heading": "Meslek Hastalıkları ve Üç Düzeyli Korunma Yaklaşımı",
+      "coreIdea": "Meslek hastalıkları iş kazalarının aksine zaman içinde tekrarlanan maruziyetle ortaya çıkar; bu hastalıkları önlemede kaynakta, ortamda ve kişide alınacak tedbirler sırayla uygulanır.",
+      "bulletPoints": [
+        "Fiziksel, kimyasal, biyolojik, ergonomik ve psikososyal etkenlere uzun süre maruz kalmak işitme kaybı, solunum rahatsızlığı veya kas-iskelet ağrılarına yol açar.",
+        "Risk etkeni -> Maruziyet -> Sağlık sorunu zincirini kırmak için en etkili adım koruyucu tedbirleri hastalık oluşmadan önce almaktır.",
+        "Kaynağında korunma (kapalı sistemle çalışma, makine bakımı) tehlikenin çalışana ulaşmasını en baştan engeller.",
+        "Ortamda alınan önlemler (güçlü havalandırma, ses yalıtımı) birden fazla kişiyi korurken; kişiye yönelik önlemler (filtreli maske, kulaklık) diğer tedbirleri tamamlar."
+      ],
+      "examTip": "Sınavda 'Kaynağında, ortamda, kişide' korunma düzeyleri sorulursa: Makine bakımını yapmak kaynağında, havalandırma kurmak ortamda, maske vermek ise kişiye yönelik önlemdir.",
+      "commonMistake": "Tozlu veya gürültülü bir atölyede havalandırma ve makine bakımı yapmadan yalnızca maske ya da kulaklık dağıtmayı yeterli sanmak yanlıştır.",
+      "textDiagram": "[Meslek Hastalığı Zinciri]  Risk Etkeni -> Maruziyet -> Sağlık Sorunu\n                                 |\n                     (Koruyucu Tedbirle Kes!)\n  1. Düzey: KAYNAĞINDA KORUNMA  -> Gürültüyü/tozu kaynağında yok et, kapalı sistem kur\n  2. Düzey: ORTAMDA ÖNLEM       -> Havalandırma ve ses yalıtımıyla toplu koru\n  3. Düzey: KİŞİYE YÖNELİK (KKD)-> Uygun maske, kulaklık ve doğru kullanım eğitimi"
+    },
+    {
+      "heading": "Risk Kontrol Hiyerarşisi ve Güvensiz Durum-Davranış Ayrımı",
+      "coreIdea": "İş kazalarını önlemek için yalnızca 'Kim hata yaptı?' diye sormak yerine tehlikenin neden, olasılık ve sonucunu inceleyip beş basamaklı risk kontrol hiyerarşisini uygulamak gerekir.",
+      "bulletPoints": [
+        "Güvensiz durum ortam ve ekipmandan kaynaklı tehlikeli koşuldur (koruyucusu sökülmüş makine, yetersiz ışık); güvensiz davranış ise çalışanın kural dışı hareketidir (eldivensiz çalışmak, acele etmek).",
+        "Risk analizinde neden (tehlikenin kaynağı), olasılık (gerçekleşme ihtimali) ve sonuç (yaralanma/kayıp ağırlığı) birlikte değerlendirilerek öncelik belirlenir.",
+        "Risk kontrol hiyerarşisi en etkiliden en son çareye doğru sıralanır: Ortadan kaldırma -> Daha az tehlikeliyle değiştirme -> Toplu korunma/mühendislik -> İdari önlem -> KKD.",
+        "Eski gürültülü makineyi sessiziyle değiştirmek değiştirme basamağına, vardiya düzenlemek ve eğitim vermek idari önleme girer."
+      ],
+      "examTip": "Yazılılarda bir senaryodan 'güvensiz durum' ve 'güvensiz davranış' çıkarman istenir: Ortama ve makineye ait kusurları 'durum', insanın ihmal ve hatalarını 'davranış' altına yaz.",
+      "commonMistake": "Kişisel koruyucu donanımı (baret, eldiven, gözlük) risk kontrolünün ilk ve tek adımı sanmak hatalıdır; KKD beş basamağın en sonuncu tamamlayıcısıdır.",
+      "textDiagram": "  [1] Tehlikeyi Ortadan Kaldırma      (En Etkili: Riski tamamen yok et)\n  [2] Daha Az Tehlikeliyle Değiştirme (Zararlı madde/eski makineyi yenile)\n  [3] Toplu Korunma & Mühendislik     (Korkuluk, havalandırma, makine koruyucu)\n  [4] İdari Önlemler                  (Eğitim, vardiya planı, uyarı levhası)\n  [5] Kişisel Koruyucu Donanım (KKD)  (Son Çare Tamamlayıcı: Baret, gözlük, eldiven)"
+    },
+    {
+      "heading": "İSG Problemlerini Eleştirel Değerlendirme ve Güvenlik Kültürü",
+      "coreIdea": "İSG sorunlarını yüzeysel değil eleştirel biçimde değerlendirmek; güvenlik donanımlarının, uyarı işaretlerinin ve risk yönetim sürecinin gerçekten işleyip işlemediğini sorgulamayı gerektirir.",
+      "bulletPoints": [
+        "Güvenlik donanımlarının ortamda bulunması yetmez; işe uygun seçilmiş, yıpranmamış ve doğru kullanılıyor olması gerekir.",
+        "Uyarı işaretleri dolap arkasında kalmışsa, kirlenmişse veya göz hizasında değilse çalışanı koruma işlevini yerine getiremez.",
+        "Risk yönetimi yalnızca dosyada kalan kâğıt belgeler değil, sahada uygulanan ve düzenli güncellenen canlı bir denetim sürecidir.",
+        "Güvenli çalışma kültürü; 'Bana bir şey olmaz' anlayışını reddedip ramak kalaları bildirmeyi, ekip arkadaşını nazikçe uyarmayı ve kuralları insan hayatı için benimsemeyi sağlar."
+      ],
+      "examTip": "İstasyon veya kaza analiz sorularında olayı hep üç açıdan incele: 'Hangi güvenlik donanımı eksik/yıpranmış?', 'Uyarı işareti görünür mü?' ve 'Risk değerlendirmesi güncellenmiş mi?'.",
+      "commonMistake": "Bir atölyede yazılı risk değerlendirmesi dosyası ve duvar levhası bulunmasını o iş yerinin tamamen güvenli olduğu anlamına geldiğini düşünmek yanlıştır.",
+      "textDiagram": "[İSG Eleştirel Sorgulama Üçgeni]\n  1) Donanım Etkili mi?   -> KKD sağlam mı, korkuluk ve acil durdurma yerinde mi?\n  2) İşaret Görünür mü?   -> Levhalar temiz, anlaşılır ve doğru noktada mı?\n  3) Süreç Yaşıyor mu?    -> Risk analizi güncel mi, ramak kalalar kaydediliyor mu?\n\n  * Hedef: 'Bana bir şey olmaz' yerine 'Önce güvenlik, herkes birbirinden sorumlu'"
+    },
+    {
+      "heading": "Acil Durumların Özellikleri ve Güvenli Müdahale Akışı",
+      "coreIdea": "Yangın, gaz sızıntısı, elektrik çarpması veya ağır yaralanma gibi acil durumlar zaman baskısı, belirsizlik ve ikincil riskler içerir; bu nedenle hızlı ama plansız değil, güvenli bir sırayla müdahale edilmelidir.",
+      "bulletPoints": [
+        "Acil durumlarda zaman baskısı, olayın yönüne dair belirsizlik ve çevredeki yanıcı/elektrik unsurlardan doğan ikincil riskler krizi büyütebilir.",
+        "Müdahalenin ilk adımı olayı fark etmek ve kendi güvenliğin ile olay yeri güvenliğini kontrol etmektir; güvenli olmayan alana eğitim ve donanım olmadan girilmez.",
+        "Ortam güvenli değilse tehlikeli alandan uzaklaşılır, çevredekiler uyarılır, tahliye edilir ve yardım zinciri başlatılır.",
+        "Yaralı varsa ve yangın-çökme-gaz gibi ikincil tehlike yoksa yaralı yerinden oynatılmaz; ilk yardım yalnızca eğitim almış kişilerce uygulanır."
+      ],
+      "examTip": "Yazılılarda 'Acil durumda en hızlı müdahale her zaman en doğru müdahale midir?' sorusuna 'Hayır; olay yeri güvenliğini değerlendirmeden yapılan bilinçsiz müdahale ikincil riskleri ve yaralanmayı artırır' yanıtını ver.",
+      "commonMistake": "Eğitim almadan yangına dalmak veya yaralıyı yerinden hareket ettirmek iyi niyetli olsa da can güvenliğini ciddi biçimde tehlikeye atar.",
+      "textDiagram": "[Olayı Fark Et] -> [Olay Yeri Güvenli mi?]\n                       |-- HAYIR --> Güvenli alana çık, uyar, 112 ve yetkiliye bildir\n                       |-- EVET  --> 112 İhbar + Görev Dağılımı + Tahliye\n                                         |\n                                         v\n                         Yaralı varsa eğitimli ilk yardımcı müdahale eder\n                         (İkincil risk yoksa yaralı kesinlikle taşınmaz!)"
+    },
+    {
+      "heading": "Acil Durumlarda Görev Dağılımı, Ekipman ve 112 İletişimi",
+      "coreIdea": "Kriz anında paniği önlemek için ekip içinde roller önceden paylaşılmalı, acil ekipmanların yeri bilinmeli ve 112 Acil Çağrı Merkezine kısa, eksiksiz bilgi aktarılmalıdır.",
+      "bulletPoints": [
+        "Haberci, güvenlik ve tahliye sorumlusu, ilk yardımcı ve ekipman sorumlusu gibi roller kargaşayı ve zaman kaybını önler.",
+        "Yangın söndürücü, ilk yardım çantası ve acil çıkış kapılarının konumu önceden bilinmeli, çıkış yolları eşyalarla kapatılmamalıdır.",
+        "112 aranırken olayın türü, açık adres/kat bilgisi, yaralı veya mahsur durumu, yangın/elektrik/kimyasal riski ve arayanın iletişim bilgisi net verilir.",
+        "112 görevlisi gerekli bilgileri aldığını belirtmeden telefon kesinlikle kapatılmamalıdır."
+      ],
+      "examTip": "Kriz senaryosu sorularında 112 ihbar planı istenirse şu beş maddeyi sırayla yaz: Olay türü, açık konum/kat, yaralı sayısı, ikincil risk (elektrik/gaz) ve arayan telefon bilgisi.",
+      "commonMistake": "Acil durumda herkesin aynı anda tek bir yöne koşması veya ne yapacağını bilmeden olay yerinin başında toplanması tahliyeyi ve yardım ekiplerinin ulaşımını geciktirir.",
+      "textDiagram": "+--------------------------+----------------------------------------------+\n| Acil Durum Rolü / Adımı  | Temel Sorumluluk                             |\n+--------------------------+----------------------------------------------+\n| Haberci                  | 112 ve yetkililere net bilgi aktarma         |\n| Güvenlik & Tahliye       | Sakin biçimde toplanma alanına yönlendirme   |\n| Ekipman Sorumlusu        | Sadece eğitimli/güvenli sınırda tüp/pano yönü|\n| İlk Yardımcı (Eğitimli)  | Yetkinlik sınırında temel ilk yardım desteği |\n+--------------------------+----------------------------------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir metal atölyesinde yürüme yolunun kenarına açıkta bırakılan elektrik kablosuna ayağı takılan stajyer dengesini kaybediyor ancak düşmeden toparlanıp yaralanmadan işine devam ediyor. Bu durum İSG kavramlarından hangisiyle tanımlanır?",
+      "options": [
+        "Meslek hastalığı",
+        "Ramak kala olay",
+        "Güvensiz davranış sonucu iş kazası",
+        "Psikososyal risk etkeni"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çalışana veya ekipmana zarar verme ihtimali taşıdığı hâlde herhangi bir yaralanma ya da hasar oluşmadan atlatılan bu olay ramak kala olaydır."
+    },
+    {
+      "question": "Aşağıdaki iş yeri güvenlik işaret renkleri ile taşıdıkları anlam eşleştirmelerinden hangisi doğrudur?",
+      "options": [
+        "Mavi: Yasaklanan davranışları ve yangın söndürücüleri gösterir.",
+        "Yeşil: Dikkat edilmesi gereken elektrik ve kaygan zemin uyarılarını gösterir.",
+        "Sarı: Uyulması zorunlu kişisel koruyucu donanım kullanımını gösterir.",
+        "Mavi: Baret ve koruyucu gözlük takmak gibi uyulması zorunlu davranışları gösterir."
+      ],
+      "correctIndex": 3,
+      "explanation": "İSG işaretlerinde kırmızı yasak ve yangını, sarı uyarıyı, mavi uyulması zorunlu davranışı, yeşil ise acil çıkış ve ilk yardım yerlerini belirtir."
+    },
+    {
+      "question": "Zımpara yapılan bir atölyede ortaya çıkan yoğun toza karşı alınacak önlemler risk kontrol ve korunma düzeylerine göre sıralandığında aşağıdakilerden hangisi 'ortamda alınan toplu korunma önlemi'ne örnektir?",
+      "options": [
+        "Çalışana filtreli toz maskesi dağıtmak",
+        "Atölye geneline güçlü hava emiş ve havalandırma sistemi kurmak",
+        "Zımpara işlemini tamamen tozsuz yeni bir yöntemle değiştirmek",
+        "Çalışanlara maske kullanım afişi asmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Güçlü havalandırma ve toz emiş sistemi birden fazla çalışanı aynı anda koruyan ortam/toplu korunma önlemidir; maske ise kişiye yönelik son basamak önlemdir."
+    },
+    {
+      "question": "Bir mobilya atölyesinde testerenin koruyucu kapağının sökülmüş olması ve öğrencinin aceleyle eldivensiz kesim yapması olayında 'güvensiz durum' ve 'güvensiz davranış' eşleştirmesi hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Güvensiz durum: Koruyucu kapağın sökülmüş olması | Güvensiz davranış: Aceleyle ve tedbirsiz çalışmak",
+        "Güvensiz durum: Öğrencinin acele etmesi | Güvensiz davranış: Atölye ışığının zayıf olması",
+        "Güvensiz durum: Teslimat tarihinin yakın olması | Güvensiz davranış: Kapağın arızalanması",
+        "Her ikisi de yalnızca kişisel dikkatsizlikten ibarettir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Makinenin koruyucu kapağının olmaması çalışma ortamı/ekipman kaynaklı güvensiz durumdur; çalışanın aceleci ve kuralsız hareket etmesi ise güvensiz davranıştır."
+    },
+    {
+      "question": "Elektrik panosu yakınında çıkan bir kıvılcım sonrası karton kutular tutuşmuş ve atölyeyi duman kaplamıştır. Acil durum kriz yönetiminde ilk olarak yapılması gereken güvenli adım hangisidir?",
+      "options": [
+        "Eğitimsiz de olsa herkesin kovayla su taşıyarak panoya dökmesi",
+        "Olay yeri güvenliğini değerlendirip tehlikeli alandan uzaklaşmak, çevreyi uyarmak ve 112 yardım zincirini başlatmak",
+        "Yaralanan arkadaşın durumuna bakmadan eşyaları kurtarmaya çalışmak",
+        "112'yi arayıp sadece 'Yangın var' dedikten sonra telefonu hemen kapatmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Elektrik ve duman gibi ikincil risklerde ilk adım olay yeri güvenliğini kontrol etmek, güvenli alana tahliye olmak ve 112 görevlisine eksiksiz bilgi vermektir."
+    }
+  ]
+}

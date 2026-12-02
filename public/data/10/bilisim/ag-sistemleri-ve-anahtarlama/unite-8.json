@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-asa-u8",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 8,
+  "title": "LAN Yedekliliği",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Yedekli Ağ Tasarımı ve 2. Katman Döngü Zafiyetleri",
+      "coreIdea": "Kritik yerel ağlarda kablo kopması veya port arızası durumunda iletişimin kesintisiz sürmesi için anahtarlar arasına yedek fiziksel bağlantılar kurulur. Ancak yedek yollar herhangi bir denetim olmadan aynı anda aktif bırakılırsa Veri Bağı (2. katman) düzeyinde ciddi döngü sorunları ortaya çıkar. Yayın (broadcast) paketleri anahtarlar arasında sonsuza kadar dönerek Yayın Fırtınası (Broadcast Storm) oluşturur, anahtar işlemcilerini kilitler ve aynı MAC adresinin farklı portlarda görünmesi nedeniyle MAC Tablosu Tutarsızlığı meydana gelir.",
+      "bulletPoints": [
+        "Yedekleme (Redundancy), birincil hat koptuğunda yedek hattın devreye girmesiyle ağ sürekliliğini ve güvenilirliğini artırır.",
+        "STP kapalıyken oluşan Broadcast Storm (Yayın Fırtınası), Ethernet çerçevelerinde TTL alanı bulunmadığı için yayın paketlerinin sonsuz döngüye girmesine yol açar.",
+        "MAC Tutarsızlığı (MAC Instability), aynı kaynak MAC adresinin döngü yüzünden saniyede onlarca kez farklı portlara yazılmasıyla paketin yanlış yöne gitmesidir.",
+        "STP (Spanning Tree Protocol - IEEE 802.1D), yedek yolları mantıksal olarak engelleyip yalnızca ana yol koptuğunda açarak bu zafiyetleri önler."
+      ],
+      "examTip": "Yazılılarda 'Yedekli anahtar bağlantılarında STP kapatılırsa hangi üç sorun oluşur?' sorusuna Yayın Fırtınası, MAC Tablosu Tutarsızlığı ve Çoklu Çerçeve İletimi yanıtlarını ver.",
+      "commonMistake": "Ethernet çerçevelerinin de IP paketleri gibi TTL süresine sahip olduğunu sanıp yayın döngüsünün kendiliğinden duracağını düşünmek.",
+      "codeExample": "STP Durumunu Kontrol Etme ve Devreye Alma:\nAnahtar(config)# no spanning-tree vlan 1   ! Test amaçlı STP kapatma (Döngü riski!)\nAnahtar(config)# spanning-tree vlan 1      ! Varsayılan STP korumasını açma\nAnahtar# show mac-address-table            ! MAC port tutarlılığını kontrol etme",
+      "textDiagram": "STP KAPALI (Yayın Fırtınası)          STP AKTİF (Güvenli Yedeklilik)\n    [Anahtar 1]                            [Anahtar 1]\n     /       \\                              /       \\\n    v         v                            v         X (BLK: Yedek Yol)\n[Anahtar 0] ==(Döngü)== [Anahtar 2]    [Anahtar 0] --- [Anahtar 2]"
+    },
+    {
+      "heading": "Root Bridge (Temel Köprü Anahtar) Seçimi ve BID",
+      "coreIdea": "STP algoritması çalışmaya başladığında anahtarlar her 2 saniyede bir birbirlerine BPDU (Bridge Protocol Data Unit) çerçeveleri göndererek topolojinin merkezini, yani Temel Köprü Anahtarı (Root Bridge) seçer. Seçim ölçütü her anahtarın sahip olduğu BID (Bridge ID) değeridir ve en küçük BID değerine sahip anahtar Root Bridge olur. BID; Köprü Önceliği (varsayılan 32768), Genişletilmiş Sistem Kimliği (VLAN numarası) ve anahtarın MAC adresinin birleşiminden oluşur.",
+      "bulletPoints": [
+        "Varsayılan köprü önceliği tüm anahtarlarda 32768 + VLAN ID (VLAN 1 için 32769) olduğundan eşitlik hâlinde MAC adresi en küçük olan anahtar Root Bridge seçilir.",
+        "Öncelik değeri 0 ile 61440 arasında yalnızca 4096'nın katları olarak değiştirilebilir (ör. 'spanning-tree vlan 1 priority 4096').",
+        "'spanning-tree vlan 1 root primary' komutu anahtarı kesin birincil kök, 'root secondary' ise arıza durumunda devralacak ikincil kök yapar.",
+        "PVST+ gibi çoklu VLAN destekli STP sürümlerinde her VLAN için ayrı bir Root Bridge seçilerek ağ trafiği farklı yollara dengelenebilir."
+      ],
+      "examTip": "Sınavda verilen 3 anahtarın BID ve MAC adreslerine bakarak hangisinin Root Bridge olacağını bulman istenir: önce en küçük Priority'ye bak, eşitse en küçük MAC adresini seç!",
+      "commonMistake": "Root Bridge seçiminde en büyük BID veya en büyük MAC adresine sahip anahtarın seçileceğini düşünmek; STP her zaman EN KÜÇÜK değeri tercih eder.",
+      "codeExample": "Temel Köprü Anahtar (Root Bridge) Belirleme:\n! Yöntem 1: Öncelik (Priority) değerini 4096'nın katı olarak düşürme\nAnahtar1(config)# spanning-tree vlan 1 priority 4096\n\n! Yöntem 2: Doğrudan birincil veya ikincil kök komutu verme\nAnahtar0(config)# spanning-tree vlan 1 root primary\nAnahtar1(config)# spanning-tree vlan 1 root secondary\n\nAnahtar# show spanning-tree     ! Root Bridge ve port rollerini görüntüle",
+      "textDiagram": "BID Yapısı: [ Priority (4096'nın katı) ] + [ VLAN ID ] + [ Anahtar MAC Adresi ]\n\nSeçim Öncelik Sırası (En Küçük Kazanır):\n1. Öncelik (Priority) en küçük olan -> Eşitse:\n2. MAC Adresi en küçük olan Root Bridge olur."
+    },
+    {
+      "heading": "STP Arayüz Durumları, Port Rolleri ve Yol Maliyetleri",
+      "coreIdea": "Root Bridge seçildikten sonra ağdaki tüm anahtar portları döngüsüz bir ağaç oluşturacak şekilde belirli rollere atanır ve veri iletimine geçmeden önce dört aşamalı bir STP durum sürecinden geçer. Standart IEEE 802.1D STP'de bir portun aktif hâle gelmesi yaklaşık 50 saniye sürer. Çoklu yollarda hangi portun kullanılacağına ise bağlantının bant genişliğine göre hesaplanan Maliyet (Cost) değerine, maliyetler eşitse gönderen anahtarın en küçük port numarasına bakılarak karar verilir.",
+      "bulletPoints": [
+        "STP Durumları: Engelleme (Blocking - 20 sn, yalnızca BPDU alır) -> Dinleme (Listening - 15 sn) -> Öğrenme (Learning - 15 sn, MAC öğrenir) -> İletim (Forwarding - toplam ~50 sn).",
+        "Port Rolleri: Root Port (kök olmayan anahtarın Root'a en yakın portu, FWD), Designated Port (etkin iletim portu; Root Bridge'in tüm portları Desg'dir, FWD), Alternate Port (yedek yol, BLK).",
+        "Hız-Maliyet Tablosu: 10 Gbps -> 2, 1 Gbps -> 4, 100 Mbps -> 19, 10 Mbps -> 100 ('spanning-tree cost' ile elle değiştirilebilir).",
+        "Eşit hızlı iki paralel bağlantı varsa temel köprü anahtar üzerindeki en küçük arayüz numaralı hat (ör. Fa0/1) tercih edilir, diğer uç engellenir."
+      ],
+      "examTip": "Yazılılarda STP port durumlarının sırası ve süreleri (20+15+15=50 sn) ile 1 Gbps (maliyet 4) ve 100 Mbps (maliyet 19) bağlantılar arasında hangisinin seçileceği sık sorulur.",
+      "commonMistake": "Dinleme (Listening) durumunda anahtarın MAC adresi öğrendiğini sanmak; MAC öğrenimi yalnızca Learning ve Forwarding aşamalarında gerçekleşir.",
+      "codeExample": "STP Maliyet Değiştirme ve Kontrol:\nAnahtar0(config)# interface fastEthernet 0/1\nAnahtar0(config-if)# spanning-tree cost 1     ! Hattın STP maliyetini düşür\n\nAnahtar# show spanning-tree\n! Çıktıda: Role = Root / Desg / Altn  |  Sts = FWD / BLK  |  Cost = 4 / 19",
+      "textDiagram": "STP Durum Geçişi (~50 sn):       Port Rolleri:\n[Blocking] 20sn (Turuncu)       - Root Bridge tüm portları : Designated (FWD)\n    |                           - Root'a en kısa yol       : Root Port (FWD)\n[Listening] 15sn (Turuncu)      - Döngü kesen yedek port   : Alternate (BLK)\n    |\n[Learning] 15sn (MAC öğrenir)\n    |\n[Forwarding] İletim (Yeşil)"
+    },
+    {
+      "heading": "STP Türleri (RSTP, PVST+) ve STP Güvenliği (BPDU Guard)",
+      "coreIdea": "Klasik 802.1D STP'nin 50 saniyelik geçiş süresi modern ağlar için yavaş kaldığından daha hızlı toparlanan RSTP (802.1W) ve her VLAN için ayrı ağaç hesaplayan PVST+ / Rapid PVST+ türleri geliştirilmiştir. Ayrıca varsayılan olarak tüm portlardan gönderilen BPDU paketleri kötü niyetli kullanıcıların ağ topolojisini analiz etmesine veya sahte kök anahtar saldırısı yapmasına fırsat verebilir. Bu nedenle uç cihazlara bağlı portlarda BPDU Guard koruması etkinleştirilmelidir.",
+      "bulletPoints": [
+        "RSTP (IEEE 802.1W): Blocking ve Listening aşamalarını 'Discarding' altında birleştirir; 3 BPDU bekleme süresiyle yaklaşık 6 saniyede çok hızlı yakınsar.",
+        "PVST / PVST+: Her VLAN için bağımsız STP ağacı ve Root Bridge oluşturur; PVST+ standart 802.1Q trunk ile uyumludur.",
+        "Rapid PVST+: RSTP hızı ile PVST+'nın VLAN başına ayrık yönetim özelliklerini birleştirir.",
+        "BPDU Guard ('spanning-tree bpduguard enable'): Son kullanıcı bilgisayarlarının bağlı olduğu portlardan BPDU alınırsa veya sahte anahtar takılırsa portu koruma amaçlı devre dışı bırakır."
+      ],
+      "examTip": "Test sorularında RSTP'nin standardının 802.1W olduğu, Blocking+Listening yerine Discarding durumunu kullandığı ve BPDU Guard'ın uç portları koruduğu bilinmelidir.",
+      "commonMistake": "BPDU kavramını bir STP türü sanmak; BPDU anahtarların bilgi alışverişi yaptığı kontrol paketinin adıdır, STP türü değildir.",
+      "codeExample": "PVST Modu ve BPDU Guard Güvenlik Yapılandırması:\nAnahtar0(config)# spanning-tree mode pvst\nAnahtar0(config)# interface fastEthernet 0/24\nAnahtar0(config-if)# spanning-tree bpduguard enable",
+      "textDiagram": "STP (802.1D)  : Blocking(20s) -> Listening(15s) -> Learning(15s) -> Forwarding\nRSTP (802.1W) : Discarding (6 sn bekleme) --------> Learning -----> Forwarding\n\nBPDU Guard    : [Anahtar Fa0/24] --(BPDU Guard Aktif)-- [PC / Son Kullanıcı]"
+    },
+    {
+      "heading": "Port Kümeleme (EtherChannel: Statik, LACP, PAgP)",
+      "coreIdea": "STP birden fazla paralel kablodan yalnızca birini açık bırakıp diğerlerini engellediği için mevcut kabloların toplam bant genişliğinden yararlanılamaz. Port Kümeleme (EtherChannel), iki anahtar arasındaki birden fazla fiziksel Ethernet portunu mantıksal olarak tek bir yüksek hızlı Port-Channel arayüzünde birleştirir. STP bu kümeyi tek bir bağlantı olarak gördüğünden hiçbir portu engellemez; böylece hem hız katlanır hem de kablolardan biri kopsa bile trafik kalan hatlardan kesintisiz akar.",
+      "bulletPoints": [
+        "Örneğin 4 adet 100 Mbps port kümelenirse toplam bant genişliği 400 Mbps olur ve yük küme içinde dengelenir (en fazla 6 mantıksal küme kurulabilir).",
+        "Kümedeki tüm portların hızı, duplex ayarı ve trunk/VLAN izin listesi iki tarafta da birebir aynı olmalıdır.",
+        "Statik Kümeleme ('mode on'): Anlaşma protokolü olmadan zorunlu birleştirme yapar. LACP (IEEE 802.3ad): 'active' ve 'passive' modlarını kullanır; Passive-Passive hariç bağlanır.",
+        "PAgP (Özel protokol): 'desirable' ve 'auto' modlarını kullanır; Auto-Auto hariç bağlanır. Trunk yapılacaksa 'interface port-channel 1' altında yapılmalıdır."
+      ],
+      "examTip": "Yazılılarda LACP'nin IEEE 802.3ad açık standardı olduğu, Active-Passive ile bağlandığı ancak Passive-Passive (ve PAgP'de Auto-Auto) ikilisinin küme kuramayacağı kesin sorulur.",
+      "commonMistake": "Fiziksel arayüzlerin bir tarafını 'passive' diğer tarafını da 'passive' (veya 'auto-auto') ayarlayıp EtherChannel bağlantısının neden açılmadığını anlamamak.",
+      "codeExample": "LACP ile Port Kümeleme ve Trunk Yapılandırması:\nAnahtar0(config)# interface range fastEthernet 0/1-4\nAnahtar0(config-if-range)# channel-group 1 mode active\nAnahtar0(config-if-range)# exit\nAnahtar0(config)# interface port-channel 1\nAnahtar0(config-if)# switchport mode trunk\n\nAnahtar0# show etherchannel summary        ! Küme ve üye port durumunu gör\nAnahtar0# show ip interface brief          ! Port-channel1 arayüzünü kontrol et",
+      "textDiagram": "[Anahtar 0]  Fa0/1..4  ====(Port-Channel 1: 400 Mbps)===>  Fa0/1..4 [Anahtar 1]\n\nMod Eşleşme Kuralları:\nLACP : Active-Active (Evet) | Active-Passive (Evet) | Passive-Passive (Hayır)\nPAgP : Desirable-Desirable (Evet) | Desirable-Auto (Evet) | Auto-Auto (Hayır)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Yedekli bağlantılara sahip bir anahtar topolojisinde Spanning Tree Protokolü (STP) devre dışı bırakıldığında aşağıdakilerden hangisi meydana gelir?",
+      "options": [
+        "Yedek yollar otomatik olarak Port-Channel kümesine dönüşür.",
+        "Yayın paketlerinin anahtarlar arasında sonsuz döngüye girmesiyle Yayın Fırtınası (Broadcast Storm) oluşur.",
+        "Anahtarlar IP adreslerini otomatik olarak IPv6'ya yükseltir.",
+        "Tüm bilgisayarların MAC adresleri 0000.0000.0000 olarak sıfırlanır."
+      ],
+      "correctIndex": 1,
+      "explanation": "STP kapatıldığında yedek yollar veri iletimine açılır ve 2. katman döngüsü oluşur; yayın paketleri sonsuza dek döngüde çoğalarak ağı kilitleyen Yayın Fırtınasına ve MAC tablosu tutarsızlığına neden olur."
+    },
+    {
+      "question": "BID öncelik değerleri varsayılan (32769) olan üç anahtarın MAC adresleri Anahtar0: 000d.58af.24c9, Anahtar1: 00e0.0001.0002 ve Anahtar2: 0001.1ae9.a84d şeklindedir. STP hangi anahtarı Temel Köprü (Root Bridge) seçer?",
+      "options": [
+        "Anahtar0",
+        "Anahtar1",
+        "Anahtar2",
+        "Üçü de aynı anda Root Bridge olur."
+      ],
+      "correctIndex": 2,
+      "explanation": "Köprü öncelik değerleri eşit olduğunda STP en küçük MAC adresine sahip anahtarı Root Bridge seçer. 0001.1ae9.a84d en küçük değer olduğu için Anahtar2 temel köprü olur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir STP protokol türü DEĞİLDİR?",
+      "options": [
+        "RSTP",
+        "PVST+",
+        "Rapid PVST+",
+        "BPDU"
+      ],
+      "correctIndex": 3,
+      "explanation": "RSTP, PVST+ ve Rapid PVST+ birer STP çalışma türü/standardıdır; BPDU (Bridge Protocol Data Unit) ise anahtarların STP hesaplaması için birbirine gönderdiği veri çerçevesinin adıdır."
+    },
+    {
+      "question": "İki anahtar arasında 4 adet 100 Mbps FastEthernet portu LACP yöntemiyle Port-Channel 1 altında kümelenmiştir. Oluşan yeni mantıksal bağlantının toplam bant genişliği kaç Mbps olur ve hangi LACP çifti küme OLUŞTURAMAZ?",
+      "options": [
+        "100 Mbps - Active / Passive",
+        "400 Mbps - Passive / Passive",
+        "400 Mbps - Active / Active",
+        "25 Mbps - Active / Passive"
+      ],
+      "correctIndex": 1,
+      "explanation": "4 adet 100 Mbps port birleştirildiğinde toplam 400 Mbps bant genişliği elde edilir. LACP'de en az bir tarafın 'active' olması gerekir; iki taraf da 'passive' seçilirse küme kurulmaz."
+    },
+    {
+      "question": "Standart STP sürecinde bir anahtar portunun Engelleme (Blocking) durumundan İletim (Forwarding) durumuna geçerken izlediği aşamaların doğru sırası ve toplam bekleme süresi nedir?",
+      "options": [
+        "Blocking -> Listening -> Learning -> Forwarding (yaklaşık 50 saniye)",
+        "Learning -> Listening -> Blocking -> Forwarding (yaklaşık 15 saniye)",
+        "Listening -> Blocking -> Forwarding -> Learning (yaklaşık 6 saniye)",
+        "Blocking -> Learning -> Listening -> Forwarding (yaklaşık 20 saniye)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Klasik 802.1D STP'de bir arayüz sırasıyla 20 sn Blocking, 15 sn Listening, 15 sn Learning aşamalarından geçerek toplam 50 saniye sonunda Forwarding durumuna ulaşır."
+    }
+  ]
+}

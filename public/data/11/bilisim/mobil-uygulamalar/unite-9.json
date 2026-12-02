@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-mu-u9",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mobil Uygulamalar",
+  "unitNumber": 9,
+  "title": "Uygulama Yayımlama",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "İmzalı Paketleme: Debug APK, Release APK ve Android App Bundle (AAB)",
+      "coreIdea": "Android Studio'da geliştirme sırasında doğrudan cihaza yüklenen derlemeler hata ayıklama (debug) anahtarıyla geçici olarak imzalanır ve uygulama mağazalarına yüklenemez. Bir uygulamanın Google Play gibi resmi mağazalarda yayımlanabilmesi için geliştiriciye ait dijital bir sertifikayla `release` (yayın) modunda imzalanması zorunludur. `Build -> Generate Signed Bundle / APK` menüsü üzerinden oluşturulan imzalı çıktı iki biçimde alınabilir: doğrudan cihazlara yan yükleme (sideloading) yapılabilen `.apk` dosyası veya mağazanın her cihazın işlemci mimarisi ve ekran yoğunluğuna göre en küçük kurulum dosyasını ürettiği `.aab` (Android App Bundle) paketi.",
+      "bulletPoints": [
+        "Resmi mağaza yüklemelerinde varsayılan ve önerilen paket formatı Android App Bundle (`.aab`) uzantısıdır.",
+        "Yalnızca başka bir Android telefona elden kurulum yapılacaksa imzasız veya imzalı `.apk` çıktısı alınabilir; kullanıcı cihazda bilinmeyen kaynaklara izin vermelidir.",
+        "İmzalı derleme alırken Build Variants penceresinde veya sihirbazda `debug` yerine mutlaka `release` seçilmelidir.",
+        "Her yeni mağaza güncellemesinde `build.gradle` içindeki `versionCode` tam sayısı mutlaka bir önceki sürümden büyük olmalıdır."
+      ],
+      "examTip": "Yazılılarda 'APK ile AAB (Android App Bundle) farkı nedir?' sorusu sık sorulur; AAB'nin mağaza tarafında cihaza özel optimize edilmiş kurulum üreterek indirme boyutunu küçülttüğünü yaz.",
+      "commonMistake": "Test için üretilen `debug` APK dosyasını mağazaya yüklemeye çalışmak veya güncelleme çıkarırken `versionName` metnini değiştirip `versionCode` tam sayısını artırmayı unutmak.",
+      "textDiagram": "UYGULAMA PAKETLEME VE İMZALAMA AKIŞI\n[ Kaynak Kod + res ] ---> (Build: Release + ProGuard/R8)\n                              |\n             +----------------+----------------+\n             |                                 |\n             v                                 v\n   [ KeyStore (.jks) ]               [ İmzasız Test APK ]\n   (Takma ad + Şifre)                (Sadece cihazda test)\n             |\n             v\n   [ İmzalı .aab / .apk ]\n   (Play Console'a yüklenir)"
+    },
+    {
+      "heading": "KeyStore (.jks) Güvenliği ve Dijital Sertifika Yönetimi",
+      "coreIdea": "İmzalı paket oluşturma sihirbazında `Create new...` adımıyla `.jks` (Java KeyStore) uzantılı bir anahtar deposu dosyası oluşturulur. Bu dosya içinde anahtar deposu parolası, anahtar takma adı (`Alias`), anahtar parolası, geçerlilik süresi (örneğin 25 yıl) ve geliştirici/kurum sertifika bilgileri (Ad Soyad, Birim, Şehir, Ülke Kodu) saklanır. Dijital imza, uygulamanın gerçekten aynı geliştirici tarafından yayımlandığını ve sonradan değiştirilmediğini kanıtlar; bu nedenle `.jks` dosyası ve parolaları kaybolursa aynı paket adına sahip uygulama için bir daha güncelleme yayımlanamaz.",
+      "bulletPoints": [
+        "`.jks` dosyası kesinlikle genel Git depolarına veya herkese açık klasörlere yüklenmemeli, güvenli bir yedekleme ortamında saklanmalıdır.",
+        "Play App Signing özelliği etkinleştirildiğinde Google, yükleme anahtarı kaybolsa bile geliştiricinin kimliğini doğrulayarak anahtar sıfırlama imkânı tanıyabilir.",
+        "KeyStore oluşturulurken belirtilen `Validity (Years)` alanının en az 25 yıl seçilmesi uygulamanın uzun ömürlü güncellenmesi için standarttır.",
+        "Sertifika alanlarındaki `Country Code` Türkiye için iki harfli `TR` kodu olarak girilir."
+      ],
+      "examTip": "Sınavda '`.jks` uzantılı imza dosyası kaybolursa ne olur?' sorusuna mevcut mağaza uygulamasına yeni güncelleme verilemeyeceği, ancak yeni bir `applicationId` ile sıfırdan yayımlanabileceği yanıtını ver.",
+      "commonMistake": "KeyStore dosyasını proje klasörünün içinde bırakıp GitHub gibi herkese açık depolara göndermek ya da parolayı not almadığı için güncelleme çıkaramamak.",
+      "codeExample": "// build.gradle (Module :app) içinde sürüm ve imza yapılandırması örneği\nandroid {\n    defaultConfig {\n        applicationId \"com.okul.dersnotlari\"\n        minSdk 24\n        targetSdk 34\n        versionCode 2      // Her mağaza güncellemesinde artmalı\n        versionName \"1.1.0\" // Kullanıcıya görünen sürüm metni\n    }\n}"
+    },
+    {
+      "heading": "Play Console Geliştirici Hesabı ve Panel Yönetimi",
+      "coreIdea": "Hazırlanan imzalı paketi milyonlarca kullanıcıya ulaştırmak için geliştirici yönetim arayüzü olan `Google Play Console` kullanılır. Geliştirici hesabı oluşturulurken kişisel veya kurumsal hesap türü seçilir, kimlik/telefon doğrulaması yapılır ve tek seferlik geliştirici kayıt ücreti ödenir. Console sol menüsünde yer alan `Gelen Kutusu` platform bildirimlerini, `Politika Durumu` kural ihlali veya uyumluluk uyarılarını, `Kullanıcılar ve İzinler` ekip arkadaşlarının erişim yetkilerini, `Sipariş Yönetimi` ücretli satış/abonelik hareketlerini, `Raporları İndirin` ise indirme, yorum ve finansal istatistikleri yönetmeyi sağlar.",
+      "bulletPoints": [
+        "`Uygulama Oluştur` aşamasında uygulamanın adı, varsayılan dili, uygulama/oyun kategorisi ve ücretsiz/ücretli durumu belirlenir.",
+        "Kritik kural: Ücretsiz olarak yayımlanan bir uygulama daha sonradan ücretli hale dönüştürülemez; ancak ücretli uygulama ücretsiz yapılabilir.",
+        "Birden fazla geliştiricinin aynı hesabı güvenli yönetmesi için `Kullanıcılar ve İzinler` bölümünden rol bazlı e-posta yetkisi tanımlanır.",
+        "`Politika Durumu` ekranı düzenli kontrol edilerek mağaza kurallarına aykırı görülen bileşenler erkenden düzeltilmelidir."
+      ],
+      "examTip": "Yazılılarda 'Ücretsiz yayımlanan bir uygulama sonradan ücretliye çevrilebilir mi?' tuzak sorusu sık sorulur: Kesinlikle HAYIR, ücretsiz seçimi kalıcıdır (uygulama içi satın alma ayrıdır).",
+      "commonMistake": "Play Store (kullanıcıların uygulama indirdiği mağaza) ile Play Console (geliştiricinin uygulama yükleyip yönettiği panel) kavramlarını sınavda birbiriyle karıştırmak.",
+      "textDiagram": "PLAY CONSOLE TEMEL YÖNETİM BÖLÜMLERİ\n+---------------------------+------------------------------------------+\n| Bölüm                     | Görevi                                   |\n+---------------------------+------------------------------------------+\n| Kontrol Paneli            | Yayım öncesi zorunlu görev listesi       |\n| Politika Durumu           | Mağaza kural ihlali ve uyumluluk takibi  |\n| Kullanıcılar ve İzinler   | Ekip üyelerine rol ve yetki tanımlama    |\n| Sipariş Yönetimi          | Ödeme, iade ve satış kayıtları           |\n| Raporları İndirin         | İstatistik, yorum ve finans raporları    |\n+---------------------------+------------------------------------------+"
+    },
+    {
+      "heading": "Kontrol Paneli Zorunlu Görevleri, Gizlilik Politikası ve Mağaza Girişi",
+      "coreIdea": "Uygulama oluşturulduktan sonra hemen yayına alınmaz; Kontrol Paneli altındaki uyumluluk görevlerinin eksiksiz tamamlanması gerekir. Geliştirici sırasıyla uygulama erişimi (tüm işlevlerin özel giriş gerektirmeden test edilip edilemediği), reklam beyanı, içerik derecelendirme anketi, hedef kitle yaş seçimi, haber/sağlık beyanları ve veri güvenliği formunu doldurur. Özellikle 13 yaş altı çocuklara hitap eden veya kullanıcı verisi toplayan uygulamalarda erişilebilir bir web adresinde barındırılan `Gizlilik Politikası` URL'si eklemek zorunludur. Son adımda ise mağaza vitrini için uygulama simgesi (`512x512` px), özellik grafiği (`1024x500` px), kısa/tam açıklamalar ve ekran görüntüleri yüklenir.",
+      "bulletPoints": [
+        "Kısa açıklama en fazla 80 karakter, tam açıklama ise en fazla 4.000 karakter olarak hazırlanır.",
+        "Uygulama simgesi `512x512` piksel (en fazla 1 MB PNG/JPEG), özellik grafiği `1024x500` piksel boyutunda olmalıdır.",
+        "Telefon ve tablet (7 inç, 10 inç) ekran görüntüleri mağaza sayfasında kullanıcılara uygulamanın arayüzünü tanıtır.",
+        "Veri Güvenliği formunda hangi verilerin (konum, e-posta, cihaz kimliği vb.) neden toplandığı ve şifrelenip şifrelenmediği dürüstçe beyan edilmelidir."
+      ],
+      "examTip": "Sınavlarda mağaza görsel ölçüleri çok sorulur: İkon için `512x512`, özellik grafiği (feature graphic) için `1024x500` ve kısa açıklama sınırı için `80` karakter değerlerini aklında tut.",
+      "commonMistake": "Veri güvenliği ve 13 yaş altı hedef kitle adımlarında geçerli bir `Gizlilik Politikası` URL'si bağlamadan uygulamayı incelemeye göndermeye çalışmak.",
+      "textDiagram": "MAĞAZA GİRİŞİ VE ZORUNLU GÖRSEL/METİN ÖLÇÜLERİ\n- Uygulama Simgesi : 512 x 512 px (PNG/JPEG, maks. 1 MB)\n- Özellik Grafiği  : 1024 x 500 px (PNG/JPEG, maks. 1 MB)\n- Kısa Açıklama    : En fazla 80 karakter\n- Tam Açıklama     : En fazla 4.000 karakter\n- Ekran Görüntüsü  : Telefon + 7\" ve 10\" Tablet görünümleri\n- İletişim         : Geliştirici e-posta adresi zorunlu"
+    },
+    {
+      "heading": "Test Kanalları, Üretim Yayımı ve İnceleme Süreci",
+      "coreIdea": "Uygulama tüm kullanıcılara açılmadan önce hataları yakalamak için aşamalı test kanalları kullanılır. `Dahili Test` (Internal Testing) ekip içi hızlı doğrulama için, `Kapalı Test` davetli test kullanıcıları için, `Açık Test` ise erken erişime katılmak isteyen gönüllüler için sürüm yayınlamaya imkân tanır. Testlerde sorun görülmediğinde sürüm `Üretim` (Production) kanalına yükseltilir, dağıtım yapılacak ülkeler/bölgeler seçilir ve incelemeye sunulur. Mağaza inceleme ekibi uygulamayı politika, güvenlik ve telif açısından denetler; inceleme tamamlandığında uygulama yayına alınır veya düzeltme/red bildirimleri geliştirici e-postasına iletilir.",
+      "bulletPoints": [
+        "Yeni sürüm yüklenirken sürüm notları eklenerek kullanıcılara yapılan değişiklikler özetlenir.",
+        "Test kanallarından geçen aynı paket yeniden derlenmeden `Sürümü Yükselt` seçeneğiyle üretim kanalına aktarılabilir.",
+        "İnceleme süresi istisnai durumlar dışında birkaç saatten birkaç güne kadar sürebilir; durum `İncelemede` olarak görünür.",
+        "Kademeli yayın (staged rollout) özelliğiyle yeni güncelleme önce kullanıcıların %10'una açılıp çökme raporu yoksa %100'e çıkarılabilir."
+      ],
+      "examTip": "Yazılılarda 'Dahili test ile üretim kanalı arasındaki fark nedir?' sorulursa dahili testin mağaza herkese açılmadan belirlenen test kişilerine hızlı dağıtım sağladığını, üretim kanalının ise tüm seçili ülkelerdeki son kullanıcılara yayım yaptığını belirt.",
+      "commonMistake": "Uygulamayı ilk kez yayınlarken hiçbir test kanalında gerçek cihazlarda denemeden doğrudan üretime gönderip basit izin veya çökme hataları yüzünden ret yemek.",
+      "codeExample": "// Sürüm kontrol listesi (Yayım öncesi son denetim)\n// 1. release modunda .aab paketi üretildi mi?\n// 2. .jks anahtar dosyası güvenli yedeklendi mi?\n// 3. versionCode artırıldı mı ve minSdk/targetSdk güncel mi?\n// 4. Gizlilik politikası URL'si ve Veri Güvenliği formu tamamlandı mı?\n// 5. Dahili test kanalında gerçek cihaz testi başarılı geçti mi?"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Android Studio'da resmi uygulama marketine yüklemek üzere imzalı `.aab` veya `.apk` paketi oluştururken `Build Variants` / sihirbaz adımında hangi yapılandırma seçilmelidir?",
+      "options": [
+        "`debug`",
+        "`release`",
+        "`test`",
+        "`draft`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mağazada yayımlanacak imzalı uygulama paketleri hata ayıklama kodlarından arındırılmış `release` yapılandırmasıyla üretilir."
+    },
+    {
+      "question": "Google Play Console üzerinde uygulamanın simgesi için istenen standart görsel boyutu aşağıdakilerden hangisidir?",
+      "options": [
+        "1024 x 500 piksel",
+        "512 x 512 piksel",
+        "1920 x 1080 piksel",
+        "128 x 128 piksel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mağaza girişi oluşturulurken uygulama simgesi `512x512` piksel (PNG/JPEG, en fazla 1 MB), özellik grafiği ise `1024x500` piksel boyutunda yüklenir."
+    },
+    {
+      "question": "Uygulama paketini imzalamak için kullanılan `.jks` (KeyStore) dosyasının kaybedilmesi durumunda aşağıdaki sonuçlardan hangisi ortaya çıkar?",
+      "options": [
+        "Uygulama cihazlardan otomatik olarak silinir.",
+        "Aynı uygulama kaydı için mağazaya yeni güncelleme paketleri yüklenemez (Play App Signing kurtarması yoksa).",
+        "Uygulamanın XML tasarım dosyaları bozulur.",
+        "Gradle bağımlılıkları çalışmayı durdurur."
+      ],
+      "correctIndex": 1,
+      "explanation": "Mağaza, güncellemelerin aynı geliştiriciden geldiğini `.jks` dijital imzasıyla doğrular; imza anahtarı kaybedilirse güncelleme gönderilemez."
+    },
+    {
+      "question": "Play Console üzerinde uygulama oluşturma ve fiyatlandırma kurallarıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "Ücretsiz yayımlanan bir uygulama daha sonradan ücretli uygulama olarak değiştirilebilir.",
+        "Ücretsiz yayımlanan bir uygulama yayım sonrasında ücretliye dönüştürülemez.",
+        "İçerik derecelendirme anketi yalnızca oyunlar için zorunludur.",
+        "Mağaza sayfasında geliştirici e-posta adresi girmek isteğe bağlıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Play Console politikası gereği ücretsiz olarak yayımlanan bir uygulama sonradan ücretli indirilen uygulamaya çevrilemez; ayrıca geliştirici e-postası ve içerik derecelendirmesi zorunludur."
+    },
+    {
+      "question": "Geliştirilen uygulamanın yönetim işlemlerinin, politika kontrollerinin ve sürüm yüklemelerinin yapıldığı resmi geliştirici paneli aşağıdakilerden hangisidir?",
+      "options": [
+        "Google Play Store",
+        "Google Play Console",
+        "Android Virtual Device",
+        "Layout Inspector"
+      ],
+      "correctIndex": 1,
+      "explanation": "Play Store son kullanıcıların uygulama indirdiği mağaza arayüzüdür; geliştiricilerin paket yüklediği, test kanallarını ve mağaza girişini yönettiği ortam ise `Google Play Console`dur."
+    }
+  ]
+}

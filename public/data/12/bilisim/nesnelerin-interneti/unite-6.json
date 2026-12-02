@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-iot-u6",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesnelerin İnterneti",
+  "unitNumber": 6,
+  "title": "IoT Uygulamaları",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Endüstriyel IoT (IIoT) ve Sektörel Kullanım Alanları",
+      "coreIdea": "Endüstriyel Nesnelerin İnterneti (IIoT), Endüstri 4.0 vizyonuyla fabrikalardaki makinelerin, sensörlerin ve SCADA gibi kontrol sistemlerinin birbirine bağlanarak üretimin uzaktan izlenmesi ve optimize edilmesidir. Sanayide IoT'nin ilk yaygın örnekleri ham maddeden nihai ürüne kadar zaman damgalı takip sağlayan RFID sistemleriyle başlamıştır. Anlık üretim takibi, otomatik hata kontrolü, insan hatasının azaltılması, ham madde eksikliğinin gerçek zamanlı tespiti ve arızaların erken teşhisi ile duruş sürelerinin en aza indirilmesi başlıca kazanımlardır. IIoT yalnızca fabrikalarla sınırlı değildir; enerji sektöründe akıllı şebekeler (Smart Grid), sağlıkta uzaktan hasta izleme, akıllı şehirlerde enerji tasarruflu aydınlatma ve tarımda sensör kontrollü akıllı sulama alanlarında aktif kullanılır.",
+      "bulletPoints": [
+        "SCADA ve RFID entegrasyonu sayesinde üretim bandındaki her aşama ve ürün güvenliği kesintisiz izlenir.",
+        "Enerji sektöründeki akıllı şebeke (Smart Grid) yapıları üretim ve tüketimi anlık dengeleyerek kayıpları azaltır.",
+        "Akıllı şehirlerde IoT çözümleri yapay zekâ ve bulut servisleriyle birleşerek trafik ve sokak aydınlatmasını yönetir.",
+        "Akıllı tarımda toprak nemi, sıcaklık ve ışık sensörleri gübreleme ile sulamayı otomatikleştirip su israfını önler."
+      ],
+      "examTip": "Yazılılarda 'Endüstride IoT kullanımının sağladığı 4 fayda' ve 'SCADA ile RFID'nin endüstriyel IoT'deki rolü' sık sorulur; ayrıca akıllı şebeke (Smart Grid) teriminin enerji sektörüne ait olduğunu unutma.",
+      "commonMistake": "Endüstriyel IoT'yi sadece robot kollardan ibaret sanmak; oysa RFID takibi, SCADA, akıllı şebeke ve tarım otomasyonu da bu kapsamdadır.",
+      "textDiagram": "ENDÜSTRİYEL IoT (IIoT) SEKTÖREL HARİTA:\n                 +--> [Fabrika / Endüstri 4.0] : RFID, SCADA, Erken Arıza Tespiti\n                 +--> [Enerji]                 : Akıllı Şebeke (Smart Grid)\n[IoT + Bulut] ---+--> [Sağlık]                 : Uzaktan Nabız / SpO2 İzleme\n                 +--> [Akıllı Şehir]           : Trafik & Akıllı Aydınlatma\n                 +--> [Tarım]                  : Toprak Nemi & Otomatik Sulama"
+    },
+    {
+      "heading": "IoT Güvenlik İlkeleri ve Güvenlik Geliştirme Yaşam Döngüsü",
+      "coreIdea": "Sağlık, enerji veya tarım gibi kritik alanlarda çalışan IoT projelerinde güvenlik sonradan eklenen bir yama değil, tasarımın temel parçası olmalıdır. Bu amaçla dört ana IoT güvenlik ilkesi benimsenir: Güvenli Cihaz Geliştirme İlkesi, Güvenli Bağlantı Oluşturma İlkesi, Ağ Güvenliğini Sağlama İlkesi ve Veri Depolama Güvenliği İlkesi. Güvenli cihaz geliştirme sürecinde SQL, HTML veya veri tabanı zafiyetlerini en baştan önlemek için yedi aşamalı Güvenlik Geliştirme Yaşam Döngüsü (SDL - Eğitim, Gereksinimler, Tasarım, Geliştirme, Doğrulama, Yayınlama, Yanıt) uygulanır. Ağ güvenliğini sağlamak içinse güvenlik duvarı filtrelemeleri, erişim listeleri ve şifreleme anahtarlarıyla cihaz kimlik doğrulaması yapılır.",
+      "bulletPoints": [
+        "Güvenli Cihaz Geliştirme İlkesi, 7 aşamalı Güvenlik Geliştirme Yaşam Döngüsü (SDL) ile yazılımsal açıkları önler.",
+        "Güvenli Bağlantı Oluşturma İlkesi, cihaz ile sunucu arasındaki veri aktarımının şifreli ve yetkili kanallardan yapılmasını sağlar.",
+        "Ağ Güvenliğini Sağlama İlkesi kapsamında erişim kontrol listeleri, güvenlik duvarı ve cihaz kimlik doğrulaması uygulanır.",
+        "Veri Depolama Güvenliği İlkesi, toplanan hassas sensör ve kullanıcı verilerinin yetkisiz erişime karşı korunmasını hedefler."
+      ],
+      "examTip": "Sınavda 4 temel IoT güvenlik ilkesini sıralaman ve Güvenlik Geliştirme Yaşam Döngüsü'nün ilk aşamalarının Eğitim (temel güvenli tasarım/kodlama ilkeleri) ve Gereksinimler olduğunu belirtmen istenir.",
+      "commonMistake": "Güvenlik Geliştirme Yaşam Döngüsünün yalnızca kod yazıldıktan sonraki test aşamasından ibaret olduğunu sanmak.",
+      "textDiagram": "4 TEMEL IoT GÜVENLİK İLKESİ:\n1) Güvenli Cihaz Geliştirme  ---> SDL 7 Aşama (Eğitim, Gereksinimler, Tasarım...)\n2) Güvenli Bağlantı Oluşturma ---> Şifreli İletişim & API Key / Token\n3) Ağ Güvenliğini Sağlama     ---> Güvenlik Duvarı, Erişim Listesi, Kimlik Doğrulama\n4) Veri Depolama Güvenliği    ---> Şifreli Veritabanı & Erişim Kısıtlama"
+    },
+    {
+      "heading": "Sağlık Alanında IoT Uygulaması: NodeMCU ve MAX30100",
+      "coreIdea": "Uzaktan hasta izleme sistemlerinde kalp atış hızı (BPM) ve kandaki oksijen doygunluğu (SpO2) gibi hayati veriler anlık olarak web ortamına aktarılabilir. Örnek sağlık projesinde NodeMCU (ESP8266) kontrol kartı ile kırmızı ve kızılötesi LED'lerin yansımasını ölçerek nabız ve oksijen değerini okuyan MAX30100 (MX30100) sensörü kullanılır. Yazılım tarafında `pox.update()` ile sensör ölçümleri yenilenir; `pox.getHeartRate()` nabzı, `pox.getSpO2()` ise oksijen yüzdesini verir. Okunan değerler güvenlik kontrolü amacıyla tanımlanan bir `apiKeyValue` anahtarıyla birlikte yerel ağdaki XAMPP/HTTP sunucusuna (`localhost`) gönderilir ve tarayıcı üzerinden grafiksel olarak izlenir.",
+      "bulletPoints": [
+        "MAX30100 sensörü parmak ucuna veya kulak memesine temas ederek kırmızı ve kızılötesi ışık yansımasıyla ölçüm yapar.",
+        "Farklı ortam ışıklarından etkilenmemek için sensör üzerinde dahili ortam ışığı telafisi bulunur.",
+        "NodeMCU Wi-Fi bağlantısı kurulduktan sonra seri haberleşme hızı genellikle 115200 baud olarak başlatılır.",
+        "Sunucuya gönderilen HTTP isteğinde `apiKeyValue` doğrulanmazsa sunucu tarafı veriyi kabul etmeyerek güvenliği korur."
+      ],
+      "examTip": "Uygulama sorularında `pox.getHeartRate()` (BPM) ve `pox.getSpO2()` fonksiyonlarının ne işe yaradığı ile `apiKeyValue` doğrulamasının güvenlik amacıyla eklendiği mutlaka sorulur.",
+      "commonMistake": "HTTP üzerinden yerel sunucuya veri gönderirken `apiKeyValue` güvenlik kontrolünü atlayıp herkesin veri tabanına sahte nabız kaydı gönderebilmesine yol açmak.",
+      "codeExample": "// Sağlık IoT Uygulaması Temel Okuma ve Gönderim Mantığı\npox.update();\nfloat bpm = pox.getHeartRate();\nfloat spo2 = pox.getSpO2();\n\n// HTTP POST gövdesinde API Key ile güvenlik doğrulaması\nString postVeri = \"api_key=\" + apiKeyValue + \"&bpm=\" + String(bpm) + \"&spo2=\" + String(spo2);\nint httpResponseCode = http.POST(postVeri);"
+    },
+    {
+      "heading": "Akıllı Şehir ve Tarım Uygulamaları: ThingSpeak ve Arduinoblocks",
+      "coreIdea": "Şehir bütçelerinde büyük yer tutan sokak aydınlatması ve trafik yönetimi IoT ile optimize edilebilir. Akıllı şehir projesinde NodeMCU, IR (kızılötesi) sensörler ve LDR ışık yoğunluğu sensörü kullanılır: ortam yeterince aydınlıkken (örneğin LDR değeri 850'nin üzerindeyken) tüm LED'ler kapalı tutulur; karanlıkta ise yalnızca IR sensörün araç veya hareket algıladığı bölgedeki LED'ler yakılır. Akıllı tarım projesinde ise ESP8266/ESP32 kartı ve toprak nem sensörü Arduinoblocks ile blok tabanlı programlanır; `ArduinoBlocks Connector` aracıyla COM port üzerinden karta yüklenir. Her iki projede de veriler MathWorks'ün ThingSpeak bulut sunucusuna `Channel ID` ve `Write API Key` bilgileri kullanılarak aktarılır ve grafiklerle izlenir.",
+      "bulletPoints": [
+        "ThingSpeak tabanlı projelerde bulut entegrasyonu için mutlaka `Channel ID` ve `Write API Key` bilgileri koda eklenir.",
+        "Akıllı aydınlatma devresinde LDR gündüz ışığını algıladığında IR sensör tetiklense bile lambaları kapalı tutarak enerji tasarrufu sağlar.",
+        "Arduinoblocks ile tarım uygulamasında MQTT/ThingSpeak bloklarına ağ adı (SSID), parola, `humidity` değişkeni ve bekleme süresi (ms) girilir.",
+        "Toprak nemi belirlenen eşiğin altına düştüğünde dijital pin tetiklenerek sulama kanalları veya uyarı LED'i otomatik çalıştırılır."
+      ],
+      "examTip": "Yazılılarda 'ThingSpeak kullanılan projeler sisteme hangi yöntemle entegre edilir?' sorusuna kesinlikle 'API Key (Write API Key / Channel ID)' yanıtını ver; Arduinoblocks Connector'ın rolünü de unutma.",
+      "commonMistake": "ThingSpeak kanalından veri okurken veya yazarken API Key bilgisini girmeyi unutmak ya da `Channel ID` yerine kanal başlık metnini yazmak.",
+      "textDiagram": "THINGSPEAK BULUT ENTEGRASYON AKIŞI:\n[Sensörler (LDR/IR/Toprak Nemi)] --> [NodeMCU / ESP32] --(Wi-Fi + Write API Key + Channel ID)--> [ThingSpeak Kanalı]\n                                                                                                        |\n                                                                                                        v\n                                                                                        [Private / Public View Grafikleri]"
+    },
+    {
+      "heading": "IoT Sistemlerinde Makine Öğrenmesi ve Yapay Zekâ",
+      "coreIdea": "Geleneksel kural tabanlı (if-else) IoT sistemleri basit açma-kapama işlemlerinde yeterli olsa da çok sayıda değişkenin bulunduğu karmaşık ortamlarda ve siber saldırı tespitinde yetersiz kalır. Makine öğrenmesi ve yapay zekâ teknikleri, sensörlerden toplanan büyük veriyi analiz ederek ortam koşullarına göre fan hızını ya da aydınlatmayı akıllıca optimize edebilir. Güvenlik tarafında ise IoT ağları enerji ve işlem gücü kısıtlı olduğu için geleneksel ağır antivirüsler yerine enerji korunumlu yapay zekâ tabanlı saldırı tespit yöntemleri kullanılır. Örneğin Sahte Kimlik Saldırısı, DDoS ve DIS Flooding gibi ağ saldırıları Destek Vektör Makinesi (SVM) gibi makine öğrenmesi algoritmalarıyla tespit edilerek ağın enerji ömrü korunur.",
+      "bulletPoints": [
+        "Karmaşık IoT otomasyonlarında yapay zekâ, ortam verilerinden öğrenerek cihazların çalışma hızını ve zamanlamasını dinamik ayarlar.",
+        "IoT ağlarında DDoS ve Sahte Kimlik gibi saldırılar düğümlerin bataryasını ve işlem kapasitesini hızla tüketir.",
+        "Destek Vektör Makinesi (SVM) gibi makine öğrenmesi algoritmaları, DIS Flooding saldırılarını tespit etmede başarıyla kullanılır.",
+        "Enerji korunumlu saldırı tespit modelleri, algılayıcı düğümlere ek yük bindirmeden ağ trafiğindeki anormallikleri yakalar."
+      ],
+      "examTip": "Sınavda 'IoT güvenliğinde yapay zekâ ve makine öğrenmesi neden kullanılır?' denildiğinde enerji korunumlu saldırı tespiti (örneğin SVM ile DIS Flooding veya DDoS tespiti) cevabını ver.",
+      "commonMistake": "Yapay zekânın IoT'de yalnızca sesli asistanlarda kullanıldığını düşünüp ağ saldırı tespiti ve enerji optimizasyonundaki rolünü göz ardı etmek.",
+      "textDiagram": "IoT + MAKİNE ÖĞRENMESİ DÖNGÜSÜ:\n[IoT Ağ Trafiği & Sensör Verisi] ---> [Özellik Çıkarımı] ---> [ML Modeli (örn. SVM)]\n                                                                    |\n                                             +----------------------+----------------------+\n                                             v                                             v\n                             [Normal Trafik / Akıllı Kontrol]              [Saldırı Tespiti: DDoS / DIS Flooding]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Endüstriyel IoT (IIoT) uygulamalarında fabrika makinelerini ve üretim süreçlerini merkezi olarak izleyip yönetmeye yardımcı olan temel endüstriyel sistem kavramı aşağıdakilerden hangisidir?",
+      "options": [
+        "John the Ripper",
+        "SCADA",
+        "Crunch",
+        "Medusa"
+      ],
+      "correctIndex": 1,
+      "explanation": "SCADA (Supervisory Control and Data Acquisition), endüstriyel tesislerde sensör ve makinelerden veri toplayıp süreçleri izleyen ve kontrol eden temel endüstriyel otomasyon sistemidir; diğerleri parola test araçlarıdır."
+    },
+    {
+      "question": "NodeMCU veya ESP32 ile geliştirilen bir akıllı şehir ya da akıllı tarım projesinde sensör verilerini ThingSpeak bulut platformuna göndermek için aşağıdaki bilgilerden hangisi zorunludur?",
+      "options": [
+        "Write API Key ve Channel ID",
+        "EXIF metadata etiketi",
+        "HDMI video çıkış portu",
+        "Linux gzip parametresi"
+      ],
+      "correctIndex": 0,
+      "explanation": "ThingSpeak üzerindeki kanala veri yazabilmek ve grafikleştirebilmek için platformun ürettiği Channel ID ve Write API Key değerleri programa tanımlanır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi IoT sistemlerinde benimsenen dört temel güvenlik ilkesinden biridir?",
+      "options": [
+        "Açık metin iletim ilkesi",
+        "Güvenli bağlantı oluşturma ilkesi",
+        "Varsayılan şifre koruma ilkesi",
+        "Sınırsız port erişimi ilkesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "IoT güvenliğinin dört temel ilkesi: Güvenli Cihaz Geliştirme, Güvenli Bağlantı Oluşturma, Ağ Güvenliğini Sağlama ve Veri Depolama Güvenliği ilkeleridir."
+    },
+    {
+      "question": "Sağlık alanında geliştirilen NodeMCU tabanlı uzaktan hasta izleme uygulamasında parmak ucundan kalp atış hızı (BPM) ve kandaki oksijen miktarını (SpO2) ölçmek için hangi sensör kullanılmıştır?",
+      "options": [
+        "MQ-135 gaz sensörü",
+        "HC-SR04 ultrasonik sensör",
+        "MAX30100 (MX30100) nabız ve oksijen sensörü",
+        "Manyetik Hall etkisi sensörü"
+      ],
+      "correctIndex": 2,
+      "explanation": "MAX30100 sensörü kırmızı ve kızılötesi LED ışığının yansımasını ölçerek canlı kalp atış hızı (BPM) ve kandaki oksijen oranını (SpO2) belirler."
+    },
+    {
+      "question": "IoT ağlarında düğümlerin sınırlı batarya ve işlem kapasitesini koruyarak DIS Flooding veya DDoS gibi saldırıları tespit etmek amacıyla hangi yöntemden yararlanılır?",
+      "options": [
+        "Destek Vektör Makinesi (SVM) gibi makine öğrenmesi algoritmaları",
+        "Tüm cihazların Wi-Fi bağlantısını kalıcı olarak kapatmak",
+        "Sensörlere seri bağlı direnç sayısını artırmak",
+        "Yalnızca analog sensör kullanmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "IoT sistemlerinde enerji korunumlu ve akıllı saldırı tespiti için Destek Vektör Makinesi (SVM) gibi makine öğrenmesi ve yapay zekâ teknikleri kullanılır."
+    }
+  ]
+}

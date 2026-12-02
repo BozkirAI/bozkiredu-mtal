@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-mu-u6",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Mobil Uygulamalar",
+  "unitNumber": 6,
+  "title": "Uygulama Tasarımı",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Proje Yapılandırma Dosyaları: Manifest, res Klasörü ve Gradle",
+      "coreIdea": "Bir Android projesinde düzenli çalışabilmek için kök klasörlerin görevlerini ayırt etmek şarttır. `AndroidManifest.xml`, uygulamanın kimliğini (`package`), başlangıç ekranını (`MAIN` ve `LAUNCHER` intent-filter), bileşen kayıtlarını ve donanım izinlerini bildirir. `res` klasörü altındaki `drawable` görselleri ve XML şekilleri, `layout` ekran tasarımlarını, `mipmap` farklı ekran yoğunluklarına uygun uygulama ikonlarını, `values` ise sabit metinleri (`strings.xml`), renkleri ve temaları saklar. Projenin hedef SDK sürümleri, derleme araçları ve dış kütüphane bağımlılıkları ise `build.gradle` betiklerinde yönetilir.",
+      "bulletPoints": [
+        "`AndroidManifest.xml` içine kaydedilmeyen bir Activity çalıştırılmak istendiğinde uygulama çöker.",
+        "`mipmap` klasörü başlatıcı ikonların farklı dpi yoğunluklarında bozulmadan görünmesi için ayrılmıştır.",
+        "Sabit metinleri doğrudan XML ya da Java içine yazmak yerine `res/values/strings.xml` dosyasında toplamak çoklu dil desteğini kolaylaştırır.",
+        "Proje düzeyindeki `build.gradle` genel depo ayarlarını, modül düzeyindeki `build.gradle` ise `minSdk`, `targetSdk` ve `dependencies` tanımlarını tutar."
+      ],
+      "examTip": "Yazılılarda 'Hangi kaynak hangi `res` alt klasöründe bulunur?' ve 'Proje ile modül `build.gradle` farkı nedir?' soruları sık sorulur; `mipmap` ikon, `drawable` görsel, `values` string/renk eşlemesini net bil.",
+      "commonMistake": "Yeni kütüphane veya View Binding ayarını proje düzeyi `build.gradle` içine yazıp modül (`app`) düzeyindeki `build.gradle` dosyasını atlamak.",
+      "textDiagram": "MODÜL YAPISI VE TEMEL KLASÖRLER\napp/\n ├── manifests/AndroidManifest.xml  --> İzinler, paket adı, Activity kayıtları\n ├── java/com.okul.proje/\n │    └── MainActivity.java         --> Ekran mantığı ve olay dinleyiciler\n ├── res/\n │    ├── drawable/                 --> Görseller (.png, .jpg) ve vektörler\n │    ├── layout/                   --> XML ekran ve Fragment tasarımları\n │    ├── mipmap/                   --> Uygulama başlatıcı ikonları\n │    └── values/                   --> strings.xml, colors.xml, themes.xml\n └── build.gradle (Module :app)     --> minSdk, targetSdk, viewBinding, kütüphaneler"
+    },
+    {
+      "heading": "View Binding ile Görsel Bileşenlere Güvenli Erişim",
+      "coreIdea": "Geleneksel Android geliştirmede XML'deki her buton veya metin kutusunu Java tarafında tek tek `findViewById()` ile bağlamak hem kod kalabalığına yol açar hem de yanlış ID veya yanlış bileşen türü seçildiğinde çalışma zamanında `NullPointerException` ya da tip dönüşüm hatası çıkarır. View Binding etkinleştirildiğinde sistem her layout dosyası için otomatik bir bağlama sınıfı (örneğin `activity_main.xml` için `ActivityMainBinding`) üretir. Bu sınıf sayesinde `binding.btnKaydet` şeklinde doğrudan, tip güvenli ve null güvenliği sağlanmış erişim elde edilir.",
+      "bulletPoints": [
+        "View Binding özelliği modül düzeyi `build.gradle` içindeki `buildFeatures { viewBinding = true }` bloğuyla açılır.",
+        "Oluşturulan sınıf adı, XML dosya adının PascalCase biçimine `Binding` eki getirilerek türetilir.",
+        "`onCreate` içinde `binding = ActivityMainBinding.inflate(getLayoutInflater())` ardından `setContentView(binding.getRoot())` çağrılır.",
+        "XML'de `android:id` atanmamış bileşenler için bağlama sınıfında alan üretilmez."
+      ],
+      "examTip": "Sınavda `findViewById` ile `View Binding` arasındaki avantaj farkı sorulursa 'Tip güvenliği (type safety) ve null güvenliği (null safety) sağlayarak çalışma zamanı hatalarını derleme aşamasına çeker' cevabını yaz.",
+      "commonMistake": "`setContentView(R.layout.activity_main)` satırını silmeden `binding.getRoot()` yerine yine layout ID vermeye çalışmak; bu durumda iki ayrı arayüz ağacı oluşur ve tıklama olayları çalışmaz.",
+      "codeExample": "// build.gradle (Module :app)\nandroid {\n    buildFeatures {\n        viewBinding true\n    }\n}\n\n// MainActivity.java içinde kullanım\nprivate ActivityMainBinding binding;\n\n@Override\nprotected void onCreate(Bundle savedInstanceState) {\n    super.onCreate(savedInstanceState);\n    binding = ActivityMainBinding.inflate(getLayoutInflater());\n    setContentView(binding.getRoot());\n\n    binding.btnGonder.setOnClickListener(v -> {\n        String ad = binding.edtAd.getText().toString();\n        binding.txtSonuc.setText(\"Hoş geldin, \" + ad);\n    });\n}"
+    },
+    {
+      "heading": "Çoklu Activity Yapısı ve Intent ile Veri Aktarımı",
+      "coreIdea": "Gerçek mobil uygulamalarda giriş ekranı, liste ekranı ve detay sayfası gibi birden fazla ekran (Activity) bulunur. Bir Activity'den diğerine geçiş yapmak için `Intent` nesnesi kullanılır. Geçiş sırasında veri taşımak gerektiğinde `intent.putExtra(\"anahtar\", deger)` metoduyla ilkel tipler, metinler veya nesneler pakete eklenir; hedef Activity açıldığında ise `getIntent().getStringExtra(\"anahtar\")` veya ilgili veri tipine uygun `get...Extra` metoduyla okunur. Geri tuşuna basıldığında önceki ekrana dönmek istemiyorsak (örneğin giriş ekranından ana sayfaya geçerken) `finish()` ile mevcut Activity yığından kapatılır.",
+      "bulletPoints": [
+        "Açık (Explicit) Intent hedef sınıfı doğrudan belirtir: `new Intent(MainActivity.this, DetayActivity.class)`.",
+        "Veri gönderirken kullanılan anahtar string ile alıcı ekrandaki anahtar string birebir aynı olmalıdır.",
+        "Çoklu veri paketlemek için `Bundle` nesnesi oluşturularak `intent.putExtras(bundle)` yöntemi de uygulanabilir.",
+        "Sayısal tipler okunurken (`getIntExtra`) anahtar bulunamazsa dönülecek varsayılan bir değer verilmesi zorunludur."
+      ],
+      "examTip": "Uygulama yazılılarında birinci ekrandaki `EditText` verisini ikinci ekrandaki `TextView` içine aktaran Intent kodunu yazman istenebilir; `putExtra` ve `getStringExtra` anahtar adını aynı tut.",
+      "commonMistake": "Hedef ekranda veriyi okurken `getIntent().getIntExtra(\"yas\", 0)` yerine `getStringExtra` çağırıp `null` değer almak veya `startActivity(intent)` yazmayı unutmak.",
+      "codeExample": "// Kaynak Activity (Gönderen)\nIntent gecis = new Intent(MainActivity.this, ProfilActivity.class);\ngecis.putExtra(\"ogrenciAd\", \"Zeynep\");\ngecis.putExtra(\"sinif\", 11);\nstartActivity(gecis);\n\n// Hedef Activity (ProfilActivity.java - Alan)\nIntent gelen = getIntent();\nString ad = gelen.getStringExtra(\"ogrenciAd\");\nint sinif = gelen.getIntExtra(\"sinif\", 9);"
+    },
+    {
+      "heading": "Fragment Mimarisi, Yaşam Döngüsü ve Veri Paylaşımı",
+      "coreIdea": "Büyük ekranlı tabletlerde yan yana paneller göstermek ya da tek bir Activity içinde sekmeli (`TabbedActivity`) veya alt menülü görünümler arasında hızlı geçiş yapmak için `Fragment` kullanılır. Fragment, kendi XML layout'una ve yaşam döngüsüne sahip ancak mutlaka bir üst Activity içinde barınabilen modüler alt ekran parçasıdır. `FragmentManager` ve `FragmentTransaction` aracılığıyla dinamik olarak eklenir veya değiştirilir (`replace`). Birden fazla Fragment arasında anlık veri paylaşmak içinse `ViewModel` ve `LiveData` (`observe`) yapısı kullanarak ekran döndürme gibi durumlarda bile verinin kaybolmaması sağlanır.",
+      "bulletPoints": [
+        "Fragment arayüzü `onCreateView()` içinde şişirilir (inflate edilir), bileşen bağlantıları genellikle `onViewCreated()` içinde yapılır.",
+        "`FragmentTransaction` işlemlerinin (`add`, `replace`, `remove`) geçerli olması için sonunda `.commit()` çağrılmalıdır.",
+        "`addToBackStack(null)` kullanıldığında kullanıcı geri tuşuna bastığında uygulama kapanmak yerine önceki Fragment'a döner.",
+        "Ortak bir `ViewModel` üzerinden `MutableLiveData` güncellendiğinde gözlemci (`observe`) olan diğer Fragment arayüzünü otomatik yeniler."
+      ],
+      "examTip": "Yazılılarda 'Activity ile Fragment arasındaki temel farklar nelerdir?' sorusu gelebilir; Fragment'ın bağımsız çalışamadığını, mutlaka bir Activity'ye bağlı olduğunu ve `onCreateView` ile arayüz bağladığını belirt.",
+      "commonMistake": "Fragment içine `findViewById` doğrudan yazmaya çalışmak; oysa `view.findViewById(...)` şeklinde şişirilen kök görünüm üzerinden veya Fragment View Binding ile erişilmelidir.",
+      "textDiagram": "ACTIVITY İÇİNDE FRAGMENT YERLEŞİMİ VE GEÇİŞİ\n+---------------------------------------------------+\n| MainActivity                                      |\n|  +---------------------------------------------+  |\n|  | FragmentContainerView                       |  |\n|  |   [ BirinciFragment ]  <-- replace() -->    |  |\n|  |   (Ortak ViewModel + LiveData veri akışı)   |  |\n|  +---------------------------------------------+  |\n|  [ Sekme 1 Butonu ]        [ Sekme 2 Butonu ]     |\n+---------------------------------------------------+"
+    },
+    {
+      "heading": "Android İzin Modeli, Tehlikeli İzinler ve ActivityResultLauncher",
+      "coreIdea": "Kullanıcı gizliliğini korumak amacıyla Android izinleri normal ve tehlikeli (dangerous) olarak ikiye ayrılır. İnternet erişimi gibi normal izinlerin `AndroidManifest.xml` dosyasına `<uses-permission>` etiketiyle yazılması yeterlidir. Ancak harici depolama okuma, kamera veya konum gibi kişisel verilere dokunan tehlikeli izinler için uygulama çalışırken kullanıcıya sistem onay penceresi çıkarılmalıdır. Güncel Android sürümlerinde izin ve galeri sonucu almak için `ActivityResultLauncher` kaydedilir; kullanıcı daha önce reddettiyse gerekçeyi açıklayan bir `Snackbar` gösterip ardından izin penceresini tekrar tetiklemek en iyi kullanıcı deneyimini sunar.",
+      "bulletPoints": [
+        "İzin kontrolü `ContextCompat.checkSelfPermission(...) == PackageManager.PERMISSION_GRANTED` ile yapılır.",
+        "Kullanıcıya izin nedenini açıklamak gerektiğinde `ActivityCompat.shouldShowRequestPermissionRationale(...)` metodu kontrol edilir.",
+        "`ActivityResultLauncher` nesnesi `onCreate()` veya sınıf düzeyinde tanımlanmalıdır; tıklama anında geç kaydedilirse hata verir.",
+        "İzin reddedildiğinde uygulamayı kapatmak yerine ilgili özelliği devre dışı bırakıp kullanıcıyı bilgilendirmek gerekir."
+      ],
+      "examTip": "Sınavda 'Tehlikeli bir izni yalnızca AndroidManifest.xml dosyasına yazmak neden yeterli değildir?' sorusuna çalışma zamanı (runtime) onayının zorunlu olduğunu ve `ActivityResultLauncher` kullanıldığını yaz.",
+      "commonMistake": "`registerForActivityResult` çağrısını butonun `onClick` metodu içine yazmak; Android yaşam döngüsü gereği başlatıcı mutlaka `STARTED` durumundan önce kaydedilmelidir.",
+      "codeExample": "// İzin isteme ve sonuç alma (MainActivity.java)\nActivityResultLauncher<String> izinBaslatici = registerForActivityResult(\n    new ActivityResultContracts.RequestPermission(),\n    izinVerildiMi -> {\n        if (izinVerildiMi) {\n            galeriAc();\n        } else {\n            Toast.makeText(this, \"Galeri için izin gerekli\", Toast.LENGTH_SHORT).show();\n        }\n    }\n);\n\nif (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)\n        != PackageManager.PERMISSION_GRANTED) {\n    izinBaslatici.launch(Manifest.permission.CAMERA);\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir Android projesinde `activity_detay.xml` dosyası için View Binding etkinleştirildiğinde Android Studio'nun otomatik oluşturacağı bağlama sınıfının adı hangisidir?",
+      "options": [
+        "DetayActivityBinding",
+        "ActivityDetayBinding",
+        "LayoutDetayBinding",
+        "ViewDetayBinding"
+      ],
+      "correctIndex": 1,
+      "explanation": "View Binding, XML dosya adını alt çizgilerden ayırıp PascalCase biçimine çevirerek sonuna `Binding` ekler; bu nedenle `activity_detay.xml` için `ActivityDetayBinding` üretilir."
+    },
+    {
+      "question": "Bir Activity'den başka bir Activity'ye `Intent` ile öğrenci numarası gönderen yazılımcı `intent.putExtra(\"ogrNo\", 412)` yazmıştır. Hedef Activity'de bu değeri doğru okuyan kod hangisidir?",
+      "options": [
+        "`getIntent().getStringExtra(\"ogrNo\")`",
+        "`getIntent().getIntExtra(\"ogrNo\", 0)`",
+        "`getIntent().getBooleanExtra(\"ogrNo\", false)`",
+        "`findViewById(R.id.ogrNo)`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gönderilen değer tam sayı (`int`) olduğu için hedef tarafta aynı anahtarla (`\"ogrNo\"`) birlikte varsayılan değer alan `getIntExtra(\"ogrNo\", 0)` çağrılmalıdır."
+    },
+    {
+      "question": "Uygulama başlatıcı (launcher) ikonlarının farklı ekran yoğunluklarında net görünmesi için ikona ait dosyalar `res` klasörü içindeki hangi dizinde saklanır?",
+      "options": [
+        "`res/values`",
+        "`res/layout`",
+        "`res/mipmap`",
+        "`res/raw`"
+      ],
+      "correctIndex": 2,
+      "explanation": "Android'de uygulama ikonları tüm yoğunluk kırılımlarıyla birlikte `res/mipmap` klasöründe tutulur ve `AndroidManifest.xml` içinden `@mipmap/...` ile referanslanır."
+    },
+    {
+      "question": "`FragmentTransaction` kullanarak ekrandaki bir Fragment'ı yenisiyle değiştirdikten sonra değişikliğin ekrana yansıması için hangi metodun çağrılması zorunludur?",
+      "options": [
+        "`transaction.finish()`",
+        "`transaction.commit()`",
+        "`transaction.start()`",
+        "`transaction.bind()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`replace` veya `add` gibi Fragment işlem adımları ancak `commit()` çağrıldığında işleme alınarak arayüze uygulanır."
+    },
+    {
+      "question": "Kamera veya konum gibi tehlikeli (dangerous) izinler kullanıcıdan istenirken eski `onActivityResult` yerine önerilen güncel sınıf aşağıdakilerden hangisidir?",
+      "options": [
+        "`ActivityResultLauncher`",
+        "`BroadcastSender`",
+        "`GradleWrapper`",
+        "`LayoutInflater`"
+      ],
+      "correctIndex": 0,
+      "explanation": "Modern Android sürümlerinde çalışma zamanı izinleri ve alt ekran sonuçları `registerForActivityResult` ile oluşturulan `ActivityResultLauncher` üzerinden yönetilir."
+    }
+  ]
+}

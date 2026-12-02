@@ -1,0 +1,250 @@
+{
+  "id": "12-bilisim-sm-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sosyal Medya",
+  "unitNumber": 1,
+  "title": "E-Ticaret",
+  "estimatedMinutes": 55,
+  "summaryCards": [
+    {
+      "heading": "Ticaretin Tarihsel Dönüşümü ve E-Ticaret Kavramı",
+      "coreIdea": "İnsanların kazanç elde etmek amacıyla mal veya hizmet alıp satmasına ticaret denir. Takasla başlayan bu süreç paranın icadı, kervan yolları, denizcilik, Sanayi Devrimi ve lojistik ağlarıyla büyümüş; internetin yaygınlaşmasıyla birlikte elektronik ortama taşınarak e-ticaret adını almıştır. Dünya Ticaret Örgütü, OECD ve Avrupa Birliği gibi kuruluşlar e-ticareti kısaca dijital verilerin (metin, ses, video) işlenip iletildiği ağlar üzerinden ürün ve hizmetlerin tanıtımı, satışı ve ödemesinin çevrimiçi yapılması olarak tanımlar.",
+      "bulletPoints": [
+        "Geleneksel ticaretten en temel farkı, alıcı ile satıcının fiziki olarak karşı karşıya gelmeden işlemi ağ üzerinden tamamlamasıdır.",
+        "E-ticaret yalnızca bilişim sektörüne özgü değildir; gıdadan tekstile, eğitimden turizme her sektördeki işletme ürünlerini internetten satabilir.",
+        "Akıllı telefonlar, mobil uygulamalar ve güvenli ödeme sistemlerindeki gelişmeler e-ticareti bir seçenekten zorunluluğa dönüştürmüştür.",
+        "Türkiye'de ve dünyada e-ticaret girişimcilerine eğitim, sertifika, danışmanlık ve hibe gibi çeşitli kurumsal destekler sunulmaktadır."
+      ],
+      "examTip": "Yazılı sınavda geleneksel ticaret ile e-ticaret arasındaki temel farklar ile DTÖ veya OECD tanımlarındaki ortak nokta (telekomünikasyon/elektronik ağ üzerinden ticari işlem) sorulabilir.",
+      "commonMistake": "Bir e-ticaret sitesinde sadece ürün incelemeyi veya reklam izlemeyi e-ticaret işlemi sanmak; e-ticaret için satın alma ve ticari işlem iradesi gerekir.",
+      "textDiagram": "TİCARETİN EVRİMİ VE E-TİCARET TANIM ÇERÇEVESİ\n  Takas -> Para -> Kervan/Denizcilik -> Sanayi & Lojistik -> İnternet (E-Ticaret)\n\n  +-------------------------------------------------------------------+\n  |                 E-TİCARETİN TEMEL BİLEŞENLERİ                     |\n  |  [Web / Mobil Platform] + [Ödeme Yöntemi] + [Teslimat / Hizmet]   |\n  |  Amaç: Fiziksel buluşma olmadan kazanç amaçlı mal/hizmet satışı   |\n  +-------------------------------------------------------------------+"
+    },
+    {
+      "heading": "E-Ticaretin Müşteri ve Satıcı Açısından Avantaj ve Dezavantajları",
+      "coreIdea": "Elektronik ticaret, alıcı ve satıcı taraflarına önemli kolaylıklar sunduğu kadar dikkat edilmesi gereken riskler de barındırır. Müşteri bulunduğu yerden ulaşım masrafı yapmadan 7/24 fiyat ve yorum karşılaştırması yapabilirken, ürünü eline alıp deneyememe ve kargo bekleme gibi sınırlamalarla karşılaşır. Satıcı ise kira ve personel giderlerini düşürüp küresel müşterilere erişebilirken, yüksek rekabet ve pazar yeri komisyonlarıyla mücadele etmek zorundadır.",
+      "bulletPoints": [
+        "Müşteri avantajları: Zaman ve ulaşım tasarrufu, geniş ürün çeşitliliği, fiyat/kalite kıyaslama ve diğer kullanıcı yorumlarını okuma imkânı.",
+        "Müşteri dezavantajları: Ürüne dokunamama/deneyememe, kargo bekleme süresi, defolu veya yanlış ürün gelme olasılığı ve güvenlik endişeleri.",
+        "Satıcı avantajları: 7/24 açık mağaza, düşük kira/depo/personel maliyeti, coğrafi sınırların kalkması ve çoklu kanaldan hızlı güncelleme.",
+        "Satıcı dezavantajları: Yüz yüze ikna şansının olmaması, yüksek iade oranları, sert fiyat rekabeti ve platform komisyon giderleri."
+      ],
+      "examTip": "Sınavlarda 'Müşteri ve satıcı açısından e-ticaretin 3 avantajı ve 3 dezavantajını yazınız' sorusu klasiktir; maddeleri alıcı ve satıcı diye iki sütuna ayırarak net yaz.",
+      "commonMistake": "Kargo bekleme süresini satıcı dezavantajı, yüksek iade oranını ise müşteri avantajı gibi tarafları karıştırarak sınıflandırmak.",
+      "textDiagram": "MÜŞTERİ VE SATICI AÇISINDAN E-TİCARET DENGESİ\n+---------------------------+-----------------------------------------+\n| Taraf                     | Avantaj (+)         | Dezavantaj (-)    |\n+---------------------------+---------------------+-------------------+\n| Müşteri (Alıcı)           | Hız, fiyat kıyas,   | Dokunamama, kargo |\n|                           | yorum okuma, ucuzluk| süresi, veri riski|\n+---------------------------+---------------------+-------------------+\n| Satıcı (İşletme)          | 7/24 satış, düşük   | Yüksek iade, sert |\n|                           | gider, küresel pazar| rekabet, komisyon |\n+---------------------------+---------------------+-------------------+"
+    },
+    {
+      "heading": "Ürünün Niteliğine ve Taraflara Göre E-Ticaret Türleri",
+      "coreIdea": "E-ticaret modelleri, satılan ürünün teslim biçimine ve alışverişi yapan tarafların kimliğine göre sınıflandırılır. Teslimatı ve ödemesi tamamen internet üzerinden anında biten dijital ürün ve hizmetler doğrudan e-ticaret sayılırken, ödemesi çevrimiçi yapılıp kargo veya kurye ile fiziksel olarak gönderilenler dolaylı e-ticaret grubuna girer. Taraflara göre ise işletmeler arası B2B, işletmeden tüketiciye B2C, tüketiciler arası C2C, işletmeden kamuya B2G ve tüketiciden kamuya C2G modelleri öne çıkar.",
+      "bulletPoints": [
+        "Doğrudan e-ticaret: Yazılım lisansı, dijital oyun, çevrimiçi kurs, müzik veya uzaktan görüntülü doktor muayenesi gibi fiziki kargo gerektirmeyen satışlardır.",
+        "Dolaylı e-ticaret: İnternetten sipariş edilip ödemesi yapılan kitabın kargoyla gelmesi ya da temizlik hizmetinin adreste verilmesidir.",
+        "B2B (İşletmeden İşletmeye) toptancı-perakendeci tedarikini; B2C (İşletmeden Tüketiciye) ise markaların son kullanıcıya yaptığı perakende satışı kapsar.",
+        "C2C (Tüketiciden Tüketiciye) ikinci el ve el emeği ürün satışlarında; B2G kamu ihalelerinde (EKAP); C2G ise bireylerin vergi/harç ödemelerinde (GİB) görülür."
+      ],
+      "examTip": "Yazılılarda verilen örneklerin hangi türe girdiğini bulman istenir: EKAP ihaleleri -> B2G, GİB vergi ödeme -> C2G, ikinci el satış sitesi -> C2C, yazılım anahtarı alma -> Doğrudan e-ticaret.",
+      "commonMistake": "Otel rezervasyonu veya fiziksel ürün siparişini doğrudan e-ticaret sanmak; fiziksel hizmet veya kargo teslimatı içeren işlemler dolaylı e-ticarettir.",
+      "textDiagram": "E-TİCARET TÜRLERİ SINIFLANDIRMASI\n1) ÜRÜNÜN NİTELİĞİNE GÖRE\n   - Doğrudan E-Ticaret : Ödeme + Teslimat çevrimiçi (Yazılım, oyun, e-muayene)\n   - Dolaylı E-Ticaret  : Ödeme çevrimiçi, teslimat kargo/yerinde (Kitap, koltuk yıkama)\n\n2) TARAFLARA GÖRE MODELLER\n   - B2B (Business to Business)   : Toptancı -> Mağaza (Toplu tedarik)\n   - B2C (Business to Consumer)   : Mağaza -> Birey (Perakende alışveriş)\n   - C2C (Consumer to Consumer)   : Birey -> Birey (İkinci el, el yapımı ürün)\n   - B2G (Business to Government) : Şirket -> Devlet (EKAP ihaleleri, SGK)\n   - C2G (Customer to Government) : Vatandaş -> Devlet (Vergi, ceza, harç)"
+    },
+    {
+      "heading": "E-Ticaretin İşleyiş Süreci: Alıcı ve Satıcı Perspektifi",
+      "coreIdea": "Alıcı gözünden bakıldığında e-ticaret; siteye girme, ürün arama, sepete ekleme, ödeme yapma ve kargoyu bekleme gibi basit beş adımdan oluşur. Ancak arka planda ödeme sistemleri, bankalar, sunucular, tedarik, stok ve lojistik birbiriyle kusursuz entegre biçimde çalışır. Satıcı ise kendi sitesini kurup bankadan sanal POS ve kargo anlaşması almak ya da hazır pazar yeri platformlarına üye olarak komisyon karşılığı mevcut ödeme ve kargo altyapısından yararlanmak durumundadır.",
+      "bulletPoints": [
+        "Alıcı işlem sırası: Siteye giriş -> Ürün arama -> Sepete ekleme -> Ödeme yöntemi seçimi -> Kargo/kurye teslimatı.",
+        "Kendi sitesini kuran satıcı sanal POS başvurusu yapmalı ve kargo firmalarıyla bireysel gönderim anlaşması imzalamalıdır.",
+        "Hazır pazar yerlerine üye olan satıcılar ise ödeme ve lojistik altyapısını platform üzerinden hazır kullanarak yalnızca ürün görseli ve bilgisi yükler.",
+        "Sosyal medya üzerinden yapılan satışlarda çevrimiçi ödemeye güvenmeyen müşteriler için kapıda ödeme seçeneği sıkça sunulur."
+      ],
+      "examTip": "Alışveriş adımlarının doğru sıralaması ve kendi sitesini kuran satıcı ile pazar yeri satıcısının sorumluluk farkı (sanal POS ve kargo anlaşması) sınavda sık sorulur.",
+      "commonMistake": "Hazır pazar yerlerinde satış yapan bir girişimcinin de bankalardan ayrı ayrı sanal POS alması gerektiğini düşünmek.",
+      "textDiagram": "ALICI VE SATICI İŞLEM AKIŞI\nALICI: [Siteye Gir] -> [Ürün Ara] -> [Sepete Ekle] -> [Ödeme Yap] -> [Kargo Bekle]\n\nSATICI:\n  Seçenek A (Kendi Sitesi) : Kurulum -> Sanal POS Al -> Kargo Anlaş -> Ürün Ekle\n  Seçenek B (Pazar Yeri)   : Üye Ol  -> Platform POS'u -> Anlaşmalı Kargo -> Ürün Ekle"
+    },
+    {
+      "heading": "E-Ticaret İş Planı, Fiziki Plandan Farkları ve SWOT Analizi",
+      "coreIdea": "Plansız ve yalnızca fiyatları düşürerek rekabet etmeye çalışan birçok sanal mağaza ilk yılını doldurmadan kapanır. E-ticaret iş planı; işletmenin hedeflerini, kuruluş adımlarını, pazarlama yöntemlerini, operasyon sürecini ve finansal öngörülerini içeren yol gösterici belgedir. Fiziki mağaza planlarındaki bina ruhsatı, kira yönetmeliği ve yerel sokak reklamları yerine arama motoru görünürlüğü, anahtar kelime stratejisi ve küresel hedef kitle analizine odaklanır.",
+      "bulletPoints": [
+        "Genel Özet bölümü planın vitrinidir; yatırımcı ve iş ortaklarının dikkatini çekmek için amaç, ürün, kanal, maliyet ve hedefleri özetler.",
+        "Şirket ve Marka Tanıtımı kısmında marka adının tescil durumu, alan adı ve sosyal medya kullanıcı adı uygunluğu mutlaka kontrol edilir.",
+        "Sektör Araştırmasında rakiplerin mağazaları ve fiyat politikaları incelenir; SWOT analizi ile güçlü/zayıf yönler ile fırsat/tehditler belirlenir.",
+        "Operasyon Planı tedarik, kargo, depolama/stok ve çoklu pazar yeri entegrasyonunu; Finansal Planlama ise sermaye, gider ve kâr tahminlerini kapsar."
+      ],
+      "examTip": "SWOT analizinin açılımını (Strengths, Weaknesses, Opportunities, Threats) ve İş Planının bölümlerini (Genel Özet, Marka Tanıtımı, Sektör, Pazarlama, Operasyon, Finans) sırasıyla bil.",
+      "commonMistake": "E-ticaret iş planında bina uygunluğu veya yerel cadde kirası gibi fiziki mağaza prosedürlerini öncelikli adım olarak yazmak.",
+      "textDiagram": "E-TİCARET İŞ PLANI ADIMLARI VE SWOT MATRİSİ\n[1. Genel Özet] -> [2. Şirket & Marka] -> [3. Sektör & SWOT]\n       |                                           |\n[6. Maliyet & Finans] <- [5. Operasyon Planı] <- [4. Pazarlama Planı]\n   (Gelir/Gider)         (Tedarik/Kargo/Stok/Entegrasyon)\n\nSWOT ANALİZİ: (S) Güçlü Yönler | (W) Zayıf Yönler | (O) Fırsatlar | (T) Tehditler"
+    },
+    {
+      "heading": "E-Ticarette Pazarlama Araçları ve Ücretli / Ücretsiz Kanallar",
+      "coreIdea": "Artan rekabet ortamında doğru müşteriye en düşük maliyetle ulaşmak için uzmanlaşmış pazarlama yazılımları ve kanalları kullanılır. Arama motorlarında üst sıralara çıkmak için ücretsiz ve uzun vadeli SEO (Arama Motoru Optimizasyonu) ile ücretli reklam temelli SEM/PPC (Tıklama Başı Ödeme) modelleri birlikte değerlendirilir. Ayrıca e-posta sistemleri, sosyal medya yönetim panelleri, kullanıcı tıklamalarını izleyen analiz/haritalandırma yazılımları, proje yönetim araçları ve CRM sistemleri pazarlama verimliliğini artırır.",
+      "bulletPoints": [
+        "SEO ücretsiz ve kalıcı sonuçlar üretirken zaman ister; PPC (arama motoru reklamı) hızlı sonuç verir ancak yanlış anahtar kelime seçimi maliyeti artırır.",
+        "Sosyal medya yönetim araçları birden fazla hesabı tek panelden yönetip planlı saatlerde paylaşım yapmayı ve istatistik almayı sağlar.",
+        "E-posta pazarlama araçları yüksek tıklanma geri dönüşü sunar; profesyonel kurumsal adres üzerinden açılma ve yönlendirme oranlarını raporlar.",
+        "Analiz ve haritalandırma araçları ziyaretçi tıklamalarını ve sayfada kalma sürelerini ölçerken, CRM yazılımları müşteri formları ve yeniden pazarlamayı yönetir."
+      ],
+      "examTip": "SEO (ücretsiz, organik sıralama) ile SEM/PPC (ücretli arama reklamı) farkını ve CRM'in (Müşteri İlişkileri Yönetimi) e-ticaretteki görevini mutlaka karıştırmadan açıkla.",
+      "commonMistake": "SEO çalışmalarını arama motoruna reklam parası ödeyerek en üstte çıkmak sanmak; reklam ücreti ödenen yöntem SEM/PPC'dir.",
+      "textDiagram": "PAZARLAMA KANALLARI VE ARAÇ KATEGORİLERİ\n+------------------------------+--------------------------------------+\n| ÜCRETLİ KANALLAR             | ÜCRETSİZ KANALLAR                    |\n| - PPC (Tıklama Başı Ödeme)   | - SEO (Arama Motoru Optimizasyonu)   |\n| - Arama Motoru Reklamları    | - İçerik Pazarlama                   |\n| - Sosyal Medya Reklamları    | - Organik Sosyal Medya Paylaşımları  |\n| - Influencer İş Birlikleri   |                                      |\n+------------------------------+--------------------------------------+\nDESTEK ARAÇLARI: Sosyal Medya | E-Posta | SEO/SEM | Analiz-Harita | Proje | CRM"
+    },
+    {
+      "heading": "Elektronik Pazarlama Yöntemleri ve Viral Yayılım",
+      "coreIdea": "İnternet tabanlı işletmeler hedef kitlelerini alışverişe yönlendirmek için dokuz temel elektronik pazarlama tekniğinden yararlanır. Sponsorlu arama sonuçlarından görsel banner reklamlarına, indirim kazandıran referans/ödül programlarından sepette unutulan ürün hatırlatmalarına kadar farklı yöntemler uygulanır. Özellikle takipçi kitlesi yüksek içerik üreticileriyle yapılan etkili pazarlama ve kullanıcıların kendi isteğiyle paylaştığı düşük maliyetli viral pazarlama kampanyaları marka bilinirliğini hızla büyütür.",
+      "bulletPoints": [
+        "Arama motoru pazarlaması sponsorlu bağlantılarla üst sıra sağlar; görüntülü reklam ise banner, kenar çubuğu ve kısa video afişleri kullanır.",
+        "E-posta pazarlaması sepet hatırlatma ve kampanyalarda etkilidir, ancak aşırı sık gönderim spam (istenmeyen posta) algısı yaratmamalıdır.",
+        "Etkili pazarlamada ürünler influencer, blogger ve içerik üreticilerine ulaştırılır; ortaklık (affiliate) modelinde ise yönlendirilen satıştan komisyon verilir.",
+        "İzinli pazarlama kullanıcının onayıyla form/anket üzerinden ilerler; viral pazarlama ise sadece hedef kitlenin değil tüm halkın paylaşımıyla yayılır."
+      ],
+      "examTip": "Sınavda bir senaryo verilip (örneğin 'Ünlü bir oyuncunun canlı yayında ürünü tanıtması') bunun Etkili Pazarlama olduğu veya düşük maliyetle halk tarafından yayılan reklamın Viral Pazarlama olduğu sorulur.",
+      "commonMistake": "Viral pazarlamayı zararlı yazılım/virüs bulaştırma yöntemi veya en yüksek bütçeli pazarlama tekniği sanmak; oysa düşük maliyetlidir ve adını yayılma hızından alır.",
+      "textDiagram": "BAŞLICA ELEKTRONİK PAZARLAMA YÖNTEMLERİ\n  [Arama Motoru (Sponsor)]  -> Anahtar kelimeyle üst sırada çıkma\n  [Görüntülü Reklam]        -> Banner, kenar afişi, animasyon\n  [Üyelik/Referans/Ödül]    -> Hediye çeki ve davet indirimi\n  [E-Posta Pazarlama]       -> Sepet bildirimi (Spam olmamalı)\n  [Etkili Pazarlama]        -> Influencer / Blogger tanıtımı\n  [Ortaklık (Affiliate)]    -> Yönlendirme bağlantısı + satış komisyonu\n  [İzinli Pazarlama]        -> Kullanıcı onaylı anket ve ilgi alanı iletisi\n  [Viral Pazarlama]         -> Düşük maliyetli, halkın gönüllü paylaşımıyla yayılım"
+    },
+    {
+      "heading": "E-Ticaret Altyapı Bileşenleri: Donanım, Yazılım ve Ağ",
+      "coreIdea": "Bir e-ticaret sitesinin 7/24 kesintisiz çalışabilmesi için donanım, yazılım ve ağ bileşenlerinin uyumlu biçimde bir arada işlemesi gerekir. Donanım katmanında kesintisiz çalışan sunucular ve yedekleme üniteleri; yazılım katmanında yönetim sistemleri, analitik araçlar, aracı katman (middleware) ve API'ler yer alır. Ağ katmanında ise internet bağlantısı, güvenlik duvarları, aşırı trafikte yükü sunuculara dağıtan yük dengeleyici ve sayısal IP adreslerini okunabilir isimlere çeviren DNS sistemi bulunur.",
+      "bulletPoints": [
+        "Donanım bileşenleri: Bilgisayarlar, yönlendiriciler, veri merkezleri ve veri tabanı, web, dosya, DNS, e-posta, proxy, VPN gibi özel amaçlı sunucular.",
+        "Middleware (ara uygulama), kullanıcı isteğini sunucuya, sunucu yanıtını kullanıcıya ileten köprüdür; API ise iki sistem arasındaki kontrollü veri erişim arayüzüdür.",
+        "Güvenlik duvarı ağ trafiğini kurallara göre süzerken, yük dengeleyici (load balancer) gelen yoğun istekleri sunuculara paylaştırarak çökmeyi önler.",
+        "DNS (Alan Adı Sistemi), hatırlanması zor sayısal IP adreslerini alan adlarıyla eşleştirerek erişimi kolaylaştırır."
+      ],
+      "examTip": "Yazılılarda 'Gelen talepleri kaynaklar arasında paylaştırarak performansı artıran ağ bileşeni nedir?' sorusunun cevabı Yük Dengeleyici (Load Balancer), IP'yi isme çeviren ise DNS'tir.",
+      "commonMistake": "Yük dengeleyici ile DNS'in görevlerini karıştırmak veya Middleware'in doğrudan tek başına işlem başlatan bağımsız bir sunucu olduğunu sanmak.",
+      "textDiagram": "E-TİCARET ALTYAPI MİMARİSİ (3 TEMEL KATMAN)\n+-------------------+--------------------+--------------------------+\n| DONANIM           | YAZILIM            | AĞ                       |\n+-------------------+--------------------+--------------------------+\n| - Web/DB/Mail     | - Yönetim (ERP/CMS)| - İnternet Bağlantısı    |\n|   Sunucuları      | - Analitik Araçlar | - Güvenlik Duvarı        |\n| - Yedekleme/Güç   | - Middleware       | - Yük Dengeleyici        |\n| - Veri Merkezleri | - API Arayüzleri   | - DNS & Güvenlik Servisi |\n+-------------------+--------------------+--------------------------+"
+    },
+    {
+      "heading": "Altyapı Seçim Yöntemleri ve Hazır E-Ticaret Yazılım Paketleri",
+      "coreIdea": "Girişimciler bütçe ve teknik ekip durumuna göre e-ticaret altyapısını satın alma, kiralama veya pazar yerlerine üye olma yöntemlerinden biriyle kurar. Doğru altyapının esnek, ölçeklenebilir, güvenli, 24 saat destekli ve SEO uyumlu olması gerekir. Yazılım tarafında ise ücretsiz açık kaynaklı paketler (düşük giriş maliyeti ama güvenlik kullanıcıya ait), ücretli kiralık/satın alınan paketler ve tamamen kuruma özel geliştirilen yazılımlar arasında maliyet-bağımsızlık dengesi gözetilir.",
+      "bulletPoints": [
+        "Küçük girişimciler altyapı maliyeti olmadan komisyonla satış yapmak için pazar yerlerine üyeliği; orta ölçekliler ise teknik ekip gerektirmeyen kiralamayı seçer.",
+        "Altyapı seçiminde esneklik, kullanılabilirlik, artan yükte çökmeme (ölçeklenebilirlik), ürün limiti ve 7/24 teknik destek temel ölçütlerdir.",
+        "Ücretsiz açık kaynak kodlu paketlerde giriş maliyeti yoktur ve tasarım esnektir; ancak güvenlik, güncelleme ve teknik destek sorumluluğu kullanıcıdadır.",
+        "Kiralama paketlerinde bakım ve güvenlik sağlayıcı firmaya aittir ama entegrasyon sınırlıdır; firmaya özel yazılımlarda ise yüksek maliyet karşılığı tam bağımsızlık elde edilir."
+      ],
+      "examTip": "Kiralama yönteminde teknik bilgi gerekmeyip firmaya bağımlılık oluştuğunu, açık kaynakta ise ücretsiz olmasına rağmen teknik bakım ve güvenlikten işletmenin sorumlu olduğunu vurgula.",
+      "commonMistake": "Ücretsiz açık kaynak e-ticaret yazılımlarının bakım, güvenlik ve teknik destek açısından da tamamen ücretsiz ve sorunsuz olduğunu düşünmek.",
+      "textDiagram": "ALTYAPI VE YAZILIM PAKETİ KARŞILAŞTIRMASI\n  Pazar Yeri Üyeliği   -> Kurulum yok, komisyon var, altyapı platforma ait\n  Ücretsiz Açık Kaynak -> Giriş maliyeti yok, esnek, güvenlik/destek SENDE\n  Ücretli Kiralama     -> Teknik bilgi gerekmez, bakım firmada, entegrasyon kısıtlı\n  Satın Alma / Özel    -> Yüksek ilk maliyet, tam entegrasyon ve tam esneklik"
+    },
+    {
+      "heading": "E-Ticarette Güvenlik Tehditleri ve Koruma Teknolojileri",
+      "coreIdea": "Alıcı ile satıcının yüz yüze gelmediği e-ticarette veri ve ödeme güvenliği en kritik unsurdur. Kimlik avı, kredi kartı sahtekârlığı, veri tabanı silme ve DDoS saldırılarına karşı uluslararası standartlarda koruma sağlanmalıdır. Bu kapsamda HTTPS/SSL şifrelemesi, kart işlemlerine özel SET protokolü, IP/Port filtreleyen güvenlik duvarları, saldırıları izleyip durduran IDS/IPS sistemleri, disk arızalarına karşı RAID5, 3D Secure, PCI DSS standardı, TOBB Güven Damgası ve sızma testleri uygulanır.",
+      "bulletPoints": [
+        "HTTPS ve SSL sertifikası tarayıcı ile sunucu arasındaki veriyi şifreler; tarayıcıda kilit simgesi görünür ve bankalar sanal POS için SSL şartı arar.",
+        "SET protokolü yalnızca kredi/banka kartı ödemelerinde tarafları dijital imzayla doğrular; 3D Secure ise cep telefonuna tek kullanımlık SMS onay kodu gönderir.",
+        "Güvenlik duvarı paket trafiğini süzerken; IDS saldırıları tespit edip kaydeder, IPS ise ağdaki tehditleri aktif biçimde engeller.",
+        "RAID5 en az üç diskle hata toleransı sağlayıp disk arızasında veri kaybını önler; PCI DSS kart güvenliği standardını, Güven Damgası ise asgari güvenlik kalitesini belgeler."
+      ],
+      "examTip": "Sınavda en sık karıştırılan kavramlar: 3D Secure (SMS doğrulama) ile RAID5 (en az 3 diskle yedekleme/hata toleransı) ve IDS (tespit) ile IPS (engelleme) farklarıdır.",
+      "commonMistake": "3D Secure'un sunucudaki verileri yedekleyen bir sistem olduğunu sanmak; yedekleme ve hata toleransını sağlayan yapı RAID5'tir.",
+      "textDiagram": "E-TİCARET GÜVENLİK KATMANLARI\n  [İletişim]   HTTPS / SSL   -> Sunucu-istemci verisini şifreler (Sanal POS şartı)\n  [Ödeme]      SET / 3D Sec. -> Kart şifreleme + SMS onay + PCI DSS standardı\n  [Ağ]         Firewall      -> IP, Port, İçerik filtreleme (DDoS engelleme)\n  [Saldırı]    IDS / IPS     -> IDS tespit & kayıt eder, IPS aktif engeller\n  [Depolama]   RAID5         -> En az 3 diskle hata toleransı ve kesintisiz çalışma\n  [Denetim]    Sızma Testi   -> Açıkları önceden bulma | Güven Damgası (TOBB)"
+    },
+    {
+      "heading": "Site İçi Güvenlik Uygulamaları ve Sosyal Mühendislik",
+      "coreIdea": "Teknik ağ korumalarının yanında site içi yazılım yönetimi ve personel davranışları da e-ticaret güvenliğini doğrudan etkiler. Yönetim paneline güçlü giriş denetimi, korsan/warez temalardan uzak durma, sistemleri güncel tutma, dijital imza kullanma ve kart bilgilerini yerel veri tabanında saklamama hayati önem taşır. Ayrıca teknolojiyi değil insan zaaflarını hedef alarak hileyle şifre ve bilgi sızdıran sosyal mühendislik saldırılarına karşı çalışanların düzenli eğitilmesi ve yetkilendirilmesi gerekir.",
+      "bulletPoints": [
+        "Warez (korsan) tema ve yazılımlar arka planda gizli reklam, izinsiz yönlendirme ve zararlı kod barındırarak siteyi dış kontrol riskine açar.",
+        "Sunucuya yüklenecek dosyalar lisanslı güvenlik yazılımlarıyla taranmalı, eski sürümlerdeki açıkları kapatmak için düzenli güncelleme yapılmalıdır.",
+        "Ödeme sırasında kart bilgileri sitenin veri tabanında tutulmamalı, doğrudan banka veya yetkili ödeme kuruluşu arayüzüne yönlendirilmelidir.",
+        "Sosyal mühendislik teknik açıktan çok insanı kandırmaya dayanır; panel şifreleri asla paylaşılmamalı ve personel sahte güncelleme e-postalarına karşı eğitilmelidir."
+      ],
+      "examTip": "Sosyal mühendisliğin 'insan zaaflarını kullanarak bilgi elde etme' tanımı ile warez temaların güvenlik riski (gizli zararlı kod ve izinsiz bağlantı) yazılı sorularında öne çıkar.",
+      "commonMistake": "Sosyal mühendisliği mutlaka ileri düzey kodlama ve sızma tekniği gerektiren donanımsal bir saldırı türü sanmak.",
+      "textDiagram": "SİTE İÇİ GÜVENLİK VE SOSYAL MÜHENDİSLİKTEN KORUNMA\n  1. Lisanslı Tema/Yazılım  -> Warez kullanma (Arka kapı/zararlı kod riski)\n  2. Güvenli Giriş & Güncelleme -> Yetkili IP/cihaz, güncel yazılım sürümü\n  3. Adres Doğrulama & E-İmza -> Çalıntı kart önleme, belge bütünlüğü kontrolü\n  4. Kart Verisi Tutmama    -> Ödemeyi banka/aracı ödeme sayfasına yönlendir\n  5. İnsan Faktörü          -> Şifre paylaşma, sahte mail/telefon tuzağına düşme"
+    },
+    {
+      "heading": "E-Ticarette Kullanılan Güvenli Ödeme Yöntemleri",
+      "coreIdea": "Kullanıcıların sanal ortamdaki güven tereddütlerini azaltmak için e-ticaret siteleri en az iki veya üç farklı ödeme alternatifini birlikte sunmalıdır. En yaygın yöntem olan kredi ve banka kartı (sanal POS, CVC ve 3D Secure ile) yanında tek kullanımlık limitli sanal kart, aynı banka içi havale, farklı bankalar arası EFT, kapıda ödeme, GSM faturasına yansıyan mobil ödeme, e-cüzdan, e-çek, tek entegrasyonlu çevrimiçi ödeme sistemleri, TR Karekod (QR) ve blockchain tabanlı kripto paralar da kullanılmaktadır.",
+      "bulletPoints": [
+        "Havale aynı bankadaki hesaplar arasında, EFT ise farklı bankalar arasında yapılır; onay süreci yetkili kontrolü gerektirdiğinden gecikebilir.",
+        "Sanal kart asıl karta bağlıdır, kullanıcının belirlediği tek seferlik limit kadar harcama yaptırır ve istenildiğinde hemen silinebilir.",
+        "Kapıda ödeme kart kullanmayanlarda güven sağlar; ancak müşteri adreste bulunmaz veya kargoyu reddederse kargo masrafı satıcıya zarar yazar.",
+        "Çevrimiçi ödeme sistemleri tek entegrasyonla tüm bankaları sunar; QR kod uygulama üzerinden hızlı ödetir; kripto para ise dijital cüzdanlar arası kod aktarımıyla çalışır."
+      ],
+      "examTip": "Havale ile EFT farkını, kapıda ödemenin satıcıya oluşturduğu kargo iade zararını ve sanal kartın limit belirlenebilen yapısını karşılaştırmalı olarak bil.",
+      "commonMistake": "Farklı iki banka arasındaki para transferini havale sanmak (farklı bankalar arası EFT'dir) veya kripto para ödemesi için banka sanal POS'u gerektiğini düşünmek.",
+      "textDiagram": "E-TİCARET ÖDEME YÖNTEMLERİ ÖZETİ\n  Kart & Banka  : Kredi/Banka Kartı (SSL+3D), Sanal Kart (Limitli), Havale/EFT\n  Alternatif    : Elektronik Para, E-Cüzdan, Mobil Ödeme (GSM faturası/bakiye)\n  Fiziki & Kurum: Kapıda Ödeme (Nakit/Kart), E-Çek (B2B dijital imza)\n  Yeni Nesil    : Çevrimiçi Ödeme Sistemleri (Tek panel), TR Karekod (QR), Kripto Para"
+    },
+    {
+      "heading": "E-Ticarette Ulusal Mevzuat ve Uluslararası Hukuki Düzenlemeler",
+      "coreIdea": "İnternetin sınır tanımayan yapısı geleneksel ticaret yasalarının yetersiz kalmasına yol açtığı için hem ulusal hem uluslararası özel düzenlemeler yapılmıştır. Türkiye'de 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun temel çerçeveyi çizerken; aracı hizmet sağlayıcı yönetmelikleri, ETBİS bildirim yükümlülükleri ve Güven Damgası tebliğleri süreci düzenler. Uluslararası düzeyde ise UNCITRAL Model Yasaları ile Avrupa Birliği'nin e-ticaret, e-imza, mesafeli satışlar ve kişisel verilerin korunması (2016/679 GDPR) direktifleri rehberlik eder.",
+      "bulletPoints": [
+        "Türkiye'de temel dört düzenleme: 6563 sayılı Kanun, Hizmet Sağlayıcı/Aracı Hizmet Sağlayıcı Yönetmeliği, ETBİS Tebliği ve Güven Damgası Tebliği.",
+        "Ticari Elektronik İletiler Yönetmeliği, Ürün Güvenliği Kanunu ve Vergi Usul Kanunu gibi mevzuatlara da e-ticaret maddeleri eklenmiştir.",
+        "UNCITRAL (BM Uluslararası Ticaret Hukuku Komisyonu) 1996 Model E-Ticaret Yasası ve 2001 E-İmza Standart Hükümlerini yayımlamıştır.",
+        "AB direktifleri; elektronik sözleşmeleri (2000/31), e-imzayı (1999/93), mesafeli satışları (97/7) ve kişisel verilerin korunmasını (95/46, 2002/58, 2016/679) güvenceye alır."
+      ],
+      "examTip": "Türkiye'de e-ticareti doğrudan düzenleyen temel kanunun numarasını ve adını (6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun) ile UNCITRAL/AB örneklerini not et.",
+      "commonMistake": "E-ticaretin yalnızca tek bir kanunla düzenlendiğini sanmak; vergi, ürün güvenliği, ticari ileti ve sigortacılık gibi çok sayıda yönetmelikte e-ticaret hükümleri bulunur.",
+      "textDiagram": "E-TİCARET HUKUKİ ÇERÇEVESİ\n  ULUSAL TEMEL MEVZUAT (TR)\n   |- 6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun\n   |- Hizmet Sağlayıcı ve Aracı Hizmet Sağlayıcılar Yönetmeliği\n   |- E-Ticaret Bilgi Sistemi (ETBİS) ve Bildirim Yükümlülükleri Tebliği\n   |- Elektronik Ticarette Güven Damgası Hakkında Tebliğ\n  ULUSLARARASI DÜZENLEMELER\n   |- UNCITRAL : Model E-Ticaret Yasası (1996), E-İmza Hükümleri (2001)\n   |- AB       : E-Ticaret (2000/31), E-İmza, Mesafeli Satış, Kişisel Veri (GDPR)"
+    },
+    {
+      "heading": "E-Ticarette Hukuki Sorunlar, Fikri Mülkiyet ve Haksız Rekabet",
+      "coreIdea": "Sınır ötesi çevrimiçi ticarette hangi ülke yasasının geçerli olacağı (yargısal sorunlar), kayıt dışı satışların vergilendirilmesi ve fiziki adresi olmayan dijital ürün mağazalarında tüketici mağduriyeti sıkça gündeme gelir. Ayrıca dijital eserlerin izinsiz dağıtılması telif hakkı ihlaline; izin alınmadan marka, patent veya lisans kullanımı ise fikri mülkiyet suçuna girer. Rakip ürünleri taklit etmek, gerçeğe aykırı reklam yapmak ve aynı alan adının farklı uzantılarıyla müşteriyi yanıltmak da haksız rekabet sayılır.",
+      "bulletPoints": [
+        "Sosyal medya üzerinden şirket kurmadan kapıda ödemeyle ve faturasız yapılan satışlar vergi kaybına ve kayıt dışı ekonomiye yol açar.",
+        "Marka ürünü ayırt eden ad/işareti, patent buluş belgesini, lisans ise başkasının ürününü üretme ya da ticari mal giriş-çıkış iznini ifade eder.",
+        "Haksız rekabet; rakibi kötüleme, sahte kalite belgesi gösterme, ürün risklerini gizleme, iş sırrı sızdırma ve baskıcı satış taktiklerini kapsar.",
+        "Aynı marka adının farklı alan adı uzantılarıyla (.com, .net, .xyz vb.) başkaları tarafından alınması müşteri yönlendirme sorununa yol açabilir."
+      ],
+      "examTip": "Lisans (üretim/ithalat-ihracat izni), Patent (buluş belgesi) ve Marka (ayırt edici ad/işaret) tanımlarını ayırt et; örnek olaylardaki haksız rekabet davranışlarını gerekçesiyle yaz.",
+      "commonMistake": "Ürünle ilgili olası riskleri müşteriye açıkça belirtmeyi haksız rekabet saymak; tam tersine riskleri gizlemek ve yanıltıcı beyanda bulunmak haksız rekabettir.",
+      "textDiagram": "E-TİCARETTE BAŞLICA HUKUKİ RİSKLER\n+-----------------------+---------------------------------------------+\n| Alan                  | Karşılaşılan Temel Sorun                    |\n+-----------------------+---------------------------------------------+\n| Yargı ve Vergi        | Ülke kanunu belirsizliği, faturasız C2C satış|\n| Tüketici Koruma       | Ayıplı mal, fiziki adresi olmayan dijital satıcı|\n| Fikri Mülkiyet        | İzinsiz film/yazılım paylaşımı, sahte lisans|\n| Haksız Rekabet        | Taklit ürün, yanıltıcı reklam, alan adı kapma|\n+-----------------------+---------------------------------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki e-ticaret işlemlerinden hangisi ürünün niteliğine göre 'doğrudan e-ticaret' kapsamında yer alır?",
+      "options": [
+        "Çevrimiçi mağazadan sipariş edilen bilgisayar klavyesinin kargo ile teslim edilmesi",
+        "İnternet üzerinden bir antivirüs yazılımı için dijital lisans anahtarı satın alınması",
+        "E-ticaret sitesinden seçilen koltuk yıkama hizmetinin eve gelen ekipçe yapılması",
+        "Online kitapçıdan alınan romanın kurye aracılığıyla alıcıya ulaştırılması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doğrudan e-ticarette hem ödeme hem de ürün/hizmet teslimatı fiziki bir taşıma olmadan tamamen elektronik ortamda tamamlanır; antivirüs lisans anahtarı bu kapsama girer."
+    },
+    {
+      "question": "Kamu kurumlarının EKAP üzerinden açtığı ihalelere özel şirketlerin çevrimiçi teklif verip ürün/hizmet satışı yapması hangi e-ticaret modeline örnektir?",
+      "options": [
+        "B2C (İşletmeden Tüketiciye)",
+        "C2C (Tüketiciden Tüketiciye)",
+        "B2G (İşletmeden Kamuya)",
+        "C2G (Tüketiciden Kamuya)"
+      ],
+      "correctIndex": 2,
+      "explanation": "İşletmeler ile devlet/kamu kurumları arasında yapılan ihale, tedarik ve kurumsal işlemler B2G (Business to Government) modeli içinde değerlendirilir."
+    },
+    {
+      "question": "Bir e-ticaret sitesinde ağ trafiğini izleyerek yalnızca saldırıları tespit edip kaydeden sistem ile bu tehditleri anlık olarak engelleyen sistem ikilisi aşağıdakilerden hangisidir?",
+      "options": [
+        "DNS ve Yük Dengeleyici",
+        "IDS ve IPS",
+        "RAID5 ve Middleware",
+        "API ve Warez"
+      ],
+      "correctIndex": 1,
+      "explanation": "IDS (Saldırı Tespit Sistemi) tehditleri belirleyip kayıt altına alır; IPS (Saldırı Engelleme Sistemi) ise ağ trafiğini tarayarak tespit edilen saldırıları durdurur."
+    },
+    {
+      "question": "Bankaların sanal POS başvurularında ilk şart olarak aradığı ve tarayıcı adres çubuğunda 'https://' ile kilit simgesinin görünmesini sağlayan güvenlik önlemi hangisidir?",
+      "options": [
+        "SSL Sertifikası",
+        "RAID5 Yapısı",
+        "Sosyal Mühendislik",
+        "Kapıda Ödeme"
+      ],
+      "correctIndex": 0,
+      "explanation": "SSL (Güvenli Soket Katmanı) istemci ile sunucu arasındaki veri aktarımını şifreler ve bağlantının https:// protokolü üzerinden güvenli biçimde gerçekleştiğini doğrular."
+    },
+    {
+      "question": "Hukuken bir buluşun sahibine belirli bir süre izinsiz üretimi ve satışı engelleme hakkı tanıyan belge ile bir ürünü başkası adına üretme izni sırasıyla hangi kavramlardır?",
+      "options": [
+        "Marka - Telif Hakkı",
+        "Patent - Lisans",
+        "Lisans - Marka",
+        "Haksız Rekabet - Patent"
+      ],
+      "correctIndex": 1,
+      "explanation": "Devlet tarafından buluş sahibine verilen koruma belgesi patent, hukuken bir ürünü başkası adına üretme (veya ticari mal giriş-çıkış) izni ise lisans olarak adlandırılır."
+    }
+  ]
+}

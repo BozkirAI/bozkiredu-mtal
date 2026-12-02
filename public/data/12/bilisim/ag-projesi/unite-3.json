@@ -1,0 +1,178 @@
+{
+  "id": "12-bilisim-ap-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Projesi",
+  "unitNumber": 3,
+  "title": "Ağ Cihazları Yapılandırma Projesi",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Yapılandırma Projelerinde Ön Fizibilite ve Planlama",
+      "coreIdea": "Birden fazla şubesi bulunan bir şirketin ağ cihazlarını yapılandırmadan önce taleplerin fizibilite çalışmasıyla somut bir planlama çizelgesine dönüştürülmesi gerekir. İhtiyaçlar doğrultusunda her şubedeki yönetici ve çalışan bilgisayar sayıları, kullanılacak yönlendirici, anahtar, kabin ve erişim noktası adetleri, kablo ile kablo kanalı metrajları ve RJ45 jak sayıları hesaplanır. Ayrıca çok katlı bir binada sistem odasının tüm odalara yakın ve güvenli orta bir katta seçilmesi hem kablo metrajını düşürür hem de erişim noktasının kapsama alanını iyileştirir.",
+      "bulletPoints": [
+        "Fizibilite çalışmasında işletme beklentileri (şube iletişimi, otomatik IP, uzaktan erişim kısıtı, Wi-Fi) maddelenir.",
+        "Sistem odasının binanın orta katında ve güvenli bir odada seçilmesi kablo ile kanal maliyetini azaltır.",
+        "Zaman (örneğin 3 hafta), bütçe ve teknik donanım gereksinimleri kurulum başlamadan çizelgeye dökülür."
+      ],
+      "examTip": "Yazılı sınavlarda örnek bir işletme senaryosu verilerek sistem odasının neden orta katta konumlandırıldığı ve malzeme listesinin nasıl çıkarıldığı sorulabilir.",
+      "commonMistake": "Yönetici ve çalışanların ayrı ağlara bölüneceği senaryolarda cihaz kurulumuna geçmeden port dağılımını planlamamak.",
+      "textDiagram": "ŞUBE AĞ PLANLAMA ÖZETİ\n|-- Talepler   : Şubeler arası bağlantı + DHCP + Telnet kısıtı + Wi-Fi\n|-- Donanım    : Router + Switch + Kabin + Access Point + CAT5/6 + RJ45\n+-- Konum      : Merkezi katta güvenli sistem odası -> Düşük kablo maliyeti"
+    },
+    {
+      "heading": "Yönlendirici Üzerinde DHCP Sunucu ve IP Havuzu Yapılandırması",
+      "coreIdea": "Ağdaki bilgisayarların ve kablosuz cihazların IP adresi, alt ağ maskesi, varsayılan ağ geçidi ve DNS bilgilerini otomatik alabilmesi için yönlendirici üzerinde DHCP havuzu (pool) tanımlanır. Yapılandırmada 'ip dhcp pool <HAVUZ_ADI>' komutuyla havuz oluşturulur; 'network' ile dağıtılacak IP aralığı, 'default-router' ile ağ geçidi ve 'dns-server' ile DNS sunucu adresi belirlenir. Kritik bir adım olarak yönlendirici arayüzü veya sunucu gibi sabit IP kullanan adreslerin çakışmasını önlemek amacıyla 'ip dhcp excluded-address' komutuyla hariç tutulacak adresler mutlaka tanımlanmalıdır.",
+      "bulletPoints": [
+        "'ip dhcp pool' alt modunda network, default-router ve dns-server parametreleri girilir.",
+        "Dağıtım dışı bırakılacak sabit IP'ler genel yapılandırma (config) modunda 'ip dhcp excluded-address' ile belirlenir.",
+        "Farklı VLAN veya alt ağlar için aynı yönlendirici üzerinde birden fazla ayrı DHCP havuzu açılabilir."
+      ],
+      "examTip": "Sınavda 'DHCP havuzu oluştururken dağıtım dışı bırakılacak IP adresleri hangi komutla belirlenir?' sorusuna 'ip dhcp excluded-address' yanıtını ver.",
+      "commonMistake": "'ip dhcp excluded-address' komutunu girmeyi unutup yönlendiricinin kendi ağ geçidi IP'sini istemcilere dağıtmasına sebep olmak.",
+      "codeExample": "Router(config)# ip dhcp excluded-address 192.168.1.1\nRouter(config)# ip dhcp pool AG_HAVUZU\nRouter(dhcp-config)# network 192.168.1.0 255.255.255.0\nRouter(dhcp-config)# default-router 192.168.1.1\nRouter(dhcp-config)# dns-server 192.168.1.1\nRouter(dhcp-config)# exit"
+    },
+    {
+      "heading": "VLAN Oluşturma, Port Atama ve Router-on-a-Stick Trunk",
+      "coreIdea": "Aynı fiziksel anahtar (switch) üzerindeki farklı departmanları (örneğin Yönetici ve Çalışan bilgisayarlarını) mantıksal olarak ayırmak için Sanal Yerel Ağlar (VLAN) kurulur. Önce 'vlan <NO>' ve 'name <AD>' ile sanal ağlar oluşturulur; ardından tek tek ya da 'interface range' komutuyla portlar 'switchport mode access' ve 'switchport access vlan <NO>' denilerek ilgili VLAN'a üye yapılır. Farklı VLAN'ların birbirleriyle ve dış ağlarla konuşabilmesi için ise switch ile router arasındaki hat 'switchport mode trunk' moduna alınır ve yönlendiricide her VLAN için 'encapsulation dot1Q <NO>' ile alt arayüzler (subinterface) oluşturulur.",
+      "bulletPoints": [
+        "Birden fazla portu tek seferde ayarlamak için 'interface range fa0/6-10' komutu büyük hız sağlar.",
+        "Erişim portları 'access', birden fazla VLAN trafiğini yönlendiriciye taşıyan portlar 'trunk' modunda çalışır.",
+        "Yönlendirici alt arayüzlerinde (örneğin Gi0/0.10) 'encapsulation dot1Q 10' komutu IEEE 802.1Q etiketlemesini etkinleştirir."
+      ],
+      "examTip": "Yazılı sınavda iki komut çifti çok çıkar: switch portunu VLAN'a eklemek için 'switchport access vlan X', toplu port seçimi için 'interface range'.",
+      "commonMistake": "Switch-Router arasındaki uplink portunu trunk yapmayı unutup sadece access moda bırakmak ve farklı VLAN'ların iletişim kuramaması.",
+      "codeExample": "! Switch tarafı\nSwitchA(config)# vlan 10\nSwitchA(config-vlan)# name YONETICI\nSwitchA(config)# interface range fastEthernet 0/1-6\nSwitchA(config-if-range)# switchport mode access\nSwitchA(config-if-range)# switchport access vlan 10\nSwitchA(config)# interface gigabitEthernet 0/1\nSwitchA(config-if)# switchport mode trunk\n\n! Router alt arayüz (Router-on-a-Stick)\nRouterA(config)# interface gigabitEthernet 0/0.10\nRouterA(config-subif)# encapsulation dot1Q 10\nRouterA(config-subif)# ip address 192.168.10.1 255.255.255.0\nRouterA(config-subif)# no shutdown"
+    },
+    {
+      "heading": "Erişim Kontrol Listeleri (ACL) ile Trafik Kısıtlama",
+      "coreIdea": "Ağdaki belirli cihazların internete, belirli portlara veya yönlendirici uzaktan yönetimine erişimini kısıtlamak için Erişim Kontrol Listeleri (ACL) kullanılır. Standart ACL'ler yalnızca kaynak IP adresine bakarken (örneğin çalışanların Telnet/VTY erişimini engellemek için 'access-class 10 in'), genişletilmiş (Extended) ACL'ler hem kaynak/hedef IP'yi hem de TCP/UDP port numaralarını filtreleyebilir. Örneğin tek bir bilgisayarın HTTP (port 80) ve HTTPS (port 443) trafiğini engelleyip kalan trafiğe izin vermek için 100-199 arası numaralı genişletilmiş ACL yazılır ve 'ip access-group <NO> in/out' ile ilgili arayüze uygulanır.",
+      "bulletPoints": [
+        "Standart ACL (1-99) kaynak IP'ye göre izin/engel uygular; VTY hatlarına 'access-class' ile bağlanır.",
+        "Genişletilmiş ACL (100-199) protokol ve port bazlı (tcp port 80, 443 gibi) ayrıntılı filtreleme yapar.",
+        "ACL'lerin sonunda görünmez bir 'deny any' kuralı bulunduğundan diğer tüm trafiğin kesilmemesi için sona 'permit any' eklenmelidir."
+      ],
+      "examTip": "Sınavda bir ACL yazarken sona 'permit any' (genişletilmişte 'permit ip any any' veya 'permit any any') eklemeyi ve arayüzde 'ip access-group' ile yönü (in/out) belirtmeyi unutma.",
+      "commonMistake": "ACL kurallarını yazdıktan sonra 'ip access-group' veya 'access-class' komutuyla arayüze/VTY hattına uygulamayı unutmak.",
+      "codeExample": "! 192.168.1.11'in Web (80/443) erişimini engelle, diğer trafiğe izin ver\nRouter(config)# access-list 150 deny tcp host 192.168.1.11 any eq 80\nRouter(config)# access-list 150 deny tcp host 192.168.1.11 any eq 443\nRouter(config)# access-list 150 permit ip any any\nRouter(config)# interface gigabitEthernet 0/0\nRouter(config-if)# ip access-group 150 in\n\n! Sadece 192.168.10.0/24 ağının Telnet (VTY) erişimine izin ver\nRouterA(config)# access-list 10 permit 192.168.10.0 0.0.0.255\nRouterA(config)# access-list 10 deny any\nRouterA(config)# line vty 0 15\nRouterA(config-line)# access-class 10 in"
+    },
+    {
+      "heading": "Statik ve Dinamik Yönlendirme Yapılandırması",
+      "coreIdea": "Şubeler gibi birden fazla yönlendiricinin bulunduğu ağlarda her yönlendirici yalnızca kendisine doğrudan bağlı ağları bilir; uzak ağlara paket iletebilmek için statik veya dinamik yönlendirme yapılandırılır. Statik yönlendirmede yönetici 'ip route <hedef_ağ> <maske> <çıkış_arayüzü_veya_sonraki_atlama>' komutuyla rotayı elle tanımlar; küçük ve değişmeyen ağlarda güvenlidir ancak ağ büyüdükçe bakımı zorlaşır. Dinamik yönlendirmede ise RIP veya OSPF gibi protokoller etkinleştirilir; yönlendirici kendisine bağlı ağları 'network' komutuyla duyurarak rota tablolarını otomatik öğrenir ve günceller.",
+      "bulletPoints": [
+        "Statik yönlendirme az bant genişliği tüketir ve kontrol tamamen yöneticidedir.",
+        "Dinamik yönlendirmede (örneğin 'router rip') sadece yönlendiriciye doğrudan bağlı ağlar 'network' komutuyla eklenir.",
+        "İki yönlendirici arasındaki Serial arayüzlere aynı alt ağdan IP verilip 'no shutdown' yapılmalıdır."
+      ],
+      "examTip": "Yazılılarda verilen iki şubeli bir topolojide hem 'ip route' ile statik hem de 'router rip' + 'network' ile dinamik yönlendirme komutlarını yazabilmen beklenir.",
+      "commonMistake": "Dinamik yönlendirmede karşı şubenin uzak ağlarını kendi router'ının 'network' satırına yazmaya çalışmak.",
+      "codeExample": "! Statik Yönlendirme (RouterA üzerinden RouterB ağlarına)\nRouterA(config)# ip route 192.168.30.0 255.255.255.0 Serial0/0/0\nRouterA(config)# ip route 192.168.40.0 255.255.255.0 Serial0/0/0\n\n! Dinamik Yönlendirme (RIP - sadece doğrudan bağlı ağlar yazılır)\nRouterA(config)# router rip\nRouterA(config-router)# network 192.168.10.0\nRouterA(config-router)# network 192.168.20.0\nRouterA(config-router)# network 192.168.50.0"
+    },
+    {
+      "heading": "Kablosuz LAN (Access Point ve WPA-PSK) Bağlantısı",
+      "coreIdea": "Kablolu yerel ağa dizüstü bilgisayarların ve mobil cihazların katılabilmesi için anahtara düz Ethernet kablosuyla bir Erişim Noktası (Access Point) bağlanır. Access Point üzerinde yayınlanacak ağ adı (SSID) belirlenir, kablosuz trafiği yetkisiz erişimden korumak için WPA-PSK (veya WPA2-PSK) şifreleme türü seçilerek ön paylaşımlı parola (Pre-Shared Key) tanımlanır. Simülasyon ve gerçek cihaz kurulumlarında dizüstü bilgisayarda kablosuz ağ adaptörünün takılı olduğundan emin olunur, ardından kablosuz tarama ekranından ilgili SSID seçilip parola girilerek DHCP havuzundan otomatik IP alınması sağlanır.",
+      "bulletPoints": [
+        "Access Point'in bağlı olduğu switch portu, kablosuz kullanıcıların dahil olacağı VLAN'a atanır.",
+        "SSID ağ adını tanımlar; WPA-PSK kimlik doğrulaması ve güçlü parola ise iletişimi şifreler.",
+        "Simülasyonda dizüstü bilgisayara kablosuz modül (WPC300N vb.) takılmadan önce cihazın gücü kapatılmalıdır."
+      ],
+      "examTip": "Uygulama sınavlarında Access Point yapılandırmasında SSID, Authentication (WPA-PSK) ve Pre-Shared Key alanlarının yanı sıra switch portunun doğru VLAN'da olmasını kontrol et.",
+      "commonMistake": "Access Point'in switch portunu yanlış VLAN'da bırakıp kablosuz istemcilerin DHCP'den IP alamamasına yol açmak.",
+      "textDiagram": "KABLOSUZ LAN ENTEGRASYONU\n[Laptop (Wi-Fi Adaptör)] ~~~~(SSID + WPA-PSK)~~~~> [Access Point]\n                                                       |\n                                             (Düz Kablo / Access VLAN 20)\n                                                       v\n                                                  [Switch] <---> [Router DHCP]"
+    },
+    {
+      "heading": "Ağ Cihazı Erişim Güvenliği ve Switch Port Security",
+      "coreIdea": "Yapılandırılmış ağ cihazlarına yetkisiz kişilerin erişmesini engellemek için iki katmanlı cihaz güvenliği uygulanır. İlk olarak yönlendirici ve anahtarlarda ayrıcalıklı moda geçiş parolası ('enable secret'), fiziksel konsol portu parolası ('line console 0') ve uzaktan erişim parolası ('line vty 0 15') tanımlanır. İkinci olarak, anahtar portlarına yabancı bir switch veya yetkisiz bilgisayar takılmasını engellemek için Port Security devreye alınır. Erişim modundaki portlarda 'mac-address sticky' ile ilk bağlanan cihazın MAC adresi öğrenilir, 'maximum 1' ile port başına tek cihaz sınırı konur ve 'violation shutdown' ile ihlal anında port otomatik kapatılır.",
+      "bulletPoints": [
+        "'line vty' uzaktan Telnet/SSH bağlantısını, 'line console 0' ise fiziksel konsol kablosu girişini korur.",
+        "Port Security sadece 'switchport mode access' olarak ayarlanmış erişim portlarında çalışır.",
+        "'mac-address sticky' bağlı cihazın MAC adresini dinamik olarak öğrenip çalışan yapılandırmaya işler.",
+        "'violation shutdown' ayarı limit aşıldığında portu err-disabled durumuna geçirerek ağı korur."
+      ],
+      "examTip": "Sınavda 'Telnet giriş ayarları hangi moddan yapılır?' sorusunun cevabı 'line vty', Port Security'nin üç temel adımı ise 'sticky, maximum 1, violation shutdown' şeklindedir.",
+      "commonMistake": "Port Security komutlarını trunk portta veya 'switchport mode access' yazmadan uygulamaya çalışıp hata almak.",
+      "codeExample": "! Router erişim güvenliği\nRouterA(config)# enable secret 19MAYIS1919\nRouterA(config)# line console 0\nRouterA(config-line)# password 10KASIM1938\nRouterA(config-line)# login\nRouterA(config)# line vty 0 15\nRouterA(config-line)# password 29EKIM1923\nRouterA(config-line)# login\n\n! Switch Port Security\nSwitchA(config)# interface range fastEthernet 0/1-24\nSwitchA(config-if-range)# switchport mode access\nSwitchA(config-if-range)# switchport port-security\nSwitchA(config-if-range)# switchport port-security mac-address sticky\nSwitchA(config-if-range)# switchport port-security maximum 1\nSwitchA(config-if-range)# switchport port-security violation shutdown"
+    },
+    {
+      "heading": "Çok Şubeli Örnek Proje Bütünleştirmesi ve Doğrulama Testleri",
+      "coreIdea": "İki şubeli bir kurumsal projede tüm adımlar tek senaryoda birleşir: yönetici ve çalışan portları farklı VLAN'lara ayrılır, Router-on-a-Stick ile her VLAN için alt arayüz ve DHCP havuzu kurulur, şubeler arası seri hat üzerinden statik veya RIP yönlendirme açılır, çalışanların VTY uzaktan bağlantısı standart ACL ile yasaklanır ve kablosuz erişim noktası devreye alınır. Yapılandırmaların kalıcı olması için 'do write' (veya copy run start) çalıştırılır. Test aşamasında ise istemci bilgisayarlarda 'ipconfig' ile doğru VLAN havuzundan IP alınıp alınmadığı ve 'ping' ile hem yerel hem uzak şube cihazlarına erişim doğrulaması yapılır.",
+      "bulletPoints": [
+        "Yapılandırma sonrası her cihazda 'do write' veya 'write' ile ayarlar kalıcı belleğe kaydedilmelidir.",
+        "İstemcide 'ipconfig' komutu doğru IP, Alt Ağ Maskesi ve Default Gateway alımını doğrular.",
+        "Hem şube içi farklı VLAN'lar arasında hem de uzak şube bilgisayarları arasında ping testi yapılmalıdır.",
+        "Çalışan bilgisayarından yönlendirici IP'sine Telnet denendiğinde ACL nedeniyle bağlantının reddedildiği doğrulanır."
+      ],
+      "examTip": "Yazılılarda cihazdaki değişiklikleri kaydetmek için kullanılan komutun 'write' (veya 'do write' / 'copy running-config startup-config') olduğunu unutma.",
+      "commonMistake": "Tüm ayarları kusursuz yapıp 'write' ile kaydetmeyi unuttuğu için cihaz yeniden açıldığında bütün VLAN ve DHCP ayarlarını kaybetmek.",
+      "textDiagram": "İKİ ŞUBELİ PROJE MİMARİSİ\n[Şube A: VLAN 10/20] <--> [SwitchA] <--Trunk--> [RouterA]\n                                                     |\n                                              (Serial 0/0/0)\n                                                     |\n[Şube B: VLAN 30/40] <--> [SwitchB] <--Trunk--> [RouterB]"
+    },
+    {
+      "heading": "Sniffer ile Ağ Trafiği İzleme ve Proje Teslim Raporu",
+      "coreIdea": "Kurulum çalışır hale geldikten sonra ağdaki paket akışını gözlemlemek ve gizli hataları yakalamak için Sniffer (paket yakalayıcı) cihaz veya yazılımlarından yararlanılır. Örneğin anahtar ile yönlendirici arasındaki trunk hattına seri olarak yerleştirilen bir Sniffer üzerinden gelen ve giden paket türleri (ICMP, DHCP, ARP, TCP) ile paket başlık içerikleri ayrıntılı biçimde incelenebilir. Tüm kablolar çift taraflı kablo test cihazıyla doğrulandıktan ve ping/ipconfig testleri onaylandıktan sonra; planlama listesi, yapılan işlemler, test sonuçları, IP şeması ve Wi-Fi bilgilerini içeren proje raporu hazırlanıp sistem odası kabini üzerine ve arşive yerleştirilir.",
+      "bulletPoints": [
+        "Sniffer cihazı Ethernet0 ve Ethernet1 portlarıyla switch-router arasına köprü gibi bağlanarak trafiği yakalar.",
+        "Yakalanan paket listesinde protokol türü, kaynak/hedef IP ve taşınan başlık alanları adım adım analiz edilir.",
+        "Teslim raporunda kablolama test sonuçları, ağ diyagramı, IP adres tablosu ve kablosuz ağ bilgileri yer alır."
+      ],
+      "examTip": "Sınavda Sniffer cihazının ağa nereye ve nasıl bağlandığı sorulduğunda 'izlenecek iki cihaz arasına (örneğin Switch Gi0/1 ile Router Gi0/1 arasına) iki Ethernet portu üzerinden seri bağlanır' şeklinde açıkla.",
+      "commonMistake": "Sniffer arayüzünde Service seçeneğini açmayı (On) veya doğru yön filtresini seçmeyi unutup paket yakalanmadığını sanmak.",
+      "textDiagram": "SNIFFER İLE TRAFİK İZLEME\n[SwitchA Gi0/1] ---> [Eth0 | SNIFFER | Eth1] ---> [RouterA Gi0/1]\n                            |\n                            v\n             [GUI: Service=ON -> Paket Listesi & Başlık Detayı]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Cisco yönlendiricide DHCP havuzu oluşturulurken sunucu veya ağ geçidi gibi otomatik dağıtım dışında bırakılacak IP adresleri hangi komutla tanımlanır?",
+      "options": [
+        "ip dhcp excluded-address",
+        "ip dhcp network-exclude",
+        "ip dhcp pool ignore",
+        "no ip dhcp address"
+      ],
+      "correctIndex": 0,
+      "explanation": "ip dhcp excluded-address komutu belirli bir IP adresini veya aralığını DHCP dağıtım havuzunun dışında tutarak IP çakışmalarını önler."
+    },
+    {
+      "question": "Bir anahtar (switch) üzerinde FastEthernet 0/6 ile 0/10 arasındaki portların tamamını tek seferde seçip VLAN 20'ye atamak için ilk olarak hangi komut kullanılmalıdır?",
+      "options": [
+        "interface group fastEthernet 0/6-10",
+        "interface range fastEthernet 0/6-10",
+        "switchport range vlan 20",
+        "vlan range 6-10"
+      ],
+      "correctIndex": 1,
+      "explanation": "Birden fazla arayüze aynı yapılandırmayı topluca uygulamak için 'interface range' komutu kullanılır."
+    },
+    {
+      "question": "Yönlendiriciye uzaktan Telnet veya SSH ile yapılan bağlantılara parola ya da ACL kısıtlaması uygulamak için aşağıdaki hangi yapılandırma moduna girilmelidir?",
+      "options": [
+        "line console 0",
+        "line vty 0 15",
+        "interface vlan 1",
+        "router rip"
+      ],
+      "correctIndex": 1,
+      "explanation": "VTY (Virtual Teletype) hatları Telnet ve SSH gibi uzaktan yönetim oturumlarını temsil eder; ayarları 'line vty' altından yapılır."
+    },
+    {
+      "question": "Switch portuna yetkisiz başka bir cihaz bağlandığında portun otomatik olarak kapanmasını sağlayan Port Security ihlal modu aşağıdakilerden hangisidir?",
+      "options": [
+        "switchport port-security violation protect",
+        "switchport port-security violation restrict",
+        "switchport port-security violation shutdown",
+        "switchport port-security mac-address sticky"
+      ],
+      "correctIndex": 2,
+      "explanation": "'violation shutdown' seçeneği maksimum MAC adresi sınırı aşıldığında ilgili portu güvenlik amacıyla tamamen kapatır."
+    },
+    {
+      "question": "Yönlendirici veya anahtar üzerinde yapılan tüm yapılandırma değişikliklerinin cihaz yeniden başlatıldığında kaybolmaması için aşağıdaki komutlardan hangisi çalıştırılmalıdır?",
+      "options": [
+        "write (veya copy running-config startup-config)",
+        "reload",
+        "show ip route",
+        "no ip domain lookup"
+      ],
+      "correctIndex": 0,
+      "explanation": "'write', 'do write' veya 'copy running-config startup-config' komutları RAM'deki çalışan yapılandırmayı NVRAM'deki başlangıç yapılandırmasına kaydeder."
+    }
+  ]
+}

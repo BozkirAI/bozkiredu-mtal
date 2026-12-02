@@ -1,0 +1,187 @@
+{
+  "id": "12-bilisim-bz-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 1,
+  "title": "Blok Zincir Teknolojisi",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Blok Zincir Sistemi ve Kronolojik Kayıt Yapısı",
+      "coreIdea": "Blok zincir (blockchain), kriptografik yöntemlerle korunan veri bloklarının birbirine eklenerek kesintisiz bir zincir oluşturduğu, sürekli büyüyen dağıtık bir veri tabanıdır. Bu sistemde gerçekleştirilen her işlem zaman sırasına göre kaydedilir ve her bloğun içinde kendisinden bir önceki bloğa ait özet bilgisi yer alır. Bir blok kapasitesine ulaştığında yeni bir blok açılır ve bu blok öncekine bağlanarak zincir devam ettirilir. İşlem geçmişi silinemediği için yıllar içinde veri hacmi düzenli şekilde artar; örneğin kripto para blok zincirinin boyutu Ağustos 2014'te 20 GB iken, Ocak 2017'de 100 GB'a ve 2021 sonunda 380 GB düzeyine ulaşmıştır.",
+      "bulletPoints": [
+        "Veriler tek bir merkez yerine birbirine bağlı bloklar hâlinde kronolojik sırayla saklanır.",
+        "Her işlem kaydı, üretildiği anı belgeleyen bir zaman damgası ile mühürlenir.",
+        "Her yeni blok, önceki bloğun kriptografik bilgilerini taşıdığı için zincir bütünlüğü korunur.",
+        "Kayıtlar sürekli eklendiğinden blok zincir dosya boyutu zamanla büyümeye devam eder."
+      ],
+      "examTip": "Yazılı sınavlarda blok zincirin tanımını yaparken 'kriptografik olarak şifrelenmiş, birbirine bağlı bloklardan oluşan ve sürekli büyüyen dağıtık veri tabanı' vurgusunu mutlaka yaz.",
+      "commonMistake": "Blok zinciri yalnızca kripto para alım satımı yapılan bir borsa uygulaması sanıp veri tabanı mimarisi olduğunu gözden kaçırmak.",
+      "textDiagram": "+------------------+     +------------------+     +------------------+\n|     1. BLOK      | --> |     2. BLOK      | --> |     3. BLOK      |\n|------------------|     |------------------|     |------------------|\n| Önceki Hash: 000 |     | Önceki Hash: A1F |     | Önceki Hash: 9C4 |\n| Zaman Damgası    |     | Zaman Damgası    |     | Zaman Damgası    |\n| İşlem Kayıtları  |     | İşlem Kayıtları  |     | İşlem Kayıtları  |\n+------------------+     +------------------+     +------------------+"
+    },
+    {
+      "heading": "Blok Zincir Teknolojisinin Temel Özellikleri",
+      "coreIdea": "Blok zincir mimarisini geleneksel sistemlerden ayıran üç ana sütun şeffaflık, güven ve değişmezliktir. Dağıtık yapı sayesinde defterin bir kopyası tüm katılımcılarda bulunur ve herkes işlemleri baştan sona izleyip doğrulayabilir. Sisteme yeni bir bilgi eklemek mümkündür ancak mevcut bir kaydı geriye dönük silmek veya değiştirmek mümkün değildir; güncelleme gerekiyorsa yalnızca yeni bir işlem eklenir. Ayrıca ağ doğrudan eşler arasında çalıştığı için banka, noter, sigorta acentesi veya eksper gibi aracı kurumlara duyulan ihtiyacı ortadan kaldırarak maliyet ve hata riskini düşürür.",
+      "bulletPoints": [
+        "Şeffaflık ve İzlenebilirlik: Tüm kayıtların kopyaları ağdaki katılımcılara açıktır ve geçmişe dönük takip edilebilir.",
+        "Değişmezlik (Immutability): Deftere yazılan bir işlem silinemez; düzeltme ancak yeni bir kayıt eklenerek yapılır.",
+        "Aracısızlaştırma (Disintermediation): Sigorta veya transfer gibi süreçlerde broker ve aracı gereksinimini azaltır.",
+        "Güven ve Doğrulanabilirlik: Merkezî otorite olmadan kriptografi sayesinde işlemler herkesçe teyit edilebilir.",
+        "Takma Ad (Anonimlik): Sistem herkese açık olsa da katılımcılar gerçek kimlik yerine kriptografik adreslerle işlem yapar."
+      ],
+      "examTip": "Sınavda bir sigorta veya para transferi senaryosu verilip aracıların devre dışı kalması sorulursa bu özelliğin 'Aracısızlaştırma (Disintermediation)' olduğunu belirt.",
+      "commonMistake": "Değişmezlik özelliğini yanlış yorumlayıp blok zincirde hatalı bir verinin eski blokun içi düzenlenerek düzeltilebildiğini düşünmek.",
+      "textDiagram": "        [ Şeffaflık ] ---- [ Güven ] ---- [ Değişmezlik ]\n               \\               |               /\n                +------> BLOK ZİNCİR <--------+\n               /               |               \\\n   [ Aracısızlaştırma ]  [ Doğrulanabilir ]  [ İzlenebilir ]"
+    },
+    {
+      "heading": "Blok Kavramı ve Blok Başlığı (Header) Yapısı",
+      "coreIdea": "Blok zincir, içlerinde çeşitli işlem verilerini barındıran bloklardan ve bu blokları oluşturan kayıtlardan meydana gelir. Kayıtlar; ağın amacına bağlı olarak para transferi, tedarik girdisi, demirbaş bilgisi veya müşteri kaydı olabilir. Her bloğun gövdesinde işlemler ve işlem sayacı yer alırken, üst kısmında bloğun dijital parmak izini tanımlayan Blok Başlığı (Block Header) bulunur. Blok başlığında versiyon numarası, 256 bitlik önceki blok özeti, bloktaki tüm işlemleri özetleyen Merkle ağaç kökü, 1 Ocak 1970'ten beri saniyeyi tutan zaman damgası, zorluk eşiği olan Nbit ve madencilerin hesaplamada artırdığı 4 baytlık Nonce alanı yer alır.",
+      "bulletPoints": [
+        "Blok Versiyonu: Bloğun hangi doğrulama kurallarına göre kontrol edileceğini belirler.",
+        "Önceki Blok Özet Değeri: Zincirdeki bir önceki bloğa karşılık gelen 256 bitlik hash bilgisidir.",
+        "Merkle Ağaç Kökü Özeti: Blok içindeki tüm işlemlerin birleştirilmiş tek bir özet değeridir.",
+        "Zaman Damgası ve Nbit: Unix başlangıcından (1 Ocak 1970) itibaren geçen süreyi ve geçerli özet eşik değerini tutar.",
+        "Nonce: Genellikle 0'dan başlatılan ve doğru özet bulunana kadar her denemede artırılan 4 baytlık sayaçtır."
+      ],
+      "examTip": "Yazılı sınavlarda sıkça çıkan 'Blok başlığında hangisi bulunmaz?' sorularında 'Sonraki blok özeti' şıkkının tuzak olduğunu unutma; blok yalnızca ÖNCEKİ bloğun özetini tutar.",
+      "commonMistake": "Bir bloğun başlığında hem önceki bloğun hem de sonraki bloğun özet değerinin saklandığını sanmak.",
+      "textDiagram": "+---------------------------------------------------+\n|                   BLOK BAŞLIĞI                    |\n|  - Blok Versiyonu      - Önceki Blok Özeti (256b) |\n|  - Merkle Ağaç Kökü    - Zaman Damgası (Unix sn)  |\n|  - Nbit (Eşik Değer)   - Nonce (4 Byte Sayaç)     |\n+---------------------------------------------------+\n| İşlem Sayacı: N                                   |\n| İşlemler: [Tx1] [Tx2] [Tx3] ... [TxN]             |\n+---------------------------------------------------+"
+    },
+    {
+      "heading": "Blok Zincirin Uygulama Alanları ve Kullanım Senaryoları",
+      "coreIdea": "Blok zincirin dağıtık, şifrelenmiş ve değiştirilemez yapısı, verilerin siber saldırılara karşı dayanıklılığını artırırken taraflar arasındaki güvensizlik sorununu çözer. Aracı kurumlara ödenen komisyonları ortadan kaldırdığı ve işlemleri hızlandırdığı için finans dışındaki pek çok sektörde de tercih edilir. Özellikle tarafların birbirini tanımadığı ticari işlemlerde, şeffaflık ve sahteciliği önleme avantajı sayesinde yeni ürün ve hizmet modelleri geliştirilmesine olanak sağlar.",
+      "bulletPoints": [
+        "Finans ve Ticaret: Para transferleri, takas işlemleri, e-ticaret ödemeleri, borsalar, bağış ve mikro ödeme sistemleri.",
+        "Belge ve Hukuk: E-noter uygulamaları, değerli belgelerin oluşturulması ve güvenli biçimde saklanması.",
+        "Kimlik ve Kamu: Dijital kimlik ve pasaport yönetimi, oylama sistemleri ve sosyal güvenlik kayıtları.",
+        "Altyapı ve Lojistik: Tedarik zinciri takibi, sigortacılık, yetkilendirme, doğrulama ve güvenli bulut depolama."
+      ],
+      "examTip": "Öğretmeninin 'Blok zincir sadece kripto paralarda mı kullanılır?' veya '5 uygulama alanı yazınız' sorusuna e-noter, oylama, tedarik zinciri, dijital kimlik ve sigortacılık örneklerini ver.",
+      "commonMistake": "Blok zincir teknolojisinin yalnızca finans ve borsa alanıyla sınırlı olduğunu düşünüp kamu, lojistik ve kimlik uygulamalarını göz ardı etmek.",
+      "textDiagram": "                   BLOK ZİNCİR KULLANIM ALANLARI\n   +-------------------+-------------------+-------------------+\n   |      FİNANS       |   KAMU & HUKUK    | SANAYİ & ALTYAPI  |\n   | - Para Transferi  | - E-Noter         | - Tedarik Zinciri |\n   | - Borsalar/Takas  | - Dijital Kimlik  | - Sigorta İşlemi  |\n   | - Mikro Ödemeler  | - Oylama Sistemi  | - Bulut Depolama  |\n   +-------------------+-------------------+-------------------+"
+    },
+    {
+      "heading": "Kriptografi ve Açık Anahtarlı Şifreleme Mekanizması",
+      "coreIdea": "Herkese açık bir blok zincir ağında kullanıcı gizliliğini ve işlem güvenliğini korumak için kriptografi kullanılır. TDK'ye göre 'saklı yazı' anlamına gelen kripto kavramından türeyen kriptografi, verinin üçüncü taraflarca okunmasını engellemek amacıyla şifrelenmesi ve yalnızca yetkili alıcı tarafından çözülmesi sürecidir. Blok zincir sistemlerinde genellikle tek anahtar yerine, herkesle paylaşılan Açık Anahtar (Public Key) ve yalnızca sahibinin bildiği Özel/Gizli Anahtar (Private Key) çiftinden oluşan asimetrik şifreleme kullanılır. Bu sayede katılımcılar birbirlerinin gerçek kimliğini bilmeden güvenli işlem yapabilir.",
+      "bulletPoints": [
+        "Açık anahtar ağdaki diğer kullanıcılarla paylaşılırken, özel anahtar kesinlikle gizli tutulur.",
+        "Elektronik imza, kullanıcının özel anahtarı ile imzalanacak verinin matematiksel olarak birleştirilmesiyle üretilir.",
+        "İmzalanan veride tek bir karakter bile değişirse elektronik imza geçersiz hâle gelir ve manipülasyon tespit edilir.",
+        "Blok zincirde işlem ayrıntılarının bütünlüğünü doğrulamak için özetleme algoritması olarak SHA-256 kullanılır."
+      ],
+      "examTip": "Uygulama ve yazılı sorularında elektronik imzanın hangi anahtarla oluşturulduğu sorulursa 'kullanıcının özel (gizli) anahtarıyla' üretildiğini özellikle vurgula.",
+      "commonMistake": "Açık anahtar ile özel anahtarın görevlerini karıştırıp dijital imzanın herkesin bildiği açık anahtarla atıldığını sanmak.",
+      "textDiagram": "[İşlem Verisi] + [Özel Anahtar (Gizli)] ---> [Elektronik İmza]\n                                                    |\n[Doğrulama] <--- [Açık Anahtar (Herkese Açık)] <----+"
+    },
+    {
+      "heading": "Hash Fonksiyonları, Özellikleri ve Çakışma Kavramı",
+      "coreIdea": "Hash (özet) fonksiyonları, boyutu ne olursa olsun girilen veriyi matematiksel bir işlemden geçirerek her zaman sabit uzunlukta bir çıktıya dönüştüren tek yönlü algoritmalardır. Üretilen özet değerden geriye dönüp orijinal veriyi elde etmek imkânsızdır ve girdideki en ufak bir harf veya büyük-küçük harf farkı bile çıktıyı tamamen değiştirir. İki farklı girdinin aynı hash çıktısını üretmesine 'çakışma' (collision) denir. MD5 (128 bit) ve SHA-1 (160 bit) algoritmalarında çakışma tespit edildiği için güvenilirliklerini yitirmişlerdir; bu nedenle modern blok zincir ağlarında 256 bit çıktı veren SHA-256 algoritması tercih edilir.",
+      "bulletPoints": [
+        "Sabit Uzunluk: Girdi 1 harf de olsa 10 sayfa da olsa SHA-256 her zaman 256 bit (64 hex karakter) çıktı üretir.",
+        "Tek Yönlülük: Özet değerine bakılarak başlangıçtaki ham veriye geri ulaşılamaz.",
+        "Hassasiyet (Çığ Etkisi): 'Bilişim' ile 'bilişim' kelimeleri tamamen farklı SHA-256 özetleri üretir.",
+        "Çakışma Direnci: Güvenli bir hash algoritmasında farklı iki verinin aynı özeti vermemesi gerekir."
+      ],
+      "examTip": "Sınavlarda MD5 (128 bit) ve SHA-1'in (160 bit) neden terk edildiği sorulursa cevabın 'çakışma (collision) tespit edilmesi' olduğunu, blok zincirde ise SHA-256 kullanıldığını yaz.",
+      "commonMistake": "Hash fonksiyonunu şifreleme ile karıştırıp doğru anahtarla hash çıktısından orijinal metne geri dönülebileceğini düşünmek.",
+      "codeExample": "// SHA-256 Girdi Hassasiyeti Örnekleri (64 Hex Karakter = 256 Bit)\nGirdi: \"Bilişim\"  -> 595fa6e5eac144e5d02cbd06b21e50f774c647a4dac56c9fb60915b5cef6e36d\nGirdi: \"bilişim\"  -> 24e1eecc339d53a8a48e401c47a4537b4ccf3e4a4ee6a6d950b2a450f62f29de\nGirdi: \"bilisim\"  -> deb718b22c5ed1369ba2657f67f73d9018a0feca1d085d1fed21cb14ff7ed98e\n// Not: Yalnızca baş harf veya Türkçe karakter değişimi bile özeti baştan sona değiştirir."
+    },
+    {
+      "heading": "Dağıtık Defter Teknolojisi (DLT) ve Ağ Topolojileri",
+      "coreIdea": "Dağıtık Defter Teknolojisi (Distributed Ledger Technology), çok sayıda düğüm ve katılımcı tarafından ortaklaşa yönetilen merkezî olmayan bir veri tabanı modelidir. Eşler arası (P2P) ağ üzerinde çalışan bu yapıda katılımcılar merkezî bir sunucuya bağlı kalmadan işlemlerin kaydedilmesini, eşzamanlı paylaşılmasını ve doğrulanmasını sağlar. Veri saklama biçimine göre üç ağ yapısı bulunur: Merkezî ağda tüm kullanıcılar tek bir ana bilgisayara bağlanır; merkezîyetsiz ağda kullanıcılar kendilerine en verimli ara sunucuyu seçer; dağıtık ağda ise her kullanıcı aynı zamanda ağın veri sağlayıcısıdır. Veri ekleme sırasında art niyetli girişimleri engellemek için mutlaka bir uzlaşma (konsensus) algoritması çalıştırılır.",
+      "bulletPoints": [
+        "Merkezî Ağ: Tüm istemciler tek bir sunucuya bağlıdır; tek nokta arızası ve siber saldırı riski yüksektir.",
+        "Merkezîyetsiz Ağ: Birden fazla bölgesel sunucu vardır; kullanıcılar en uygun sunucu üzerinden haberleşir.",
+        "Dağıtık Ağ: Merkezî sunucu yoktur; her düğüm eşit haklara sahip olup defterin kopyasını tutar ve paylaşır.",
+        "Değişmezlik ve Uzlaşma: Kaydedilen belgeler zaman damgası ve hash ile mühürlenir, ekleme öncesi ağ uzlaşması aranır."
+      ],
+      "examTip": "Sınavda 'Kullanıcıların aynı zamanda veri sağlayıcı olduğu ağ yapısı hangisidir?' sorusu geldiğinde cevabın 'Dağıtık Ağ' olduğunu hemen işaretle.",
+      "commonMistake": "Merkezîyetsiz ağ ile dağıtık ağı birebir aynı sanıp dağıtık ağda her düğümün doğrudan veri sağlayıcı olduğunu gözden kaçırmak.",
+      "textDiagram": "1) MERKEZÎ AĞ           2) MERKEZÎYETSİZ AĞ        3) DAĞITIK AĞ (P2P)\n    (o) (o)                  (o)---[S]---(o)             (o)---(o)\n      \\ /                           |                    /|\\   /|\\\n      [M]                      [S]--|--[S]              (o)-(o)-(o)\n      / \\                      /         \\               \\|/   \\|/\n    (o) (o)                  (o)         (o)             (o)---(o)\n [M: Tek Merkez]          [S: Birden Fazla Sunucu]    [Tüm Düğümler Eşit]"
+    },
+    {
+      "heading": "Dağıtık Defter Çeşitleri ve Tarihsel Dönüm Noktaları",
+      "coreIdea": "Dağıtık defter sistemleri erişim yetkilerine göre 'herkese açık' ve 'özel izinli' olmak üzere iki ana grupta incelenir. Herkese açık defterlerde isteyen herkes izin almadan ağa katılabilir, işlemleri doğrulayabilir ve ağdan ayrılabilirken; özel izinli defterlerde yönetim belirli kuralları sağlayan yetkili bir katılımcı grubunun elindedir. Tarihsel olarak bu teknolojinin ilk büyük adımı 2008'de Satoshi Nakamoto'nun Eşten-eşe Elektronik Nakit Ödeme Sistemi makalesiyle atılmış ve İş Kanıtı (PoW) mekanizması tanıtılmıştır. 2013'te ise Vitalik Buterin, yalnızca para transferiyle sınırlı kalmayan ve akıllı sözleşmeleri (smart contract) çalıştırabilen genel amaçlı ilk programlanabilir blok zinciri duyurmuştur.",
+      "bulletPoints": [
+        "Herkese Açık Defterler: Katılım izinsiz ve halka açıktır; tüm düğümler doğrulamaya katılabilir.",
+        "Özel İzinli Defterler: Kurumlar arası yapılarda tercih edilir; ağa giriş ve doğrulama izne tabidir.",
+        "2008 - Satoshi Nakamoto: Aracısız P2P ödeme sistemini ve madenci tabanlı İş Kanıtı (PoW) modelini tanımladı.",
+        "2013 - Vitalik Buterin: Kuruluşlar arası iş süreçlerini otomatikleştiren akıllı sözleşme altyapısını sundu."
+      ],
+      "examTip": "Yazılıda 2008 Satoshi Nakamoto makalesinin odak noktasının 'aracısız ödeme ve İş Kanıtı', 2013 Vitalik Buterin makalesinin ise 'programlanabilir blok zincir ve akıllı sözleşmeler' olduğunu ayırt ederek yaz.",
+      "commonMistake": "Özel izinli dağıtık defterlerin de tıpkı herkese açık ağlar gibi hiçbir onay gerektirmeden tüm internet kullanıcılarına açık olduğunu sanmak.",
+      "textDiagram": "+---------------------------+---------------------------------------+\n| ÖZELLİK                   | HERKESE AÇIK      | ÖZEL İZİNLİ       |\n+---------------------------+-------------------+-------------------+\n| Ağa Katılım ve Ayrılma    | İzinsiz / Serbest | Yetki ve Şartlı   |\n| Yönetim Sorumluluğu       | Tüm Katılımcılar  | Belirli Grup      |\n| İşlem Doğrulama           | Herkes Yapabilir  | İzinli Düğümler   |\n+---------------------------+-------------------+-------------------+"
+    },
+    {
+      "heading": "Madencilik Kavramı ve Madencilik Donanımları",
+      "coreIdea": "Madencilik, blok zincir ağına yeni bir blok ve bu bloğun içinde yer alacak doğrulanmış işlem kayıtlarını ekleme sürecidir. Madenci adı verilen doğrulayıcı düğümler, belirlenen zorluk derecesine uygun hash sonucunu bulan ilk kişi olabilmek için yarışır. Özet bulmacasını çözen madenci yeni bloğu ağdaki tüm düğümlere yayınlar, böylece dağıtık defterin sürekliliği sağlanır ve karşılığında sistem ödülü kazanır. Bu yoğun hesaplamalar için CPU, GPU, FPGA ve ASIC donanımlarının yanı sıra bulut tabanlı sistemler de kullanılır; ancak CPU ve FPGA daha yavaş kaldığı için günümüzde yüksek paralel işlem gücü sunan GPU'lar ve doğrudan hash hesaplamak üzere tasarlanmış en hızlı ASIC cihazları tercih edilir.",
+      "bulletPoints": [
+        "Madenciler hem yeni blok üretir hem de bekleyen işlemleri ve üretilen bloğu doğrulayarak ağı korur.",
+        "Zorluk değerine uygun hash'i ilk bulan madenci yeni bloğu zincire ekler ve tüm ağa duyurur.",
+        "CPU ve FPGA genel hesaplamada daha yavaş kalırken, GPU paralel işlem gücüyle öne çıkar.",
+        "ASIC (Uygulamaya Özel Tümleşik Devre) cihazları ise yalnızca hash hesaplamak üzere üretildiği için en yüksek hızı sunar."
+      ],
+      "examTip": "Test sorularında madencilerin görevleri sorulduğunda 'veri ekleme, doğrulama ve hash hesaplama' maddelerini seç; 'veri silme' şıkkının blok zincir yapısına aykırı olduğu için yanlış olduğunu bil.",
+      "commonMistake": "Madencilerin sadece yeni kripto para ürettiğini sanıp ağdaki işlemleri doğrulama ve defter bütünlüğünü koruma görevlerini unutmak.",
+      "textDiagram": "HESAPLAMA HIZI VE DONANIM KARŞILAŞTIRMASI:\n[ CPU ]  -->  [ FPGA ]  -->  [ GPU (Paralel İşlem) ]  -->  [ ASIC (Hash'e Özel En Hızlı) ]\n(En Yavaş)                                                      (En Yüksek Performans)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir blok başlığında (Block Header) yer alan ve blok içindeki tüm işlemlerin özetini tek bir değerde toplayan bileşen aşağıdakilerden hangisidir?",
+      "options": [
+        "Nonce değeri",
+        "Merkle ağaç kökü özeti",
+        "Sonraki blok özeti",
+        "Blok versiyon numarası"
+      ],
+      "correctIndex": 1,
+      "explanation": "Merkle ağaç kökü özeti, bir bloğun gövdesinde yer alan tüm işlem kayıtlarının ikili özetlerle birleştirilerek blok başlığında saklanan tekil özet değeridir."
+    },
+    {
+      "question": "Sigortacılıkta sigortalı ile şirket arasında yer alan acente, broker veya eksper gibi aracıların blok zincir sayesinde devre dışı kalması teknolojinin hangi temel özelliği ile açıklanır?",
+      "options": [
+        "Aracısızlaştırma (Disintermediation)",
+        "Çakışma direnci",
+        "Tek yönlülük",
+        "Zaman damgalama"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aracısızlaştırma özelliği, eşler arası doğrudan iletişim sayesinde üçüncü taraf aracılara duyulan ihtiyacı ortadan kaldırarak maliyet ve hata riskini azaltır."
+    },
+    {
+      "question": "Aşağıdaki hash algoritmalarından hangisi günümüzde çakışma (collision) zafiyetlerine rastlandığı için blok zincir uygulamalarında tercih edilmemektedir?",
+      "options": [
+        "SHA-256",
+        "SHA-2",
+        "MD5 ve SHA-1",
+        "256 bitlik özetleme"
+      ],
+      "correctIndex": 2,
+      "explanation": "128 bitlik MD5 ve 160 bitlik SHA-1 algoritmalarında iki farklı girdinin aynı çıktıyı üretmesi (çakışma) tespit edildiği için yerlerini 256 bitlik SHA-256 almıştır."
+    },
+    {
+      "question": "Verilerin saklanma biçimine göre tanımlanan ağ yapılarından hangisinde kullanıcılar aynı zamanda ağın veri sağlayıcısı konumundadır?",
+      "options": [
+        "Merkezî ağ yapısı",
+        "Dağıtık ağ yapısı",
+        "Yalnızca tek sunuculu ağ",
+        "İstemci-ana bilgisayar ağı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Merkezî ağda herkes tek sunucuya, merkezîyetsiz ağda en verimli sunucuya bağlanırken; dağıtık ağda her katılımcı aynı zamanda veri sağlayıcı olarak görev yapar."
+    },
+    {
+      "question": "Blok zincir madenciliğinde kullanılan donanımlar arasında yalnızca hash fonksiyonlarını en yüksek hızda hesaplamak üzere özel olarak geliştirilen donanım türü hangisidir?",
+      "options": [
+        "EPROM",
+        "DVD sürücü",
+        "ASIC",
+        "Standart CPU"
+      ],
+      "correctIndex": 2,
+      "explanation": "ASIC donanımları genel amaçlı işlemcilerden farklı olarak doğrudan hash fonksiyonu hesaplaması için özel tasarlandığından madencilikte en yüksek hızı sağlar."
+    }
+  ]
+}

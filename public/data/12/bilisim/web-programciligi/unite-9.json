@@ -1,0 +1,237 @@
+{
+  "id": "12-bilisim-wp-u9",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 9,
+  "title": "MySQL Veri Tabanı Kullanımı",
+  "estimatedMinutes": 60,
+  "summaryCards": [
+    {
+      "heading": "Veri Tabanı Yönetim Sistemi (DBMS), MySQL ve SQL Temelleri",
+      "coreIdea": "Dinamik web sitelerinde ziyaretçilerden alınan form bilgilerini saklamak ve içerikleri sayfada listelemek için arka uçta veri tabanları kullanılır. Veri tabanı, yapılandırılmış kayıtların düzenli biçimde depolandığı sistemdir; bu verileri yöneten programlar, araçlar ve dosyalar bütününe ise DBMS (Veri Tabanı Yönetim Sistemi) adı verilir. Bir veri tabanı yönetim sistemi temel olarak dört bileşenden oluşur: veri erişimini kontrol eden veri tabanı motoru, verilerin tutulduğu veri tabanı dosyaları, yapı ve veri türlerini tanımlayan veri sözlüğü ile sorgu dili arayüzü. PHP ile yüksek uyumu ve hızı sayesinde en sık tercih edilen sistemlerden biri olan MySQL'de işlemler, İngilizce tabanlı yapılandırılmış sorgu dili SQL (Structured Query Language) ile gerçekleştirilir.",
+      "bulletPoints": [
+        "DBMS'nin dört ana bileşeni: veri tabanı motoru, veri tabanı dosyaları, veri sözlüğü ve sorgu dili arayüzüdür (derleyici bu bileşenlerden biri değildir).",
+        "Veri sözlüğü, veri tabanının nasıl çalıştığını ve dosyalarda saklanacak verilerin tür ve yapısını barındırır.",
+        "Bir MySQL veri tabanı bir veya birden çok tablodan oluşur; tablolar dikey sütunlar (alanlar) ve yatay satırlardan (kayıtlar) meydana gelir.",
+        "Tablo sütunları için doğru veri türünü seçmek yalnızca hangi verinin saklanacağını değil, veri tabanı performansını da doğrudan etkiler."
+      ],
+      "examTip": "Yazılı sınavlarda DBMS'nin 4 bileşeni, SQL açılımı ve satır/sütun kavramları çoktan seçmeli ve açık uçlu soru olarak sıkça sorulur.",
+      "commonMistake": "Veri tabanı yönetim sisteminin içinde PHP veya başka bir programlama dili derleyicisinin de yer aldığını düşünmek.",
+      "textDiagram": "VERİ TABANI YÖNETİM SİSTEMİ (DBMS) YAPISI\n  [Kullanıcı / PHP Uygulaması]\n               |\n               v  (SQL Sorgusu: SELECT, INSERT, UPDATE, DELETE)\n  +---------------------------------------------+\n  |           Sorgu Dili Arayüzü (SQL)          |\n  +---------------------------------------------+\n  | Veri Tabanı Motoru  <--->  Veri Sözlüğü     |\n  | (Erişim Kontrolü)         (Şema ve Türler)  |\n  +---------------------------------------------+\n               |\n               v\n      [Veri Tabanı Dosyaları (Tablolar)]\n       ├── Sütunlar (Alanlar: id, ad, email)\n       └── Satırlar (Kayıtlar)"
+    },
+    {
+      "heading": "MySQL Sayı Veri Türleri (Tam Sayılar ve Ondalıklı Türler)",
+      "coreIdea": "MySQL'de yalnızca rakamlardan oluşan değerleri saklamak için sayısal veri türleri kullanılır ve tam sayı türleri işaretli (signed) ya da işaretsiz (unsigned) olarak ayarlanabilir. İhtiyaca uygun en küçük veri türünü seçmek disk alanından ve sorgu hızından tasarruf sağlar: çok küçük değerler için TINYINT (-128..127 / işaretsiz 0..255), küçük sayılar için SMALLINT (-32.768..32.767), orta boy tam sayılar için MEDIUMINT, standart tam sayılar için INT (-2.147.483.648..2.147.483.647) ve çok büyük sayılar için BIGINT kullanılır. Küsüratlı değerlerde ise işaretli olarak tanımlanabilen FLOAT(Toplam, Ondalık), DOUBLE(Toplam, Ondalık) ve her basamağı hassas saklayan paketlenmemiş DECIMAL(Toplam, Ondalık) türleri tercih edilir.",
+      "bulletPoints": [
+        "Tam sayı türlerinde işaretsiz (UNSIGNED) seçeneği negatif aralığı kaldırarak pozitif üst sınırı iki katına çıkarır.",
+        "INT en yaygın tam sayı türüdür; işaretsiz kullanımda 0 ile 4.294.967.295 arası değer alabilir.",
+        "FLOAT(5,2) toplam 5 basamaklı ve virgülden sonra 2 basamaklı sayılar (ör. 123.45) için ayarlanır; ön tanımlısı (10,2)'dir.",
+        "DOUBLE ön tanımlı olarak (16,4) hassasiyetindedir; DECIMAL ise finansal tutarlar gibi hassas ondalıklı hesaplamalarda kullanılır."
+      ],
+      "examTip": "Sayı veri türlerini (INT, TINYINT, SMALLINT, FLOAT, DOUBLE, DECIMAL) metin türü olan CHAR'dan ayırt edebilmelisin.",
+      "commonMistake": "Yaş veya sınıf düzeyi gibi 0-255 arasındaki küçük değerler için BIGINT kullanıp gereksiz bellek tüketmek ya da FLOAT(5,2) içinde toplam basamak sayısını yalnızca tam kısım sanmak.",
+      "textDiagram": "MySQL SAYI VERİ TÜRLERİ ÖZETİ\n+-------------+----------------------------------+-------------------------------+\n| Tür         | İşaretli Aralık                  | İşaretsiz (UNSIGNED) Aralık   |\n+-------------+----------------------------------+-------------------------------+\n| TINYINT     | -128 .. 127                      | 0 .. 255                      |\n| SMALLINT    | -32.768 .. 32.767                | 0 .. 65.535                   |\n| MEDIUMINT   | -8.388.608 .. 8.388.607          | 0 .. 16.777.215               |\n| INT         | -2.147.483.648 .. 2.147.483.647  | 0 .. 4.294.967.295            |\n| BIGINT      | 64-bit tam sayı                  | 0 .. 18.446.744.073.709.551.615|\n| FLOAT/DOUBLE| (Toplam, Ondalık) ondalıklı sayı | İşaretsiz ayarlanamaz         |\n| DECIMAL     | Paketlenmemiş hassas ondalık     | İşaretsiz ayarlanamaz         |\n+-------------+----------------------------------+-------------------------------+"
+    },
+    {
+      "heading": "MySQL Metin ve Tarih-Saat Veri Türleri",
+      "coreIdea": "Metinsel alanlarda harflerle birlikte özel karakterler ve sayı görünümlü kodlar (ör. telefon numarası) saklanır. Sabit uzunluklu veriler için CHAR(Uzunluk) (1-255 karakter; eksik kısımlar boşlukla doldurulur), değişken uzunluklu metinler içinse VARCHAR(Uzunluk) (0-65.535 karakter; yalnızca girilen metin + 1 bayt yer kaplar) kullanılır. Uzun yazılar ve ikili dosyalar için sırasıyla 255, 65.535, 16.777.215 ve 4.294.967.295 karakter kapasiteli TINYTEXT/TINYBLOB, TEXT/BLOB, MEDIUMTEXT/MEDIUMBLOB, LONGTEXT/LONGBLOB türleri bulunur; BLOB büyük/küçük harfe duyarlıyken TEXT duyarlı değildir. Sabit seçenek listeleri için ENUM kullanılır. Tarih-saat alanında ise DATE (YYYY-MM-DD), DATETIME (YYYY-MM-DD HH:MM:SS), 1970-2038 arası 32-bitlik TIMESTAMP ve yalnızca saat tutan TIME türleri yer alır.",
+      "bulletPoints": [
+        "CHAR sabit uzunlukta yer ayırırken VARCHAR girilen karakter uzunluğuna göre dinamik alan tüketir.",
+        "ENUM('KADIN', 'ERKEK') gibi alanlar yalnızca önceden tanımlı listedeki değerlerin girilmesine izin verir.",
+        "DATE formatı 'YYYY-MM-DD' şeklindedir (ör. '1923-10-29'); DATETIME buna saat:dakika:saniye ekler.",
+        "TIMESTAMP 1970-01-01 00:00:01 ile 2038-01-19 03:14:07 aralığını saniye hassasiyetiyle 32 bit olarak saklar."
+      ],
+      "examTip": "Yazılılarda 'YYYY-MM-DD' formatında tarih saklayan tür (DATE), CHAR ile VARCHAR farkı ve BLOB-TEXT ayrımı mutlaka test edilir.",
+      "commonMistake": "Telefon veya T.C. kimlik numarası gibi üzerinde matematiksel toplama yapılmayacak, başında sıfır olabilecek verileri INT olarak tanımlamak; bunun yerine CHAR/VARCHAR kullanılmalıdır.",
+      "codeExample": "CREATE TABLE ogrenci_profil (\n    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    tc_no CHAR(11) NOT NULL,\n    ad_soyad VARCHAR(60) NOT NULL,\n    cinsiyet ENUM('KADIN', 'ERKEK') NOT NULL,\n    biyografi TEXT,\n    dogum_tarihi DATE,\n    kayit_zamani DATETIME DEFAULT CURRENT_TIMESTAMP\n);"
+    },
+    {
+      "heading": "MySQL Komut Satırı (mysql client / MariaDB) Kullanımı",
+      "coreIdea": "MySQL sunucusunu kurduktan sonra veri tabanı ve tabloları yönetmek için komut satırı istemcisi (mysql client) veya grafiksel arayüzler kullanılır. XAMPP ortamında MySQL yerine açık kaynaklı ve MySQL ile aynı komut setini kullanan MariaDB sunucusu çalışır. Komut isteminden sunucunun bin klasörüne geçilip `mysql -u username -h hostname -p` komutuyla oturum açılır (`-u` kullanıcı adını, `-h` sunucu adresini, `-p` şifreyi belirtir; yerel makinede `-h` yazılmayabilir). İstemciye bağlandıktan sonra `status` ile sunucu durumu incelenir, `SHOW DATABASES;` ile mevcut veri tabanları listelenir, `CREATE DATABASE` ile yeni veri tabanı oluşturulur, `USE` ile aktif veri tabanı seçilir, `DROP DATABASE` ile silinir ve `exit` ile çıkılır.",
+      "bulletPoints": [
+        "Yerel root kullanıcısıyla komut satırından bağlanmak için standart komut: mysql -u root -p",
+        "SHOW DATABASES; mevcut veri tabanlarını, SHOW TABLES; seçili veri tabanındaki tabloları listeler.",
+        "USE demo_db; komutu sonraki CREATE TABLE veya DESCRIBE komutlarının hangi veri tabanında çalışacağını belirler.",
+        "DESCRIBE kisiler; tablonun tüm sütun adlarını, veri türlerini ve anahtar özelliklerini ekrana döker."
+      ],
+      "examTip": "Komut satırı sorularında 'mysql -u root -p' bağlantı dizilimi ile 'CREATE DATABASE' ve 'DROP DATABASE' komut çiftini eksiksiz bilmelisin.",
+      "commonMistake": "Veri tabanını silmek için DROP DATABASE yerine DELETE DATABASE yazmak ya da SQL komutlarının sonuna noktalı virgül (;) koymayı unutmak.",
+      "codeExample": "-- Komut satırından bağlanma\nmysql -u root -p\n\n-- Temel SQL yönetim komutları\nSHOW DATABASES;\nCREATE DATABASE okul_db;\nUSE okul_db;\nCREATE TABLE kisiler (\n    id INT UNSIGNED NOT NULL AUTO_INCREMENT,\n    ad VARCHAR(50) NOT NULL,\n    soyad VARCHAR(50) NOT NULL,\n    PRIMARY KEY (id)\n);\nSHOW TABLES;\nDESCRIBE kisiler;\nDROP DATABASE okul_db;"
+    },
+    {
+      "heading": "phpMyAdmin Arayüzü ile Veri Tabanı ve Tablo Yönetimi",
+      "coreIdea": "Komut satırı yerine tarayıcı üzerinden görsel bir yönetim arayüzü kullanmak isteyen geliştiriciler phpMyAdmin aracını tercih eder. XAMPP ile hazır kurulu gelen phpMyAdmin'e tarayıcıdan http://localhost/phpmyadmin (port değiştirilmişse örneğin :8080 eklenerek) adresiyle erişilir. Üst menüdeki Veritabanları, SQL, Durum, Kullanıcı hesapları, Dışa Aktar, İçe Aktar ve Ayarlar gibi 12 sekme sayesinde kod yazmadan veri tabanı, tablo, indeks ve kullanıcı yetkisi yönetilebilir. Yeni veri tabanı açılırken Türkçe karakter uyumu için utf8_turkish_ci gibi sıralama seti (collation) seçilir. Tablo oluşturulurken her kayda benzersiz numara vermek için birincil anahtar (PRIMARY) ve otomatik artırım (A_I - Auto Increment) özellikleri işaretlenir; alanlar sonradan Yapı sekmesinden düzenlenebilir.",
+      "bulletPoints": [
+        "phpMyAdmin bir web sunucusu değildir; mevcut MySQL/MariaDB sunucusunu yöneten web tabanlı bir istemci arayüzüdür.",
+        "A_I (Auto Increment) kutucuğu işaretlenen sayısal alan her yeni kayıtta otomatik olarak birer artar.",
+        "Veri tabanlarını yedeklemek için Dışa Aktar (SQL, CSV, XML, PDF vb.), geri yüklemek için İçe Aktar sekmesi kullanılır.",
+        "Silinecek veri tabanları Veritabanları sekmesinde kutucukla işaretlenip Kaldır düğmesiyle silinir."
+      ],
+      "examTip": "Yazılılarda 'phpMyAdmin ne değildir?' (web sunucusu olarak çalışmaz) ve 'Otomatik artan kimlik için hangi özellik seçilir?' (Auto_Increment) soruları sık çıkar.",
+      "commonMistake": "phpMyAdmin'i Apache veya MySQL sunucusunun kendisi sanmak; oysa PHP ile çalışan görsel bir yönetim aracıdır ve sunucu servisleri kapalıyken açılmaz.",
+      "textDiagram": "phpMyAdmin TEMEL İŞLEM AKIŞI (http://localhost/phpmyadmin)\n  [Veritabanları Sekmesi]\n     |-- Yeni Veri Tabanı Adı + Collation (utf8_turkish_ci) -> [Oluştur]\n     |-- Mevcut DB Seç -> Tablo Adı + Sütun Sayısı -> [Git]\n     |      └── Alan Adı, Tür (INT/VARCHAR), Uzunluk, PRIMARY, A_I -> [Kaydet]\n     |-- [Yapı] Sekmesi: Alanları sonradan düzenleme\n     |-- [SQL] Sekmesi: Doğrudan SQL sorguları çalıştırma\n     └── [Dışa / İçe Aktar]: Yedek alma ve geri yükleme"
+    },
+    {
+      "heading": "İlişkisel Tablo Türleri ve Anahtar Yapısı (Primary / Foreign Key)",
+      "coreIdea": "İlişkisel veri tabanlarında veri tekrarını önlemek ve verileri düzenli tutmak için farklı tablolardaki satırlar birbirine bağlanır. Bu bağlantı, bir tablonun benzersiz kimlik alanı olan Birincil Anahtar (PRIMARY KEY) ile diğer tablonun bu kimliği referans alan Yabancı Anahtar (FOREIGN KEY ... REFERENCES ...) sütunu arasında kurulur. Tablolar arasında üç temel ilişki türü vardır: Bire-Bir ilişkide A tablosundaki her kayıt B tablosunda yalnızca bir kayıtla eşleşir (örneğin öğrenci ve adres tablosu). Bire-Çok ilişkide bir kayıt diğer tabloda birden fazla kayıtla eşleşir (örneğin bir sınıfta çok sayıda öğrenci bulunması). Çoka-Çok ilişkide ise iki tablonun karşılıklı çoklu eşleşmesini sağlamak için araya iki yabancı anahtar taşıyan üçüncü bir bağlantı tablosu (ör. ogretmen_ogrenci) eklenir.",
+      "bulletPoints": [
+        "PRIMARY KEY tablodaki her satırı benzersiz şekilde tanımlar; tekrarlı veya boş değer alamaz.",
+        "FOREIGN KEY bir tablodaki sütunu başka bir tablonun birincil anahtarına bağlayarak veri bütünlüğünü korur.",
+        "Bire-Çok (One-to-Many) ilişkide yabancı anahtar 'çok' tarafındaki tabloya eklenir (ör. ogrenci tablosunda sinif_id).",
+        "Çoka-Çok (Many-to-Many) ilişkiler doğrudan kurulamaz, mutlaka ara bir köprü/bağlantı tablosu gerektirir."
+      ],
+      "examTip": "Haber sitesi örneğindeki gibi kategori_tablo ve yazar_tablo'nun haber_tablo'ya FOREIGN KEY ile bağlanması bire-çok ilişkiye net bir örnektir.",
+      "commonMistake": "Çoka-çok ilişki kurarken iki ana tabloya karşılıklı sütun eklemeye çalışmak yerine ayrı bir ara bağlantı tablosu oluşturmayı unutmak.",
+      "codeExample": "-- Bire-Çok İlişki Örneği (Sınıf -> Öğrenciler)\nCREATE TABLE sinif (\n    sinif_id INT AUTO_INCREMENT PRIMARY KEY,\n    sinif_ad VARCHAR(10) NOT NULL\n);\n\nCREATE TABLE ogrenci (\n    ogrenci_id INT AUTO_INCREMENT PRIMARY KEY,\n    adsoyad VARCHAR(50) NOT NULL,\n    sinif_id INT NOT NULL,\n    FOREIGN KEY (sinif_id) REFERENCES sinif(sinif_id)\n);"
+    },
+    {
+      "heading": "PHP ile MySQL Bağlantısı: MySQLi (Prosedürel & Nesnel) ve PDO",
+      "coreIdea": "PHP ile MySQL sunucusuna bağlanmak için geçmişte kullanılan eski mysql arabiriminin yerini günümüzde iki güçlü yöntem almıştır: MySQLi (MySQL Improved) ve PDO (PHP Data Objects). MySQLi yalnızca MySQL veri tabanını destekler; hem prosedürel fonksiyonlarla hem de nesne yönelimli sınıfla kullanılabilir ve ön hazırlıklı sorgular ile çoklu sorguları destekler. PDO ise yalnızca MySQL ile sınırlı kalmayıp pek çok farklı veri tabanı motoruyla çalışabilen tamamen nesne yönelimli bir arabirimdir. PDO bağlantısında DSN (Data Source Name) yapısı (mysql:host=...;dbname=...) ve hata yakalama için try-catch ile birlikte PDO::ERRMODE_EXCEPTION ayarı kullanılır. İstek sonunda PHP bağlantıyı otomatik kapatsa da mysqli_close(), $baglanti->close() veya unset($pdo) ile elle kapatmak iyi bir pratiktir.",
+      "bulletPoints": [
+        "mysqli_connect($sunucu, $kullanici, $sifre, $veritabani) parametre sırasını ezberlemek çok önemlidir.",
+        "MySQLi nesnel kullanımda $baglanti = new mysqli($sunucu, $kullanici, $sifre, $veritabani); biçiminde nesne oluşturulur.",
+        "PDO bağlantısı 'mysql:host=localhost;dbname=test' DSN dizesi ve kullanıcı/şifre parametreleriyle kurulur.",
+        "PDO'da setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION) ayarı SQL/bağlantı hatalarını catch blokuna düşürür."
+      ],
+      "examTip": "Yazılılarda mysqli_connect() içindeki 4 parametrenin sırası (sunucu, kullanıcı, şifre, veri tabanı) ve PDO DSN formatı çok sık sorulur.",
+      "commonMistake": "mysqli_connect() veya new PDO() parametrelerinin sırasını karıştırıp veri tabanı adını sunucu adından önce yazmak.",
+      "codeExample": "<?php\n$host = \"localhost\"; $user = \"root\"; $pass = \"\"; $db = \"haberler_db\";\n\n// 1) MySQLi Prosedürel\n$conn1 = mysqli_connect($host, $user, $pass, $db);\nif (!$conn1) { die(\"Hata: \" . mysqli_connect_error()); }\n\n// 2) MySQLi Nesne Yönelimli\n$conn2 = new mysqli($host, $user, $pass, $db);\nif ($conn2->connect_error) { die(\"Hata: \" . $conn2->connect_error); }\n\n// 3) PDO ile try-catch bağlantısı\ntry {\n    $pdo = new PDO(\"mysql:host=$host;dbname=$db;charset=utf8\", $user, $pass);\n    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n} catch (PDOException $e) {\n    die(\"Bağlantı Hatası: \" . $e->getMessage());\n}\n?>"
+    },
+    {
+      "heading": "PHP ile Veri Tabanı ve Tablo Oluşturma İşlemleri",
+      "coreIdea": "PHP kodları içinden doğrudan veri tabanı veya tablo oluşturmak için önce sunucuya bağlanılır, ardından uygun SQL ifadesi çalıştırılır. Veri tabanı oluştururken henüz veri tabanı mevcut olmadığı için bağlantı aşamasında dördüncü parametre olan veri tabanı adı boş bırakılır; sonra `CREATE DATABASE test` sorgusu MySQLi prosedürel yapıda `mysqli_query($baglanti, $sorgu)`, MySQLi nesnel yapıda `$baglanti->query($sorgu)`, PDO yapısında ise `$baglanti->exec($sorgu)` ile yürütülür. Veri tabanı oluşturulduktan sonra bu kez veri tabanı adını da bağlantı bilgisine ekleyerek `CREATE TABLE` sorgusu çalıştırılır. Tablo alanlarında `NOT NULL` boş bırakılamazlığı, `UNIQUE` benzersizliği (ör. e-posta), `PRIMARY KEY` birincil anahtarı ve `AUTO_INCREMENT` otomatik artışı sağlar.",
+      "bulletPoints": [
+        "Veri tabanı oluştururken bağlantıda db adı verilmez; tablo oluştururken ilgili veri tabanı seçili olmalıdır.",
+        "CREATE DATABASE IF NOT EXISTS ... DEFAULT CHARACTER SET utf8 COLLATE utf8_turkish_ci Türkçe karakter desteği sağlar.",
+        "PDO'da sonuç kümesi döndürmeyen DDL/DML sorguları için exec() metodu sıkça kullanılır.",
+        "Her sorgu sonrasında hata kontrolü (mysqli_error, $baglanti->error veya PDOException) yapılarak bağlantı kapatılır."
+      ],
+      "examTip": "SQL sorgularını PHP üzerinden çalıştıran temel fonksiyonun MySQLi prosedürel yöntemde mysqli_query() olduğunu unutma.",
+      "commonMistake": "Veri tabanı oluşturma (CREATE DATABASE) aşamasında mysqli_connect() fonksiyonuna henüz oluşturulmamış veri tabanı adını 4. parametre olarak geçip bağlantı hatası almak.",
+      "codeExample": "<?php\n$baglanti = mysqli_connect(\"localhost\", \"root\", \"\", \"test_db\");\nif ($baglanti === false) {\n    die(\"Bağlantı hatası: \" . mysqli_connect_error());\n}\n\n$sql = \"CREATE TABLE uyeler (\n    id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,\n    ad VARCHAR(30) NOT NULL,\n    soyad VARCHAR(30) NOT NULL,\n    email VARCHAR(60) NOT NULL UNIQUE\n)\";\n\nif (mysqli_query($baglanti, $sql)) {\n    echo \"Tablo başarıyla oluşturuldu.\";\n} else {\n    echo \"Hata: \" . mysqli_error($baglanti);\n}\nmysqli_close($baglanti);\n?>"
+    },
+    {
+      "heading": "PHP ile Veri Ekleme (INSERT INTO) ve Hazırlıklı Sorgular",
+      "coreIdea": "Bir tabloya yeni satır eklemek için SQL'in `INSERT INTO tabloadi (sutun1, sutun2) VALUES (deger1, deger2)` komutu kullanılır ve PHP tarafında `mysqli_query()` ile çalıştırılır. Tek seferde birden fazla kayıt eklemek için `VALUES` bölümünden sonra virgülle ayrılmış çoklu değer grupları yazılabilir. Ancak formdan gelen kullanıcı verilerini doğrudan SQL metninin içine yerleştirmek SQL Injection güvenlik açığına yol açar. Bunun önüne geçmek ve aynı sorguyu farklı verilerle tekrar tekrar hızlıca çalıştırmak için parametreli (ön hazırlıklı / prepared statement) sorgular kullanılır: değerler yerine `?` yer tutucusu konur, `mysqli_prepare()` ile sorgu hazırlanır, `mysqli_stmt_bind_param()` ile veri tipleri (`s`: string, `i`: integer) ve değişkenler bağlanır, ardından `mysqli_stmt_execute()` ile çalıştırılır.",
+      "bulletPoints": [
+        "AUTO_INCREMENT tanımlı id sütunu INSERT INTO sütun listesine yazılmaz; MySQL değeri otomatik üretir.",
+        "Çoklu eklemede VALUES ('A', 'B'), ('C', 'D') biçiminde tek sorguda birden çok kayıt eklenebilir.",
+        "mysqli_stmt_bind_param($stmt, 'sss', $ad, $soyad, $email) içindeki 'sss', üç parametrenin de string olduğunu bildirir.",
+        "Hazırlıklı sorgu bittiğinde mysqli_stmt_close($stmt) ve mysqli_close($baglanti) ile kaynaklar serbest bırakılır."
+      ],
+      "examTip": "Prepared statement yapısının iki temel amacı vardır: SQL Injection saldırılarına karşı güvenlik sağlamak ve aynı sorguyu farklı değerlerle verimli biçimde tekrar çalıştırmak.",
+      "commonMistake": "INSERT INTO ifadesinde belirtilen sütun sayısı ile VALUES içindeki değer sayısının eşleşmemesi veya tırnak işaretlerini eksik bırakmak.",
+      "codeExample": "<?php\n$baglanti = mysqli_connect(\"localhost\", \"root\", \"\", \"test_db\");\n$sql = \"INSERT INTO uyeler (ad, soyad, email) VALUES (?, ?, ?)\";\n\nif ($stmt = mysqli_prepare($baglanti, $sql)) {\n    mysqli_stmt_bind_param($stmt, \"sss\", $ad, $soyad, $email);\n    \n    $ad = \"Ayşe\"; $soyad = \"Kaya\"; $email = \"ayse@ornek.com\";\n    mysqli_stmt_execute($stmt);\n    \n    $ad = \"Emre\"; $soyad = \"Demir\"; $email = \"emre@ornek.com\";\n    mysqli_stmt_execute($stmt);\n    \n    mysqli_stmt_close($stmt);\n}\nmysqli_close($baglanti);\n?>"
+    },
+    {
+      "heading": "PHP ile Veri Silme (DELETE) ve Veri Güncelleme (UPDATE)",
+      "coreIdea": "Veri tabanındaki mevcut bir kaydı silmek için `DELETE FROM tabloadi WHERE kosul`, mevcut bir kaydın alanlarını değiştirmek içinse `UPDATE tabloadi SET sutun1 = deger1, sutun2 = deger2 WHERE kosul` sorgusu kullanılır. Her iki komutta da `WHERE` yan cümlesi hayati öneme sahiptir; çünkü `WHERE` koşulu yazılmazsa tablodaki yalnızca hedeflenen kayıt değil, bütün kayıtlar silinir ya da aynı değerle güncellenir. Yönetim panellerinde silme işlemi genellikle listedeki bir bağlantıyla `sil.php?id=5` şeklinde GET parametresi üzerinden yapılırken, güncelleme işleminde önce seçilen kaydın eski değerleri forma doldurulur, ardından POST edilen yeni bilgiler gizli (`hidden`) id alanı eşliğinde UPDATE sorgusuna gönderilir.",
+      "bulletPoints": [
+        "DELETE FROM tablo WHERE id = 5 yalnızca id değeri 5 olan satırı siler; WHERE unutulursa tablo tamamen boşalır.",
+        "UPDATE tablo SET alan = 'yeni' WHERE id = 5 yalnızca belirtilen kaydı günceller; WHERE yoksa tüm satırlar değişir.",
+        "Düzenleme sayfalarında kullanıcının değiştirmemesi gereken kayıt numarası form içinde <input type='hidden'> ile taşınır.",
+        "İşlem başarıyla tamamlandığında header('Location: liste.php') ile yönetim tablosuna geri dönülür."
+      ],
+      "examTip": "Yazılılarda DELETE ve UPDATE sorgularında 'WHERE yan cümlesi yazılmazsa ne olur?' sorusu mutlaka sorulur; yanıt: tablodaki tüm kayıtlar silinir/güncellenir.",
+      "commonMistake": "Güncelleme formuna hidden id alanını koymayı unutmak veya UPDATE/DELETE sorgusunda WHERE koşulunu yazmamak.",
+      "codeExample": "<?php\n$baglanti = mysqli_connect(\"localhost\", \"root\", \"\", \"haberler_db\");\n\n// Kayıt Güncelleme\n$id = 3;\n$yeniAd = \"Teknoloji\";\n$guncelleSql = \"UPDATE kategori_tablo SET kategori_adi = '$yeniAd' WHERE kategori_id = $id\";\nmysqli_query($baglanti, $guncelleSql);\n\n// Kayıt Silme\n$silSql = \"DELETE FROM kategori_tablo WHERE kategori_id = 7\";\nmysqli_query($baglanti, $silSql);\n\nmysqli_close($baglanti);\n?>"
+    },
+    {
+      "heading": "PHP ile Veri Listeleme (SELECT) ve Sonuç Kümesini İşleme",
+      "coreIdea": "Veri tabanında saklanan kayıtları web sayfasında görüntülemek için `SELECT sütun1, sütun2 FROM tabloadi` veya tüm sütunları almak için `SELECT * FROM tabloadi` sorgusu kullanılır. Sorgu `mysqli_query()` ile çalıştırıldığında dönen sonuç kümesinde kayıt olup olmadığı `mysqli_num_rows($sonuc) > 0` koşuluyla denetlenir. Kayıt varsa `while ($kayit = mysqli_fetch_array($sonuc))` (veya nesnel yöntemde `$sonuc->fetch_assoc()`) döngüsü kurularak her satır bir PHP dizisine dönüştürülür ve HTML `<table>` satırları içine yazdırılır. Döngü tamamlandıktan sonra sunucu belleğini gereksiz yere meşgul etmemek için `mysqli_free_result($sonuc)` çağrılarak sonuç kümesi temizlenir.",
+      "bulletPoints": [
+        "SELECT * tüm sütunları getirir; yalnızca ihtiyaç duyulan sütun adlarını yazmak performansı artırır.",
+        "mysqli_num_rows($veri) dönen satır sayısını verir; 0 ise kullanıcıya 'Kayıt bulunamadı' bilgisi gösterilir.",
+        "mysqli_fetch_array($veri) veya fetch_assoc() her adımda sonuç kümesinden bir sonraki satırı dizi olarak alır.",
+        "Listeleme tablosunda her satırın yanına ?id=... bağlantısı eklenerek Sil ve Güncelle sayfalarına yönlendirme yapılır."
+      ],
+      "examTip": "Listeleme döngüsünde kullanılan mysqli_num_rows(), mysqli_fetch_array() ve mysqli_free_result() fonksiyonlarının görevlerini bilmelisin.",
+      "commonMistake": "mysqli_query() sonucunu tek bir satır sanıp doğrudan echo ile yazdırmaya çalışmak; oysa önce fetch döngüsüyle satırları diziye çekmek gerekir.",
+      "codeExample": "<?php\n$baglanti = mysqli_connect(\"localhost\", \"root\", \"\", \"haberler_db\");\n$sorgu = \"SELECT kategori_id, kategori_adi FROM kategori_tablo\";\n\nif ($veri = mysqli_query($baglanti, $sorgu)) {\n    if (mysqli_num_rows($veri) > 0) {\n        echo \"<table border='1'><tr><th>ID</th><th>Kategori</th></tr>\";\n        while ($kayit = mysqli_fetch_array($veri)) {\n            echo \"<tr><td>\" . $kayit[\"kategori_id\"] . \"</td><td>\" . $kayit[\"kategori_adi\"] . \"</td></tr>\";\n        }\n        echo \"</table>\";\n        mysqli_free_result($veri);\n    } else {\n        echo \"Kayıt bulunamadı.\";\n    }\n}\nmysqli_close($baglanti);\n?>"
+    },
+    {
+      "heading": "Modüler Şablonlama ve Oturum Korumalı Yönetim Paneli Mimarisi",
+      "coreIdea": "Gerçek bir haber sitesi gibi çok sayfalı veri tabanı projelerinde kod tekrarını önlemek ve güvenliği sağlamak için düzenli bir klasör ve oturum mimarisi kurulur. Tekrarlanan üst bilgi (`header.php`), yönetim menüsü (`navbaradmin.php`) ve alt bilgi (`footer.php`) dosyaları `includes` klasörüne konup her yönetim sayfasına `include()` ile çağrılır. Yönetim paneline yetkisiz erişimi engellemek için PDO veya MySQLi ile `login.php` sayfasında e-posta ve şifre doğrulaması yapılır; doğruysa `$_SESSION['user']`, `$_SESSION['yazar_id']` gibi oturum değişkenleri oluşturulur. Paneldeki diğer tüm sayfalarda ise başlangıçta `isset($_SESSION['user'])` kontrolü yapılarak oturumu olmayan kullanıcılar `login.php` sayfasına yönlendirilir; çıkışta `logout.php` içinde `session_destroy()` çağrılır.",
+      "bulletPoints": [
+        "includes/header.php, navbaradmin.php ve footer.php dosyalarını ayırmak tasarım değişikliğini tek yerden yönetmeyi sağlar.",
+        "baglanti.php ayrı tutulup tüm admin sayfalarına include edilerek bağlantı bilgilerinin tekrarı önlenir.",
+        "Yönetim sayfalarının en üstündeki session kontrolü, oturum açmamış kişilerin URL yazarak panele girmesini engeller.",
+        "Çıkış işleminde session_start() ardından session_destroy() çalıştırılarak kullanıcı login.php sayfasına yönlendirilir."
+      ],
+      "examTip": "Büyük projelerde dosya organizasyonunu (admin/, includes/, baglanti.php, login.php, logout.php) ve koruma blokunun mantığını açıklayabilmelisin.",
+      "commonMistake": "Sadece login.php sayfasına şifre kontrolü koyup haberler.php veya yazarekle.php gibi iç sayfalara oturum kontrolü eklemeyi unutmak.",
+      "codeExample": "<?php\n// Korunan tüm admin sayfalarının başına eklenen oturum denetimi\nsession_start();\nif (!isset($_SESSION[\"user\"])) {\n    header(\"Location: login.php\");\n    exit();\n}\n\ninclude(\"baglanti3.php\");\ninclude(\"../includes/header.php\");\ninclude(\"../includes/navbaradmin.php\");\n?>\n<h1>Yönetim Paneline Hoş Geldiniz</h1>\n<?php include(\"../includes/footer.php\"); ?>"
+    },
+    {
+      "heading": "Nesne Yönelimli (OOP) PHP ile Veri Tabanı CRUD Sınıfı Tasarımı",
+      "coreIdea": "Veri tabanı işlemlerini dağınık PHP dosyaları yerine tek bir sınıf çatısı altında toplamak kodu daha düzenli, okunabilir ve yeniden kullanılabilir kılar. Örneğin `Haberler` adlı bir sınıfta sunucu, kullanıcı, şifre ve veri tabanı bilgileri `private` özellik olarak saklanır; `$this->baglanti` özelliği ise `public` tanımlanır. Sınıftan `new Haberler()` ile bir nesne türetildiğinde ilk olarak otomatik çalışan `__construct()` (yapıcı metot) veri tabanı bağlantısını kurar. Ardından aynı sınıf içinde `haberEkle()`, `haberListe()`, `haberSec($id)`, `haberDuzenle()` ve `haberSil($id)` metotları yazılarak tüm ekleme, listeleme, tekil seçim, güncelleme ve silme (CRUD) işlemleri `$haberObj->metotAdi()` biçiminde çağrılır.",
+      "bulletPoints": [
+        "__construct() yapıcı metodu sınıftan nesne oluşturulduğu anda otomatik çalışarak veri tabanı bağlantısını hazırlar.",
+        "Bağlantı parolası gibi hassas özelliklerin private tanımlanması sınıf dışından doğrudan değiştirilmesini engeller.",
+        "haberListe() metodu kayıtları bir dizi içine ($haberler[] = $kayit) toplayıp döndürerek HTML tarafında foreach ile kolayca listelenmesini sağlar.",
+        "haberSec($id) düzenleme formunu eski verilerle doldurmak için tek bir kaydı fetch_assoc() ile getirir."
+      ],
+      "examTip": "Yazılı ve uygulama sınavlarında '__construct()' metodunun ne zaman çalıştığını ve CRUD işlemlerinin (Create, Read, Update, Delete) sınıftaki metot karşılıklarını bilmelisin.",
+      "commonMistake": "Sınıf içindeki metodun içinde sınıf özelliğine erişirken `$baglanti` yerine `$this->baglanti` yazmayı unutmak.",
+      "codeExample": "<?php\nclass Haberler {\n    private $host = \"localhost\";\n    private $user = \"root\";\n    private $pass = \"\";\n    private $db   = \"haberler_db\";\n    public $baglanti;\n\n    public function __construct() {\n        $this->baglanti = new mysqli($this->host, $this->user, $this->pass, $this->db);\n        if ($this->baglanti->connect_error) {\n            die(\"Hata: \" . $this->baglanti->connect_error);\n        }\n    }\n\n    public function haberListe() {\n        $sonuc = $this->baglanti->query(\"SELECT * FROM haber_tablo\");\n        $liste = [];\n        if ($sonuc && $sonuc->num_rows > 0) {\n            while ($satir = $sonuc->fetch_assoc()) {\n                $liste[] = $satir;\n            }\n        }\n        return $liste;\n    }\n}\n?>"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "MySQL'de yalnızca sayısal veriler için kullanılan türler düşünüldüğünde, aşağıdakilerden hangisi sayı veri türlerinden biri DEĞİLDİR?",
+      "options": [
+        "DECIMAL",
+        "FLOAT",
+        "CHAR",
+        "INT"
+      ],
+      "correctIndex": 2,
+      "explanation": "CHAR sabit uzunlukta metinsel verileri saklamak için kullanılan bir metin veri türüdür; INT, FLOAT ve DECIMAL ise sayı veri türleridir."
+    },
+    {
+      "question": "MySQL komut satırı istemcisinden yerel sunucuya 'root' kullanıcısı ve parola istemiyle bağlanmak için kullanılan doğru komut hangisidir?",
+      "options": [
+        "mysql -u root -p",
+        "mysqli -u root -p",
+        "mysql -r root -s",
+        "mysql -h localhost -d root"
+      ],
+      "correctIndex": 0,
+      "explanation": "Komut satırı istemcisinde kullanıcı adı '-u', şifre istemi ise '-p' parametresiyle belirtilir: mysql -u root -p."
+    },
+    {
+      "question": "PHP'de MySQLi prosedürel yöntemle veri tabanına bağlanırken kullanılan mysqli_connect(?, ?, ?, ?) fonksiyonundaki parametrelerin doğru sırası aşağıdakilerden hangisidir?",
+      "options": [
+        "veri tabanı adı - sunucu adı - kullanıcı adı - şifre",
+        "sunucu adı - kullanıcı adı - şifre - veri tabanı adı",
+        "kullanıcı adı - şifre - sunucu adı - veri tabanı adı",
+        "sunucu adı - veri tabanı adı - kullanıcı adı - şifre"
+      ],
+      "correctIndex": 1,
+      "explanation": "mysqli_connect() fonksiyonu sırasıyla sunucu adı (host), kullanıcı adı, şifre ve veri tabanı adı parametrelerini alır."
+    },
+    {
+      "question": "MySQL'de bir veri tabanını oluşturmak ve mevcut bir veri tabanını tamamen silmek için kullanılan SQL komut çifti hangisidir?",
+      "options": [
+        "CREATE DATABASE - DELETE DATABASE",
+        "ADD DATABASE - DROP DATABASE",
+        "CREATE DATABASE - DROP DATABASE",
+        "INSERT DATABASE - REMOVE DATABASE"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yeni veri tabanı oluşturmak için CREATE DATABASE, mevcut veri tabanını kaldırmak için DROP DATABASE ifadesi kullanılır."
+    },
+    {
+      "question": "PDO(\"?:host=?;dbname=?\", ?, ?) bağlantı yapısında MySQL veri tabanı için soru işaretlerinin yerine sırasıyla hangi bilgiler yazılmalıdır?",
+      "options": [
+        "mysql - sunucu adı - veri tabanı adı - kullanıcı adı - şifre",
+        "mysql - veri tabanı adı - sunucu adı - kullanıcı adı - şifre",
+        "mysqli - sunucu adı - veri tabanı adı - şifre - kullanıcı adı",
+        "sunucu adı - mysql - veri tabanı adı - kullanıcı adı - şifre"
+      ],
+      "correctIndex": 0,
+      "explanation": "PDO DSN dizesinde sürücü adı (mysql), host (sunucu adı), dbname (veri tabanı adı) yer alır; ardından kullanıcı adı ve şifre parametreleri verilir."
+    }
+  ]
+}

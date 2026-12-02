@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-asa-u1",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 1,
+  "title": "Ağlara Giriş",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Ağ İletişimi Gereksinimleri, Seri ve Paralel Veri İletimi",
+      "coreIdea": "İki veya daha fazla bilişim cihazının ortak kurallar çerçevesinde bilgi paylaşmasıyla bilgisayar ağı oluşur. Bir ağın çalışabilmesi için beş temel bileşene ihtiyaç vardır: bilgisayar ve akıllı telefon gibi uç cihazlar, switch ve router gibi ağ cihazları, kablolu veya kablosuz iletim ortamı, ağ kartında kalıcı bulunan fiziksel adres (MAC) ve cihazın bulunduğu ağdaki mantıksal konumunu gösteren IP adresi. Ağ ortamında veriler ikilik sistemde (0 ve 1) elektrik veya radyo sinyalleri biçiminde taşınır. Tek hat üzerinden bitlerin sırayla gönderildiği seri iletişim (senkron veya başlangıç-bitiş/eşlik bitli asenkron) uzun mesafeli ağlarda kullanılırken, her bit için ayrı hat açan paralel iletişim daha hızlı olsa da yüksek maliyeti ve mesafe kısıtı nedeniyle yalnızca kısa mesafeli dahili bağlantılarda tercih edilir.",
+      "bulletPoints": [
+        "MAC adresi ağ bağdaştırıcı kartının benzersiz fiziksel kimliğidir; IP adresi ise cihaz başka bir ağa bağlandığında değişebilen mantıksal adrestir.",
+        "Senkron seri iletişimde alıcı ve verici veri aktarılmasa bile ortak zamanlama karakteriyle hattı sürekli aktif tutar.",
+        "Asenkron seri iletişimde hat yalnızca veri gönderilirken aktif olur; paketlerin başında başlangıç biti, sonunda bitiş ve hata denetimi için eşlik (parity) biti yer alır.",
+        "Bilgisayar ağları ve Ethernet bağlantıları düşük kablo maliyeti ve uzun mesafede sinyal kararlılığı nedeniyle seri iletişim prensibini kullanır."
+      ],
+      "examTip": "Yazılılarda fiziksel (MAC) ile mantıksal (IP) adres farkı, seri-paralel iletişim kıyaslaması ve senkron ile asenkron iletişim arasındaki farklar mutlaka sorulur.",
+      "commonMistake": "Paralel iletişimde birden fazla hat olduğu için bilgisayar ağlarında da paralel kablolama kullanıldığını sanmak (ağlar seri iletişimle haberleşir).",
+      "codeExample": ":: İki PC arasında eşler arası en küçük yerel ağ (LAN) bağlantı testi\n:: PC0 -> IP: 192.168.1.1  Alt Ağ Maskesi: 255.255.255.0\n:: PC1 -> IP: 192.168.1.2  Alt Ağ Maskesi: 255.255.255.0\n\nC:\\> ipconfig\nC:\\> ping 192.168.1.2\n192.168.1.2 yanıt veriyor: bayt=32 süre<1ms TTL=128",
+      "textDiagram": "Seri vs Paralel İletişim:\n\nSeri İletişim (Tek Hat, Uzun Mesafe - Ağlar):\n  [PC1] ---- 1 1 0 1 0 0 1 0 ----> [PC2]\n\nParalel İletişim (Çoklu Hat, Kısa Mesafe):\n  [PC1] ===(8 ayrı hat aynı anda)===> [PC2]"
+    },
+    {
+      "heading": "Kapsam Alanına Göre Ağ Çeşitleri (LAN, WLAN, MAN, WAN)",
+      "coreIdea": "Bilgisayar ağları kapsadıkları coğrafi büyüklüğe ve iletim ortamına göre sınıflandırılır. Yerel Alan Ağı (LAN), ev, okul laboratuvarı veya tek bir iş yeri gibi dar alanlarda switch, hub ve uç cihazları birbirine bağlar. Kablosuz Yerel Alan Ağı (WLAN), kablolama maliyeti olmadan hareketli cihazların Wi-Fi erişim noktaları üzerinden yerel ağa katılmasını sağlar. Metropol Alan Ağı (MAN), aynı şehir veya geniş kampüs yerleşkelerindeki kurum şubelerini birbirine bağlar. Geniş Alan Ağı (WAN) ise ülkeler ve kıtalar arası uzak mesafelere yayılan en büyük ağ yapısıdır; farklı LAN'ları router (yönlendirici) cihazları, internet servis sağlayıcı omurgaları, DSL, uydu veya fiber hatlar aracılığıyla birleştirir.",
+      "bulletPoints": [
+        "Kapsama alanı küçükten büyüğe doğru genellikle PAN < LAN/WLAN < MAN < WAN şeklinde sıralanır.",
+        "En küçük yerel ağ (LAN) iki bilgisayarın tek bir kablo ve uyumlu IP/Alt Ağ Maskesi ile eşleştirilmesiyle kurulabilir; büyüdükçe merkeze switch eklenir.",
+        "WLAN ağlarında hareket özgürlüğü yüksek olsa da duvar, mesafe ve radyo parazitleri kablolu LAN'a göre hızı etkileyebilir.",
+        "Farklı yerel ağları birbirine ve internete bağlamak için WAN sınırında yönlendiriciler (router) ile DSL/modem veya CSU/DSU cihazları görev alır."
+      ],
+      "examTip": "Yazılılarda LAN, WLAN, MAN ve WAN kısaltmalarının açılımları ile gerçek hayat senaryolarının (örneğin banka şubeleri arası ağ vs okul laboratuvarı) hangi ağ türüne girdiği sorulur.",
+      "commonMistake": "Aynı şehirdeki kampüs ağını (MAN) ya da farklı şehirlerdeki yerel ağları birleştiren yapıyı (WAN) tek başına LAN olarak sınıflandırmak.",
+      "codeExample": ":: Okul laboratuvarındaki örnek LAN IP planı\n:: Switch'e bağlı tüm cihazlar aynı 192.168.1.0/24 ağında:\n:: PC0:       192.168.1.10  (Maske: 255.255.255.0)\n:: PC1:       192.168.1.11  (Maske: 255.255.255.0)\n:: Sunucu:    192.168.1.100 (Maske: 255.255.255.0)\n:: Ağ Yazıcı: 192.168.1.254 (Maske: 255.255.255.0)",
+      "textDiagram": "Ağ Türleri Ölçek Hiyerarşisi:\n\n[LAN / WLAN] -----> [MAN] -------------> [WAN / İnternet]\n(Ev, Okul, Ofis)    (Şehir / Kampüs)     (Ülkeler / Kıtalar arası\n Switch + AP         Yerleşke Omurgası    Router'larla bağlı LAN'lar)"
+    },
+    {
+      "heading": "Kablolu ve Kablosuz Ağ Bağlantı Teknolojileri",
+      "coreIdea": "Ağ içindeki uç birimler ve ağ donanımları veri alışverişini fiziksel kablolu ortamlar veya kablosuz elektromanyetik dalgalar üzerinden yürütür. Kablolu bağlantılarda yerel ağ iletişimi için UTP/STP bakır Ethernet kabloları ve fiber optik hatlar kullanılırken, yakın çevre birimlerinde USB, HDMI ve FireWire gibi kablo standartlarından yararlanılır. Kablosuz bağlantılarda ise kablo çekmenin zor olduğu alanlarda radyo frekansı (RF), Wi-Fi, Bluetooth, Zigbee, WiMAX, GPS ve kızılötesi (IR) teknolojileri kullanılır. Her bağlantı tipinin hız, menzil, güvenlik ve kurulum maliyeti açısından kendine özgü artıları bulunur; bu nedenle atölyede veya kurumlarda çoğu zaman kablolu omurga ile kablosuz erişim birlikte kurgulanır.",
+      "bulletPoints": [
+        "Kablolu bağlantılar dış parazitlere ve izinsiz dinlemeye karşı daha dirençli, kararlı ve yüksek bant genişliklidir.",
+        "Bluetooth kısa mesafeli cihaz eşleştirmede, Zigbee düşük enerjili IoT sensör ağlarında, Wi-Fi yerel kablosuz erişimde, WiMAX ise daha geniş kablosuz kapsama alanlarında kullanılır.",
+        "Kızılötesi (IR) iletişim (örneğin TV kumandası) iki cihaz arasında doğrudan görüş hattı gerektirir.",
+        "USB kablosuyla telefondan bilgisayara dosya aktarmak kablosuz değil kablolu bir iletişim örneğidir."
+      ],
+      "examTip": "Yazılılarda verilen örneklerden hangisinin kablolu (Ethernet, USB, HDMI) hangisinin kablosuz (Wi-Fi, Bluetooth, IR, Zigbee, RF) bağlantı olduğunu ayırt etmen istenir.",
+      "commonMistake": "Cep telefonu veya televizyon kumandasıyla yapılan her veri aktarımını aynı teknoloji sanmak; oysa USB kablo kablolu, IR ise görüş hattı gerektiren kablosuz bağlantıdır.",
+      "codeExample": ":: Kablosuz ve kablolu ağ bağdaştırıcılarını görüntüleme (Windows CMD)\nC:\\> netsh wlan show interfaces\nC:\\> getmac /v /fo table\n:: Ethernet (kablolu) ve Wi-Fi (kablosuz) adaptörlerinin ayrı MAC adresleri vardır.",
+      "textDiagram": "Bağlantı Ortamları Sınıflandırması:\n\nAğ İletim Ortamları\n  |-- Kablolu   : Ethernet (UTP/STP), Fiber Optik, Koaksiyel, USB, HDMI\n  |-- Kablosuz  : Wi-Fi (WLAN), Bluetooth, RF, Zigbee, WiMAX, IR, GPS"
+    },
+    {
+      "heading": "Fiziksel Ağ Topolojileri: Bus, Star, Ring, Tree ve Mesh",
+      "coreIdea": "Ağ topolojisi, cihazların fiziksel yerleşimini, kablolama biçimini ve haberleşme kurallarını ifade eder. Ortak Yol (Bus) topolojisinde tüm cihazlar sonlandırıcılı tek bir ana koaksiyel kabloya dizilir; ucuzdur ancak kablodaki tek kopma bütün ağı durdurur ve en fazla 30 cihaz destekler. Yıldız (Star) topolojisinde tüm bilgisayarlar merkezdeki bir switch veya hub'a bağlanır; arıza tespiti ve yeni cihaz ekleme çok kolaydır, tek kablo arızası diğerlerini etkilemez. Halka (Ring) topolojisinde veriler dairesel hat boyunca tüm cihazlardan sırayla geçer; bir düğümdeki arıza tüm halkayı kesebilir. Ağaç (Tree) topolojisi birden fazla yıldız ağını bir omurga üzerinde hiyerarşik biçimde genişletir. Örgü (Mesh) topolojisinde ise her cihaz diğerleriyle noktadan noktaya bağlıdır; hat kesintisine karşı en yüksek yedekliliği sunar ama kablo maliyeti çok yüksektir.",
+      "bulletPoints": [
+        "Günümüz okul laboratuvarlarında ve ofislerde yönetimi ve arıza tespiti kolay olduğu için en yaygın Yıldız (Star) ve çok katlı yapılarda Ağaç (Tree) topolojisi kullanılır.",
+        "Yıldız topolojide merkezdeki cihaz switch yerine hub seçilirse tüm trafik tüm portlara gideceğinden ağ performansı düşer.",
+        "Ortak Yol (Bus) topolojisinde kabloda sinyal yansımasını önlemek için hattın iki ucuna sonlandırıcı (terminator) takılır.",
+        "Topoloji seçilirken cihaz sayısı, veri transfer hızı, arızadan etkilenen birim sayısı, kurulum/genişletme kolaylığı, güvenlik ve maliyet birlikte değerlendirilir."
+      ],
+      "examTip": "Yazılılarda 5 fiziksel topolojinin (Bus, Star, Ring, Tree, Mesh) şeklini çizme veya verilen senaryodaki malzemelere (örn. koaksiyel+sonlandırıcı vs switch) göre en uygun topolojiyi seçme soruları gelir.",
+      "commonMistake": "Yıldız topolojide tek bir bilgisayarın kablosu koptuğunda tüm ağın çökeceğini sanmak; oysa yıldız yapıda yalnızca merkezdeki switch bozulursa tüm ağ etkilenir.",
+      "codeExample": ":: 4 Laboratuvarlı (her birinde 10 PC) okul ağı için Ağaç/Yıldız tasarımı\n[Merkez Switch] ===> [Lab1 Switch] ---> 10 Bilgisayar (Yıldız)\n                ===> [Lab2 Switch] ---> 10 Bilgisayar (Yıldız)\n                ===> [Lab3 Switch] ---> 10 Bilgisayar (Yıldız)\n                ===> [Lab4 Switch] ---> 10 Bilgisayar (Yıldız)",
+      "textDiagram": "Temel Fiziksel Topolojiler:\n\nBus (Ortak Yol):   [Son]--PC1--PC2--PC3--[Son]   (Tek hat; koparsa ağ durur)\nStar (Yıldız):     PC1 --- [Switch] --- PC2      (Merkezi yönetim; en yaygın)\n                              |\n                             PC3\nRing (Halka):      PC1 -> PC2 -> PC3 -> PC4 -> (PC1)  (Dairesel iletim)\nMesh (Örgü):       Her düğüm diğerlerine doğrudan bağlı (WAN omurgaları)"
+    },
+    {
+      "heading": "Mantıksal Topolojiler: Broadcast ve Token Passing",
+      "coreIdea": "Fiziksel topoloji kabloların nasıl çekildiğini gösterirken, mantıksal topoloji verinin ağ içinde cihazlar arasında gerçekte nasıl aktığını ve hangi kuralla iletim hakkı alındığını açıklar. Yayın (Broadcast) topolojisinde gönderici cihaz veriyi ağ ortamına bırakır; paket alıcıya ulaşana kadar ağdaki tüm düğümlere iletilir ve cihazlar arasında gönderim önceliği yoktur. Jetonlu Geçiş (Token Passing) topolojisinde ise mantıksal halka üzerinde sürekli dolaşan özel bir 'token' (jeton) çerçevesi bulunur. Herhangi bir cihaz veri göndermek istediğinde önce jetonun kendisine gelmesini bekler, verisini ekler ve sırayla diğer istasyonlara aktarır; bu sayede aynı anda iki cihazın konuşmasından doğan çarpışmalar engellenir.",
+      "bulletPoints": [
+        "Fiziksel olarak yıldız topolojide kablolanmış bir ağda merkez cihaz hub ise mantıksal olarak yayın (Broadcast / Bus) davranışı sergiler.",
+        "Token Passing yönteminde jetona sahip olmayan cihaz hatta veri gönderemez; bu da yoğun trafikte çarpışma olasılığını ortadan kaldırır.",
+        "Broadcast iletişiminde her cihaz gelen paketin hedef adresini kontrol eder; paket kendisine ait değilse yok sayar.",
+        "Ağ tasarımında fiziksel kablolama ile mantıksal veri akışı birlikte planlanarak darboğaz ve güvenlik açıkları önlenir."
+      ],
+      "examTip": "Yazılılarda fiziksel topoloji ile mantıksal topoloji arasındaki ayrım ve Broadcast ile Token Passing haberleşme yöntemlerinin çalışma mantığı sorulur.",
+      "commonMistake": "Yıldız topolojinin her zaman fiziksel hem de mantıksal yapıda aynı davrandığını düşünmek; oysa kullanılan cihaza ve protokole göre mantıksal akış farklılık gösterebilir.",
+      "codeExample": ":: Mantıksal Topoloji Karşılaştırma Özeti\n:: 1) Broadcast (Ethernet / Hub): Çarpışma kontrolü gerekir (CSMA/CD), öncelik yok.\n:: 2) Token Passing (Token Ring): Jeton kimdeyse o konuşur, çarpışma oluşmaz.",
+      "textDiagram": "Mantıksal Topoloji Veri Akışı:\n\nBroadcast (Yayın):      [PC1] ==(Veri herkese gider)==> [PC2], [PC3], [PC4]\n                                                          (Sadece hedef alır)\n\nToken Passing (Jeton):  [PC1] --(Token)--> [PC2] --(Token+Veri)--> [PC3]\n                          ^                                          |\n                          +------------------------------------------+"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi bir cihazın ağ bağdaştırıcı kartı üzerinde bulunan ve ağdan ağa geçerken değişmeyen benzersiz fiziksel adrestir?",
+      "options": [
+        "IP adresi",
+        "MAC adresi",
+        "Alt ağ maskesi",
+        "Port numarası"
+      ],
+      "correctIndex": 1,
+      "explanation": "MAC (Media Access Control) adresi ağ kartına üretici tarafından işlenen benzersiz fiziksel kimliktir; IP adresi ise cihazın bulunduğu ağa göre değişebilen mantıksal adrestir."
+    },
+    {
+      "question": "İletim hattının yalnızca alıcı ve verici arasında veri aktarımı varken aktif olduğu, paketlerin başına ve sonuna başlangıç-bitiş bitleri ile eşlik biti eklenen seri iletişim türü hangisidir?",
+      "options": [
+        "Paralel iletişim",
+        "Senkron iletişim",
+        "Asenkron iletişim",
+        "Token Passing"
+      ],
+      "correctIndex": 2,
+      "explanation": "Asenkron (eş zamanlı olmayan) iletişimde hat sürekli meşgul tutulmaz; veri çerçevesi başlangıç, bitiş ve hata denetimi için eşlik bitleriyle gönderilir."
+    },
+    {
+      "question": "Aşağıdaki ağ bağlantı örneklerinden hangisi kablosuz iletişim teknolojileri kapsamında değerlendirilmez?",
+      "options": [
+        "Wi-Fi erişim noktası üzerinden internete bağlanmak",
+        "Kızılötesi (IR) kumanda ile cihaz yönetmek",
+        "USB kablosu ile telefondan bilgisayara dosya aktarmak",
+        "Bluetooth ile iki mobil cihazı eşleştirmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "USB kablosuyla yapılan veri aktarımı fiziksel bir iletken üzerinden gerçekleştiği için kablolu bağlantı örneğidir."
+    },
+    {
+      "question": "Tüm cihazların merkezdeki bir anahtarlama cihazına (switch) bağlandığı, yeni bilgisayar eklemenin ve arıza tespitinin kolay olduğu fiziksel ağ topolojisi hangisidir?",
+      "options": [
+        "Ortak Yol (Bus) topolojisi",
+        "Yıldız (Star) topolojisi",
+        "Halka (Ring) topolojisi",
+        "Örgü (Mesh) topolojisi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yıldız topolojide tüm uç cihazlar merkezi bir switch veya hub'a bağlanır; tek bir kablo arızası tüm ağı etkilemez ve yönetimi çok pratiktir."
+    },
+    {
+      "question": "Tüm cihazların aynı öncelikte olduğu, gönderilen verinin alıcıya ulaşana kadar ağdaki bütün cihazlara yayınlandığı mantıksal topoloji aşağıdakilerden hangisidir?",
+      "options": [
+        "Token Passing (Jetonlu Geçiş)",
+        "Broadcast (Yayın)",
+        "Mesh (Örgü)",
+        "Senkron Geçiş"
+      ],
+      "correctIndex": 1,
+      "explanation": "Broadcast (Yayın) mantıksal topolojisinde paket ağdaki tüm cihazlara iletilir; yalnızca hedef adresle eşleşen cihaz paketi işler."
+    }
+  ]
+}

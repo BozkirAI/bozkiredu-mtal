@@ -1,0 +1,224 @@
+{
+  "id": "12-bilisim-prog-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Programlama",
+  "unitNumber": 3,
+  "title": "Oyun Programlama",
+  "estimatedMinutes": 60,
+  "summaryCards": [
+    {
+      "heading": "Oyun Kavramı ve Video Oyun Türleri",
+      "coreIdea": "İnsanların belirli kurallar çerçevesinde eğlenmek veya yarışmak amacıyla oluşturduğu etkinliklere oyun; klavye, fare ya da oyun kolu gibi giriş birimleriyle elektronik cihazlarda oynanan etkileşimli oyunlara ise video oyun denir. Video oyunları oynanış mekaniğine göre farklı türlere ayrılır. Platform oyunlarında karakter zeminler üzerinde zıplayıp ödül toplar ve düşmanlardan kaçar. Dövüş ve yarış oyunları doğrudan rekabete dayanırken strateji oyunları kaynak ve ordu yönetimini, rol yapma oyunları (RPG) karakter geliştirmeyi esas alır. Çok oyunculu ve çevrimiçi oyunlar birden fazla oyuncuyu ağ üzerinden buluşturur; simülasyon, macera ve bulmaca/kart türleri de yaygın kategoriler arasındadır.",
+      "bulletPoints": [
+        "Platform oyunları çoğunlukla iki boyutlu sahnelerde koşma, zıplama ve toplama mekaniklerine dayanır.",
+        "Simülasyon oyunları uçuş, sürüş veya günlük süreçleri gerçeğe en yakın kurallarla taklit eder.",
+        "Macera oyunları bir hikâye örgüsü içinde ipuçlarını birleştirip gizemleri çözmeye odaklanır.",
+        "Çevrimiçi oyunlar internet bağlantısı üzerinden tarayıcı veya istemci aracılığıyla ortak oynanır."
+      ],
+      "examTip": "Yazılılarda 'Video oyun türlerinden 4 tanesini yazıp kısaca açıklayınız' sorusu geldiğinde Platform, Strateji, Simülasyon ve Rol Yapma türlerini net farklarıyla özetle.",
+      "commonMistake": "Oyun türleri arasında tamamen geçirimsiz sınırlar olduğunu sanmak; bir oyun hem macera hem rol yapma ya da platform öğeleri içerebilir.",
+      "textDiagram": "BAŞLICA VİDEO OYUN TÜRLERİ\n+-------------------+----------------------------------------------------+\n| Tür               | Temel Oynanış Odağı                                |\n+-------------------+----------------------------------------------------+\n| Platform          | Zeminlerde zıplama, ödül toplama, engelden kaçma   |\n| Strateji          | Kaynak toplama, üs/ordu kurma ve yönetme           |\n| Rol Yapma (RPG)   | Karakter seviyesi ve yeteneklerini geliştirme      |\n| Simülasyon        | Pilotluk, sürüş gibi gerçek süreçleri modelleme    |\n| Macera / Bulmaca  | Hikâye takibi, ipucu çözme, parça birleştirme      |\n+-------------------+----------------------------------------------------+"
+    },
+    {
+      "heading": "Oyun Geliştirme Motorları ve GDevelop Arayüzüne Giriş",
+      "coreIdea": "Günümüzde oyun geliştirmek için sıfırdan binlerce satır düşük seviyeli grafik veya fizik kodu yazmak gerekmez; bunun yerine hazır kütüphaneler ve görsel araçlar sunan oyun geliştirme motorları kullanılır. Programlama dili bilmeden veya başlangıç düzeyinde hızlıca 2B oyun üretmek için açık kaynaklı ve ücretsiz olan GDevelop motoru öne çıkar. GDevelop, web tarayıcısı üzerinden kuruluma gerek kalmadan (TRY IT ONLINE) kullanılabileceği gibi bilgisayara indirilerek masaüstü sürümüyle daha geniş özelliklerle de çalıştırılabilir. Başlangıç ekranında Starters (boş şablon dâhil), Examples ve Tutorials sekmeleri yer alır; 'Empty game' seçilip yeni sahne (Add a scene) eklenerek tasarım başlatılır.",
+      "bulletPoints": [
+        "GDevelop açık kaynaklı, ücretsiz ve görsel olay tabanlı yapısıyla kodlama bilmeden oyun üretmeyi sağlar.",
+        "Çevrimiçi sürüm pratik olsa da bazı dosya ve dışa aktarım özellikleri masaüstü sürümünde daha kapsamlıdır.",
+        "Proje içinde birden fazla sahne (New scene) oluşturularak menüler ve oyun bölümleri ayrı ayrı tasarlanır.",
+        "Her sahnenin biri görsel tasarım (New scene) diğeri mantık tasarımı (New scene Events) olmak üzere iki sekmesi vardır."
+      ],
+      "examTip": "GDevelop'un dört temel özelliğini (kodlama gerektirmez, açık kaynak/ücretsiz, tarayıcıdan çalışabilir, kullanımı kolay) yazılı sınav için mutlaka aklında tut.",
+      "commonMistake": "Önceki açık projeyi Project Manager > Close ile kapatmadan yeni projeye geçmeye çalışıp eski sahnelerin içinde kalmak.",
+      "textDiagram": "GDEVELOP PROJE BAŞLATMA AKIŞI\n  [gdevelop-app.com / Masaüstü] -> [CREATE A NEW PROJECT] -> [Empty game]\n                                                                 |\n            [Click to add a scene] <--- Sol Panel (Project Manager)\n                     |\n                     +--> [New scene]          (Görsel sahne yerleştirme)\n                     +--> [New scene (Events)] (Oyun kuralları / mantık)"
+    },
+    {
+      "heading": "Sahne Düzenleme ve Oyun Ayarları (Properties)",
+      "coreIdea": "Oyun geliştirme motorunda karakter ve çevre yerleştirilmeden önce projenin temel kimliği ve ekran boyutları belirlenir. Sol taraftaki Project Manager panelinden Game settings > Properties açıldığında dört önemli alan yapılandırılır: oyunun görünen adı (Game name), güncellemeleri takip etmeyi sağlayan X.Y.Z biçimli sürüm numarası (Version number), mobil mağazalarda benzersiz kimlik olarak kullanılan paket adı (Package name, örn. com.example.meboyun), geliştirici adı (Author name) ve ekran çözünürlüğü (Game resolution). Çözünürlük olarak belirlenen genişlik ve yükseklik (örneğin 800 x 600 piksel) sahnenin piksel sınırlarını çizer.",
+      "bulletPoints": [
+        "Piksel, ekranda aynı anda kontrol edilebilen en küçük görüntü noktasını ifade eder.",
+        "Sürüm numarası (X.Y.Z) her güncellemede artırılarak farklı sürümlerin karışması engellenir.",
+        "Android veya iOS hedeflendiğinde ters alan adı düzeninde benzersiz bir Package name girilir.",
+        "Hedef cihazın ekran çözünürlüğüne göre genişlik (width) ve yükseklik (height) seçilmesi tasarım kolaylığı sağlar."
+      ],
+      "examTip": "Sınavda 'Game resolution 800x600 neyi ifade eder?' veya 'Package name nerede kullanılır?' soruları çıkarsa piksel cinsinden ekran boyutunu ve mobil yayın kimliğini belirt.",
+      "commonMistake": "Oyun sürüm numarasını hiç değiştirmeden yeni derlemeler alıp hangi sürümün güncel olduğunu karıştırmak.",
+      "textDiagram": "GAME SETTINGS > PROPERTIES ALANLARI\n  * Game name       : Oyunun başlık adı\n  * Version number  : X.Y.Z (örn. 1.0.0 -> 1.0.1)\n  * Package name    : com.example.meboyun (Mobil platform kimliği)\n  * Author name     : Geliştirici adı\n  * Game resolution : Width = 800 px, Height = 600 px"
+    },
+    {
+      "heading": "Sahne Araç Çubuğu ve Nesne Türleri",
+      "coreIdea": "Görsel sahne sekmesi açıldığında sağ üstteki araç çubuğunda tasarımı yöneten 10 simge bulunur: Nesne Düzenleme (Objects Editor), Nesne Grup Düzenleme (Objects Group Editor), Nesne Özellikleri (Properties - ad ve X/Y konumu), Nesne Örnek Listesi (Object Instance List), Katman Düzenleme (Layer Editor), Geri Al/Yinele, Seçili Örneği Silme, Izgara Görünümü (Grid) ve Büyüteç (Zoom). Sağdaki Objects panelinden sahneye farklı türde nesneler eklenir. Karakter, düşman ve ödüller için Sprite; zemin ve tekrarlı arka planlar için Tiled Sprite; yazılar için Text veya biçimlendirilmiş BBText; parçacık efektleri için Particles emitter; boyut bozulmasını önleyen 9 parçalı görseller için Panel Sprite; şekil çizmek için Shape Painter; klavye girişi için Text Entry; video ve aydınlatma için de Video ile Light nesneleri kullanılır.",
+      "bulletPoints": [
+        "Objects panelindeki nesne şablonları sahneye sürüklendiğinde 'nesne örneği' (instance) adını alır.",
+        "Tiled Sprite, bir görseli sündürmeden yatay/dikey tekrarlayarak zemin ve duvar oluşturmayı kolaylaştırır.",
+        "Panel Sprite (9-Patch), kenar ve köşe oranlarını bozmadan buton veya kutu boyutlandırmaya yarar.",
+        "Katmanlar (Layers) sahnedeki nesnelerin ön-arka çizim sırasını düzenler; temel katman Base layer'dır."
+      ],
+      "examTip": "Ölçme sorularında 'Zeminler için tekrarlı grafik sunan nesne' -> Tiled Sprite ve 'Sahneye yerleştirilen nesne kopyası' -> Örnek (Instance) cevaplarını karıştırma.",
+      "commonMistake": "Büyük bir zemin alanı yapmak için normal Sprite'ı aşırı uzatıp görselin pikselleşip bozulmasına neden olmak (bunun yerine Tiled Sprite kullanılmalıdır).",
+      "textDiagram": "GDEVELOP TEMEL NESNE TÜRLERİ\n  Sprite           -> Oyuncu, düşman, ödül, mermi (animasyonlu karakterler)\n  Tiled Sprite     -> Tekrarlı zemin, duvar, kayan arka plan\n  Text / BBText    -> Puan, menü yazıları ve biçimli metinler\n  Particles emitter-> Duman, sis, patlama gibi parçacık efektleri\n  Panel Sprite     -> 9 parçalı bozulmayan arayüz panelleri\n  Light / Video    -> Sahne aydınlatması ve video oynatma"
+    },
+    {
+      "heading": "Sahne Ön İzleme, Kaydetme ve Arka Plan Rengi",
+      "coreIdea": "Tasarlanan bir oyunu yayınlamadan önce çalışıp çalışmadığını görmek için sol üstteki Launch preview (Ön izleme) simgesi kullanılır; böylece oyun yeni bir test penceresinde anında çalıştırılır. Çevrimiçi sürümde yapılan projeyi bilgisayara yedeklemek için Project Manager > Save / Save as > Download a copy adımı izlenir; indirilen proje dosyası masaüstü GDevelop 5 kurulumunda Open komutuyla açılıp düzenlenmeye devam edebilir. Varsayılan olarak gri açılan sahne arka planı ise sahnenin boş alanına sağ tıklanıp Scene properties > Scene background color menüsünden istenen renge dönüştürülür.",
+      "bulletPoints": [
+        "Launch preview düğmesi sahneyi doğrudan çalıştırarak yerleşim, fizik ve olayları test etmeyi sağlar.",
+        "Download a copy seçeneği çevrimiçi çalışılan projeyi yerel cihaza proje dosyası olarak indirir.",
+        "Scene properties penceresinden her sahne için farklı bir arka plan rengi tanımlanabilir.",
+        "Fare orta tekeri sahneyi büyütüp küçültürken tekerleğe basılı tutmak sahneyi kaydırmayı sağlar."
+      ],
+      "examTip": "Uygulama sorularında 'Sahne arka plan rengini değiştirme yolu nedir?' sorusuna 'Sahneye sağ tık -> Scene properties -> Scene background color' adımını yaz.",
+      "commonMistake": "Tarayıcı sekmesini kapatıp çalışmayı 'Download a copy' veya bulut kaydıyla saklamadan çıkınca değişiklikleri kaybetmek.",
+      "textDiagram": "SAHNE YÖNETİMİ KISAYOLLARI\n  [Ön İzleme]  -> Sol üstteki Launch preview simgesi\n  [Kaydetme]   -> Project Manager > Save / Save as > Download a copy\n  [Arka Plan]  -> Sahneye Sağ Tık > Scene properties > Scene background color\n  [Döndürme]   -> Seçili nesne örneğinin üstündeki boş daire tutamacı"
+    },
+    {
+      "heading": "Nesnelere Davranış (Behavior) Ekleme ve Türleri",
+      "coreIdea": "Oyun nesnelerine sıfırdan karmaşık olaylar yazmadan hazır yetenekler kazandırmak için davranışlar (Behaviors) eklenir. Nesne düzenleme penceresindeki BEHAVIORS sekmesinden '+ ADD A BEHAVIOUR TO THE OBJECT' seçilerek özellik atanır. En temel ikili platform oyunlarında kullanılır: zemine 'Platform' davranışı, oyuncuya ise 'Platformer character' davranışı verildiğinde karakter ok tuşlarıyla yürür, boşluk tuşuyla zıplar ve zeminin üzerinde durur. Ayrıca sahne dışına çıkan mermileri bellekten temizleyen 'Destroy when outside of the screen', fareyle sürükleme sağlayan 'Draggable object', 4/8 yönlü hareket veren 'Top-down movement', sabit arayüz için 'Anchor', yapay yol bulma için 'Pathfinding' / 'Obstacle for pathfinding', gerçekçi çarpışma ve yerçekimi için 'Physics Engine 2.0' ve akıcı geçişler için 'Tween' davranışları bulunur.",
+      "bulletPoints": [
+        "Platformer character tek başına eklenirse karakter yerçekimiyle düşer; mutlaka Platform davranışlı zemin eklenmelidir.",
+        "Destroy when outside of the screen davranışı sahneyi terk eden mermi ve düşmanları silerek belleği korur.",
+        "Top-down movement davranışı yukarıdan görünümlü tank veya uzay gemisi oyunları için idealdir.",
+        "Anchor davranışı ekran çözünürlüğü değişse bile skor veya butonların kenara sabit kalmasını sağlar."
+      ],
+      "examTip": "Sınavda 'Sahne dışına çıkan mermilerin oyunu yavaşlatmaması için hangi davranış eklenir?' sorusuna 'Destroy when outside of the screen' cevabını ver.",
+      "commonMistake": "Oyuncu nesnesine 'Platformer character' yerine 'Platform' davranışı verip karakterin ok tuşlarıyla hareket etmemesine şaşırmak.",
+      "textDiagram": "SIK KULLANILAN DAVRANIŞLAR (BEHAVIORS)\n  Platform                         -> Üzerinde yürünebilen ve zıplanabilen zemin\n  Platformer character             -> Ok tuşları + Boşluk ile platform karakteri\n  Destroy when outside of screen   -> Ekrandan çıkınca nesneyi sil (performans)\n  Top-down movement (4/8 dir.)     -> Yukarıdan görünümlü araç/karakter sürüşü\n  Draggable object                 -> Fare ile sürükle-bırak mekaniği\n  Pathfinding & Obstacle           -> Engellerden kaçarak hedefe rota bulma\n  Physics Engine 2.0 / Tween       -> Gerçekçi fizik / Zamana bağlı yumuşak değişim"
+    },
+    {
+      "heading": "Olaylar (Events): Koşul-Eylem Mantığı ve Olay Araç Çubuğu",
+      "coreIdea": "GDevelop'ta oyunun kuralları ve mantığı Events (Olaylar) sekmesinde kod yazmadan görsel olarak kurulur. Her olay satırı iki ana bölümden oluşur: sol taraftaki Condition (koşul - ne zaman tetikleneceği) ve sağ taraftaki Action (eylem - ne yapılacağı). Koşulsuz bırakılan bir eylem oyunun her karesinde (saniyede yaklaşık 60 kez) tekrarlanır; aynı kutuya birden fazla koşul eklenirse eylemin çalışması için tüm koşulların aynı anda sağlanması gerekir. Olaylar yukarıdan aşağıya sırayla işlenir. Olay araç çubuğu üzerinden ana olaylara bağlı Alt Olaylar (Subevents), sarı zeminli açıklama Yorumları (Comments), ileri düzey döngü blokları (for each, repeat, while için Other Events), olay silme, geri alma ve arama/değiştirme işlemleri yapılır.",
+      "bulletPoints": [
+        "Bir olayın etkili olması için sağ tarafta en az bir eylem (Action) tanımlanmış olmalıdır.",
+        "Birden çok koşul aynı blokta ise aralarında VE mantığı çalışır; hepsi doğruysa eylem tetiklenir.",
+        "Alt olaylar (Subevents), yalnızca bağlı oldukları üst olayın koşulları sağlandığında değerlendirilir.",
+        "Comments (yorum satırları) karmaşık oyun mantığını düzenlemek ve ekip çalışmasını kolaylaştırmak için eklenir."
+      ],
+      "examTip": "Yazılılarda 'Olay (Event) yapısının iki temel bileşeni nedir?' (Condition/Koşul ve Action/Eylem) ve 'Koşul boş bırakılırsa ne olur?' (Eylem her karede / saniyede ~60 kez çalışır) soruları sıkça çıkar.",
+      "commonMistake": "Üst üste gelen olayların yukarıdan aşağıya sırayla çalıştığını unutup değişkeni sıfırlayan olayı artıran olayın altına koymak.",
+      "textDiagram": "EVENTS EDITOR (OLAY DÜZENLEYİCİ) ÇALIŞMA YAPISI\n  +----------------------------------+----------------------------------+\n  | KOŞUL (Condition)                | EYLEM (Action)                   |\n  +----------------------------------+----------------------------------+\n  | Sol ok tuşuna basıldı            | Oyuncu1 nesnesini sil            |\n  | (Oyuncu zeminde) + (Sol tuş)     | (İkisi de doğruysa çalışır)      |\n  |   └─ Alt Olay (Subevent)         |   └─ Üst olay sağlanırsa işlenir |\n  | [Yorum Satırı - Sarı Zemin]      | Oyun bölüm mantığı açıklaması    |\n  +----------------------------------+----------------------------------+"
+    },
+    {
+      "heading": "Animasyon Yönetimi, Menü Sahnesi Oluşturma ve Ses/Müzik Ekleme",
+      "coreIdea": "Sprite nesnelerine birden çok görsel kare dizisi (Animation #0, #1, #2...) eklenerek yürüme, koşma, zıplama veya düşme gibi animasyonlar hazırlanır; Loop seçeneğiyle döngüye alınır ve saat simgesiyle hızı ayarlanır. Olaylar sekmesinden 'Change the animation' eylemiyle durum değiştikçe ilgili animasyon numarasına geçilir. Birden fazla sahne kullanıldığında (örneğin AnaMenu ve Bolum1) metin nesnelerine tıklama olayları ('The cursor/touch is on object' + 'Mouse button pressed or touch held') eklenerek 'Change the scene' ile bölüme geçilir veya 'Quit the game' ile oyundan çıkılır. Ses eklemek için ise örneğin 'At the beginning of the scene' koşuluna Audio > 'Play a music file' (Repeat: YES) eylemi bağlanır.",
+      "bulletPoints": [
+        "Bir Sprite içindeki animasyonlar 0'dan başlayarak numaralandırılır (#0, #1, #2...) ve numarayla çağrılır.",
+        "Menüde buton tıklaması yapmak için imlecin nesne üzerinde olması ve fare tuşuna basılması koşulları birleştirilir.",
+        "'At the beginning of the scene' koşulu sahne açıldığı anda arka plan müziği veya başlangıç ayarlarını tetikler.",
+        "Sürekli arka plan müziği çalmak için Play a music file eyleminde Repeat seçeneği YES yapılmalıdır."
+      ],
+      "examTip": "Sınavda 'Sahne başladığında müzik çaldırmak için hangi koşul ve eylem seçilir?' sorusuna 'At the beginning of the scene' + 'Play a music file' cevabını ver.",
+      "commonMistake": "Yeni animasyon karesi eklerken Loop kutusunu işaretlemeyi unutup koşma animasyonunun ilk turda donup kalması.",
+      "codeExample": "// Menü Geçişi ve Arka Plan Müziği Olay Mantığı\nKoşul 1: At the beginning of the scene\n  Eylem: Play music 'menu_theme.ogg' (Repeat: YES)\n\nKoşul 2: Cursor/touch is on 'OyunaBasla' AND Mouse Left button pressed\n  Eylem: Change the scene to 'Bolum1'\n\nKoşul 3: Left key is pressed\n  Eylem: Change animation of Oyuncu = 0 (Düşme)"
+    },
+    {
+      "heading": "Temel Oyun Mekanikleri: Yönlü Hareket, Ateş Etme ve Zamanlayıcı",
+      "coreIdea": "Birçok 2B oyunda ortak mekanikler olaylarla kurulur. Uzay gemisi gibi nesneleri 'Add a force (angle)' ile hareket ettirirken oyun motoru açıları şu şekilde yorumlar: 0° sağa, 90° aşağı, 180° sola ve 270° yukarı. Kuvvet uygulanırken Instant seçilirse kuvvet kare başına anlık etkir; Permanent seçilirse nesne durdurulana kadar hareketini sürdürür (mermiler ve düşmanlar için uygundur). Ateş etme mekaniğinde boşluk tuşuna basıldığında 'Create an object' eylemiyle oyuncunun merkezinde (UzayGemi.CenterX(), UzayGemi.CenterY()) mermi üretilir. Atış hızını veya düşman geliş aralığını sınırlamak içinse 'Value of scene timer' koşulu ile 'Start (or reset) a scene timer' eylemi kullanılır; düşmanlar sahne sağından (X=800) rastgele yükseklikte (Random(600)) doğurulabilir.",
+      "bulletPoints": [
+        "GDevelop açı yönleri: 0° = Sağ, 90° = Aşağı, 180° = Sol, 270° = Yukarı şeklindedir.",
+        "Mermi ve düşman gemisinin tek tetiklemeyle sürekli ilerlemesi için kuvvet türü Permanent seçilmelidir.",
+        "UzayGemi.CenterX() ve CenterY() ifadeleri merminin tam geminin ortasından çıkmasını sağlar.",
+        "Zamanlayıcı (Timer) kullanılmazsa Space tuşuna basılı tutulduğunda saniyede 60 mermi üretilir."
+      ],
+      "examTip": "Açı sorularında 90°'nin ekran koordinatında aşağıya (Y ekseni aşağı doğru arttığı için), 270°'nin ise yukarıya baktığını sakın unutma!",
+      "commonMistake": "Timer koşulunu ekledikten sonra eylem tarafında zamanlayıcıyı sıfırlamayı (Start/reset a scene timer) unutmak; bu durumda zamanlayıcı yalnızca ilk saniyede bir kez çalışır ve sonra sürekli tetiklenir.",
+      "codeExample": "// Zamanlayıcılı Ateş Etme ve Rastgele Düşman Üretimi\nKoşul: Space key is pressed AND Timer 'Ateszaman' > 1 sn\n  Eylem 1: Create 'Mermi' at (UzayGemi.CenterX(), UzayGemi.CenterY())\n  Eylem 2: Add force to Mermi (Angle: 0, Speed: 200, Permanent)\n  Eylem 3: Reset timer 'Ateszaman'\n\nKoşul: Timer 'Dusmanzaman' > 1 sn\n  Eylem 1: Create 'DusmanGemi' at (800, Random(600))\n  Eylem 2: Add force to DusmanGemi (Angle: 180, Speed: 250, Permanent)\n  Eylem 3: Reset timer 'Dusmanzaman'"
+    },
+    {
+      "heading": "Çarpışma Kontrolü, Skor Yönetimi ve Kayan Arka Plan",
+      "coreIdea": "Oyun içi etkileşimlerin kalbi çarpışma (Collision) kontrolüdür. Mermi nesnesi DusmanGemi ile çarpıştığında her ikisinin de 'Delete the object' eylemiyle sahneden silinmesi, UzayGemi düşmanla çarpıştığında ise oyuncunun yok olması veya canının azalması sağlanır. Skor takibi için sahne değişkeni (Scene variable) olarak 'Skor' tanımlanır ve her başarıda artırılır. Uzay veya sonsuz koşu oyunlarında derinlik hissi vermek içinse arka plana eklenen Tiled Sprite nesnesinin X/Y offset değeri her karede kaydırılarak sürekli akan bir arka plan efekti elde edilir.",
+      "bulletPoints": [
+        "Collision koşulu iki nesnenin sınır alanlarının birbirine temas ettiği anı algılar.",
+        "Mermi-Düşman çarpışmasında hem mermi hem düşman silinmezse mermi diğer hedefleri de delip geçer.",
+        "Skor metni her artıştan sonra güncellenerek oyuncuya anlık geri bildirim verir.",
+        "Tiled Sprite arka planının görüntü kaydırma (image X offset) özelliği sonsuz hareket yanılsaması yaratır."
+      ],
+      "examTip": "Çarpışma olaylarında 'Delete the object' eyleminin hangi nesne için çağrıldığına dikkat et; düşman vurulduğunda yalnızca düşmanı değil mermiyi de silmek gerekir.",
+      "commonMistake": "Yüksek hızla giden çok küçük mermiler ve dar nesnelerde çarpışma sonrası nesneyi silmeyi veya skoru güncellemeyi aynı olay bloğuna koymayı unutmak.",
+      "codeExample": "// Mermi-Düşman Çarpışması ve Skor Güncelleme\nKoşul: Mermi is in collision with DusmanGemi\n  Eylem 1: Delete Mermi\n  Eylem 2: Delete DusmanGemi\n  Eylem 3: Scene variable 'Skor' + 10\n\nKoşul: UzayGemi is in collision with DusmanGemi\n  Eylem 1: Delete UzayGemi\n  Eylem 2: Delete DusmanGemi"
+    },
+    {
+      "heading": "Platform Oyunu Geliştirme: Zeminler, Animasyon, Ödül ve Kamera",
+      "coreIdea": "Kapsamlı bir platform oyununda oyuncu, zemin, ödül ve arayüz katmanları uyumlu çalışmalıdır. Oyuncu Sprite'ına duruş (#0), zıplama (#1) ve koşma (#2) animasyonları eklenir; 'Is jumping', 'Is on floor' ve ters çevrilmiş (Invert) 'Is moving' koşullarıyla doğru animasyona geçilir. Sola giderken 'Flip the object horizontally = YES', sağa giderken NO yapılarak tek yönlü görseller her iki yöne döndürülür. Altından zıplanıp üstüne çıkılabilen platformlar için Zemin2 nesnesinde Platform davranışının tipi 'Jumpthru' seçilir. Toplanan ödüller skoru artırırken 'SkorNesne' metni '\"Puan: \" + ToString(Variable(Skor))' ifadesiyle güncellenir. Kamera 'Center the camera on an object' ile oyuncuyu izlerken skor yazısının ekranda sabit kalması için yeni bir 'UI' katmanı açılıp SkorNesne bu katmana taşınır.",
+      "bulletPoints": [
+        "Jumpthru platform türü, karakterin alttan yukarı zıplarken platformu geçip üstüne inmesini sağlar.",
+        "Invert condition (koşulu ters çevir) seçeneği 'hareket etmiyorsa' (!Is moving) durumunu kontrol eder.",
+        "Skor sayısal değişkenini metin kutusunda birleştirmek için ToString(Variable(Skor)) dönüşümü kullanılır.",
+        "Kamera karakteri takip ederken skor ve can göstergeleri kaybolmasın diye ayrı 'UI' katmanına konur."
+      ],
+      "examTip": "Yazılılarda 'Skor yazısı kamera ile birlikte kaymasın diye ne yapılır?' sorusunun cevabı: Yeni bir UI katmanı oluşturulur ve SkorNesne'nin Layer özelliği UI seçilir.",
+      "commonMistake": "Kamerayı oyuncuya odakladıktan sonra SkorNesne'yi Base layer içinde bırakmak (oyuncu ilerledikçe skor yazısı ekranın dışında kalır).",
+      "codeExample": "// Platform Oyuncu Animasyon ve Skor İfadeleri\nKoşul: Oyuncu Is jumping           -> Change animation = 1\nKoşul: Oyuncu Is on floor AND NOT Is moving -> Change animation = 0\nKoşul: Oyuncu Is on floor AND Left pressed  -> Flip horizontally: YES, Anim = 2\nKoşul: Oyuncu collision with Odul  -> Delete Odul, Skor += 10,\n                                      SkorNesne text = \"Puan: \" + ToString(Variable(Skor))"
+    },
+    {
+      "heading": "Düşman Hareketi, Bölüm Geçişi, Test ve Oyunu Yayınlama",
+      "coreIdea": "GDevelop'ta değişkenler kapsama göre üçe ayrılır: Global (tüm sahneler), Scene (tek sahne) ve Object (yalnızca ilgili nesne). Platform oyununda devriye gezen bir düşmana 'Yon' adlı nesne değişkeni (0: sağ, 1: sol) eklenir. Hareket sınırlarına yerleştirilen SolCarp ve SagCarp işaretçileri sahne başında 'Hide' eylemiyle gizlenir; düşman bunlara çarptığında 'Yon' değerini ve yatay çevirmeyi (Flip) değiştirerek iki nokta arasında gidip gelir. Oyuncu 'Is falling' (düşerken) düşmanın üzerine zıplarsa düşman yok olur ve +50 puan kazanılır; zemindeyken ('Is on floor') temas ederse oyuncu yok olur. Bölüm sonu bayrağına (BolumSonu) değildiğinde 'Change the scene' ile sıradaki sahneye (New scene2) geçilir. Son aşamada başlangıç sahnesinden oyun test edilir ve Project Manager > Export üzerinden HTML5 (web) veya masaüstü/mobil paket olarak yayınlanır.",
+      "bulletPoints": [
+        "Değişken türleri kapsamına göre Global (genel), Scene (sahne) ve Object (nesne) olarak ayrılır.",
+        "Gizli yön değiştirici nesneler (SolCarp/SagCarp) sahne başında Hide ile gizlenerek görselliği bozmaz.",
+        "Oyuncunun üstten düşmanı ezmesi 'Collision + Is falling', yan temasla kaybetmesi 'Collision + Is on floor' ile ayrılır.",
+        "Project Manager > Export menüsü oyunu web (HTML5) ve diğer hedef platformlar için derler."
+      ],
+      "examTip": "Sınavda Global, Scene ve Object değişkenlerinin farkını ve düşmanın üzerine zıplandığında yok olması için gereken iki koşulu (Collision + Is falling) mutlaka bil.",
+      "commonMistake": "Düşman yön değiştiricileri sahneye koyduktan sonra sahne başlangıcında gizlemeyi unutup oyun ekranında ok işaretlerinin görünmesine neden olmak.",
+      "codeExample": "// Düşman Devriyesi, Üstten Yok Etme ve Bölüm Geçişi\nKoşul: At beginning of scene        -> Hide SolCarp, Hide SagCarp\nKoşul: Dusman variable Yon = 0      -> Force Angle 0 (Speed 50), Flip NO\nKoşul: Dusman collision SagCarp     -> Dusman variable Yon = 1\nKoşul: Oyuncu collision Dusman + Is falling -> Delete Dusman, Skor += 50\nKoşul: Oyuncu collision Dusman + Is on floor -> Delete Oyuncu\nKoşul: Oyuncu collision BolumSonu   -> Change scene to 'New scene2'"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "GDevelop oyun motorunda zemin görsellerini uzatmadan bir alan boyunca tekrar ederek yerleştirmek için hangi nesne türü kullanılır?",
+      "options": [
+        "Sprite",
+        "Tiled Sprite",
+        "Particles emitter",
+        "Text Entry"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tiled Sprite, bir görseli boyutlandırma sırasında sündürmek yerine tekrarlayarak döşediği için platform ve zemin tasarımlarında kullanılır."
+    },
+    {
+      "question": "GDevelop Events düzenleyicisinde koşul (Condition) kısmı boş bırakılıp yalnızca eylem (Action) tanımlanırsa ne gerçekleşir?",
+      "options": [
+        "Olay hiç çalışmaz.",
+        "Eylem yalnızca sahne açılışında bir kez çalışır.",
+        "Eylem her karede (saniyede yaklaşık 60 kez) sürekli çalışır.",
+        "Program derleme hatası verir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Koşul belirtilmediğinde koşul her zaman doğru kabul edilir ve tanımlanan eylem her oyun karesinde (saniyede yaklaşık 60 defa) yürütülür."
+    },
+    {
+      "question": "Platform oyununda kamera oyuncuyu takip ederken puanı gösteren SkorNesne yazısının ekranın köşesinde sabit kalması için hangi işlem yapılmalıdır?",
+      "options": [
+        "SkorNesne'ye Physics Engine 2.0 davranışı eklemek",
+        "Yeni bir 'UI' katmanı (Layer) oluşturup SkorNesne'yi bu katmana taşımak",
+        "SkorNesne'yi Platformer character yapmak",
+        "SkorNesne'nin açısını 180 derece çevirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kameranın izlediği Base layer'dan bağımsız olarak ayrı bir UI katmanı oluşturulup SkorNesne bu katmana alınırsa metin ekranda sabit kalır."
+    },
+    {
+      "question": "Add a force (angle) eylemiyle bir nesneyi sahnede doğrudan YUKARI yönde hareket ettirmek için açı (Angle) değerine kaç derece yazılmalıdır?",
+      "options": [
+        "0 derece",
+        "90 derece",
+        "180 derece",
+        "270 derece"
+      ],
+      "correctIndex": 3,
+      "explanation": "GDevelop koordinat sisteminde 0° sağa, 90° aşağıya, 180° sola ve 270° yukarıya yönlendirir."
+    },
+    {
+      "question": "Platform oyununda oyuncunun yalnızca düşmanın ÜZERİNE zıplayarak düşerken düşmanı yok etmesini sağlamak için Collision koşulunun yanına hangi ikinci koşul eklenmelidir?",
+      "options": [
+        "Is moving (Invert)",
+        "Is falling",
+        "At the beginning of the scene",
+        "Key released"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çarpışma anında oyuncunun aşağı doğru düşmekte olduğunu denetlemek için 'Is falling' koşulu eklenir; böylece yandan temasta değil yalnızca üstten basıldığında düşman yok edilir."
+    }
+  ]
+}

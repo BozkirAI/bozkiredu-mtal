@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-yzmo-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Yapay Zekâ ve Makine Öğrenmesi",
+  "unitNumber": 2,
+  "title": "Makine Öğrenmesi",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Makine Öğrenmesi Türleri: Denetimli, Denetimsiz, Yarı Denetimli ve Pekiştirmeli",
+      "coreIdea": "Makine öğrenmesi, geçmiş verilerden örüntü öğrenerek yeni veriler hakkında karar veya tahmin üreten yöntemler bütünüdür ve dört ana paradigmaya ayrılır. Denetimli (gözetimli) öğrenmede veri setindeki her örneğin doğru etiketi (hedef çıktısı) bellidir; hedef kategori ise sınıflandırma, sürekli sayı ise regresyon yapılır. Denetimsiz öğrenmede etiket yoktur, algoritma verideki doğal benzerliklere göre kümeleme (`K-Means`) veya boyut indirgeme yapar. Yarı denetimli öğrenme az sayıda etiketli veriyle çok sayıda etiketsiz veriyi birlikte değerlendirir; pekiştirmeli öğrenme (Reinforcement Learning) ise bir ajanın çevreyle etkileşip ödül-ceza sinyalleriyle en iyi stratejiyi öğrenmesine dayanır.",
+      "bulletPoints": [
+        "E-postaları 'spam / normal' diye ayırmak sınıflandırmaya, evin metrekaresine göre fiyat tahmini yapmak regresyona örnektir.",
+        "Müşterileri satın alma alışkanlıklarına göre etiket olmadan gruplamak denetimsiz kümeleme problemidir.",
+        "Pekiştirmeli öğrenmede ajan, durum (state), eylem (action) ve ödül (reward) döngüsüyle politika geliştirir.",
+        "Problem tanımı yapılırken elde hedef etiket sütununun bulunup bulunmaması seçilecek öğrenme türünü doğrudan belirler."
+      ],
+      "examTip": "Yazılılarda verilen senaryoları ('müşteri segmentasyonu', 'hastalık teşhisi', 'konut fiyatı tahmini', 'oyun oynayan bot') öğrenme türüyle eşleştirme soruları mutlaka çıkar; etiket varsa denetimli, yoksa denetimsiz olduğunu hatırla.",
+      "commonMistake": "Sürekli sayısal tahmin gerektiren bir regresyon problemiyle kesikli sınıf etiketi seçen sınıflandırma problemini birbirine karıştırmak.",
+      "textDiagram": "MAKİNE ÖĞRENMESİ TÜRLERİ KARAR HARİTASI\n[ Veri Setinde Etiket Var mı? ]\n   |-- Evet --> [ Çıktı Türü Nedir? ]\n   |              |-- Kategori / Sınıf --> Sınıflandırma (KNN, SVM, Karar Ağacı)\n   |              +-- Sürekli Sayı     --> Regresyon (Doğrusal, Polinom)\n   |-- Kısmen --> Yarı Denetimli Öğrenme\n   |-- Hayır  --> Denetimsiz Öğrenme (K-Means Kümeleme)\n   +-- Ödül/Ceza ile Etkileşim --> Pekiştirmeli Öğrenme"
+    },
+    {
+      "heading": "Veri Ön İşleme, Eksik Veriler, Kodlama ve Eğitim-Test Ayrımı",
+      "coreIdea": "Ham veriler çoğu zaman eksik hücreler (`NaN`), metinsel kategoriler ve farklı ölçeklerdeki sayılar barındırdığı için doğrudan algoritmalara verilemez. Makine öğrenmesi sürecinde önce veri incelenir, gereksiz sütunlar çıkarılır ve eksik veriler ya silinir (`dropna`) ya da `SimpleImputer` ile ortalama, ortanca (medyan) veya en sık değerle doldurulur. Ardından kategorik metinler `Label Encoding` (sayısal etiketleme) ya da sıralama yanılgısı oluşturmayan `One-Hot Encoding` (0/1 kukla sütunlar) ile sayısallaştırılır. Son olarak veri seti `train_test_split` ile eğitim ve test kümelerine ayrılır; model yalnızca eğitim verisinden öğrenir, başarısı ise hiç görmediği test verisiyle ölçülür.",
+      "bulletPoints": [
+        "Sıralı olmayan kategorilerde (örneğin Ankara, İzmir, Bursa) 0-1-2 vermek yerine `One-Hot Encoding` uygulamak yapay büyüklük ilişkisini önler.",
+        "Veri ölçeklendirme (`StandardScaler`, `MinMaxScaler`) özellikle mesafe tabanlı algoritmaların (KNN, SVM) sağlıklı çalışması için kritiktir.",
+        "Eğitim ve test bölünmesinde yaygın oran %70-%80 eğitim ve %20-%30 test biçimindedir.",
+        "Ölçekleyici veya doldurucu (`fit`) yalnızca eğitim verisine uygulanmalı, test verisine sadece `transform` yapılmalıdır (veri sızıntısı önlemi)."
+      ],
+      "examTip": "Sınavda 'Neden veri setini eğitim ve test olarak ikiye ayırıyoruz?' ve 'Label Encoding yerine ne zaman One-Hot Encoding tercih edilir?' sorularına net yanıt verebilmelisin.",
+      "commonMistake": "Tüm veri setini bölmeden önce `fit_transform` ile ölçeklendirip test bilgisini eğitime sızdırmak (data leakage) veya test kümesi üzerinde modeli tekrar eğitmek.",
+      "codeExample": "from sklearn.model_selection import train_test_split\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder\n\n# Eksik sayısal verileri medyan ile doldurma\nimputer = SimpleImputer(strategy=\"median\")\nX_temiz = imputer.fit_transform(X)\n\n# Eğitim ve test ayrımı (%80 eğitim, %20 test)\nX_train, X_test, y_train, y_test = train_test_split(\n    X_temiz, y, test_size=0.2, random_state=42\n)"
+    },
+    {
+      "heading": "Model Performansı, Hata Matrisi, R² ve Overfitting / Underfitting",
+      "coreIdea": "Eğitilen bir modelin gerçek dünyada işe yarayıp yaramadığını ölçmek için probleme uygun metrikler seçilir. Sınıflandırmada Hata Matrisi (Confusion Matrix) üzerinden Doğruluk (`Accuracy`), Kesinlik (`Precision`), Duyarlılık (`Recall`) ve `F1-Score` hesaplanır. Regresyonda ise tahmin ile gerçek değer arasındaki farka bakan `MAE`, `MSE`, `RMSE` hata metrikleri ile modelin veriyi ne kadar açıkladığını gösteren ve 1'e yaklaştıkça iyileşen `R²` (R-Kare) skoru incelenir. Ayrıca modelin öğrenme dengesi takip edilmelidir: model eğitim verisini bile öğrenemiyorsa yetersiz öğrenme (underfitting), eğitim verisini ezberleyip test verisinde başarısız oluyorsa aşırı öğrenme (overfitting) söz konusudur.",
+      "bulletPoints": [
+        "Dengesiz veri setlerinde (örneğin %99 sağlam, %1 arızalı ürün) yalnızca `Accuracy` değerine bakmak yanıltıcıdır; `Recall` ve `F1-Score` mutlaka incelenmelidir.",
+        "En Küçük Kareler (OLS) yöntemi regresyonda gerçek değer ile tahmin çizgisi arasındaki karesel farkların toplamını en aza indirmeyi amaçlar.",
+        "Aşırı öğrenmeyi (overfitting) azaltmak için daha fazla veri toplama, özellik seçimi, düzenlileştirme (regularization) veya ağaç derinliğini sınırlama uygulanır.",
+        "Seaborn ısı haritası (`sns.heatmap`) hem değişkenler arası korelasyonu hem de hata matrisini görselleştirmede çok etkilidir."
+      ],
+      "examTip": "Yazılılarda Hata Matrisindeki TP, FP, FN, TN kavramları ile 'eğitim başarısı %99, test başarısı %58 olan modelde ne vardır?' sorusu sık sorulur: cevap Aşırı Öğrenme (Overfitting).",
+      "commonMistake": "Regresyon başarısını `Accuracy` ile ölçmeye çalışmak ya da eğitim setindeki skoru modelin gerçek başarısı sanmak.",
+      "textDiagram": "MODEL ÖĞRENME DENGESİ VE HATA MATRİSİ\n[ Underfitting ] ---> Model çok basit: Eğitim Düşük | Test Düşük\n[ İdeal Uyum   ] ---> Dengeli genelleme: Eğitim Yüksek | Test Yüksek\n[ Overfitting  ] ---> Veriyi ezberlemiş: Eğitim Çok Yüksek | Test Düşük\n\nHata Matrisi (2 Sınıf):   Tahmin: Pozitif   Tahmin: Negatif\n  Gerçek: Pozitif              TP (Doğru)        FN (Kaçırılan)\n  Gerçek: Negatif              FP (Yanlış Alarm) TN (Doğru)"
+    },
+    {
+      "heading": "Regresyon Modelleri: Doğrusal, Çoklu, Polinom ve Lojistik Regresyon",
+      "coreIdea": "Regresyon analizi, bağımsız değişkenler (özellikler) ile bağımlı hedef değişken arasındaki matematiksel ilişkiyi modeller. Tek özellikle düz doğru uydurmaya `Basit Doğrusal Regresyon` ($y = w x + b$), birden fazla özellik (örneğin evin alanı, oda sayısı ve bina yaşı) kullanmaya `Çoklu Doğrusal Regresyon` denir. Veri doğrusal bir çizgi yerine eğrisel bir yapı izliyorsa `PolynomialFeatures` ile özelliklerin derecesi artırılarak `Polinom Regresyon` kurulur. Adında regresyon geçmesine rağmen `Lojistik Regresyon` ise Sigmoid fonksiyonu kullanarak 0 ile 1 arasında olasılık üretir ve ikili/çoklu sınıflandırma problemlerini çözer.",
+      "bulletPoints": [
+        "Scikit-learn'de `LinearRegression()` modeli eğitildiğinde ağırlıklar `.coef_`, sabit terim (bias) ise `.intercept_` niteliğinde tutulur.",
+        "Polinom derecesi gereğinden fazla yükseltilirse eğri her noktadan geçmeye çalışarak aşırı öğrenmeye (overfitting) kayar.",
+        "Lojistik Regresyonda çıktı olasılığı varsayılan olarak 0.5 eşik değeriyle 0 veya 1 sınıfına yuvarlanır.",
+        "Eş zamanlı karşılaştırma için aynı veri üzerinde doğrusal ve polinom modellerin R² ve RMSE skorları kıyaslanır."
+      ],
+      "examTip": "Sınavda 'Lojistik Regresyon regresyon mu yoksa sınıflandırma algoritması mıdır?' sorusu klasik ayırt edici sorudur: olasılık tabanlı bir sınıflandırma algoritmasıdır!",
+      "commonMistake": "Polinom derecesini (`degree`) test skoruna bakmadan çok yüksek (örneğin 15) seçip eğitim eğrisini gürültüye uydurmak.",
+      "codeExample": "from sklearn.linear_model import LinearRegression, LogisticRegression\nfrom sklearn.metrics import r2_score, classification_report\n\n# Çoklu Doğrusal Regresyon\nreg = LinearRegression()\nreg.fit(X_train, y_train)\ntahmin = reg.predict(X_test)\nprint(\"R2 Skoru:\", r2_score(y_test, tahmin))\n\n# Lojistik Regresyon (Sınıflandırma)\nclf = LogisticRegression(max_iter=1000)\nclf.fit(X_clf_train, y_clf_train)\nprint(classification_report(y_clf_test, clf.predict(X_clf_test)))"
+    },
+    {
+      "heading": "Sınıflandırma ve Kümeleme Algoritmaları: KNN, Karar Ağacı, SVM, Rastgele Orman, K-Means",
+      "coreIdea": "Scikit-learn ekosistemi farklı veri yapılarına uygun güçlü algoritmalar sunar. `K En Yakın Komşu (KNN)` yeni bir örneği kendisine en yakın K komşusunun çoğunluk sınıfına atar. `Karar Ağacı (Decision Tree)` veriyi entropi veya Gini ölçütüne göre dallara ayırarak yorumlanması kolay kurallar üretir. `Destek Vektör Makineleri (SVM)` sınıflar arasındaki boşluğu (margin) en geniş tutan ayırıcı düzlemi bulur ve `kernel='rbf'` gibi çekirdeklerle doğrusal olmayan verileri ayırabilir. Birden fazla karar ağacının oylamasını birleştiren `Rastgele Orman (Random Forest)` ise tek ağaca göre aşırı öğrenmeye karşı çok daha dirençli bir topluluk (ensemble) yöntemidir; kümelemede ise `K-Means` noktaları K merkez etrafında gruplar.",
+      "bulletPoints": [
+        "KNN'de K değerinin çok küçük seçilmesi gürültüye duyarlılığı artırır; ikili sınıflamada eşitliği önlemek için genelde tek sayı seçilir.",
+        "SVM hem mesafe hem hiperdüzlem optimizasyonu yaptığı için özellik ölçeklendirmeden büyük fayda sağlar.",
+        "Random Forest, çok sayıda ağacın tahminini birleştirerek varyansı düşürür ve daha kararlı sonuç üretir.",
+        "K-Means kümeleme sayısını (`n_clusters`) başlangıçta kullanıcıdan alır; ideal K değeri Dirsek (Elbow) yöntemiyle araştırılır."
+      ],
+      "examTip": "Yazılılarda 'Tek bir Karar Ağacı yerine neden Rastgele Orman (Random Forest) tercih edilir?' sorusuna birden çok ağacın ortak kararının aşırı öğrenmeyi azalttığı ve genelleme başarısını artırdığı cevabını ver.",
+      "commonMistake": "K-Means kümeleme algoritmasını etiketli sınıflandırma verisi bekleyen bir denetimli yöntem sanmak ya da KNN'de ölçeklendirme yapmadan büyük aralıklı sütunların mesafeyi ezmesine izin vermek.",
+      "codeExample": "from sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.svm import SVC\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.cluster import KMeans\n\nknn = KNeighborsClassifier(n_neighbors=5).fit(X_train, y_train)\ndt = DecisionTreeClassifier(max_depth=4, random_state=42).fit(X_train, y_train)\nsvm = SVC(kernel=\"rbf\").fit(X_train, y_train)\nrf = RandomForestClassifier(n_estimators=100, random_state=42).fit(X_train, y_train)\nkmeans = KMeans(n_clusters=3, random_state=42).fit(X_unlabeled)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir e-ticaret sitesindeki müşterileri daha önceden belirlenmiş hiçbir sınıf etiketi olmadan alışveriş tutarı ve sıklığına göre 4 gruba ayırmak isteyen ekip hangi yaklaşımı kullanmalıdır?",
+      "options": [
+        "Denetimli Regresyon",
+        "Denetimsiz Öğrenme (Kümeleme - örn. K-Means)",
+        "Pekiştirmeli Öğrenme",
+        "Lojistik Regresyon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Veri setinde önceden tanımlanmış hedef etiketler bulunmadığında gizli grupları keşfetmek için denetimsiz öğrenme ve kümeleme (K-Means) uygulanır."
+    },
+    {
+      "question": "Eğitim veri setinde %98 doğruluk veren bir karar ağacı modelinin, hiç görmediği test veri setinde %61 doğruluğa düşmesi aşağıdakilerden hangisinin göstergesidir?",
+      "options": [
+        "Yetersiz öğrenme (Underfitting)",
+        "Aşırı öğrenme (Overfitting)",
+        "Veri görselleştirme hatası",
+        "Doğru genelleme"
+      ],
+      "correctIndex": 1,
+      "explanation": "Modelin eğitim verisindeki ayrıntı ve gürültüyü ezberleyip yeni test verilerinde başarısız olması aşırı öğrenme (overfitting) durumudur."
+    },
+    {
+      "question": "Sıralı bir büyüklük ilişkisi taşımayan 'Şehir' sütunundaki (Ankara, İzmir, Adana) kategorileri yapay sayısal üstünlük oluşturmadan makine öğrenmesi modeline hazırlamak için hangi yöntem en uygundur?",
+      "options": [
+        "One-Hot Encoding",
+        "R-Kare hesaplama",
+        "SimpleImputer(strategy='mean')",
+        "K-Means kümeleme"
+      ],
+      "correctIndex": 0,
+      "explanation": "One-Hot Encoding her benzersiz kategori için ayrı ikili (0 veya 1) sütun üreterek modelin '2 > 1' gibi hatalı sayısal sıralama çıkarmasını engeller."
+    },
+    {
+      "question": "Doğrusal regresyon modelinin verilere ne kadar iyi uyum sağladığını gösteren ve 1 değerine yaklaştıkça modelin açıklayıcılığının arttığını ifade eden değerlendirme ölçütü hangisidir?",
+      "options": [
+        "R-Kare (R²)",
+        "Entropi",
+        "Ağırlık matrisi",
+        "Epoch sayısı"
+      ],
+      "correctIndex": 0,
+      "explanation": "R-Kare (belirtme katsayısı), regresyon modelinin hedef değişkendeki varyansı ne oranda açıkladığını gösterir ve 1'e yaklaştıkça uyum artar."
+    },
+    {
+      "question": "Adında 'regresyon' ifadesi bulunmasına karşın çıktı olarak sınıf olasılığı üretip ikili/çoklu sınıflandırma problemlerinde kullanılan algoritma aşağıdakilerden hangisidir?",
+      "options": [
+        "Basit Doğrusal Regresyon",
+        "Polinom Regresyon",
+        "Lojistik Regresyon",
+        "En Küçük Kareler Regresyonu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lojistik Regresyon, Sigmoid fonksiyonu aracılığıyla olasılık hesaplayarak örnekleri belirli sınıflara ayıran bir denetimli sınıflandırma algoritmasıdır."
+    }
+  ]
+}

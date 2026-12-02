@@ -1,0 +1,160 @@
+{
+  "id": "11-bilisim-sis-u5",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Sunucu İşletim Sistemleri",
+  "unitNumber": 5,
+  "title": "Sunucu Rolleri",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Web Sunucusu Kavramı ve IIS Rolü Kurulumu",
+      "coreIdea": "Web sunucuları, HTML ve sunucu taraflı kodlarla hazırlanan web sitelerini barındırarak yerel ağdaki (intranet) veya internetteki istemcilere HTTP/HTTPS protokolleri üzerinden sunar.",
+      "bulletPoints": [
+        "İçeriği yalnızca geliştirici tarafından güncellenen ve kullanıcıya göre değişmeyen sayfalar statik (.html), etkileşimle veya veritabanıyla içeriği dinamikleşen sayfalar ise dinamik web sayfasıdır.",
+        "Windows Server ortamında web yayınlama hizmeti olarak IIS (Internet Information Services) kullanılır; dinamik sayfalar için IIS içinde ASP/ASP.NET gibi ek rol hizmetleri etkinleştirilir.",
+        "Kurulum, Sunucu Yöneticisi -> Rol ve özellik ekle sihirbazında 'Web Server (IIS)' rolünün seçilip onaylanmasıyla tamamlanır.",
+        "Kurulum sonrasında aynı makinede 'http://localhost' ya da 'http://127.0.0.1', ağdaki istemcilerde ise sunucu IP adresi (ör. http://192.168.1.254) yazılarak IIS karşılama sayfasıyla servis doğrulanır."
+      ],
+      "examTip": "Yazılılarda statik ve dinamik web sitesi farkı sıkça sorulur: Sadece HTML/CSS dosyalarından oluşan ve her ziyaretçide aynı içeriği gösteren siteler statik; haber, hava durumu veya e-ticaret gibi kullanıcıya göre değişen siteler dinamiktir.",
+      "commonMistake": "IIS rolü kurulduktan sonra yalnızca sunucu üzerinden 'localhost' adresinin açılmasını tüm ağ erişiminin çalıştığına kanıt saymak hatalıdır; istemci erişimi için sunucu güvenlik duvarında ilgili portun açık olması gerekir.",
+      "codeExample": "# PowerShell ile IIS Web Sunucusu Rolünü ve Yönetim Konsolunu Kurma\nInstall-WindowsFeature -Name Web-Server -IncludeManagementTools\n\n# IIS servisinin (W3SVC) çalışma durumunu kontrol etme\nGet-Service -Name W3SVC\n\n# Yerel web yanıtını test etme\nInvoke-WebRequest -Uri http://localhost -UseBasicParsing | Select-Object StatusCode"
+    },
+    {
+      "heading": "IIS Yapılandırması, Default Web Site ve Site Bağlamaları",
+      "coreIdea": "IIS Yöneticisi üzerinden bir sunucuda birden fazla web sitesi yayınlanabilir; bunun için fiziksel dosya yolları, varsayılan belgeler, bağlantı noktaları (port) ve ana bilgisayar adları doğru yapılandırılmalıdır.",
+      "bulletPoints": [
+        "IIS kurulduğunda otomatik oluşan 'Default Web Site', varsayılan olarak 'C:\\inetpub\\wwwroot' klasöründen ve TCP 80 portundan yayın yapar.",
+        "Yeni site eklerken 'Site Adı', dosyaların tutulduğu 'Fiziksel Yol', erişim türü (HTTP/HTTPS), 'IP Adresi' (* veya belirli IP), 'Bağlantı Noktası' ve isteğe bağlı 'Ana Bilgisayar Adı' girilir.",
+        "Alan adı (DNS) kullanmadan aynı IP üzerinden ikinci bir HTTP sitesi yayınlamak için farklı bir port (ör. 81) seçilir ve Windows Güvenlik Duvarı'nda TCP 81 gelen kuralı açılır.",
+        "Aynı 80 portunu paylaşan birden fazla site için 'Ana Bilgisayar Adı' (ör. www.istiklalmarsi.local) girilir ve DNS İleri Arama Bölgesinde web sunucu IP'sini gösteren 'A' kaydı tanımlanır.",
+        "'Varsayılan Belge' (Default Document) listesinde en üstte yer alan dosya adı (ör. anasayfa.html veya index.html), siteye klasör adıyla girildiğinde öncelikli olarak açılır."
+      ],
+      "examTip": "Sınavlarda iki önemli soru kalıbı vardır: 1) Alan adı olmadan ikinci site hangi ayarla ayrılır? -> Farklı Port (Bağlantı Noktası) ile. 2) Aynı 80 portunda alan adıyla yayın yapmak için DNS'te hangi kayıt açılır? -> Ana Bilgisayar (A) kaydı.",
+      "commonMistake": "Yeni eklenen bir HTML dosyasının adını 'anasayfa.html' yapıp IIS 'Varsayılan Belge' listesine eklemeden doğrudan alan adıyla açılmasını beklemek, 403/404 veya varsayılan sayfa bulunamadı hatasına yol açar.",
+      "textDiagram": "[Aynı IIS Sunucusunda (192.168.1.254) Çoklu Site Yayınlama Yöntemleri]\n\n  1) Port Tabanlı Ayrım (DNS gerekmez)\n     |-- Default Web Site : http://192.168.1.254:80  -> C:\\inetpub\\wwwroot\n     +-- Dunya Sitesi     : http://192.168.1.254:81  -> C:\\inetpub\\wwwroot\\Dunya\n        (Güvenlik Duvarı TCP 81 Gelen Kuralı gerektirir!)\n\n  2) Ana Bilgisayar Adı (Host Name) Tabanlı Ayrım (Port 80 ortak)\n     +-- Istiklal Sitesi  : http://www.istiklalmarsi.local:80\n        (DNS Sunucusu: istiklalmarsi.local bölgesinde 'www' -> A -> 192.168.1.254)"
+    },
+    {
+      "heading": "HTTPS ile Güvenli Web Yayını ve SSL/TLS Sertifikaları",
+      "coreIdea": "HTTP trafiği ağ üzerinde açık metin (şifresiz) taşındığı için dinlenmeye açıktır; HTTPS ise güvenlik sertifikaları yardımıyla iletişimi şifreleyerek kişisel ve kurumsal verileri korur.",
+      "bulletPoints": [
+        "HTTPS protokolü varsayılan olarak TCP 443 numaralı bağlantı noktasını kullanır ve site bağlamasında geçerli bir SSL/TLS sertifikası atanmasını zorunlu kılar.",
+        "IIS -> Sunucu Sertifikaları bölümünde üç temel yol bulunur: Genel internet siteleri için 'Sertifika İsteği Oluştur' (resmî CA imzalı), kurumsal ağlar için 'Etki Alanı Sertifikası Oluştur' ve yerel testler için 'Otomatik Olarak İmzalanan Sertifika Oluştur'.",
+        "Otomatik imzalanan (self-signed) sertifika yerel ağda trafiği şifreler ancak genel bir sertifika otoritesi (CA) tarafından imzalanmadığı için tarayıcıda 'Bu site güvenli değil' uyarısı gösterir.",
+        "Kullanıcı tarayıcı uyarısında ek bilgi adımlarını onaylayıp devam ettiğinde adres çubuğunda sertifika hatası ikazı sürse de veri iletimi şifreli olarak gerçekleşir."
+      ],
+      "examTip": "Yazılılarda port numaraları kesinlikle sorulur: HTTP varsayılan portu 80, HTTPS varsayılan portu 443'tür. Ayrıca kendi imzaladığımız (self-signed) sertifikaların neden tarayıcıda uyarı verdiğini (güvenilir CA onayı olmaması) bilmek gerekir.",
+      "commonMistake": "HTTPS sitesi oluştururken sertifika üretmeden bağlamayı eklemeye çalışmak ya da güvenlik duvarında yalnızca 80 portunu açık bırakıp 443 portuna izin vermemek erişimi engeller.",
+      "codeExample": "# PowerShell ile Yerel Test İçin Self-Signed Sertifika Oluşturma ve IIS HTTPS Bağlama\n$cert = New-SelfSignedCertificate -DnsName \"www.verial.local\" -CertStoreLocation \"cert:\\LocalMachine\\My\"\n\n# IIS'de 'VeriAl' sitesine 443 portu için HTTPS bağlaması ekleme\nNew-WebBinding -Name \"VeriAl\" -Protocol https -Port 443 -HostHeader \"www.verial.local\"\n\n# Güvenlik Duvarında TCP 443 portuna izin verme\nNew-NetFirewallRule -DisplayName \"HTTPS-443\" -Direction Inbound -Protocol TCP -LocalPort 443 -Action Allow"
+    },
+    {
+      "heading": "Web Arayüzüyle Dizinlere Göz Atma (Directory Browsing)",
+      "coreIdea": "IIS'nin 'Dizinlere Gözatma' özelliği, bir klasördeki dosyaları web tarayıcısı üzerinden salt okunur bir dosya listesi şeklinde yayınlayarak kullanıcıların yalnızca indirme yapabilmesini sağlar.",
+      "bulletPoints": [
+        "Dizinlere Gözatma aktif edildiğinde istemciler tarayıcıdan dosya ve klasörleri görüp kendi bilgisayarlarına indirebilir; ancak sunucudaki dosyaları silemez veya değiştiremez.",
+        "IIS Yöneticisi'nde ilgili web sitesi seçildikten sonra 'Dizinlere Gözatma' simgesi açılır ve Eylemler panelinden 'Etkinleştir' komutuna tıklanır.",
+        "Listeleme görünümünde hangi bilgilerin (Saat, Boyut, Uzantı, Tarih) gösterileceği aynı pencereden seçilebilir.",
+        "Siteye örneğin 'http://gozat.belgeler.local' adresiyle erişilecekse DNS sunucusunda 'belgeler.local' bölgesi altına ilgili 'A' kaydının eklenmesi gerekir."
+      ],
+      "examTip": "Okul sınavlarında 'Kullanıcıların web tarayıcısı üzerinden dosyaları görüp indirebildiği ancak düzenleyemediği IIS özelliği hangisidir?' sorusunun yanıtı 'Dizinlere Gözatma' (Directory Browsing) özelliğidir.",
+      "commonMistake": "Web paylaşım klasöründe varsayılan belge (index.html) bırakıp Dizinlere Gözatma sonucunu görmeyi beklemek yanlıştır; dizinde varsayılan belge varsa IIS dosya listesi yerine o sayfayı açar.",
+      "codeExample": "# PowerShell ile Belirli Bir IIS Sitesinde Dizinlere Göz Atmayı Etkinleştirme\nSet-WebConfigurationProperty -Filter \"system.webServer/directoryBrowse\" `\n  -PSPath \"IIS:\\Sites\\Belgeler\" -Name \"enabled\" -Value $true\n\n# Gösterilecek sütunları (tarih, saat, boyut, uzantı) ayarlama\nSet-WebConfigurationProperty -Filter \"system.webServer/directoryBrowse\" `\n  -PSPath \"IIS:\\Sites\\Belgeler\" -Name \"showFlags\" -Value \"Date, Time, Size, Extension\""
+    },
+    {
+      "heading": "Yazdırma Sunucusu Rolü Kurulumu ve Paylaşılan Yazıcılara Erişim",
+      "coreIdea": "Yazdırma Sunucusu (Print Server), ağdaki fiziksel veya ağ tabanlı yazıcıları tek bir sunucuda merkezileştirerek kullanıcıların sürücü ve kuyruk yönetimini kolaylaştırır.",
+      "bulletPoints": [
+        "Kurulum için Sunucu Yöneticisi'nde 'Print and Document Services' rolü, altından da 'Print Server', 'Internet Printing' ve farklı işletim sistemleri için 'LPD Service' seçilir.",
+        "Yazıcıları web üzerinden yönetip bağlayabilmek için Özellikler adımında 'Internet Printing Client' bileşeninin de işaretlenmesi önerilir.",
+        "'Yazdırma Yönetimi' (Print Management) aracında listelenen yazıcıların Özellikler -> Paylaşım sekmesinden 'Bu yazıcıyı paylaştır' kutusu işaretlenerek yazıcı ağa açılır.",
+        "İstemci bilgisayarlardan erişmek için Dosya Gezgini adres çubuğuna '\\\\SunucuIP' yazılıp sağ tık 'Bağlan' seçilebilir ya da 'Aygıtlar ve Yazıcılar -> Yazıcı Ekle' sihirbazı kullanılabilir."
+      ],
+      "examTip": "Rol hizmetleri arasındaki farkı bilmek sınavda puan getirir: 'Print Server' temel yazdırma yönetimini sağlar, 'LPD Service' Linux/Unix gibi farklı işletim sistemlerinin yazıcıyı kullanabilmesini sağlar, 'Internet Printing' ise web arayüzü açar.",
+      "commonMistake": "Yazıcıyı sunucuya kurduktan sonra Paylaşım sekmesinden 'Bu yazıcıyı paylaştır' seçeneğini işaretlemeden istemcilerin ağdan o yazıcıyı görmesini beklemek sık yapılan bir hatadır.",
+      "codeExample": "# PowerShell ile Yazdırma Sunucusu ve Internet Printing Rollerini Kurma\nInstall-WindowsFeature -Name Print-Server, Print-Internet, Print-LPD-Service -IncludeManagementTools\n\n# Sunucudaki mevcut yazıcıları ve paylaşım durumlarını listeleme\nGet-Printer | Select-Object Name, Shared, ShareName, PortName\n\n# İstemcide paylaşılan ağ yazıcısını ekleme örneği\nAdd-Printer -ConnectionName \"\\\\192.168.1.254\\LazerYazici\""
+    },
+    {
+      "heading": "Active Directory Kullanıcılarına GPO ile Yazıcı Dağıtımı",
+      "coreIdea": "Active Directory ortamında yüzlerce istemciye tek tek yazıcı kurmak yerine Grup İlkesi Nesnesi (GPO) kullanılarak belirli bir yapısal birimdeki (OU) kullanıcılara yazıcılar otomatik dağıtılabilir.",
+      "bulletPoints": [
+        "Dağıtım öncesinde yazıcı sunucuda paylaşıma açılmış olmalı ve hedef kullanıcılar ilgili OU (ör. Kampus\\A_Binasi) içine yerleştirilmelidir.",
+        "Grup İlkesi Yönetimi'nde (gpmc.msc) hedef OU'ya 'YazicilarGPO' gibi bir GPO oluşturulup bağlanır ve düzenleme penceresi açılır.",
+        "Düzenleyicide 'Kullanıcı Yapılandırması\\İlkeler\\Windows Ayarları\\Dağıtılmış Yazıcılar' bölümünde sağ tıklanarak 'Yazıcı Dağıt' seçeneğiyle paylaşılan yazıcı seçilir.",
+        "Kullanıcı etki alanına üye herhangi bir istemci bilgisayarda oturum açtığında dağıtılan yazıcı otomatik olarak 'Aygıtlar ve Yazıcılar' listesine eklenir."
+      ],
+      "examTip": "Sınavda GPO üzerinden yazıcı dağıtım yolu sorulursa: 'Kullanıcı Yapılandırması -> İlkeler -> Windows Ayarları -> Dağıtılmış Yazıcılar (Deployed Printers)' yolunu eksiksiz yaz.",
+      "commonMistake": "Yazıcı dağıtım GPO'sunu Kullanıcı Yapılandırması altında oluşturup kullanıcıların bulunmadığı (sadece bilgisayar nesnelerinin olduğu) bir OU'ya bağlamak yazıcının kullanıcılara yüklenmesini engeller.",
+      "textDiagram": "[Active Directory GPO ile Otomatik Yazıcı Dağıtım Akışı]\n\n  1. Paylaşım   : Print Server üzerinde yazıcı 'Paylaştır' olarak işaretlenir.\n  2. GPO Bağlama: GPMC -> OU (A_Binasi) -> 'YazicilarGPO' oluşturulur.\n  3. Politika   : Kullanıcı Yapılandırması -> İlkeler -> Windows Ayarları -> Dağıtılmış Yazıcılar\n  4. Sonuç      : kullanici1 istemcide oturum açar -> Yazıcı Aygıtlar ve Yazıcılar'a eklenir."
+    },
+    {
+      "heading": "İnternet Yazıcısı (Internet Printing) Yapılandırması",
+      "coreIdea": "İnternet Yazıcısı özelliği, sunucuya bağlı yazıcıların IIS web sunucusu aracılığıyla web tarayıcısı üzerinden görüntülenmesini, yönetilmesini ve ağ adıyla istemcilere eklenmesini sağlar.",
+      "bulletPoints": [
+        "Internet Printing rol hizmeti kurulduğunda IIS Yöneticisi'ndeki 'Default Web Site' altında otomatik olarak 'Printers' sanal dizini oluşturulur.",
+        "Web yazıcı sayfasına sunucudan 'http://localhost/printers', ağdan ise 'http://SunucuIP/printers' veya DNS 'A' kaydıyla 'http://yazici.kampus.local/printers' adresi üzerinden ulaşılır.",
+        "Printers sayfası erişim yetkisi gerektirdiğinden istemci kimlik doğrulamasını geçtikten sonra paylaşılan yazıcıların listesini ve kuyruk durumunu görebilir.",
+        "İstemciye eklemek için web sayfasındaki yazıcının Özellikler bölümünden 'Network Name' (Ağ Adı / URL) kopyalanır ve 'Yazıcı Ekle -> Paylaşılan yazıcıyı adıyla seç' kutusuna yapıştırılır."
+      ],
+      "examTip": "Yazılılarda 'http://yzc.site.com/printers' gibi bir URL sorusu gelirse dikkat et: Ana bilgisayar adı + '/printers' dizini Internet Printing servisine erişim için standart adrestir; 'Yazıcı Ekle' penceresinde ise 'Paylaşılan yazıcıyı adıyla seç' seçeneği kullanılır.",
+      "commonMistake": "İnternet Yazıcısı kullanmak isterken IIS veya 'Internet Printing' rol hizmetini kurmadan tarayıcıya '/printers' yazmak 404 sayfa bulunamadı hatası verir.",
+      "textDiagram": "[İnternet Yazıcısı Erişim Mimarisi]\n\n  [İstemci Tarayıcı] ---> http://yazici.kampus.local/printers\n         |                (DNS A Kaydı: yazici -> 192.168.1.254)\n         v\n  [IIS Default Web Site / Printers Dizini] (Kimlik Doğrulama)\n         |\n         +-- Yazıcı Listesi & Kuyruk Durumu\n         +-- Özellikler -> Ağ Adı (http://yazici.kampus.local/printers/Yazici/.printer)\n                |\n                v\n  [İstemci: Yazıcı Ekle -> Paylaşılan yazıcıyı adıyla seç]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Windows Server'da IIS kurulduğunda test amacıyla kendiliğinden oluşan 'Default Web Site' varsayılan olarak hangi fiziksel klasör yolunu ve TCP bağlantı noktasını kullanır?",
+      "options": [
+        "C:\\Windows\\SYSVOL ve TCP 443",
+        "C:\\inetpub\\wwwroot ve TCP 80",
+        "C:\\RemoteInstall ve TCP 53",
+        "C:\\DFSRoots ve TCP 3389"
+      ],
+      "correctIndex": 1,
+      "explanation": "IIS kurulumunda otomatik oluşturulan Default Web Site'ın dosyaları varsayılan olarak C:\\inetpub\\wwwroot dizininde barındırılır ve HTTP için TCP 80 portundan yayın yapılır."
+    },
+    {
+      "question": "Aynı IIS sunucusunda TCP 80 portunu paylaşan ikinci bir web sitesini 'www.istiklalmarsi.local' alan adıyla yayınlayabilmek için DNS sunucusunda aşağıdakilerden hangisi oluşturulmalıdır?",
+      "options": [
+        "Geriye doğru arama bölgesinde PTR kaydı",
+        "İleriye doğru arama bölgesinde web sunucusunun IP'sini gösteren Ana Bilgisayar (A) kaydı",
+        "Yazdırma Yönetimi altında yeni bir LPD bağlantı noktası",
+        "IIS altında Otomatik Olarak İmzalanan Sertifika"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ana bilgisayar adına göre (Host Header) yayın yapan bir siteye tarayıcıdan isimle erişebilmek için ilgili DNS ileri arama bölgesinde o ismin sunucu IP'sine çözümlenmesini sağlayan A kaydı tanımlanmalıdır."
+    },
+    {
+      "question": "Yerel ağda HTTPS yayını yapmak üzere IIS'de 'Otomatik Olarak İmzalanan Sertifika Oluştur' (Self-Signed) seçeneği kullanıldığında istemci tarayıcısında neden 'Bu site güvenli değil' uyarısı görülür?",
+      "options": [
+        "HTTPS protokolü TCP 80 portunu kullandığı için",
+        "Sertifika yalnızca dinamik PHP/ASP sitelerinde çalıştığı için",
+        "Sertifika çevrimiçi güvenilir bir sertifika otoritesi (CA) tarafından onaylanmadığı için",
+        "Dizinlere Gözatma özelliği aktif olmadığı için"
+      ],
+      "correctIndex": 2,
+      "explanation": "Otomatik imzalanan sertifikalar trafiği şifrelese de genel sertifika otoriteleri (CA) tarafından imzalanmadığından tarayıcılar yerel sertifikayı güvenilir otorite listesinde bulamaz ve uyarı gösterir."
+    },
+    {
+      "question": "Kullanıcıların paylaşılan bir klasördeki dosyaları web tarayıcısı üzerinden salt okunur biçimde listeleyip yalnızca indirebilmesini sağlayan IIS özelliği hangisidir?",
+      "options": [
+        "Varsayılan Belge",
+        "Dizinlere Gözatma",
+        "Bağlamalar",
+        "Kimlik Doğrulama"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dizinlere Gözatma (Directory Browsing) etkinleştirildiğinde ziyaretçiler klasör içindeki dosyaları tarayıcıda listelenmiş olarak görüp indirebilir ancak sunucudaki dosyaları değiştiremez veya silemez."
+    },
+    {
+      "question": "DNS'te 'yzc.okul.local' ana bilgisayar adıyla tanımlanmış bir yazdırma sunucusundaki yazıcılara web tarayıcısı üzerinden erişmek isteyen istemci adres çubuğuna ne yazmalıdır?",
+      "options": [
+        "http://localhost/printers",
+        "http://yzc.okul.local/printers",
+        "\\\\yzc.okul.local\\inetpub",
+        "https://127.0.0.1/wwwroot"
+      ],
+      "correctIndex": 1,
+      "explanation": "Internet Printing hizmeti IIS altında 'printers' sanal dizinini oluşturur; istemci başka bir makineden erişirken sunucunun DNS adını kullanarak 'http://yzc.okul.local/printers' adresini yazar."
+    }
+  ]
+}

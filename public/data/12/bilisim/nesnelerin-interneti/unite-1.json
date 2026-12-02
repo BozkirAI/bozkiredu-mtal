@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-iot-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesnelerin İnterneti",
+  "unitNumber": 1,
+  "title": "Nesneler ve Bağlantılar",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "Nesnelerin İnterneti (IoT) Kavramı ve Kullanım Alanları",
+      "coreIdea": "Nesnelerin İnterneti (Internet of Things - IoT), fiziksel cihazların, sensörlerin ve günlük hayattaki eşyaların belirli ağ protokolleri aracılığıyla birbiriyle ve bulut sistemleriyle veri alışverişi yapabilmesidir. Kavram ilk kez 1999 yılında Kevin Ashton tarafından RFID tabanlı tedarik zinciri anlatımında gündeme getirilmiştir. IoT sistemlerinde cihazların her zaman doğrudan internete bağlı olması şart değildir; RFID, RTLS veya Beacon gibi teknolojilerle yerel ağda veri üretip aracı sistemler üzerinden bilgi paylaşan yapılar da bu ekosistemin parçasıdır. Akıllı evlerdeki Smart Things otomasyonları veya cep telefonundan yönetilen OttoLock akıllı kilitler, günlük yaşamda zamandan tasarruf ve uzaktan kontrol sağlar.",
+      "bulletPoints": [
+        "Akıllı ev, akıllı şehir, endüstri, tarım, seracılık, sağlık, lojistik ve giyilebilir teknoloji başlıca IoT alanlarıdır.",
+        "Smart Things ile aydınlatma ve ısıtma tek uygulamada yönetilirken, OttoLock uzaktan anahtarsız erişim ve kayıt takibi sunar.",
+        "Verimlilik artışı, otomasyon, hızlı karar desteği ve zaman tasarrufu IoT sistemlerinin temel avantajları arasındadır.",
+        "Artan cihaz sayısı ve veri hacmi ise ağ karmaşıklığı, bakım maliyeti ve güvenlik açıkları gibi zorluklar doğurur."
+      ],
+      "examTip": "Yazılı sınavlarda IoT kavramının tanımı, Kevin Ashton vurgusu ve doğrudan internete bağlı olmadan çalışan RFID/Beacon örnekleri sıkça sorulur; ayrıca en az dört kullanım alanı ile iki avantajı örnekleyerek yazman beklenir.",
+      "commonMistake": "IoT sistemlerinin yalnızca internete doğrudan Wi-Fi ile bağlanan bilgisayar ve telefonlardan oluştuğunu sanmak yanlıştır.",
+      "textDiagram": "+--------------------+      +--------------------+      +--------------------+\n|   FİZİKSEL NESNE   | ---> |  YEREL İLETİŞİM    | ---> |   BULUT / UYGULAMA |\n| (Kilit, Sayaç,     |      | (RFID, BLE, Wi-Fi, |      | (Mobil Takip,      |\n|  Tarım Sensörü)    |      |  Beacon, Gateway)  |      |  Otomatik Karar)   |\n+--------------------+      +--------------------+      +--------------------+"
+    },
+    {
+      "heading": "IoT Ekosisteminin Temel Bileşenleri",
+      "coreIdea": "Çalışan bir IoT çözümü yedi temel yapı taşının uyumuyla ortaya çıkar: sensörler, aktüatörler, kontrolörler, bağlantı altyapısı, veri analizi, kullanıcı arayüzü ve bulut bilişim. Sensörler ortamdaki sıcaklık, nem, ışık, mesafe veya basınç gibi fiziksel büyüklükleri ölçerek sayısal veriye dönüştüren duyu organlarıdır. Aktüatörler (eyleyiciler) ise alınan karar sonucunda vana açma, motor döndürme veya lamba yakma gibi fiziksel hareketi gerçekleştiren bileşenlerdir. Kontrolörler (denetleyiciler) sensörden gelen veriyi okuyup aktüatörlere komut verir; devre içi bağlantılar kablolarla, cihazlar arası ağ bağlantıları ise bakır, fiber veya kablosuz ortamlarla kurulur.",
+      "bulletPoints": [
+        "Sensörler analog ya da dijital çıkış vererek ortam bilgisini kontrolöre kablolu veya kablosuz iletir.",
+        "Aktüatörler elektrik sinyalini fiziksel harekete dönüştüren motor, röle veya mekanizma birimleridir.",
+        "Analiz (veri işleme) aşaması, ham ölçümleri yerelde ya da bulutta anlamlı bilgiye dönüştüren en kritik adımdır.",
+        "Simülasyonlarda Home Gateway, uç cihazlar ve IoT Monitor arayüzü üzerinden ping ve tracert ile bağlantı testi yapılır."
+      ],
+      "examTip": "Okul yazılılarında verilen bir akıllı tarım veya akıllı ev senaryosunda hangi parçanın sensör, hangisinin aktüatör ve hangisinin kullanıcı arayüzü olduğunu eşleştirmen istenir; eylemi yapan birimin aktüatör olduğunu unutma.",
+      "commonMistake": "Sensör ile aktüatör görevlerini birbirine karıştırıp ortamı ölçen elemana aktüatör, motoru süren elemana sensör demek.",
+      "textDiagram": "[Ortam Değişikliği] --> (Sensör: Ölçer) --> [Kontrolör: İşler] --> (Aktüatör: Uygular)\n                                                  |\n                                                  v\n                        [Bağlantı / Ağ Geçidi] <---> [Bulut & Analiz] <---> [Kullanıcı Arayüzü]"
+    },
+    {
+      "heading": "Katmanlı Ağ Modelleri ve Bağlantı Seviyeleri",
+      "coreIdea": "Farklı üreticilere ait milyonlarca heterojen cihazın sorunsuz haberleşebilmesi için standartlaştırılmış referans modelleri kullanılır. Klasik OSI ve TCP/IP modellerinin yanında IoT ekosistemindeki veri akışını ortak bir terminolojiyle açıklamak amacıyla 7 seviyeli IoT Referans Modeli geliştirilmiştir. Bağlantı seviyelerine göre sistemler dört basamakta incelenir: doğrudan Cihazdan-Cihaza (Device-to-Device), doğrudan Cihazdan-Buluta, arada yönlendirici bulunan Cihazdan-Ağ Geçidine-Buluta ve son kullanıcının veriyi gördüğü Cihazdan-Ağ Geçidine-Buluta-Uygulamaya yapısı. Ağ geçidi (gateway), yerel sensör protokollerini internet protokollerine dönüştürerek köprü görevi görür.",
+      "bulletPoints": [
+        "Katmanlı yapı, protokol tasarımını kolaylaştırır ve farklı donanımların birlikte çalışabilirliğini garanti eder.",
+        "7 seviyeli IoT Referans Modeli, fiziksel nesnelerden uygulama ve iş süreçlerine kadar veri yolculuğunu tanımlar.",
+        "Düşük güçlü sensörler doğrudan buluta çıkamadığında arada mutlaka bir Ağ Geçidi (Home Gateway) kullanılır.",
+        "Simülasyon uygulamalarında kablosuz ağ adı (SSID) ve IP yapılandırması yapılmadan cihazlar ağ geçidine bağlanamaz."
+      ],
+      "examTip": "Sınavda 'IoT Referans Modeli kaç seviyeden oluşur?' ve 'Doğrudan internete çıkamayan Bluetooth/ZigBee sensörü buluta nasıl bağlanır?' soruları geldiğinde cevabın Ağ Geçidi (Gateway) üzerinden bağlantı olduğunu vurgula.",
+      "commonMistake": "IoT Referans Modelini 3 katmanlı temel mimariyle karıştırıp referans modelin 3 seviyeli olduğunu yazmak.",
+      "textDiagram": "BAĞLANTI SEVİYELERİ:\n1) Cihaz  <----------> Cihaz\n2) Cihaz  <----------> Bulut\n3) Cihaz  <--> Ağ Geçidi (Gateway) <--> Bulut\n4) Cihaz  <--> Ağ Geçidi <--> Bulut <--> Uygulama (Arayüz)"
+    },
+    {
+      "heading": "İletişim Türleri ve Üç Katmanlı IoT Mimarisi",
+      "coreIdea": "IoT cihazları arasındaki veri alışverişi dört temel iletişim modelinden biriyle yürütülür. İstek-Yanıt (Request-Response) modelinde istemci istek atar, sunucu yanıtlar ve oturum durumu tutulmaz. Yayın-Abone (Publish-Subscribe) modelinde yayıncı veriyi aracı sunucuya (broker) gönderir, abone cihazlar ise yalnızca ilgilendikleri veriyi aracıdan alır. İtme-Çekme (Push-Pull) modelinde üreticiler veriyi kuyruğa iter, tüketiciler sırayla çeker; Özel Çift (Exclusive Pair) modelinde ise istemci kapatana kadar açık kalan çift yönlü bir hat kurulur. Temel Üç Katmanlı IoT Mimarisi ise sırasıyla Donanım (algılama), İletişim (ağ/aktarım) ve Uygulama katmanlarından oluşur.",
+      "bulletPoints": [
+        "1. Katman (Donanım): Sensör ve aktüatörlerin yer aldığı katmandır; RFID, BLE, NFC, LoRaWAN ve NB-IoT kullanılır.",
+        "2. Katman (İletişim): Verinin ağ üzerinden taşındığı katmandır; IPv6, TCP, UDP, ICMP ve 6LoWPAN burada çalışır.",
+        "3. Katman (Uygulama): Kullanıcıya sunulan servislerin katmanıdır; HTTP, MQTT, REST ve CoAP protokolleri yer alır.",
+        "Yayın-Abone modeli, yayıncı ile aboneyi doğrudan birbirine bağlamadığı için çok sayıda sensörlü sistemlerde esneklik sağlar."
+      ],
+      "examTip": "Yazılılarda protokollerin katman eşleştirmesi mutlaka çıkar: BLE/RFID'nin donanım katmanında, IPv6/6LoWPAN'ın iletişim katmanında, HTTP/MQTT/CoAP'ın ise uygulama katmanında yer aldığını net biçimde ezberle.",
+      "commonMistake": "Yayın-Abone (Publish-Subscribe) modelindeki aracı sunucu (broker) bileşenini atlayıp yayıncının doğrudan aboneye bağlandığını düşünmek.",
+      "textDiagram": "ÜÇ KATMANLI IoT MİMARİSİ:\n+----------------------------------------------------------+\n| 3. UYGULAMA KATMANI  | HTTP, MQTT, REST, CoAP            |\n+----------------------------------------------------------+\n| 2. İLETİŞİM KATMANI  | IPv6, TCP, UDP, ICMP, 6LoWPAN     |\n+----------------------------------------------------------+\n| 1. DONANIM KATMANI   | RFID, BLE, NFC, LoRaWAN, NB-IoT   |\n+----------------------------------------------------------+\n\nYAYIN-ABONE MODELİ:\n[Yayıncı (Sensör)] --yayın--> [Aracı Sunucu (Broker)] --iletim--> [Abone 1, Abone 2]"
+    },
+    {
+      "heading": "Veri Gizliliği, Metadata ve Temel IoT Güvenliği",
+      "coreIdea": "IoT cihazları yalnızca ölçüm verisi üretmekle kalmaz, bu verinin ne zaman, nerede ve hangi cihazla oluşturulduğunu anlatan metadata (üst veri) bilgilerini de beraberinde taşır. Örneğin bir e-posta üst bilgisindeki sunucu geçişleri veya akıllı kameranın kaydettiği fotoğrafın EXIF bilgileri birer metadatadır. Kişisel mahremiyeti korumak için sistemlerin şeffaf olması, yalnızca amaç kadar veri toplaması, kimlik bilgilerini anonimleştirmesi ve iletişimi şifrelemesi şarttır. Güvenlik önlemleri alınmadığında ise 2016'daki Mirai Botnet örneğinde görüldüğü gibi varsayılan parolası değiştirilmeyen Telnet açık cihazlar ele geçirilip dev DDoS saldırılarında kullanılabilir.",
+      "bulletPoints": [
+        "Metadata, ham verinin kendisi değil; konum, zaman, cihaz modeli ve ağ rotası gibi veri hakkındaki açıklayıcı bilgidir.",
+        "Gizlilik için toplanan verinin türü ve saklandığı yer kullanıcıya açıkça bildirilmeli, gereksiz veri tutulmamalıdır.",
+        "Cihaz sayısı ve veri çeşitliliği arttıkça saldırı yüzeyi büyür; varsayılan kullanıcı adı ve parolalar mutlaka değiştirilmelidir.",
+        "Kamera ve mikrofon barındıran akıllı oyuncak veya ev aletlerinde zayıf kimlik doğrulama ciddi mahremiyet ihlallerine yol açar."
+      ],
+      "examTip": "Sınavda fotoğrafın EXIF verisi ya da e-posta header incelemesi örneği verilirse bunun 'Metadata' kavramı olduğunu belirt; Mirai saldırısının temel sebebinin ise 'varsayılan şifrelerin değiştirilmemesi' olduğunu yaz.",
+      "commonMistake": "Metadata kavramını içeriğin kendisi (örneğin fotoğraf görüntüsü veya e-posta gövdesi) ile aynı şey sanmak.",
+      "codeExample": "# E-posta veya IoT Paketi Metadata İnceleme Mantığı\nReceived: from sensor-gw.local (192.168.1.25)\nDate: Tue, 12 Nov 2026 14:22:10 +0300\nDevice-ID: CAM-EXIF-04\nLocation-Tag: 41.0082 N, 28.9784 E\n# Not: Üst veriler cihaz konumu ve zaman alışkanlıklarını ifşa edebilir."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir akıllı sera projesinde toprak nem sensöründen gelen değere bakılarak su vanasının açılmasına karar verilmektedir. Bu sistemde vanayı fiziksel olarak hareket ettiren bileşen aşağıdakilerden hangisidir?",
+      "options": [
+        "Aktüatör",
+        "Metadata",
+        "Ağ Geçidi",
+        "Kullanıcı Arayüzü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aktüatörler (eyleyiciler), kontrolörden gelen elektrik sinyaline göre motor döndürme veya vana açma gibi fiziksel hareketi gerçekleştiren IoT bileşenleridir."
+    },
+    {
+      "question": "Yayın ve Abone (Publish-Subscribe) iletişim modelinde sensör verisini yayınlayan cihaz ile bu veriyi dinleyen istemciler arasındaki koordinasyonu sağlayan temel bileşen hangisidir?",
+      "options": [
+        "İstek sunucusu",
+        "Aracı sunucu (Broker)",
+        "EXIF modülü",
+        "Anahtarlama hub'ı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yayın ve Abone modeli yayıncı (publisher), aracı sunucu (broker) ve abone (subscriber) olmak üzere üç bileşenden oluşur; mesajları konu başlıklarına göre abonelere dağıtan birim aracı sunucudur."
+    },
+    {
+      "question": "Üç katmanlı temel IoT mimarisi dikkate alındığında IPv6, 6LoWPAN, TCP ve UDP protokolleri hangi katmanda görev alır?",
+      "options": [
+        "Donanım katmanı",
+        "İletişim katmanı",
+        "Uygulama katmanı",
+        "Fiziksel arayüz katmanı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Üç katmanlı mimaride 1. katman donanım (BLE, RFID, LoRaWAN), 2. katman iletişim (IPv6, 6LoWPAN, TCP, UDP, ICMP) ve 3. katman uygulama (HTTP, MQTT, REST, CoAP) katmanıdır."
+    },
+    {
+      "question": "Akıllı bir güvenlik kamerasının çektiği fotoğrafa otomatik olarak eklediği tarih, saat, cihaz modeli ve konum gibi EXIF bilgileri hangi kavramla adlandırılır?",
+      "options": [
+        "Ham sensör akışı",
+        "Yönlendirme tablosu",
+        "Metadata (Üst veri)",
+        "Aktüatör günlüğü"
+      ],
+      "correctIndex": 2,
+      "explanation": "Metadata, verinin içeriğinden ayrı olarak o veri hakkındaki bağlamı (ne zaman, nerede, hangi cihazla üretildiği vb.) açıklayan üst veridir."
+    },
+    {
+      "question": "Geçmişte milyonlarca IoT cihazının ele geçirilerek büyük ölçekli DDoS saldırılarında kullanıldığı Mirai Botnet olayının ortaya çıkmasındaki en temel ihmal aşağıdakilerden hangisidir?",
+      "options": [
+        "Cihazlarda fiber optik kablo kullanılmaması",
+        "Cihazların varsayılan kullanıcı adı ve parolalarının değiştirilmemesi",
+        "Sensörlerin analog yerine dijital çıkış vermesi",
+        "Sistemde kullanıcı arayüzünün bulunmaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mirai zararlısı, varsayılan kullanıcı adı ve şifreleri değiştirilmemiş cihazlara Telnet üzerinden sözlük saldırısıyla erişerek onları uzaktan yönetilen botlara dönüştürmüştür."
+    }
+  ]
+}

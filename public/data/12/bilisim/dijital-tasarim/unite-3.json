@@ -1,0 +1,250 @@
+{
+  "id": "12-bilisim-dt-u3",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Dijital Tasarım",
+  "unitNumber": 3,
+  "title": "Animasyon Hazırlama",
+  "estimatedMinutes": 55,
+  "summaryCards": [
+    {
+      "heading": "3D Yazılım Arayüzü, Perspektif Görüş Alanı ve Varsayılan Sahne",
+      "coreIdea": "Üç boyutlu modelleme ve animasyon programı (Blender) başlatılıp 'General' şablonu seçildiğinde, içinde başlangıç olarak bir küp (Cube), bir kamera (Camera) ve bir ışık kaynağı (Light) bulunan üç boyutlu görüş alanı (Viewport) açılır. Sahne varsayılan olarak perspektif bakış açısındadır; yani kameraya yakın nesneler büyük, uzak nesneler küçük görünür. Layout çalışma sekmesinde kırmızı (X), yeşil (Y) ve mavi (Z) eksenleri uzayın üç boyutunu temsil eder ve nesne düzeyindeki işlemler Object Mode açıkken yürütülür.",
+      "bulletPoints": [
+        "Varsayılan başlangıç sahnesinde üç temel nesne hazır gelir: Cube (Küp), Camera (Kamera) ve Light (Işık).",
+        "Sağ üst köşedeki eksen göstergesinde kırmızı X eksenini, yeşil Y eksenini, mavi ise dikey Z eksenini ifade eder.",
+        "Layout sekmesi sahneyi düzenleme ve nesne yerleştirme alanıdır; varsayılan etkileşim modu Object Mode'dur.",
+        "Perspektif görünüm gerçek dünya derinliğini yansıtırken, hizalama işlemlerinde perspektifsiz ortografik görünüme geçilir."
+      ],
+      "examTip": "Yazılılarda program ilk açıldığında sahnede varsayılan olarak hangi üç nesnenin bulunduğu (Küp, Kamera, Işık) ve X-Y-Z eksen renkleri (Kırmızı-Yeşil-Mavi) sıkça sorulur.",
+      "commonMistake": "Object Mode ile Edit Mode'u karıştırarak Object Mode içinde tek tek yüzey veya köşe seçmeye çalışmak.",
+      "textDiagram": "3D SAHNE EKSENLERİ VE VARSAYILAN ÖGELER\n        +Z (Mavi - Yükseklik)\n         |\n         |    +Y (Yeşil - Derinlik)\n         |   /\n         |  /\n         +-------- +X (Kırmızı - Yatay)\n  Varsayılan Nesneler: [Cube]  [Camera]  [Light]"
+    },
+    {
+      "heading": "Görüş Alanında Gezinme ve Scene Collection Yönetimi",
+      "coreIdea": "Modelleme öncesinde sahne içinde rahat hareket edebilmek için fare ve görünüm araçları etkin biçimde kullanılır. Farenin orta tekerlek tuşuna basılı tutup sürüklemek kamerayı sahne merkezinin etrafında döndürür (Orbit); Shift + orta tuş kombinasyonu görüş alanını sağa-sola ve yukarı-aşağı kaydırır (Pan); tekerleği çevirmek ise yakınlaşıp uzaklaşmayı (Zoom) sağlar. Sağ üstteki Scene Collection paneli sahnedeki tüm nesneleri listeler, çift tıklamayla yeniden adlandırmaya ve arama çubuğuyla büyük sahnelerde nesne bulmaya imkân tanır.",
+      "bulletPoints": [
+        "Orta fare tuşu sürükleme sahneyi döndürür; Shift + orta fare tuşu sürükleme ekranı kaydırır (Move the View / Pan).",
+        "Fare tekerleğini çevirmek veya sağ üstteki büyüteç simgesini sürüklemek sahneye yakınlaşıp uzaklaşmayı sağlar.",
+        "Seçilen nesne görüş alanında sarı çerçeveyle, Scene Collection listesinde ise mavi vurguyla belirtilir.",
+        "Karmaşık projelerde her yeni modele anlamlı ad vermek (örneğin 'masa_ayagi_1') Scene Collection aramasını hızlandırır."
+      ],
+      "examTip": "Görüş alanını kaydırma aracının adının 'Move the View', yakınlaşma aracının 'Zoom in/out', sahne listesinin ise 'Scene Collection' olduğunu İngilizce adlarıyla bil.",
+      "commonMistake": "Scene Collection'da tüm nesneleri 'Cube.001, Cube.002' adlarıyla bırakıp proje büyüdüğünde hangi parçanın hangisi olduğunu karıştırmak.",
+      "textDiagram": "GÖRÜŞ ALANI GEZİNME VE SAHNE HİYERARŞİSİ\n  [Orta Tuş Sürükle]         -> Sahne etrafında dön (Orbit)\n  [Shift + Orta Tuş]         -> Ekranı kaydır (Move the View)\n  [Tekerlek İleri / Geri]    -> Yakınlaş / Uzaklaş (Zoom)\n  [Scene Collection]         -> Nesne listesi (Çift tıkla -> Yeniden Adlandır)"
+    },
+    {
+      "heading": "Object Mode Dönüşümleri: Taşıma (G), Döndürme (R) ve Ölçeklendirme (S)",
+      "coreIdea": "Object Mode'da seçili nesnelerin konumunu, açısını ve boyutunu değiştirmek için sol araç çubuğundaki Move, Rotate, Scale düğmeleri veya doğrudan klavye kısayolları kullanılır. G (Grab/Taşı), R (Rotate/Döndür) ve S (Scale/Ölçekle) tuşlarına basıldıktan sonra X, Y veya Z tuşuna basılarak işlem yalnızca tek bir eksenle sınırlandırılabilir. Hatta R -> Z -> 45 -> Enter şeklinde doğrudan sayısal değer girilerek milimetrik ve açılı dönüşümler zahmetsizce gerçekleştirilir.",
+      "bulletPoints": [
+        "G kısayolu nesneyi taşır; G + Z basılırsa nesne yalnızca dikey Z ekseninde yukarı-aşağı hareket eder.",
+        "R kısayolu nesneyi döndürür; R + X + 90 + Enter komutu nesneyi X ekseninde tam 90 derece çevirir.",
+        "S kısayolu nesneyi büyütüp küçültür; S + Y basıldığında yalnızca Y ekseni boyunca uzatma/daraltma yapılır.",
+        "Seçili nesneyi sahneden kalıcı olarak kaldırmak için Delete tuşu kullanılır."
+      ],
+      "examTip": "Üç temel dönüşüm kısayolunu kodla: G = Grab (Taşı), R = Rotate (Döndür), S = Scale (Boyutlandır). Eksen kilitleme ve sayısal açı girişi sınavlarda sorulur.",
+      "commonMistake": "G, R veya S tuşuna bastıktan sonra eksen belirtmeden fareyi sürükleyip nesnenin üç boyutta birden istenmeyen yönlere kaymasına yol açmak.",
+      "textDiagram": "TEMEL DÖNÜŞÜM KISAYOL KOMUTLARI\n  [G] -> Taşı (Move)        Örnek: G + Z + 2 + Enter   (Z'de 2 m yukarı)\n  [R] -> Döndür (Rotate)    Örnek: R + Y + 45 + Enter  (Y'de 45° döndür)\n  [S] -> Ölçekle (Scale)    Örnek: S + X + 0.5 + Enter (X'te yarıya indir)"
+    },
+    {
+      "heading": "Standart Geometrik Şekiller ve Tek Seferlik Parametre Paneli",
+      "coreIdea": "Üç boyutlu karmaşık modeller genellikle Plane (Düzlem), Cube (Küp), Circle (Çember), UV Sphere (Küre), Cylinder (Silindir), Cone (Koni) ve Torus (Simit) gibi temel mesh nesnelerinin Add > Mesh menüsünden eklenmesiyle başlar. Sahneye yeni bir nesne eklendiği anda sol alt köşede 'Add ...' parametre penceresi yalnızca bir defaya mahsus açılır; başka bir işlem yapılmadan önce buradan Size, Radius, Depth veya kenar sayısını belirleyen Vertices gibi değerler ayarlanmalıdır. Özellikle silindir ve kürelerde Vertices değerini gereksiz yere aşırı yükseltmek işlemci ve ekran kartı yükünü ciddi biçimde artırır.",
+      "bulletPoints": [
+        "Add > Mesh menüsü düzlem, küp, çember, küre, silindir, koni ve simit gibi temel yapı taşlarını sahneye ekler.",
+        "Sol alt köşede açılan parametre menüsü tek seferliktir; sahnede başka bir yere tıklandığında kapanır ve geri açılmaz.",
+        "Silindir eklerken 'Vertices' varsayılan olarak 32 gelir; 'Radius' yarıçapı, 'Depth' ise yüksekliği/derinliği belirler.",
+        "Küp için 'Size' parametresi kenar uzunluğunu, 'Location' konumunu, 'Rotation' başlangıç açısını ayarlar."
+      ],
+      "examTip": "Silindirlerde kenar sayısını belirleyen parametrenin 'Vertices', küp kenar uzunluğunun 'Size' olduğunu ve sol alt parametre penceresinin tek seferlik açıldığını unutma.",
+      "commonMistake": "Yeni eklenen silindiri taşıdıktan veya başka nesne seçtikten sonra sol alt köşedeki Vertices sayısını değiştirmeye çalışmak.",
+      "textDiagram": "ADD > MESH PARAMETRELERİ VE PERFORMANS DENGESİ\n  Add > Mesh > Cylinder\n    +-- Vertices : 32 (Varsayılan) -> Çok yüksek değer GPU/CPU'yu zorlar\n    +-- Radius   : Yarıçap (m)\n    +-- Depth    : Yükseklik / Derinlik (m)\n    +-- Location / Rotation : Başlangıç konumu ve açısı"
+    },
+    {
+      "heading": "Ortografik Görünümler (1 / 3), Çoklu Ekran Bölme ve Nesne Çoğaltma",
+      "coreIdea": "Parçaları hatasız hizalamak için perspektif yanılsamasının bulunmadığı ortografik görünüm modları kullanılır; sayısal tuş takımındaki '1' tuşu önden (Front Orthographic), '3' tuşu ise sağdan (Right Orthographic) görünümü açar. Aynı anda hem önden hem yandan hizayı takip etmek için ekran köşesinden sürükleyerek görünüm alanı ikiye bölünebilir; iş bitince bölme çizgisine sağ tıklayıp 'Join Areas' ile tek ekrana dönülür. Ayrıca birden fazla nesne Shift ile tek tek veya fareyle kesik çizgili çerçeve içine alınarak seçilir; sağ tık menüsündeki 'Duplicate Object' (Shift+D) komutuyla seçili nesneler kopyalanır.",
+      "bulletPoints": [
+        "Ortografik görünümde nesnenin kameraya yakın veya uzak olması boyut algısını değiştirmez; gerçek oranlar görülür.",
+        "Numpad '1' Front (Ön), Numpad '3' Right (Sağ), Numpad '5' ise Perspektif/Ortografik geçişi için kullanılır.",
+        "Çoklu görünüm (Split) ekranını kapatmak için iki panel arasındaki sınıra sağ tıklanıp 'Join Areas' seçilir.",
+        "Duplicate Object işlemi kopyayı orijinalle aynı koordinatta oluşturur; ardından eksen okuyla yeni yerine taşınır."
+      ],
+      "examTip": "Kısayol sorularında '1 = Önden Görünüm', '3 = Sağdan Görünüm' ve kopyalama komutunun 'Duplicate Object' olduğunu kesin olarak eşleştir.",
+      "commonMistake": "Duplicate Object yaptıktan sonra kopya nesnenin orijinalin tam üstünde oluştuğunu fark etmeyip işlemin çalışmadığını sanmak.",
+      "textDiagram": "GÖRÜNÜM AÇILARI VE EKRAN YÖNETİMİ\n  [Numpad 1] -> Front Orthographic (Önden, perspektifsiz)\n  [Numpad 3] -> Right Orthographic (Sağdan, perspektifsiz)\n  [Numpad 0] -> Camera View (Kamera vizörü)\n  [Join Areas] -> Bölünmüş çoklu pencereleri tekrar birleştirir"
+    },
+    {
+      "heading": "Edit Mode (Tab): Vertex, Edge, Face Seçimi ve X-Ray Modu",
+      "coreIdea": "Bir nesnenin iç geometrisini şekillendirmek için Object Mode'dan Edit Mode'a geçilir; bu geçiş üst menüden, Modelling sekmesinden veya klavyedeki Tab tuşuyla yapılır. Edit Mode'da iken başka bir nesne seçilemez; bunun yerine seçili nesnenin köşe noktaları (Vertex), kenar çizgileri (Edge) ve yüzey alanları (Face) ayrı ayrı düzenlenir. Ön görünümde çalışırken modelin arkasında kalan köşe ve yüzeyleri de görebilip seçebilmek için sağ üstteki X-Ray (saydam görünüm) düğmesi etkinleştirilir.",
+      "bulletPoints": [
+        "Tab tuşu Object Mode ile Edit Mode arasında hızlı geçiş sağlar; üstteki Modelling sekmesi de doğrudan Edit Mode açar.",
+        "Vertex Select (1) köşe noktalarını, Edge Select (2) kenarları, Face Select (3) ise yüzeyleri seçmek için kullanılır.",
+        "Edit Mode'da seçilen köşe, kenar veya yüzeyler G, R ve S araçlarıyla taşınabilir, döndürülebilir ve ölçeklenebilir.",
+        "X-Ray modu yüzeyleri silmez; yalnızca arkadaki bileşenlerin görülüp aynı anda seçilebilmesi için saydamlık kazandırır."
+      ],
+      "examTip": "Edit Mode'un üç alt seçim birimini (Vertex = Köşe, Edge = Kenar, Face = Yüzey) ve geçiş kısayolunun 'Tab' olduğunu mutlaka ezberle.",
+      "commonMistake": "Edit Mode açıkken sahnedeki başka bir nesneye tıklayarak onu seçmeye çalışmak (önce Tab ile Object Mode'a dönülmelidir).",
+      "textDiagram": "EDIT MODE BİLEŞEN HİYERARŞİSİ\n  [Object Mode] <--- (Tab Tuşu) ---> [Edit Mode]\n                                         |-- Vertex (Köşe noktası)\n                                         |-- Edge   (İki vertex arası kenar)\n                                         +-- Face   (Kenarlarla çevrili yüzey)"
+    },
+    {
+      "heading": "Modelleme Araçları: Extrude, Inset, Loop Cut, Bevel ve Bridge Faces",
+      "coreIdea": "Edit Mode içinde nesneye yeni geometrik detaylar kazandırmak için beş temel modelleme aracı kullanılır. Extrude (E) seçilen yüzeyden dışa doğru yeni bir uzantı çıkarırken, Inset (I) aynı yüzeyin içinde çerçeveli yeni bir iç yüzey oluşturur. Loop Cut (Ctrl+R) nesneyi çepeçevre keserek yeni segment halkaları ekler; Bevel keskin kenarlara pah/eğim verir; Subdivide ise seçilen bir yüzeyi dört eşit parçaya böler. Kupa kulpu gibi karşılıklı iki açık yüzeyi birbirine bağlamak içinse sağ tık menüsündeki Bridge Faces komutu kullanılır.",
+      "bulletPoints": [
+        "Extrude (E): Seçilen yüzeyden yeni hacimsel uzantı üretir; sürüklerken sağ tık basılırsa yüzey eski yerinde kalarak çift yüzey oluşabilir.",
+        "Inset (I): Seçilen yüzeyin içine doğru orantılı yeni bir alt yüzey çerçevesi açar.",
+        "Loop Cut (Ctrl+R): Nesneyi çevreleyen kesim çizgileri (segment) ekler ve fare hareketiyle istenen kenara kaydırılır.",
+        "Subdivide yüzeyi 4 eşit alt parçaya böler; Bridge Faces ise aynı nesnedeki karşılıklı iki yüzeyi köprüleyerek birleştirir."
+      ],
+      "examTip": "Yazılılarda araç-görev eşleştirmesi sık sorulur: Extrude = uzantı (E), Inset = iç yüzey (I), Loop Cut = segment halkası (Ctrl+R), Subdivide = 4'e bölme, Bridge Faces = yüzey köprüleme.",
+      "commonMistake": "Extrude (E) yaparken işlemi iptal etmek için sağ tıka basıp yeni oluşan üst üste binmiş yüzeyleri temizlemeyi unutmak.",
+      "textDiagram": "EDIT MODE TEMEL MODELLEME ARAÇLARI\n  Extrude (E)    : Yüzeyi dışa çekerek yeni blok uzantısı çıkarır\n  Inset (I)      : Yüzeyin içinde daha küçük eş merkezli yüzey açar\n  Loop Cut (Ctrl+R): Model çevresine yeni kenar halkası (segment) ekler\n  Subdivide      : Seçili yüzeyi 4 eşit segmente böler\n  Bridge Faces   : Karşılıklı iki yüzeyi birleştirip köprü kurar"
+    },
+    {
+      "heading": "Object Properties: Transform, Visibility ve Viewport Display",
+      "coreIdea": "Sağ taraftaki dikey özellik şeridinde bulunan Object Properties (turuncu kare simgesi) sekmesi, seçili nesnenin sahne içindeki davranışını ve görünürlüğünü sayısal olarak kontrol eder. Transform alt başlığında Location (konum), Rotation (açı) ve Scale (ölçek) değerleri elle yazılır. Visibility bölümünde nesnenin sahnede seçilip seçilemeyeceğini belirleyen Selectable, ekranda görünüp görünmeyeceğini belirleyen Viewports ve çıktıda yer alıp almayacağını belirleyen Renders onay kutuları bulunur. Viewport Display altından ise nesne adı, eksenleri ve Wireframe tel kafes çizgileri görünür kılınabilir.",
+      "bulletPoints": [
+        "Referans görseli gibi yanlışlıkla taşınması istenmeyen nesnelerde Visibility > Selectable işareti kaldırılarak seçim kilitlenir.",
+        "Disable in Viewport (göz simgesi) nesneyi yalnızca çalışma ekranında gizler; Disable in Render (kamera simgesi) çıktıda gizler.",
+        "Viewport Display > Wireframe seçeneği, Object Mode'dayken bile nesnenin tüm kenar ve segment çizgilerini siyah tel kafes olarak gösterir.",
+        "Name ve Axis kutucukları görüş alanında nesnenin adını ve yerel X-Y-Z eksen yönlerini etiketler."
+      ],
+      "examTip": "Visibility bölümündeki 'Selectable' (seçilebilirlik), 'Viewports' (ekran görünürlüğü) ve 'Renders' (çıktı görünürlüğü) farklarını ve 'Wireframe' seçeneğini mutlaka bil.",
+      "commonMistake": "Referans resmi sahnede göz simgesiyle tamamen gizleyip sonra modelleme sırasında referansı göremediği için nerede hata yaptığını aramak (gizlemek yerine Selectable kapatılmalıdır).",
+      "textDiagram": "OBJECT PROPERTIES YÖNETİM PANELİ\n  Object Properties\n    +-- Transform        -> Location, Rotation, Scale (X, Y, Z)\n    +-- Visibility       -> Selectable | Show in Viewports | Show in Renders\n    +-- Viewport Display -> Name | Axis | Wireframe (Tel Kafes)"
+    },
+    {
+      "heading": "Modifiye Araçları: Array (Dizi) ve Solidify (Kalınlık) Değiştiricileri",
+      "coreIdea": "Modifier Properties (İngiliz anahtarı simgesi) panelindeki değiştiriciler, nesnenin temel geometrisini kalıcı olarak bozmadan parametrik etkiler uygular. Array değiştiricisi seçili nesneyi Count (adet) ve Factor X/Y/Z (aralık çarpanı) değerlerine göre düzenli sıralar hâlinde çoğaltır; 3 boyutlu matrisler için birden fazla Array üst üste eklenir. Solidify değiştiricisi ise üst yüzeyi silinmiş bardak veya düzlem gibi kalınlığı olmayan tek katmanlı yüzeylere Thickness değeri kadar et kalınlığı kazandırır. Düzenlemeler tamamlanıp kenar-köşe düzeyinde müdahale edilmek istendiğinde değiştirici menüsünden 'Apply' ile onaylanır.",
+      "bulletPoints": [
+        "Array değiştiricisinde varsayılan Count = 2 ve Factor X = 1.000'dir; kopyalar X ekseninde nesne boyu kadar aralıkla dizilir.",
+        "Üç ayrı Array değiştiricisi sırasıyla X, Y ve Z eksenlerine ayarlanarak 5x5x5 gibi hacimsel küp dizileri oluşturulabilir.",
+        "Solidify değiştiricisi içi boşaltılmış kâğıt inceliğindeki yüzeylere içe veya dışa doğru kalınlık (Thickness) verir.",
+        "Birden fazla değiştirici eklendiğinde sıra değiştirilebilir; Apply işlemi genellikle üstten/son eklenen yapı sırasına dikkat edilerek onaylanır."
+      ],
+      "examTip": "Sınavlarda 'dizi hâlinde çoğaltma = Array', 'kalınlığı olmayan nesneye kalınlık verme = Solidify' ve kalıcı hâle getirme düğmesinin 'Apply' olduğu net biçimde sorulur.",
+      "commonMistake": "Değiştiriciyi Apply etmeden Edit Mode'a geçip Array ile çoğaltılan kopyaların veya Solidify kalınlığının köşelerini ayrı ayrı seçmeye çalışmak.",
+      "textDiagram": "ARRAY VE SOLIDIFY DEĞİŞTİRİCİ MANTIĞI\n  [1 Küp] --(Array: Count=5, Factor X=2.0)--> [][ ][ ][ ][ ] (5'li Dizi)\n  [İnce Bardak Kabuğu] --(Solidify: Thickness=0.12 m)--> [Kalın Duvarlı Bardak]"
+    },
+    {
+      "heading": "Bevel, Subdivision Surface Değiştiricileri ve Shade Smooth",
+      "coreIdea": "Doğal ve endüstriyel ürünlerde keskin jilet gibi kenarlar yerine ışığı kıran yumuşak geçişler istenir. Bevel değiştiricisi nesnenin tüm kenarlarına veya köşelerine (Edges / Vertices) Amount (genişlik) ve Segments (bölüm sayısı) değerleriyle eğimli pah ekler. Subdivision Surface değiştiricisi ise her yüzeyi alt parçalara bölerek köşeli modelleri organik, yuvarlak formlara dönüştürür; işlemciyi yormamak için görüş alanı (Levels Viewport) ve çıktı (Render) seviyeleri ayrı tutulur. Poligon yüzeylerin düz geçişlerini pürüzsüz gölgelemek için sağ tık menüsünden Shade Smooth uygulanır.",
+      "bulletPoints": [
+        "Bevel değiştiricisinde 'Amount' eğimli yüzey uzunluğunu (varsayılan 0.1 m), 'Segments' ise yuvarlaklık segment sayısını belirler.",
+        "Subdivision Surface seviyesindeki her 1 birimlik artış yüzey sayısını 4 katına çıkarır; varsayılan Viewport=1, Render=2'dir.",
+        "Edit Mode'da köşelere yakın Loop Cut segmentleri eklendiğinde Subdivision Surface tüm şekli küreye çevirmek yerine yalnızca köşeleri yumuşatır.",
+        "Shade Smooth komutu çokgen yüzeyler arasındaki sert gölge sınırlarını gizleyerek pürüzsüz yüzey görünümü sağlar."
+      ],
+      "examTip": "Bevel'in kenarlara eğim verdiğini, Subdivision Surface'ın köşeli nesneleri yuvarladığını ve 'Levels Viewport' ile 'Render' değerlerinin donanımı korumak için ayrı ayarlandığını bil.",
+      "commonMistake": "Subdivision Surface seviyesini hem Viewport hem Render için 5-6 gibi çok yüksek değerlere çıkarıp bilgisayarın donmasına neden olmak.",
+      "textDiagram": "YÜZEY YUMUŞATMA VE KENAR KONTROLÜ\n  [Küp] --(Bevel: Amount + Segments)-------------> Pahlı/Eğimli Kenarlar\n  [Küp] --(Subdivision Surface + Shade Smooth)---> Pürüzsüz Yuvarlak Form\n  [Küp + Kenarlara Yakın Loop Cut + Subdivision]-> Sadece Kenarları Yuvarlak Kutu"
+    },
+    {
+      "heading": "Materyal Özellikleri: Base Color, Metallic, Roughness ve Transmission",
+      "coreIdea": "Nesnelere renk, parlaklık, metaliklik ve cam gibi saydamlık kazandırmak için sağ paneldeki Material Properties sekmesi kullanılır; sonuçların ekranda görülebilmesi için sağ üstten Material Preview (Viewport Shading) veya Render görünümü açılır. Principled BSDF gölgelendiricisinde Base Color ana rengi, Metallic (0-1) metalik yansımayı, Roughness (0 pürüzsüz ayna, 1 mat) yüzey pürüzlülüğünü, Specular ise ışık yansıma şiddetini belirler. Cam gibi ışık geçiren malzemelerde Transmission değeri 1 yapılır, ışık kırılma indisi (IOR; örneğin su için 1,33, cam için 1,4-1,5) girilir ve Render Properties'de Screen Space Refraction aktif edilir.",
+      "bulletPoints": [
+        "Material Properties'de '+ New' ile yeni malzeme oluşturulur; aynı malzeme küre simgesinden başka nesnelere de atanabilir.",
+        "Bir nesnenin farklı yüzeylerini ayrı renklendirmek için Edit Mode'da yüzey seçilip materyal listesinden 'Assign' düğmesine basılır.",
+        "Roughness = 0 ayna gibi pürüzsüz parlak yüzey oluştururken, değer 1'e yaklaştıkça yüzey matlaşır ve pürüzlenir.",
+        "Işık geçirgenliği için Transmission = 1 ve IOR (Index of Refraction - Kırılma İndisi) değeri kullanılır."
+      ],
+      "examTip": "Parametre sorularında: Base Color (renk), Roughness (pürüzlülük), Specular (yansıma), Transmission (ışık geçirgenliği), IOR (kırılma indisi) ve yüzeye atama düğmesinin 'Assign' olduğunu unutma.",
+      "commonMistake": "Edit Mode'da farklı bir yüzeye ikinci materyali ekledikten sonra 'Assign' düğmesine basmayı unutarak tüm nesnenin ilk renkte kalmasına şaşırmak.",
+      "textDiagram": "PRINCIPLED BSDF TEMEL MATERYAL PARAMETRELERİ\n  Base Color   -> Ana yüzey rengi\n  Metallic     -> 0 (Plastik/Mat)  ... 1 (Tam Metal)\n  Roughness    -> 0 (Parlak/Ayna)  ... 1 (Mat/Pürüzlü)\n  Specular     -> Işık parlama/yansıma oranı\n  Transmission -> 1 (Cam/Şeffaf geçirgenlik) + IOR (Kırılma İndisi)"
+    },
+    {
+      "heading": "UV Mapping, Mark Seam, Unwrap ve Shading Düğümleri",
+      "coreIdea": "Üç boyutlu bir modelin yüzeyini tuğla duvar veya ağaç kabuğu gibi iki boyutlu bir görselle düzgün kaplamak için UV Mapping işlemi yapılır; bu işlem 3D modeli belirli kenarlardan açarak düzlem hâline getirmeye benzer. Silindir gibi karmaşık nesnelerde Edit Mode'da kesilecek kenarlar seçilip sağ tıkla 'Mark Seam' işaretlenir, ardından tüm yüzeyler seçilip UV > Unwrap ile harita açılır ve UV Editing ekranında Island (ada) parçaları yerleştirilir. Kaplama görselini modele bağlamak içinse Shading sekmesinde Add > Texture > Image Texture düğümü eklenir ve Color çıkış noktası Principled BSDF düğümünün Base Color girişine bağlanır.",
+      "bulletPoints": [
+        "UV Map, 3D model yüzeylerinin 2D doku görseliyle eşleştirilmiş açık düzlem haritasıdır.",
+        "Mark Seam ile kesim dikişleri belirlenir, Unwrap komutu modeli bu dikişlerden açarak UV düzlemine serer.",
+        "UV Editing ekranında 'Island' seçim aracıyla birbirine bağlı yüzey adaları tek tıkla seçilip döndürülebilir veya ölçeklenebilir.",
+        "Shading çalışma alanında Image Texture (Color) -> Principled BSDF (Base Color) bağlantısı kurularak görsel dokusu modele uygulanır."
+      ],
+      "examTip": "UV açma akışındaki 'Mark Seam -> Unwrap -> UV Editing (Island)' sırasını ve Shading alanında 'Image Texture -> Principled BSDF' düğüm bağlantısını hatırla.",
+      "commonMistake": "UV Editing penceresinde görseli açtıktan sonra Shading sekmesinden Image Texture düğümünü Principled BSDF'ye bağlamadan dokunun modelde görünmesini beklemek.",
+      "textDiagram": "UV KAPLAMA VE SHADING DÜĞÜM AKIŞI\n1. Edit Mode -> Kenar Seç -> [Mark Seam] -> Tümünü Seç (A) -> [UV > Unwrap]\n2. UV Editing -> Görseli Aç (Open) -> Adaları (Island) Hizala\n3. Shading -> [Image Texture (Color)] ====> [Principled BSDF (Base Color)]"
+    },
+    {
+      "heading": "3D Animasyon Temelleri: Piksel, FPS, Time Line, Keyframe ve Constraints",
+      "coreIdea": "Ekrandaki dijital görüntünün en küçük yapı taşı pikseldir; örneğin Full HD çözünürlük 1920x1080 pikselden oluşur. Video ise ardışık karelerin belirli hızda oynatılmasıdır ve saniyede gösterilen kare sayısına Frame Rate (birimi FPS) denir; 25 fps hızında 100 karelik bir animasyon tam 4 saniye sürer. Alt paneldeki Time Line üzerinde başlangıç ve bitiş karelerine Object Properties içindeki Transform yanındaki nokta simgesiyle anahtar kare (Keyframe) eklenir. Bir nesnenin hareketini başka bir nesneye bağlamak içinse Object Constraint Properties panelinden örneğin 'Copy Rotation' (dönüş kopyalama) kısıtlaması kullanılır.",
+      "bulletPoints": [
+        "Output Properties > Dimensions altında çözünürlük (Resolution X/Y), Frame Start/End ve Frame Rate (FPS) ayarlanır.",
+        "Süre hesabı: Toplam Kare / FPS = Saniye (örneğin 100 kare / 25 fps = 4 saniye).",
+        "Time Line imleci ilgili kareye getirilip Location, Rotation veya Scale yanındaki anahtar kare noktasına basılarak hareket kaydedilir.",
+        "Constraints menüsündeki Copy Rotation özelliği dişli çark mekanizmalarında bir dişlinin dönüşünü diğerine (Invert ile ters yönde) aktarır."
+      ],
+      "examTip": "Piksel tanımını, Frame Rate (FPS) kavramını, '25 fps x 4 sn = 100 kare' hesabını ve dönüş kopyalama kısıtlamasının 'Copy Rotation' olduğunu kesinlikle öğren.",
+      "commonMistake": "Time Line imlecini yeni kareye ilerletmeden aynı kare üzerine ikinci konum değerini yazıp önceki anahtar kareyi ezmek.",
+      "textDiagram": "ANAHTAR KARE (KEYFRAME) VE ZAMAN ÇİZELGESİ\n  [Kare 1: Rot Z = 0°]  =========================>  [Kare 100: Rot Z = 360°]\n         |                                                   |\n   (Anahtar Kare 1)       25 FPS = 4 Saniye Akış       (Anahtar Kare 2)\n  Dişli Bağlantısı: Dişli_1 --(Constraints: Copy Rotation + Invert Z)--> Dişli_2"
+    },
+    {
+      "heading": "Kamera, Işık Tipleri ve Render Motorları (Eevee vs. Cycles)",
+      "coreIdea": "Sahneyi tek kare görsele (JPEG, PNG) veya videoya (FFmpeg Video / MPEG-4 H.264) dönüştürme işlemine Render denir. Çıktı almadan önce sahneye sanal Camera eklenir; Numpad '0' ile kamera vizörüne geçilir, odak uzaklığı (Focal Length, örneğin 35 mm) ayarlanır ve yan paneldeki 'Camera to View' kutucuğu işaretlenerek kamera açısı fareyle kolayca kadrajlanır. Sahneyi aydınlatmak için Point (her yöne), Sun (güneş), Spot (odaklı koni) veya Area (alan ışığı) eklenip Power (W) ve Radius değerleri girilir. Render Engine olarak Eevee hızlı ve gerçek zamanlı ışık efektleri verirken, Cycles uzun sürede fotogerçekçi çıktılar üretir.",
+      "bulletPoints": [
+        "Numpad '0' kamera görünümüne, '5' ise perspektif/ortografik geçişine yarar; Camera to View kilidi kadrajı bozmadan kamerayı taşır.",
+        "Dört temel sanal ışık tipi: Point (noktasal), Sun (güneş), Spot (sahne projektörü) ve Area (dikdörtgen/disk alan ışığı).",
+        "Eevee motoru hızlı ön izleme ve akıcı video render'ı için idealdir; Cycles ışığı fiziksel olarak izleyerek fotogerçekçi sonuç verir ve Denoising ile kumlanmayı azaltır.",
+        "Output Properties > Output altında kayıt klasörü, dosya biçimi (JPEG/PNG veya FFmpeg Video > MPEG-4 / H.264) tanımlanmadan çıktı kaydedilmez."
+      ],
+      "examTip": "Sınavlarda Numpad '0' (kamera görünümü), 'Focal Length' (odak uzaklığı), 'Sun' (güneş ışığı), 'AVI/MPEG-4' (video formatı) ile 'Eevee (hızlı)' - 'Cycles (fotogerçekçi)' ayrımı mutlaka sorulur.",
+      "commonMistake": "Output Properties > Output sekmesinden dosya kayıt yolunu ve formatını seçmeden Render Animation çalıştırıp videonun nereye gittiğini bulamamak.",
+      "textDiagram": "RENDER HATTI: KAMERA, IŞIK VE MOTOR SEÇİMİ\n  [Kamera (Numpad 0, Focal Length 35mm)] + [Işık (Point/Sun/Spot/Area, Power)]\n                                |\n                                v\n  [Render Engine] ---> Eevee (Hızlı)  veya  Cycles (Fotogerçekçi + Denoising)\n                                |\n                                v\n  [Output Properties] -> Görsel (PNG/JPEG) veya Video (FFmpeg / MPEG-4 H.264)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "3D animasyon hazırlama programında Edit Mode içinde nesnenin köşelerine, kenarlarına ve yüzeylerine erişmek için kullanılan bileşen adları sırasıyla hangileridir?",
+      "options": [
+        "Origin - Cursor - Pivot",
+        "Vertex - Edge - Face",
+        "Mesh - Object - Scene",
+        "Array - Bevel - Solidify"
+      ],
+      "correctIndex": 1,
+      "explanation": "Edit Mode içinde köşeler Vertex, iki köşeyi birleştiren çizgiler Edge, kenarlarla çevrili kapalı alanlar ise Face olarak adlandırılır."
+    },
+    {
+      "question": "Köşeli hatlara sahip bir üç boyutlu nesneyi alt bölümlere ayırarak daha yuvarlak ve yumuşak hatlı bir forma dönüştürmek için kullanılan değiştirici (Modifier) hangisidir?",
+      "options": [
+        "Array",
+        "Solidify",
+        "Subdivision Surface",
+        "Copy Rotation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subdivision Surface değiştiricisi her yüzeyi alt bölümlere ayırarak köşeli cisimleri yumuşatır; Array dizi çoğaltır, Solidify kalınlık verir, Copy Rotation ise bir kısıtlamadır."
+    },
+    {
+      "question": "Bir nesnenin materyal ayarlarında ışık geçirgenliğini etkinleştirerek cam görünümü elde etmek için hangi parametre 1 değerine getirilir?",
+      "options": [
+        "Roughness",
+        "Base Color",
+        "Transmission",
+        "Specular"
+      ],
+      "correctIndex": 2,
+      "explanation": "Transmission değeri 1 yapıldığında malzeme ışığı geçirir hâle gelir; kırılma açısı da IOR değeri ile belirlenir."
+    },
+    {
+      "question": "Saniyedeki kare sayısı (Frame Rate) 25 fps olarak ayarlanan bir projede toplam 100 karelik animasyon oluşturulduğunda video süresi kaç saniye olur?",
+      "options": [
+        "2 saniye",
+        "4 saniye",
+        "5 saniye",
+        "25 saniye"
+      ],
+      "correctIndex": 1,
+      "explanation": "Her saniye 25 kareden oluştuğuna göre 100 / 25 = 4 saniyelik bir animasyon elde edilir."
+    },
+    {
+      "question": "Render motorları ve sanal ışık tipleriyle ilgili aşağıdaki eşleştirmelerden hangisi doğrudur?",
+      "options": [
+        "Fotogerçekçi çıktı almak için Cycles motoru; güneş ışığını simüle etmek için Sun ışık tipi kullanılır.",
+        "En hızlı ön izleme için Cycles motoru; her yöne eşit ışık vermek için Spot ışık tipi kullanılır.",
+        "Kamera vizörüne geçmek için 5 tuşu; kameranın odak uzaklığını değiştirmek için Denoising kullanılır.",
+        "Video çıktısı almak için yalnızca PNG formatı seçilir ve File Format alanı boş bırakılır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Cycles ışığı fiziksel olarak hesaplayarak fotogerçekçi sonuç üretir, Eevee ise hız avantajı sunar; Sun güneş ışığını simüle eder, kamera vizörü kısayolu 0, odak uzaklığı ise Focal Length'tir."
+    }
+  ]
+}

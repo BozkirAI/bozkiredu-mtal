@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-iot-u4",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesnelerin İnterneti",
+  "unitNumber": 4,
+  "title": "Bilgisayar Ağları, Sis ve Bulut Bilişim",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Ağ Türleri (PAN, WBAN, LAN, WAN) ve İletim Ortamları",
+      "coreIdea": "IoT uygulamalarını sıradan elektronik devrelerden ayıran temel özellik ağa bağlanabilme yeteneğidir. Kapsama alanlarına göre ağlar sınıflandırılır: WBAN (Kablosuz Vücut Alan Ağı) ve PAN (Kişisel Alan Ağı) akıllı saat ve sensörler gibi çok kısa mesafeleri kapsarken; LAN (Yerel Alan Ağı) bir ev, okul ya da fabrika içi gibi sınırlı bir alanı yönetir. WAN (Geniş Alan Ağı) ise coğrafi olarak birbirinden uzak LAN'ları telekomünikasyon altyapıları üzerinden birbirine bağlar. Veri iletimi bakır kablolar, yüksek hızlı fiber optik hatlar veya radyo dalgalarını kullanan kablosuz ortamlar üzerinden gerçekleştirilir.",
+      "bulletPoints": [
+        "LAN küçük ve tek bir otorite tarafından yönetilen yerel ağ iken, WAN birden çok LAN'ı birleştiren geniş alan ağıdır.",
+        "WBAN (giyilebilir sağlık sensörleri) ve PAN (Bluetooth kulaklık/klavye) bireysel çevre ağlarını tanımlar.",
+        "Kablolu ortamlarda bakır (UTP) ve fiber optik kullanılırken, kablosuz ağlarda veriler radyo dalgalarıyla taşınır.",
+        "Ethernet (IEEE 802.3) bir kablosuz teknoloji değil, yerel alan ağlarının temel kablolu iletişim standardıdır."
+      ],
+      "examTip": "Yazılılarda 'Hangisi kablosuz iletişim protokolü değildir?' sorusunun klasik yanıtı Ethernet'tir; ayrıca LAN ile WAN arasındaki coğrafi kapsam farkını mutlaka net yaz.",
+      "commonMistake": "WAN ağının tek bir ev veya oda içindeki cihazları kapsadığını düşünmek (küçük alanı kapsayan LAN'dır).",
+      "textDiagram": "KAPSAM ALANINA GÖRE AĞ HİYERARŞİSİ:\n[WBAN / PAN] (Bireysel / 1-10m)  -->  [LAN] (Ev, Okul, Fabrika)  -->  [WAN] (Şehirler / Ülkeler Arası)\n  Akıllı Saat, Nabız Bandı           Modem, Switch, Wi-Fi           ISS Fiber Omurga, 4G/5G"
+    },
+    {
+      "heading": "Temel Ağ Protokolleri ve Kablosuz IoT Teknolojileri",
+      "coreIdea": "Ağ üzerindeki cihazların birbirini anlayabilmesi için uyduğu kurallar bütününe protokol denir. IP (İnternet Protokolü) cihazlara adres verir ve paketleri hedefe yönlendirir. Taşıma katmanında TCP bağlantılı ve kayıpsız iletim sağlarken, UDP hız öncelikli ve basit yapısıyla IoT akışlarında yaygın kullanılır. Yardımcı protokollerden DHCP cihazlara otomatik IP dağıtır, ICMP (`ping`) ağ erişimini ve hataları denetler, ARP ise IPv4 adresini fiziksel MAC adresiyle eşler. Kablosuz IoT dünyasında ise kısa mesafe için Bluetooth/BLE ve RFID, yerel ağlar için Wi-Fi, düşük güçlü endüstriyel mesh yapılar için ZigBee, uzak mesafe pille çalışan cihazlar için LoRaWAN ve yüksek bant genişliği için 4G/5G tercih edilir.",
+      "bulletPoints": [
+        "ARP, hedef cihazın MAC adresini bulmak için aynı ağa broadcast (genel yayın) ARP isteği gönderir.",
+        "DHCP sunucusu (evlerde modem-yönlendirici) sayesinde yeni bağlanan IoT cihazı elle ayar yapmadan IP alır.",
+        "ZigBee düşük güç ve düşük veri hızıyla mesh (örgü) ağ kurarken, LoRaWAN pille çalışan cihazları kilometrelerce uzağa bağlar.",
+        "4G teknolojisi yüksek veri hızı sayesinde tarla veya tesis kameralarından kesintisiz HD görüntü aktarımına olanak tanır."
+      ],
+      "examTip": "Sınavlarda TCP vs UDP farkı, ARP'ın IP'den MAC adresi çözmesi ve LoRaWAN'ın pille çalışan uzun menzilli endüstriyel IoT cihazlarında kullanıldığı sıkça yoklanır.",
+      "commonMistake": "ARP protokolünü alan adını (domain) IP adresine çeviren DNS ile karıştırmak; ARP, IPv4 adresini MAC adresine eşler.",
+      "textDiagram": "TEMEL PROTOKOL GÖREV ÖZETİ:\n- IP / IPv6  : Adresleme ve yönlendirme\n- TCP / UDP  : Güvenilir (TCP) veya hızlı/hafif (UDP) taşıma\n- DHCP       : Otomatik IP dağıtımı\n- ICMP       : Ağ erişim testi (ping / tracert)\n- ARP        : IPv4 ---> MAC adresi çözümleme"
+    },
+    {
+      "heading": "IoT Altyapı, Servis Keşif ve Uygulama Protokolleri",
+      "coreIdea": "IoT protokolleri altyapı, servis keşif ve uygulama katmanı olarak üçe ayrılır. Altyapıda klasik Ethernet ve Wi-Fi'ın yanında düşük güçlü cihazların IPv6 paketi taşımasını sağlayan 6LoWPAN öne çıkar. Servis keşfinde mDNS ve DNS-SD yerel ağdaki cihaz hizmetlerini otomatik bulur. Uygulama katmanında ise dört önemli mesajlaşma protokolü yer alır: MQTT asenkron yayın-abone mantığıyla `mutfak/sicaklik` gibi hiyerarşik temalar (topic) ve QoS 0/1/2 hizmet kalitesi kullanır; CoAP kısıtlı cihazlarda UDP üzerinden REST benzeri çalışıp `/.well-known/core` ile kaynak keşfi yapar; AMQP kuyruk tabanlı güvenilir kurumsal iletişim sunar; XMPP ise XML biçimini kullanarak anlık mesajlaşma sağlar.",
+      "bulletPoints": [
+        "6LoWPAN, bellek ve enerji kapasitesi kısıtlı algılayıcıların IPv6 ağlarına doğrudan dahil olmasını sağlar.",
+        "MQTT'de `+` tek seviye, `#` çok seviye jokeridir; QoS 0 mesajı en fazla bir kez gönderir ve sunucuda depolamaz.",
+        "QoS 1 en az bir kez teslimatı garanti ederken, QoS 2 mesajın tam olarak bir kez iletilmesini sağlayarak kaybı önler.",
+        "CoAP, ağır olan HTTP'ye göre çok daha hafif bir alternatif olarak kısıtlı bant genişliğinde REST mimarisi sunar."
+      ],
+      "examTip": "Yazılılarda MQTT'nin asenkron yapısı, topic (`oda/nem`) adlandırması, QoS 0'ın sunucuda depolama yapmadığı ve XMPP'nin XML kullandığı mutlaka sorulur; AMQP'nin kuyruk yapısını da not et.",
+      "commonMistake": "MQTT protokolünün istek-yanıt gibi senkron çalıştığını veya QoS 0 seviyesinde mesajların aracı sunucuda saklandığını düşünmek.",
+      "codeExample": "# MQTT Tema (Topic) ve Wildcard Örnekleri\nmutfak/sicaklik        -> Sadece mutfak sıcaklığı\n+/sicaklik             -> Tüm odaların sıcaklıkları (tek seviye +)\nevin_tamami/#          -> Altındaki tüm sensör verileri (çok seviye #)\n\n# CoAP Servis Keşfi\nGET /.well-known/core  -> Yanıt: </mutfak/sicaklik>, </salon/nem>"
+    },
+    {
+      "heading": "Bulut Bilişim Modelleri ve Sis Bilişim (Fog Computing)",
+      "coreIdea": "Milyonlarca IoT cihazının ürettiği veriyi depolamak ve işlemek için uzak veri merkezlerinde çalışan Bulut Bilişim (Cloud Computing) 'kullandıkça öde' modeliyle esneklik sağlar. Erişim açısından Genel (Public), Özel (Private), Hibrit ve Topluluk bulutları; hizmet açısından ise IaaS (altyapı/sanal sunucu, işletim sistemi yönetimi kullanıcıda), PaaS (uygulama geliştirme platformu) ve SaaS (hazır yazılım hizmeti) modelleri bulunur. Ancak acil müdahale gereken durumlarda veriyi uzak buluta gönderip yanıt beklemek gecikme (latency) yaratır. Sis Bilişim (Fog Computing), verileri buluta çıkmadan önce ağ sınırındaki yerel cihazlarda (ağ geçidi, yerel sunucu) ön işlemden geçirerek hızlı tepki verir ve ağ trafiğini azaltır.",
+      "bulletPoints": [
+        "Özel bulut sadece tek bir kuruma ayrılırken, hibrit bulutta kritik veriler özelde, açık hizmetler genel bulutta tutulur.",
+        "IaaS'ta işletim sistemi ve yazılım yönetimi kullanıcıya aittir; PaaS'ta geliştirici yalnızca kod ve veriye odaklanır.",
+        "Sis bilişim, acil aktüatör tepkisi gereken otonom veya endüstriyel sistemlerde gecikmeyi düşürür ve bulut yükünü hafifletir.",
+        "Adafruit IO ve Mosquitto broker gibi araçlar Raspberry Pi veya ESP kartlarıyla pratik IoT bulut kontrolü sağlar."
+      ],
+      "examTip": "Sınavda 'İşletim sistemi yönetiminin kullanıcıda olduğu hizmet modeli hangisidir?' sorusunun cevabı IaaS'tır; sis bilişimin ise veriyi buluta göndermeden yerel ağ sınırında işlediğini vurgula.",
+      "commonMistake": "Sis bilişimin (Fog Computing) bulut bilişimin tamamen yerini aldığını sanmak; oysa sis bilişim yerel ön işleme yapar, gerektiğinde özet veriyi yine buluta aktarır.",
+      "textDiagram": "UÇTAN BULUTA VERİ İŞLEME MİMARİSİ:\n[Sensörler / Aktüatörler] <==Anlık Düşük Gecikme==> [SİS BİLİŞİM (Ağ Geçidi / Yerel Sunucu)]\n                                                                |\n                                                 (Ön İşlenmiş / Özet Veri)\n                                                                v\n                                                    [BULUT BİLİŞİM (Veri Merkezi)]\n                                                     (IaaS / PaaS / SaaS & Arşiv)"
+    },
+    {
+      "heading": "Büyük Veri (Big Data), Depolama ve Bulut Güvenliği",
+      "coreIdea": "IoT cihazlarının sürekli ürettiği devasa veri akışı klasik yöntemlerle yönetilemediği için Büyük Veri (Big Data) kavramı ortaya çıkmıştır. Büyük verinin üç temel boyutu Hacim (Volume - veri büyüklüğü), Hız (Velocity - üretim ve işleme sürati) ve Çeşitlilik'tir (Variety - sensör logu, ses, görsel gibi farklı kaynaklar). Veri madenciliği bu yığınlar içindeki gizli örüntüleri ortaya çıkararak sağlık (sürekli glikoz takibi), bankacılık ve sosyal medya alanlarında anlamlı kararlar üretir. Dağıtık depolama ve işleme için Apache Hadoop ekosistemindeki HDFS (dağıtık dosya sistemi) ve MapReduce kullanılır. Bulut ortamındaki hassas IoT verilerini korumak için ise şifreleme, güvenlik duvarı, sızma testleri ve Sanal Özel Ağlar (VPN) uygulanır.",
+      "bulletPoints": [
+        "Hacim veri miktarını, Hız verinin akış ve analiz süratini, Çeşitlilik ise farklı veri formatlarını ifade eder.",
+        "Apache Hadoop yapısında büyük veriyi küme sunucularına bölerek depolayan bileşen HDFS'dir.",
+        "Kaggle gibi platformlardan alınan CSV veri setleri Python kütüphaneleriyle analiz edilip grafiklerle görselleştirilebilir.",
+        "Genel bulut (public cloud) kullanımında veri mahremiyeti için VPN tünelleri, erişim denetimi ve düzenli güvenlik testleri şarttır."
+      ],
+      "examTip": "Yazılılarda Büyük Verinin 3V bileşeni (Volume, Velocity, Variety) ve Apache Hadoop içinde dağıtık depolamayı sağlayan bileşenin HDFS olduğu çok sık sorulur.",
+      "commonMistake": "Veri işleme algoritması olan MapReduce ile dağıtık dosya depolama katmanı olan HDFS'in görevlerini birbirine karıştırmak.",
+      "textDiagram": "BÜYÜK VERİ 3V + HADOOP YAPISI:\n- Volume (Hacim)    +--> [HDFS: Dağıtık Depolama]\n- Velocity (Hız)    +--> [MapReduce: Paralel İşleme]\n- Variety (Çeşitlilik) --> [Veri Madenciliği & Görselleştirme (Grafik / Dashboard)]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi radyo dalgalarını kullanan bir kablosuz iletişim teknolojisi veya protokolü değildir?",
+      "options": [
+        "ZigBee",
+        "Bluetooth",
+        "Ethernet",
+        "LoRaWAN"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ethernet (IEEE 802.3) bakır veya fiber kablolar üzerinden çalışan kablolu bir yerel alan ağı standardıdır; diğer seçenekler kablosuz iletişim sağlar."
+    },
+    {
+      "question": "MQTT protokolünde yayıncıların 'mutfak/nem' biçiminde hiyerarşik olarak etiketlediği mesaj kanalına ne ad verilir?",
+      "options": [
+        "Aracı sunucu (Broker)",
+        "Tema (Topic)",
+        "Hizmet kalitesi (QoS)",
+        "Alt ağ maskesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "MQTT'de '/' karakteriyle ayrılan hiyerarşik etiketleme yapısına tema (topic) denir; aboneler bu temalara kayıt olarak ilgili verileri alır."
+    },
+    {
+      "question": "MQTT hizmet kalitesi seviyelerinden biri olan QoS 0 hakkında aşağıdakilerden hangisi yanlıştır?",
+      "options": [
+        "Mesaj yayıncı tarafından en fazla bir defa gönderilir.",
+        "En düşük ağ trafiği yoğunluğuna sahip seviyedir.",
+        "Gönderilen mesaj aboneye iletilene kadar aracı sunucuda kalıcı olarak depolanır.",
+        "Bağlantı kopması durumunda mesaj kaybı yaşanabilir."
+      ],
+      "correctIndex": 2,
+      "explanation": "QoS 0 'en fazla bir defa' teslimat sunar; mesaj gönderildikten sonra silinir ve aracı sunucuda depolanmaz, teslimat kontrolü yapılmaz."
+    },
+    {
+      "question": "Bulut bilişim hizmet modellerinden hangisinde sunucu, ağ ve depolama gibi temel altyapı bulut sağlayıcıdan kiralanırken işletim sistemi ve uygulama yönetimi kullanıcıya aittir?",
+      "options": [
+        "SaaS (Hizmet Olarak Yazılım)",
+        "PaaS (Hizmet Olarak Platform)",
+        "IaaS (Hizmet Olarak Altyapı)",
+        "CoAP"
+      ],
+      "correctIndex": 2,
+      "explanation": "IaaS (Infrastructure as a Service) modelinde kullanıcı sanal donanım altyapısını kiralar; işletim sistemini kurma ve yönetme sorumluluğu kullanıcıdadır."
+    },
+    {
+      "question": "Apache Hadoop ekosisteminde büyük veri kümelerinin birden fazla makineye dağıtılarak güvenli biçimde depolandığı dosya sistemi bileşeni hangisidir?",
+      "options": [
+        "HDFS",
+        "mDNS",
+        "ARP",
+        "XMPP"
+      ],
+      "correctIndex": 0,
+      "explanation": "HDFS (Hadoop Distributed File System), büyük verinin küme içindeki sunuculara parçalanarak dağıtık şekilde depolanmasını sağlayan bileşendir."
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "12-bilisim-eu-u5",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 5,
+  "title": "Baskı Devre",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Baskı Devre Plaketi (PCB / Pertinaks) Yapısı ve Türleri",
+      "coreIdea": "Baskı devre plaketi (Printed Circuit Board - PCB veya pertinaks), elektronik devre elemanlarını mekanik olarak bir arada sabitlemek ve aralarındaki elektriksel bağlantıyı kopmadan, kararlı bir biçimde sağlamak için kullanılan bakır kaplı plakadır. Yalıtkan bir taşıyıcı taban üzerine ince bakır levha preslenmesiyle üretilen bu plaketler devrenin karmaşıklığına göre tek yüzlü, çift yüzlü veya çok katmanlı olabilir. Tasarım aşamasında ortamın sıcaklık, nem ve mekanik dayanım şartlarına göre doğru plaket taban malzemesi seçilir; örneğin standart ekonomik uygulamalarda fenol türevli selülozik kâğıt (CFR-2) veya epoksi-kâğıt (FR-3, CEM-1/2), yüksek dayanım gereken profesyonel devrelerde ise dokunmuş camyünü ve epoksi esaslı (FR-4, FR-5, G-10, CEM-3/4) plaketler tercih edilir.",
+      "bulletPoints": [
+        "PCB hazırlama sırası: Eleman/plaket seçimi -> Baskı devre çizimi -> Gereksiz bakırı eritme -> Delme -> Yerleştirme, lehimleme ve test.",
+        "Plaketler tek tarafı bakırlı, çift tarafı bakırlı veya çok katmanlı yapıda üretilir.",
+        "FR-4, FR-5 ve G-10 dokunmuş camyünü ve epoksi içerdiği için ısı ve mekanik darbelere karşı yüksek dayanım sunar.",
+        "CFR-2 fenol türevli selülozik kâğıt, FR-6 dokunmamış camyünü-polyester, CEM-5 ise dokunmuş camyünü-polyester tabanlıdır."
+      ],
+      "examTip": "Yazılı sınavlarda PCB kısaltmasının açılımını (Printed Circuit Board), baskı devre hazırlamanın 5 temel adımını sırasıyla yazmanı ve FR-4 ile CFR-2 malzeme farkını bilmeni isterler.",
+      "commonMistake": "Plaketin üzerindeki bakır tabakanın tamamının iletken olarak kaldığını düşünmek; oysa yalnızca çizilen yollar korunur, aradaki gereksiz bakır kimyasalla eritilerek yalıtım sağlanır.",
+      "textDiagram": "BASKI DEVRE PLAKETİ YAPISI VE ÜRETİM SÜRECİ\n\n  [ Bakır Levha (İletken Yollar) ]  <-- Çizim & Asitle Eritme\n  [ Yalıtkan Taban (CFR-2 / FR-4) ] <-- Mekanik Taşıyıcı\n\n  Üretim Akışı:\n  1. Şema & Ölçü  -->  2. Çizim/Aktarım  -->  3. Eritme (Asit)\n         -->  4. Delik Delme  -->  5. Dizgi, Lehimleme & Test"
+    },
+    {
+      "heading": "Devre Elemanları Kılıf ve Montaj Çeşitleri: THT ve SMT",
+      "coreIdea": "Baskı devre kartı tasarlanırken elemanların fiziki boyutlarının ve kılıf yapılarının bilinmesi zorunludur çünkü montaj teknolojisi plaket delme ve lehimleme yöntemini doğrudan belirler. Delikli PCB teknolojisi olarak bilinen THT (Through Hole Technology) yönteminde elemanlar kartın üst (yalıtkan) yüzeyine yerleştirilir, bacakları açılan deliklerden geçirilerek diğer yüzeydeki bakır pedlere lehimlenir. Yüzey montaj teknolojisi olan SMT (Surface Mount Technology) yönteminde ise delik açılmadan çok küçük boyutlu SMD elemanlar doğrudan bakır yolların bulunduğu yüzeye lehimlenir. Bu nedenle tasarıma başlamadan önce kılıf tipine karar verilip delik çapları veya ped ölçüleri kataloglardan kontrol edilir.",
+      "bulletPoints": [
+        "THT (Delikli Montaj): Eleman bacakları plaketteki deliklerden geçer ve arka taraftaki bakır yüzeyden lehimlenir.",
+        "SMT (Yüzey Montaj): Elemanlar kart yüzeyindeki bakır pedlerin üzerine doğrudan oturtulup sıcak hava veya fırınla lehimlenir.",
+        "THT elemanlar prototipleme ve atölye eğitimlerinde kolay değişim sağlarken, SMT çok katmanlı modern cihazlarda yer tasarrufu sunar.",
+        "Baskı devre çiziminde elemanların gerçek fiziksel boyutları (bacak aralıkları ve kılıf genişliği) esas alınır."
+      ],
+      "examTip": "Sınavlarda 'THT ve SMT nedir, aralarındaki farklar nelerdir?' sorusuna THT'nin delikten geçirmeli arka yüz lehimleme, SMT'nin ise deliksiz doğrudan yüzey lehimleme olduğunu yaz.",
+      "commonMistake": "SMT elemanlar için plakette bacak deliği açmaya çalışmak veya THT elemanların delik aralığını ölçmeden çizim yapıp elemanı karta sığdıramamak.",
+      "textDiagram": "THT vs SMT MONTAJ KARŞILAŞTIRMASI\n\n  THT (Through Hole Technology)       SMT (Surface Mount Technology)\n        [ Direnç ]                          [ SMD Eleman ]\n         |      |                         ===|==========|=== (Bakır Ped)\n  =======o======o======= (PCB)        ========================== (PCB)\n        /|\\    /|\\  <-- Arka yüz lehim      (Delik açılmaz, yüzeyden lehim)"
+    },
+    {
+      "heading": "Baskı Devre Kalemi Yöntemi ile El Çizimi",
+      "coreIdea": "Küçük ve basit devrelerde bilgisayar veya kimyasal pozlandırma gerektirmeden doğrudan baskı devre kalemi (permanent marker) kullanılarak kart hazırlanabilir. Önce elemanların gerçek boyutları cetvelle ölçülüp milimetrik veya aydınger kâğıda 'eleman yüzeyi üst görünüşü' çizilir; ardından kâğıt ışık altında ters çevrilerek bakır yüzeye aktarılacak ayna görüntüsü yani 'alt görünüş' elde edilir. Ölçüye göre testereyle kesilen plaketin kenarları eğeyle düzeltilir, bakır yüzey toz vim, bulaşık teli veya ince zımparayla yağdan ve pastan tamamen temizlenir. Son aşamada kâğıttaki delik yerleri biz/çivi ile hafifçe noktalama yapılarak işaretlenir, baskı devre kalemiyle yollar çizilir ve mürekkebin kuruması için yaklaşık 5 dakika beklenir.",
+      "bulletPoints": [
+        "Milimetrik/aydınger kâğıtta çizilen üst görünüşün doğrudan plakete çizilmesi hatalı bağlantıya yol açar; mutlaka ayna görüntüsü (alt görünüş) alınır.",
+        "Kesim için demir testeresi, kıl testeresi, tezgâh testere veya maket bıçağı; çapak almak için düz eğe kullanılır.",
+        "Delik noktalarını işaretlerken çekiç çok sert vurulursa yalıtkan pertinaks çatlayabilir veya kırılabilir.",
+        "Tükenmez veya kurşun kalem asite dayanmaz; yalnızca asit dirençli baskı devre kalemi (marker) kullanılmalıdır."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarda 'Bakır plakete üst görünüş mü, alt görünüş (ayna) mü çizilir?' sorusunun cevabı kesinlikle 'Alt görünüş'tür; außerdem el çiziminde tükenmez kalem kullanılmaz.",
+      "commonMistake": "Eleman yüzeyi üst görünüşünü ters çevirmeden (ayna görüntüsünü almadan) bakır plakete çizip transistör ve entegre bacaklarını ters bağlamak.",
+      "textDiagram": "BASKI DEVRE KALEMİ METODU İŞLEM SIRASI\n\n  [1] Üst Görünüş Çizimi (Milimetrik/Aydınger)\n             |\n             v (Kâğıdı ters çevir -> Ayna Görüntüsü)\n  [2] Bakır Plaket Alt Görünüşü\n             |\n             v\n  [3] Kesim & Eğeleme -> [4] Yüzey Temizliği (Vim/Zımpara)\n             |\n             v\n  [5] Çivi/Biz ile Noktala -> [6] Baskı Devre Kalemi ile Çiz -> [7] 5 dk Kurut"
+    },
+    {
+      "heading": "Elektronik Çizim Programı ve Ütü (Toner Transfer) Yöntemi",
+      "coreIdea": "Karmaşık devrelerde Proteus (ISIS & ARES), Eagle, Fritzing, Zenit PCB veya TinyCad gibi yazılımlar kullanılarak bilgisayar ortamında hatasız baskı devre çizimi hazırlanır. Çizim tamamlandığında çıktı alma menüsünde yalnızca bakır yolların yazdırılması seçilir; kâğıt üzerinden ütüyle aktarım yapılacaksa eleman yüzeyi üst görünüşü, doğrudan aktarımda ise 'Reflection -> Mirror' ayarı kullanılır. Lazer yazıcı ile kuşe kâğıda alınan toner çıktısı, kesilip temizlenmiş bakır plaketin üzerine mürekkepli yüzeyi bakıra bakacak şekilde konur ve buharsız en yüksek kademedeki ütüyle 2-3 dakika hafif baskı uygulanır. Ütüleme bitince plaket su dolu kapta bekletilerek kuşe kâğıt yumuşatılıp soyulur ve toner yolları bakır yüzeye aktarılmış olur.",
+      "bulletPoints": [
+        "Mürekkepli (inkjet) yazıcı yerine mutlaka tonerli lazer yazıcı ve parlak kuşe kâğıt kullanılmalıdır.",
+        "Ütü kesinlikle buharsız konumda çalıştırılmalıdır; aşırı baskı uygulanırsa plaket yanabilir veya yollar yayılabilir.",
+        "Kâğıt suda tamamen ıslanmadan zorla çekilirse bakıra yapışmış toner yolları da kopabilir.",
+        "Kâğıt temizlendikten sonra kopuk veya silik çıkan yollar baskı devre kalemiyle rötuşlanarak tamamlanır."
+      ],
+      "examTip": "Yazılılarda toner transfer yönteminde 'lazer yazıcı + kuşe kâğıt + buharsız ütü' üçlüsü ile yazılımdaki 'Mirror (ayna)' ayarının ne zaman seçildiği sorulur.",
+      "commonMistake": "Ütü yönteminde normal A4 kâğıdı veya mürekkep püskürtmeli yazıcı kullanmak ya da ütüyü buharlı modda çalıştırmak.",
+      "textDiagram": "BİLGİSAYAR + ÜTÜ (TONER TRANSFER) ADIMLARI\n\n  [ARES/Eagle Çizimi] ---> [Lazer Yazıcı + Kuşe Kâğıt Çıktısı]\n                                        |\n                                        v\n  [Buharsız Sıcak Ütü (2-3 dk)] <--- [Toner Yüzeyi Bakıra Bakacak Şekilde Koy]\n         |\n         v\n  [Su Kabında Beklet & Kâğıdı Soy] ---> [Eksik Yolları Kalemle Rötuşla]"
+    },
+    {
+      "heading": "Fotorezist Yöntemi (Pozitif 20) ile Baskı Devre Hazırlama",
+      "coreIdea": "Yüksek hassasiyetli ve ince yollu devrelerde morötesi (UV) ışığa duyarlı fotorezist kimyasallar kullanılır. Fotorezistler pozitif ve negatif olarak ikiye ayrılır: negatif fotoreziste UV ışık vurduğunda dayanıklılığı artarken, baskı devrede sıkça kullanılan Pozitif 20 adlı pozitif fotoreziste UV ışık vurduğunda kimyasalın dayanıklılığı azalır ve ışık gören kısımlar çözünür hâle gelir. Uygulamada temizlenmiş bakır plakete kırmızı ışıkla aydınlatılan karanlık odada yaklaşık 20 cm mesafeden akmayacak kıvamda Pozitif 20 püskürtülüp kurutulur. Ardından şeffaf aydınger veya asetat kâğıdındaki devre çizimi üzerine kapatılıp pozlandırma makinesinde ya da beyaz floresan altında 5-7 dakika bekletilerek sadece ışık görmeyen yollar korunur.",
+      "bulletPoints": [
+        "Pozitif fotorezist (Pozitif 20): Işık gördüğünde zayıflar; ışık görmeyen siyah çizim yolları bakır üzerinde kalır.",
+        "Negatif fotorezist: Işık gördüğünde sertleşir ve dayanıklılığı artar.",
+        "Püskürtme ve kurutma işlemi, malzemenin erken pozlanmasını önlemek için kırmızı ışıklı odada yapılır.",
+        "Püskürtme mesafesi ~20 cm olmalı, boya plaketten akacak kadar kalın sıkılmamalıdır."
+      ],
+      "examTip": "Test sorularında fotorezist kimyasalın ticari adının 'Pozitif 20' olduğu, kırmızı ışıklı odada ~20 cm'den sıkıldığı ve pozitif/negatif fotorezistin ışık tepkisi sıkça sorulur.",
+      "commonMistake": "Pozitif 20 spreyini normal gün ışığında sıkmak veya asetat üzerindeki yolları saydam bırakıp pozlandırma sonrası yolların erimesine neden olmak.",
+      "textDiagram": "FOTOREZİST (POZİTİF 20) POZLANDIRMA MANTIĞI\n\n   UV / Beyaz Işık (5-7 dk)\n      |   |   |   |\n   ===#########=======  <-- Asetat/Aydınger (#: Siyah baskı yolu ışığı keser)\n  [   Pozitif 20      ] <-- Işık görmeyen # altı DAYANIKLI kalır\n  [   Bakır Plaket    ] <-- Işık gören yerler zayıflar ve banyoda ayrılır"
+    },
+    {
+      "heading": "Serigrafi (İpek Baskı) Yöntemi ile Baskı Devre",
+      "coreIdea": "Serigrafi (ipek baskı), özellikle aynı devreden çok sayıda seri üretim yapılacaksa kullanılan hızlı ve tekrarlanabilir bir kalıp baskı yöntemidir. Önce alüminyum veya tahta çerçeveye gerilmiş ipek üzerine, yaklaşık 100 ml foto emülsiyon boyası ile 1/10 oranında hızlandırıcı hava kabarcığı kalmadan karıştırılıp ragle (sıyırıcı) yardımıyla yayılır ve loş ortamda kurutulur. İpek üzerine aydınger/asetattaki alt görünüş konup yaklaşık 7 dakika pozlandırıldıktan sonra tazyikli suyla yıkanır; böylece ışık gören boya akar ve sadece yolların olduğu gözenekler açık kalır. Hazırlanan ipek kalıbın altına temiz bakır plaket yerleştirilir, selülozik veya sentetik tinerle inceltilmiş serigrafi mürekkebi ragle ile çekilerek devre deseni plakete basılır.",
+      "bulletPoints": [
+        "Foto emülsiyon + 1/10 hızlandırıcı karışımı hava kabarcığı bırakmadan ragle ile homojen yayılır.",
+        "Pozlandırma yaklaşık 7 dakika sürer; ardından tazyikli suyla yıkama yapılarak şablon kalıp ortaya çıkarılır.",
+        "Serigrafi mürekkebi, kimyasal yapısına uygun selülozik veya sentetik tinerle inceltilir (yağlı boya kullanılmaz).",
+        "Ragle ile mürekkep çekildikten sonra ipek kalıp temizlenerek aynı devre defalarca basılabilir."
+      ],
+      "examTip": "Yazılılarda serigrafinin diğer adının 'ipek baskı' olduğunu, sıyırıcı aletin 'ragle' adıyla anıldığını, emülsiyon-hızlandırıcı oranının 1/10 ve pozlandırmanın ~7 dakika sürdüğünü hatırla.",
+      "commonMistake": "Serigrafi yönteminde yağlı boya kullanıldığını sanmak veya emülsiyonu doğrudan gün ışığında kurutup kalıbın tamamen tıkanmasına yol açmak.",
+      "textDiagram": "SERİGRAFİ (İPEK BASKI) KALIP VE BASKI SÜRECİ\n\n  [1] Çerçeve + İpek -> [2] Emülsiyon + 1/10 Hızlandırıcı (Ragle ile yay)\n         |\n         v\n  [3] Asetatla 7 dk Pozla -> [4] Tazyikli Suyla Yıka (Kalıp Hazır)\n         |\n         v\n  [5] Tinerli Serigrafi Mürekkebini Ragle ile Çek -> [6] PCB Baskısı"
+    },
+    {
+      "heading": "Tuz Ruhu ve Perhidrol Karışımı ile Plaket Eritme",
+      "coreIdea": "Baskı devre plaketindeki koruyucu kalem, toner veya mürekkep altında kalmayan açıkta kalmış gereksiz bakır yüzeylerin kimyasal reaksiyonla çözülmesine eritme (aşındırma) işlemi denir. En hızlı eritme yöntemlerinden biri olan tuz ruhu (hidroklorik asit) ve perhidrol (hidrojen peroksit) karışımında, plastik bir kap içerisine 100 ml tuz ruhu ve saflığına göre 20 ml (veya 1/3 oranında) perhidrol eklenir. Plaket çözelti içine bırakılıp kap yavaşça sallanarak gereksiz tüm bakırın erimesi sağlanır; erime tamamlanınca plaket kesinlikle metal el aletleriyle değil plastik ya da tahta maşayla çıkarılıp bol suyla yıkanır. Bakırla tepkime sırasında zehirli ve yakıcı buhar çıktığı için işlem mutlaka havalandırmalı ortamda, koruyucu gözlük ve önlükle yapılmalıdır.",
+      "bulletPoints": [
+        "Standart karışım oranı: 100 ml tuz ruhu + 20 ml perhidrol (veya perhidrol saflığına göre 1/3 oranı).",
+        "Çözelti metali erittiği için kaba başka metal atılmaz; plaket pense/kargaburnuyla değil plastik veya tahta maşayla tutulur.",
+        "Reaksiyon zehirli gaz çıkardığından işlem havalandırma yanında/davlumbaz altında gerçekleştirilir.",
+        "Kimyasal cilde veya kıyafete sıçrarsa temas eden bölge derhal bol suyla yıkanır; kalan asit kurallara uygun imha edilir."
+      ],
+      "examTip": "Yazılılarda '100 ml tuz ruhu + 20 ml perhidrol' karışım oranı, plaketin neden metal maşa ile alınamayacağı ve havalandırma/koruyucu gözlük şartı mutlaka sorulur.",
+      "commonMistake": "Plaketi asit çözeltisinden pense veya kargaburnu gibi metal bir aletle çıkarmaya çalışmak ya da havalandırmasız kapalı sınıfta eritme yapmak.",
+      "textDiagram": "TUZ RUHU + PERHİDROL ERİTME GÜVENLİK PROSEDÜRÜ\n\n  Kap: PLASTİK leğen   |   Oran: 100 ml Tuz Ruhu + 20 ml Perhidrol\n  Maşa: PLASTİK/TAHTA  |   Koruma: İş Gözlüğü + Önlük + Havalandırma\n\n  Plaket bırakılır -> Kap yavaşça sallanır -> Bakır eriyince maşayla al\n  -> Bol suyla yıka -> Kalan asidi kurallara göre imha et"
+    },
+    {
+      "heading": "Demir Üç Klorür (FeCl3) Kullanarak Plaket Eritme",
+      "coreIdea": "Baskı devre eritme işleminde tuz ruhu-perhidrol karışımına alternatif olarak daha kontrollü tepkime veren Demir Üç Klorür (FeCl3) çözeltisi de yaygın biçimde kullanılır. Toz hâldeki FeCl3 plastik bir kap içinde ılık suda çözdürülerek hazırlanabildiği gibi, doğrudan sıvı FeCl3 formunda da plastik kaba dökülerek kullanılabilir. Plaket çözeltiye bırakılır ve bakır yollar dışındaki tüm bakır yüzey eriyene kadar bekletilir; ardından plastik veya tahta maşa ile çıkarılıp bol suyla temizlenir. Tuz ruhu karışımında olduğu gibi FeCl3 çözeltisine de metal alet sokulmaz, iş önlüğü ve gözlük takılır ve vücut temasında bölge bol suyla yıkanır.",
+      "bulletPoints": [
+        "Demir Üç Klorür formülü FeCl3'tür; toz hâli ılık suda eritilerek veya hazır sıvı formda kullanılır.",
+        "Eritme kabı ve plaketi çıkarma maşası mutlaka plastik veya tahta olmalıdır; metal aletler çözeltide aşınır.",
+        "Eritme süresi tuz ruhu-perhidrol karışımına göre biraz daha uzun olsa da keskin zehirli buhar çıkışı daha düşüktür.",
+        "Eritme sonrası bakır yollardaki kalıntılar temizlenip yollar avometreyle kontrol edilir."
+      ],
+      "examTip": "Test sorularında Demir Üç Klorür'ün kimyasal formülünün `FeCl3` olduğu ve toz formunun ılık suda çözdürüldüğü sorusu sıkça yer alır.",
+      "commonMistake": "Demir üç klorür formülünü FeCl2 veya Fe3Cl ile karıştırmak ya da toz FeCl3'ü soğuk suda çözdürmeye çalışıp eritme süresini uzatmak.",
+      "textDiagram": "DEMİR ÜÇ KLORÜR (FeCl3) İLE ERİTME\n\n  [Toz FeCl3 + Ilık Su]  VEYA  [Sıvı FeCl3]  --->  Plastik Kap\n                                                        |\n  Plaketi koy -> Gereksiz bakır erisin -> Plastik/tahta maşayla al -> Bol suyla yıka"
+    },
+    {
+      "heading": "Delik Delme Makineleri ve Matkap Ucu Çeşitleri",
+      "coreIdea": "Bakır yolları ortaya çıkarılan baskı devre plaketine THT elemanların bacaklarını yerleştirebilmek için uygun çapta silindirik delikler açılmalıdır. Talaşlı imalat tekniklerinden olan delik delme işleminde kapasitesine göre makineler ayrılır: 13 mm'ye kadar delik açabilen taşınabilir makineler el breyzi, 13 mm ve üzeri deliklerde kullanılan sabit makineler tezgâh tipi matkap, PCB işleri için düşük voltajlı ve hassas yapılı olanlar ise elektronikçi hobi matkabı olarak adlandırılır. Kesici takım olan matkap uçları sertleştirilmiş çelik, krom vanadyum, kobalt veya titanyum karbürden üretilir ve delinecek malzemeye göre metal, ahşap ve beton ucu olarak ayrılır; baskı devre delmede 1-13 mm aralığındaki metal matkap uçları kullanılır.",
+      "bulletPoints": [
+        "El breyzi: 13 mm'ye kadar delik delen el tipi matkaptır; Tezgâh tipi matkap: 13 mm ve üstü kapasiteli sabit makinedir.",
+        "Elektronikçi hobi matkabı: Küçük boyutlu ve düşük voltajlı olup ince PCB deliklerini açmak için çok uygundur.",
+        "Matkap ucu çeşitleri metal, ahşap ve beton içindir; PCB delmede mutlaka metal delme ucu seçilir.",
+        "Standart metal matkap uçları 1 mm ile 13 mm arasındadır; yaygın eleman bacakları için genellikle ~1 mm uç tercih edilir."
+      ],
+      "examTip": "Yazılılarda el breyzi sınırı (13 mm'ye kadar), hobi matkabı kullanımı ve 'PCB delinmesinde hangi matkap ucu kullanılır?' (Metal matkap ucu) sorusu kesin çıkan başlıklardır.",
+      "commonMistake": "Baskı devre plaketini ahşap veya beton matkap ucuyla delmeye çalışmak ya da tüm delikler için sadece tek bir sabit uç çapının zorunlu olduğunu sanmak.",
+      "textDiagram": "DELİK DELME MAKİNELERİ VE MATKAP UÇLARI\n+----------------------------+-----------------------------------------+\n| Makine / Uç Türü           | Özellik / Kullanım Yeri                 |\n+----------------------------+-----------------------------------------+\n| El Breyzi                  | 13 mm'ye kadar delik delen el matkabı   |\n| Tezgâh Tipi Matkap         | 13 mm ve üstü sabit dikey delme         |\n| Elektronikçi Hobi Matkabı  | Düşük voltajlı, hassas PCB delme        |\n| Metal Matkap Ucu (1-13 mm) | PCB / Pertinaks delmek için doğru uç    |\n+----------------------------+-----------------------------------------+"
+    },
+    {
+      "heading": "Baskı Devre Plaketinin Delinmesi Kuralları",
+      "coreIdea": "Baskı devre plaketinin çatlamadan ve bakır pedlerin kopmadan delinebilmesi için doğru uç seçimi ve eksen hizalaması büyük önem taşır. Önce devre elemanlarının katalog ölçülerinden veya fiziksel bacak kalınlıklarından delik çapları belirlenir; örneğin standart direnç ve diyotlar için ince uç, güç diyotu veya klemens gibi kalın bacaklar için daha büyük çaplı metal uç seçilir. Seçilen matkap ucu mandrene eğri kalmayacak şekilde tam dik olarak yerleştirilip mandren anahtarıyla veya el ile sıkıca sabitlenir. Delme sırasında iş gözlüğü ve önlük takılır; matkap ucu plakete dik tutulur ve aşırı bastırma yapılmadan kontrollü biçimde delikler açılır.",
+      "bulletPoints": [
+        "Mandrene eğri takılan veya gevşek sıkılan matkap ucu çalışır çalışmaz kırılır ve sıçrama tehlikesi yaratır.",
+        "Delik delerken matkap ucunu baskı devre plaketine mutlaka 90° dik açı ile temas ettirmek gerekir.",
+        "Plakete çok sert bastırılırsa hem ince matkap ucu kırılır hem de pertinaks çatlar veya bakır ped kalkar.",
+        "Bilgisayarlı çizimde delik merkezlerindeki beyaz boşluklar (pad içi delik) matkap ucuna kılavuzluk eder."
+      ],
+      "examTip": "Atölye değerlendirme çizelgesinde koruyucu gözlük takmak, elemana uygun uç çapını seçmek, ucu mandrene dik sabitlemek ve sadece gerekli noktaları delmek temel kriterlerdir.",
+      "commonMistake": "Mandreni tam sıkmadan veya ucunu eğri takıp matkabı çalıştırmak ve delerken aşırı güç uygulayarak ince ucu kırmak.",
+      "textDiagram": "MANDREN VE DELME GÜVENLİK KONTROLÜ\n\n      [ Matkap Gövdesi ]\n            |  |\n      [   Mandren    ] <-- Mandren anahtarıyla sık (Uç EĞRİ olmamalı!)\n            |  |  (90° DİK)\n            v  v\n   =====o====o====o=====  <-- PCB Plaket (Sert bastırma -> Çatlar!)"
+    },
+    {
+      "heading": "Elemanların PCB'ye Yerleştirilmesi, Yol Kontrolü ve Lehimleme",
+      "coreIdea": "Delme işlemi bittikten sonra eleman dizgisine geçmeden önce baskı devre plaketinin kimyasal temizleyici veya ince zımpara ile temizlenmesi ve bakır yolların mercek altında ya da iyi ışıkta incelenmesi gerekir. Tüm bakır yollar avometrenin buzzer (sesli süreklilik) veya ohmmetre kademesiyle tek tek kontrol edilir; yollar arasında istenmeyen bir kısa devre varsa saatçi tornavida veya maket bıçağıyla kazınır, kopmuş bir açık devre varsa ince iletken telle köprülenerek lehimlenir. Dizgi aşamasında eleman yüzeyi üst görünüşü referans alınarak diyotların anot-katot, elektrolitik kondansatörlerin artı-eksi, transistörlerin B-C-E ve entegrelerin bacak yönleri hatasız yerleştirilir. Isınan elemanlar soğutucuya termal krem (ve gerekirse yalıtkan) ile bağlanır; lehimleme bitince bacak fazlalıkları kesilip bakır yüzey izopropil alkol veya selülozik tinerle temizlenir.",
+      "bulletPoints": [
+        "Yol kontrolü: Avometre buzzer/ohmmetre kademesiyle kısa devre (maket bıçağıyla aç) ve açık devre (kabloyla lehimle) tespiti yapılır.",
+        "Polarite kontrolü: Diyot, elektrolitik kondansatör, transistör ve entegre yönleri mutlaka şemayla karşılaştırılır.",
+        "Potansiyometre, anahtar ve buton gibi kasa üstü elemanların kabloları karttaki doğru bağlantı noktalarına bağlanır.",
+        "Soğutucu bağlantısında ısı iletimi için termal krem sürülür; lehim sonrası kart selülozik tiner veya izopropil alkolle yıkanır."
+      ],
+      "examTip": "Sınavda 'Bakır yolda kısa devre ve açık devre nasıl giderilir?' ile 'Soğutucuya bağlanan elemana ne sürülür?' (Termal krem) soruları mutlaka çıkar.",
+      "commonMistake": "Bakır yolları avometre ile kontrol etmeden doğrudan elemanları lehimleyip kısa devre veya kopuk yol yüzünden devrenin neden çalışmadığını bulamamak.",
+      "textDiagram": "DİZGİ ÖNCESİ VE SONRASI KONTROL LİSTESİ\n\n  1) Yüzeyi temizle & mercekle bak -> 2) Avometre (Buzzer) ile yol testi:\n     * Kısa devre varsa -> Maket bıçağı / saatçi tornavida ile kazı\n     * Açık devre varsa -> İnce kablo ile köprüle ve lehimle\n  3) Yönlü elemanları (Diyot, Kondansatör, BJT, IC) üst görünüşe göre diz\n  4) Soğutucuda termal krem kullan -> Lehimle -> Bacak kes -> Alkol/tinerle sil"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Baskı devre plaketine baskı devre kalemi (el çizimi) yöntemiyle aktarım yaparken hangi görünüme sahip çizim doğrudan bakır yüzeye çizilir?",
+      "options": [
+        "Eleman yüzeyi üst görünüşü",
+        "Baskı devre plaketi alt görünüşü (ayna görüntüsü)",
+        "Devre elemanlarının üç boyutlu perspektif görünüşü",
+        "Yalnızca güç kaynağı bağlantı şeması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Milimetrik veya aydınger kâğıda çizilen eleman yüzeyi üst görünüşü ters çevrilerek ayna görüntüsü alınır; bakır yüzeye aktarılan bu çizime baskı devre plaketi alt görünüşü denir."
+    },
+    {
+      "question": "Elektronik devre elemanlarının baskı devre kartı üzerine deliksiz olarak doğrudan bakır pedlerin bulunduğu yüzeye lehimlendiği montaj teknolojisi hangisidir?",
+      "options": [
+        "THT (Delikli PCB teknolojisi)",
+        "SMT (Yüzey montaj teknolojisi)",
+        "Serigrafi baskı teknolojisi",
+        "CFR-2 plaket teknolojisi"
+      ],
+      "correctIndex": 1,
+      "explanation": "SMT (Surface Mount Technology), elemanların delik açılmadan doğrudan baskı devre yüzeyine lehimlendiği yüzey montaj yöntemidir."
+    },
+    {
+      "question": "Baskı devre hazırlamada kullanılan ve morötesi (UV) ışık gördüğünde dayanıklılığı azalan pozitif fotorezist kimyasal madde aşağıdakilerden hangisidir?",
+      "options": [
+        "Demir üç klorür",
+        "Pozitif 20",
+        "Perhidrol",
+        "İzopropil alkol"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pozitif fotorezist baskı devre tasarımında yaygın olarak Pozitif 20 adıyla bilinir ve morötesi ışık uygulandığında dayanıklılığı azalır."
+    },
+    {
+      "question": "Tuz ruhu ve perhidrol karışımı ile baskı devre plaketi eritilirken uyulması gereken güvenlik ve teknik kurallarla ilgili hangisi doğrudur?",
+      "options": [
+        "100 ml tuz ruhu içerisine 20 ml perhidrol dökülür ve plaket plastik veya tahta maşayla çıkarılır",
+        "Plaketi çözeltiden çıkarmak için paslanmaz çelik kargaburnu veya pense kullanılmalıdır",
+        "Karışım metal bir leğen içinde hazırlanmalı ve kapalı alanda bekletilmelidir",
+        "Eritme hızlansın diye karışımın içine küçük bakır kablo parçaları atılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eritme çözeltisi plastik kapta 100 ml tuz ruhu ve 20 ml perhidrol oranıyla hazırlanır; çözelti metali erittiği ve zehirli buhar çıkardığı için havalandırmalı ortamda plastik/tahta maşa kullanılır."
+    },
+    {
+      "question": "Baskı devre plaketi delindikten sonra bakır yolları avometre ile kontrol ederken iki yol arasında istenmeyen bir kısa devre tespit edilirse ne yapılmalıdır?",
+      "options": [
+        "Kısa devre olan yere yüksek voltaj verilerek bakırın yanması beklenir",
+        "Saatçi tornavida veya maket bıçağı gibi kesici bir aletle kısa devre olan bakır kısım kazınarak giderilir",
+        "Kısa devre noktası kablo ile lehimlenerek güçlendirilir",
+        "Plaket tekrar demir üç klorür çözeltisinin içine atılır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bakır yollar arasında kısa devre varsa kesici bir aletle (maket bıçağı veya saatçi tornavida) istenmeyen temas kazınır; açık devre (kopukluk) varsa kablo ile lehimlenerek tamamlanır."
+    }
+  ]
+}

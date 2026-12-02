@@ -1,0 +1,137 @@
+{
+  "id": "11-bilisim-gc-u4",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Grafik ve Canlandırma",
+  "unitNumber": 4,
+  "title": "Maskeleme Teknikleri",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Shape Nesneleriyle Maskeleme ve Mask Alt Katman Özellikleri",
+      "coreIdea": "Görsel efekt yazılımlarında maskeleme, bir katmanın yalnızca belirlenen sınırlar içindeki bölümünü görünür kılıp kalanını gizlemeye dayanır; resim veya video katmanı seçiliyken Shape araçlarıyla çizilen şekiller doğrudan o katmanın maskesine dönüşür.",
+      "bulletPoints": [
+        "Timeline panelinde görsel veya video katmanı seçiliyken Shape araçlarından (Rectangle, Ellipse, Star vb.) biriyle çizim yapıldığında katman altında Mask 1 alt katmanı oluşur; birden fazla şekil Mask 2, Mask 3 şeklinde eklenir.",
+        "Seçili katmanda M tuşuna basıldığında yalnızca Mask özellikleri görüntülenir; Inverted onay kutusu işaretlendiğinde maskelenen alanın içi değil dışı görünür hâle gelir.",
+        "Mask Path şeklin sınırlarını, Mask Feather kenar yumuşatmayı (alt katmanla kaynaşmayı), Mask Opacity maskenin görünürlük yüzdesini, Mask Expansion ise maske sınırını içeri/dışarı genişletmeyi ayarlar.",
+        "Maskenin vertex noktaları Selection Tool (V) ile taşınarak geometrik form özelleştirilebilir; P (Position) animasyonlarında anahtar karelere F9 ile Easy Ease ve Keyframe Velocity (örn. Incoming 100, Outgoing 0.1) uygulanarak akıcı fiziksel hız eğrisi elde edilir."
+      ],
+      "examTip": "Okul yazılılarında M kısayolu ile Mask alt katmanı özellikleri (Path, Feather, Opacity, Expansion) kesinlikle sorulur; ayrıca Easy Ease uygulamak için F9, kaldırmak için Ctrl+Tık kullanılır.",
+      "commonMistake": "Mask Opacity değerini 0 yapıp maskenin neden çalışmadığını aramak yaygındır; Mask Opacity 0 olduğunda maske etkisini kaybeder, keskin/net görünüm için 100 olmalıdır.",
+      "textDiagram": "[Katman Seçiliyken Shape Çizimi -> M Tuşuyla Mask 1 Özellikleri]\n  Katman (Görsel / Video) [Seçili]\n    +-- Mask 1  [Inverted: Kapalı (İçerisi görünür) | Açık (Dışarısı görünür)]\n          |-- Mask Path      : Maske sınır yolu ve vertex konumu\n          |-- Mask Feather   : Kenar yumuşatma (px) -> alt katmanla kaynaşma\n          |-- Mask Opacity   : %0..%100 maske etkinlik oranı\n          |-- Mask Expansion : Sınırı dışa (+) büyütme / içe (-) daraltma"
+    },
+    {
+      "heading": "Pen Aracı ve Yardımcı Araçlarla VFX Maskeleme",
+      "coreIdea": "Doğal manzara, mimari veya girintili nesneleri birleştirirken düz geometrik şekiller yetersiz kalır; Pen Tool ve yardımcı nokta araçları kullanılarak serbest biçimli hassas maskeler ve bölgesel yumuşatmalar oluşturulur.",
+      "bulletPoints": [
+        "Pen Tool tıklamalarla düz kenarlar, sol tuş basılı tutulup sürüklendiğinde ise kavisli Bezier yayları oluşturur; eklenen vertex noktaları sonradan sürüklenerek yeri değiştirilebilir.",
+        "Add Vertex Tool yol üzerine yeni nokta ekler (Pen aktifken çizgi üzerine gelince otomatik çağrılır); Delete Vertex Tool nokta siler (Pen aktifken Ctrl ile vertex üzerine gelince çağrılır); Convert Vertex Tool köşeyi yaya veya yayı köşeye dönüştürür.",
+        "Mask Feather Tool, maske sınırını bozmadan yalnızca istenen noktalarda farklı genişlikte bölgesel yumuşatma (Feather) alanı oluşturur.",
+        "VFX kompozisyonlarında (örneğin vadi ve kale birleştirme) kenarda kalan istenmeyen ince arka plan çerçevesini gizlemek için Mask Expansion negatif değere çekilir.",
+        "Maskelenen nesne arka planın derinlik açısına uymuyorsa katmanın 3D özelliği açılıp R (Orientation/Rotation) ile Y ekseninde döndürülerek perspektif uyumu sağlanır."
+      ],
+      "examTip": "Pen Tool ile çalışırken ayrı araç seçmeden Ctrl tuşuna basılı tutup vertex silmeyi ve Mask Feather Tool ile yalnızca bir kenarı yumuşatmayı bilmek stüdyoda büyük hız kazandırır.",
+      "commonMistake": "Katman kenarında istenmeyen kenarlık kaldığında Mask Feather değerini aşırı artırmak yerine Mask Expansion değerini hafifçe eksiye çekmek kenar kalıntısını temizce yok eder.",
+      "textDiagram": "+----------------------+--------------------------------------------------------+\n| Pen Yardımcı Aracı   | Görevi ve Hızlı Kullanımı                              |\n+----------------------+--------------------------------------------------------+\n| Pen Tool             | Vertex koyar (sürükleyince eğri Bezier çizgisi üretir) |\n| Add Vertex Tool      | Kenar çizgisine nokta ekler (çizgi üstünde otomatik)   |\n| Delete Vertex Tool   | Nokta siler (Pen aktifken Ctrl + nokta tıklaması)      |\n| Convert Vertex Tool  | Keskin köşe <-> Eğri Bezier tutamacı dönüşümü yapar    |\n| Mask Feather Tool    | Maske yolunu bozmadan belirli noktalara özel yumuşatma |\n+----------------------+--------------------------------------------------------+"
+    },
+    {
+      "heading": "Track Matte Yöntemi: Alpha Matte ve Luma Matte Maskeleme",
+      "coreIdea": "Track Matte, bir katmana doğrudan maske çizmek yerine üstteki başka bir katmanın şeffaflık (Alpha) veya parlaklık (Luma) bilgisini kullanarak alttaki katmanı maskeleyen güçlü bir animasyon tekniğidir.",
+      "bulletPoints": [
+        "Track Matte sütunu Timeline altında Toggle Switches / Modes (Transfer Controls) düğmesiyle açılıp gizlenir ve ayar her zaman alttaki maskelenen katmana uygulanır.",
+        "Alpha Matte seçildiğinde üst katmandaki nesne veya yazının dolu olduğu alan içinde alt katman görünür, diğer alanlar saydamlaşır.",
+        "Alpha Inverted Matte seçildiğinde ise üst katman dolgusunun içi gizlenir, dışında kalan alanlar görünür hâle gelir (metin ortaya çıkma/gizlenme animasyonlarında çok kullanılır).",
+        "Luma Matte ve Luma Inverted Matte, üst katmandaki rengin parlaklık (siyah-beyaz) bilgisine göre maskeleme yapar; örneğin mürekkep damlası (ink splash) geçiş videoları Luma Inverted Matte ile görselleri açar.",
+        "Aynı katmanda hem Scale hem Rotation göstermek için Shift+S ve Shift+R kısayolları kullanılır; anahtar kareler Ctrl+C / Ctrl+V ile diğer katmanlara kopyalanabilir."
+      ],
+      "examTip": "Yazılılarda en kritik ayrım: Alpha Matte üst katmanın ŞEFFAFLIK/DOLGU bilgisini, Luma Matte ise üst katmanın PARLAKLIK (açık-koyu/siyah-beyaz) bilgisini referans alır.",
+      "commonMistake": "Track Matte seçimini üstteki maske katmanına uygulamaya çalışmak hatalıdır; Track Matte seçimi her zaman üst katman tarafından maskelenecek olan ALTTAKİ katmanda yapılır.",
+      "textDiagram": "[Track Matte Katman Mantığı]\n  Üst Katman : [Maske Kaynağı] (Text, Shape veya Siyah-Beyaz Video)\n  Alt Katman  : [Görünür İçerik] -> Track Matte sütunundan seçilir:\n    |-- Alpha Matte          : Üst katmanın dolu olduğu yerde alt katman görünür\n    |-- Alpha Inverted Matte : Üst katmanın boş olduğu yerde alt katman görünür\n    |-- Luma Matte           : Üst katmanın parlak (beyaz) bölgelerinde görünür\n    |-- Luma Inverted Matte  : Üst katmanın koyu (siyah) bölgelerinde görünür"
+    },
+    {
+      "heading": "Yeşil Perde (Greenbox / Bluebox) ve Chroma Key Teknolojisi",
+      "coreIdea": "Chroma Key (Renk Anahtarlama), tek renkli bir zemin önünde çekilen nesne veya oyuncuyu renk maskelemesiyle arka plandan ayırıp farklı bir sanal ortama yerleştiren tekniktir.",
+      "bulletPoints": [
+        "İnsan ten renginde en az bulunan ton yeşil olduğu için genellikle Greenbox tercih edilir; sahnede yeşil kostüm veya nesne varsa bunun yerine Bluebox (mavi perde) kullanılır.",
+        "Tarihte ilk kez 1940 yılında Larry Butler tarafından 'Bağdat Hırsızı' filminde kullanılan bu teknik, kırışıksız kumaş, mat kâğıt veya özel boyalı stüdyolarda uygulanır.",
+        "Temiz bir anahtarlama için özne ile perde arasında mesafe olmalı (renk sıçraması/gölge düşmemeli), perde ve özne eşit aydınlatılmalı, arka plan renginde kıyafet giyilmemeli ve kamerada hareket bulanıklığı azaltılmalıdır.",
+        "Stüdyo planında tipik ışık dağılımı Key Light %100, Fill Light %60 ve Back Light %40 oranında dengelenir.",
+        "Görsel efekt programında Effect > Keying > Keylight 1.2 efekti eklenir; Effect Controls'daki Screen Colour damlalığı ile arka plan yeşili seçilerek şeffaflaştırılır ve alttaki katmana yeni arka plan konur."
+      ],
+      "examTip": "Sınavlarda 'Neden Greenbox'ta özne perdeye çok yakın durmamalıdır?' sorusu sorulur: Yakın durursa perdedeki yeşil ışık özneye yansır (renk atlaması) ve gölgesi perdeye düşerek Keylight temizliğini bozar.",
+      "commonMistake": "Aydınlatması dengesiz ve kırışık bir yeşil perde çekimini sadece Keylight 1.2 ayarlarıyla kusursuz kurtarmayı beklemek zordur; doğru ışık ve gergin perde temel şarttır.",
+      "textDiagram": "[Greenbox Stüdyo Yerleşimi & Aydınlatma]\n  [Yeşil Perde (Gergin, kırışıksız, eşit ışıklı)]\n        ^  (Mesafe bırak: Gölge ve yeşil renk yansıması önlenir)\n        |\n  [Özne / Kişi] <--- Anahtar Işık (Key): %100\n     ^    ^     <--- Dolgu Işık (Fill)  : %60\n     |    |     <--- Arka Işık (Back)   : %40\n  [Kamera]      ---> Yazılım: Effect > Keying > Keylight 1.2 > Screen Colour"
+    },
+    {
+      "heading": "Roto Brush Aracı, Rotoskop ve Hareketli Nesne Ayırma",
+      "coreIdea": "Rotoskop, gerçek video karelerindeki hareketlerin kopyalanması veya nesnelerin kare kare ayrıştırılması tekniğidir; Roto Brush ve Refine Edge araçları hareketli görüntülerdeki özneyi otomatik analizle arka plandan ayırmayı hızlandırır.",
+      "bulletPoints": [
+        "Rotoskop tekniği ilk kez 1917'de Max Fleischer tarafından geliştirilmiştir ve günümüzdeki Motion Capture (hareket yakalama) teknolojisine de ilham kaynağı olmuştur.",
+        "Shape veya Pen ile hareketli bir nesneyi her karede anahtar karelemek yerine, katmana çift tıklanarak Layer panelinde açılan Roto Brush aracıyla nesne içi boyanır.",
+        "Roto Brush kullanılmadan önce videonun fps değeri ile Composition Frame Rate değeri eşitlenmeli (Interpret Footage) ve sahne çözünürlüğü Full seçilmelidir; iyi çekim kalitesi ve arka plandan farklı renkler sonucu iyileştirir.",
+        "İşleme Timeline'daki ilk karede başlanır (gerekirse Set IN/OUT point ile aralık sınırlanır); fırça boyutu Ctrl ile ayarlanır, taşan alanlar Alt tuşuna basılarak seçimden çıkarılır ve saç/çimen gibi ince detaylar Refine Edge Tool ile eklenir.",
+        "Space ile tüm kareler kontrol edilip düzeltmeler bittikten sonra Freeze düğmesine basılarak maske kilitlenir; aynı videonun Roto Brush'sız kopyası alta konup araya yazı yerleştirilerek derinlikli animasyonlar yapılır."
+      ],
+      "examTip": "Sınavlarda Roto Brush'ın doğru çalışması için iki ön koşul mutlaka sorulur: Videonun fps'i Composition Frame Rate ile eşleşmeli ve ön izleme/işleme sırasında sahne çözünürlüğü Full olmalıdır.",
+      "commonMistake": "Roto Brush ile tüm kareleri boyayıp düzelttikten sonra Freeze butonuna basmamak, sonraki düzenlemelerde ve render sırasında programın kareleri yeniden hesaplayıp maskeyi bozmasına yol açar.",
+      "textDiagram": "[Roto Brush İş Akışı]\n  1. Comp FPS = Video FPS + Çözünürlük: Full\n  2. Video katmanına ÇİFT TIKLA -> Layer paneli açılır (İlk kareden başla)\n  3. Roto Brush ile özneyi boya (Ctrl = Fırça boyutu | Alt = Taşmayı çıkar)\n  4. Refine Edge Tool (Saç, tüy, çimen detayları) -> Space ile tüm kareleri denetle\n  5. [Freeze] tıkla (Maskeyi kilitle) -> Kopya katmanla araya yazı/efekt koy"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Görsel efekt yazılımında bir katman seçiliyken M kısayol tuşuna basıldığında katman altında görüntülenen Mask özelliklerinden hangisi maske sınırlarını içe veya dışa doğru genişletip daraltır?",
+      "options": [
+        "Mask Feather",
+        "Mask Path",
+        "Mask Expansion",
+        "Mask Opacity"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mask Expansion değeri pozitif ya da negatif girilerek eklenen maske sınırının dışa doğru genişletilmesini veya içe doğru daraltılmasını sağlar."
+    },
+    {
+      "question": "Pen Tool aktifken çizilmiş bir maske üzerindeki fazla bir dönüşüm noktasını (vertex) hızlıca silmek için hangi tuş basılı tutularak nokta üzerine tıklanmalıdır?",
+      "options": [
+        "Ctrl",
+        "Shift",
+        "Alt Gr",
+        "Tab"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pen aracı aktifken Ctrl tuşuna basılı tutularak bir vertex üzerine gelindiğinde Delete Vertex Tool otomatik olarak devreye girer."
+    },
+    {
+      "question": "Siyah-beyaz mürekkep sıçraması (ink splash) gibi bir videonun parlaklık bilgisini kullanarak alttaki fotoğrafı kademeli olarak ortaya çıkarmak için Track Matte menüsünden hangi seçenek kullanılmalıdır?",
+      "options": [
+        "Alpha Matte",
+        "Luma Inverted Matte",
+        "Mask Feather Tool",
+        "Keylight 1.2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Luma Matte ve Luma Inverted Matte seçenekleri üst katmandaki görüntünün parlaklık (siyah-beyaz ton) bilgisini baz alarak alttaki katmanı maskeler."
+    },
+    {
+      "question": "Greenbox tekniğiyle çekim yapılırken sahnede mutlaka yeşil renkli bir kostüm veya aksesuar bulunması gerekiyorsa, arka plan için hangi renk perde tercih edilmelidir?",
+      "options": [
+        "Sarı (Yellowbox)",
+        "Mavi (Bluebox)",
+        "Gri (Graybox)",
+        "Beyaz (Whitebox)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sahnede yeşil renkli nesnelerin yer alması gerektiğinde arka planın ön plandaki nesneyle karışmaması için mavi perde (Bluebox) kullanılır."
+    },
+    {
+      "question": "Hareketli bir videoda Roto Brush aracıyla nesne ayırma işlemi yaparken her karenin kontrolü tamamlandıktan sonra hesaplanan maskeyi sabitleyip korumak için hangi düğmeye basılmalıdır?",
+      "options": [
+        "Inverted",
+        "Easy Ease",
+        "Freeze",
+        "Solo"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tüm karelerdeki Roto Brush maskeleme düzeltmeleri bittikten sonra Freeze düğmesine basılarak maske verisi kilitlenir ve korunur."
+    }
+  ]
+}

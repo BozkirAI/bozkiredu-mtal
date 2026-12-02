@@ -1,0 +1,133 @@
+{
+  "id": "11-bilisim-sgt-u3",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Siber Güvenlik Temelleri",
+  "unitNumber": 3,
+  "title": "Sızma Testi Teknikleri",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Güvenlik Açıklarının Nedenleri ve Sızma Testi (Pentest)",
+      "coreIdea": "Sızma testi (pentest), bir kurumun bilişim altyapısındaki zafiyetleri saldırganlardan önce bulup kapatmak amacıyla kurumdan alınan resmî ve yazılı izinle gerçekleştirilen kontrollü güvenlik denetimidir.",
+      "bulletPoints": [
+        "Güvenlik açıkları çoğunlukla insan hataları, eksik eğitim, zayıf parolalar, yazılım kodlama hataları ve hatalı sistem yapılandırmalarından doğar.",
+        "Sızma testini uygulayan etik güvenlik uzmanına pentester adı verilir.",
+        "Test öncesinde kurum ile kapsam, tarih ve sorumluluk sınırlarını belirleyen yasal izin belgesi mutlaka imzalanır.",
+        "Amaç sisteme zarar vermek değil, gerçek bir saldırı senaryosunu taklit ederek iyileştirme önceliklerini ortaya koymaktır."
+      ],
+      "examTip": "Yazılı sınavlarda sızma testini yasa dışı saldırıdan ayıran en kritik şartın 'ilgili kurumdan alınan resmî izin ve kapsam sözleşmesi' olduğunu mutlaka vurgula.",
+      "commonMistake": "Güvenlik araçlarını kullanarak izinsiz şekilde başka bir kuruma veya okula ait web sitesini test etmenin iyi niyetli pentest sayılacağını düşünmek hukuken yanlıştır.",
+      "textDiagram": "[Güvenlik Açığı Kaynakları] --> [Kontrollü Sızma Testi] --> [İyileştirme]\n  |-- İnsan & Eğitim Hatası        1. Resmî İzin & Kapsam\n  |-- Zayıf Parola Politikası      2. Yetkili Pentester Denetimi\n  |-- Yazılım & Tasarım Hatası     3. Bulgu Raporlama ve Yama\n  |-- Hatalı Yapılandırma"
+    },
+    {
+      "heading": "Beyaz, Gri ve Siyah Kutu Sızma Testi Yaklaşımları",
+      "coreIdea": "Sızma testleri, testi gerçekleştiren uzmana hedef sistem hakkında önceden ne kadar bilgi verildiğine göre Beyaz Kutu, Gri Kutu ve Siyah Kutu olmak üzere üç temel yöntemle uygulanır.",
+      "bulletPoints": [
+        "Beyaz Kutu (White Box / Şeffaf Kutu): Uzmana kaynak kodlar, ağ şemaları ve yapılandırma bilgileri tam olarak verilir; JUnit ve HtmlUnit gibi araçlarla derin ve hızlı analiz yapılır.",
+        "Gri Kutu (Gray Box / Yarı Saydam): Uzmana yalnızca IP listesi, kullanıcı hesabı veya mimari özeti gibi kısmi bilgiler sunulur; Selenium gibi araçlarla hem dış hem iç bakış birleştirilir.",
+        "Siyah Kutu (Black Box / Kapalı Kutu): Uzmana hiçbir iç bilgi verilmez; dışarıdan gelen bir saldırgan gibi Eşit Bölümlere Ayırma ve Sınır Değer Analizi gibi işlevsel testler uygulanır.",
+        "Maliyet ve süre açısından en verimli derin kod incelemesi Beyaz Kutu ile sağlanırken, gerçekçi dış saldırı simülasyonu Siyah Kutu ile ölçülür."
+      ],
+      "examTip": "Kutu modellerini karşılaştıran sorular yazılıda vazgeçilmezdir: Tam kod bilgisi = Beyaz, Kısmi bilgi = Gri, Sıfır ön bilgi = Siyah Kutu testi.",
+      "commonMistake": "Siyah kutu testinde test uzmanının sistemin kaynak kodlarını satır satır incelediğini sanmak yanlıştır; kaynak kod incelemesi Beyaz Kutu testinin özelliğidir.",
+      "textDiagram": "+----------------+---------------------+-------------------------+---------------------+\n| Test Türü      | Sistem Bilgisi      | Diğer Adı               | Temel Odak          |\n+----------------+---------------------+-------------------------+---------------------+\n| Beyaz Kutu     | Tam (Kod + Mimari)  | Cam / Şeffaf / Kod Tab. | İç mantık ve kod    |\n| Gri Kutu       | Kısmi (IP / Hesap)  | Yarı Saydam Test        | Entegrasyon ve yetki|\n| Siyah Kutu     | Yok (Sıfır Bilgi)   | Kapalı Kutu / İşlevsel  | Dış saldırgan gözü  |\n+----------------+---------------------+-------------------------+---------------------+"
+    },
+    {
+      "heading": "Sızma Testi Uygulama Alanları, Kapsam ve Zamanlama",
+      "coreIdea": "Kurumların ihtiyaçlarına göre sızma testleri ağ, web, mobil, bulut, kablosuz ağ, veri tabanı, kritik altyapılar ve çalışan farkındalığı gibi farklı alanlara özel olarak planlanır.",
+      "bulletPoints": [
+        "Ağ sızma testleri İç Ağ (Internal) ve Dış Ağ (External) olmak üzere iki koldan cihaz, yama, paylaşım ve varsayılan parolaları denetler.",
+        "Web uygulama testleri OWASP metodolojisini temel alırken; mobil, bulut ve veri tabanı testleri platforma özgü veri sızıntılarını inceler.",
+        "Enerji, finans, sağlık ve ulaşım gibi kritik altyapı sistemlerinde kesinti oluşturmamak için zamanlama ve yük testleri dikkatle planlanır.",
+        "Sosyal mühendislik testleri teknik cihazların ötesinde çalışanların güvenlik bilincini ölçer; test sonunda kalite ölçülür ve bulgular şifreli/güvenli biçimde saklanır."
+      ],
+      "examTip": "Kritik altyapı sektörleri (enerji, finans, sağlık, ulaşım, su) ve hizmet kesintisini önlemek için yapılan test zamanlaması sorularda sıkça sorgulanır.",
+      "commonMistake": "Canlı hizmet veren bir kurumda günün en yoğun saatinde izin ve zamanlama planı olmadan yük veya sömürme testi başlatmak iş sürekliliğine zarar verir.",
+      "textDiagram": "[Sızma Testi Uygulama Alanları]\n  |-- İç & Dış Ağ   |-- Web (OWASP)     |-- Mobil & Bulut\n  |-- Kablosuz Ağ   |-- Veri Tabanı     |-- Sosyal Mühendislik\n  |-- Hizmet Engelleme / Yük Testi      |-- Kritik Altyapılar\n\nPlanlama: Kapsam Anketi -> Doğru Zamanlama -> Kalite Ölçümü -> Güvenli Bulgu Saklama"
+    },
+    {
+      "heading": "Sanal Sızma Testi Laboratuvarı ve Metasploit Mimarisi",
+      "coreIdea": "Güvenlik öğrencileri ve uzmanları gerçek sistemlere zarar vermeden pratik yapabilmek için VirtualBox üzerinde Kali Linux ve Metasploitable2 gibi sanal makinelerle izole bir laboratuvar kurar.",
+      "bulletPoints": [
+        "VirtualBox açık kaynaklı sanallaştırma yazılımıdır; makineleri yalnızca kendi aralarında haberleşecek biçimde izole sanal ağa bağlamaya olanak tanır.",
+        "Kali Linux, Debian tabanlı güvenlik ve sızma testi dağıtımı olup Nmap, Wireshark ve Metasploit gibi yüzlerce aracı hazır barındırır.",
+        "Metasploitable2, eğitim ve test amacıyla içinde kasıtlı zafiyetler (örneğin FTP vsftpd veya 3632 portundaki DISTCC gibi) bırakılmış sanal hedef sistemdir.",
+        "Metasploit Framework Ruby diliyle yazılmıştır; zafiyetleri doğrulamak için exploit modüllerini ve hedef üzerinde çalışacak payload (örneğin msfvenom ile üretilen) kodlarını yönetir."
+      ],
+      "examTip": "Yazılılarda Exploit ve Payload farkını net yaz: Exploit güvenlik açığından yararlanıp giriş kapısı açan modüldür; Payload ise o kapıdan geçtikten sonra hedefte çalıştırılan kod parçasıdır.",
+      "commonMistake": "Metasploit komutlarında RHOST ile LHOST değerlerini karıştırmak yaygın bir hatadır: RHOST hedef (uzak) makinenin IP'sini, LHOST ise testi yapan (yerel) makinenin IP'sini gösterir.",
+      "codeExample": "# İzole VirtualBox Lab Ortamında Metasploit Doğrulama Akışı\nmsfconsole\nmsf6 > search vsftpd_234_backdoor\nmsf6 > use exploit/unix/ftp/vsftpd_234_backdoor\nmsf6 exploit(...) > show options\nmsf6 exploit(...) > set RHOSTS 192.168.56.102   # Metasploitable2 lab IP\nmsf6 exploit(...) > set payload cmd/unix/interact\nmsf6 exploit(...) > run"
+    },
+    {
+      "heading": "Sızma Testinin Dokuz Aşaması ve Raporlama",
+      "coreIdea": "Profesyonel bir sızma testi rastgele araç çalıştırmak yerine bilgi toplamadan başlayıp raporlamayla biten dokuz aşamalı sistematik bir yöntem izler.",
+      "bulletPoints": [
+        "İlk üç aşama Bilgi Toplama (pasif/aktif), Ağ Haritalama (Nmap ile port, servis ve ağ cihazı tespiti) ve Zafiyet Tarama (Nessus/Nmap) adımlarından oluşur.",
+        "Sonraki adımlarda uygun exploit seçilir, kontrollü erişim ve yetki yükseltme test edilir ve sistem içi yapılandırma açıkları incelenir.",
+        "Erişimlerin korunması ve iz değerlendirme aşamalarında saldırganın fark edilmeden kalıcılık sağlama riskleri (log ve dosya kontrolleriyle) analiz edilir; test sonrası yapılan değişiklikler geri alınır.",
+        "Son aşama olan Raporlama bölümünde kullanılan araçlar, bulunan zafiyetlerin risk seviyeleri ve yöneticilere yönelik net çözüm önerileri belgelenir."
+      ],
+      "examTip": "Sızma testi aşamalarını sırasıyla bilmek yazılılarda önemlidir: Bilgi Toplama -> Ağ Haritalama -> Zafiyet Tarama -> Exploit Seçimi -> Erişim/Yetki -> Detaylı Araştırma -> Erişim Koruma/İz -> Raporlama.",
+      "commonMistake": "Sızma testinin hedef sisteme erişim sağlandığı anda bittiğini düşünmek yanlıştır; kuruma değer katan asıl çıktı düzeltme önerilerini içeren son rapordur.",
+      "textDiagram": "1. Bilgi Toplama  -->  2. Ağ Haritalama  -->  3. Zafiyet Tarama\n                                                     |\n6. Detaylı Araştırma <-- 5. Erişim & Yetki <-- 4. Exploit Seçimi\n         |\n7. Erişim/Kalıcılık Analizi --> 8. İzlerin İncelenmesi & Temizleme --> 9. Raporlama"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Güvenlik uzmanına test öncesinde sistemin kaynak kodları, veritabanı şemaları ve ağ mimarisi eksiksiz olarak veriliyorsa uygulanan sızma testi türü hangisidir?",
+      "options": [
+        "Siyah Kutu (Black Box) testi",
+        "Beyaz Kutu (White Box) testi",
+        "Gri Kutu (Gray Box) testi",
+        "Sosyal mühendislik testi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sistem veya yazılımın iç yapısı ile kaynak kodlarının tamamen bilindiği test yaklaşımı Beyaz Kutu (White Box) testidir."
+    },
+    {
+      "question": "Sızma testi sürecinde kurum çalışanlarının kimlik avı (phishing) e-postalarına veya telefonla bilgi isteme girişimlerine karşı dikkat düzeyini ölçen test hangisidir?",
+      "options": [
+        "Kablosuz ağ sızma testi",
+        "Hizmet engelleme ve yük testi",
+        "Sosyal mühendislik testi",
+        "Veri tabanı sızma testi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sosyal mühendislik testleri, teknik altyapıdan ziyade kurum çalışanlarının insani zafiyetlerini ve güvenlik farkındalığını ölçer."
+    },
+    {
+      "question": "Metasploit Framework içinde bir zafiyetten yararlandıktan sonra hedef sistemde komut çalıştırma, kullanıcı ekleme veya oturum açma işlevini yerine getiren kod parçasına ne ad verilir?",
+      "options": [
+        "Payload",
+        "Sublist3r",
+        "VirtualBox",
+        "Span Port"
+      ],
+      "correctIndex": 0,
+      "explanation": "Payload, exploit aracılığıyla zafiyet sömürüldükten sonra hedef sistemde çalıştırılan ve istenen eylemi gerçekleştiren kod bileşenidir."
+    },
+    {
+      "question": "Sanal laboratuvar ortamında Kali Linux üzerinden Metasploitable2 makinesine test yapılırken hedefin IP adresi hangi Metasploit parametresine atanır?",
+      "options": [
+        "LHOST",
+        "RHOST",
+        "LPORT",
+        "GATEWAY"
+      ],
+      "correctIndex": 1,
+      "explanation": "RHOST (Remote Host) hedef makinenin IP adresini, LHOST (Local Host) ise testi başlatan Kali makinesinin IP adresini tanımlar."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi sızma testi raporlaması ve sonrası için doğru bir uygulamadır?",
+      "options": [
+        "Test sırasında açılan test hesapları ve yapılan geçici değişiklikler sistemde bırakılır.",
+        "Raporda sadece başarılı erişimler yazılır, çözüm önerilerine yer verilmez.",
+        "Testte kullanılan yöntemler, bulunan açıklar ve somut iyileştirme önerileri raporlanarak güvenli biçimde saklanır.",
+        "Bulgular kurumun izni olmadan herkese açık forumlarda paylaşılır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Profesyonel sızma testi sonunda sistemdeki geçici değişiklikler temizlenir; zafiyetler ve iyileştirme önerileri raporlanarak gizlilikle saklanır."
+    }
+  ]
+}

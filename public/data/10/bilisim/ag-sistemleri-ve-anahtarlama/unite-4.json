@@ -1,0 +1,152 @@
+{
+  "id": "10-bilisim-asa-u4",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 4,
+  "title": "Ağ Adresleme",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "IPv4 Adres Yapısı ve Başlık Alanları",
+      "coreIdea": "TCP/IP protokol kümesinin Ağ (İnternet) katmanında çalışan IPv4, ağdaki her cihaza benzersiz bir mantıksal kimlik kazandırır. Toplam 32 bit uzunluğundaki bu adres, okunabilirliği kolaylaştırmak için nokta ile ayrılan dört adet 8 bitlik oktete bölünür ve her oktet onluk sistemde 0 ile 255 arasında değer alır. Veri paketlerinin en önünde yer alan IPv4 başlığı en az 20 bayt boyutundadır ve yönlendiricilerin paketi hedefe doğru ulaştırması için gerekli kritik denetim bilgilerini taşır.",
+      "bulletPoints": [
+        "32 bitlik adres dört oktetten oluşur; her oktet ikilik sistemde 8 bite karşılık gelir.",
+        "TTL (Yaşam Süresi) alanı, paketin sonsuz döngüye girmesini önlemek için her yönlendiricide 1 azalır ve 0 olunca paket düşürülür.",
+        "Protocol alanı paketin içinde taşınan üst katman protokolünü belirtir (ICMP: 1, TCP: 6, UDP: 17).",
+        "Header Checksum başlıkta hata olup olmadığını denetlerken, Kaynak ve Hedef IP alanları paketin kimden gelip kime gittiğini gösterir."
+      ],
+      "examTip": "Okul yazılılarında 32 bitlik bir ikilik IP adresini onluk sisteme çevirme ve TTL alanının ağdaki görevini açıklama soruları çok sık gelir.",
+      "commonMistake": "Bir oktetin alabileceği en büyük değerin 256 olduğunu sanmak; 8 bit 0'dan başladığı için en fazla 255 yazılabilir.",
+      "codeExample": "Ondalık IPv4   : 192.168.1.2\nİkilik Karşılık : 11000000 . 10101000 . 00000001 . 00000010\n\nÖnemli Başlık Alanları (En az 20 Bayt):\n- Version (4 bit)     : IPv4 için 0100 (4)\n- TTL (8 bit)         : Yönlendirici atlama sınırı\n- Protocol (8 bit)    : Taşınan üst katman (TCP=0x06, UDP=0x11)\n- Source / Dest IP    : 32'şer bitlik kaynak ve hedef adresleri",
+      "textDiagram": "+------------------+------------------+------------------+\n| Version |  IHL   |       ToS        |   Total Length   |\n+------------------+------------------+------------------+\n|      Identification        | Flags  | Fragment Offset  |\n+------------------+------------------+------------------+\n|   TTL   |Protocol|         Header Checksum             |\n+------------------+------------------+------------------+\n|               Source IPv4 Address (32 bit)             |\n+--------------------------------------------------------+\n|            Destination IPv4 Address (32 bit)           |\n+--------------------------------------------------------+"
+    },
+    {
+      "heading": "IPv4 Adres Sınıfları, Özel IP'ler ve CIDR",
+      "coreIdea": "Geleneksel sınıflı (classful) adreslemede IPv4 havuzu ilk oktetin bit dizilimine göre A, B, C, D ve E sınıflarına ayrılır. Ancak sabit sınıflar küçük ağlarda çok sayıda IP israfına yol açtığı için günümüzde esnek bölme sağlayan CIDR (Sınıfsız Alanlar Arası Yönlendirme) yapısı tercih edilir. Ayrıca yerel ağlarda serbestçe kullanılabilen Özel (Private) IP blokları internete doğrudan çıkamadığı için özel ve ayrılmış adres kuralları iyi bilinmelidir.",
+      "bulletPoints": [
+        "A sınıfı (1-126, /8, 255.0.0.0) büyük ağlar, B sınıfı (128-191, /16, 255.255.0.0) orta ölçekli kurumlar, C sınıfı (192-223, /24, 255.255.255.0) küçük yerel ağlar içindir.",
+        "D sınıfı (224-239) çoklu gönderim (Multicast), E sınıfı (240-255) araştırma amaçlıdır; 127.0.0.1 ise cihazın kendi ağ kartını test ettiği geri dönüş (Loopback) adresidir.",
+        "Özel IP aralıkları yerel kullanım içindir: 10.0.0.0/8 (A), 172.16.0.0 - 172.31.255.255 (B) ve 192.168.0.0/16 (C).",
+        "CIDR gösteriminde '/n' eki soldan kaç bitin ağ kimliğine ait olduğunu bildirir; 0.0.0.0 kaynak belirsizliğini, 255.255.255.255 ise genel yayını (Broadcast) ifade eder."
+      ],
+      "examTip": "Yazılı sınavlarda verilen bir IP adresinin sınıfını, varsayılan alt ağ maskesini ve özel (private) mi yoksa genel (public) mi olduğunu tespit etmen istenir.",
+      "commonMistake": "127.x.x.x aralığını normal A sınıfı bilgisayarlara atanabilir sanmak; bu blok yerel geri dönüş testi için ayrılmıştır.",
+      "codeExample": "Sınıflı ve CIDR Karşılaştırması:\n192.168.10.25 /24  -> Maske: 255.255.255.0   (İlk 24 bit ağ)\n198.48.6.0    /28  -> Maske: 255.255.255.240 (14 kullanılabilir cihaz)\n\nÖzel (Private) IP Blokları:\nA Sınıfı : 10.0.0.0      - 10.255.255.255\nB Sınıfı : 172.16.0.0    - 172.31.255.255\nC Sınıfı : 192.168.0.0   - 192.168.255.255",
+      "textDiagram": "IPv4 İlk Oktet Aralıkları:\n[0-127] A Sınıfı  -> N.h.h.h   (127.* Loopback)\n[128-191] B Sınıfı -> N.N.h.h\n[192-223] C Sınıfı -> N.N.N.h\n[224-239] D Sınıfı -> Multicast (Çoklu Yayın)\n[240-255] E Sınıfı -> Deneysel / Ayrılmış"
+    },
+    {
+      "heading": "NAT Türleri (Statik, Dinamik ve Overload/PAT)",
+      "coreIdea": "IPv4 adreslerinin dünya genelinde tükenmesi nedeniyle yerel ağlarda kullanılan özel IP adresleri internete çıkarken genel (public) IP adreslerine dönüştürülmek zorundadır. Ağ Adresi Çeviricisi (NAT), yönlendirici veya modem üzerinde bu dönüşümü gerçekleştiren ve tabloda takip eden mekanizmadır. Böylece hem sınırlı sayıdaki genel IP adresi verimli kullanılır hem de yerel ağdaki cihazların iç IP bilgileri dış dünyadan gizlenerek ek güvenlik sağlanır.",
+      "bulletPoints": [
+        "Statik NAT: Yerel ağdaki bir özel IP adresinin yönetici tarafından sabit bir genel IP adresiyle bire bir elle eşleştirilmesidir.",
+        "Dinamik NAT: Özel IP adreslerinin yönlendirici üzerindeki bir genel IP havuzundan boşta olan adreslerle otomatik eşleştirilmesidir.",
+        "Overload NAT (PAT - Port Adresi Çevirisi): Çok sayıda yerel cihazın kaynak port numaraları üzerinden ayırt edilerek tek bir genel IP adresiyle aynı anda internete çıkmasıdır.",
+        "Ev ve okul modemlerinin neredeyse tamamında port tabanlı PAT (Overload NAT) çalışır."
+      ],
+      "examTip": "Yazılılarda Statik NAT, Dinamik NAT ve PAT arasındaki fark sorulur; aynı genel IP'yi farklı port numaralarıyla paylaştıran yöntemin PAT olduğu vurgulanır.",
+      "commonMistake": "NAT işleminin yerel IP adreslerini internette görünür yaptığını düşünmek; tam tersine iç adresleri gizleyip dış IP ile değiştirir.",
+      "codeExample": "NAT / PAT Dönüşüm Tablosu Örneği:\nİç Cihaz IP:Port       -> Dış (Genel) IP:Port\n192.168.1.10:51420     -> 212.174.189.120:51420\n192.168.1.25:51420*    -> 212.174.189.120:51421  (Çakışan port 1 artırılır)",
+      "textDiagram": "[Yerel Ağ: 192.168.1.x] ---> [Modem / NAT Tablosu] ---> [İnternet: Tek Public IP]\n  PC1 (192.168.1.10)  --\\                             /--> 85.105.x.x:12001\n  PC2 (192.168.1.25)  ---+--> Port İle Ayırt Etme ---+---> 85.105.x.x:14500"
+    },
+    {
+      "heading": "IPv6 Adres Yapısı ve Kısaltma Kuralları",
+      "coreIdea": "İnternete bağlanan akıllı cihaz sayısındaki patlama 32 bitlik IPv4 havuzunu yetersiz bırakınca IETF tarafından 128 bitlik yeni nesil IPv6 protokolü geliştirilmiştir. IPv6 yalnızca neredeyse sınırsız adres kapasitesi sunmakla kalmaz; 40 baytlık sabit uzunluklu sade bir başlık yapısı kullanarak yönlendiricilerin paket işleme yükünü azaltır. On altılık (hexadecimal) sayı sisteminde, iki nokta ile ayrılmış sekiz adet 16 bitlik blok hâlinde yazılan bu adresler özel kurallarla kısaltılabilir.",
+      "bulletPoints": [
+        "IPv6 başlığında parçalama ve başlık kontrol toplamı (checksum) kaldırılmıştır; TTL yerine Sıçrama Limiti (Hop Limit) kullanılır.",
+        "Her bloktaki baştaki sıfırlar (leading zeros) silinebilir: örneğin '0048' yerine '48' yazılır.",
+        "Arka arkaya gelen tamamen sıfır blokları '::' sembolüyle sıkıştırılabilir, ancak belirsizliği önlemek için bir adreste '::' en fazla bir kez kullanılabilir.",
+        "IPv6'da Broadcast (genel yayın) yoktur; onun görevini FF00::/8 ile başlayan Multicast adresleri üstlenir. '::' boş adresi, '::1' ise Loopback adresini ifade eder."
+      ],
+      "examTip": "Yazılılarda bir IPv6 adresinde '::' işaretinin iki kez kullanıldığı şıklar kesinlikle geçersizdir; kurallı kısaltma ve IPv6 loopback (::1) soruları mutlaka çıkar.",
+      "commonMistake": "Bir IPv6 adresindeki birden fazla sıfır grubunu aynı anda '::' ile kısaltmaya çalışmak veya bloğun sonundaki sıfırları da silmek.",
+      "codeExample": "Doğru IPv6 Kısaltma Örnekleri:\nTam Adres  : 2001:0DB8:0000:0000:000A:0000:0000:0001\nAdım 1     : 2001:DB8:0:0:A:0:0:1        (Baş sıfırları at)\nAdım 2     : 2001:DB8::A:0:0:1          ('::' yalnızca 1 kez kullanılır)\n\nGeçersiz   : 2001:DB8::A::1             (HATA! İki adet '::' olamaz)\nLoopback   : ::1                        (IPv4'teki 127.0.0.1 karşılığı)",
+      "textDiagram": "IPv6 (128 bit) = 8 Blok x 16 bit (Hexadecimal)\n[2001] : [0DB8] : [0000] : [0000] : [000A] : [0000] : [0000] : [0001]\n   |        |       \\________/        |        \\________/\n  2001     DB8          ::            A          0 : 0      :    1"
+    },
+    {
+      "heading": "Alt Ağ Maskesi ve Mantıksal VE (AND) İşlemi",
+      "coreIdea": "Bir IPv4 adresi tek başına hangi kısmın ağı, hangi kısmın cihazı temsil ettiğini gösteremez; bu ayrımı alt ağ maskesi yapar. Adresteki ağ kimliği (Network ID / Prefix) aynı ağdaki tüm cihazlarda ortaktır, cihaz kimliği (Host ID / Suffix) ise her cihazda benzersiz olmalıdır. Bir bilgisayar hedef cihazın kendi ağında mı yoksa başka bir ağda mı olduğunu anlamak için IP adresi ile alt ağ maskesini ikilik düzende mantıksal VE (AND) işlemine sokarak ağ adresini hesaplar.",
+      "bulletPoints": [
+        "Alt ağ maskesindeki '1' bitleri ağ kimliğini, '0' bitleri ise cihaz kimliğini belirler.",
+        "Mantıksal VE (AND) işleminde yalnızca 1 VE 1 = 1 sonucunu verir; 0 ile çarpılan her bit 0 olur.",
+        "İki cihazın ağ adresleri aynı çıkarsa doğrudan haberleşebilirler; farklı çıkarsa paket Varsayılan Ağ Geçidine (Default Gateway) yönlendirilir.",
+        "Bir ağdaki tüm cihaz bitleri 0 ise Ağ Adresini, tüm cihaz bitleri 1 ise Genel Yayın (Broadcast) adresini verir; ikisi de cihaza atanamaz."
+      ],
+      "examTip": "Öğretmenler iki farklı IP ve maske verip 'Bu iki bilgisayar birbirine ping atabilir mi?' diye sorar; her ikisini maskesiyle AND işlemine sokup ağ adreslerini karşılaştırmalısın.",
+      "commonMistake": "192.168.1.5 ve 192.168.2.5 adreslerinin maske 255.255.0.0 iken farklı ağlarda olduğunu sanmak; üçüncü oktette maske 0 olduğu için ikisi de 192.168.0.0 ağındadır.",
+      "codeExample": "Ağ Adresi Hesaplama (Mantıksal AND):\nIP Adresi   : 172.16.48.25   -> 10101100.00010000.00110000.00011001\nMaske (/16) : 255.255.0.0    -> 11111111.11111111.00000000.00000000\n----------------------------------------------------------------------\nAğ Adresi   : 172.16.0.0     -> 10101100.00010000.00000000.00000000",
+      "textDiagram": "Cihaz A (192.168.48.2 /24)\n   |-- AND 255.255.255.0 --> Ağ Adresi: 192.168.48.0\n   |\n   +-- Hedef Ağ == 192.168.48.0 ?\n         |-- EVET -> Anahtar üzerinden doğrudan yerel iletim\n         +-- HAYIR -> Paketi Varsayılan Ağ Geçidine (Router) gönder"
+    },
+    {
+      "heading": "Statik/Dinamik IP Atama, DHCP ve ipconfig",
+      "coreIdea": "Ağ cihazlarına IP adresi, alt ağ maskesi, ağ geçidi ve DNS bilgileri elle (statik) veya DHCP sunucusu üzerinden otomatik (dinamik) olarak tanımlanabilir. Sunucu, ağ yazıcısı ve yönlendirici gibi sabit erişim gerektiren cihazlara statik IP verilirken; son kullanıcı bilgisayarları ve telefonlar için hata riskini ve IP çakışmasını önleyen dinamik DHCP yöntemi tercih edilir. Atanan bu ayarları kontrol etmek ve yenilemek için komut satırında ipconfig aracı kullanılır.",
+      "bulletPoints": [
+        "DHCP kiralama süreci dört adımda işler (DORA): Discover (Keşif) -> Offer (Öneri) -> Request (İstek) -> Acknowledge (Onay).",
+        "İlk iletişimde IP'si olmayan istemci kaynak olarak 0.0.0.0, hedef olarak 255.255.255.255 yayın adresini kullanır.",
+        "ipconfig temel IP bilgilerini gösterirken, ipconfig /all fiziksel (MAC) adres, DHCP sunucu ve DNS bilgilerini de listeler.",
+        "ipconfig /release mevcut DHCP IP kirasını bırakır, ipconfig /renew yeni IP alır, ipconfig /flushdns ise DNS önbelleğini temizler."
+      ],
+      "examTip": "Atölye ve yazılı sınavlarda DHCP'nin dört mesaj sırası (Discover-Offer-Request-Ack) ile ipconfig /all, /release, /renew parametrelerinin görevleri kesin sorulur.",
+      "commonMistake": "Statik IP girilen iki bilgisayara aynı adresi vererek IP çakışmasına yol açmak veya varsayılan ağ geçidini boş bırakıp internete çıkamamak.",
+      "codeExample": "Windows Komut İstemi (CMD) Kontrolleri:\nC:\\> ipconfig /all        # IP, Alt Ağ Maskesi, Ağ Geçidi, DNS ve MAC gör\nC:\\> ipconfig /release    # DHCP ile alınan IPv4 adresini serbest bırak\nC:\\> ipconfig /renew      # DHCP sunucusundan yeni IP adresi kirala\nC:\\> ipconfig /flushdns   # Yerel DNS çözümleyici önbelleğini temizle",
+      "textDiagram": "[İstemci (0.0.0.0)]                         [DHCP Sunucusu]\n       | ---- 1. DHCP DISCOVER (Broadcast) ----> |\n       | <--- 2. DHCP OFFER (Önerilen IP) ------ |\n       | ---- 3. DHCP REQUEST (Kabul) ---------> |\n       | <--- 4. DHCP ACK (IP + Maske + GW) ---- |"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki IPv6 adres yazılımlarından hangisi adres kısaltma kurallarına göre GEÇERSİZDİR?",
+      "options": [
+        "2001:DB8::1",
+        "FE80::1A2B:0:0:5",
+        "2001:ABCD::EF::12",
+        "::1"
+      ],
+      "correctIndex": 2,
+      "explanation": "IPv6 adreslerinde ardışık sıfır bloklarını sıkıştıran '::' işareti, hangi tarafta kaç sıfır bloğu olduğunun belirsizleşmemesi için tek bir adres içinde yalnızca bir defa kullanılabilir."
+    },
+    {
+      "question": "Bir okul laboratuvarında IP adresi 172.16.12.40 ve alt ağ maskesi 255.255.0.0 olan bir bilgisayarın içinde bulunduğu ağ adresi aşağıdakilerden hangisidir?",
+      "options": [
+        "172.16.12.0",
+        "172.16.0.0",
+        "172.0.0.0",
+        "172.16.12.255"
+      ],
+      "correctIndex": 1,
+      "explanation": "IP adresi ile 255.255.0.0 maskesi mantıksal VE (AND) işlemine sokulduğunda ilk iki oktet aynen kalır, maskesi 0 olan son iki oktet sıfırlanır ve ağ adresi 172.16.0.0 bulunur."
+    },
+    {
+      "question": "Ev veya küçük iş yerlerindeki modemlerin, yerel ağdaki tüm cihazları tek bir genel (public) IP adresi üzerinden port numaralarıyla ayırt ederek internete çıkarmasına ne ad verilir?",
+      "options": [
+        "Statik NAT",
+        "Loopback Çevirisi",
+        "Overload NAT (PAT)",
+        "CIDR Yönlendirme"
+      ],
+      "correctIndex": 2,
+      "explanation": "Overload NAT (Port Address Translation - PAT), her cihazın özel IP adresini benzersiz TCP/UDP kaynak port numaralarıyla eşleştirerek tek genel IP adresi üzerinden aynı anda internet erişimi sağlar."
+    },
+    {
+      "question": "Komut istemcisinde DHCP sunucusundan alınmış mevcut IPv4 adresini serbest bırakıp hemen ardından yeni bir IP kiralamak için hangi komutlar sırasıyla çalıştırılmalıdır?",
+      "options": [
+        "ipconfig /flushdns ardından ipconfig /all",
+        "ipconfig /release ardından ipconfig /renew",
+        "ipconfig /renew ardından ipconfig /release",
+        "ipconfig /all ardından ipconfig /registerdns"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce 'ipconfig /release' ile mevcut DHCP IP kirası bırakılır, ardından 'ipconfig /renew' komutu ile DHCP sunucusundan yeni IP yapılandırması istenir."
+    },
+    {
+      "question": "IPv4 paket başlığında bulunan TTL (Time To Live / Yaşam Süresi) alanının temel görevi aşağıdakilerden hangisidir?",
+      "options": [
+        "Paketin hedef cihaza ulaşıp ulaşamadığını şifrelemek",
+        "Veri paketinin yönlendiriciler arasında sonsuza kadar dolaşmasını engellemek",
+        "Cihazın yerel ağ kartı (MAC) adresini otomatik belirlemek",
+        "Özel IP adreslerini genel IP adreslerine dönüştürmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "TTL değeri paket her yönlendiriciden geçtiğinde 1 azaltılır ve değer 0'a düştüğünde paket ağdan silinir; böylece yönlendirme döngülerinin ağı tıkaması önlenir."
+    }
+  ]
+}

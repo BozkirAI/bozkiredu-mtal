@@ -1,0 +1,159 @@
+{
+  "id": "9-ortak-mga-u9",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 9,
+  "title": "Yeşil Dönüşüm, Dijital Dönüşüm ve İkiz Dönüşüm",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Yeşil Dönüşüm, Dijital Dönüşüm ve İkiz Dönüşüm",
+      "coreIdea": "Yeşil dönüşüm üretimi doğaya ve kaynaklara duyarlı hâle getirmeyi, dijital dönüşüm iş süreçlerini akıllı teknolojilerle yenilemeyi, ikiz dönüşüm ise bu iki süreci birbirini güçlendirecek şekilde birlikte yürütmeyi ifade eder.",
+      "bulletPoints": [
+        "Yeşil dönüşüm; enerji, su ve ham maddeyi verimli kullanarak atığı azaltmayı, ekosistem dengesini korumayı ve işletme maliyetlerini düşürmeyi hedefler.",
+        "Dijital dönüşüm; yapay zekâ, nesnelerin interneti, bulut bilişim, robotik ve veri analiziyle iş süreçlerini daha hızlı, güvenli ve izlenebilir kılar.",
+        "İkiz dönüşümde dijital teknolojiler başlı başına bir amaç değil; çevresel sürdürülebilirliği ve kaynak verimliliğini gerçekleştiren birer araçtır.",
+        "Veriyle ölçülmeyen yeşil bir adımın etkisi sınırlı kalırken, çevreye katkı sağlamayan dijitalleşme yalnızca teknik yenilik düzeyinde kalır."
+      ],
+      "examTip": "Yazılılarda üç kavramı ayırt etmek için anahtar soruları yaz: Yeşil dönüşüm 'Kaynakları ve doğayı nasıl korurum?', Dijital dönüşüm 'Süreci hangi teknolojiyle izlerim?', İkiz dönüşüm ise ikisini birleştirir.",
+      "commonMistake": "Bir işletmede yalnızca kâğıt formu tablete taşımanın tek başına ikiz dönüşüm olduğunu sanmak yanlıştır; enerji, malzeme veya atık alanında çevresel bir iyileşme de eşlik etmelidir.",
+      "textDiagram": "[ YEŞİL DÖNÜŞÜM ]  +  [ DİJİTAL DÖNÜŞÜM ]  ===>  [ İKİZ DÖNÜŞÜM ]\n(Çevre koruma,       (Sensör, veri analizi,     (Teknolojiyi kullanarak\n sıfır atık, enerji   otomasyon, yapay zekâ)     doğayı korumak ve\n ve su verimliliği)                               verimliliği artırmak)"
+    },
+    {
+      "heading": "Doğrusal Üretimden Döngüsel Ekonomi ve İkiz Dönüşüme",
+      "coreIdea": "Geleneksel 'al, üret, tüket ve at' anlayışı doğal kaynakları tüketip atık yığınları oluştururken; ikiz dönüşüm süreçleri sıfır atık, döngüsel ekonomi, akıllı sensörler ve dijital ikiz yardımıyla israfı kaynağında önler.",
+      "bulletPoints": [
+        "Geleneksel üretimde atıklar işe yaramaz yük olarak görülür; döngüsel ekonomide ise üretim artıkları yeni bir süreç için ham maddeye dönüştürülür.",
+        "Nesnelerin İnterneti (IoT) kapsamında kullanılan akıllı sensörler, makinelerin çalışma süresini, sıcaklığını, enerji tüketimini ve arıza ihtimalini anlık izler.",
+        "Dijital ikiz teknolojisiyle bir ürünün veya üretim hattının bilgisayar ortamında sanal modeli kurularak fiziksel üretim öncesinde hatalar test edilir.",
+        "Tekstil atölyesi örneğinde kumaş kesim artığının ayrıştırılması yeşil dönüşüm, dijital sipariş takibi dijital dönüşüm, sensörle boşta çalışan ütüyü kapatmak ise ikiz dönüşümdür."
+      ],
+      "examTip": "Atölye senaryosu sorularında bir çözüm önerisini sınıflandırırken şu testi uygula: Sadece atığı/enerjiyi azaltıyorsa Yeşil; sadece hızı/kaydı iyileştiriyorsa Dijital; dijital araç kullanarak enerji/malzeme israfını önlüyorsa İkiz dönüşümdür.",
+      "commonMistake": "Üretimden çıkan her artığı tek tip çöpe atmanın yalnızca temizlik sorunu olduğunu düşünmek yanlıştır; bu durum hem ham madde kaybına hem de karbon salımının artmasına yol açar.",
+      "textDiagram": "Geleneksel Model : Al ---> Üret ---> Tüket ---> At (Yüksek fire ve enerji kaybı)\n\nİkiz Dönüşüm   : Tasarla (Dijital İkiz) -> İzle (IoT Sensör) -> Üret -> Ayrıştır & Geri Kazan (Sıfır Atık)"
+    },
+    {
+      "heading": "İkiz Dönüşümün İş Gücü Piyasasına Etkisi: Fırsatlar ve Zorluklar",
+      "coreIdea": "İkiz dönüşüm iş gücü piyasasında hem yeşil ve dijital odaklı yeni kariyer fırsatları doğurur hem de rutin görevlerin değişmesiyle birlikte uyum sağlama ve sürekli eğitim ihtiyacını gündeme getirir.",
+      "bulletPoints": [
+        "Dijital dönüşüm odaklı roller veri analizi, yazılım, otomasyon, yapay zekâ kullanımı ve siber güvenlik gibi yetkinlikleri öne çıkarır.",
+        "Yeşil dönüşüm odaklı roller enerji verimliliği, atık yönetimi, sürdürülebilir malzeme seçimi ve çevre sorumluluğu becerilerine dayanır.",
+        "Tekrarlayan ve fiziksel güce dayalı bazı görevlerin otomasyona geçmesi, çalışanların değersizleşmesi değil yeni sistemleri yöneten rollere hazırlanması demektir.",
+        "Çalışanların 'teknoloji işimi elimden alacak' kaygısı ve değişime direnci, iş yerlerinde planlı, adil ve kapsayıcı eğitim programlarıyla aşılabilir."
+      ],
+      "examTip": "Tartışma veya yorum sorularında tek taraflı bakma: İkiz dönüşümün sunduğu yeni iş rollerini (fırsat) yazarken aynı zamanda uyum zorluğu ve eğitim ihtiyacını (zorluk) birlikte değerlendir.",
+      "commonMistake": "Geleneksel usta deneyimi ile yeni nesil dijital becerilerin birbirine zıt olduğunu düşünmek hatalıdır; usta deneyimi sensör ve veri analiziyle birleştiğinde en güçlü mesleki yetkinlik oluşur.",
+      "textDiagram": "[ İkiz Dönüşüm ve İş Gücü Piyasası ]\n  |-- Fırsatlar : Yeni yeşil/dijital iş rolleri, güvenli çalışma, nitelikli üretim\n  |-- Zorluklar : Rutin görevlerin azalması, uyum baskısı, değişime direnç\n  |-- Çözüm     : Geleneksel tecrübe + Dijital okuryazarlık + Çevre bilinci + Sürekli eğitim"
+    },
+    {
+      "heading": "İkiz Dönüşümde Karşılaşılan 5 Temel Çelişki",
+      "coreIdea": "Yeşil ve dijital dönüşüm çoğu zaman birbirini tamamlasa da uygulamada enerji tüketimi, elektronik atık, değerli maden kullanımı, maliyet ve istihdam konularında dikkatle yönetilmesi gereken çelişkiler doğabilir.",
+      "bulletPoints": [
+        "Enerji tüketimi çelişkisi: Bulut sistemleri, veri merkezleri ve sensörler sürekli elektrik tüketir; bu enerji yenilenebilir kaynaklardan gelmezse karbon salımı artabilir.",
+        "Elektronik atık ve kaynak çelişkisi: Ömrü dolan akıllı cihazlar ve sensörler e-atık sorununa, batarya ve donanımlardaki değerli maden çıkarımı ise ekolojik baskıya yol açabilir.",
+        "Küçük işletmeler için maliyet çelişkisi: Akıllı makine, sensör ve yazılım yatırımlarının başlangıç maliyeti büyük firmalara kıyasla KOBİ'leri zorlayabilir.",
+        "İstihdam ve verimlilik çelişkisi: Otomasyon hata oranını düşürüp üretimi hızlandırırken bazı çalışanların görev alanlarının daralmasına neden olabilir."
+      ],
+      "examTip": "Okul yazılılarında 'Dijitalleşmenin kendiliğinden çevre dostu olmamasının nedenleri nelerdir?' sorusuna mutlaka 'veri merkezlerinin enerji tüketimi' ve 'kullanım ömrü biten cihazların elektronik atık riski' maddelerini yaz.",
+      "commonMistake": "Bir işletmeye ne kadar çok elektronik cihaz ve sensör konursa çevrenin o kadar otomatik korunacağını varsaymak yanlıştır; plansız dijitalleşme e-atık ve enerji yükü doğurur.",
+      "textDiagram": "+---------------------------+------------------------------+-----------------------------------+\n| Çelişki Alanı             | Beklenen Fırsat              | Olası Risk / Çelişki              |\n+---------------------------+------------------------------+-----------------------------------+\n| Veri Merkezleri           | Kâğıtsız, hızlı işlem        | Yüksek elektrik tüketimi          |\n| Sensör & Akıllı Cihaz     | Anlık izleme, düşük israf    | E-atık ve değerli maden tüketimi  |\n| Yeşil/Dijital Yatırım     | Uzun vadede tasarruf         | Küçük işletmede yüksek ilk maliyet|\n| Otomasyon                 | Hızlı ve hatasız üretim      | Bazı görevlerin değişmesi/azalması|\n+---------------------------+------------------------------+-----------------------------------+"
+    },
+    {
+      "heading": "İş Süreçlerinde Kaynak Verimliliği, Dijitalleşme ve Karbon Ayak İzi",
+      "coreIdea": "Bir iş sürecinin başarısı yalnızca çıkan ürün sayısıyla değil; harcanan kaynak miktarı, iş akışının dijitalleşme düzeyi ve atmosfere bırakılan karbon ayak izinin büyüklüğüyle birlikte ölçülmelidir.",
+      "bulletPoints": [
+        "Kaynak verimliliği; aynı ürünü ya da hizmeti kaliteden ödün vermeden daha az su, elektrik, ham madde, zaman ve iş gücü kullanarak daha düşük fireyle üretmektir.",
+        "Kayıtların kâğıtta tutulması ve ayarların yalnızca el yordamıyla yapılması düşük dijitalleşme düzeyini; akıllı sensörler, veri analizi ve bulut takibi ise yüksek dijitalleşmeyi gösterir.",
+        "Karbon ayak izi, bir sürecin elektrik tüketimi, yakıt, ham madde, taşıma ve atık yönetimi nedeniyle doğrudan veya dolaylı yol açtığı sera gazı salımıdır.",
+        "Süreç analizinde hem çevre yükünü azaltma imkânı (yeşil dönüşüm potansiyeli) hem de teknolojiyle izlenebilirlik kazanma imkânı (dijital dönüşüm potansiyeli) birlikte incelenir."
+      ],
+      "examTip": "Bir atölye sürecini çözümlemen istendiğinde 3 temel başlığı sırayla raporla: (1) Kaynak Tüketimi ve Fire Durumu, (2) Dijitalleşme Düzeyi, (3) Karbon Ayak İzi ve İyileştirme Potansiyeli.",
+      "commonMistake": "Kaynak verimliliğini ürün kalitesini düşürerek ucuza mal etmekle karıştırmak yanlıştır; gerçek kaynak verimliliği kaliteyi koruyarak israfı ve gereksiz tüketimi önlemektir.",
+      "textDiagram": "[ İş Süreci Analiz Merceği ]\n  1. Kaynak Tüketimi & Verimlilik -> Su, elektrik, ham madde, fire oranı\n  2. Dijitalleşme Düzeyi          -> Kâğıt/manuel kayıt vs Sensör/bulut/veri analizi\n  3. Karbon Ayak İzi              -> Enerji kaynağı, lojistik mesafesi, atık salımı\n     ==> Yeşil Potansiyel + Dijital Potansiyel = Süreç İyileştirme Planı"
+    },
+    {
+      "heading": "Dijital Teknolojilerin Yeşil Hedeflere Sağladığı Katkılar",
+      "coreIdea": "Doğru seçilmiş dijital teknolojiler yalnızca işi hızlandırmakla kalmaz; sanal denemelerle ham madde firesini önleyerek, enerji kaçaklarını yakalayarak ve fazla üretimi engelleyerek yeşil dönüşüm hedeflerini doğrudan güçlendirir.",
+      "bulletPoints": [
+        "Dijital ikiz sayesinde ürün veya mobilya tasarımı fiziksel kesime geçmeden bilgisayarda test edilir; ölçü hataları ve gereksiz deneme üretimleri önlenir.",
+        "Nesnelerin interneti (IoT) sensörleri atölyede hangi makinenin boşta elektrik harcadığını veya bakım gerektirdiğini anlık göstererek enerji israfını keser.",
+        "Büyük veri destekli lojistik planlama, teslimat ve taşıma araçlarına en kısa rotaları çıkararak yakıt tüketimini ve karbon salımını düşürür.",
+        "Yapay zekâ destekli talep tahmini, pazarın gerçek ihtiyacına göre üretim miktarını ayarlayarak stok fazlasını ve boşa giden ham maddeyi azaltır."
+      ],
+      "examTip": "Sınavlarda eşleştirme sorularına dikkat et: Ölçü hatası/deneme firesini önleme -> Dijital İkiz; Boşta çalışan makineyi yakalama -> IoT Sensör; Kısa taşıma rotası -> Büyük Veri; Fazla üretimi engelleme -> Yapay Zekâ Talep Tahmini.",
+      "commonMistake": "Yapay zekâ ve büyük verinin yalnızca masa başı yazılım şirketlerinde işe yaradığını sanmak hatalıdır; mobilya, tekstil, lojistik ve gıda atölyelerinde de doğrudan israfı azaltır.",
+      "textDiagram": "[ Dijital Araç  ]  ==========>  [ Sağladığı Yeşil Fayda ]\n  Dijital İkiz                   Hatalı prototip ve ham madde firesini önler\n  IoT Akıllı Sensör              Boşta çalışmayı durdurur, enerjiyi korur\n  Büyük Veri (Lojistik)          Kısa rota seçer, yakıt ve emisyonu düşürür\n  Yapay Zekâ (Talep)             Stok fazlası ve aşırı üretimi engeller"
+    },
+    {
+      "heading": "Sürdürülebilir ve İnovasyon Odaklı İş Modeli",
+      "coreIdea": "Sürdürülebilir ve inovasyon odaklı bir iş modeli, işletmenin nasıl değer üretip gelir elde edeceğini yalnızca kısa vadeli kârla değil; uygulanabilirlik, verimlilik, etik ilkeler ve uzun vadeli çevresel-toplumsal katkıyla planlar.",
+      "bulletPoints": [
+        "İş modeli; hangi ürün/hizmetin kime sunulacağını, hangi kaynakların kullanılacağını ve gelirin hangi süreçle sağlanacağını gösteren çalışma planıdır.",
+        "İnovasyon yalnızca sıfırdan yeni bir cihaz icat etmek değildir; var olan bir atölye sürecini daha temiz, güvenli, ekonomik ve izlenebilir yapmak da inovasyondur.",
+        "Geleneksel iş modelinde ölçülmeden tüketilen kaynaklar ve geç fark edilen hatalar, ikiz dönüşüm odaklı iş modelinde dijital izleme ve erken uyarıyla kontrol altına alınır.",
+        "Tasarlanan bir iş modeli hayata geçirilmeden önce üç temel ölçütle test edilir: Uygulanabilirlik (mevcut koşullara uygunluk), Verimlilik (kaynak/maliyet kazancı) ve Sürdürülebilirlik (uzun vadeli fayda)."
+      ],
+      "examTip": "Performans görevinde veya sınavda yeni bir iş modeli tasarlarken mutlaka 3 değerlendirme ölçütünü kullan: Model mevcut imkânlarla uygulanabilir mi, kaynak ve zamanda verimli mi, çevre ve toplum için sürdürülebilir mi?",
+      "commonMistake": "İnovasyonu sadece pahalı ve tamamen yeni bir icat yapmak olarak görüp mevcut bir üretim sürecindeki enerji veya atık israfını çözen iyileştirmeleri önemsiz saymak yanlıştır.",
+      "textDiagram": "[ Sürdürülebilir İş Modeli Değerlendirme Üçgeni ]\n            ( UYGULANABİLİRLİK )\n           Mevcut imkân ve bütçeyle\n           hayata geçirilebilir mi?\n                  /          \\\n                 /            \\\n  ( VERİMLİLİK ) -------------- ( SÜRDÜRÜLEBİLİRLİK )\n  Enerji, zaman, fire ve        Uzun vadede çevreye, topluma\n  maliyeti azaltıyor mu?        ve işletmeye katkı sürüyor mu?"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci servisi firması, araçların yakıt tüketimini ve boş kilometre yapmasını azaltmak amacıyla güzergâhları büyük veri analiziyle planlayıp araçlara akıllı sürüş sensörleri takmıştır. Bu uygulama öncelikle hangi dönüşüm yaklaşımına örnektir?",
+      "options": [
+        "Yalnızca geleneksel iş modeli",
+        "İkiz dönüşüm",
+        "Sadece kâğıt tabanlı dijitalleşme",
+        "Doğrusal üretim anlayışı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dijital teknolojilerin (veri analizi ve sensörlerin) yakıt tüketimini ve karbon salımını azaltmak gibi çevresel bir hedef için kullanılması yeşil ve dijital dönüşümü birleştiren ikiz dönüşümdür."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi ikiz dönüşüm sürecinde ortaya çıkabilecek 'elektronik atık ve enerji tüketimi çelişkisi'ne doğru bir örnektir?",
+      "options": [
+        "Veri merkezlerinin ve akıllı cihazların yenilenebilir olmayan enerji tüketmesi ve eskiyen sensörlerin e-atığa dönüşmesi",
+        "Atölyede LED aydınlatma kullanılarak elektrik faturasının yarı yarıya düşürülmesi",
+        "Kumaş kırpıntılarının çöpe atılmayıp geri dönüşüm kutularında ayrı toplanması",
+        "Ürün tasarımının bilgisayar ortamında sanal olarak test edilip ham madde israfının önlenmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dijitalleşme süreçleri verimliliği artırsa da veri merkezlerinin yüksek elektrik ihtiyacı ve ömrünü tamamlayan donanımların elektronik atığa dönüşmesi yönetilmesi gereken çevresel çelişkiler oluşturur."
+    },
+    {
+      "question": "Bir mobilya atölyesinde ahşap kesim ölçülerindeki hatalar yüzünden sürekli fire çıkmaktadır. Fiziksel kesime geçmeden önce tasarımı bilgisayar ortamında sanal olarak deneyip hataları önceden yakalamak için hangi teknolojiden yararlanılmalıdır?",
+      "options": [
+        "Kâğıt sipariş takip formu",
+        "Dijital ikiz",
+        "Geleneksel el yordamı ölçümü",
+        "Tek kullanımlık ambalaj sistemi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dijital ikiz, bir ürün veya sürecin bilgisayar ortamında oluşturulan sanal modelidir; fiziksel üretim öncesinde test yapılmasına imkân vererek ölçü hatalarını ve ham madde firesini önler."
+    },
+    {
+      "question": "Bir üretim veya hizmet sürecini ikiz dönüşüm bağlamında çözümleyen bir meslek elemanının incelemesi gereken üç temel gösterge aşağıdakilerden hangisidir?",
+      "options": [
+        "Yalnızca çalışan sayısı, reklam bütçesi ve bina rengi",
+        "Kaynak tüketimi/verimliliği, dijitalleşme düzeyi ve karbon ayak izi",
+        "Sadece aylık satış tutarı, kredi faizi ve personel yaşı",
+        "Yalnızca internet hızı, kâğıt kalitesi ve mesai bitiş saati"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bir iş sürecinin ikiz dönüşüm potansiyelini analiz etmek için sürecin kaynak tüketimi ve verimliliği, dijitalleşme düzeyi ve ortaya çıkardığı karbon ayak izi birlikte değerlendirilir."
+    },
+    {
+      "question": "Sürdürülebilir ve inovasyon odaklı bir iş modelini gerçek çalışma yaşamına uygunluk açısından değerlendirirken kullanılan üç temel ölçüt hangisidir?",
+      "options": [
+        "Uygulanabilirlik, verimlilik ve sürdürülebilirlik",
+        "Hızlı tüketim, yüksek atık ve kâğıt kayıt",
+        "Yüksek ciro, gizli borçlanma ve plansız büyüme",
+        "Tek seferlik satış, sıfır bakım ve sınırsız kaynak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tasarlanan yenilikçi bir iş modelinin başarısı mevcut koşullarda hayata geçirilebilirlik (uygulanabilirlik), kaynak kazancı (verimlilik) ve uzun vadeli çevre-toplum-işletme dengesi (sürdürülebilirlik) ölçütleriyle test edilir."
+    }
+  ]
+}

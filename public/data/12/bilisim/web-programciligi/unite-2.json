@@ -1,0 +1,250 @@
+{
+  "id": "12-bilisim-wp-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Programcılığı",
+  "unitNumber": 2,
+  "title": "Karar ve Döngü Yapıları",
+  "estimatedMinutes": 60,
+  "summaryCards": [
+    {
+      "heading": "Ve (&& / and) ile Veya (|| / or) Operatörleri ve İşlem Önceliği",
+      "coreIdea": "Mantıksal operatörler birden fazla koşulu birleştirerek programın doğru (1 / true) ya da yanlış (0 / false) kararı vermesini sağlar. 'Ve' operatörü (&& veya and), bağladığı tüm koşullar doğruysa true sonucunu üretir; koşullardan biri bile yanlışsa sonuç false olur. 'Veya' operatörü (|| veya or) ise koşullardan en az birinin doğru olması durumunda true döndürür. Burada yazılılarda en çok dikkat edilen nokta işlem önceliğidir: sembol olan && ve || operatörleri '=' atama operatöründen daha öncelikliyken, kelime olan 'and' ve 'or' operatörleri '=' işaretinden daha düşük önceliğe sahiptir.",
+      "bulletPoints": [
+        "&& ve and aynı mantıksal işlemi yapar; ancak $sonuc = true and false; ifadesinde '=' daha öncelikli olduğu için önce $sonuc'a true atanır.",
+        "|| ve or aynı mantıksal işlemi yapar; $sonuc = false or true; yazıldığında parantez yoksa $sonuc false değerini alır.",
+        "Güvenli ve hatasız kod yazmak için koşulları birleştirirken && ve || sembollerini tercih etmek veya mutlaka parantez kullanmak gerekir.",
+        "PHP'de echo ile true yazdırıldığında ekrana 1 basılır; false yazdırıldığında ise ekranda hiçbir karakter görünmez."
+      ],
+      "examTip": "Yazılılarda '($x = true and false)' ile '$x = true and false' arasındaki çıktı farkı işlem önceliğini ölçmek için klasik tuzak sorudur; parantez yoksa '=' önce çalışır.",
+      "commonMistake": "Kelime biçimindeki 'and' ve 'or' operatörlerinin, '&&' ve '||' ile her durumda aynı öncelikte çalıştığını sanıp atama işlemlerinde parantez koymamak.",
+      "codeExample": "<?php\n$kullanici = \"admin\";\n$sifre = \"1234\";\n\n// && operatörü '=' işaretinden önceliklidir:\n$giris = ($kullanici == \"admin\") && ($sifre == \"1234\");\necho $giris; // Çıktı: 1 (true)\n\n// İşlem önceliği farkı örneği:\n$a = (true and false); // Parantez içi önce çözülür -> false\n$b = true and false;   // Önce $b = true atanır -> 1 (true)\n?>",
+      "textDiagram": "İşlem Önceliği Sırası:\n  Yüksek Öncelik :  && , ||\n  Orta Öncelik   :  =  (Atama)\n  Düşük Öncelik  :  and , or , xor"
+    },
+    {
+      "heading": "XOR ve Değil (!) Operatörleri ile Doğruluk Tabloları",
+      "coreIdea": "PHP'de karar ifadelerini zenginleştiren diğer iki mantıksal operatör XOR (özel veya) ve Değil (!) operatörüdür. XOR operatörü karşılaştırılan koşullardan yalnızca birinin doğru olması hâlinde true değerini döndürür; her iki koşul da yanlışsa ya da her iki koşul da aynı anda doğruysa sonuç false olur. Değil (!) operatörü ise tek bir mantıksal ifadenin önüne gelerek sonucunu tersine çevirir: ifade true ise false, false ise true yapar. Bu dört operatörün tüm olası 0 ve 1 girişlerine göre ürettiği sonuçlar doğruluk tablosuyla özetlenir.",
+      "bulletPoints": [
+        "OR (||) ile XOR arasındaki temel fark: iki koşul da true olduğunda OR true döndürürken XOR false döndürür.",
+        "!(ifade) kullanımı özellikle 'dolu değilse' (!empty($ad)) veya 'bulunmadıysa' gibi ters kontrollerde çok sık tercih edilir.",
+        "XOR da kelime biçiminde bir operatör olduğu için '=' atama operatöründen düşük önceliğe sahiptir.",
+        "Doğruluk tablosunda 1 değeri true (doğru), 0 değeri false (yanlış) durumunu temsil eder."
+      ],
+      "examTip": "Karmaşık bir mantıksal ifadeyi çözerken önce parantez içlerini, sonra '!' operatörünü, ardından '&&', sonra '||' ve en son atamaları değerlendir.",
+      "commonMistake": "İki koşulun da doğru olduğu durumda XOR operatörünün OR gibi 1 (true) döndüreceğini düşünmek; XOR iki doğru girişte 0 (false) üretir.",
+      "codeExample": "<?php\n$a = 5;\n$b = 5;\n\necho (($a == $b) xor ($a < $b)); // true xor false -> 1 (true)\necho \"<br>\";\necho (($a == $b) xor ($a <= $b)); // true xor true -> boş (false)\necho \"<br>\";\n\n$aktif = false;\necho !$aktif; // false terslenir -> 1 (true)\n?>",
+      "textDiagram": "Mantıksal Operatörler Doğruluk Tablosu (1=True, 0=False):\n\n  A | B | A && B | A || B | A xor B ||  A | !A\n  --|---|--------|--------|---------||----|---\n  0 | 0 |   0    |   0    |    0    ||  0 |  1\n  0 | 1 |   0    |   1    |    1    ||  1 |  0\n  1 | 0 |   0    |   1    |    1    ||\n  1 | 1 |   1    |   1    |    0    ||"
+    },
+    {
+      "heading": "if ve if-else Yapısı ile Koşullu Akış Kontrolü",
+      "coreIdea": "Karar kontrol deyimleri, verilen bir koşulun sağlanıp sağlanmadığına göre programın hangi kod bloğunu çalıştıracağını belirler. En temel yapı olan 'if', parantez içindeki koşul doğru (true) olduğunda bloğun içindeki komutları yürütür. Koşul yanlış (false) olduğunda alternatif bir işlem yapılacaksa devreye 'else' bloğu girer. Çalıştırılacak komut tek satırsa küme parantezleri '{ }' isteğe bağlıdır ancak birden fazla satır varsa mutlaka küme parantezi kullanılmalıdır. PHP'de koşul içerisine doğrudan bir değişken yazıldığında; 0, boş metin \"\" ve false dışındaki değerler doğru (true) kabul edilir.",
+      "bulletPoints": [
+        "if (koşul) { ... } yapısında koşulun doğru olduğu durumda blok içi çalışır; yanlışsa atlanır.",
+        "if-else yapısında yalnızca iki bloktan biri çalışır; aynı anda hem if hem else bloğu çalıştırılamaz.",
+        "Karşılaştırma için '==' (eşit mi), '!=' (eşit değil mi), '<', '>', '<=', '>=' operatörleri kullanılır; tek '=' eşitlik kontrolü değil atama yapar.",
+        "$durum = -5 gibi sıfırdan farklı bir değer if($durum) içinde true sayılırken, $durum = \"\" veya 0 değerleri false sayılır."
+      ],
+      "examTip": "if ($x = 5) yazarsan karşılaştırma değil atama yapmış olursun ve koşul her zaman doğru çalışır! Eşitlik kontrolünde mutlaka çift eşittir (==) kullan.",
+      "commonMistake": "Birden fazla satır içeren if bloğunda süslü parantez koymayı unutmak; bu durumda yalnızca ilk satır koşula bağlı kalır, diğer satırlar her durumda çalışır.",
+      "codeExample": "<?php\n$kullanici = \"gazimtal\";\n$sifre = \"123456\";\n\nif ($kullanici == \"gazimtal\" && $sifre == \"123456\") {\n  echo \"<strong><em>Giriş Başarılı</em></strong>\";\n} else {\n  echo \"<strong><em>Kullanıcı adı veya şifre hatalı!</em></strong>\";\n}\n?>",
+      "textDiagram": "if - else Akış Şeması:\n\n        [ Koşul? ]\n         /      \\\n     (Doğru)   (Yanlış)\n       /          \\\n  [if Bloğu]   [else Bloğu]\n       \\          /\n        v        v\n     [Sonraki Kodlar]"
+    },
+    {
+      "heading": "Çoklu Koşullar: elseif, İç İçe if ve Doğrulama Mantığı",
+      "coreIdea": "İkiden fazla olasılığın bulunduğu senaryolarda (örneğin not ortalamasını 0–100 aralığında puan karşılıklarına ayırma veya ayrı ayrı kullanıcı adı/parola hatası bildirme) 'elseif' yapısı kullanılır. Koşullar yukarıdan aşağıya sırayla sınanır; ilk doğru olan blok çalıştırılır ve diğerleri atlanır. Hiçbiri sağlanmazsa sondaki 'else' çalışır. Bir koşul sağlandıktan sonra ikinci bir alt koşulun daha denetlenmesi gerekiyorsa 'iç içe if' yapısına başvurulur. Örneğin ortalama hesaplamadan önce puanların boş olup olmadığını ve 0–100 aralığında girilip girilmediğini iç içe if ile kontrol etmek hatalı hesaplamayı önler.",
+      "bulletPoints": [
+        "if - elseif - else zincirinde bloklardan en fazla bir tanesi yürütülür.",
+        "Sayısal aralık kontrollerinde ($sicaklik >= 1 && $sicaklik <= 10) sınır değerlerin açıkça ve doğru sırayla belirtilmesi gerekir.",
+        "İç içe if yapısında önce dış koşul (örneğin puanların geçerli aralıkta olması) doğrulanır, ardından içteki hesaplama koşuluna geçilir.",
+        "Doğrulama sırasının doğru kurgulanması (önce boşluk kontrolü, sonra aralık kontrolü, en son ortalama) güvenli kod yazımının temelidir."
+      ],
+      "examTip": "Not sistemi veya sıcaklık aralığı sorularında sınırların (örneğin 50 dâhil mi, 49 mu?) >= ve <= ile doğru yazıldığını kontrol et.",
+      "commonMistake": "elseif yerine art arda bağımsız if blokları yazıp her koşulun birbirinden bağımsız çalışmasına ve birden fazla mesaj basılmasına neden olmak.",
+      "codeExample": "<?php\n$y1 = 75; $y2 = 85; $p1 = 80; $p2 = 90;\n\nif ($y1 === \"\" || $y2 === \"\" || $p1 === \"\" || $p2 === \"\") {\n  echo \"Puanlardan biri eksik girilmiş.\";\n} else {\n  if ($y1 < 0 || $y1 > 100 || $y2 < 0 || $y2 > 100 || $p1 < 0 || $p1 > 100 || $p2 < 0 || $p2 > 100) {\n    echo \"Hatalı puan girilmiş (0-100 arası olmalı).\";\n  } else {\n    $ort = ($y1 + $y2 + $p1 + $p2) / 4;\n    if ($ort >= 85) echo \"Beş ($ort)\";\n    elseif ($ort >= 70) echo \"Dört ($ort)\";\n    elseif ($ort >= 55) echo \"Üç ($ort)\";\n    elseif ($ort >= 45) echo \"İki ($ort)\";\n    elseif ($ort >= 25) echo \"Bir ($ort)\";\n    else echo \"Sıfır ($ort)\";\n  }\n}\n?>",
+      "textDiagram": "İç İçe Doğrulama Katmanları:\n\n1. Katman: Eksik veri var mı?  --> Evet ise uyar, çık.\n2. Katman: 0-100 dışı var mı? --> Evet ise uyar, çık.\n3. Katman: Ortalama >= 50 mi? --> Geçti / Kaldı kararını ver."
+    },
+    {
+      "heading": "Alternatif Söz Dizimi (endif) ve Üçlü Operatör (? :)",
+      "coreIdea": "PHP, HTML şablonlarının içinde karar bloklarını daha okunaklı yazmak amacıyla küme parantezleri yerine alternatif söz dizimini destekler. Bu yöntemde açılış parantezi '{' yerine iki nokta üst üste (':') konur, bloğun kapanışına ise 'endif;' yazılır. Kısa tek satırlık koşullar içinse 'üçlü (ternary) operatör' kullanılır: '(koşul) ? doğruysa_değer : yanlışsa_değer;'. Üçlü operatör hem sonucu doğrudan echo ile ekrana yazdırmak hem de koşula bağlı bir değeri tek satırda değişkene atamak için son derece pratiktir.",
+      "bulletPoints": [
+        "Alternatif söz dizimi: if (...): ... elseif (...): ... else: ... endif; biçimindedir.",
+        "Üçlü operatörde soru işareti '?' koşul doğruysa çalışacak ifadeyi, iki nokta ':' ise koşul yanlışsa çalışacak ifadeyi ayırır.",
+        "Üçlü operatör yalnızca kısa iki durumlu kararlar için uygundur; çok dallı karmaşık bloklarda if-elseif tercih edilmelidir.",
+        "HTML etiketleriyle PHP'nin iç içe geçtiği dosyalarda endif; kullanmak hangi bloğun kapandığını görmeyi kolaylaştırır."
+      ],
+      "examTip": "Yazılılarda normal if-else kodunu üçlü operatöre veya alternatif söz dizimine dönüştürme soruları sık gelir; ':' ve 'endif;' sözcüklerini eksiksiz yaz.",
+      "commonMistake": "Alternatif söz diziminde 'elseif' ve 'else' satırlarının sonuna ':' koymayı unutmak veya en sona 'endif;' eklememek.",
+      "codeExample": "<?php\n$sayi = 125;\n\n// 1) Alternatif söz dizimi\nif ($sayi % 2 == 0):\n  echo \"$sayi çifttir.<br>\";\nelse:\n  echo \"$sayi tektir.<br>\";\nendif;\n\n// 2) Üçlü (Ternary) operatör ile atama\n$sonuc = ($sayi % 2 == 0) ? \"$sayi çifttir.\" : \"$sayi tektir.\";\necho $sonuc;\n?>",
+      "textDiagram": "Üçlü Operatör Yapısı:\n\n  $sonuc = (koşul) ? [Doğruysa Bu Değer] : [Yanlışsa Bu Değer];\n             ^              ^\n       Soru işareti    İki nokta"
+    },
+    {
+      "heading": "Switch-Case Kontrol Deyimi ve Alternatif Yazım (endswitch)",
+      "coreIdea": "Bir değişkenin değerini çok sayıda sabit seçenekle karşılaştırmak gerektiğinde switch-case yapısı if-elseif zincirine göre daha düzenli bir görünüm sunar. switch ($degisken) ifadesinin ardından her olasılık 'case deger:' ile yazılır. Eşleşen case çalıştıktan sonra yapının dışına çıkılabilmesi için bloğun sonuna mutlaka 'break;' eklenir; aksi hâlde sonraki case blokları da çalışmaya devam eder. Hiçbir case değeriyle eşleşme olmazsa en alttaki 'default:' bloğu devreye girer. Switch yapısında da küme parantezi yerine ':' ve 'endswitch;' alternatif yazımı kullanılabilir.",
+      "bulletPoints": [
+        "switch-case ile çözülen tüm problemler if-elseif-else ile de yazılabilir; ancak sabit eşitlik kontrollerinde switch daha okunaklıdır.",
+        "Her case bloğunun sonunda 'break;' kullanmak bir sonraki duruma sızmayı (fall-through) engeller.",
+        "default bölümü if-else yapısındaki else gibi davranır ve hiçbir seçenek eşleşmediğinde çalışır.",
+        "Alternatif söz diziminde switch ($degisken): ile başlanır ve endswitch; ile sonlandırılır."
+      ],
+      "examTip": "Çıktı sorularında bir case sonunda 'break;' olup olmadığına dikkat et; break yoksa eşleşen case'den itibaren break görene kadar alttaki satırlar da çalışır.",
+      "commonMistake": "Case bloklarının sonuna break; koymayı unutmak veya 'endswitch;' kelimesini yanlış yazmak.",
+      "codeExample": "<?php\n$sayi1 = 15;\n$sayi2 = 5;\n$islem = \"*\";\n\nswitch ($islem) {\n  case \"+\": $sonuc = $sayi1 + $sayi2; break;\n  case \"-\": $sonuc = $sayi1 - $sayi2; break;\n  case \"*\": $sonuc = $sayi1 * $sayi2; break;\n  case \"/\": $sonuc = ($sayi2 != 0) ? $sayi1 / $sayi2 : \"Sıfıra bölünmez\"; break;\n  default:  $sonuc = \"Geçersiz işlem\";\n}\necho \"$sayi1 $islem $sayi2 = $sonuc\"; // Çıktı: 15 * 5 = 75\n?>",
+      "textDiagram": "Switch-Case Akışı:\n  switch ($secim)\n    |-- case 'A': komutlar -> break; --> [ÇIKIŞ]\n    |-- case 'B': komutlar -> break; --> [ÇIKIŞ]\n    |-- default : hiçbirine uymazsa çalışır"
+    },
+    {
+      "heading": "While ve Do-While Döngüleri",
+      "coreIdea": "Tekrarlı işlemleri tek tek kodlamak yerine belirli bir koşul sürdükçe çalıştıran yapılara döngü denir. 'While' döngüsü, özellikle tekrar sayısının baştan kesin bilinmediği durumlarda tercih edilen ön koşullu bir döngüdür; koşul başta test edilir ve doğru olduğu sürece blok yinelenir. Döngü içinde sayaç güncellenmezse sonsuz döngü oluşur. 'Do-While' döngüsü ise koşulu bloğun sonunda kontrol eder; bu nedenle koşul başlangıçta yanlış olsa bile gövdedeki kodlar kesinlikle en az bir kez çalıştırılır. While yapısında da 'while (...): ... endwhile;' alternatif yazımı mevcuttur.",
+      "bulletPoints": [
+        "While döngüsü: Koşul döngüye girmeden kontrol edilir; koşul ilk anda yanlışsa blok hiç çalışmaz.",
+        "Do-While döngüsü: Önce blok çalışır, sonra while(şart); denetlenir; bu sayede en az 1 çalışma garantilenir.",
+        "Do-while sonunda while($kosul); ifadesinin bitiminde noktalı virgül ';' bulunması zorunludur.",
+        "PHP'de harf içeren bir değişkene $harf++ uygulandığında alfabe sırasıyla bir sonraki harfe ('a' -> 'b') geçilebilir."
+      ],
+      "examTip": "Yazılılarda 'Koşul baştan yanlışsa hangi döngü yine de 1 kez çalışır?' sorusunun cevabı her zaman do-while döngüsüdür.",
+      "commonMistake": "While döngüsünde sayaç artırmayı ($sayac++) unutarak tarayıcıyı kilitleyen sonsuz döngü oluşturmak veya do-while sonundaki ';' işaretini unutmak.",
+      "codeExample": "<?php\n// While örneği: 1'den 5'e yazdırma\n$sayac = 1;\nwhile ($sayac <= 5) {\n  echo $sayac . \" \";\n  $sayac++;\n}\necho \"<br>\";\n\n// Do-While örneği: 5 gelene kadar rastgele sayı topla (en az 1 kez çalışır)\n$toplam = 0;\ndo {\n  $sayi = rand(1, 10);\n  echo $sayi . \" \";\n  $toplam += $sayi;\n} while ($sayi != 5);\necho \"<br>Toplam: $toplam\";\n?>",
+      "textDiagram": "While vs Do-While:\n  While    : [Koşul Kontrolü] --(Doğru)--> [Kod Bloğu] --(Tekrar)\n             (Baştan yanlışsa 0 kez çalışır)\n\n  Do-While : [Kod Bloğu] --> [Koşul Kontrolü] --(Doğru)--> (Tekrar)\n             (Baştan yanlışsa bile en az 1 kez çalışır)"
+    },
+    {
+      "heading": "For Döngüsü: Sayaçlı Tekrarlar ve Metin İndisleriyle Çalışma",
+      "coreIdea": "For döngüsü, başlangıç değeri, bitiş koşulu ve değişim miktarı tek bir parantez içinde toplandığı için tekrar sayısının bilindiği durumlarda en yaygın kullanılan döngüdür. Başlangıç bölümü döngü başlamadan yalnızca bir kez çalışır; ardından her tur başında koşul sınanır ve her tur sonunda artış/azalış ifadesi işletilir. Artış miktarı yalnızca 1 olmak zorunda değildir ($i += 7 veya $i-- gibi). Ayrıca strlen() ile bir kelimenin uzunluğu bulunup for döngüsüyle metnin karakterleri indisten ($kelime[$i]) yararlanarak tersten ya da düzden tek tek okunabilir.",
+      "bulletPoints": [
+        "Söz dizimi: for (başlangıç; koşul; değişim) { ... } veya alternatif olarak for (...): ... endfor; şeklindedir.",
+        "Değişim miktarı ihtiyaca göre birer artabilir ($i++), azalabilir ($i--) veya belirli adımda atlayabilir ($i += 5).",
+        "Metinlerde ilk karakterin indisi 0'dır; son karakterin indisi ise uzunluk - 1 değerindedir.",
+        "Tek baytlı İngilizce karakterlerde strlen() ve $metin[$i] tersten yazdırmada doğrudan çalışır."
+      ],
+      "examTip": "Bir metni tersten yazdırırken döngüyü '$i = strlen($metin)' yerine '$i = strlen($metin) - 1' ile başlatıp '$i >= 0' koşuluyla azaltmayı unutma.",
+      "commonMistake": "For döngüsünde bölümleri virgül (,) ile ayırmak; PHP'de başlangıç, koşul ve değişim bölümleri mutlaka noktalı virgül (;) ile ayrılır.",
+      "codeExample": "<?php\n// 7'den 50'ye kadar yedişer artırma\nfor ($i = 7; $i <= 50; $i += 7) {\n  echo $i . \" \";\n}\necho \"<br>\";\n\n// Kelimeyi tersten yazdırma\n$kelime = \"Gazi MTAL\";\n$uzunluk = strlen($kelime);\nfor ($i = $uzunluk - 1; $i >= 0; $i--) {\n  echo $kelime[$i];\n}\n// Çıktı: LATM izaG\n?>",
+      "textDiagram": "For Döngüsü Çalışma Sırası:\n  for ( [1. Başlangıç] ; [2. Koşul] ; [4. Değişim] ) {\n      [3. Döngü Gövdesi]\n  }\n  Sıra: 1 -> 2 -> 3 -> 4 -> 2 -> 3 -> 4 ... (Koşul false olunca biter)"
+    },
+    {
+      "heading": "Foreach Döngüsü: Dizi Elemanlarını ve İndislerini Okuma",
+      "coreIdea": "Foreach döngüsü, özellikle diziler üzerindeki tüm elemanları baştan sona sırayla okumak için tasarlanmış en pratik döngü yapısıdır. Dizinin kaç elemanlı olduğunu önceden hesaplamaya veya sayaç değişkeni yönetmeye gerek bırakmaz; dizi elemanları bitene kadar otomatik ilerler. İki kullanım biçimi vardır: yalnızca değerlere ihtiyaç duyulduğunda 'foreach ($dizi as $deger)' yazılır; elemanla birlikte o elemanın sayısal ya da metinsel indisine de erişilmek istendiğinde 'foreach ($dizi as $indis => $deger)' söz dizimi tercih edilir.",
+      "bulletPoints": [
+        "1. Kullanım (sadece değer): Her turda sıradaki eleman $deger değişkenine kopyalanır.",
+        "2. Kullanım (anahtar + değer): Sıradaki indisi $indis değişkenine, karşılık gelen veriyi $deger değişkenine aktarır.",
+        "Dizi içindeki sayıları toplama, ürün listeleme veya arama yapma gibi işlemlerde koda büyük sadelik kazandırır.",
+        "Anahtar kelimesi foreach şeklindedir ve yalnızca diziler/yinelenebilir nesneler üzerinde kullanılır."
+      ],
+      "examTip": "Yazılılarda foreach parantezinin içine for döngüsü gibi '$i=0; $i<5; $i++' yazılmaz; mutlaka '$dizi as $eleman' veya '$dizi as $anahtar => $eleman' biçimi kullanılır.",
+      "commonMistake": "foreach ($deger as $dizi) şeklinde dizi ile eleman değişkeninin yerini ters yazmak.",
+      "codeExample": "<?php\n$aylar = array(\"Ocak\", \"Şubat\", \"Mart\", \"Nisan\");\n\n// Sadece değerleri yazdırma\nforeach ($aylar as $ay) {\n  echo $ay . \" \";\n}\necho \"<br>\";\n\n// İndis ve değeri birlikte yazdırma\nforeach ($aylar as $indis => $ay) {\n  echo ($indis + 1) . \". Ay: \" . $ay . \"<br>\";\n}\n?>",
+      "textDiagram": "Foreach Kullanım Biçimleri:\n  Yalnızca Değer : foreach ($dizi as $deger) { ... }\n  İndis + Değer  : foreach ($dizi as $indis => $deger) { ... }"
+    },
+    {
+      "heading": "Döngü Akışını Yönetme: break ve continue Deyimleri",
+      "coreIdea": "Döngü çalışırken belirli bir koşul gerçekleştiğinde akışa müdahale etmek için break ve continue deyimleri kullanılır. 'break' deyimi, karşılaşıldığı anda içinde bulunduğu döngüyü tamamen sonlandırır ve döngüden sonraki satıra geçer; örneğin bir sayının asal olup olmadığını kontrol ederken ilk bölen bulunduğunda aramayı sürdürmeye gerek kalmadığı için break ile çıkılır. 'continue' deyimi ise döngüyü bitirmez, yalnızca o anki turun kalan satırlarını atlayarak döngünün bir sonraki adımına geçer.",
+      "bulletPoints": [
+        "break: Döngüyü tamamen kırar ve sonlandırır; arama ya da hata tespitinde gereksiz turları önler.",
+        "continue: Yalnızca geçerli adımı pas geçer; döngü koşul sağlandığı sürece sonraki değerlerle devam eder.",
+        "While veya do-while döngüsünde continue kullanılacaksa sayaç artırma ($sayac++) mutlaka continue satırından önce yazılmalıdır.",
+        "Aksi hâlde sayaç artmadan başa dönüleceği için sonsuz döngü ortaya çıkar."
+      ],
+      "examTip": "Kod izleme (çıktı bulma) sorularında break gördüğünde döngüyü tamamen durdur, continue gördüğünde ise yalnızca o turda alttaki echo satırını atla.",
+      "commonMistake": "While döngüsünde $i++ satırını continue'dan sonraya yazıp sayacın hiç artmamasına ve sonsuz döngüye sebep olmak.",
+      "codeExample": "<?php\n// continue ile 1-10 arası yalnızca tek sayıları yazdırma\n$sayac = 0;\nwhile ($sayac < 10) {\n  $sayac++;\n  if ($sayac % 2 == 0) {\n    continue; // Çift sayıyı atla\n  }\n  echo $sayac . \" \"; // Çıktı: 1 3 5 7 9\n}\necho \"<br>\";\n\n// break ile 4'te döngüyü sonlandırma\nfor ($i = 1; $i <= 10; $i++) {\n  if ($i == 4) break;\n  echo $i . \" \"; // Çıktı: 1 2 3\n}\n?>",
+      "textDiagram": "break vs continue:\n  Döngü Adımı: [1] -> [2] -> [3 (break)]    ==> Döngü BİTER (4..10 çalışmaz)\n  Döngü Adımı: [1] -> [2] -> [3 (continue)] ==> Sadece 3 atlanır, [4]..[10] devam eder"
+    },
+    {
+      "heading": "Döngülerle Dinamik HTML Üretimi: Başlıklar, Tablolar ve Görseller",
+      "coreIdea": "Web programcılığında döngüler yalnızca sayı hesaplamak için değil, tekrar eden HTML etiketlerini otomatik üretmek için de yoğun biçimde kullanılır. Örneğin 1'den 6'ya kadar <h1>–<h6> başlıklarını ya da <font size> büyüklüklerini döngüyle oluşturmak mümkündür. Benzer biçimde iç içe for döngüleri kullanarak çok satırlı ve çok sütunlu HTML tabloları (<table>, <tr>, <td>), 1'den 5'e kadar çarpım tablosu veya satır+sütun toplamının tek/çift olmasına göre siyah-beyaz boyanan satranç tahtaları dinamik olarak çizilebilir. Ardışık adlandırılmış görseller de döngü içinde <img> etiketiyle listelenebilir.",
+      "bulletPoints": [
+        "İç içe döngüde dış döngü genellikle tablo satırlarını (<tr>), iç döngü ise o satırdaki hücreleri (<td>) üretir.",
+        "Başlık etiketleri (<h1>..<h6>) veya liste öğeleri (<li>) döngü sayacıyla birleştirilerek dinamik sayfa içeriği oluşturulur.",
+        "Satranç tahtası mantığında ($satir + $sutun) % 2 == 1 koşulu karelerin dama düzeninde boyanmasını sağlar.",
+        "Tekrarlanan görseller için <img src='img/' . $i . '.jpg'> şeklinde dinamik dosya yolları üretilebilir."
+      ],
+      "examTip": "Tablo üreten iç içe döngü sorularında <table> ve </table> etiketlerinin döngü DIŞINDA, <tr>...</tr> etiketlerinin dış döngüde, <td>...</td> etiketlerinin ise iç döngüde açılıp kapandığına dikkat et.",
+      "commonMistake": "<table> açılış etiketini for döngüsünün içine yazarak tek bir tablo yerine her satır için ayrı bir tablo oluşturmak.",
+      "codeExample": "<?php\necho \"<table border='1' cellpadding='6'>\";\nfor ($satir = 1; $satir <= 3; $satir++) {\n  echo \"<tr>\";\n  for ($sutun = 1; $sutun <= 4; $sutun++) {\n    echo \"<td>$satir. Satır - $sutun. Sütun</td>\";\n  }\n  echo \"</tr>\";\n}\necho \"</table>\";\n?>",
+      "textDiagram": "İç İçe Döngü ile HTML Tablo İskeleti:\n  <table>                   <-- Döngü Dışı (1 kez)\n    for ($satir ...) {\n      <tr>                  <-- Dış Döngü\n        for ($sutun ...) {\n          <td>Veri</td>     <-- İç Döngü\n        }\n      </tr>\n    }\n  </table>                  <-- Döngü Dışı (1 kez)"
+    },
+    {
+      "heading": "Düzenli İfadelere (Regex) Giriş ve PHP PCRE Fonksiyonları",
+      "coreIdea": "Düzenli ifadeler (Regular Expressions – Regex), metin veya sayısal içeriklerde belirli bir kurala uyan parçaları aramak, doğrulamak ya da değiştirmek için yazılan desenlerdir. PHP'de desenler '#' veya '/' gibi sınırlayıcı karakterlerin arasına yazılır (örneğin '#gazi#' veya '/De/i'). Başlangıç denetimi için '^', bitiş denetimi için '$' çapaları kullanılır. PHP bu desenleri işlemek üzere hazır PCRE fonksiyonları sunar: preg_match() ilk eşleşmede 1 veya 0 döndürürken, preg_match_all() tüm eşleşme sayısını bulur; preg_replace() metin değiştirir, preg_split() metni desene göre diziye böler.",
+      "bulletPoints": [
+        "preg_match($desen, $metin): Desen metinde varsa 1, yoksa 0 döndürür; isteğe bağlı 3. parametreye bulunan eşleşmeyi dizi olarak aktarır.",
+        "preg_match_all($desen, $metin, $sonuc): Metindeki tüm eşleşmeleri bulur ve toplam sayısını döndürür.",
+        "preg_replace(), preg_split(), preg_grep() ve özel karakterleri etkisizleştiren preg_quote() diğer temel regex fonksiyonlarıdır.",
+        "^ornek ifadesi metnin 'ornek' ile başlamasını, ornek$ 'ornek' ile bitmesini, ^ornek$ ise tam eşleşmesini denetler."
+      ],
+      "examTip": "Yazılılarda preg_match ile preg_match_all farkı ve ^ (başlangıç) ile $ (bitiş) çapa işaretlerinin anlamı sık sorulur.",
+      "commonMistake": "Desenin başına ve sonuna # veya / sınırlayıcı karakterlerini koymayı unutmak; sınırlayıcısız desen PHP'de uyarı/hata verir.",
+      "codeExample": "<?php\n$icerik = \"PHP ile web programlama dersleri.\";\n$desen = \"#web#\";\n\nif (preg_match($desen, $icerik, $bulunan)) {\n  echo \"Eşleşme bulundu: \" . $bulunan[0];\n} else {\n  echo \"Eşleşme yok.\";\n}\n?>",
+      "textDiagram": "Temel Regex Çapaları ve Fonksiyonları:\n  ornek   --> Metnin herhangi bir yerinde geçer mi?\n  ^ornek  --> Metin 'ornek' ile başlıyor mu?\n  ornek$  --> Metin 'ornek' ile bitiyor mu?\n  ^ornek$ --> Metin birebir 'ornek' mi?"
+    },
+    {
+      "heading": "Regex Karakter Sınıfları, Tekrarlayıcılar ve Desen Düzenleyiciler",
+      "coreIdea": "Sabit kelimeler yerine belirli kalıplara uyan verileri (tarih, URL, e-posta, şifre formatı) doğrulamak için karakter sınıfları ve tekrarlayıcılar kullanılır. Köşeli parantezler içindeki [a-z], [A-Z], [0-9] sınıfları yalnızca İngilizce harf ve rakamları kapsar; Türkçe harfleri yakalamak için [a-zşğçıüö] biçiminde ekleme yapılmalı, nokta (.) veya tire (-) gibi özel karakterler '\\' ile kaçırılmalıdır. Tekrarlayıcılar ({n}, {min,max}, ?, +, *) karakterin kaç kez geçeceğini belirler. Desenin sonuna eklenen düzenleyicilerden 'i' büyük/küçük harf duyarsızlığı, 'u' ise Türkçe dâhil UTF-8 uyumluluğu sağlar.",
+      "bulletPoints": [
+        "Karakter sınıfları: [abc] (a, b veya c), [a-z] (küçük harfler), [A-Z] (büyük harfler), [0-9] (rakamlar), [^0-5] (0-5 arası olmayanlar).",
+        "Tekrarlayıcılar: {4} tam 4 kez, {1,5} 1 ile 5 arası kez, ? (0 veya 1 kez), + (en az 1 kez), * (0 veya daha fazla kez).",
+        "Operatörler: '|' alternatif seçenek (veya) sunar; parantez '()' gruplama yapar.",
+        "Düzenleyiciler: i (büyük/küçük harf duyarsız), m (çok satırlı), s (tek satır algılama), u (UTF-8 desteği)."
+      ],
+      "examTip": "Tarih formatı (#^[0-9]{2}\\.[0-9]{2}\\.[0-9]{4}$#) gibi sorularda noktanın '\\.' biçiminde kaçırılması gerektiğini unutma; kaçırılmamış '.' herhangi bir karakter anlamına gelir.",
+      "commonMistake": "Türkçe metinlerde '/[a-z]/' deseninin ş, ğ, ç, ı, ü, ö harflerini otomatik yakalayacağını sanmak ve UTF-8 için 'u' düzenleyicisini ihmal etmek.",
+      "codeExample": "<?php\n// GG.AA.YYYY tarih formatı kontrolü\n$tarihDeseni = \"#^[0-9]{2}\\.[0-9]{2}\\.[0-9]{4}$#\";\n$girilenTarih = \"29.10.2025\";\n\nif (preg_match($tarihDeseni, $girilenTarih)) {\n  echo \"Tarih formatı geçerli.<br>\";\n} else {\n  echo \"Tarih formatı hatalı.<br>\";\n}\n\n// Büyük/küçük harf duyarsız ('i') ve UTF-8 ('u') arama\n$metin = \"Düzenli İfadeler\";\necho preg_match_all(\"/düzenli/iu\", $metin); // Çıktı: 1\n?>",
+      "textDiagram": "Tarih Deseni Çözümlemesi (#^[0-9]{2}\\.[0-9]{2}\\.[0-9]{4}$#):\n  ^         : Başlangıç\n  [0-9]{2}  : Tam 2 rakam (Gün)\n  \\.        : Gerçek nokta karakteri\n  [0-9]{2}  : Tam 2 rakam (Ay)\n  \\.        : Gerçek nokta karakteri\n  [0-9]{4}  : Tam 4 rakam (Yıl)\n  $         : Bitiş"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki mantıksal ifadelerden hangisi her iki koşul da DOĞRU (true) olduğunda YANLIŞ (false) sonucunu döndürür?",
+      "options": [
+        "&& (AND)",
+        "|| (OR)",
+        "xor",
+        "!"
+      ],
+      "correctIndex": 2,
+      "explanation": "XOR (özel veya) operatörü yalnızca koşullardan tam olarak biri doğru olduğunda true döndürür; iki koşul da aynı anda true ise sonuç false olur."
+    },
+    {
+      "question": "Aşağıdaki PHP döngü yapılarından hangisi koşul başlangıçta YANLIŞ (false) olsa bile gövdesindeki kodları en az bir kez çalıştırır?",
+      "options": [
+        "while",
+        "do-while",
+        "for",
+        "foreach"
+      ],
+      "correctIndex": 1,
+      "explanation": "do-while döngüsünde koşul kontrolü bloğun sonunda yapıldığı için koşul sağlanmasa bile kod bloğu en az bir defa çalışır."
+    },
+    {
+      "question": "Aşağıdaki PHP kod bloğu çalıştırıldığında tarayıcıda ne yazdırılır?\n<?php\n$toplam = 0;\nfor ($k = 5; $k >= 1; $k--) {\n  if ($k % 2 == 1) continue;\n  $toplam += $k;\n}\necho $toplam;\n?>",
+      "options": [
+        "5",
+        "6",
+        "9",
+        "15"
+      ],
+      "correctIndex": 1,
+      "explanation": "continue deyimi tek sayıları (5, 3, 1) atlar. Geriye kalan çift sayılar olan 4 ve 2 toplanır; sonuç 4 + 2 = 6 olur."
+    },
+    {
+      "question": "Aşağıdaki PHP düzenli ifade (Regex) fonksiyonlarından hangisi, verilen desenin metin içinde bulunup bulunmadığını kontrol ederek varsa 1, yoksa 0 döndürür?",
+      "options": [
+        "preg_replace()",
+        "preg_split()",
+        "preg_match()",
+        "preg_quote()"
+      ],
+      "correctIndex": 2,
+      "explanation": "preg_match() fonksiyonu desenin metinle ilk eşleşmesini arar; eşleşme varsa 1, yoksa 0 sonucunu verir."
+    },
+    {
+      "question": "Düzenli ifadelerde (Regex) desenin sonuna eklenen hangi düzenleyici büyük/küçük harf ayrımını ortadan kaldırır?",
+      "options": [
+        "m",
+        "s",
+        "u",
+        "i"
+      ],
+      "correctIndex": 3,
+      "explanation": "Regex sonuna eklenen 'i' (case-insensitive) düzenleyicisi büyük/küçük harf duyarlılığını kaldırır. 'u' UTF-8 desteği, 'm' çok satırlı arama, 's' ise noktanın yeni satırı da kapsaması için kullanılır."
+    }
+  ]
+}

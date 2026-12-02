@@ -1,0 +1,224 @@
+{
+  "id": "12-bilisim-bz-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Blok Zinciri",
+  "unitNumber": 2,
+  "title": "Finansal Teknolojiler ve Kripto Ekonomi",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Paranın Tarihsel Evrimi: Takastan Kâğıt Paraya",
+      "coreIdea": "İnsanlık tarihinin ilk dönemlerinde üretilen mal ve hizmetler doğrudan birbiriyle değiştirilen takas (trampa) yöntemiyle elde edilirdi; ancak iki tarafın da tam olarak birbirinin ürününe ihtiyaç duyması ve değişim oranında anlaşması güçleşince değer ölçüsü olarak fiyat ve mal para kavramları doğdu. Yap adasındaki taş paralar gibi örneklerin ardından Lidyalıların altın, gümüş ve bakır gibi değerli madenlerden sikke basması ticareti kolaylaştırdı. Ticaret hacmi büyüdükçe ağır sikkeleri taşımak ve korumak zorlaştığı için kâğıt para geliştirildi; kâğıt ve matbaayı Çinliler icat etse de 1200'lü yılların ortasından sonra ilk kâğıt parayı basan Moğol İmparatorluğu oldu ve kullanımı Çin'de yaygınlaştı.",
+      "bulletPoints": [
+        "Takas (Trampa) sisteminin temel sorunu karşılıklı ihtiyaç çakışması ve ortak fiyat belirleme zorluğuydu.",
+        "Mal para dönemini, değerli madenlerden üretilen ve standart ölçü sunan sikkeler izledi.",
+        "Günümüz kâğıt parası altına çevrilme zorunluluğu olmadan merkez bankalarınca çıkarılır ve değerini yasal ödeme gücünden alır.",
+        "21. yüzyılda bilişim teknolojileriyle birlikte paranın yapısı kripto paralar yönünde dönüşmeye başladı."
+      ],
+      "examTip": "Yazılılarda kâğıt ve matbaayı Çinlilerin icat ettiği, ancak 1200'lü yıllarda ilk kâğıt parayı basanın Moğol İmparatorluğu olduğu tarihî ayrımı özellikle sorulabilir.",
+      "commonMistake": "Günümüz kâğıt para sisteminde basılan her kâğıt paranın arkasında mutlaka altın veya gümüş karşılığı tutulduğunu sanmak.",
+      "textDiagram": "PARANIN EVRİM SÜRECİ:\n[ Takas ] --> [ Mal Para ] --> [ Metal Sikke ] --> [ Kâğıt Para ] --> [ Plastik Kart ] --> [ Elektronik & Kripto Para ]"
+    },
+    {
+      "heading": "Paranın Temel Özellikleri ve Ekonomik Fonksiyonları",
+      "coreIdea": "Bir değişim aracının toplumda sorunsuz kullanılabilmesi için taşınabilirlik, dayanıklılık, bölünebilirlik ve genel kabul görme olmak üzere dört temel özelliğe sahip olması gerekir. Dilimize Farsça 'küçük parça' anlamındaki 'pare' sözcüğünden geçen para, Latince 'terazi' anlamındaki 'libre'den türeyen lira gibi kavramlarla uygarlık tarihine yerleşmiştir. İşlevsel açıdan para; takas zorluklarını aşan bir değişim aracı, mal ve hizmetlerin fiyatını ifade eden ortak bir değer ölçüsü, gelecek için biriktirilebilen bir tasarruf ve borçlanma aracı ile ülkelerin uyguladığı ekonomi politikalarının temel enstrümanıdır.",
+      "bulletPoints": [
+        "Taşınabilirlik ve Dayanıklılık: Ağırlık/hacim bakımından rahat taşınmalı, nem, ısı ve aşınmaya dirençli olmalıdır.",
+        "Bölünebilirlik ve Kabul Görme: Para üstü verilebilmesi için alt birimlere bölünebilmeli ve toplumca tanınmalıdır.",
+        "Değişim ve Değer Ölçüsü: Mal-mal değişimini mal-para değişimine çevirir ve her ürünün ortak fiyatını belirler.",
+        "Tasarruf, Borçlanma ve Politika: İhtiyaç fazlası geliri saklamayı, vadeli ödeme yapmayı ve para politikası yürütmeyi sağlar."
+      ],
+      "examTip": "Sınavdaki çoktan seçmeli sorularda paranın dört özelliğini (Taşınabilirlik, Dayanıklılık, Bölünebilirlik, Genel Kabul Görme) ezbere bil; 'Bozdurulabilirlik' gibi çeldiricilere düşme.",
+      "commonMistake": "Paranın özellikleri (fiziksel/yapısal nitelikler) ile paranın fonksiyonlarını (ekonomideki görevleri) birbirine karıştırmak.",
+      "textDiagram": "+-------------------------------+-----------------------------------+\n|     PARANIN ÖZELLİKLERİ       |       PARANIN FONKSİYONLARI       |\n+-------------------------------+-----------------------------------+\n| 1. Taşınabilirlik             | 1. Değişim (Mübadele) Aracı       |\n| 2. Dayanıklılık               | 2. Ortak Değer Ölçüsü             |\n| 3. Bölünebilirlik             | 3. Tasarruf ve Borçlanma Aracı    |\n| 4. Genel Kabul Görme          | 4. Ekonomi Politikası Aracı       |\n+-------------------------------+-----------------------------------+"
+    },
+    {
+      "heading": "Para Politikası ve Altı Temel Amacı",
+      "coreIdea": "Para politikası, merkez bankalarının genel ekonomik hedeflere ulaşmak amacıyla piyasadaki para arzını ve faiz oranlarını yönlendirdiği kararlar bütünüdür. Para miktarının artırılması veya azaltılması doğrudan üretim büyüklüğünü ve fiyat düzeyini etkiler. Para politikasının en öncelikli hedefi enflasyonu kontrol ederek fiyat istikrarını sağlamaktır; bunun yanında istihdamı artırmak, ekonomik büyümeyi desteklemek, faiz oynaklığını azaltmak, finansal panikleri önleyerek piyasa istikrarını korumak ve sabit ya da esnek kur rejimiyle dış ödemeler dengesini gözetmek temel amaçlar arasındadır.",
+      "bulletPoints": [
+        "Fiyat İstikrarı: Para politikasının en temel amacı olup enflasyonun olumsuz etkilerini azaltmayı hedefler.",
+        "İstihdam ve Okun Yasası: İşsizlikteki 1 puanlık azalmanın ekonomideki 2,2 puanlık büyümeyle sağlandığını ifade eder.",
+        "Ekonomik Büyüme ve Faiz İstikrarı: Üretim artışını desteklerken faizlerde aşırı dalgalanmanın yol açacağı belirsizliği önler.",
+        "Piyasa ve Dış Ödemeler Dengesi: Nakit talebi kaynaklı panikleri yatıştırır ve döviz kuru dengesini gözetir."
+      ],
+      "examTip": "Yazılı sorularda Okun Yasası tanımı ile normal işsizlik oranlarının gelişmiş ekonomilerde %3, gelişmekte olan ülkelerde %5 kabul edildiğini not et.",
+      "commonMistake": "Para politikasının yalnızca faiz oranlarını belirlemekten ibaret olduğunu sanıp para arzı yönetimi ve diğer 5 amacı atlamak.",
+      "textDiagram": "PARA POLİTİKASININ 6 AMACI:\n[Fiyat İstikrarı] -> [İstihdam (Okun Yasası)] -> [Ekonomik Büyüme]\n       |                                                 |\n[Dış Ödemeler Dengesi] <- [Piyasaların İstikrarı] <- [Faiz İstikrarı]"
+    },
+    {
+      "heading": "Para Çeşitleri: İtibari, Dijital ve Sanal Para",
+      "coreIdea": "Günümüzde kullanılan paralar devlet kontrolünde olanlar ve olmayanlar biçiminde iki ana grupta incelenir. İtibari para (fiat money), devletin yetkilendirdiği kurumlarca basılan, güvene dayalı ve taklit edilmesi yasak olan fiziksel madeni ve kâğıt paralardır. Dijital para ise itibari paranın fiziksel dolaşımda olmadan bankalarda, kredi kartlarında, akıllı kartlarda veya forex işlemlerinde elektronik olarak saklanıp aktarılan hâlidir. Sanal para ise bir devlet ya da merkez bankası tarafından ihraç edilmediği hâlde uygulama içi satın alımlar gibi kapalı veya dijital ortamlarda değer yerine geçebilen dijital temsillerdir.",
+      "bulletPoints": [
+        "İtibari Para (Fiat Money): Devlet otoritesine ve yasal güvenceye dayanan geleneksel kâğıt ve madeni paradır.",
+        "Dijital Para: İtibari paranın elektronik formudur; banka havalesi, kredi kartı ve akıllı kart bakiyeleri bu gruptadır.",
+        "Sanal Para: Merkez bankasınca çıkarılmaz, fiziksel karşılığı yoktur ve çoğunlukla oyun/uygulama içinde kullanılır.",
+        "Forex gibi resmi parasal işlemlerde dijital para, uygulama içi harcamalarda ise sanal para öne çıkar."
+      ],
+      "examTip": "Sınavda banka kartındaki bakiye ile oyun içi jeton karşılaştırıldığında banka bakiyesinin 'dijital para', devlet desteksiz uygulama içi birimin ise 'sanal para' olduğunu ayırt et.",
+      "commonMistake": "Dijital para ile sanal parayı eş anlamlı kullanıp banka hesaplarındaki elektronik TL'yi sanal para olarak nitelendirmek.",
+      "textDiagram": "+------------------+------------------------+-----------------------------+\n| PARA TÜRÜ        | DAYANDIĞI OTORİTE      | KULLANIM ÖRNEĞİ             |\n+------------------+------------------------+-----------------------------+\n| İtibari Para     | Devlet / Merkez Bankası| Nakit Kâğıt ve Madeni Para  |\n| Dijital Para     | Devlet / Banka Sistemi | Kredi Kartı, EFT, Forex     |\n| Sanal Para       | Platform / Geliştirici | Uygulama İçi Satın Alımlar  |\n+------------------+------------------------+-----------------------------+"
+    },
+    {
+      "heading": "Kripto Para Kavramı, Avantajları ve Riskleri",
+      "coreIdea": "Kripto para, işlemleri şifreli (kriptografik) biçimde güvence altına alan ve dijital bir değere sahip olan para birimidir. Hem dijital hem de sanal para niteliği taşısa da onu diğerlerinden ayıran temel özellik, ihtiyaç duyduğu güveni devlet ya da merkez bankası yerine kendi kriptolojik algoritmalarından almasıdır. Önceden belirlenmiş arz ve onay kurallarına göre üretildiğinden dışarıdan müdahale edilemez. Merkez bankalarından bağımsız olması, düşük komisyonla 7/24 transfer sunması olumlu yönleriyken; denetim eksikliği, ani fiyat oynaklığı, vergi kaçakçılığı riski ve cüzdan kaybında izlenememesi başlıca olumsuz yönleridir.",
+      "bulletPoints": [
+        "Olumlu Yönler: Enflasyon ve merkez bankası kararlarından bağımsızdır; transfer komisyonları çok düşüktür ve zaman sınırı yoktur.",
+        "Olumsuz Yönler: Denetleyici kurum bulunmaz, değer artışı/azalışı sert olabilir ve kullanım alanı geleneksel paraya göre dardır.",
+        "Arz Sınırı ve Risk: Arzın sınırlandırılmış olması alternatif kripto paraların (altcoin) doğmasına yol açmıştır.",
+        "Cüzdan Güvenliği: Bilgisayar veya telefondaki cüzdanlardan çalınan ya da kaybolan varlıkların izini sürmek mümkün değildir."
+      ],
+      "examTip": "Yazılıda 'Kripto parayı diğer dijital ve sanal paralardan ayıran en temel özellik nedir?' sorusuna 'Güveni devlet yerine kriptografik algoritmalardan almasıdır' yanıtını ver.",
+      "commonMistake": "Kripto paraların merkez bankalarınca basılıp enflasyona göre piyasaya sürülebildiğini veya kayıp durumunda bankadan geri istenebileceğini düşünmek.",
+      "textDiagram": "KRİPTO PARA DENGESİ:\n(+) Merkezî Otoriteden Bağımsız  |  (-) Denetim Eksikliği ve Vergi Riski\n(+) Düşük Komisyon & 7/24 İşlem |  (-) Yüksek Fiyat Oynaklığı (Volatilite)\n(+) Kriptografik Güven          |  (-) Kayıp/Çalıntıda İzlenememe"
+    },
+    {
+      "heading": "Dijital Para ve Kripto Para Arasındaki Temel Farklar",
+      "coreIdea": "Her ikisi de fiziksel banknot kullanmadan elektronik ortamda transfer edilebilse de dijital para ile kripto para hukuksal, teknik ve kimlik yönetimi bakımından birbirinden ayrılır. Dijital paralar bir devlet veya merkez bankası otoritesi tarafından çıkarılır ve yasal düzenlemelere tabidir; kripto paraların arkasında ise herhangi bir merkezi otorite bulunmaz ve yasal mevzuatları henüz yetersizdir. Ayrıca dijital para işlemlerinde taraflar gerçek kimlik beyanıyla işlem yaparken, kripto para ağlarında kimlikler şifreli adresler arkasında gizli kalır ve kripto paralar dağıtık yapıları gereği siber saldırılara karşı daha dirençlidir.",
+      "bulletPoints": [
+        "Otorite Farkı: Dijital parayı devlet veya merkez bankası çıkarır; kripto parada merkezi ihraççı yoktur.",
+        "Kimlik Gizliliği: Dijital para açık kimlik beyanı gerektirirken kripto parada işlemler gizli adreslerle yürütülür.",
+        "Hukuki Çerçeve: Dijital paralar için yerleşik yasal düzenlemeler varken kripto paralarda mevzuat sınırlıdır.",
+        "Siber Dayanıklılık: Blok zincir tabanlı kripto paralar, tek merkezli dijital para altyapılarına göre siber saldırılara daha güçlüdür."
+      ],
+      "examTip": "Klasik sınavlarda 4 maddelik karşılaştırma tablosu istenirse mutlaka 'Otorite, Kimlik Bilgisi, Yasal Düzenleme ve Siber Güvenlik' başlıklarını karşılaştır.",
+      "commonMistake": "Bankacılık uygulamalarında kullanılan dijital parayı şifreli aktarım yaptığı gerekçesiyle kripto para kategorisine sokmak.",
+      "textDiagram": "+--------------------+----------------------------+----------------------------+\n| KRİTER             | DİJİTAL PARA               | KRİPTO PARA                |\n+--------------------+----------------------------+----------------------------+\n| Çıkaran Otorite    | Devlet / Merkez Bankası    | Merkezi Otorite Yoktur     |\n| Kimlik Durumu      | Açık Kimlik Beyanı         | Gizli / Şifreli Adres      |\n| Yasal Düzenleme    | Mevcut                     | Yetersiz / Sınırlı         |\n| Siber Güvenlik     | Görece Daha Zayıf          | Blok Zincirle Daha Güçlü   |\n+--------------------+----------------------------+----------------------------+"
+    },
+    {
+      "heading": "Blok Zincir 1.0: Finansal Blok Zincir ve Cüzdan Türleri",
+      "coreIdea": "Dağıtık Defter Teknolojisinin finansal işlemlere uyarlanmasıyla doğan Blok Zincir 1.0, kripto para birimlerinin temelini atmıştır. 2005'te Hal Finney'in kavramsal çalışmasının ardından 2009'da Satoshi Nakamoto'nun teknik incelemesiyle başlayan bu dönem; kripto para birimi, cüzdan yazılımı, madencilik teçhizatı/yazılımı ve açık kaynaklı blok zincir çekirdeği olmak üzere dört temel bileşenden oluşur. Kripto varlıkları göndermek ve korumak için özel anahtarları saklayan cüzdanlar ikiye ayrılır: çevrim içi yazılım kullanan Sıcak Cüzdanlar (Hot Wallet) ve özel anahtarları Trezor ya da Ledger gibi çevrimdışı donanımlarda tutan Soğuk Cüzdanlar (Cold Wallet).",
+      "bulletPoints": [
+        "Blok Zincir 1.0'ın amacı, devlet ve bankalardan bağımsız güvenilir bir elektronik değişim aracı sunmaktır.",
+        "Sıcak Cüzdan: İnternete bağlı cihazlarda çalışan yazılımlardır; hızlı erişim sağlar ancak çevrim içi risk taşır.",
+        "Soğuk Cüzdan: Flaş bellek benzeri çevrimdışı donanım cihazlarıdır (Trezor, Ledger) ve özel anahtarları en güvenli biçimde saklar.",
+        "Blok Zincir Çekirdeği: Ağa bağlanıp düğüm çalıştırmayı sağlayan ve geliştiricilerin inceleyebildiği açık kaynaklı yazılımdır."
+      ],
+      "examTip": "Yazılı sınavda sıcak ve soğuk cüzdan ayrımı ile soğuk cüzdan örnekleri (Trezor, Ledger) sorulduğunda aradaki temel farkın 'çevrim içi vs çevrimdışı saklama' olduğunu yaz.",
+      "commonMistake": "Kripto cüzdanların paranın kendisini dosya olarak sakladığını düşünmek; oysa cüzdanlar varlıklara erişim sağlayan özel anahtarları korur.",
+      "textDiagram": "BLOK ZİNCİR 1.0 BİLEŞENLERİ:\n[Kripto Para Birimi] + [Blok Zincir Çekirdeği] + [Madencilik Donanım/Yazılımı]\n                                  |\n                         [Kripto Cüzdanlar]\n                        /                  \\\n       [Sıcak Cüzdan (Çevrim İçi)]    [Soğuk Cüzdan (Çevrim Dışı: Trezor/Ledger)]"
+    },
+    {
+      "heading": "Eşten-Eşe Elektronik Nakit Ödeme Sistemi ve Temel Özellikleri",
+      "coreIdea": "Finansal blok zincirin ilk ve en önemli örneği olan Eşten-eşe Elektronik Nakit Ödeme Sistemi, aracı bir banka veya kuruma ihtiyaç duymadan iki taraf arasında şifreli ödeme yapılmasını sağlar. Açık zincir modelinin temelini atan bu sistemde teknik tasarım gereği toplamda en fazla 21 milyon adet kripto para üretilebilir. Üretimin uzun yıllara yayılması için blok başına verilen madencilik ödülü her dört yılda bir yarıya düşürülür. Cüzdanlarda transfer adresi görevi gören bir genel anahtar ve erişim yetkisi veren bir özel anahtar bulunur; P2P ağı üzerinden yürütülen işlemlerin onaylanma süresi ise ortalama 10 dakikadır.",
+      "bulletPoints": [
+        "Merkezî otoriteye bağlı değildir ve işlemler eşler arası (P2P) ağ üzerinden doğrudan gerçekleştirilir.",
+        "Kriptografik yapısı sayesinde taklit edilemez ve aynı birim yeniden üretilemez.",
+        "Maksimum arz 21 milyon adetle sınırlandırılmıştır ve üretim miktarı 4 yılda bir yarılanır.",
+        "İşlem onaylama süresi ortalama 10 dakika olup zincir büyüdükçe yeni birim elde etmek zorlaşır."
+      ],
+      "examTip": "Sayısal değerlere dikkat et: Maksimum arz 21 milyon, ödül yarılanma süresi 4 yıl ve ortalama blok onay süresi yaklaşık 10 dakikadır.",
+      "commonMistake": "Madencilik sürdükçe kripto paranın sonsuza kadar sınırsız üretilebileceğini sanmak.",
+      "textDiagram": "EŞTEN-EŞE ELEKTRONİK NAKİT ÖDEME ÖZETİ:\n- Ağ Yapısı: P2P (Eşler Arası), Merkezî Otoritesiz\n- Maksimum Arz: 21.000.000 Adet (4 Yılda Bir Yarılanma)\n- Ortalama Onay: ~10 Dakika\n- Güvenlik: Taklit Edilemez Kriptografi (Genel + Özel Anahtar)"
+    },
+    {
+      "heading": "Blok Yapısı, Genesis Bloğu ve Çalışma Prensibi",
+      "coreIdea": "Eşten-eşe Elektronik Nakit Ödeme Sistemi'nde her blok yaklaşık 500 işlem barındırabilen 1 MB (özel durumlarda 8 MB) boyutunda bir veri konteyneridir. Blokların başlık kısmında Versiyon, Önceki Bloka Ait Hash, Zorluk Derecesi, Zaman Damgası, Merkle Root ve Nonce Değeri yer alır. SHA-256 hash zinciriyle geriye doğru birbirine bağlanan blokların en başındaki ilk bloğa 'Genesis Bloku' denir. Yeni bir transfer mesajı gönderici tarafından özel anahtarla imzalandıktan sonra onaylanmadan önce bellek havuzunda (mempool) bekler; düğümlerin yaklaşık 10 dakikalık doğrulaması sonrası deftere eklenir ve her blokta bulunan zaman damgası aynı paranın çift harcanmasını önler.",
+      "bulletPoints": [
+        "Genesis Bloku: Blok zincir ağına kaydedilen ilk başlangıç bloğudur ve zincirin tüm blokları buna kadar uzanır.",
+        "Genel Anahtar vs Özel Anahtar: Alıcının genel anahtarı kimlik bilgisi ifşa etmeden adres görevi görür; özel anahtar harcama yetkisi verir.",
+        "Bellek Havuzu: Gönderilen işlemler blok olarak onaylanıp zincire eklenmeden önce geçici olarak burada bekler.",
+        "Zaman Damgası: Blokların kronolojik sıralanmasını sağlayarak aynı kripto paranın ikinci kez harcanmasını engeller."
+      ],
+      "examTip": "Sınavda 'Genesis bloku nedir?' sorusunun yanıtı kesin olarak 'Blok zincir ağına kaydedilen ilk bloktur' şeklindedir; ayrıca bir bloğun standart olarak 500 işlem (1 MB) taşıdığını unutma.",
+      "commonMistake": "Alıcıya para göndermek için alıcının özel anahtarının istendiğini sanmak; para göndermek için alıcının GENEL anahtarı (adresi) gerekir.",
+      "textDiagram": "[Genesis Bloku (İlk Blok)] <--hash-- [Blok n] <--hash-- [Blok n+1]\n\nTRANSFER AKIŞI:\n(Ahmet) --[Berna Genel Anahtarı + Özel İmza]--> [Bellek Havuzu (~10 dk)] --[Düğüm Onayı]--> [Zincire Ekleme]"
+    },
+    {
+      "heading": "Blok Zincir 2.0 ve Akıllı Sözleşmelerin Doğuşu",
+      "coreIdea": "Blok Zincir 1.0 finansal transferler için sağlam bir temel kursa da düşük işlem performansı, bulut entegrasyonundaki eksiklikler ve uygulama dağıtım zorlukları nedeniyle yalnızca para transferiyle sınırlı kalıyordu. Bu kısıtları aşmak amacıyla genel amaçlı ilk programlanabilir blok zincir ile Blok Zincir 2.0 dönemine geçildi. Blok Zincir 2.0'ın temel odağı salt kripto para üretmek değil, piyasa süreçlerini otomatikleştirmektir. Bu dönemin en önemli yeniliği olan akıllı sözleşmeler (smart contract), tarafların belirlediği kuralların bilgisayar koduna dönüştürülerek ağa dağıtıldığı ve koşullar sağlandığında noter veya mahkeme gibi üçüncü taraflara gerek kalmadan kendi kendini yürüten programlardır.",
+      "bulletPoints": [
+        "Blok Zincir 2.0, eşler arası yalnızca para değil her türlü varlık ve sertifika değişimine olanak sağlar.",
+        "Akıllı sözleşmeler insan tarafından okunabilir kuralların ağda çalışabilen koda derlenmesiyle hazırlanır.",
+        "Belirlenen şartlar oluştuğu anda kod otomatik devreye girer; kayıtlar mühürlü olduğu için manipüle edilemez.",
+        "Birbirini hiç tanımayan taraflar arasında bile alacakların ve yükümlülüklerin güvenli biçimde yürütülmesini sağlar."
+      ],
+      "examTip": "Yazılıda Blok Zincir 1.0 ile 2.0 arasındaki temel fark sorulursa: 1.0'ın finansal transfer odaklı, 2.0'ın ise akıllı sözleşmeler ve varlık değişimi odaklı programlanabilir yapı olduğunu yaz.",
+      "commonMistake": "Akıllı sözleşmeleri hukuki geçerliliği olan taranmış PDF belgeleri sanıp bunların kendi kendini çalıştıran bilgisayar programları olduğunu unutmak.",
+      "textDiagram": "[Sözleşme Şartları (İnsan Dili)] --> [Koda Derleme] --> [Blok Zincire Dağıtım]\n                                                              |\n[Aracısız Otomatik Ödeme/Teslim] <--- (Şart Sağlandı mı?) <---+"
+    },
+    {
+      "heading": "Genel Amaçlı Programlanabilir Blok Zincir: Dünya Bilgisayarı",
+      "coreIdea": "Genel amaçlı ilk programlanabilir blok zincir, mevcut ödeme sistemlerinin üzerine inşa edilmekle birlikte ağdaki binlerce bilgisayarın işlem gücü, depolama ve bant genişliği kaynaklarını tek bir sistem gibi birleştirerek 'Dünya Bilgisayarı' görevini üstlenir. Bu platform ekosistemdeki tüm aktörlere benzersiz adreslerle çalışan tek bir gerçek veri kaynağı sunarken aynı zamanda hiç kimsenin tek başına kapatamayacağı akıllı sözleşmeleri barındırır. İşleme dayalı bir durum makinesi (state machine) gibi çalışan sistemde bir durumdan diğerine geçmek için madencilik doğrulaması gerekir; 'Kanıt varsa blok geçerlidir' ilkesiyle doğrulanan her blok için madenciler ağın yerel birimi olan Ether ile ödüllendirilir.",
+      "bulletPoints": [
+        "Herkes İçin Bankacılık: İnternet erişimi olan herkes aracıya ihtiyaç duymadan finansal hizmetlere ulaşabilir.",
+        "Daha Özel Bir İnternet: Uygulamaları kullanmak için tüm kişisel kimlik bilgilerini paylaşmaya gerek kalmaz.",
+        "Sansüre Dayanıklılık: Hiçbir devlet veya şirket ağı kapatamaz ya da işlemleri tek taraflı engelleyemez.",
+        "Durum Makinesi: Girdilere bağlı işlemleri bloklarda gruplayıp doğrular ve ağı yeni bir duruma taşır."
+      ],
+      "examTip": "Testlerde genel amaçlı ilk programlanabilir blok zincirin neden 'Dünya Bilgisayarı' olarak anıldığı ve temel özelliklerinden hangisinin (örneğin 'Merkezî yönetim' şıkkının) yanlış olduğu sıkça sorulur.",
+      "commonMistake": "Dünya Bilgisayarı ifadesinin tek bir süper bilgisayarı anlattığını sanmak; oysa dünya genelindeki binlerce bağımsız düğümün birleşik gücünü ifade eder.",
+      "textDiagram": "DÜNYA BİLGİSAYARI İKİ ANA GÖREVİ:\n1. Tek Gerçek Kaynak: Halka açık, değiştirilemez paylaşımlı işlem veri tabanı\n2. Uygulama Altyapısı: Binlerce düğümün ortak CPU, depolama ve bant genişliği gücü\n\nDurum (State N) --[Geçerli İşlem + Madencilik Kanıtı]--> Durum (State N+1) + [Ether Ödülü]"
+    },
+    {
+      "heading": "Finansal Teknolojilerde (Fintech) Blok Zincir Uygulamaları",
+      "coreIdea": "Blok zincir teknolojisi geleneksel finansal teknolojilerde (Fintech) hız, maliyet ve güvenlik açısından köklü dönüşümler yaratmaktadır. Ödeme sistemleri, kitle fonlaması, yatırım yönetimi ve sigortacılığın yanı sıra finans sektöründeki başlıca uygulamalar beş grupta toplanır. Ticari finans platformları taraflar arası akıllı sözleşmelerle verimliliği artırırken, takas işlemleri ve sınır ötesi para transferleri aracıları devreden çıkararak maliyeti ve bekleme süresini düşürür. Ayrıca kredi raporlama süreçlerini manipülasyona karşı korur ve kişisel verileri açıkça sergilemeden hızlı dijital kimlik doğrulaması yapılmasına olanak verir.",
+      "bulletPoints": [
+        "Ticari Finans ve Takas: Akıllı sözleşmelerle ticari güveni artırır, takas maliyetlerini aşağı çeker.",
+        "Sınır Ötesi İşlemler: Bankalar arası aracı gecikmelerini ortadan kaldırarak hızlı ve düşük maliyetli transfer sunar.",
+        "Kredi Raporlama: Veri ihlallerine ve sahteciliğe kapalı, daha çok faktörü kapsayan güvenilir raporlar üretir.",
+        "Dijital Kimlik Doğrulama: Kullanıcı kimlik bilgilerini açıkça saklamadan finansal kurumlara hızlı doğrulama sağlar."
+      ],
+      "examTip": "Yazılı sınavda 'Fintech alanında blok zincir uygulamalarını 5 başlıkta yazınız' denirse Ticari Finans, Takas, Sınır Ötesi İşlemler, Kredi Raporlama ve Dijital Kimlik Doğrulama başlıklarını kısa açıklamalarıyla yaz.",
+      "commonMistake": "Fintech uygulamalarında blok zincirin kullanıcıların tüm T.C. kimlik veya özel bilgilerini açık metin olarak zincire yazdığını düşünmek.",
+      "textDiagram": "FINTECH'TE 5 BLOK ZİNCİR UYGULAMA ALANI:\n[1. Ticari Finans Platformları]  [2. Takas İşlemleri]  [3. Sınır Ötesi Transferler]\n[4. Kredi Raporlama İşlemleri]   [5. Dijital Kimlik Doğrulama]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi paranın temel özelliklerinden biri değildir?",
+      "options": [
+        "Taşınabilirlik",
+        "Bölünebilirlik",
+        "Bozdurulabilirlik",
+        "Dayanıklılık"
+      ],
+      "correctIndex": 2,
+      "explanation": "Paranın başlıca dört temel özelliği taşınabilirlik, dayanıklılık, bölünebilirlik ve genel kabul görmedir; bozdurulabilirlik bu özellikler arasında yer almaz."
+    },
+    {
+      "question": "Para politikasının amaçları kapsamında, işsizliğin 1 puan azaltılabilmesi için ekonominin yaklaşık 2,2 puan büyümesi gerektiğini ortaya koyan kavram hangisidir?",
+      "options": [
+        "Nash Dengesi",
+        "Okun Yasası",
+        "Turing Kuralı",
+        "Merkle Teoremi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ekonomik büyüme ile istihdam arasındaki ilişkiyi açıklayan Okun Yasası'na göre işsizlik oranındaki 1 puanlık düşüş yaklaşık 2,2 puanlık ekonomik büyümeyle sağlanır."
+    },
+    {
+      "question": "Aşağıdaki ifadelerden hangisi genel amaçlı ilk programlanabilir blok zincir (Blok Zincir 2.0) için söylenemez?",
+      "options": [
+        "Dünya Bilgisayarı olarak adlandırılır.",
+        "Akıllı sözleşmelerin çalıştırılmasına olanak sağlar.",
+        "Merkezî bir yönetim sunucusuna sahiptir.",
+        "Eşten-eşe Elektronik Nakit Ödeme Sistemi üzerine kurulmuştur."
+      ],
+      "correctIndex": 2,
+      "explanation": "Genel amaçlı ilk programlanabilir blok zincir merkezî bir yönetime sahip değildir; binlerce bağımsız düğüm üzerinde sansüre dayanıklı biçimde çalışır."
+    },
+    {
+      "question": "Blok zincir ağında önceki blokların özetleriyle geriye doğru ulaşılan ve ağa kaydedilen en ilk blok nasıl adlandırılır?",
+      "options": [
+        "Genesis bloku",
+        "Mempool bloku",
+        "Satoshi bloku",
+        "Soft fork bloku"
+      ],
+      "correctIndex": 0,
+      "explanation": "Her bloğun bir öncekine hash koduyla bağlanarak oluşturduğu zincirin en başındaki ilk bloğa Genesis Bloku denir."
+    },
+    {
+      "question": "Kripto para özel anahtarlarını Trezor veya Ledger gibi internete bağlı olmayan elektronik donanım cihazlarında saklayan cüzdan türü aşağıdakilerden hangisidir?",
+      "options": [
+        "Sıcak Cüzdan (Hot Wallet)",
+        "Soğuk Cüzdan (Cold Wallet)",
+        "Sanal Forex Cüzdanı",
+        "Genel Anahtar Havuzu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Soğuk cüzdanlar (donanım cüzdanları), özel anahtarları siber saldırılardan korumak amacıyla çevrimdışı elektronik cihazlarda saklar."
+    }
+  ]
+}

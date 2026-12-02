@@ -1,0 +1,159 @@
+{
+  "id": "12-bilisim-wtiy-u6",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı İçerik Yönetimi",
+  "unitNumber": 6,
+  "title": "Eklentiler",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Eklenti (Plugin) Kavramı ve Temel Eklenti Kategorileri",
+      "coreIdea": "Eklentiler, web tabanlı içerik yönetim sistemlerinin çekirdek yapısını bozmadan mevcut işlevleri genişleten veya siteye tamamen yeni özellikler kazandıran yazılım paketleridir. Ücretli ve ücretsiz pek çok seçeneği bulunan eklentiler sayesinde kodlama yapmadan güvenlik duvarı kurulabilir, sayfalar önbelleklenebilir veya randevu sistemi eklenebilir. Başlıca kategoriler arasında Güvenlik, Web/Görüntü Optimizasyonu, SEO, Google Analytics, Yedekleme, Önbelleğe Alma (Caching), İletişim Formları, Açılır Pencere (Pop-Up) ve Rezervasyon eklentileri yer alır.",
+      "bulletPoints": [
+        "Güvenlik ve Yedekleme eklentileri siber saldırıları engeller ve çökme anında sitenin hızla geri yüklenmesini sağlar.",
+        "Görüntü optimizasyonu eklentileri kaliteden ödün vermeden görselleri sıkıştırarak disk alanı ve yükleme hızı kazandırır.",
+        "Önbelleğe alma (Caching) eklentileri sayfaların statik kopyasını tutarak sunucu ile tarayıcı arasındaki trafiği azaltıp siteyi hızlandırır.",
+        "SEO eklentileri arama sonuçlarında üst sıralara çıkmayı desteklerken, Rezervasyon eklentileri müşteri randevularını planlar."
+      ],
+      "examTip": "Yazılı sınavda 3-4 farklı eklenti kategorisinin görevini açıklaman istenebilir: Caching (sayfanın statik kopyasıyla hızlandırma), SEO (organik trafik artırma) ve Görüntü Optimizasyonu (sıkıştırma) farklarını net yaz.",
+      "commonMistake": "Gereksiz her iş için onlarca eklenti yükleyip sitenin kaynak tüketimini ve açılış süresini artırmak.",
+      "textDiagram": "BAŞLICA WORDPRESS EKLENTİ KATEGORİLERİ\n  +---------------------+-----------------------------------------------+\n  | Kategori            | Temel Görevi                                  |\n  +---------------------+-----------------------------------------------+\n  | Güvenlik / Yedekleme| Saldırı engelleme ve kurtarma yedeği alma     |\n  | Caching (Önbellek)  | Statik kopya oluşturarak sayfayı hızlandırma  |\n  | Görüntü Optimizasyon| Görsel boyutunu kalite kaybı olmadan düşürme  |\n  | SEO & Analytics     | Arama sıralamasını yükseltme ve trafik izleme |\n  | Form / Pop-Up / Book| İletişim formu, açılır pencere, randevu alma  |\n  +---------------------+-----------------------------------------------+"
+    },
+    {
+      "heading": "Varsayılan Eklentiler (Akismet, Hello Dolly) ve Etkinleştirme",
+      "coreIdea": "WordPress kurulumu tamamlandığında Eklentiler -> Yüklü Eklentiler ekranında varsayılan olarak iki adet eklenti kurulu biçimde gelir: Akismet Anti-Spam ve Hello Dolly. Akismet Anti-Spam, sitelere otomatik bağlantı bırakan zararlı veya alakasız spam yorumları tespit edip filtrelerken; Hello Dolly etkinleştirildiğinde yönetim panelinin sağ üst köşesinde her sayfada rastgele İngilizce sözler gösterir. Bir eklentinin sisteme yüklenmiş olması çalışması için yetmez; çalışabilmesi için altındaki 'Etkinleştir' komutuyla aktif hale getirilmesi gerekir.",
+      "bulletPoints": [
+        "Yüklü eklentileri görmek için Yönetim Paneli -> Eklentiler -> Yüklü Eklentiler menü yolu takip edilir.",
+        "Hello Dolly eklentisi etkinleştirildiğinde yalnızca yönetim panelinin sağ üst köşesinde rastgele cümleler görüntüler.",
+        "Akismet Anti-Spam eklentisi backlink amaçlı otomatik bot yorumlarını spam olarak işaretler.",
+        "Aktif bir eklentiyi durdurmak için aynı listede eklentinin altındaki 'Etkisizleştir' bağlantısı kullanılır."
+      ],
+      "examTip": "Sınavda varsayılan iki eklenti olan 'Akismet Anti-Spam' (spam yorum engelleme) ile 'Hello Dolly' (yönetim paneli sağ üstünde rastgele söz gösterme) sıkça karşılaştırılır.",
+      "commonMistake": "Akismet eklentisinin otomatik mesaj gönderen bir sohbet eklentisi olduğunu sanmak veya eklentiyi kurduktan sonra Etkinleştir komutunu çalıştırmamak.",
+      "textDiagram": "VARSAYILAN EKLENTİLER VE DURUM GEÇİŞİ\n  [Yüklü Eklentiler]\n     |-- Hello Dolly       -> Yönetim paneli sağ üst köşesinde rastgele söz\n     +-- Akismet Anti-Spam -> İstenmeyen (spam) yorumları filtreler\n\n  Durum Döngüsü:  (Pasif) --[Etkinleştir]--> (Aktif) --[Etkisizleştir]--> (Pasif)"
+    },
+    {
+      "heading": "Akismet API Anahtarı Alma ve Yapılandırma Süreci",
+      "coreIdea": "Hello Dolly gibi basit eklentiler tek tıkla çalışırken, Akismet Anti-Spam gibi bulut veri tabanıyla haberleşen eklentilerin çalışabilmesi için bir API anahtarına ihtiyacı vardır. Akismet etkinleştirildikten sonra 'Akismet hesabınızı kurun' düğmesine basılarak resmi Akismet sitesine geçilir ve ticari olmayan kişisel siteler için 'Get Personal' seçeneğiyle ücret çubuğu sıfırlanarak ücretsiz kayıt yapılır. E-posta adresine gelen onay kodu doğrulandıktan sonra üretilen API anahtarı eklenti ayarlarındaki 'API anahtarını elle gir' alanına yapıştırılarak bağlantı tamamlanır.",
+      "bulletPoints": [
+        "Akismet yalnızca ticari olmayan kişisel bloglar ve eğitim projeleri için ücretsiz (Personal) API anahtarı sunar.",
+        "Kayıt sırasında e-posta, ad-soyad ve web sitesi adresi girilir; ticari faaliyet yapılmadığını belirten onay kutuları işaretlenir.",
+        "E-postaya gelen doğrulama kodu girildikten sonra kişiye özel API anahtarı üretilir.",
+        "Yönetim panelinde Yüklü Eklentiler -> Akismet -> Ayarlar yolundan API anahtarı kaydedilerek 'API anahtarı ile bağlan' tıklanır."
+      ],
+      "examTip": "Akismet'in çalışması için 'API anahtarı' gerektiği ve kişisel/ticari olmayan sitelerde ücretsiz lisans (Get Personal / ücret=0) ile alınabildiği sorularda sıkça çıkar.",
+      "commonMistake": "Akismet eklentisini yalnızca Etkinleştir butonuna basarak korumanın başladığını sanmak ve API anahtarı bağlantısını tamamlamamak.",
+      "textDiagram": "AKİSMET API ANAHTARI KURULUM ADIMLARI\n  1. Yüklü Eklentiler -> Akismet [Etkinleştir] -> [Akismet Hesabınızı Kurun]\n  2. Akismet Sitesi   -> Get Personal -> Ücreti 0 Yap -> Bilgiler & Onay Kutuları\n  3. E-posta Onayı    -> Gelen onay kodunu gir -> API Anahtarını Al\n  4. WordPress Paneli -> Akismet Ayarlar -> [API Anahtarını Elle Gir] -> Bağlan"
+    },
+    {
+      "heading": "Yeni Eklenti Arama, Uyumluluk Kontrolü, Silme ve Güncelleme",
+      "coreIdea": "İhtiyaca göre yeni bir eklenti yüklemek için Eklentiler -> Yeni Ekle sayfasındaki arama kutusu (örneğin 'classic editor') kullanılır; ancak kurulum öncesi 'Daha fazla detay' penceresinden eklentinin mevcut WordPress sürümüyle uyumlu olup olmadığı ve kullanıcı yorumları mutlaka incelenmelidir. Güvenlik açıklarını kapatmak ve performansı artırmak için eklentiler güncel tutulmalı, istenirse Yüklü Eklentiler ekranından 'Otomatik güncellemeleri etkinleştir' açılmalıdır. Ayrıca sistemde aktif olan bir eklenti doğrudan silinemez; silmek için önce etkisizleştirilmesi gerekir.",
+      "bulletPoints": [
+        "Kurulumdan önce eklentinin WordPress sürümüyle uyumluluğu, son güncelleme tarihi ve kullanıcı yorumları kontrol edilmelidir.",
+        "Örneğin Gutenberg yerine eski arayüzü kullanmak için 'classic editor' eklentisi kurulup etkinleştirilebilir.",
+        "Etkin durumdaki bir eklentinin altında 'Sil' komutu çıkmaz; önce 'Etkisizleştir', ardından 'Sil' tıklanmalıdır.",
+        "Bir eklenti silindiğinde ona ait tüm PHP dosyaları ve veritabanı ayarları sistemden kaldırılır."
+      ],
+      "examTip": "En sık çıkan doğru-yanlış sorusu: 'Etkin olan eklentiler doğrudan silinebilir mi?' -> YANLIŞ! Önce etkisizleştirilmeli, sonra silinmelidir.",
+      "commonMistake": "Eklentinin WordPress sürüm uyumunu kontrol etmeden kurmak veya aktif eklentinin altında neden 'Sil' butonu olmadığını anlayamamak.",
+      "textDiagram": "EKLENTİ SİLME VE OTOMATİK GÜNCELLEME KURALI\n  [Aktif Eklenti] --(Doğrudan Silinemez!)--> [Etkisizleştir] --> [Sil] (Kod+Ayar gider)\n\n  Güvenlik İçin: Yüklü Eklentiler -> [Otomatik güncellemeleri etkinleştir]"
+    },
+    {
+      "heading": "Eklenti Kodlarını Düzenleme ve Tema Türü Farkı",
+      "coreIdea": "WordPress eklentilerinin tamamı PHP programlama diliyle yazıldığı için açık kaynak yapısı sayesinde mevcut eklentilerin kodları da incelenip düzenlenebilir. Ancak kodda yapılacak en küçük bir sözdizimi hatası tüm web sitesinin çalışmayı durdurmasına yol açabileceğinden değişiklik öncesi mutlaka yedek alınmalıdır. Eklenti kod arayüzü klasik temalarda Eklentiler -> Eklenti Dosya Düzenleyicisi altındayken, blok tabanlı temalarda bu komut Araçlar menüsü altında yer alır.",
+      "bulletPoints": [
+        "Klasik temalarda yol: Eklentiler -> Eklenti Dosya Düzenleyicisi; Blok tabanlı temalarda yol: Araçlar -> Eklenti Dosya Düzenleyicisi.",
+        "Sağ üstteki 'Düzenlemek istediğiniz eklentiyi seçin' listesinden ilgili eklenti (ör. Hello Dolly) seçilip 'Seç' butonuna basılır.",
+        "Örneğin hello.php içindeki $lyrics değişkenindeki İngilizce sözler Türkçe atasözleriyle değiştirilip 'Dosyayı Güncelle' ile kaydedilebilir.",
+        "Eklenti kodlarını düzenlemek için hem PHP bilgisi hem de WordPress'in çalışma mantığına hakimiyet gerekir."
+      ],
+      "examTip": "Klasik tema ile Blok tabanlı tema arasındaki menü farkına dikkat et: Blok tabanlı temalarda Eklenti Dosya Düzenleyicisi 'Araçlar' menüsü altındadır!",
+      "commonMistake": "Blok tabanlı tema kullanırken Eklentiler menüsü altında Eklenti Dosya Düzenleyicisi'ni bulamayıp özelliğin kalktığını sanmak veya yedek almadan PHP kodu değiştirmek.",
+      "textDiagram": "EKLENTİ DOSYA DÜZENLEYİCİSİNE ERİŞİM FARKI\n  Klasik Tema       -> Eklentiler -> Eklenti Dosya Düzenleyicisi\n  Blok Tabanlı Tema -> Araçlar    -> Eklenti Dosya Düzenleyicisi\n                               |\n         Eklenti Seç (ör. Hello Dolly / hello.php) -> Düzenle -> [Dosyayı Güncelle]"
+    },
+    {
+      "heading": "wp-content/plugins Yapısı ve Ana Eklenti Dosyası Başlığı",
+      "coreIdea": "Sıfırdan kendi eklentisini geliştirmek isteyen bir yazılımcı, WordPress ana dizinindeki wp-content/plugins klasörü içine eklenti adıyla (örneğin selam-ver) yeni bir klasör oluşturmalıdır. Oluşturulan bu klasörün içinde klasörle birebir aynı ada sahip bir ana PHP dosyası (selam-ver.php) bulunması zorunludur. Bu PHP dosyasının en üstünde WordPress'in eklentiyi tanıması için Plugin Name, Description, Version, Author ve eklentileri birbirinden ayıran benzersiz Text Domain (Metin Alanı) başlık bilgilerinin yer alması gerekir.",
+      "bulletPoints": [
+        "Tüm eklentiler sunucuda wp-content/plugins/ dizini altında kendi klasörlerinde saklanır.",
+        "Ana eklenti dosyasının adı klasör adıyla aynı ve uzantısı .php olmalıdır (ör. kelime-say/kelime-say.php).",
+        "PHP dosyası başındaki yorum bloğu içinde Plugin Name, Version, Author, License ve Text Domain tanımlanır.",
+        "Text Domain (Metin Alanı) ve versiyon bilgileri, sisteme yüklenen eklentilerin çakışmadan ayırt edilmesini sağlar."
+      ],
+      "examTip": "Sınavda en çok test edilen üç kural: 1) Klasör yolu 'wp-content/plugins', 2) Ana dosya klasörle aynı adda ve '.php' uzantılı olmalı, 3) 'Text Domain' benzersiz tanımlayıcıdır.",
+      "commonMistake": "Klasör adıyla ana PHP dosya adını farklı vermek (ör. klasör selam-ver iken dosyayı index.php yapmak) veya Text Domain bilgisini eklemeyi unutmak.",
+      "codeExample": "Klasör ve Dosya Yapısı:\n  wp-content/plugins/selam-ver/selam-ver.php\n\n<?php\n/**\n * @package MEB\n */\n/*\nPlugin Name: Meb Selam Ver\nPlugin URI: http://meb.gov.tr/\nDescription: Yazıların altına selamlama metni ekler.\nVersion: 0.0.1\nAuthor: Meb\nLicense: GPLv2 or later\nText Domain: selam-ver\n*/"
+    },
+    {
+      "heading": "Özel Eklenti Kodlama: add_filter('the_content') Kancası",
+      "coreIdea": "WordPress'te özel eklenti yazarken çekirdek kodlara dokunmadan yazı içeriklerini değiştirmek için kanca (hook) mekanizması kullanılır. Örneğin yayımlanan yazıların başına veya sonuna otomatik metin, kelime sayısı, okuma süresi ya da dış bağlantı eklemek için `add_filter('the_content', 'fonksiyonAdi')` kancası tanımlanır. Yazılan fonksiyon içinde `is_single() && is_main_query()` koşulu kontrol edilerek değişikliğin yalnızca tekil yazı ekranının ana sorgusunda çalışması sağlanır ve güncellenmiş `$content` döndürülür.",
+      "bulletPoints": [
+        "`add_filter('the_content', 'fonksiyon')` kancası, yazı içeriği ekrana basılmadan önce onu yakalayıp değiştirme imkânı verir.",
+        "`is_single() && is_main_query()` kontrolü, eklenti çıktısının ana sayfa veya yan bileşenlerde istenmeyen yerlerde çıkmasını önler.",
+        "Kelime sayısı hesaplamak için `sizeof(explode(\" \", $content))`, okuma süresi için `ceil($kelimeSayisi / 120)` ifadeleri kullanılabilir.",
+        "Kod tamamlandıktan sonra Yüklü Eklentiler ekranından eklenti etkinleştirilerek yazı ön yüzünde test edilir."
+      ],
+      "examTip": "Uygulama sınavında `add_filter('the_content', ...)` kancasının görevini, `return $content . ...` ile sona veya `return ... . $content` ile başa ekleme farkını mutlaka bil.",
+      "commonMistake": "Fonksiyonun sonunda `return $content;` satırını yazmayı unutarak sitedeki tüm yazı içeriklerinin ekranda boş görünmesine yol açmak.",
+      "codeExample": "<?php\n// Yazıların başına kelime sayısı ve yaklaşık okuma süresi ekleyen eklenti\nadd_filter('the_content', 'kelimeSay');\n\nfunction kelimeSay($content) {\n    if (is_single() && is_main_query()) {\n        $kelimeSayisi = sizeof(explode(\" \", $content));\n        $sure = ceil($kelimeSayisi / 120);\n        return \"<p>Bu yazıda <i>\" . $kelimeSayisi . \"</i> kelime vardır (\" . $sure . \" dk).</p>\" . $content;\n    }\n    return $content;\n}"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Ziyaretçilerin görüntülediği sayfaların statik bir kopyasını oluşturarak sonraki isteklerde sunucu trafiğini azaltan ve sitenin açılış hızını artıran eklenti kategorisi hangisidir?",
+      "options": [
+        "Açılır Pencere (Pop-Up) Eklentileri",
+        "Önbelleğe Alma (Caching) Eklentileri",
+        "Rezervasyon (Booking) Eklentileri",
+        "İletişim Formu Eklentileri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önbelleğe alma (Caching) eklentileri, sayfaların statik kopyalarını saklayarak tarayıcı ile sunucu arasındaki veri alışverişini azaltır ve sayfaların çok daha hızlı açılmasını sağlar."
+    },
+    {
+      "question": "WordPress yönetim panelinde aktif (çalışır) durumda olan bir eklentiyi sistemden kaldırmak isteyen bir yönetici öncelikle hangi işlemi yapmalıdır?",
+      "options": [
+        "Eklentiyi doğrudan Sil komutuna tıklayarak kaldırmalıdır.",
+        "Eklentiyi öncelikle Etkisizleştir komutuyla pasif hale getirmelidir.",
+        "Eklenti kodlarını Hello Dolly ile değiştirmelidir.",
+        "Site başlığını boş bırakmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "WordPress'te etkin durumdaki bir eklenti doğrudan silinemez; silme seçeneğinin çıkması için önce Etkisizleştir komutuna basılmalıdır."
+    },
+    {
+      "question": "Blok tabanlı bir WordPress teması kullanılırken kurulu eklentilerin PHP kodlarını düzenlemek için 'Eklenti Dosya Düzenleyicisi' komutu hangi ana menü altında yer alır?",
+      "options": [
+        "Ayarlar",
+        "Araçlar",
+        "Görünüm",
+        "Kullanıcılar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Klasik temalarda Eklentiler menüsü altında bulunan Eklenti dosya düzenleyicisi, blok tabanlı temalarda Araçlar menüsünün altında yer alır."
+    },
+    {
+      "question": "Özel bir WordPress eklentisi geliştirilirken eklenti klasörü ve ana PHP dosyası sunucudaki hangi dizin içinde oluşturulmalıdır?",
+      "options": [
+        "wp-admin/plugins",
+        "wp-includes/themes",
+        "wp-content/plugins",
+        "wp-content/uploads"
+      ],
+      "correctIndex": 2,
+      "explanation": "WordPress'teki tüm eklentiler wp-content/plugins klasörü altında, klasörle aynı ada sahip .php uzantılı ana dosyayla birlikte barındırılır."
+    },
+    {
+      "question": "Bir eklentide yayımlanan yazı içeriğinin başına veya sonuna otomatik metin eklemek için hangi WordPress filtre kancası kullanılır?",
+      "options": [
+        "add_filter('the_content', ...)",
+        "add_filter('wp_login', ...)",
+        "remove_action('wp_head', ...)",
+        "define('WP_DEBUG', ...)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yazı içeriğini ekrana basılmadan önce yakalayıp başına ya da sonuna otomatik metin/bağlantı eklemek için the_content filtre kancası kullanılır."
+    }
+  ]
+}

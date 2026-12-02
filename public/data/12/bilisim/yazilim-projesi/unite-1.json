@@ -1,0 +1,185 @@
+{
+  "id": "12-bilisim-yp-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Yazılım Projesi",
+  "unitNumber": 1,
+  "title": "Proje Hazırlık",
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "heading": "Yazılım Projesi Kavramı, Fizibilite Çalışması ve Uygulama Süreci",
+      "coreIdea": "Yazılım projeleri; fiziksel yapılardan farklı olarak soyut, karmaşık ve değişime açık bir doğaya sahiptir. İnşaat veya üretim projelerinde süre, maliyet ve çıktı en başta daha net öngörülebilirken; yazılımda yapılacak ufak bir kural değişikliği birbirine bağlı pek çok modülü etkileyip yeniden kodlama gerektirebilir. Bu nedenle geliştirme başlamadan önce mutlaka fizibilite (yapılabilirlik) çalışması yürütülür: projenin müşteri ihtiyaçlarına, bütçeye, kullanılabilirliğe, teknik altyapıya ve telif/yasal düzenlemelere uygun olup olmadığı araştırılır. Fizibilite onayı alındıktan sonra kullanıcı ihtiyaçlarının saptanmasından bakım aşamasına uzanan yazılım projesi uygulama süreci başlar; herhangi bir adımda yapılan eksiklik önceki aşamalara geri dönülmesine ve sürenin uzamasına yol açar.",
+      "bulletPoints": [
+        "Fizibilite çalışmasında beş temel ölçüt incelenir: ihtiyaçlar, maliyet, kullanılabilirlik, teknik/yöntem yeterliliği ve yasal uygunluk (telif hakları).",
+        "Telif hakkını ihlal eden veya mevcut teknik imkânlarla geliştirilemeyen projeler hazırlık aşamasında elenir.",
+        "Yazılım projesi uygulama sürecinin temel hedefi, kullanıcı beklentilerini karşılayan kaliteli ürünü en makul sürede teslim etmektir.",
+        "Süreç genel olarak planlama, tasarım, kodlama, test ve bakım adımlarından oluşur; testte fark edilen bir gereksinim değişikliği planlamaya geri dönüş gerektirir."
+      ],
+      "examTip": "Okul yazılılarında fizibilite çalışmasının beş temel ölçütü ve yazılım projelerini diğer projelerden ayıran soyut/karmaşık yapı mutlaka sorulur.",
+      "commonMistake": "Yazılım geliştirmeyi yalnızca bilgisayarda kod yazmaktan ibaret sanıp fizibilite ve hazırlık aşamalarını atlamak.",
+      "textDiagram": "HAZIRLIK VE UYGULAMA SÜRECİ AKIŞI\n\n  [Fikir / Talep]\n         |\n         v\n  [Fizibilite Kontrolü] ---> İhtiyaç + Maliyet + Kullanılabilirlik + Teknik + Yasal Uygunluk\n         | (Onaylanırsa)\n         v\n  [Planlama] --> [Tasarım] --> [Kodlama] --> [Test] --> [Yayın & Bakım]\n      ^             ^             |            |\n      |_____________|_____________|____________| (Hata veya yeni istek olursa ilgili adıma dönüş)"
+    },
+    {
+      "heading": "Planlama Aşaması: Kapsam, İş Bölümü ve Proje Takvimi",
+      "coreIdea": "Planlama, yazılım geliştirme sürecinin ilk ve yönlendirici basamağıdır. Küçük bir deneme uygulaması doğrudan kodlanabilir ancak orta ve büyük ölçekli bir projeye plansız başlamak kısa sürede karmaşaya sürükler. Bu aşamada önce müşterinin temel ihtiyaçları dinlenir, ardından projenin neleri kapsayıp neleri kapsamayacağı (sınırları) netleştirilir. Koordinasyonu yürütecek proje lideri ve takım lideri seçilir; ekip üyeleri arasında görev paylaşımı yapılır. Son olarak maliyet, kaynak ve süre hesaplanarak işlerin başlangıç-bitiş günlerini gösteren proje uygulama takvimi hazırlanır.",
+      "bulletPoints": [
+        "Telefon Rehberi örneğinde temel ihtiyaçlar 'tek bilgisayarda çalışan masaüstü rehber ve kişi gruplama' iken proje sınırları 'kişi/grup ekleme, silme, güncelleme, listeleme ve arama' işlemleridir.",
+        "Planlama aşamasında proje ve takım liderlerinin belirlenmesi, iş takibini ve ekip içi iletişimi düzenler.",
+        "Proje uygulama takviminde her iş kaleminin sorumlusu, süresi, başlangıç ve bitiş günü açıkça yazılır (örneğin 10 iş günlük takvim).",
+        "Kapsam sınırları baştan çizilmezse proje ilerledikçe eklenen kontrolsüz talepler zaman ve maliyet aşımına neden olur."
+      ],
+      "examTip": "Uygulama sınavlarında verilen bir senaryo için 'Müşterinin Temel İhtiyaçları' ile 'Projenin Sınırları' maddelerini ayrı ayrı yazman istenebilir.",
+      "commonMistake": "Proje takvimindeki tüm görevleri sırayla tek kişiye yazmak; tasarım ile arayüz çalışması gibi bağımsız işler paralel yürütülebilir.",
+      "textDiagram": "PLANLAMA AŞAMASI ÇIKTILARI (ÖRNEK: 10 İŞ GÜNLÜK TAKVİM)\n\n  1. Müşteri İhtiyaçları  -->  2. Proje Sınırları  -->  3. Ekip & İş Bölümü  -->  4. Maliyet & Takvim\n\n  +----+----------------------------------+-----------------+------+-----------+\n  | No | Proje Bölümü                     | Sorumlu         | Süre | Gün Aralığı|\n  +----+----------------------------------+-----------------+------+-----------+\n  | 1  | Risk yönetimi ve analizi         | Öğrenci1, 2     | 2 g  | 1 - 2     |\n  | 2  | Gereksinim analizi               | Öğrenci1, 2     | 3 g  | 3 - 5     |\n  | 3  | Sistem modelleme & ER şemaları   | Öğrenci1        | 2 g  | 6 - 7     |\n  | 4  | Arayüzlerin tasarımı             | Öğrenci2        | 2 g  | 6 - 7     |\n  | 5  | Veri tabanı & Kodlama & Test     | Öğrenci1, 2     | 2 g  | 9 - 10    |\n  +----+----------------------------------+-----------------+------+-----------+"
+    },
+    {
+      "heading": "Yazılım Projesinde Risk Yönetimi ve Önlem Stratejileri",
+      "coreIdea": "Risk, yazılımın geliştirilmesini veya sağlıklı çalışmasını aksatma ihtimali bulunan her türlü durumdur. Risk yönetimi ise bu tehlikeleri sorun büyümeden önce yakalamak, etkisini ölçmek ve önlem almak amacıyla yürütülen planlı çalışmadır. Yanlış süre ve maliyet tahmini, süreç ortasında değişen müşteri talepleri, ekip eksikliği veya hatalı tasarım tüm projelerde görülebilen yaygın risklerdir. Süreç dört aşamada ilerler: risklerin belirlenmesi, gerçekleşme olasılığı ile proje etkisinin analiz edilip önceliklendirilmesi, azaltıcı eylem planının hazırlanması ve uygulama boyunca düzenli izlenip gerekirse güncellenmesi.",
+      "bulletPoints": [
+        "Risk Tanımlama adımında projeyi içten veya dıştan aksatabilecek olasılıklar listelenir.",
+        "Risk Analizi ve Sıralama adımında her riskin olma olasılığı ile projeye vereceği zararın büyüklüğü değerlendirilerek öncelik verilir.",
+        "Risk Planlaması adımında yüksek öncelikli riskler için somut önlemler belirlenir (örneğin telefon numarası tekrarını önlemek için veri tabanında Unique Key tanımlamak).",
+        "Risk İzleme ve Kontrol adımında alınan önlemlerin işe yarayıp yaramadığı belirli aralıklarla denetlenir ve belgelenir."
+      ],
+      "examTip": "Risk yönetiminin 4 adımını (Tanımlama, Analiz/Sıralama, Planlama, İzleme/Kontrol) ve bir risk tablosu örneğini yazılı için ezbere bil.",
+      "commonMistake": "Risk yönetimini sadece planlama haftasında bir kez yapılıp rafa kaldırılan bir belge sanmak; oysa izleme proje boyunca sürer.",
+      "textDiagram": "RİSK YÖNETİMİ DÖNGÜSÜ VE ÖRNEK RİSK TABLOSU\n\n  [1. Risk Tanımlama] --> [2. Analiz & Sıralama] --> [3. Eylem Planlama] --> [4. İzleme & Kontrol]\n         ^                                                                          |\n         |____________________ (Yeni risk çıkarsa veya önlem yetmezse) _____________|\n\n  Örnek Riskler (Telefon Rehberi):\n   - Aynı numaranın tekrar kaydedilmesi  | Olasılık: Orta   | Etki: Yüksek | Önlem: Unique Key\n   - Numara alanına harf girilmesi       | Olasılık: Yüksek | Etki: Orta   | Önlem: Giriş doğrulama\n   - Aynı ad-soyad kişilerin karışması   | Olasılık: Orta   | Etki: Orta   | Önlem: Unvan/takma ad alanı"
+    },
+    {
+      "heading": "Gereksinim Analizi ve Kullanım Durumu (Use Case) Diyagramları",
+      "coreIdea": "Tasarım çizimlerine geçmeden önce ne üretileceğinin tam anlaşılması için gereksinim analizi yapılır. İhtiyaçların eksik veya yanlış saptanması, devamındaki tüm tasarım ve kodlamanın hatalı kurulmasına neden olur. Analiz sürecinde müşteri ve son kullanıcılarla görüşülerek beklentiler toplanır, uygulanabilirlik değerlendirilir, ürün işlevleri (kullanıcı senaryoları ve Use Case diyagramları ile) çıkarılır, gerekli donanım/yazılım ortamı ile performans ve güvenlik ölçütleri belirlenir. Tüm bu kararların açık ve anlaşılır biçimde belgelenmesi, proje tesliminde yaşanabilecek anlaşmazlıkların da önüne geçer.",
+      "bulletPoints": [
+        "Gereksinim analizi hem müşteri/işlev gereksinimlerini (örneğin internet gerektirmeyen masaüstü form uygulaması, zorunlu alan uyarısı, A-Z sıralama) hem de sistem gereksinimlerini (Windows, .NET Framework, MySQL, Connector/NET) kapsar.",
+        "Use Case (Kullanım Durumu) diyagramları, sistemdeki aktörlerin (kullanıcıların) programla hangi işlemleri gerçekleştireceğini görsel olarak özetler.",
+        "Zorunlu alanlar (ad, soyad, ilk telefon, grup) ve isteğe bağlı alanlar (ikinci telefon, e-posta) gereksinim belgesinde netleştirilir.",
+        "Belgelendirilmiş gereksinimler, proje sonundaki testlerin de başlıca kontrol ölçütünü oluşturur."
+      ],
+      "examTip": "Okul sınavlarında 'Müşteri gereksinimi' ile 'Sistem gereksinimi' farkı ve 'Use Case diyagramı neyi gösterir?' sorusu sıkça çıkar.",
+      "commonMistake": "Gereksinim analizini sözlü görüşmeyle bırakıp yazılı belgeye dökmemek; bu durum teslimde 'biz bunu istememiştik' sorununa yol açar.",
+      "textDiagram": "GEREKSİNİM ANALİZİ VE USE CASE YAPISI\n\n  Gereksinim Analizi Adımları:\n  1. İhtiyaçları Topla -> 2. Uygunluğu Analiz Et -> 3. İşlevleri Belirle (Use Case)\n  4. Donanım/Yazılım Belirle -> 5. Performans/Güvenlik -> 6. Belgele -> 7. Doğrula\n\n  Telefon Rehberi Use Case Özeti:\n                  +-----------------------------------------+\n    (Kullanıcı) --|--> Kişi Ekle / Sil / Güncelle / Ara     |\n                  |--> Kişileri A-Z ve Gruba Göre Listele   |\n                  |--> Grup Ekle / Sil / Güncelle / Listele |\n                  +-----------------------------------------+"
+    },
+    {
+      "heading": "Fiziksel ve Mantıksal Tasarım, ER Şemaları, Sınıf ve Veri Akış Diyagramları",
+      "coreIdea": "Tasarım adımı, projenin nasıl inşa edileceğinin kodlama öncesinde netleştirildiği aşamadır ve ikiye ayrılır: son kullanıcının gördüğü ekran ve bileşenleri içeren fiziksel tasarım ile arka plandaki yazılım mimarisini ve veri yapısını kuran mantıksal tasarım. Bu iki katmanın birbirine sıkı sıkıya bağlı olmaması, ileride yapılacak arayüz veya altyapı değişikliklerinde projeye esneklik kazandırır. Sistemi paydaşlara anlaşılır kılmak için UML (Birleşik Modelleme Dili) araçlarından yararlanılır: veri varlıkları ve ilişkileri için Varlık İlişki (ER) Şemaları, nesne yapısı ve metotlar için Sınıf Diyagramları, bilginin sistemdeki dolaşımı için Veri Akış Diyagramları (DFD) ve ekran taslakları hazırlanır.",
+      "bulletPoints": [
+        "Varlık İlişki (ER) Şeması; varlık sınıflarını (dikdörtgen), öznitelikleri (elips), birincil anahtarları (altı çizili) ve aralarındaki bağıntıyı (eşkenar dörtgen) gösterir.",
+        "Sınıf Diyagramı; sınıfları (örneğin Kisi ve Grup), sınıflara ait özellikleri, metotları ve sınıflar arasındaki bağlantıları tanımlar.",
+        "Veri Akış Diyagramı (DFD); verinin kullanıcıdan alınıp işlem birimlerinden ve veri depolarından nasıl geçtiğini gösterir.",
+        "Tasarım aşamasındaki hataları kodlamadan önce düzeltmek çok daha ucuzdur; kodlama sonrası tasarıma dönmek maliyeti artırır."
+      ],
+      "examTip": "ER şemasında hangi şeklin neyi temsil ettiği (varlık, öznitelik, bağıntı, birincil anahtar) ve fiziksel-mantıksal tasarım farkı yazılılarda kilit sorudur.",
+      "commonMistake": "Veri tabanı tablolarını ve arayüz çizimlerini doğrudan kod yazarken doğaçlama kurgulamak.",
+      "textDiagram": "SİSTEM MODELLEME DİYAGRAMLARI (TELEFON REHBERİ ÖRNEĞİ)\n\n  1) Varlık İlişki (ER) Şeması:\n     [KİŞİ] ---< (Aittir / Bulunur) >--- [GRUP]\n      - kisi_id (PK, altı çizili)         - grup_id (PK, altı çizili)\n      - ad, soyad, tel1, tel2, mail       - grup_adi\n\n  2) Sınıf Diyagramı:\n     +-------------------+          +-------------------+\n     |       Kisi        |          |       Grup        |\n     +-------------------+          +-------------------+\n     | + Ad, Soyad, Tel1 |<>------- | + GrupAdi         |\n     +-------------------+          +-------------------+\n     | + Ekle(), Sil()   |          | + Ekle(), Sil()   |\n     | + Guncelle()      |          | + Listele()       |\n     +-------------------+          +-------------------+"
+    },
+    {
+      "heading": "Kodlama Aşaması: Ön/Arka Yüz Ayrımı ve Etkin Kod Yazım Kuralları",
+      "coreIdea": "Tasarım onaylandıktan sonra ürünün hayata geçirildiği kodlama aşamasına geçilir. Büyük veya küçük fark etmeksizin projelerde ön yüz (kullanıcının gördüğü formlar/arayüz) ile arka yüz (sunucu, iş mantığı ve veri tabanı işlemleri) birbirinden bağımsız kodlanmalıdır; böylece arayüz değiştiğinde veri tabanı kodları bozulmaz. Kodun sadece çalışması yeterli değildir; başka geliştiriciler tarafından da kolay okunup bakımı yapılabilmesi için etkin kod yazım stiline (temiz kod ilkelerine) uyulmalıdır.",
+      "bulletPoints": [
+        "Anlamlı isimlendirme yapılmalıdır: sınıf adları isim türünde (Urun, Kisi), metot adları ise fiil türünde (Kaydet, Sil, Listele) seçilmelidir.",
+        "Tekrarlanan işler metotlara bölünmeli ve her metodun tek bir net görevi olmalıdır.",
+        "Gereksiz kodlardan kaçınılmalı, uygun algoritmalar seçilmeli, önemli noktalara açıklama satırları eklenmelidir.",
+        "Orta ve büyük projelerde Nesne Yönelimli Programlama (OOP), uygun tasarım desenleri, hata yönetimi (try-catch) ve versiyon kontrol sistemi kullanılmalıdır."
+      ],
+      "examTip": "Yazılılarda sınıf ve metot isimlendirme kuralı ('Urun' vs 'Kaydet') ile etkin kod yazım stillerinin neler olduğu sıkça test edilir.",
+      "commonMistake": "Tüm veri tabanı sorgularını ve iş kurallarını tek bir form sınıfının veya tek bir buton olayının içine yığmak.",
+      "codeExample": "// Etkin kod yazım stiline uygun C# sınıf ve metot yapısı\npublic class Kisi\n{\n    // Anlamlı özellik isimleri\n    public int KisiId { get; set; }\n    public string Ad { get; set; }\n    public string Soyad { get; set; }\n    public string Telefon1 { get; set; }\n\n    // Fiil türünde, tek görevli metot ve hata yönetimi\n    public bool Kaydet()\n    {\n        try\n        {\n            // Veritabanı ekleme işlemi burada yürütülür\n            return true;\n        }\n        catch (Exception ex)\n        {\n            // Hata programın çökmesini engeller ve yönetilir\n            return false;\n        }\n    }\n}"
+    },
+    {
+      "heading": "Veri Tabanı Bağlantısı, CRUD Mimarisi ve Form Kontrolleri",
+      "coreIdea": "Telefon Rehberi projesinde veri tabanı bağlantısı tek merkezden yönetilmek üzere 'VeritabaniBaglantisi' adlı ayrı bir sınıfta toplanır ve bağlantı cümlesi 'App.config' dosyasında saklanır. Bu sayede uygulama başka bir bilgisayara kurulduğunda kodları yeniden derlemeden yalnızca yapılandırma dosyasını güncellemek yeterli olur. Varlıkları temsil eden 'Kisi' ve 'Grup' sınıfları ADO.NET teknolojisiyle ekleme, silme, güncelleme, listeleme ve arama metotlarını barındırır; form ekranlarındaki Load, Click ve TextChanged olayları ise sadece bu metotları çağırır.",
+      "bulletPoints": [
+        "Veri girişinden önce 'KayitKontrol' gibi bir doğrulama metoduyla zorunlu alanların boş bırakılmaması sağlanır.",
+        "Telefon numarası kutularında KeyPress olayıyla rakam ve silme tuşu dışındaki karakter girişi engellenir.",
+        "İşlem sonrasında form alanlarını sıfırlamak için tekrar kullanılabilir 'FormuTemizle' metodu yazılır.",
+        "Proje yayına alınmadan önce deneme kayıtlarını temizleyip otomatik artan ID değerini 1'den başlatmak için 'TRUNCATE TABLE tablo_adi' komutu kullanılır."
+      ],
+      "examTip": "Bağlantı cümlesinin neden 'App.config' dosyasında tutulduğunu ve yayın öncesi 'TRUNCATE TABLE' komutunun ne işe yaradığını mutlaka bil.",
+      "commonMistake": "Veri tabanı bağlantı dizesini her formun içinde ayrı ayrı metin olarak yazmak; sunucu değişince her yeri tek tek düzeltmek gerekir.",
+      "codeExample": "// App.config üzerinden bağlantı alma ve giriş doğrulama mantığı\npublic class VeritabaniBaglantisi\n{\n    public static string BaglantiCumlesi()\n    {\n        // Bağlantı dizesi App.config'den okunur\n        return ConfigurationManager.ConnectionStrings[\"RehberDb\"].ConnectionString;\n    }\n}\n\n// Form tarafında zorunlu alan kontrolü örneği\nprivate bool KayitKontrol()\n{\n    if (string.IsNullOrWhiteSpace(txtAd.Text) || string.IsNullOrWhiteSpace(txtTel1.Text))\n    {\n        MessageBox.Show(\"Ad ve birinci telefon alanı boş bırakılamaz!\");\n        return false;\n    }\n    return true;\n}"
+    },
+    {
+      "heading": "Test, Kurulum (Setup), Bakım ve Yazılım Geliştirme Süreç Modelleri",
+      "coreIdea": "Kodlama bittiğinde proje henüz teslimata hazır değildir; tüm işlevlerin ve güvenliğin sınandığı test aşamasına geçilir. Geliştirici testlerinden sonra müşteri gerçek senaryolarla Kullanıcı Kabul Testi (UAT) yapar. Onay alındıktan sonra uygulama kurulum dosyası (Setup) hâline getirilerek yayımlanır. Yayın sonrasını kapsayan bakım aşamasında ise yeni çıkan hatalar düzeltilir ve müşteri taleplerine göre yazılıma iyileştirmeler eklenir. Projenin büyüklüğüne ve ekip yapısına göre tüm bu süreç Şelale, V Modeli, Sarmal, Prototipleme, Yinelemeli, Artımlı veya Çevik (Scrum, Kanban, XP) gibi süreç modellerinden biriyle yönetilebilir.",
+      "bulletPoints": [
+        "Testte yakalanan hatalar hangi aşamadan kaynaklanıyorsa (analiz, tasarım veya kodlama) o adıma dönülerek düzeltilir.",
+        "İyi tasarlanmış ve temiz kodlanmış bir yazılımın bakım maliyeti düşük, yeni özellik eklemesi kolaydır.",
+        "Klasik süreç modelleri arasında Kodla ve Düzelt, Şelale (Waterfall), V Modeli, Sarmal (Spiral), Prototipleme, Yinelemeli ve Artımlı modeller bulunur.",
+        "Çevik (Agile) modeller arasında Scrum, Kanban ve XP (Extreme Programming) yer alır; değişen gereksinimlere hızlı uyum sağlar."
+      ],
+      "examTip": "Yazılımın hangi aşamadan sonra yayımlanabileceği (Test) ve süreç modellerinin isimleri (özellikle Çevik altındaki Scrum, Kanban, XP) sınavlarda sık sorulur.",
+      "commonMistake": "Program geliştirici bilgisayarında hatasız derlendiği anda kullanıcı kabul testi ve kurulum testi yapmadan teslim etmek.",
+      "textDiagram": "TEST -> YAYIN -> BAKIM VE SÜREÇ MODELLERİ\n\n  [Kodlama Bitişi] --> [İşlev & Güvenlik Testleri] --> [Kullanıcı Kabul Testi]\n                                                              |\n                                                              v\n  [Bakım (Hata Giderme / İyileştirme)] <-- [Setup ile Kurulum ve Yayın]\n\n  Başlıca Süreç Modelleri:\n   * Doğrusal / Planlı : Şelale (Waterfall), V Modeli\n   * Risk & Döngü Odaklı: Sarmal (Spiral), Prototipleme, Yinelemeli, Artımlı\n   * Çevik (Agile)     : Scrum, Kanban, XP (Extreme Programming)"
+    },
+    {
+      "heading": "Proje Sonuç Raporu Bölümleri ve Proje Sunumu Teknikleri",
+      "coreIdea": "Yazılım teslim edildiğinde süreci baştan sona belgeleyen tutarlı ve anlaşılır bir proje sonuç raporu hazırlanır. Teknik bilgisi olmayan yöneticilerin bile okuyabileceği sadelikte yazılan bu rapor; ileride projeyi devralacak yeni bakım ekiplerinin sistemi hızla tanımasını sağlar. Rapor genel olarak Giriş, Araçlar ve Yöntemler, Sonuç, Sözlük ve Kaynakça bölümlerinden oluşur (büyük projelerde başa İçindekiler eklenir). Raporun ardından paydaşlara yapılan proje sunumunda ise metni ekrandan okumak yerine dinleyici odaklı, görsellerle desteklenmiş, prova edilmiş ve soru-cevaplara hazır bir anlatım sergilenir.",
+      "bulletPoints": [
+        "Giriş bölümünde projenin amacı, kapsamı, çözdüğü problem ve kullanıcıya sağladığı faydalar sade dille özetlenir.",
+        "Araçlar ve Yöntemler bölümünde kullanılan IDE, dil, veri tabanı (ör. Visual Studio, C#, MySQL, ADO.NET), diyagramlar ve çalışma mantığı anlatılır.",
+        "Sonuç bölümünde hedeflere ne kadar ulaşıldığı, test çıktıları, mevcut ürün eksiklikleri ve geliştirme önerileri paylaşılır.",
+        "Sunum sırasında ekrandan veya kâğıttan birebir okuma yapılmaz; ana mesaj korunur, göz teması ve beden dili etkin kullanılır."
+      ],
+      "examTip": "Proje raporunun 5 temel bölümü (Giriş, Araçlar ve Yöntemler, Sonuç, Sözlük, Kaynakça) ile sunumda yapılmaması gereken hatalar yazılıların favori sorularıdır.",
+      "commonMistake": "Sunum slaytlarını tüm rapor metniyle doldurup sunum boyunca slayttan okuyarak dinleyiciyle göz temasını koparmak.",
+      "textDiagram": "PROJE SONUÇ RAPORU İSKELETİ VE SUNUM KURALLARI\n\n  Rapor Bölümleri:\n  [İçindekiler (Büyük Projede)] -> [1. Giriş] -> [2. Araçlar ve Yöntemler]\n  -> [3. Sonuç & Eksiklikler] -> [4. Sözlük] -> [5. Kaynakça]\n\n  Etkili Sunum Kontrol Listesi:\n   [✓] Ana mesaj ve dinleyici kitlesine uygun sade içerik\n   [✓] Az metin, anlamlı grafik ve ekran görselleri\n   [✓] Ses/ışık kontrolü ve önceden prova\n   [✗] Ekrandan veya eldeki nottan birebir okuma!"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir yazılım projesi geliştirme fikri ortaya çıktığında, diğer teknik ve tasarım adımlarına geçmeden önce projenin maliyet, teknik yeterlilik ve yasalara uygunluk açısından yapılabilirliğini incelemek için yapılan ilk çalışma hangisidir?",
+      "options": [
+        "Fizibilite çalışması",
+        "Kullanıcı kabul testi",
+        "Varlık ilişki şeması çizimi",
+        "Kurulum paketi oluşturma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proje hazırlık aşamasında ilk olarak ihtiyaçlar, maliyet, kullanılabilirlik, teknik yeterlilik ve yasal uygunluğu ölçen fizibilite çalışması yapılır."
+    },
+    {
+      "question": "Etkin kod yazım stili ve temiz kod kurallarına göre aşağıdaki yaklaşımlardan hangisi hatalıdır?",
+      "options": [
+        "Sınıf adlarında isim, metot adlarında ise fiil türünde anlamlı kelimeler seçmek",
+        "Projedeki tüm veri tabanı ve arayüz kodlarını tek bir sınıfın içine toplamak",
+        "Tekrar eden işlemleri tek sorumluluk taşıyan ayrı metotlara bölmek",
+        "Veri tabanı bağlantı dizesini App.config gibi bir yapılandırma dosyasında tutmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tüm kodları tek bir sınıfa yazmak kodun okunabilirliğini ve bakımını bozar; ön yüz ile arka yüz ayrı sınıflara bölünmelidir."
+    },
+    {
+      "question": "Telefon Rehberi projesinde aynı telefon numarasının birden fazla kişiye kaydedilmesini engellemek için risk yönetimi tablosunda belirlenen teknik önlem aşağıdakilerden hangisidir?",
+      "options": [
+        "Veri tabanında ilgili alanı Unique Key (Tekil Anahtar) olarak tanımlamak",
+        "Tüm kayıtları her açılışta TRUNCATE TABLE ile sıfırlamak",
+        "Kullanıcıya sadece masaüstü kısayolu oluşturmak",
+        "Programı yalnızca şelale modeliyle kodlamak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tekrarlı numara kaydını önlemek için veri tabanı tablosunda numara sütununa Unique Key (Tekil Anahtar) kısıtlaması eklenir."
+    },
+    {
+      "question": "Bir yazılım projesinde son kullanıcının gördüğü formların değil, arka plandaki sınıf yapılarının, veri tabanı ilişkilerinin ve sistem altyapısının oluşturulduğu tasarım türü nedir?",
+      "options": [
+        "Fiziksel tasarım",
+        "Mantıksal tasarım",
+        "Kurulum tasarımı",
+        "Görsel sunum tasarımı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Arayüz ve bileşen yerleşimleri fiziksel tasarımı oluştururken, kullanıcının görmediği sistem mimarisi ve altyapı mantıksal tasarımı ifade eder."
+    },
+    {
+      "question": "Proje sonuç raporunun hazırlanması ve ardından yapılacak sunumla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "Rapor yalnızca kod yazan geliştiricilerin anlayacağı karmaşık teknik terimlerden oluşmalıdır.",
+        "Sunum sırasında hata yapmamak için tüm bilgiler ekrandan veya eldeki kâğıttan kelimesi kelimesine okunmalıdır.",
+        "Sonuç raporu bakım yapacak yeni ekiplere yol gösterir; sunumda ise görsellerden yararlanılıp göz teması kurulmalıdır.",
+        "Kullanıcı kabul testi yapılmadan önce proje setup hâline getirilip dağıtılmalıdır."
+      ],
+      "correctIndex": 2,
+      "explanation": "İyi hazırlanmış bir sonuç raporu gelecekteki bakım ekibine rehberlik eder; sunumda ise notlardan okumak yerine dinleyiciyle göz teması kurularak görsellerle anlatım yapılır."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "12-bilisim-ap-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Projesi",
+  "unitNumber": 2,
+  "title": "Ağ Sistemleri Projesi Hazırlama",
+  "estimatedMinutes": 55,
+  "summaryCards": [
+    {
+      "heading": "Ölçeklenebilir Ağ Tasarımı ve Temel Tasarım İlkeleri",
+      "coreIdea": "Kurumlar büyüyüp yeni şubeler ve çalışanlar eklendikçe ağın da performansından ve güvenilirliğinden ödün vermeden genişleyebilmesi gerekir; bu özelliğe ölçeklenebilirlik denir. Ölçeklenebilir bir ağ kurmak için modüler ve yükseltilebilir donanımlar seçilmeli, hiyerarşik bir IPv4/IPv6 adresleme planı oluşturulmalı ve yayın (broadcast) trafiğini sınırlamak adına üçüncü katman cihazlar kullanılmalıdır. Tasarımın bütününde ise dört ilke öne çıkar: yönetimi sadeleştiren hiyerarşi, kesintisiz genişlemeye izin veren modülerlik, sürekli çalışabilirliği koruyan dayanıklılık ve trafik yükünü paylaştıran esneklik.",
+      "bulletPoints": [
+        "Ölçeklenebilirlik, ağ büyürken erişilebilirlik ve güvenilirliği koruyabilme yeteneğidir.",
+        "Hiyerarşik IP planlaması, ileride yeni kullanıcı eklendiğinde tüm ağı baştan adresleme zahmetini önler.",
+        "Yönlendiriciler ve çok katmanlı anahtarlar istenmeyen yayın trafiğini filtreleyerek çekirdeği korur.",
+        "Dört temel ilke: Hiyerarşik yapı, Modülerlik, Dayanıklılık ve Esneklik."
+      ],
+      "examTip": "Yazılı sınavda 'Ölçeklenebilir ağ nedir ve dört temel tasarım ilkesi nelerdir?' sorusu geldiğinde hiyerarşik, modüler, dayanıklı ve esnek kavramlarını kısaca açıklayarak yaz.",
+      "commonMistake": "Ağ büyüdüğünde yalnızca eski switchlerin arkasına yeni switch takmanın ölçeklenebilirlik olduğunu sanmak.",
+      "textDiagram": "AĞ TASARIM İLKELERİ\n|-- Hiyerarşik  : Katman görevlerini ayırır, yönetimi kolaylaştırır.\n|-- Modülerlik  : Kesinti olmadan yeni birim/hizmet eklenmesini sağlar.\n|-- Dayanıklılık: Sürekli erişilebilirlik sunar, arızalara dirençlidir.\n+-- Esneklik    : Trafik yükünü ağ kaynakları arasında dengeler."
+    },
+    {
+      "heading": "Katmanlı Ağ Mimarisi: Erişim, Dağıtım ve Çekirdek",
+      "coreIdea": "Modern kampüs ve kurumsal ağlar, karmaşıklığı azaltmak için genellikle iki veya üç katmanlı hiyerarşik modelle tasarlanır. En altta yer alan Erişim (Access) katmanı, son kullanıcı bilgisayarlarını, yazıcıları ve kablosuz noktaları ağa bağlar. Ortadaki Dağıtım (Distribution) katmanı, erişim anahtarlarını toplar; yönlendirme, hizmet kalitesi (QoS), güvenlik politikaları ve yedekli yollarla yüksek erişilebilirlik sağlar. En üstteki Çekirdek (Core) katmanı ise ağın yüksek hızlı omurgasıdır ve farklı dağıtım bloklarını en düşük gecikmeyle birbirine bağlayarak arıza yalıtımını destekler.",
+      "bulletPoints": [
+        "Erişim katmanı kullanıcı cihazlarının ağa ilk girdiği katmandır.",
+        "Dağıtım katmanı erişim ile çekirdek arasında köprü kurar, filtreleme ve yönlendirme politikalarını uygular.",
+        "Çekirdek katmanı ağın yüksek hızlı omurgasıdır; paket işleme yükü yerine saf iletim hızına odaklanır.",
+        "Küçük ve orta ölçekli ağlarda çekirdek ve dağıtım görevleri tek katmanda birleştirilerek iki katmanlı model kurulabilir."
+      ],
+      "examTip": "Katman eşleştirme sorularında 'son kullanıcı girişi = Erişim', 'politika/yönlendirme/QoS = Dağıtım', 'yüksek hızlı omurga = Çekirdek' anahtar kelimelerini kullan.",
+      "commonMistake": "Erişim katmanı anahtarlarının tüm güvenlik ve yönlendirme politikalarını tek başına yürüttüğünü düşünmek.",
+      "textDiagram": "ÜÇ KATMANLI HİYERARŞİK AĞ MODELİ\n+---------------------------------------------------+\n| ÇEKİRDEK KATMANI (Core) : Yüksek hızlı omurga     |\n+---------------------------------------------------+\n          /                               \\\n+-------------------------+   +-------------------------+\n| DAĞITIM KATMANI         |   | DAĞITIM KATMANI         |\n| (Yönlendirme, QoS, ACL) |   | (Yedekli Dağıtım)       |\n+-------------------------+   +-------------------------+\n       /          \\                  /          \\\n+----------+  +----------+    +----------+  +----------+\n| ERİŞİM   |  | ERİŞİM   |    | ERİŞİM   |  | ERİŞİM   |\n| (PC/AP)  |  | (PC/Tel) |    | (PC/Yaz) |  | (PC/IoT) |\n+----------+  +----------+    +----------+  +----------+"
+    },
+    {
+      "heading": "Yedekli Bağlantılar, STP ve Arıza Etki Alanını Sınırlama",
+      "coreIdea": "Kritik cihazlar arasında tek bir kablo ya da tek bir anahtar bulundurmak tek arıza noktası (single point of failure) oluşturur; bu nedenle yedekli donanım ve alternatif fiziksel yollar planlanır. Ancak Ethernet anahtarları arasında yedekli bağlantılar kurulduğunda yayın fırtınalarına yol açan Katman 2 döngüleri oluşabilir. Spanning Tree Protokolü (STP), yedek yolları hazırda tutarken mantıksal döngüleri otomatik olarak engelleyerek topolojiyi kararlı kılar. Ayrıca yönlendiriciler veya çok katmanlı anahtar blokları dağıtılarak bir arızanın yalnızca küçük bir hata etki alanını (failure domain) etkilemesi sağlanır.",
+      "bulletPoints": [
+        "Yedeklilik, cihaz arızasında yük devretme (failover) veya alternatif fiziksel hatlarla kesintiyi önler.",
+        "Anahtarlamalı ağlarda yedekli hatların oluşturduğu döngüleri kırmak için STP protokolü şarttır.",
+        "Arıza etki alanını küçültmek, bir cihaz bozulduğunda tüm şirketin değil sadece o bölümün etkilenmesini sağlar.",
+        "Dağıtım katmanında eşlenmiş anahtar blokları kullanmak tek cihaz arızasında tam kesintiyi önler."
+      ],
+      "examTip": "Yazılılarda 'Yedekli switch bağlantılarında oluşan döngüyü hangi protokol engeller?' sorusunun cevabı STP (Spanning Tree Protocol) olmalıdır.",
+      "commonMistake": "STP olmadan iki switch arasına yedeklilik olsun diye çift kablo bağlayıp ağın döngü nedeniyle kilitlenmesine sebep olmak.",
+      "textDiagram": "YEDEKLİ BAĞLANTI ve STP\n    [Dağıtım SW-A] ========(Yedek Hatlar)======== [Dağıtım SW-B]\n           \\                                       /\n            \\--[Aktif Yol]--[Erişim SW]--[STP Bloklu Yedek]--/\nNot: Aktif yol koparsa STP yedek portu otomatik açar."
+    },
+    {
+      "heading": "Ölçeklenebilir Yönlendirme (OSPF), EtherChannel ve Kablosuz Erişim",
+      "coreIdea": "Büyük hiyerarşik ağlarda yönlendirme tablolarını küçük tutmak ve ağ topolojisi değiştiğinde hızlı yakınsama (convergence) sağlamak için OSPF gibi bağlantı durumu (link-state) protokolleri kullanılır; OSPF yönlendiricileri komşuluk kurarak bağlantı durumu veri tabanlarını eşler ve en iyi yolu hesaplar. Erişim ve dağıtım katmanları arasındaki trafik yoğunluğunu kaldırmak için ise birden fazla fiziksel Ethernet portu EtherChannel ile birleştirilerek tek mantıksal yüksek bant genişlikli hat haline getirilir. Son kullanıcıların esnek erişimi için de erişim katmanı kablosuz erişim noktalarıyla genişletilir.",
+      "bulletPoints": [
+        "OSPF çok alanlı yapıda yönlendirme güncellemelerini izole ederek büyük ağlarda yüksek performans sunar.",
+        "EtherChannel birden fazla fiziksel portu birleştirip bant genişliğini artırır ve hat yedekliliği sağlar.",
+        "Kablosuz bağlantı, erişim katmanını düşük maliyetle ve esnek biçimde genişletme imkânı verir."
+      ],
+      "examTip": "Sınavda 'Anahtarlarda birden fazla fiziksel bağlantıyı tek mantıksal hatta birleştirerek bant genişliğini artıran teknoloji nedir?' sorusunun yanıtı EtherChannel'dır.",
+      "commonMistake": "EtherChannel ile VLAN trunk yapısını birbirine karıştırıp tek kablo üzerinden VLAN taşımanın bant genişliğini artırdığını sanmak.",
+      "textDiagram": "ETHERCHANNEL (Port Birleştirme)\n[Dağıtım SW] ===(Gig0/1 + Gig0/2 tek mantıksal Po1)===> [Erişim SW]\n                1 Gbps + 1 Gbps = 2 Gbps Toplam Bant Genişliği"
+    },
+    {
+      "heading": "Anahtar (Switch) ve Yönlendirici (Router) Donanım Seçimi",
+      "coreIdea": "Doğru ağ performansı için katmanlara uygun anahtar ve yönlendirici seçilmelidir. Kampüs LAN anahtarları sekiz portlu fansız kompakt modellerden yüzlerce portlu modüler şasilere kadar değişir; bulut yönetimli anahtarlar web üzerinden uzaktan izleme sunarken veri merkezi anahtarları kesintisiz yüksek iletim hedefler. Seçimde port hızı (100 Mbps, 1/10/100 Gbps kablo hızı), PoE (Ethernet üzerinden IP telefon ve AP besleme), çok katmanlı anahtarlama (L3 yönlendirme), arabellek ve maliyet değerlendirilir. Yönlendirici ise hedef IP ağ önekine bakarak paketleri iletir ve LAN cihazları için varsayılan ağ geçidi görevini üstlenir.",
+      "bulletPoints": [
+        "İletim hızı yeterli olmayan bir anahtar, tüm portlarında tam kablo hızında (wire speed) veri taşıyamaz.",
+        "PoE (Power over Ethernet), ayrı elektrik prizi olmadan IP telefon ve erişim noktalarını veri kablosundan besler.",
+        "Çok katmanlı (Multilayer) anahtarlar L2 anahtarlama yanında donanım hızında L3 yönlendirme yapabilir.",
+        "Yerel ağdaki uç cihazların dış ağa çıkabilmesi için yönlendiricinin yerel arayüz IP'si varsayılan ağ geçidi olarak tanımlanır."
+      ],
+      "examTip": "Sınavda anahtar seçim kriterleri (maliyet, port yoğunluğu, PoE, port hızı, arabellek, güvenilirlik, ölçeklenebilirlik) ve PoE'nin kullanım amacı sıkça sorulur.",
+      "commonMistake": "IP telefon ve tavan tipi Access Point cihazları için PoE destekli switch seçmeyi unutup her noktaya ekstra elektrik prizi planlamak.",
+      "textDiagram": "DONANIM SEÇİM ÖZETİ\nAnahtar (Switch) -> Port Sayısı + Kablo Hızı (1G/10G) + PoE + L3 Yeteneği\nYönlendirici (Router) -> Ağlar Arası İletim + Varsayılan Ağ Geçidi + Alternatif Rota"
+    },
+    {
+      "heading": "Fiziksel ve Mantıksal Ağ Topolojisi Dokümantasyonu",
+      "coreIdea": "Ağ kurulumu ve sonraki bakım çalışmaları için üç temel belge grubu tutulur: fiziksel ve mantıksal topoloji şemaları, ağ cihazı belgeleri ve performans kayıtları. Fiziksel topoloji; cihazların bulunduğu bina, oda, kabinet konumu, aktif portlar ve kablo türleri gibi sahadaki yerleşimi belgeler. Mantıksal topoloji ise cihazların fiziksel yerini göstermeden ağdaki veri akışını, IP alt ağlarını ve maskelerini, arayüz adlarını, yönlendirme protokollerini, VLAN ve trunk gibi 2. katman yapılandırmalarını özetler. Bu belgelerin basılı ve dijital yedekleri güvenli farklı konumlarda saklanmalıdır.",
+      "bulletPoints": [
+        "Fiziksel topoloji: cihaz adı, oda/kabinet konumu, aktif portlar ve kablo türü bilgilerini içerir.",
+        "Mantıksal topoloji: IPv4/IPv6 adres blokları, alt ağ maskeleri, arayüz adları, VLAN ve yönlendirme bilgilerini tutar.",
+        "Sorun çıktığında fiziksel kablo arızası için fiziksel şemaya, IP veya rota hatası için mantıksal şemaya bakılır."
+      ],
+      "examTip": "Yazılılarda fiziksel topoloji ile mantıksal topoloji arasındaki fark sorulduğunda 'fiziksel = oda/kabinet/kablo yerleşimi, mantıksal = IP/VLAN/yönlendirme yapısı' ayrımını net yaz.",
+      "commonMistake": "Topoloji şeması hazırlarken yalnızca cihaz ikonlarını çizip üzerine port numaralarını, IP bloklarını ve VLAN bilgilerini yazmamak.",
+      "textDiagram": "FİZİKSEL vs MANTIKSAL TOPOLOJİ\nFiziksel : [Oda 204 - Kabin B] --(CAT6 Port Fa0/5)--> [Masa 3 PC1]\nMantıksal: [R1 Gi0/1: 192.168.1.1/24] <--> [VLAN 10: 192.168.1.0/24]"
+    },
+    {
+      "heading": "VLSM ile Mantıksal IPv4 Adres Planlama ve Cihaz Ön Ayarları",
+      "coreIdea": "Değişken Uzunluklu Alt Ağ Maskesi (VLSM), bir ağ bloğunu farklı ihtiyaçlara göre değişik boyutlarda alt ağlara bölerek IP adresi israfını önleyen yöntemdir. Tasarımda her zaman en fazla host isteyen alt ağdan en küçüğe doğru sıralama yapılır (örneğin 40 host için /26, 25 host için /27, 5 host için /29 ve noktadan noktaya router bağlantısı için 2 hostluk /30). Adres planı çıkarıldıktan sonra yönlendiricilere hostname atanır, DNS sorgu gecikmesini önlemek için 'no ip domain lookup' yazılır, enable secret, konsol ve VTY parolaları verilip 'service password-encryption' ile şifrelenir, uyarı başlığı (banner motd) eklenir ve arayüzlere IP verilerek yapılandırma NVRAM'e kaydedilir.",
+      "bulletPoints": [
+        "VLSM hesaplamasına her zaman en büyük host ihtiyacına sahip alt ağdan başlanır.",
+        "Noktadan noktaya iki yönlendirici arasındaki seri bağlantılar için 2 kullanılabilir adres sunan /30 (255.255.255.252) maskesi idealdir.",
+        "Arayüzlere IP adresi verildikten sonra yönlendirici portları varsayılan olarak kapalı olduğundan 'no shutdown' mutlaka girilmelidir.",
+        "Yapılan değişikliklerin yeniden başlatmada silinmemesi için 'copy running-config startup-config' veya 'wr' ile kaydedilir."
+      ],
+      "examTip": "Sınavda VLSM sorusu çıkarsa alt ağları büyükten küçüğe sıralamayı unutma; ayrıca bir alt ağda kullanılabilecek host sayısının (2^h - 2) formülüyle bulunduğunu hatırla.",
+      "commonMistake": "VLSM yaparken küçük alt ağı önce ayırıp büyük alt ağın blok sınırlarıyla (subnet boundary) çakışmasına yol açmak veya 'no shutdown' komutunu unutmak.",
+      "codeExample": "! Örnek VLSM Bloklama (192.168.20.128/25 havuzundan)\n! 40 host -> /26 (255.255.255.192) : 192.168.20.128 - 192.168.20.191\n! 25 host -> /27 (255.255.255.224) : 192.168.20.192 - 192.168.20.223\n!  5 host -> /29 (255.255.255.248) : 192.168.20.224 - 192.168.20.231\n!  2 host -> /30 (255.255.255.252) : 192.168.20.248 - 192.168.20.251\n\nBT1(config)# hostname BT1\nBT1(config)# no ip domain lookup\nBT1(config)# enable secret 29Ekim\nBT1(config)# service password-encryption\nBT1(config)# interface Se0/0/0\nBT1(config-if)# ip address 192.168.20.249 255.255.255.252\nBT1(config-if)# no shutdown\nBT1# copy running-config startup-config"
+    },
+    {
+      "heading": "Test ve Doğrulama: Ping, Tracert ve NAT Bağlantı Kontrolü",
+      "coreIdea": "Kurulum sonrasında bağlantıyı doğrulamak için temel araçlar ping ve tracert (Cisco IOS'ta traceroute) komutlarıdır. Ping komutu hedef cihaza ICMP Yankı İsteği göndererek erişilebilirliği, paket kaybını ve gidiş-dönüş süresini (RTT) ölçer; ancak sorunun ağın hangi durağında oluştuğunu göstermez. Tracert komutu ise paketin hedefe giderken geçtiği her yönlendiriciyi (hop) ve her atlamadaki gecikmeyi listeler. İlk ping paketinde ARP çözümlemesi nedeniyle zaman aşımı görülebilmesi normaldir. Dış ağa çıkış senaryolarında yönlendiricide NAT (ip nat inside/outside ve overload) ile varsayılan rota (ip route 0.0.0.0 0.0.0.0) ayarları da birlikte test edilir.",
+      "bulletPoints": [
+        "Windows'ta 'ping -t' kesintisiz test yapar, 'tracert -d' ise DNS isim çözümlemesini atlayarak rotayı hızlıca listeler.",
+        "Cisco IOS'ta ping çıktısındaki '!' işareti başarılı yanıtı, '.' işareti ise zaman aşımını gösterir.",
+        "Aynı alt ağa ping başarılı olup uzak ağlara ping başarısız oluyorsa sorun genellikle varsayılan ağ geçidi veya yönlendirme eksikliğidir.",
+        "NAT yapılandırmasında iç arayüz 'ip nat inside', dış arayüz 'ip nat outside' ve ACL ile 'overload' (PAT) tanımlanır."
+      ],
+      "examTip": "Yazılılarda 'Ping ile aynı ağdaki cihazlara ulaşılıyor ama uzak ağdaki sunucuya ulaşılamıyorsa ilk ne kontrol edilir?' sorusunun yanıtı 'Varsayılan ağ geçidi (Default Gateway) ve yönlendirme (route)' olmalıdır.",
+      "commonMistake": "İlk ICMP ping paketinin ARP yüzünden düşmesini kalıcı kablo kopukluğu zannetmek ya da NAT arayüzlerinde inside/outside yönlerini ters yazmak.",
+      "codeExample": "C:\\> tracert -d 209.165.200.226\n  1  <1 ms  <1 ms  <1 ms  192.168.1.1    (Yerel Ağ Geçidi R1)\n  2   1 ms  <1 ms  <1 ms  65.100.0.1     (ISP Yönlendirici)\n  3   1 ms  <1 ms  <1 ms  209.165.200.226 (Hedef Sunucu)\n\nR1# ping 209.165.200.226 repeat 10\nSuccess rate is 100 percent (10/10), round-trip min/avg/max = 1/1/1 ms"
+    },
+    {
+      "heading": "Yapılandırılmış Sorun Giderme Metodolojisi",
+      "coreIdea": "Rastgele ayar değiştirmek yerine yapılandırılmış bir sorun giderme yöntemi uygulamak arıza süresini büyük ölçüde kısaltır. Süreç yedi sistemli adımdan oluşur: sorunu doğrulayıp tanımlama, cihazlardan bilgi toplama, belgeler ve performans verileriyle bilgileri analiz etme, olası nedenleri eleyerek en güçlü sebep için hipotez geliştirme, hipotezi test edip çözümü uygulama ve son olarak çözümün çalıştığını doğrulayıp belgelendirme. Gerçek ağlarda karşılaşılan başlıca arıza nedenleri; eksik veya yanlış varsayılan ağ geçidi (örneğin ağ adresinin yazılması), switch-router arasındaki hız/duplex uyumsuzluğu (half-full duplex çakışması) ve eksik statik/varsayılan rotalardır.",
+      "bulletPoints": [
+        "Sorun giderme adımları: Tanımla -> Bilgi Topla -> Analiz Et -> Nedenleri Ele -> Hipotez Kur -> Test Et/Uygula -> Belgele.",
+        "SSH ile uzaktan bağlanırken konsol günlüklerini görebilmek için 'terminal monitor' komutu kullanılır.",
+        "Bir uçta 'duplex half / speed 10', diğer uçta 'speed 100 / auto' gibi uyumsuz ayarlar ağda aşırı yavaşlığa ve paket kaybına yol açar.",
+        "Her çözüm sonrasında 'show running-config' ve ping/tracert ile doğrulama yapılmalı, yapılan değişiklikler tarih ve komutlarla raporlanmalıdır."
+      ],
+      "examTip": "Sınavda bir ağ yavaşlığı senaryosunda 'speed/duplex uyumsuzluğu' ile 'default gateway'e ağ adresi yazılması' hatalarını fark edip doğru komutları (duplex full, ip default-gateway) yazman beklenir.",
+      "commonMistake": "Sorunun kaynağını tespit etmeden aynı anda birden fazla cihazın yapılandırmasını değiştirip yeni arızalara neden olmak.",
+      "textDiagram": "YAPILANDIRILMIŞ SORUN GİDERME DÖNGÜSÜ\n[1. Sorunu Tanımla] -> [2. Bilgi Topla (show/ping)] -> [3. Analiz Et]\n         ^                                                  |\n[6. Doğrula & Belgele] <- [5. Çözümü Uygula] <- [4. Hipotez Kur & Ele]"
+    },
+    {
+      "heading": "Ağ Cihaz Belgeleri ve Veri Ölçümü Komutları",
+      "coreIdea": "Ağ sistemleri projesinin son adımı, kurulu cihazların güncel donanım, yazılım, arayüz ve çalışma durumlarını kapsayan dokümantasyon raporunu hazırlamaktır. Bu belgeler yönlendirici belgeleri, anahtar belgeleri ve sunucu/son kullanıcı sistem belgeleri olarak düzenlenir. Cihazlardan doğrudan canlı bilgi toplamak için Cisco CLI üzerinde 'show' komutlarından yararlanılır: sürüm ve çalışma süresi için show version, tüm arayüz IP ve up/down özetleri için show ip interface brief, yönlendirme tablosu için show ip route, ARP kayıtları için show arp, aktif ayarlar için show running-config ve VLAN durumları için show vlan kullanılır.",
+      "bulletPoints": [
+        "show version: IOS sürümünü, donanım modelini ve cihazın açık kalma süresini gösterir.",
+        "show ip interface brief: Tüm arayüzlerin IP adresini ve Status/Protocol (up/down) durumunu tek tabloda listeler.",
+        "show ip route / show ipv6 route: Doğrudan bağlı, statik ve dinamik öğrenilmiş tüm ağ rotalarını gösterir.",
+        "show tech-support: Teknik destek ve kapsamlı arıza analizi için cihazın tüm özet bilgilerini tek çıktıda toplar."
+      ],
+      "examTip": "Yazılılarda 'Arayüzlerin IP adresini ve açık/kapalı durumunu en kısa yoldan hangi komut gösterir?' sorusuna 'show ip interface brief' cevabını ver.",
+      "commonMistake": "Arayüzlerin sadece fiziksel kablosunu kontrol edip Status ile Protocol sütunlarından birinin 'down' olduğunu show ip interface brief ile kontrol etmemek.",
+      "codeExample": "R1# show ip interface brief\nInterface              IP-Address      OK? Method Status   Protocol\nGigabitEthernet0/0/0   65.100.0.2      YES manual up       up\nGigabitEthernet0/0/1   192.168.1.1     YES manual up       up\n\n! Diğer temel belgeleme komutları:\nR1# show version\nR1# show ip route\nR1# show arp\nS1# show vlan"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Üç katmanlı hiyerarşik ağ tasarımında yönlendirme politikaları, hizmet kalitesi (QoS) ve erişim katmanı anahtarlarının toplanması görevlerini üstlenen katman hangisidir?",
+      "options": [
+        "Erişim Katmanı",
+        "Dağıtım Katmanı",
+        "Fiziksel Katman",
+        "Oturum Katmanı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dağıtım katmanı erişim katmanı ile çekirdek katmanı arasında köprü kurar; yönlendirme, QoS, güvenlik filtreleme ve yedekli yüksek erişilebilirlik sağlar."
+    },
+    {
+      "question": "Anahtarlamalı bir Ethernet ağında yedekli bağlantılar kurulduğunda oluşabilecek Katman 2 döngülerini engellemek için hangi protokol kullanılır?",
+      "options": [
+        "DHCP",
+        "STP (Spanning Tree Protocol)",
+        "ARP",
+        "DNS"
+      ],
+      "correctIndex": 1,
+      "explanation": "Spanning Tree Protokolü (STP), yedekli fiziksel yollar arasında döngüsüz bir mantıksal topoloji oluşturarak yayın fırtınalarını önler."
+    },
+    {
+      "question": "Bir VLSM adres planında 25 adet kullanıcı bilgisayarı bulunan bir alt ağ için IP israfını en aza indirecek en uygun alt ağ maskesi aşağıdakilerden hangisidir?",
+      "options": [
+        "/24 (255.255.255.0)",
+        "/27 (255.255.255.224)",
+        "/29 (255.255.255.248)",
+        "/30 (255.255.255.252)"
+      ],
+      "correctIndex": 1,
+      "explanation": "/27 maskesi 5 host biti (2^5 - 2 = 30 kullanılabilir adres) sunar ve 25 bilgisayarı israf etmeden karşılayan en küçük bloktur."
+    },
+    {
+      "question": "Bir ağ yöneticisi Cisco yönlendiricisinin tüm arayüzlerindeki IP adreslerini ve arayüzlerin up/down durumunu en hızlı özet tablo halinde görmek için hangi komutu çalıştırmalıdır?",
+      "options": [
+        "show ip interface brief",
+        "show arp",
+        "show version",
+        "no ip domain lookup"
+      ],
+      "correctIndex": 0,
+      "explanation": "show ip interface brief komutu cihazdaki bütün arayüzlerin IP adreslerini, Status ve Protocol durumlarını tek bir özet tabloda gösterir."
+    },
+    {
+      "question": "Bir bilgisayardan aynı yerel ağdaki başka bir bilgisayara ping atılabiliyor ancak yönlendirici arkasındaki uzak bir sunucuya erişilemiyorsa ilk olarak hangi ayar kontrol edilmelidir?",
+      "options": [
+        "Monitör yenileme hızı",
+        "Varsayılan ağ geçidi (Default Gateway) ve yönlendirme ayarları",
+        "Switch portlarının PoE özelliği",
+        "Banner motd uyarı metni"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yerel ağ içi iletişim çalışıp uzak ağa çıkış başarısız oluyorsa paketler yönlendiriciye ulaşamıyor veya yönlendirilemiyordur; bu nedenle Default Gateway ve rota tablosu kontrol edilir."
+    }
+  ]
+}

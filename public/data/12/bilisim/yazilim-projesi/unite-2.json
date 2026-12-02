@@ -1,0 +1,211 @@
+{
+  "id": "12-bilisim-yp-u2",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Yazılım Projesi",
+  "unitNumber": 2,
+  "title": "Nesne Tabanlı Programlama Projesi Hazırlama",
+  "estimatedMinutes": 60,
+  "summaryCards": [
+    {
+      "heading": "Stok Takip Projesinin Planlanması, Kapsamı ve Risk Analizi",
+      "coreIdea": "Bilişim teknolojileri ürünleri satan bir işletme için hazırlanan Stok Takip Programı, planlama aşamasında dört temel adımla çerçevelenir: müşterinin temel ihtiyaçlarının saptanması, proje sınırlarının çizilmesi, 8 haftalık proje uygulama takviminin çıkarılması ve risk yönetimi tablosunun hazırlanması. İşletme; ürünlerin hangi tedarikçiden alınıp hangi müşteriye ve hangi personel tarafından satıldığını görmek, ayrıca personellerin kullanıcı adı-şifre ile oturum açmasını sağlamak istemektedir. Risk analizinde ise müşterinin deneyimsizliği, gereksinimlerin değişmesi ve kullanıcı parolalarının güvenliği başlıca tehlikeler olarak öne çıkar.",
+      "bulletPoints": [
+        "Proje sınırları; personel, ürün, tedarikçi ve müşteri için CRUD (ekleme, silme, güncelleme, listeleme) işlemleri ile ürün satışı, satış iptali ve stok takibini kapsar.",
+        "8 haftalık takvimde 1. hafta risk ve gereksinim analizine, 2-4. haftalar tasarıma, 5-7. haftalar kodlamaya, 8. hafta test ve yayımlamaya ayrılır.",
+        "Müşterinin ihtiyaçlarını net ifade edememe riskine karşı uzman katılımlı toplantılar ve yönlendirici sorular planlanır.",
+        "Kullanıcı şifrelerinin çalınma riskine karşı veri tabanına parolaların şifreleme algoritmasıyla kaydedilmesi kararlaştırılır."
+      ],
+      "examTip": "Yazılılarda Stok Takip projesindeki 3 temel riski (deneyimsiz müşteri, gereksinim değişimi, parola güvenliği) ve her birine alınan önlemleri sorabilirler.",
+      "commonMistake": "Planlama aşamasında kullanıcı şifrelerini veri tabanında düz metin olarak tutmayı planlayıp güvenlik riskini görmezden gelmek.",
+      "textDiagram": "STOK TAKİP PROJESİ 8 HAFTALIK TAKVİM VE RİSK PLANI\n\n  [Hafta 1] Risk Analizi & Gereksinim Analizi\n     |\n  [Hafta 2-4] Tasarım (ER, DFD, Arayüz, Veri Tabanı)\n     |\n  [Hafta 5-7] C# & Entity Framework Kodlama\n     |\n  [Hafta 8] Test, Setup Paketi & Yayın\n\n  Kritik Riskler:\n   1. İhtiyaçların net ifade edilememesi -> Uzman görüşü + detaylı soru listesi\n   2. Gereksinimlerin değişmesi           -> Etki analizi + süre/maliyet güncelleme\n   3. Parola ve DB güvenliği              -> Güçlü parola + şifreleme algoritması"
+    },
+    {
+      "heading": "Gereksinim Analizi, Use Case, ER/DFD Modelleri ve Arayüz Tasarımı",
+      "coreIdea": "Tasarım aşamasının başında müşteri ve sistem gereksinimleri ayrıntılı biçimde belgelenir. Program internetsiz masaüstü form uygulaması olacak ve iki yetki düzeyi sunacaktır: Personel kullanıcısı tedarikçi, müşteri, ürün ve satış işlemlerini yürütürken; Yönetici kullanıcısı bunlara ek olarak personel kayıt ve parola işlemlerini yönetebilecektir. Satışlar liste fiyatı üzerinden yapılır, satış anında stok düşülür ve satış iptal edildiğinde kayıt silinip stok geri artırılır. Tüm bu akışlar Use Case, Varlık İlişki (ER) ve Veri Akış Diyagramları (DFD) ile modellendikten sonra formların ekran taslakları çizilir.",
+      "bulletPoints": [
+        "Sistem gereksinimleri: Windows 7+, .NET Framework 4.7+, MySQL VTYS ve MySQL Connector/.NET eklentisidir.",
+        "Anasayfanın üstünde yönlendirme menüsü, solunda ürün listesi, sağında ise sepet (satılacak ürünler) ve müşteri seçim alanı yer alır.",
+        "Satış Detayları sayfasında sol listeden bir satış seçildiğinde sağda o satışa ait ürünler görülür ve 'SATIŞI İPTAL ET' butonu bulunur.",
+        "Kategori, Tedarikçi, Müşteri, Personel ve Ürün formları ortak bir şablonla tasarlanır: üstte giriş alanları ve butonlar, altta DataGridView listesi."
+      ],
+      "examTip": "Personel ile Yönetici yetkileri arasındaki fark ve satış/iptal işlemlerinin stok adedine etkisi sınavlarda mutlaka sorulur.",
+      "commonMistake": "Satış esnasında fiyatın serbestçe değiştirilmesine izin vermek; oysa gereksinim analizinde satışın liste fiyatı üzerinden yapılması şartı vardır.",
+      "textDiagram": "YETKİ ROLLERİ VE ANASAYFA ARAYÜZ TASLAĞI\n\n  Roller: [Personel] -> Tedarikçi, Müşteri, Ürün, Satış & İptal\n          [Yönetici] -> Personel İşlemleri + Personelin Tüm Yetkileri\n\n  frmAnaSayfa Taslağı:\n  +----------------------------------------------------------------------+\n  | Menü: Tedarikçi | Ürün | Satışlar | Müşteri | Personel   [Ad / Yetki]|\n  +-----------------------------------+----------------------------------+\n  | Sol: Ürün Listesi (DataGridView)  | Sağ: Müşteri Tel + Seç           |\n  |                                   |      Satılacak Ürünler (Sepet)   |\n  |                                   |      Genel Toplam + [SATIŞ YAP]  |\n  +-----------------------------------+----------------------------------+"
+    },
+    {
+      "heading": "Veri Tabanı Tasarımı, Kısıtlamalar ve Teknoloji Seçimi",
+      "coreIdea": "Veri tabanı tasarımında tutulacak tüm bilgiler için uygun veri tipleri (INT, VARCHAR, DECIMAL(10,2), DATETIME) ve bütünlük kısıtlamaları belirlenir. Aynı adla ikinci bir ürün veya kategori eklenmemesi, tedarikçi firma adı-telefon-e-postanın ve müşteri telefonunun benzersiz olması, personel kullanıcı adı ile telefonunun tekrar etmemesi için UNIQUE ve NOT NULL kuralları tanımlanır. Ayrıca formdaki metin kutularının karakter sınırı ve sayısal giriş kontrolleri veri tabanı alanlarıyla uyumlu tutulur. Proje ortamı olarak Visual Studio Community üzerinde C#, MySQL ve Entity Framework Database First ORM aracı seçilir.",
+      "bulletPoints": [
+        "Veri tabanı 'stok_takip_db' adıyla kurulur ve şu tabloları içerir: KATEGORILER, TEDARIKCILER, URUNLER, YETKILER, PERSONELLER, MUSTERILER, SATISLAR, SATIS_DETAYLARI.",
+        "URUNLER tablosu kategori_id ve tedarikci_id yabancı anahtarlarıyla (FK) KATEGORILER ve TEDARIKCILER tablolarına bağlanır.",
+        "SATISLAR tablosu musteri_id ve personel_id taşırken, bir satışın birden çok ürünü SATIS_DETAYLARI tablosunda tutulur.",
+        "DECIMAL fiyat alanına metin yazılmasını veya VARCHAR(45) alanına sınır aşan metin girilmesini arayüz doğrulamaları engeller."
+      ],
+      "examTip": "Veri tabanındaki UNIQUE alanların hangileri olduğu ve SATISLAR ile SATIS_DETAYLARI tablolarının neden iki ayrı tablo olarak kurulduğu sorulabilir.",
+      "commonMistake": "Form elemanlarının maksimum karakter uzunluğunu ve sayısal veri tipi kontrolünü ayarlamayıp veri tabanı kaydetme hatasına düşmek.",
+      "textDiagram": "STOK_TAKIP_DB İLİŞKİSEL VERİ TABANI YAPISI\n\n  [KATEGORILER] (1)---<(N) [URUNLER] (N)>---(1) [TEDARIKCILER]\n                              |\n                             (1)\n                              v\n                             (N)\n  [YETKILER] (1)---<(N) [PERSONELLER]     [SATIS_DETAYLARI] (N)>---(1) [SATISLAR] (N)>---(1) [MUSTERILER]\n                              |                                           ^\n                             (1)__________________________________________(N)"
+    },
+    {
+      "heading": "Entity Framework Database First Kurulumu ve DataGridView Standartları",
+      "coreIdea": "Kodlama aşamasında MySQL üzerinde 'stok_takip_db' oluşturulduktan sonra Visual Studio'da bir .NET Framework Windows Forms uygulaması ('StokTakipUygulamasi') açılır. NuGet Paket Yöneticisi üzerinden 'MySql.Data.EntityFramework' paketi kurulur ve projeye 'ADO.NET Entity Data Model' eklenerek 'EF Designer from database' (Database First) yaklaşımı seçilir. Sihirbaz bağlantı cümlesini 'App.config' dosyasına kaydeder ve veri tabanı tablolarına karşılık gelen C# sınıfları ile 'DbContext' sınıfından türeyen 'stok_takip_dbEntities' sınıfını otomatik üretir.",
+      "bulletPoints": [
+        "Database First yaklaşımında önce VTYS üzerinde tablolar kurulur, ardından Entity Framework bu tablolardan C# model sınıflarını oluşturur.",
+        "Veri tabanı işlemleri sırasında bağlantının gereksiz yere açık kalmasını önlemek için 'stok_takip_dbEntities' nesnesi 'using' bloğu içinde kullanılır.",
+        "Listeleme yapan tüm DataGridView nesnelerinde satırın tamamını seçmek için 'SelectionMode: FullRowSelect', tek satır seçimi için 'MultiSelect: False' ayarlanır.",
+        "Sütunların tabloyu tam kaplaması için 'AutoSizeColumnsMode: Fill' seçilir; kullanıcıların tablo üzerinden doğrudan satır eklemesi veya silmesi kapatılır."
+      ],
+      "examTip": "Database First yönteminin tanımı, 'stok_takip_dbEntities' sınıfının görevleri, 'using' bloğunun faydası ve DataGridView'in 3 temel özelliği sınavlarda çıkar.",
+      "commonMistake": "DataGridView'de SelectionMode ayarını varsayılan bırakıp satır seçmek yerine sadece tek bir hücreyi seçmeye çalışarak güncelleme/silme kodunu bozmak.",
+      "codeExample": "// Entity Framework Database First ve using bloğu ile listeleme\nprivate void KategorileriListele()\n{\n    // using bloğu işlem bitince veritabanı bağlantısını otomatik kapatır\n    using (stok_takip_dbEntities db = new stok_takip_dbEntities())\n    {\n        grdKategoriler.DataSource = db.kategoriler\n            .Select(k => new { k.kategori_id, k.kategori_adi })\n            .ToList();\n    }\n}"
+    },
+    {
+      "heading": "Yardımcı Yönetim Formları: Kategori, Tedarikçi, Ürün ve Müşteri İşlemleri",
+      "coreIdea": "Satış ve ürün kayıtlarının yapılabilmesi için önce bağımlı oldukları kayıtların tanımlanması gerekir; bir ürün ekleyebilmek için önce kategori ve tedarikçi, satış yapabilmek için ise müşteri ve personel kaydı bulunmalıdır. Bu yüzden ilk olarak 'frmKategoriIslemleri', 'frmTedarikciIslemleri', 'frmUrunIslemleri' ve 'frmMusteriIslemleri' formları kodlanır. Her formda ortak bir işleyiş uygulanır: form yüklenirken kayıtlar DataGridView'de listelenir, satıra tıklanınca değerler giriş kutularına aktarılır, kayıt/güncelleme öncesi 'BilgiGirisKontrol' metodu verileri doğrular ve işlem sonunda 'FormuTemizle' çağrılır.",
+      "bulletPoints": [
+        "Telefon numaralarının belirli bir biçimde girilmesi için TextBox yerine 'MaskedTextBox' form elemanı kullanılır.",
+        "Ürün formunda kategoriler ve tedarikçiler ComboBox nesnelerine doldurulur; yanındaki '+' butonuyla Kategori İşlemleri açılıp kapatıldığında ComboBox yenilenir.",
+        "Entity Framework'te ekleme için 'db.tablo.Add(nesne)', silme için 'db.tablo.Remove(kayit)', değişiklikleri onaylamak için ise 'db.SaveChanges()' kullanılır.",
+        "Yeni Kayıt butonu 'FormuTemizle()' metodunu çağırarak önceki seçili kaydın izlerini ekrandan temizler."
+      ],
+      "examTip": "Formlar arası bağımlılık sırasını (Kategori/Tedarikçi -> Ürün; Müşteri/Personel -> Satış) ve Entity Framework'te Add/Remove/SaveChanges üçlüsünü unutma.",
+      "commonMistake": "Ürün İşlemleri açıkken yeni eklenen bir kategorinin ComboBox'ta görünmemesi; kategori formu kapandıktan sonra ComboBox verisini yeniden yüklemek gerekir.",
+      "codeExample": "// Ürün formunda kategori açma, kontrol ve EF ile ürün ekleme mantığı\nprivate void btnKategori_Click(object sender, EventArgs e)\n{\n    frmKategoriIslemleri frm = new frmKategoriIslemleri();\n    frm.ShowDialog();\n    KategorileriDoldur(); // Form kapanınca güncel kategorileri tekrar yükle\n}\n\nprivate void btnEkle_Click(object sender, EventArgs e)\n{\n    if (!BilgiGirisKontrol()) return;\n    using (var db = new stok_takip_dbEntities())\n    {\n        urunler yeniUrun = new urunler\n        {\n            urun_adi = txtUrunAdi.Text.Trim(),\n            kategori_id = Convert.ToInt32(cmbKategori.SelectedValue),\n            tedarikci_id = Convert.ToInt32(cmbTedarikci.SelectedValue),\n            stok_adedi = (int)nmrStok.Value,\n            fiyat = Convert.ToDecimal(txtFiyat.Text)\n        };\n        db.urunler.Add(yeniUrun);\n        db.SaveChanges();\n    }\n    FormuTemizle();\n}"
+    },
+    {
+      "heading": "Personel Yönetimi, Yetkilendirme, MD5 Şifreleme ve Giriş Sayfası",
+      "coreIdea": "Güvenli bir oturum yönetimi için 'frmPersonelIslemleri' ve 'frmGiris' formları oluşturulur. Sistemde kullanılacak 'Yönetici' ve 'Personel' rolleri YETKILER tablosuna eklenir. Personel kaydedilirken veya şifresi güncellenirken parola düz metin olarak değil, MD5 algoritmasıyla özetlenerek veri tabanına yazılır. 'frmGiris' formunda şifre alanının 'PasswordChar' özelliği '*' yapılarak karakterler gizlenir; kullanıcı giriş yaparken girdiği parola da MD5 ile şifrelenip veri tabanındaki özetle karşılaştırılır. Uygulamanın giriş sayfasıyla açılması için 'Program.cs' başlangıç formu 'frmGiris' olarak ayarlanır.",
+      "bulletPoints": [
+        "Sisteme ilk girişin yapılabilmesi için veri tabanında en az bir adet 'Yönetici' yetkisine sahip personel tanımlanmış olmalıdır.",
+        "Giriş başarılı olduğunda oturum açan personelin ID'si, ad-soyad bilgisi ve yetkisi anasayfaya aktarılır; 'Personel' yetkisindeki kullanıcı personel işlemleri menüsünü kullanamaz.",
+        "Giriş formu kapatıldığında uygulamanın arka planda açık kalmaması için FormClosing/FormClosed olayında 'Application.Exit()' çağrılır.",
+        "MD5 özetleme metodu hem personel kayıt/güncelleme formunda hem de giriş doğrulama formunda aynı mantıkla çalıştırılır."
+      ],
+      "examTip": "Parolanın neden MD5 ile şifrelendiği, PasswordChar özelliği ve başlangıç formunun hangi dosyadan (Program.cs) değiştirildiği yazılı sorusu olarak gelebilir.",
+      "commonMistake": "Veri tabanında şifrelenmiş tutulan parolayı giriş ekranında düz metinle kıyaslamaya çalışıp hiçbir kullanıcının giriş yapamamasına neden olmak.",
+      "codeExample": "// MD5 şifreleme ve giriş doğrulama mantığı\npublic static string MD5Sifrele(string metin)\n{\n    using (MD5 md5 = MD5.Create())\n    {\n        byte[] veri = md5.ComputeHash(Encoding.UTF8.GetBytes(metin));\n        StringBuilder sb = new StringBuilder();\n        foreach (byte b in veri) sb.Append(b.ToString(\"x2\"));\n        return sb.ToString();\n    }\n}\n\n// Program.cs içinde başlangıç formu ayarı\nApplication.Run(new frmGiris());"
+    },
+    {
+      "heading": "Proje Anasayfası: Müşteri Seçimi, Sepet Hesaplama ve Satış İşlemi",
+      "coreIdea": "'frmAnaSayfa', hem üst menü aracılığıyla diğer yönetim ekranlarına geçişi sağlayan hem de satış işleminin yürütüldüğü ana ekrandır. Sol taraftaki 'grdUrunListesi' üzerinden seçilen ürünler sağdaki 'grdSatilacakUrunler' tablosuna eklenir; burada yalnızca 'Miktar' sütununun 'ReadOnly' özelliği False bırakılarak adet girişine izin verilir. Müşteri ise telefon numarası girilip 'SEÇ' butonuna basılarak bulunur ve adı salt okunur ('Enabled: False') kutuya yazdırılır. 'SATIŞ YAP' tıklandığında hem SATISLAR hem de her ürün için SATIS_DETAYLARI kaydı oluşturulur ve ürünün stok adedinden satılan miktar düşülür.",
+      "bulletPoints": [
+        "Üst menüden başka bir form ShowDialog() ile açılıp kapandığında anasayfadaki ürün listesi güncellenerek son değişiklikler ekrana yansıtılır.",
+        "'Hesapla' metodu sepetteki her satır için miktar geçerliliğini denetler, satır toplamını ve genel toplamı hesaplayarak 'txtGenelToplam' kutusuna yazar.",
+        "Müşteri ad-soyad ve genel toplam alanları kullanıcının elle bozmaması için 'Enabled = False' yapılır.",
+        "Satış sırasında ürünün mevcut stok adedi kontrol edilir ve satış tamamlandığında 'urun.stok_adedi -= miktar' işlemi veritabanına kaydedilir."
+      ],
+      "examTip": "grdSatilacakUrunler'de sadece Miktar sütununun ReadOnly=False yapılması, Enabled=False alanlar ve satış sonrası stok düşümü mantığı önemlidir.",
+      "commonMistake": "Satış işlemi tamamlandığında SATISLAR ve SATIS_DETAYLARI tablolarına kayıt atıp URUNLER tablosundaki stok_adedi değerini düşmeyi unutmak.",
+      "codeExample": "// Sepet genel toplamını hesaplama ve satışta stok düşme örneği\nprivate void Hesapla()\n{\n    decimal genelToplam = 0;\n    foreach (DataGridViewRow satir in grdSatilacakUrunler.Rows)\n    {\n        int miktar = Convert.ToInt32(satir.Cells[\"Miktar\"].Value);\n        decimal fiyat = Convert.ToDecimal(satir.Cells[\"Fiyat\"].Value);\n        decimal toplam = miktar * fiyat;\n        satir.Cells[\"Toplam\"].Value = toplam;\n        genelToplam += toplam;\n    }\n    txtGenelToplam.Text = genelToplam.ToString(\"N2\");\n}"
+    },
+    {
+      "heading": "Satış Detayları Görüntüleme ve Satış İptali",
+      "coreIdea": "Gerçekleştirilen satışların geçmişini incelemek ve gerektiğinde iptal etmek için 'frmSatisDetaylari' formu hazırlanır. Form açıldığında sol taraftaki 'grdSatislar' tablosunda yapılan satışlar listelenir. Kullanıcı bir satış satırını seçtiğinde, o satış numarasına bağlı tüm ürün kalemleri sağdaki 'grdSatilanUrunler' tablosuna yüklenir ve 'Hesapla' metoduyla satış toplamı hesaplanır. 'SATIŞI İPTAL ET' butonuna basıldığında ise o satışa ait satılan her ürünün miktarı tekrar ürünün stok adedine eklenir, ardından SATIS_DETAYLARI ve SATISLAR tablolarından ilgili kayıtlar silinir.",
+      "bulletPoints": [
+        "Satış detayları formunda iki DataGridView birbiriyle senkron çalışır: üst/sol liste ana satışı (SATISLAR), alt/sağ liste ise o satışın ürünlerini (SATIS_DETAYLARI) gösterir.",
+        "Satış iptal edilirken önce alt tablodaki detay kayıtlarının ürün stoklarına iadesi yapılır, sonra yabancı anahtar bağımlılığı nedeniyle detay satırları ve en son ana satış kaydı silinir.",
+        "Toplam tutar bilgisini gösteren 'txtSatisToplam' kutusu kullanıcı müdahalesini önlemek için pasif ('Enabled: False') bırakılır.",
+        "İptal işlemi tamamlandıktan sonra satış listesi yenilenir ve detay listesi temizlenir."
+      ],
+      "examTip": "Satış iptalinde silme sırasının (önce SATIS_DETAYLARI, sonra SATISLAR) ve stok iadesinin neden zorunlu olduğunu açıklayabilmelisin.",
+      "commonMistake": "Ana satış kaydını detay kayıtlarından önce silmeye çalışıp yabancı anahtar (Foreign Key) kısıtlama hatası almak veya stokları geri artırmayı unutmak.",
+      "codeExample": "// Satış iptalinde stok iadesi ve ilişkili kayıtların silinmesi\nusing (var db = new stok_takip_dbEntities())\n{\n    var detaylar = db.satis_detaylari.Where(d => d.satis_id == seciliSatisId).ToList();\n    foreach (var detay in detaylar)\n    {\n        var urun = db.urunler.FirstOrDefault(u => u.urun_kodu == detay.urun_kodu);\n        if (urun != null) urun.stok_adedi += detay.miktar; // Stoğu geri ekle\n        db.satis_detaylari.Remove(detay); // Önce detay kaydını sil\n    }\n    var satis = db.satislar.FirstOrDefault(s => s.satis_id == seciliSatisId);\n    if (satis != null) db.satislar.Remove(satis); // Sonra ana satışı sil\n    db.SaveChanges();\n}"
+    },
+    {
+      "heading": "Test Aşaması, Anlamlı Hata Mesajları ve Setup ile Dağıtım",
+      "coreIdea": "Kodlama bittikten sonra yapılan işlev ve kullanıcı kabul testleri eksikleri ortaya çıkarır. Stok Takip projesinin testinde ürün arama özelliğinin eksik olduğu görülür ve 'txtAraUrunAdi' kutusunun 'TextChanged' olayına anlık arama kodu eklenir. Ayrıca silme ve satış iptali butonlarında yanlışlıkla tıklamaya karşı kullanıcıdan onay alınmadığı fark edilerek 'MessageBox' ile Evet/Hayır sorusu eklenir. Veri tabanındaki benzersiz alan ihlallerinde (örneğin aynı telefonla ikinci müşteri kaydı) sistemin ham teknik hatayı ekrana basması yerine kullanıcıya anlaşılır mesaj verilmesi sağlanır. Son olarak 'Visual Studio Installer Projects' eklentisiyle Setup oluşturulur; veri tabanı ise MySQL 'Data Export' ile yedeklenip hedef bilgisayara 'Data Import/Restore' ile aktarılır ve '.exe.config' bağlantı cümlesi güncellenir.",
+      "bulletPoints": [
+        "Silme ve iptal işlemlerinde kullanıcı 'Hayır' seçerse metottan hemen çıkış yapılarak kazara veri kaybı önlenir.",
+        "Try-catch bloklarında ham sistem istisnası yerine 'Bu telefon numarası zaten kayıtlı' gibi kullanıcı dostu mesajlar gösterilir.",
+        "Kurulum dosyası (Setup) üretmek için çözüm içine 'Setup Project' eklenip 'Build' ile derlenir.",
+        "Başka bilgisayara kurulumda hem uygulama Setup'ı kurulur hem de SQL script yedeği hedef MySQL sunucusuna yüklenip config dosyası uyarlanır."
+      ],
+      "examTip": "Test aşamasında tespit edilen 3 somut iyileştirmeyi (ürün arama, silmede onay, anlamlı hata mesajı) ve başka bilgisayara taşıma adımlarını bil.",
+      "commonMistake": "Uygulamayı başka bir bilgisayara kurarken sadece Setup dosyasını çalıştırıp MySQL veri tabanı yedeğini ve .exe.config bağlantı ayarını aktarmamak.",
+      "codeExample": "// Silme işleminde kullanıcı onayı ve anlamlı hata mesajı\nDialogResult onay = MessageBox.Show(\"Seçili satışı iptal etmek istiyor musunuz?\",\n    \"Onay\", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);\nif (onay != DialogResult.Yes) return;\n\ntry\n{\n    db.SaveChanges();\n}\ncatch (Exception)\n{\n    MessageBox.Show(\"Kayıt sırasında benzersiz bir alan (telefon veya kullanıcı adı) çakıştı.\");\n}"
+    },
+    {
+      "heading": "Bakım Aşaması: Stoku Azalan Ürünler ve Gelişmiş Arama",
+      "coreIdea": "Program gerçek ortamda kullanıldıkça ürün ve satış sayısı artar; bu da yeni ihtiyaçlar doğurur. Bakım aşamasında yöneticilerin stoğu kritik seviyeye düşen ürünleri kolayca görmesi için stok adedi 20'nin altında olan ürünleri listeleyen 'frmStokuAzalanUrunler' formu eklenir. Bu ekranda ürün adına göre anlık arama yapılabilir ve seçilen ürünün stoğu 'NumericUpDown' ile hızlıca artırılabilir; stok 20 veya üzerine çıktığında ürün otomatik olarak bu uyarı listesinden çıkar. Benzer şekilde satış kayıtlarının çoğalması üzerine 'frmSatisDetaylari' formuna müşteri adı, personel adı ve 'DateTimePicker' ile tarih filtrelemesi eklenip proje yeniden test edilerek yeni Setup paketi dağıtılır.",
+      "bulletPoints": [
+        "'frmStokuAzalanUrunler' formunda 'txtAraUrunAdi', 'nmrStokAdedi', 'btnStokGuncelle' ve 'grdStokuAzalanUrunler' kontrolleri yer alır.",
+        "Stok adedi güncellendiğinde liste yenilenir; adedi 20 ve üstüne yükselen ürünler otomatik olarak azalanlar listesinden düşer.",
+        "Satış detayları formunda müşteri adı (TextBox), personel adı (TextBox) ve satış tarihi (DateTimePicker) değişiklik olaylarında ortak arama metodu çağrılır.",
+        "Bakım kapsamında yapılan her ekleme sonrasında yeniden test ve Setup derleme adımları tekrarlanır."
+      ],
+      "examTip": "Bakım aşamasının sadece hata düzeltmek olmadığını, kullanımdan doğan yeni ekran (Stoku Azalan Ürünler) ve filtre eklemelerini de kapsadığını vurgula.",
+      "commonMistake": "Bakım güncellemelerini yaptıktan sonra kodu sadece geliştirme ortamında test edip yeni Setup paketini kullanıcıya dağıtmamayı unutmak.",
+      "codeExample": "// Stoğu 20'nin altındaki ürünleri listeleme ve arama (LINQ)\nprivate void AzalanlariListele(string aranan = \"\")\n{\n    using (var db = new stok_takip_dbEntities())\n    {\n        grdStokuAzalanUrunler.DataSource = db.urunler\n            .Where(u => u.stok_adedi < 20 && u.urun_adi.Contains(aranan))\n            .Select(u => new { u.urun_kodu, u.urun_adi, u.stok_adedi })\n            .ToList();\n    }\n}"
+    },
+    {
+      "heading": "Stok Takip Projesi Sonuç Raporu ve Temel Kavramlar",
+      "coreIdea": "Ünitenin son adımı olan rapor aşamasında Stok Takip Uygulaması; Proje Adı, Giriş, Araçlar ve Yöntemler, Sonuç, Ürünün Eksiklikleri, Sözlük ve Kaynakça başlıklarıyla belgelenir. Araçlar ve Yöntemler bölümünde projenin 8 form sayfası, Visual Studio Community, C#, MySQL, Entity Framework Database First ve MD5 parola şifreleme tercihleri anlatılır. Sonuç bölümünde ise karşılanan işlevlerin yanında dürüstçe ürünün eksiklikleri de listelenir: form arayüzlerinin görsel eklentilerle zenginleştirilebileceği, Code First yaklaşımının alternatif olabileceği, satış sonrası güncelleme özelliği ve daha detaylı filtreleme seçeneklerinin eklenebileceği belirtilir.",
+      "bulletPoints": [
+        "IDE (Tümleşik Geliştirme Ortamı): kod yazma, hata ayıklama ve derleme araçlarını tek çatı altında toplayan yazılımdır (ör. Visual Studio Community).",
+        "ORM (Object-Relational Mapping): veri tabanı tablolarını ve alanlarını programlama dilinde nesne ve sınıf olarak kullanmayı sağlayan köprüdür (ör. Entity Framework).",
+        "MySQL: açık kaynak kodlu ve ücretsiz ilişkisel Veri Tabanı Yönetim Sistemi (VTYS) yazılımıdır.",
+        "Raporun 'Ürünün Eksiklikleri' bölümü, sonraki sürümlerde yapılacak geliştirmeler için yol haritası sunar."
+      ],
+      "examTip": "Sözlükteki IDE, ORM, Entity Framework, .NET Framework ve MySQL kavramlarının kısa tanımlarını yazılılarda sıkça sorarlar.",
+      "commonMistake": "Proje sonuç raporunda yalnızca başarılı yönleri yazıp 'Ürünün Eksiklikleri' bölümünü boş bırakmak; eksiklik tespiti bakımın başlangıcıdır.",
+      "textDiagram": "STOK TAKİP RAPORU VE TEMEL SÖZLÜK ÖZETİ\n\n  [1. Giriş]               -> Bilişim mağazası stok/satış amacı, Yönetici & Personel rolleri\n  [2. Araçlar & Yöntemler] -> 8 Form | C# (.NET) | MySQL | EF Database First | MD5 Şifreleme\n  [3. Sonuç & Eksiklikler] -> Tüm CRUD + Satış/İptal başarılı\n                              Geliştirilecekler: Görsel eklentiler, Code First alternatifi,\n                              satış güncelleme, gelişmiş filtreleme\n  [4. Sözlük]              -> IDE, Visual Studio Community, MySQL, .NET Framework, Entity Framework"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Stok Takip uygulamasında veri tabanı tabloları MySQL üzerinde hazırlandıktan sonra Visual Studio'da 'EF Designer from database' seçilerek tablolara karşılık gelen sınıfların otomatik üretilmesi hangi yaklaşımı ifade eder?",
+      "options": [
+        "Code First yaklaşımı",
+        "Database First yaklaşımı",
+        "Model First yaklaşımı",
+        "Şelale geliştirme yaklaşımı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce veri tabanının oluşturulup ardından Entity Framework sihirbazıyla sınıfların üretildiği yöntem Database First yaklaşımıdır."
+    },
+    {
+      "question": "Personel veya Giriş işlemlerinde kullanıcı parolalarının veri tabanına doğrudan düz metin olarak değil, MD5 algoritmasıyla dönüştürülerek kaydedilmesinin temel amacı nedir?",
+      "options": [
+        "Veri tabanında gereksiz boş satırların otomatik silinmesini sağlamak",
+        "Kullanıcı parolalarının yetkisiz erişimlere karşı güvenliğini sağlamak",
+        "DataGridView sütunlarının ekranı otomatik doldurmasını sağlamak",
+        "Programın başlangıç formunu Program.cs üzerinden değiştirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Risk yönetimi kapsamında parola güvenliğini korumak için şifreler veri tabanına MD5 ile şifrelenmiş olarak kaydedilir ve girişte yine şifrelenerek karşılaştırılır."
+    },
+    {
+      "question": "Satış Detayları sayfasında (frmSatisDetaylari) bir satış iptal edildiğinde aşağıdakilerden hangisinin mutlaka gerçekleşmesi gerekir?",
+      "options": [
+        "İptal edilen satıştaki ürün miktarları ürünlerin stok adedine geri eklenir ve satış kayıtları silinir.",
+        "Ürünlerin satış fiyatları sıfırlanır ancak stok adedi sabit bırakılır.",
+        "Satışı yapan personelin yetkisi otomatik olarak Yönetici düzeyine yükseltilir.",
+        "İlgili müşterinin tüm eski kayıtları da veri tabanından kaldırılır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Satış iptal edildiğinde satılan ürün miktarı tekrar ürünün stok adedine iade edilir; ardından SATIS_DETAYLARI ve SATISLAR tablolarından ilgili kayıtlar silinir."
+    },
+    {
+      "question": "DataGridView nesnesinde kullanıcının hücre bazlı değil, tıkladığı satırın tamamını seçmesini sağlamak için 'SelectionMode' özelliği hangi değere ayarlanmalıdır?",
+      "options": [
+        "CellSelect",
+        "FullColumnSelect",
+        "FullRowSelect",
+        "RowHeaderSelect"
+      ],
+      "correctIndex": 2,
+      "explanation": "Satırın tamamının seçilebilmesi için SelectionMode özelliği FullRowSelect, çoklu seçimi engellemek için ise MultiSelect özelliği False yapılır."
+    },
+    {
+      "question": "Stok Takip projesinin test ve bakım aşamalarıyla ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+      "options": [
+        "Silme ve satış iptal butonlarına yanlışlıkla basılmasını önlemek için MessageBox ile onay alınmıştır.",
+        "Stok miktarı 20'nin altına düşen ürünleri izlemek amacıyla bakım aşamasında yeni bir form eklenmiştir.",
+        "Setup dosyası başka bir bilgisayara kurulduğunda .exe.config dosyasındaki bağlantı ayarının ve MySQL yedeğinin aktarılması gerekir.",
+        "Sistemin ürettiği teknik veritabanı hata mesajları olduğu gibi ekrana yazdırılmalıdır."
+      ],
+      "correctIndex": 3,
+      "explanation": "Kullanıcı kabul testinde ham teknik hata mesajlarının son kullanıcı için anlamsız olduğu görülüp try-catch bloklarıyla anlaşılır uyarı mesajlarına dönüştürülmüştür."
+    }
+  ]
+}

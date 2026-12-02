@@ -1,0 +1,138 @@
+{
+  "id": "10-bilisim-asa-u9",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Sistemleri ve Anahtarlama",
+  "unitNumber": 9,
+  "title": "Üçüncü Katman Anahtarlar",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Çok Katmanlı (Layer 3) Anahtarların Görevi ve Farkları",
+      "coreIdea": "Standart 2. katman anahtarlar yalnızca MAC adres tablosu tutarak aynı ağ veya aynı VLAN içindeki çerçeveleri iletirken, Üçüncü Katman (Layer 3 / Multilayer) anahtarlar hem 2. katman anahtarlama hem de 3. katman IP yönlendirme görevini tek cihazda birleştirir. Yönlendirme kararlarını yazılımla işleyen klasik yönlendiricilerden (Router) farklı olarak Layer 3 anahtarlar bu işlemi ASIC adı verilen özel donanım çipleriyle gerçekleştirir. Bu sayede yerel ağdaki farklı VLAN'lar arasında çok yüksek hızda ve düşük maliyetle iletişim sağlanır.",
+      "bulletPoints": [
+        "Layer 2 vs Layer 3 Anahtar: Layer 2 yalnızca MAC adres tablosu tutar; Layer 3 hem MAC tablosu hem de IP yönlendirme tablosu tutar.",
+        "Layer 3 Anahtar vs Router: Layer 3 anahtarlar ASIC donanımıyla çok hızlı Ethernet yönlendirmesi yapar; Router ise seri/WAN portları, NAT, VPN, IPSec ve güvenlik duvarı gibi kenar servislerini barındırır.",
+        "Özellikle kurum içi yoğun VLAN'lar arası trafikte (Inter-VLAN Routing) Router yerine Layer 3 anahtar kullanmak darboğazı ve port maliyetini ortadan kaldırır.",
+        "Layer 3 anahtarların fiziksel arayüzlerinin tamamı yalnızca Ethernet portlarından oluşur."
+      ],
+      "examTip": "Yazılılarda 'Üçüncü katman anahtar ile Router arasındaki temel donanım ve görev farkı nedir?' sorusunda mutlaka ASIC çipleri (donanım hızı) ve WAN/NAT/VPN farkını vurgula.",
+      "commonMistake": "Üçüncü katman anahtarlarla VLAN'lar arası yönlendirme yapabilmek için ağa yine de harici bir Router eklemenin zorunlu olduğunu sanmak.",
+      "codeExample": "Cihaz Karşılaştırma Özeti:\n- Layer 2 Switch : MAC Tablosu   | Katman 2 | VLAN içi iletim\n- Layer 3 Switch : MAC + IP Tablo| Katman 2+3 | ASIC donanımlı hızlı Inter-VLAN\n- Router         : IP Tablosu    | Katman 3 | Yazılımsal yönlendirme + WAN/NAT/VPN",
+      "textDiagram": "        [ Çok Katmanlı Anahtar (Layer 3 Switch) ]\n         (Hem MAC Tablosu Hem IP Yönlendirme Tablosu)\n           /                                   \\\n  VLAN 10 (192.168.10.x)               VLAN 20 (192.168.20.x)\n   PC0 --- PC1                          PC2 --- PC3\n   --> ASIC çipleriyle donanım hızında doğrudan VLAN'lar arası geçiş!"
+    },
+    {
+      "heading": "Layer 3 Anahtarlama Mimarisi: RIB, FIB, AT ve CEF",
+      "coreIdea": "Üçüncü katman anahtarların yönlendirme performansını yüksek tutabilmesi için arka planda birlikte çalışan özel tablolar ve hızlandırma teknolojileri bulunur. Yönlendirme Tablosu (RIB) rota kararlarının toplandığı merkezdir; Yönlendirme Bilgi Tabanı (FIB) ve Komşuluk Tablosu (AT) ise bu bilgileri donanımın anında okuyabileceği önbellek biçimine dönüştürür. CEF (Cisco Express Forwarding) mekanizması tüm bu tabloları birleştirerek işlemci yükü oluşturmadan paketleri donanım düzeyinde iletir.",
+      "bulletPoints": [
+        "RIB (Routing Information Base): Statik veya dinamik protokollerden öğrenilen tüm yönlendirme rotalarının tutulduğu ana yönlendirme tablosudur.",
+        "FIB (Forwarding Information Base): RIB'deki rotalara göre paketin bir sonraki durağını (next-hop) önbellekte saklayarak işlemci yükünü ortadan kaldıran veri tabanıdır.",
+        "AT (Adjacency Table - Komşuluk Tablosu): Doğrudan bağlı komşu cihazların 2. katman MAC adres bilgilerini hızlı erişim için tutar.",
+        "CEF (Cisco Express Forwarding): Paket yönlendirmesini yalnızca RIB'e bakarak yavaşça yapmak yerine FIB ve AT tablolarını kullanarak donanım hızında gerçekleştiren teknolojidir."
+      ],
+      "examTip": "Test sorularında RIB (rota tablosu), FIB (sonraki durak önbelleği), AT (komşu MAC tablosu) ve CEF (donanım tabanlı hızlı iletim) tanımları birbirine karıştırılarak sorulur.",
+      "commonMistake": "FIB ve RIB tablolarının aynı şey olduğunu düşünmek; RIB kontrol düzleminde rotaları hesaplar, FIB ise veri düzleminde hızlı iletim için kopyalanmış önbellektir.",
+      "codeExample": "Yönlendirme Tablosu ve Arayüz Durumu Görüntüleme:\nSwitch# show ip route              ! RIB yönlendirme tablosunu listeler\nSwitch# show ip interface brief    ! Tüm fiziksel ve SVI port IP durumlarını gör\nSwitch# show ip cef                ! CEF / FIB iletim tablosunu inceler",
+      "textDiagram": "[ RIB: Yönlendirme Tablosu ] ---> Güncellenir ---> [ FIB: Sonraki Durak Önbelleği ]\n                                                                +\n[ ARP / Komşuluk Bilgisi ]   ---> Kaydedilir   ---> [ AT: Komşu MAC Tablosu ]\n                                                                |\n                                                                v\n                                                    [ CEF Donanım İletimi ]"
+    },
+    {
+      "heading": "Routed Port (no switchport) ve ip routing Aktivasyonu",
+      "coreIdea": "Üçüncü katman bir anahtarda tüm fiziksel Ethernet portları fabrika çıkışında 2. katman anahtar portu (switchport) olarak çalışır ve yönlendirme özelliği kapalıdır. Bu nedenle bir porta doğrudan IP adresi verilmek istendiğinde cihaz hata verir. Portu yönlendirici arayüzüne (Routed Port) dönüştürmek için port içinde 'no switchport' komutu çalıştırılmalı, anahtarın tümünde 3. katman yönlendirmeyi başlatmak için ise Global Konfigürasyon Modunda 'ip routing' komutu etkinleştirilmelidir.",
+      "bulletPoints": [
+        "Varsayılan 2. katman portuna doğrudan 'ip address' girilemez; önce arayüz modunda 'no switchport' yazarak port 3. katmana geçirilmelidir.",
+        "Routed Port olarak ayarlanan portlar artık tek bir VLAN'a üye değildir; tıpkı bir Router portu gibi kendi IP ağına sahip olur.",
+        "Global modda 'ip routing' komutu girilmeden üçüncü katman anahtar ne routed portlar arasında ne de SVI VLAN'ları arasında paket yönlendirmez.",
+        "Yapılandırma sonrasında 'show ip interface brief' ile portun IP adresinin ve durumunun (up/up) doğrulanması gerekir."
+      ],
+      "examTip": "Atölye sınavlarında öğrencilerin en çok puan kaybettiği iki komut 'no switchport' ve 'ip routing'dir; bu iki satır yazılmadan Layer 3 anahtar paket iletmez.",
+      "commonMistake": "Routed port yaparken 'no switchport' yerine 'no shutdown' yazmanın IP atamak için yeterli olduğunu sanmak.",
+      "codeExample": "Layer 3 Anahtarda Routed Port ve Yönlendirmeyi Açma:\nSwitch> enable\nSwitch# configure terminal\nSwitch(config)# ip routing                  ! 3. katman yönlendirmeyi aç\nSwitch(config)# interface gigabitEthernet 0/1\nSwitch(config-if)# no switchport            ! Portu L2'den L3 Routed Port yap\nSwitch(config-if)# ip address 192.168.1.1 255.255.255.0\nSwitch(config-if)# no shutdown\nSwitch(config-if)# end\nSwitch# show ip interface brief",
+      "textDiagram": "Fiziksel Port (Fa0/1) --[Varsayılan: L2 Switchport]--> Sadece MAC / VLAN\n         |\n   (no switchport)\n         v\nRouted Port (L3) -----> Doğrudan IP Adresi Atanabilir (192.168.1.1/24)"
+    },
+    {
+      "heading": "SVI Kullanarak Layer 3 Anahtarda Inter-VLAN Routing",
+      "coreIdea": "Üçüncü katman anahtarların en yaygın kullanım alanı, harici bir yönlendiriciye ihtiyaç duymadan VLAN'lar arası yönlendirme yapmaktır. Bunun için anahtar üzerinde her VLAN için bir SVI (Switch Virtual Interface - örneğin interface vlan 10 ve interface vlan 20) oluşturulur ve her sanal arayüze o VLAN'daki cihazların varsayılan ağ geçidi olarak kullanacağı IP adresi atanır. 'ip routing' komutu aktif edildiği anda anahtar, tüm SVI ağlarını doğrudan bağlı ağlar olarak tablosuna ekler ve VLAN'lar arası trafiği donanım hızında yönlendirir.",
+      "bulletPoints": [
+        "Her VLAN tanımlanıp erişim portları (switchport access vlan) atandıktan sonra 'interface vlan <id>' ile sanal ağ geçidi IP'leri verilir.",
+        "Farklı iki Layer 3 anahtar birbirine bağlanıyorsa aradaki uplink portu 'switchport trunk encapsulation dot1q' ve 'switchport mode trunk' ile trunk yapılmalıdır.",
+        "Uç cihazların (PC, sunucu) ağ geçidi (Default Gateway) alanına kendi VLAN'larının SVI IP adresi yazılmalıdır.",
+        "Global modda 'ip routing' komutu açıldığında 'show ip route' çıktısında her aktif SVI ağı 'C' (Connected) olarak görünür."
+      ],
+      "examTip": "Layer 3 anahtarlarda trunk komutu girerken 'switchport mode trunk' öncesinde 'switchport trunk encapsulation dot1q' yazılması gerektiği yazılı ve pratik sınavlarda sıkça çıkar.",
+      "commonMistake": "SVI arayüzlerini oluşturup PC'lere ağ geçidi IP'si verdiği hâlde anahtarda 'ip routing' yazmayı unuttuğu için VLAN'lar arası ping alamamak.",
+      "codeExample": "Layer 3 Anahtar Üzerinde SVI ile Inter-VLAN Routing:\nSwitch(config)# ip routing\nSwitch(config)# vlan 10\nSwitch(config-vlan)# name BILISIM\nSwitch(config-vlan)# vlan 20\nSwitch(config-vlan)# name TEKNOLOJI\nSwitch(config-vlan)# exit\nSwitch(config)# interface vlan 10\nSwitch(config-if)# ip address 192.168.10.1 255.255.255.0\nSwitch(config-if)# no shutdown\nSwitch(config)# interface vlan 20\nSwitch(config-if)# ip address 192.168.20.1 255.255.255.0\nSwitch(config-if)# no shutdown\n! Uplink portu başka anahtara gidiyorsa:\nSwitch(config)# interface gigabitEthernet 0/1\nSwitch(config-if)# switchport trunk encapsulation dot1q\nSwitch(config-if)# switchport mode trunk",
+      "textDiagram": "      [ Layer 3 Switch (ip routing aktif) ]\n      SVI VLAN 10: 192.168.10.1/24 (Ağ Geçidi)\n      SVI VLAN 20: 192.168.20.1/24 (Ağ Geçidi)\n          |                         |\n      Fa0/1-2 (VLAN 10)         Fa0/3-4 (VLAN 20)\n    PC (192.168.10.10)  <===>  PC (192.168.20.20)"
+    },
+    {
+      "heading": "Layer 3 Anahtarlarda Statik ve Dinamik Yönlendirme",
+      "coreIdea": "Birden fazla üçüncü katman anahtarın veya yönlendiricinin bulunduğu geniş ağlarda, doğrudan bağlı olmayan uzak alt ağlara erişebilmek için yönlendirme rotaları tanımlanmalıdır. Üçüncü katman anahtarlar tıpkı bir yönlendirici gibi hem yönetici tarafından elle girilen statik rotaları ('ip route') hem de RIP veya OSPF gibi dinamik yönlendirme protokollerini destekler. Oluşan tüm rotalar 'show ip route' komutu ile denetlenerek paketlerin doğru sonraki durağa (next-hop) iletildiği doğrulanır.",
+      "bulletPoints": [
+        "Statik Yönlendirme: 'ip route <hedef_ağ> <maske> <sonraki_durak_IP>' komutuyla uzak ağlara giden yol elle belirlenir; küçük ve sabit topolojilerde güvenilirdir.",
+        "Dinamik Yönlendirme (RIP): 'router rip' altında anahtara doğrudan bağlı ağlar 'network <ağ_adresi>' ile duyurulur; topoloji değiştiğinde rotalar otomatik güncellenir.",
+        "Büyük ağlarda daha gelişmiş bağlantı durumu algoritması kullanan OSPF protokolü de dinamik yönlendirme için tercih edilebilir.",
+        "Tüm yönlendirme senaryolarında arayüzler 'no switchport' ile L3 moduna alınmalı ve 'ip routing' komutu kesinlikle aktif olmalıdır."
+      ],
+      "examTip": "Yazılılarda 'ip route 192.168.2.0 255.255.255.0 10.0.0.2' komutundaki üç parametrenin sırasıyla Hedef Ağ, Alt Ağ Maskesi ve Sonraki Durak (Next-Hop) IP'si olduğunu yaz.",
+      "commonMistake": "Statik yönlendirmede gidiş rotasını yazıp karşı cihazda dönüş rotasını yazmayı unutmak; ping cevabının geri dönebilmesi için iki yönlü rota şarttır.",
+      "codeExample": "Statik ve Dinamik (RIP) Yönlendirme Örnekleri:\n! Statik Rota Tanımlama\nSwitch(config)# ip routing\nSwitch(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2\n\n! RIP ile Dinamik Yönlendirme\nSwitch(config)# router rip\nSwitch(config-router)# network 192.168.1.0\nSwitch(config-router)# network 192.168.2.0\n\nSwitch# show ip route       ! Statik (S) ve Dinamik (R) rotaları gör",
+      "textDiagram": "[L3 Switch 1] --(10.0.0.1)---(10.0.0.2)-- [Router / L3 Switch 2]\n 192.168.1.0/24                            192.168.2.0/24\n\nStatik: L3 Switch 1 -> ip route 192.168.2.0 255.255.255.0 10.0.0.2\nDönüş : L3 Switch 2 -> ip route 192.168.1.0 255.255.255.0 10.0.0.1"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Üçüncü katman (Multilayer) anahtarlama cihazlarının geleneksel yönlendiricilere (Router) göre yerel ağda VLAN'lar arası paketleri çok daha hızlı iletmesini sağlayan donanım bileşeni nedir?",
+      "options": [
+        "Rollover kablo",
+        "ASIC entegre devreleri",
+        "RS-232 seri portu",
+        "Modülasyon filtresi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Üçüncü katman anahtarlar yönlendirme kararlarını yazılım yerine özel olarak programlanmış ASIC (Application-Specific Integrated Circuit) donanım çipleriyle işledikleri için çok yüksek hızda iletim sağlarlar."
+    },
+    {
+      "question": "Üçüncü katman bir anahtarda fiziksel bir Ethernet portuna doğrudan IP adresi verebilmek için önce portun 2. katman anahtarlama modundan çıkarılması gerekir. Bunun için kullanılan komut hangisidir?",
+      "options": [
+        "no shutdown",
+        "ip routing",
+        "no switchport",
+        "switchport mode access"
+      ],
+      "correctIndex": 2,
+      "explanation": "Üçüncü katman anahtar portları varsayılan olarak 2. katman anahtar portu (switchport) durumundadır; ilgili arayüze 'no switchport' girilerek port 3. katman Routed Port hâline getirilir."
+    },
+    {
+      "question": "Üçüncü katman anahtarlama cihazlarında paketlerin bir sonraki durağının (next-hop) önbellekte tutularak işlemci yükünü azaltan veri tabanı aşağıdakilerden hangisidir?",
+      "options": [
+        "FIB (Forwarding Information Base)",
+        "VTP (VLAN Trunking Protocol)",
+        "DTP (Dynamic Trunking Protocol)",
+        "CRC (Cyclic Redundancy Check)"
+      ],
+      "correctIndex": 0,
+      "explanation": "FIB (Yönlendirme Bilgi Tabanı), RIB'deki rota bilgilerine göre paketlerin sonraki hedef durağını önbellekte saklayarak donanım hızında yönlendirme yapılmasını sağlar."
+    },
+    {
+      "question": "Bir üçüncü katman anahtarda SVI arayüzleri (interface vlan 10, interface vlan 20) oluşturulup IP adresleri atanmasına rağmen VLAN'lar arası iletişim gerçekleşmiyor. En olası eksik yapılandırma hangisidir?",
+      "options": [
+        "Global modda 'ip routing' komutunun etkinleştirilmemiş olması",
+        "Anahtara 'banner motd' mesajı eklenmemiş olması",
+        "Anahtar portlarına 'bpduguard' yazılmamış olması",
+        "VLAN 1'in adının değiştirilmemiş olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Üçüncü katman anahtarlarda yönlendirme özelliği fabrika çıkışında kapalıdır; global konfigürasyon modunda 'ip routing' yazılmadan VLAN'lar veya ağlar arası yönlendirme başlamaz."
+    },
+    {
+      "question": "Üçüncü katman bir anahtar cihazında öğrenilmiş tüm statik ve dinamik yönlendirme rotalarını görüntülemek için hangi komut çalıştırılır?",
+      "options": [
+        "show vlan",
+        "show mac-address-table",
+        "show ip route",
+        "show spanning-tree"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anahtarın veya yönlendiricinin 3. katman yönlendirme tablosundaki (RIB) doğrudan bağlı, statik ve dinamik rotaları görmek için 'show ip route' komutu kullanılır."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "10-bilisim-wtug-u1",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 1,
+  "title": "HTML5 Semantik Yapı, Tablolar ve Formlar",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "HTML5 Temel İskeleti ve Semantik (Anlamsal) Etiketler",
+      "coreIdea": "Her HTML5 belgesi tarayıcıya standart sürümü bildiren '<!DOCTYPE html>' satırı ile başlar; ardından '<head>' içinde karakter seti (UTF-8) ve mobil uyumluluk (viewport) ayarları, '<body>' içinde ise görünür içerik yer alır. Modern web tasarımında her yeri anlamsız '<div>' kutularıyla doldurmak yerine içeriğin rolünü anlatan semantik etiketler (<header>, <nav>, <main>, <section>, <article>, <aside>, <footer>) kullanılır. Bu yapı hem ekran okuyucu kullanan bireyler için erişilebilirliği hem de arama motorlarının sayfayı anlamasını güçlendirir.",
+      "examTip": "Yazılılarda semantik etiketlerin görsel bir stil sağlamadığını, asıl amacının sayfa bölümlerine anlam kazandırmak ve erişilebilirliği artırmak olduğunu mutlaka belirt.",
+      "codeExample": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Okul Bilişim Portalı</title>\n</head>\n<body>\n  <header><h1>Bilişim Atölyesi</h1></header>\n  <nav><a href=\"#duyurular\">Duyurular</a></nav>\n  <main>\n    <section id=\"duyurular\">\n      <article><h2>Yeni Dönem Başlıyor</h2><p>Atölye kuralları güncellendi.</p></article>\n    </section>\n  </main>\n  <footer><p>MTAL Bilişim Bölümü</p></footer>\n</body>\n</html>",
+      "textDiagram": "+---------------------------------------+\n| <header>  Site Başlığı ve Logo        |\n+---------------------------------------+\n| <nav>     Menü Bağlantıları           |\n+-------------------------+-------------+\n| <main>                  | <aside>     |\n|  <section> / <article>  | Yan Menü    |\n+-------------------------+-------------+\n| <footer>  Alt Bilgi / İletişim        |\n+---------------------------------------+",
+      "commonMistakes": [
+        "Sayfa içinde birden fazla '<main>' etiketi kullanmak (ana içerik etiketi sayfada tekil olmalıdır).",
+        "Görünür metin ve görselleri yanlışlıkla '<head>' etiketi içine yazmak."
+      ]
+    },
+    {
+      "heading": "Başlık Hiyerarşisi, Listeler, Bağlantılar ve Görseller",
+      "coreIdea": "Sayfa içi metin düzeninde '<h1>' en önemli ana başlığı temsil eder ve alt başlıklar '<h2>', '<h3>' sırasıyla hiyerarşik iner. Sırasız maddeler için '<ul>', numaralı adımlar için '<ol>' ve her satır için '<li>' kullanılır. Dış bağlantılarda '<a href=\"...\">' kullanılırken, görsellerde '<img>' etiketine mutlaka 'alt' niteliği eklenir; 'alt' metni resim yüklenemediğinde görünür ve görme engelli kullanıcılara resmi seslendirir.",
+      "examTip": "Uygulama sınavlarında '<img src=\"...\">' yazarken 'alt' niteliğini eklemek ve başlık etiketlerini sadece yazı büyütmek için değil hiyerarşi için kullanmak tam puan kazandırır.",
+      "codeExample": "<section>\n  <h2>Atölye Malzemeleri</h2>\n  <ul>\n    <li>Ağ Kablosu (Cat6)</li>\n    <li>RJ45 Konnektör</li>\n  </ul>\n  <figure>\n    <img src=\"img/ag-sema.png\" alt=\"Yıldız topoloji bağlantı şeması\">\n    <figcaption>Şekil 1: Yıldız ağ topolojisi</figcaption>\n  </figure>\n  <a href=\"https://example.edu.tr\" target=\"_blank\" rel=\"noopener noreferrer\">Bölüm Sayfası</a>\n</section>",
+      "commonMistakes": [
+        "Başlık seviyelerini atlayarak '<h1>' sonrasında doğrudan '<h4>' kullanmak.",
+        "Görsellerde 'alt' niteliğini boş bırakmak veya dosya yolunu ('img/foto.jpg' yerine 'C:\\Users\\...') yerel disk adresi olarak yazmak."
+      ]
+    },
+    {
+      "heading": "HTML5 Tabloları ve Hücre Birleştirme (colspan / rowspan)",
+      "coreIdea": "Verileri satır ve sütun düzeninde sunmak için '<table>' etiketi kullanılır; ancak sayfa tasarımı (yerleşim) amacıyla tablo kullanılmaz. Tablo bölümleri anlamlı olarak '<thead>' (başlık), '<tbody>' (gövde) ve '<tfoot>' (dipnot/toplam) şeklinde ayrılır. Satırlar '<tr>', başlık hücreleri '<th>', veri hücreleri '<td>' ile yazılır. Yatayda komşu sütunları birleştirmek için 'colspan', dikeyde alt alta satırları birleştirmek için 'rowspan' niteliği verilir.",
+      "examTip": "Klasik yazılılarda verilen bir tablo görselinin HTML kodunu yazarken 'colspan' (sütun) ve 'rowspan' (satır) değerlerinin toplam hücre sayısını bozmadığından emin ol.",
+      "codeExample": "<table border=\"1\">\n  <thead>\n    <tr>\n      <th>Ders</th>\n      <th colspan=\"2\">Notlar</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td rowspan=\"2\">Web Geliştirme</td>\n      <td>1. Yazılı</td>\n      <td>85</td>\n    </tr>\n    <tr>\n      <td>Uygulama</td>\n      <td>95</td>\n    </tr>\n  </tbody>\n</table>",
+      "textDiagram": "+------------------+-----------+----+\n| Ders             | Notlar (colspan=2)|\n+------------------+-----------+----+\n| Web Geliştirme   | 1. Yazılı | 85 |\n| (rowspan=2)      +-----------+----+\n|                  | Uygulama  | 95 |\n+------------------+-----------+----+",
+      "commonMistakes": [
+        "Bir hücreye 'colspan=\"2\"' verip aynı '<tr>' içinde fazladan bir '<td>' daha bırakarak tablonun sağa taşmasına neden olmak.",
+        "Başlık hücrelerinde '<th>' yerine '<td>' kullanıp kalınlaştırmak için '<b>' etiketi eklemek."
+      ]
+    },
+    {
+      "heading": "HTML5 Form Yapısı, Etiketleme ve Girdi Türleri",
+      "coreIdea": "Kullanıcıdan veri toplayan etkileşimli alanlar '<form>' etiketi içine yerleştirilir. 'action' verinin gönderileceği adresi, 'method' ise gönderim yöntemini ('GET' URL üzerinden açık, 'POST' istek gövdesinde gizli) belirler. Her girdi elemanına sunucunun veriyi tanıması için 'name' niteliği verilir. '<label for=\"alanId\">' etiketi ile girdinin 'id' değeri eşleştirildiğinde etikete tıklayınca kutu odaklanır.",
+      "examTip": "Form sorularında 'GET' ve 'POST' yöntemlerinin farkı ile '<label>' etiketinin 'for' niteliğinin hangi niteliğe ('id') bağlandığı sıkça sorulur.",
+      "codeExample": "<form action=\"/kayit\" method=\"POST\">\n  <label for=\"adSoyad\">Ad Soyad:</label>\n  <input type=\"text\" id=\"adSoyad\" name=\"adSoyad\" required>\n\n  <label for=\"eposta\">E-posta:</label>\n  <input type=\"email\" id=\"eposta\" name=\"eposta\" placeholder=\"ornek@okul.tr\">\n\n  <label for=\"bolum\">Dal Seçimi:</label>\n  <select id=\"bolum\" name=\"dal\">\n    <option value=\"yazilim\">Yazılım Geliştirme</option>\n    <option value=\"ag\">Ağ İşletmenliği</option>\n  </select>\n  <button type=\"submit\">Kaydet</button>\n</form>",
+      "commonMistakes": [
+        "Form elemanlarına 'id' verip 'name' niteliğini yazmayı unutmak (form gönderildiğinde veri sunucuya gitmez).",
+        "Aynı gruptaki 'radio' butonlara farklı 'name' değerleri vererek tek seçim özelliğini bozmak."
+      ]
+    },
+    {
+      "heading": "HTML5 Form Doğrulama Nitelikleri ve Alan Durumları",
+      "coreIdea": "HTML5, JavaScript yazmadan bile temel form kontrollerini tarayıcı düzeyinde gerçekleştirebilir. 'required' alanın boş bırakılmasını engeller; 'minlength' ve 'maxlength' karakter sınırını, 'min' ve 'max' sayı/tarih aralığını, 'pattern' ise düzenli ifade (regex) kalıbını denetler. Ayrıca 'readonly' alanın düzenlenmesini engeller ama veriyi sunucuya gönderir; 'disabled' ise alanı tamamen pasifleştirir ve veriyi göndermez.",
+      "examTip": "Yazılılarda 'readonly' ile 'disabled' arasındaki temel farkın form gönderildiğinde (submit) verinin iletilip iletilmemesi olduğunu hatırla.",
+      "codeExample": "<form>\n  <label for=\"ogrNo\">Okul Numarası:</label>\n  <input type=\"number\" id=\"ogrNo\" name=\"ogrNo\" min=\"100\" max=\"9999\" required>\n\n  <label for=\"kod\">Sınıf Kodu:</label>\n  <input type=\"text\" id=\"kod\" name=\"kod\" value=\"10-B\" readonly>\n\n  <label for=\"sifre\">Parola (en az 6 karakter):</label>\n  <input type=\"password\" id=\"sifre\" name=\"sifre\" minlength=\"6\" required>\n</form>",
+      "commonMistakes": [
+        "Parola veya hassas bilgilerin gönderileceği formda 'method=\"GET\"' kullanarak veriyi tarayıcı adres çubuğunda açık etmek.",
+        "Değerini değiştirtmek istemediği ama sunucuya gitmesi gereken bir alana 'readonly' yerine 'disabled' yazmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir HTML5 sayfasında yalnızca sayfanın ana içeriğini sarmalayan ve belge içinde bir kez kullanılması gereken semantik etiket hangisidir?",
+      "options": [
+        "<section>",
+        "<main>",
+        "<aside>",
+        "<div>"
+      ],
+      "correctIndex": 1,
+      "explanation": "'<main>' etiketi sayfanın benzersiz ana içeriğini tanımlar; gezinme çubuğu veya alt bilgi gibi tekrarlanan alanları içermez ve sayfada yalnızca bir adet olmalıdır."
+    },
+    {
+      "question": "Bir HTML tablosunda yan yana duran 3 sütunu tek bir başlık hücresinde birleştirmek için hangi nitelik ve değer kullanılır?",
+      "options": [
+        "rowspan=\"3\"",
+        "colspan=\"3\"",
+        "merge=\"3\"",
+        "span=\"3\""
+      ],
+      "correctIndex": 1,
+      "explanation": "Sütunları (columns) yatayda birleştirmek için 'colspan', satırları (rows) dikeyde birleştirmek için 'rowspan' niteliği kullanılır."
+    },
+    {
+      "question": "Bir '<label>' etiketini ilgili '<input>' kutusuna bağlamak için '<label>' üzerinde hangi nitelik '<input>' elemanının 'id' değeriyle eşleştirilir?",
+      "options": [
+        "name",
+        "type",
+        "for",
+        "placeholder"
+      ],
+      "correctIndex": 2,
+      "explanation": "'<label for=\"eposta\">' ile '<input id=\"eposta\">' eşleştirildiğinde hem ekran okuyucular alanı tanır hem de etikete tıklandığında girdi kutusu odaklanır."
+    },
+    {
+      "question": "Form verilerini URL adres çubuğuna eklemek yerine HTTP isteğinin gövdesinde (body) gönderen ve kayıt/parola işlemlerinde tercih edilen yöntem hangisidir?",
+      "options": [
+        "method=\"GET\"",
+        "method=\"POST\"",
+        "action=\"HEAD\"",
+        "type=\"SUBMIT\""
+      ],
+      "correctIndex": 1,
+      "explanation": "'POST' yöntemi verileri adres çubuğunda göstermek yerine istek gövdesinde taşır; bu yüzden parola, kayıt ve uzun veri gönderimlerinde kullanılır."
+    },
+    {
+      "question": "Kullanıcının değiştirmesini istemediğimiz ancak form gönderildiğinde (submit) değerinin sunucuya iletilmesini istediğimiz input alanına hangi nitelik verilmelidir?",
+      "options": [
+        "disabled",
+        "readonly",
+        "hidden",
+        "required"
+      ],
+      "correctIndex": 1,
+      "explanation": "'readonly' alanın düzenlenmesini engeller fakat form gönderildiğinde değerini sunucuya yollar. 'disabled' olan alanların değerleri form gönderiminde iletilmez."
+    }
+  ]
+}

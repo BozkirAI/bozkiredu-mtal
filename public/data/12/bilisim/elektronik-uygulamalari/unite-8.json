@@ -1,0 +1,227 @@
+{
+  "id": "12-bilisim-eu-u8",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 8,
+  "title": "Temel Mantık Devreleri",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Onlu (Desimal) ve İkili (Binary) Sayı Sistemleri",
+      "coreIdea": "Sayısal elektronik devreler ve bilgisayarlar, işlemleri iki farklı gerilim seviyesiyle temsil edilen ikili (binary) sayı sistemine göre yürütür. Günlük yaşamda kullandığımız onlu (desimal) sistem 0'dan 9'a kadar on rakamdan ve taban 10'dan oluşurken, ikili sistem yalnızca 0 (lojik 0 / 0 V) ve 1 (lojik 1 / 5 V) rakamlarını kullanır. İkili sistemdeki her bir basamak 'bit' adını alır; bir ikili sayının en sağındaki basamak en düşük değerlikli bit (LSB), en solundaki basamak ise en yüksek değerlikli bit (MSB) olarak tanımlanır.",
+      "bulletPoints": [
+        "Onlu sistemde basamak değerleri sağdan sola doğru 10^0, 10^1, 10^2 şeklinde büyür (ör. 352 = 3×10^2 + 5×10^1 + 2×10^0).",
+        "4 bitten oluşan ikili veri grubuna 'nibble', 8 bitlik gruba ise 1 'byte' (bayt) denir.",
+        "2 byte (16 bit) veriye 'word', 2 word (32 bit) veriye ise 'double word' adı verilir.",
+        "Lojik devrelerde 0 rakamı düşük seviyeyi (LOW / 0 V), 1 rakamı yüksek seviyeyi (HIGH / 5 V) ifade eder."
+      ],
+      "examTip": "Yazılılarda bir baytlık ikili sayı verilip MSB ve LSB bitlerinin gösterilmesi ile nibble-byte-word-double word bit sayılarının yazılması sıkça istenir.",
+      "commonMistake": "En sağdaki biti MSB, en soldaki biti LSB sanmak; oysa en sağdaki basamak her zaman LSB (en düşük değerlikli bit) konumundadır.",
+      "textDiagram": "1 BYTE (8 BİT) YAPISI VE BASAMAK İSİMLERİ:\n+-----+-----+-----+-----+-----+-----+-----+-----+\n| Bit7| Bit6| Bit5| Bit4| Bit3| Bit2| Bit1| Bit0|\n|  1  |  0  |  1  |  1  |  0  |  1  |  0  |  1  |\n+-----+-----+-----+-----+-----+-----+-----+-----+\n  ^                                           ^\n MSB (En Yüksek Değerlikli)      LSB (En Düşük Değerlikli)\n |<------- Üst Nibble ------>|<------ Alt Nibble ------->|"
+    },
+    {
+      "heading": "Sekizli (Oktal) ve On Altılı (Hexadecimal) Sayı Sistemleri",
+      "coreIdea": "Uzun ikili sayı dizilerini insanların kolayca okuyup yazabilmesi için bilgisayar sistemlerinde tabanı 8 olan sekizli (oktal) ve tabanı 16 olan on altılı (heksadesimal) sayı sistemleri kullanılır. Sekizli sistem 0 ile 7 arasındaki sekiz rakamı içerir ve 8 veya 9 gibi rakamları barındıramaz. On altılı sistem ise 0-9 rakamlarına ek olarak 10'dan 15'e kadar olan değerleri A, B, C, D, E ve F harfleriyle temsil eder.",
+      "bulletPoints": [
+        "Sekizli sistemin tabanı 8'dir ve yalnızca {0, 1, 2, 3, 4, 5, 6, 7} rakamlarından oluşur.",
+        "On altılı sistemin tabanı 16'dır; A=10, B=11, C=12, D=13, E=14, F=15 değerlerine karşılık gelir.",
+        "Bellek adresleri ve makine kodları ikili sisteme göre çok daha kısa yazıldığı için on altılı sistemde gösterilir.",
+        "Bir sayının hangi tabanda yazıldığını karışıklığa yer vermemek için parantez altında taban indisiyle belirtmek gerekir: (367)8, (5C13D)16."
+      ],
+      "examTip": "Çoktan seçmeli sorularda 'Hangisi sekizli sayı sistemine ait geçerli bir rakamdır/sayıdır?' sorusunda 8 ve 9 rakamlarının sekizli sistemde bulunmadığını hemen hatırla.",
+      "commonMistake": "On altılı sistemdeki A-F harflerinin değerlerini 11'den başlatmak; doğru eşleşme A=10 ile başlar ve F=15 ile biter.",
+      "textDiagram": "SAYI SİSTEMLERİ KARŞILAŞTIRMA TABLOSU (0 - 15):\nOnlu | İkili | Sekizli | On Altılı || Onlu | İkili | Sekizli | On Altılı\n-----+-------+---------+-----------++------+-------+---------+----------\n  0  | 0000  |    0    |     0     ||   8  | 1000  |   10    |     8\n  1  | 0001  |    1    |     1     ||   9  | 1001  |   11    |     9\n  2  | 0010  |    2    |     2     ||  10  | 1010  |   12    |     A\n  3  | 0011  |    3    |     3     ||  11  | 1011  |   13    |     B\n  4  | 0100  |    4    |     4     ||  12  | 1100  |   14    |     C\n  5  | 0101  |    5    |     5     ||  13  | 1101  |   15    |     D\n  6  | 0110  |    6    |     6     ||  14  | 1110  |   16    |     E\n  7  | 0111  |    7    |     7     ||  15  | 1111  |   17    |     F"
+    },
+    {
+      "heading": "İkili ve Onlu Sayı Sistemleri Arasındaki Dönüşümler",
+      "coreIdea": "İkili bir sayıyı onlu sayıya çevirmek için en sağdaki (LSB) bitten başlanarak sola doğru her basamak sırasıyla 2^0, 2^1, 2^2 ... kuvvetleriyle çarpılır ve elde edilen değerler toplanır. Tersine, onlu bir sayıyı ikili sayıya dönüştürürken sayı sürekli 2'ye bölünür; bölüm 2'den küçük kalana kadar işleme devam edilir ve son bölümden başlayarak kalanlar geriye doğru yan yana yazılır.",
+      "bulletPoints": [
+        "İkili -> Onlu işleminde her sıfır olmayan (1) bitin 2'nin kuvveti değerini toplamak işlemi hızlandırır (1, 2, 4, 8, 16, 32, 64, 128).",
+        "Her sayının sıfırıncı kuvveti 1'dir (2^0 = 1 ve 10^0 = 1 kuralı unutulmamalıdır).",
+        "Onlu -> İkili bölme yönteminde ilk elde edilen kalan LSB (en sağ), son bölüm ise MSB (en sol) basamağı oluşturur."
+      ],
+      "examTip": "Yazılı sınavlarda dönüşüm işlemlerinin ara basamaklarını göstermek zorunludur; bölme kalanlarını sondan başa okuma yönünü ok işaretiyle mutlaka belirt.",
+      "commonMistake": "Onlu sayıyı 2'ye böldükten sonra kalanları yukarıdan aşağıya doğru yazarak ikili sayının bit sırasını ters çevirmek.",
+      "codeExample": "ÖRNEK 1: (101110)2 -> (?)10\n  1×2^5 + 0×2^4 + 1×2^3 + 1×2^2 + 1×2^1 + 0×2^0\n= 32    + 0     + 8     + 4     + 2     + 0 = (46)10\n\nÖRNEK 2: (33)10 -> (?)2\n  33 / 2 = 16  kalan: 1  (LSB)\n  16 / 2 =  8  kalan: 0\n   8 / 2 =  4  kalan: 0\n   4 / 2 =  2  kalan: 0\n   2 / 2 =  1  kalan: 0  | Son bölüm = 1 (MSB)\n  Sondan başa yazım: (100001)2"
+    },
+    {
+      "heading": "İkili ve On Altılı Sayı Sistemleri Arasındaki Dönüşümler",
+      "coreIdea": "2^4 = 16 olduğu için ikili sistem ile on altılı sistem arasında doğrudan 4 bitlik grup dönüşümü yapılır. İkili sayıyı on altılıya çevirirken sağdan (LSB) başlanarak dörtlü gruplar oluşturulur; en soldaki grupta eksik kalan basamaklar sıfırla tamamlanır ve her dörtlü grubun on altılı rakam karşılığı yazılır. On altılı sayıyı ikiliye dönüştürürken ise her basamak 4 bitlik ikili karşılığına açılır.",
+      "bulletPoints": [
+        "Dörtlü gruplamaya kesinlikle sağdan (LSB) başlanır; sol tarafa eklenen sıfırlar sayının değerini değiştirmez.",
+        "On altılıdan ikiliye geçerken baştaki veya ortadaki rakamlar tek basamaklı olsa bile mutlaka 4 bit (ör. 3 -> 0011) olarak yazılır.",
+        "8421 ağırlık kodlaması kullanılarak her dörtlü grubun değeri zihinden hızlıca hesaplanabilir."
+      ],
+      "examTip": "Sınavda (1010100001)2 gibi bit sayısı 4'ün katı olmayan sayılar verildiğinde gruplamayı soldan değil sağdan 4'lü ayırarak başına '00' eklemeyi unutma.",
+      "commonMistake": "On altılıdan ikiliye çevirirken aradaki bir basamağın başındaki sıfırları atıp (ör. B=1011, 3=11 yazarak) bit sayısını bozmak.",
+      "codeExample": "ÖRNEK 1 (İkili -> On Altılı): (1010100001)2 -> (?)16\n  Sağdan 4'lü ayır : [0010] [1010] [0001]\n  Karşılıkları     :   2      A      1   => (2A1)16\n\nÖRNEK 2 (On Altılı -> İkili): (3B7)16 -> (?)2\n  3 -> 0011 | B (11) -> 1011 | 7 -> 0111\n  Birleştir: (001110110111)2"
+    },
+    {
+      "heading": "Temel Mantıksal Kapılar: VE (AND), VEYA (OR) ve DEĞİL (NOT)",
+      "coreIdea": "Mantıksal kapılar, sayısal devrelerde lojik 0 ve lojik 1 sinyalleri üzerinde temel aritmetik ve mantık işlemlerini gerçekleştiren yarı iletken birimlerdir. Tüm sayısal sistemlerin temelini oluşturan üç ana kapı vardır: VE (AND), VEYA (OR) ve DEĞİL (NOT). Bu kapıların anahtar, pil ve lamba ile kurulan şemalarına elektriksel eş değer devre; tüm giriş olasılıklarına göre çıkış durumlarını gösteren tabloya ise doğruluk tablosu denir.",
+      "bulletPoints": [
+        "VE (AND) Kapısı (Q = A · B): Mantıksal çarpma yapar; tüm girişler 1 olduğunda çıkışı 1, diğer tüm durumlarda 0 olur (eş değeri: seri bağlı anahtarlar).",
+        "VEYA (OR) Kapısı (Q = A + B): Mantıksal toplama yapar; girişlerden en az biri 1 olduğunda çıkışı 1, tümü 0 olduğunda 0 olur (eş değeri: paralel bağlı anahtarlar).",
+        "DEĞİL (NOT / Evirici) Kapısı (Q = A'): Tek girişlidir; giriş 1 ise çıkışı 0, giriş 0 ise çıkışı 1 yaparak sinyali tersler."
+      ],
+      "examTip": "Okul yazılılarında her üç temel kapının sembolü, Boolean ifadesi, doğruluk tablosu ve anahtarlı eş değer devresi birlikte sorulabilir; seri anahtarın VE, paralel anahtarın VEYA olduğunu hatırla.",
+      "commonMistake": "VEYA kapısında '1 + 1' sonucunu onlu toplama gibi 2 sanmak; Boolean mantığında 1 + 1 = 1 (lojik yüksek) olarak tanımlanır.",
+      "textDiagram": "TEMEL KAPILARIN DOĞRULUK TABLOLARI:\n\n  VE (AND: Q = A.B)      VEYA (OR: Q = A+B)     DEĞİL (NOT: Q = A')\n   A  B | Q               A  B | Q                A | Q\n  ------+---             ------+---              ---+---\n   0  0 | 0               0  0 | 0                0 | 1\n   0  1 | 0               0  1 | 1                1 | 0\n   1  0 | 0               1  0 | 1\n   1  1 | 1               1  1 | 1"
+    },
+    {
+      "heading": "Katalog (Datasheet) İnceleme ve Entegre Bacak Bağlantıları",
+      "coreIdea": "Mantıksal devreleri breadboard veya baskı devre üzerine kurmadan önce kullanılacak entegrenin üretici veri sayfası (datasheet) incelenir. Örneğin 7408 entegresi içinde dört adet 2 girişli VE kapısı, 7432 entegresi içinde dört adet 2 girişli VEYA kapısı, 7404 entegresi içinde ise altı adet DEĞİL kapısı bulunur. Datasheet üzerinden hangi pinlerin giriş, hangi pinlerin çıkış ve hangi pinlerin besleme (VCC ve GND) olduğu belirlenerek şemadaki kapılar numaralandırılır.",
+      "bulletPoints": [
+        "Entegre üzerindeki çentik veya nokta referans alınarak sol alt köşeden saat yönünün tersine doğru 1'den 14'e kadar pinler sayılır.",
+        "7408 ve 7432 gibi 14 bacaklı standart TTL entegrelerde 7 numaralı pin GND (0 V), 14 numaralı pin VCC (+5 V) beslemesidir.",
+        "Tek bir entegre içindeki kapılar yeterli olduğunda aynı şemadaki birden fazla kapı için tek entegre kullanılır (ör. iki VE kapısı için tek 7408)."
+      ],
+      "examTip": "Atölye sınavlarında entegre bacak numaralarını ezbere karıştırmamak için çentikten saat yönünün tersine sayım kuralını ve 7-GND / 14-VCC besleme pinlerini mutlaka bil.",
+      "commonMistake": "7408 veya 7432 entegrelerinin 7 ve 14 numaralı besleme pinlerini bağlamadan devrenin çalışmasını beklemek.",
+      "textDiagram": "7408 (4x AND) ENTEGRE İÇ YAPISI (14 PIN DIP):\n          +---U---+\n    1A  1 |       | 14 VCC (+5V)\n    1B  2 |       | 13 4B\n    1Y  3 | 7408  | 12 4A\n    2A  4 |       | 11 4Y\n    2B  5 |       | 10 3B\n    2Y  6 |       |  9 3A\n   GND  7 |       |  8 3Y\n          +-------+"
+    },
+    {
+      "heading": "Giriş Anahtarlama, Çıkış Yük Bağlantısı ve Besleme (TTL/CMOS)",
+      "coreIdea": "Breadboard üzerinde kurulan gerçek mantıksal devrelerde girişlere lojik 0 ve lojik 1 uygulamak için DIP anahtarlar ve 1 kΩ pull-down dirençleri kullanılır; boşta bırakılan TTL girişi kararsız çalışmaya yol açar. Çıkışta durum gözlemek için LED diyot bağlanacaksa TTL entegrelerde 470 Ω, CMOS entegrelerde 1 kΩ ön direnç takılır. Röle gibi yüksek akım çeken alıcılar ise kapı çıkışı yeterli akımı veremediğinden mutlaka sürücü transistör veya hat sürücü entegre üzerinden sürülür.",
+      "bulletPoints": [
+        "Standart TTL (74xx) entegrelerin çalışma beslemesi 5 V'tur; klasik CMOS (40xx) entegreler 12 V (veya geniş aralıkta), 74HCxx serisi CMOS entegreler ise 5 V ile çalışabilir.",
+        "Bilgisayarlı devre simülasyon programlarında mantıksal kapıların VCC/GND güç pinleri genellikle gizlidir; ancak gerçek breadboard devresinde bağlanması şarttır.",
+        "Röle bobinine ters gerilim darbesini sönümlemek için koruma diyodu ve akım yükseltmek için BJT sürücü transistör eklenir."
+      ],
+      "examTip": "Yazılılarda 'Mantıksal kapı çıkışına doğrudan röle neden bağlanmaz?' ve 'TTL ile CMOS entegrelerin çalışma gerilimi ile LED seri direnç değerleri nelerdir?' soruları çok sık sorulur.",
+      "commonMistake": "Anahtar açıkken kapı girişini 1 kΩ dirençle GND'ye çekmeyip girişi havada (floating) bırakmak ve rastgele lojik değerler okumak.",
+      "textDiagram": "LOJİK GİRİŞ VE ÇIKIŞ BAĞLANTI ŞEMASI:\n+5V --[DIP Anahtar]--+--> Kapı Girişi (A)      Kapı Çıkışı (Q) --[470Ω (TTL)]--|>|-- GND\n                     |                                            (LED)\n                   [1kΩ]\n                     |\n                    GND (Anahtar açıkken 0V tutar)"
+    },
+    {
+      "heading": "Boolean Matematiği Temel Kanunları ve De Morgan Teoremi",
+      "coreIdea": "George Boole tarafından geliştirilen Boolean cebiri, karmaşık mantıksal devreleri daha az kapı ve maliyetle gerçekleştirmek üzere sadeleştirmeye yarayan ikili cebir sistemidir. Temel kurallar arasında VE kanunu (A·0 = 0, A·1 = A), VEYA kanunu (A+0 = A, A+1 = 1), özdeşlik (A·A = A, A+A = A), değişme, birleşme, dağılma ve yutma (A+A·B = A, A·(A+B) = A) kanunları bulunur. De Morgan teoremi ise tümleyen (DEĞİL) çizgisini parçalarken işlemi tersine çevirir: (A·B)' = A' + B' ve (A+B)' = A' · B'.",
+      "bulletPoints": [
+        "Çift tersleme kuralına göre bir değişkenin iki kez tersi alındığında kendisine döner: (A')' = A.",
+        "De Morgan teoreminde ortak değil çizgisi ayrıldığında VE işlemi VEYA'ya, VEYA işlemi VE'ye dönüşür.",
+        "Yutma ve dağılma kuralları ortak paranteze alma (A + A·B = A(1 + B) = A·1 = A) yöntemiyle doğrudan ispatlanabilir."
+      ],
+      "examTip": "Sınavda en çok hata yapılan iki kanun A·1 = A ve A + A·B = A kurallarıdır; ayrıca De Morgan uygularken parantez içindeki tüm işaretleri (+ ve ·) değiştirmeyi unutma.",
+      "commonMistake": "De Morgan teoremi uygularken (A+B)' ifadesini A'+B' şeklinde bırakıp ortadaki VEYA işlemini VE işlemine çevirmeyi unutmak.",
+      "codeExample": "BOOLEAN SADELEŞTİRME ÖRNEKLERİ:\n1) Q = (A · 1) + (B · 0) + (A · B)\n   Q = A + 0 + A·B = A · (1 + B) = A · 1 = A\n\n2) Q = (A + B) · (A + C)\n   Q = A·A + A·C + B·A + B·C\n   Q = A + A·C + A·B + B·C = A·(1 + C + B) + B·C = A + B·C\n\n3) De Morgan: (A · B')' = A' + (B')' = A' + B"
+    },
+    {
+      "heading": "Çarpımların Toplamı (SOP) ve Toplamların Çarpımı (POS)",
+      "coreIdea": "Boolean ifadeleri kapılarla iki standart biçimde ifade edilebilir: Çarpımların Toplamı (SOP) ve Toplamların Çarpımı (POS). Çarpımların Toplamı yapısında önce değişkenler VE kapılarında çarpılır, ardından elde edilen çarpım terimleri bir VEYA kapısında toplanır (örneğin Q = A·C + B·C). Toplamların Çarpımı yapısında ise önce VEYA kapılarıyla toplam terimleri oluşturulur, sonra bu çıkışlar bir VE kapısında çarpılır (örneğin Q = (A+C)·(B+C)).",
+      "bulletPoints": [
+        "Çarpımların Toplamı (SOP) iki kademeli VE-VEYA kapı mimarisiyle gerçeklenir.",
+        "Toplamların Çarpımı (POS) iki kademeli VEYA-VE kapı mimarisiyle gerçeklenir.",
+        "Sadeleştirme sonrasında ortaya çıkan ifade türüne göre kullanılacak entegre (7408 ve 7432) sayısı minimuma indirilir."
+      ],
+      "examTip": "Verilen bir lojik şemanın SOP mı yoksa POS mı olduğunu anlamak için çıkış kapısına bak: Çıkış VEYA kapısı ise Çarpımların Toplamı, çıkış VE kapısı ise Toplamların Çarpımıdır.",
+      "commonMistake": "POS ifadesindeki parantezleri açmadan önce VE ve VEYA kapılarının sırasını ters çizmek.",
+      "textDiagram": "SOP VE POS KAPI MİMARİLERİ:\n\nSOP: Q = A.C + B.C                  POS: Q = (A+C).(B+C)\n A --|     |                         A --|     |\n C --| AND |---\\                     C --| OR  |---\\\n     |     |    \\   |    |               |     |    \\   |     |\n                 +--| OR |--> Q                      +--| AND |--> Q\n B --|     |    /   |    |           B --|     |    /   |     |\n C --| AND |---/                     C --| OR  |---/\n     |     |                             |     |"
+    },
+    {
+      "heading": "Dalga Diyagramı ve Doğruluk Tablosu Hazırlama",
+      "coreIdea": "Bir mantık devresinin girişlerine zaman içinde uygulanan lojik 0 ve lojik 1 sinyallerine karşılık çıkışın ürettiği gerilim seviyelerinin kare dalga olarak çizilmesine dalga diyagramı denir. Tüm giriş kombinasyonlarının sistemli bir listede gösterilmesi ise doğruluk tablosudur; 'n' adet giriş değişkeni bulunan bir devrede tam 2^n farklı giriş satırı (2 giriş için 4, 3 giriş için 8, 4 giriş için 16 satır) oluşur.",
+      "bulletPoints": [
+        "Dalga diyagramı çizilirken her zaman dilimi sütunlara bölünür; ara terimler (ör. A·B ve A·C) ayrı satırlarda çizilip çıkışta birleştirilir.",
+        "Doğruluk tablosunda satırlar ikilik sayma düzeninde (000'dan 111'e) sıralanarak hiçbir durumun atlanmaması sağlanır.",
+        "Devre sadeleştirildikten sonra hazırlanan yeni doğruluk tablosu, sadeleştirme öncesi tabloyla birebir aynı çıkışları vermelidir."
+      ],
+      "examTip": "Sınavda 'Sadeleştirmenin doğruluğunu nasıl test edersin?' sorusunun yanıtı: Sadeleştirmeden önceki ve sonraki ifadelerin doğruluk tablolarını karşılaştırarak aynı çıkışları verdiğini görmek.",
+      "commonMistake": "Üç değişkenli bir doğruluk tablosunda 2^3 = 8 satır yerine 6 satır yazmak veya ikilik sıra düzenini bozmak.",
+      "textDiagram": "Q = A.B İFADESİNİN DALGA DİYAGRAMI (0..3 SÜTUNLARI):\n      0     1     2     3\nA:  _____       +-----+-----+\n    | 0 | | 0 | |  1  |  1  |\n          +-----+\nB:  _____ +-----+ _____ +-----+\n    | 0 | |  1  | | 0 | |  1  |\n                +-----+\nQ:  _________________   +-----+\n    | 0 | | 0 | | 0 |   |  1  |\n                        +-----+"
+    },
+    {
+      "heading": "Karno (Karnaugh) Haritası Kuralları ve İki Değişkenli Harita",
+      "coreIdea": "Karno haritası, Boolean cebiri kurallarıyla uzun sadeleştirmeler yapmak yerine doğruluk tablosundaki değerleri komşu hücrelere yerleştirerek görsel yoldan sadeleştirme sağlayan grafiksel yöntemdir. 'n' girişli bir devre için 2^n hücreli tablo çizilir ve komşu hücreler Gray kodu mantığıyla yalnızca tek bit değişecek şekilde dizilir. Haritada '1' değerleri 1, 2, 4, 8 veya 16'lı (2'nin kuvvetleri) en büyük dikdörtgen/kare gruplar hâlinde çevrelenir.",
+      "bulletPoints": [
+        "İki değişkenli (A, B) Karno haritası 2^2 = 4 hücrelidir; satırlar A'yı (0: A', 1: A), sütunlar B'yi (0: B', 1: B) gösterir.",
+        "Bir grup içinde hem 0 hem 1 değerini alan değişken sadeleşerek elenir; yalnızca sabit kalan değişkenler yazılır.",
+        "Grup sayısı ne kadar az ve her bir grup ne kadar büyükse elde edilen mantıksal devre o kadar sadedir.",
+        "Her gruptan elde edilen çarpım terimleri (VE), sonuç çıkış ifadesinde VEYA (+) ile toplanır."
+      ],
+      "examTip": "Karno haritasında 3, 5 veya 6 hücrelik grup yapılamaz; gruplar mutlaka 1, 2, 4, 8 veya 16 (2^k) hücreden oluşmalıdır ve çapraz gruplama yasaktır.",
+      "commonMistake": "Karno haritasında köşegen (çapraz) duran iki 1'i aynı grup içine almaya çalışmak veya 3 hücreli grup oluşturmak.",
+      "textDiagram": "İKİ DEĞİŞKENLİ KARNO HARİTASI (Örnek: Q = A'.B + A.B):\n       B'=0   B=1\n      +-----+-----+\n A'=0 |  0  | [1] |  m0=0, m1=1\n      +-----+-----+\n A=1  |  0  | [1] |  m2=0, m3=1\n      +-----+-----+\nGrup (m1,m3): A hem 0 hem 1 (elenir), B=1 sabit => Q = B"
+    },
+    {
+      "heading": "Üç Değişkenli Karno Haritası ile Sadeleştirme",
+      "coreIdea": "Üç değişkenli (A, B, C) bir mantık devresinin Karno haritası 2^3 = 8 hücreden oluşur. Satırlar A değişkenini (0 ve 1), sütunlar ise BC ikilisini temsil eder. Komşu sütunlar arasında tek bit farkı bulunması şartı nedeniyle sütun başlıkları 00, 01, 11, 10 sırasıyla (Gray kodu) yazılır; bu sayede 01'den 10'a atlanmaz ve haritanın en sol ile en sağ kenarları da komşu sayılır.",
+      "bulletPoints": [
+        "Üç değişkenli haritada 2'li grup 1 değişkeni, 4'lü grup 2 değişkeni, 8'li grup tüm değişkenleri eler (Q = 1).",
+        "00 (m0) ve 10 (m2) gibi en sol ve en sağ sütunlar silindir gibi birleşik kabul edilerek birbirleriyle gruplanabilir.",
+        "Bir '1' hücresi daha büyük bir grup oluşturmak amacıyla birden fazla grubun içinde ortak olarak kullanılabilir."
+      ],
+      "examTip": "Sınavda 3 değişkenli Karno tablosunu çizerken sütun sırasını mutlaka '00 - 01 - 11 - 10' şeklinde yaz; '10' ile '11'in yerini değiştirirsen tüm gruplama yanlış çıkar.",
+      "commonMistake": "Sütun başlıklarını normal ikilik sayma sırasıyla '00, 01, 10, 11' yazmak ve m2 ile m3 hücrelerini yanlış yere yerleştirmek.",
+      "textDiagram": "ÜÇ DEĞİŞKENLİ KARNO (Q = A'.B'.C' + A'.B.C' + A.B'.C' + A.B.C'):\n        BC\n   A \\ 00   01   11   10\n     +----+----+----+----+\n   0 | [1]|  0 |  0 | [1]|  (m0=1, m2=1)\n     +----+----+----+----+\n   1 | [1]|  0 |  0 | [1]|  (m4=1, m6=1)\n     +----+----+----+----+\nSol ve sağ kenarlar komşudur -> 4'lü grup! A(0,1) ve B(0,1) elenir, C'=0 sabit => Q = C'"
+    },
+    {
+      "heading": "Dört Değişkenli Karno Haritası ile Sadeleştirme",
+      "coreIdea": "Dört değişkenli (A, B, C, D) Karno haritası 2^4 = 16 hücre içerir; satırlarda AB ikilisi, sütunlarda CD ikilisi yer alır. Hem satırlar hem sütunlar 00, 01, 11, 10 Gray kodu sırasıyla düzenlenir. Bu yapıda üst kenar ile alt kenar, sol kenar ile sağ kenar ve dört köşedeki hücreler birbirine komşudur. Gruplama sonucunda 4'lü grup 2 değişkeni, 8'li grup 3 değişkeni ortadan kaldırır.",
+      "bulletPoints": [
+        "4'lü bir grupta dört değişkenden ikisi elenir, sabit kalan iki değişken çarpım terimi olarak kalır.",
+        "8'li bir grupta dört değişkenden üçü elenir ve sonuç tek değişkenli (ör. A' veya C) basit bir terime düşer.",
+        "Tüm 1'ler en büyük gruplarla örtüldükten sonra ekstra gereksiz (fazlalık) grup alınmamalıdır."
+      ],
+      "examTip": "4 değişkenli haritada m0..m15 indekslerini yerleştirirken 3. ve 4. satırların (11 ve 10) yer değiştirdiğini unutma: 3. satır m12-m13-m15-m14, 4. satır ise m8-m9-m11-m10 şeklindedir.",
+      "commonMistake": "Satırlarda da '00, 01, 11, 10' Gray sırasını uygulamayı unutup m8..m11 satırını 3. satıra yazmak.",
+      "textDiagram": "DÖRT DEĞİŞKENLİ KARNO HARİTASI HÜCRE İNDEKSLERİ VE ÖRNEK:\n         CD\n  AB \\  00   01   11   10\n      +----+----+----+----+\n  00  | m0 | m1 | m3 | m2 |\n      +----+----+----+----+\n  01  | m4 | m5 | m7 | m6 |\n      +----+----+----+----+\n  11  |m12 |m13 |m15 |m14 |\n      +----+----+----+----+\n  10  | m8 | m9 |m11 |m10 |\n      +----+----+----+----+\nÖrn: {m2,m3,m6,m7} 4'lü grubu => A=0, C=1 sabit => A'.C\n     {m8,m9,m12,m13} 4'lü grubu => A=1, C=0 sabit => A.C'"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İkili sayı sisteminde bulunan (101110)2 sayısının onlu (desimal) sayı sistemindeki karşılığı aşağıdakilerden hangisidir?",
+      "options": [
+        "38",
+        "44",
+        "46",
+        "54"
+      ],
+      "correctIndex": 2,
+      "explanation": "(101110)2 = 1×2^5 + 0×2^4 + 1×2^3 + 1×2^2 + 1×2^1 + 0×2^0 = 32 + 0 + 8 + 4 + 2 + 0 = 46 bulunur."
+    },
+    {
+      "question": "İkili sayı sistemindeki (1010100001)2 sayısının on altılı (heksadesimal) sayı sistemindeki karşılığı aşağıdakilerden hangisidir?",
+      "options": [
+        "1A1",
+        "2A1",
+        "2B1",
+        "A21"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sağdan 4'lü gruplara ayırdığımızda 0010 (2), 1010 (A) ve 0001 (1) elde edilir; dolayısıyla sayı (2A1)16 olur."
+    },
+    {
+      "question": "Breadboard üzerinde kurulan 7408 (TTL) mantıksal kapı entegresinin sağlıklı çalışabilmesi için 14 ve 7 numaralı pinlerine bağlanması gereken gerilim değerleri sırasıyla hangileridir?",
+      "options": [
+        "Pin 14: +5 V, Pin 7: 0 V (GND)",
+        "Pin 14: +12 V, Pin 7: -12 V",
+        "Pin 14: 0 V (GND), Pin 7: +5 V",
+        "Pin 14: +3,3 V, Pin 7: +5 V"
+      ],
+      "correctIndex": 0,
+      "explanation": "7408 gibi 14 pinli standart TTL entegrelerde 14 numaralı pin +5 V (VCC) ve 7 numaralı pin 0 V (GND) besleme bağlantısıdır."
+    },
+    {
+      "question": "Boolean matematiğine göre Q = A + A·B + (B·0) ifadesinin en sade hâli aşağıdakilerden hangisidir?",
+      "options": [
+        "B",
+        "A + B",
+        "A · B",
+        "A"
+      ],
+      "correctIndex": 3,
+      "explanation": "B·0 = 0 olur. Kalan A + A·B ifadesi yutma kuralı gereği A·(1 + B) = A·1 = A olarak sadeleşir."
+    },
+    {
+      "question": "Üç ve dört değişkenli Karno haritalarında satır veya sütun başlıklarının '00, 01, 11, 10' şeklinde sıralanmasının temel nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "On altılı sayıları alfabetik sıraya dizmek",
+        "Komşu iki hücre arasında yalnızca bir bitin değişmesini sağlamak",
+        "Haritadaki hücre sayısını yarıya indirmek",
+        "Sıfır değerlerini haritanın en altında toplamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gray kodu düzenindeki '00, 01, 11, 10' sıralaması, komşu hücreler arasında tek bit değişimi garanti ederek sadeleştirme gruplarının doğru kurulmasını sağlar."
+    }
+  ]
+}

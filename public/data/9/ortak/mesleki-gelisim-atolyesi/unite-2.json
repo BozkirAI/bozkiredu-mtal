@@ -1,0 +1,159 @@
+{
+  "id": "9-ortak-mga-u2",
+  "grade": 9,
+  "field": "Ortak Mesleki Dersler",
+  "subject": "Mesleki Gelişim Atölyesi",
+  "unitNumber": 2,
+  "title": "Meslek Etiği ve Ahilik Kültürü",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "İş Yaşamında Kuralların İşlevleri ve Meslek Ahlakı",
+      "coreIdea": "İş yerindeki yazılı ve yazılı olmayan kurallar çalışanları kısıtlamak için değil; güvenliği, adaleti, hakkaniyeti, verimliliği ve kurumsal güvenilirliği güvence altına almak için vardır.",
+      "bulletPoints": [
+        "Yazılı kurallar İSG talimatları, çalışma saatleri, kalite standartları ve yasal düzenlemelerden oluşurken; yazılı olmayan kurallar nezaket, sözünde durma ve emeğe saygı gibi etik tutumlardır.",
+        "Kurallar güvenlik sağlayarak kazaları önler, adaletle herkesin emeğinin karşılığını almasını destekler ve planlı çalışmayla israfı azaltır.",
+        "Hakkaniyet, genel kuralları uygularken kişilerin emeğini, sorumluluğunu ve özel koşullarını da dikkate alan tamamlayıcı bir ölçüdür.",
+        "Meslek ahlakı yalnızca kendi çıkarını değil müşterinin, ekip arkadaşlarının ve toplumun yararını gözeterek kuralları gönüllü benimsemektir."
+      ],
+      "examTip": "Yazılılarda 'adalet' ile 'hakkaniyet' farkı sorulabilir: Adalet herkese aynı kuralı eşit uygulamayı, hakkaniyet ise o kuralı uygularken kişinin emeğini ve içinde bulunduğu özel koşulları da gözetmeyi ifade eder.",
+      "commonMistake": "Kuralları esnetmenin veya gizlice atlamanın rekabette hız ve kalıcı kazanç getireceğini sanmak yanlıştır; kısa vadeli kazanç uzun vadede müşteri ve itibar kaybına yol açar.",
+      "textDiagram": "+---------------------+----------------------------------+------------------------------------+\n| Kural Türü / İşlev  | Kapsamı                          | İş Yerindeki Somut Karşılığı       |\n+---------------------+----------------------------------+------------------------------------+\n| Yazılı Kurallar     | İSG, mesai, kalite, yasa         | Baret takma, teslimat standardı    |\n| Yazılı Olmayan      | Meslek kültürü ve ahlak          | Sözünde durma, hatayı gizlememe    |\n| 5 Temel İşlev       | Güvenlik, Adalet, Verimlilik,    | Huzurlu çalışma ortamı ve          |\n|                     | Hakkaniyet, Güvenilirlik         | toplumsal saygınlık                |\n+---------------------+----------------------------------+------------------------------------+"
+    },
+    {
+      "heading": "Ahilik Teşkilatı, Fütüvvet ve 'Eline, Beline, Diline' İlkesi",
+      "coreIdea": "13. yüzyılda Ahi Evran öncülüğünde Anadolu'da şekillenen Ahilik teşkilatı, fütüvvet erdemlerini meslek kurallarıyla birleştirerek 'iyi insan, iyi meslek erbabı' yetiştiren köklü bir düzen kurmuştur.",
+      "bulletPoints": [
+        "Fütüvvet anlayışı; doğruluk, cömertlik, yiğitlik, yardımseverlik ve başkalarının hakkını gözetme erdemlerini esas alır.",
+        "Ahilik yalnızca bir esnaf birliği değil; teknik eğitim, ahlak terbiyesi, kalite denetimi ve sosyal yardımlaşmayı birleştiren bir okul niteliğindedir.",
+        "'Eline sahip olmak' emeğiyle üretmeyi ve başkasının hakkına el uzatmamayı, 'diline sahip olmak' ise doğru sözlü olup kırıcı ve yanıltıcı konuşmamayı ifade eder.",
+        "Ahilik kültüründe meslek sadece geçim kapısı değil, topluma hizmet edilen ve sorumluluk üstlenilen bir değer alanıdır."
+      ],
+      "examTip": "Sınavlarda Ahiliğin kurucusunun Ahi Evran olduğu ve teşkilatın temelini fütüvvet ahlakının oluşturduğu sıkça sorulur; 'eline, beline, diline sahip olma' ilkesini günümüz dürüstlük ve saygı değerleriyle açıkla.",
+      "commonMistake": "Ahilik teşkilatını yalnızca vergi veya fiyat belirleyen ekonomik bir lonca sanmak eksiktir; Ahilik aynı zamanda güçlü bir ahlak ve karakter eğitimi sistemidir.",
+      "textDiagram": "                   [ FÜTÜVVET ERDEMLERİ ]\n            (Doğruluk, Cömertlik, Yardımseverlik)\n                             |\n                             v\n[ Ahi Evran ] ---> [ AHİLİK TEŞKİLATI (13. yy) ]\n                             |\n       +---------------------+---------------------+\n       |                     |                     |\n       v                     v                     v\n  Eline Sahip Ol        Beline Sahip Ol       Diline Sahip Ol\n(Alın teri, dürüst iş) (Ölçülü, edepli yaşam) (Doğru söz, nezaket)"
+    },
+    {
+      "heading": "Usta-Çırak Hiyerarşisi, Liyakat ve Şed Kuşanma",
+      "coreIdea": "Ahilikte mesleki eğitim yamaklıktan ustalığa uzanan aşamalı bir sistemle yürütülür; üst basamağa geçiş ise yalnızca süreyle değil liyakatle ve şed kuşanma töreniyle onaylanır.",
+      "bulletPoints": [
+        "Mesleğe adım atan genç sırasıyla yamak, çırak, kalfa ve usta aşamalarından geçerek yaparak öğrenme yoluyla yetişir.",
+        "Usta yalnızca teknik beceriyi öğreten kişi değil; sabrı, dürüstlüğü ve iş disipliniyle çırağına örnek olan bir rehberdir.",
+        "Liyakat ilkesi gereği görev ve yetki yalnızca belirli süreyi doldurana değil; bilgi, beceri ve ahlaki olgunluğunu kanıtlayan kişiye verilir.",
+        "Şed kuşanma töreninde bağlanan kuşak (peştamal), kişinin mesleki yeterliğinin ve ahlaki güvenilirliğinin toplum önünde onaylandığını simgeler."
+      ],
+      "examTip": "Yazılılarda şed kuşanma töreninin günümüzdeki karşılığı sorulursa 'diploma, sertifika, ustalık ve mesleki yeterlilik belgesi' örneklerini ver; ancak Ahilikte bunun ahlaki olgunluğu da temsil ettiğini vurgula.",
+      "commonMistake": "Çırağın sadece atölyede belirli bir yıl çalışmasını kalfalığa veya ustalığa geçmek için yeterli sanmak liyakat ilkesine aykırıdır.",
+      "textDiagram": "  [ USTA ]   <--- Şed Kuşanma (Yeterlik + Ahlaki Olgunluk Onayı)\n     ^\n  [ KALFA ]  <--- Liyakat ve sorumluluk kanıtı\n     ^\n  [ ÇIRAK ]  <--- Yaparak öğrenme ve ahlak terbiyesi\n     ^\n  [ YAMAK ]  <--- Mesleğe başlangıç ve uyum adımı"
+    },
+    {
+      "heading": "Kalite Kontrol, Tüketiciyi Koruma ve Sosyal Dayanışma",
+      "coreIdea": "Ahilik anlayışında kaliteli ve hilesiz üretim tüketicinin hakkı, esnafın ise onurudur; dayanışma ve adalet ise tüm çarşı düzenini koruyan ortak bir sorumluluktur.",
+      "bulletPoints": [
+        "Ölçü ve tartıya dikkat etmek, kusurlu veya hileli mal satmamak tüketiciyi koruma ilkesinin temel gereğidir.",
+        "Standart dışı veya hileli ürün üreten esnafın 'pabucunun dama atılması', mesleki itibar ve satış yetkisi kaybını simgeleyen denetim yaptırımıdır.",
+        "Esnafın kazancının bir kısmını topladığı Orta Sandığı ile ihtiyaç sahiplerine, hastalara ve yeni iş açacak ustalara destek sağlanırdı.",
+        "İlk satışını (siftahını) yapan esnafın müşteriyi henüz satış yapmamış komşusuna yönlendirmesi, haksız rekabeti önleyen güçlü bir dayanışma örneğidir."
+      ],
+      "examTip": "Ahilik kavramlarını günümüz kurumlarıyla eşleştiren sorularda 'hilesiz mal -> TSE/kalite standartları ve tüketici hakları', 'Orta Sandığı -> sosyal sorumluluk ve çalışan dayanışması' eşleştirmesini kullan.",
+      "commonMistake": "Müşterinin fark etmeyeceği küçük bir kusuru gizleyip ürünü satmanın işletmeye zarar vermeyeceğini düşünmek hem meslek etiğine hem de tüketiciyi koruma ilkesine aykırıdır.",
+      "textDiagram": "+---------------------------+---------------------------------------------------+\n| 13. Yüzyıl Ahilik İlkesi  | Günümüz İş Yaşamındaki Karşılığı                  |\n+---------------------------+---------------------------------------------------+\n| Hilesiz/sağlam üretim     | Kalite standartlarına uyum ve garanti sorumluluğu |\n| Pabucun dama atılması     | Müşteri güveni kaybı ve yasal/idari yaptırımlar   |\n| Orta Sandığı              | Sosyal sorumluluk projeleri ve yardım fonları     |\n| Siftah sonrası yönlendirme| Haksız rekabetten kaçınma ve mesleki saygı        |\n+---------------------------+---------------------------------------------------+"
+    },
+    {
+      "heading": "Ahilik Kültürünün Karakter, Meslek ve Topluma Katkıları",
+      "coreIdea": "Ahilik değerleri bireyde güçlü bir karakter inşa ederken iş yaşamında kalıcı başarıyı, toplumda ise 'ben' yerine 'biz' bilincine dayalı huzuru güçlendirir.",
+      "bulletPoints": [
+        "Doğruluk, sabır, güler yüzlülük, alçak gönüllülük ve sözünde durma bireyin karakter gelişimini ve doğru karar alma gücünü besler.",
+        "Kaliteli üretim yapmak, hatayı gizlemeyip düzeltmek ve müşteri hakkını gözetmek mesleki başarıyı kısa vadeli kârdan çıkarıp kalıcı itibara taşır.",
+        "'Ben' merkezli bencillik yerine 'biz' bilinciyle hareket etmek, çalışanlar arasında dayanışmayı ve yıkıcı olmayan rekabeti destekler.",
+        "Ahlaki kuralların yaygınlaştığı iş kolları toplumda güven duygusunu yükseltir ve toplumsal huzuru kalıcı kılar."
+      ],
+      "examTip": "Üçlü etki sorularında bir davranışı üç boyuta ayırarak yorumla: Karakter (kişisel erdem), Mesleki Başarı (kalite/müşteri güveni) ve Toplum Düzeni (dayanışma/huzur).",
+      "commonMistake": "Mesleki başarının yalnızca çok sayıda ürün üretmek ve yüksek kâr elde etmekle ölçüldüğünü sanmak Ahilik ve modern meslek etiğiyle çelişir.",
+      "textDiagram": "                   [ AHİLİK ERDEMLERİ ]\n            (Doğruluk, Sabır, Hakkaniyet, Emek)\n          /                  |                  \\\n         v                   v                   v\n[Karakter Gelişimi]  [Mesleki Başarı]    [Toplum Düzeni]\nSöz-davranış uyumu   Kalite & İtibar     'Biz' bilinci & Huzur"
+    },
+    {
+      "heading": "Ahilik Erdemlerini Günümüz Meslek Alanlarına Uyarlama",
+      "coreIdea": "Teknoloji ve üretim yöntemleri değişse de Ahilik değerlerinin özü bugün sağlık, bilişim, muhasebe, otomotiv ve sanayi gibi her alanda etik pusula olmayı sürdürür.",
+      "bulletPoints": [
+        "Ahilik değerlerini bugüne uyarlamak geçmişi taklit etmek değil, dürüstlük ve sorumluluk özünü güncel yasa ve standartlarla birleştirmektir.",
+        "Bilişim çalışanının kullanıcı verilerini koruması, sağlık çalışanının hasta mahremiyetini gözetmesi, muhasebecinin doğru kayıt tutması çağdaş Ahilik örnekleridir.",
+        "Üretim veya tamir atölyesinde kusuru müşteriye açıkça bildirmek ve güvenlik testlerini atlamamak hem yasal hem ahlaki yükümlülüktür.",
+        "Eskiden Ahiliğin yürüttüğü mesleki düzen ve denetim işlevleri bugün bakanlıklar, ticaret/sanayi odaları, TESK, sendikalar ve vakıflarca sürdürülür."
+      ],
+      "examTip": "Yazılılarda kendi meslek alanından bir Ahilik uyarlaması istendiğinde veri gizliliği, kalibrasyon/test doğrulaması veya malzeme kalitesinden ödün vermeme gibi somut örnekler yaz.",
+      "commonMistake": "Ahilik kültürünün yalnızca geleneksel el sanatları ve küçük esnaf için geçerli olduğunu, teknoloji şirketlerinde yeri olmadığını düşünmek yanlıştır.",
+      "textDiagram": "Meslek Alanı        Ahilik Değeri              Günümüz Etik Davranışı\n-------------------------------------------------------------------------------\nBilişim             Emanete sahip çıkma   ---> Kullanıcı verilerini gizli tutma\nSağlık              İnsana saygı          ---> Hasta mahremiyetini koruma\nMuhasebe            Ölçü ve tartıda doğruluk-> Mali kayıtları eksiksiz tutma\nOtomotiv / Üretim   Hilesiz ve sağlam iş  ---> Fren/güvenlik testini atlamama"
+    },
+    {
+      "heading": "İş Hayatındaki Ahlaki Sorunlara Ahilik Temelli Çözüm Planı",
+      "coreIdea": "İş yerinde karşılaşılan ahlaki ikilemleri çözmek için sorunun kök nedenini saptamak, ihlal edilen Ahilik ilkesiyle bağlantı kurmak ve uygulanabilir, toplumsal fayda odaklı bir eylem planı hazırlamak gerekir.",
+      "bulletPoints": [
+        "Ahlaki sorunlar çoğunlukla aşırı kâr hırsı, sorumluluktan kaçma (susma), liyakat eksikliği, denetim yetersizliği ve dayanışma eksikliğinden doğar.",
+        "Helal kazanç; hileden, aldatmadan ve başkasının hakkını yemekten uzak durarak yalnızca emek ve doğrulukla elde edilen kazançtır.",
+        "Bir kusuru bilerek gizlemek veya kalitesiz malzeme kullanmak yalnızca kaliteyi değil tüketici güvenliğini ve kul hakkını da ihlal eder.",
+        "Etik çözüm planı; sorun tanımı, neden analizi, ilgili Ahilik ilkeleri, somut çözüm adımları, paydaş görevleri ve izleme yöntemini içermelidir."
+      ],
+      "examTip": "Vaka analizinde yalnızca 'dürüst olmalıyız' yazmak yetersizdir; 'Kimin hakkı etkilendi, hangi değer çiğnendi, çözüm adımlarını kim ne zaman uygulayacak?' sorularını yanıtla.",
+      "commonMistake": "Yöneticinin hatalı talimatı karşısında iş kaybetme korkusuyla tamamen sessiz kalmak, Ahilikteki mesleki sorumluluk ve dayanışma bilinciyle örtüşmez.",
+      "textDiagram": "1. Sorun & Neden     -> Örn: Kâr hırsıyla kalitesiz parça kullanımı, denetim eksikliği\n2. Etkilenenler      -> Tüketici güvenliği, çalışan itibarı, işletmenin geleceği\n3. İhlal Edilen İlke -> Dürüstlük, kaliteli üretim, helal kazanç, kul hakkı\n4. Çözüm & İzleme    -> Kusurlu ürünü durdur, standart malzeme seç, kontrol listesi kur"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir tamir atölyesinde usta, teslim saati yaklaşmasına rağmen araçtaki fren hatasını fark edip durumu müşteriye açıkça bildiriyor ve teslimatı erteleyerek hatayı düzeltiyor. Bu davranış meslek yaşamındaki kuralların öncelikle hangi işlevlerini yansıtır?",
+      "options": [
+        "Sadece kısa vadeli kârı artırma ve hız kazanma",
+        "Güvenlik, dürüstlük, kalite ve müşteri hakkını koruma",
+        "Yazılı kuralları esneterek rekabet üstünlüğü sağlama",
+        "Çalışanların görev tanımlarını belirsizleştirme"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fren hatasının müşteriye bildirilip düzeltilmesi can güvenliğini, kalite standardını, dürüstlüğü ve uzun vadeli müşteri güvenini korur."
+    },
+    {
+      "question": "Ahilik teşkilatında kalfalıktan ustalığa geçecek bir meslek erbabının hem teknik becerisinin hem de ahlaki olgunluğunun toplum önünde onaylandığı geleneksel tören aşağıdakilerden hangisidir?",
+      "options": [
+        "Orta sandığı dağıtımı",
+        "Siftah yönlendirmesi",
+        "Şed kuşanma töreni",
+        "Pabucun dama atılması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Şed kuşanma töreni, meslekte yetkinliğe ve ahlaki olgunluğa ulaşan kişinin kuşak bağlanarak ustalığının onaylandığı törendir."
+    },
+    {
+      "question": "Ahilik kültüründe ilk satışını yapan bir esnafın sonraki müşteriyi henüz satış yapmamış komşu dükkâna yönlendirmesi günümüz iş yaşamında hangi etik ilkeyle doğrudan ilişkilidir?",
+      "options": [
+        "Haksız rekabetten kaçınma ve mesleki dayanışma",
+        "Maliyet düşürmek için kalite kontrolü atlama",
+        "Liyakat yerine kıdemi tek ölçüt kabul etme",
+        "Tüketici şikâyetlerini gizleyerek itibar koruma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Siftah sonrası komşu esnafı gözetmek, 'ben' yerine 'biz' bilincini, meslektaş saygısını ve haksız rekabetten kaçınmayı gösterir."
+    },
+    {
+      "question": "Bir bilişim servisinde çalışan stajyerin müşteri bilgisayarına yanlışlıkla hafif zarar verdiğini gören kalfa 'Müşteri anlamaz, böyle teslim edelim' diyor. Bu öneri Ahilik kültürünün hangi ilkeleriyle doğrudan çelişir?",
+      "options": [
+        "Sadece zaman yönetimi ve hızlı üretim ilkeleriyle",
+        "Helal kazanç, dürüstlük ve tüketiciyi koruma ilkeleriyle",
+        "Yamaklık ve çıraklık hiyerarşisiyle",
+        "Mesleki jargon kullanma serbestisiyle"
+      ],
+      "correctIndex": 1,
+      "explanation": "Müşterinin fark etmeyeceğini düşünerek kusurlu cihaz teslim etmek aldatmaya girer; bu durum helal kazanç, dürüstlük ve tüketiciyi koruma ilkelerine aykırıdır."
+    },
+    {
+      "question": "İş yerinde karşılaşılan ahlaki bir soruna Ahilik temelli çözüm planı hazırlanırken ilk olarak aşağıdakilerden hangisi yapılmalıdır?",
+      "options": [
+        "Suçu en alt kademedeki çalışana yükleyip konuyu kapatmak",
+        "Sorunun kök nedenlerini, etkilenen paydaşları ve ihlal edilen Ahilik değerlerini doğru tanımlamak",
+        "Kısa vadeli zararı önlemek için durumu müşteriden saklamak",
+        "Yalnızca geçmişteki törenleri aynen taklit etmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Etik bir çözüm planı sorunun kök nedenini, etkilenen kişi/grupları ve hangi Ahilik değerinin ihlal edildiğini belirleyerek gerçekçi adımlar üretmelidir."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.cache/
+*.pdf
+node_modules/
+dist/
+.afk/

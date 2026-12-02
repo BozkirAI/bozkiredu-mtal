@@ -1,0 +1,118 @@
+{
+  "id": "10-bilisim-wtug-u4",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Web Tabanlı Uygulama Geliştirme",
+  "unitNumber": 4,
+  "title": "Web İstekleri, JSON ve İstemci Tarafı Veri Yönetimi",
+  "estimatedMinutes": 30,
+  "summaryCards": [
+    {
+      "heading": "HTTP İstek Metotları ve Durum Kodları",
+      "coreIdea": "Tarayıcı (istemci) ile sunucu arasındaki iletişim HTTP protokolü üzerinden istek (Request) ve yanıt (Response) döngüsüyle yürür. Veri çekmek için GET, yeni kayıt oluşturmak için POST, mevcut kaydı güncellemek için PUT/PATCH ve silmek için DELETE metotları kullanılır. Sunucu cevabındaki durum kodları ise sonucun özetini verir: 200 (Başarılı), 201 (Oluşturuldu), 400 (Hatalı İstek), 404 (Kaynak Bulunamadı) ve 500 (Sunucu Hatası).",
+      "examTip": "Yazılılarda 2xx (başarılı), 4xx (istemci kaynaklı hata, örn. 404) ve 5xx (sunucu kaynaklı hata, örn. 500) gruplarını ayırt edebilmek temel kazanımdır.",
+      "textDiagram": "  [ Tarayıcı (İstemci) ]                          [ Web Sunucusu ]\n         |                                               |\n         |--- HTTP GET /api/ogrenciler ----------------->|\n         |                                               |\n         |<-- HTTP 200 OK + JSON Verisi -----------------| \n         |                                               |\n         |--- HTTP POST /api/ogrenciler (JSON Gövde) --->|\n         |<-- HTTP 201 Created --------------------------| ",
+      "commonMistakes": [
+        "404 hatasını sunucu çökmesi sanmak (404, istenen adresin veya kaynağın sunucuda bulunamadığını gösterir).",
+        "Veri silme veya yeni kayıt ekleme işlemlerini GET isteğiyle yapmaya çalışmak."
+      ]
+    },
+    {
+      "heading": "JSON Veri Formatı ve Dönüşüm Metotları",
+      "coreIdea": "JSON (JavaScript Object Notation), sistemler arasında veri taşımak için kullanılan hafif ve okunabilir bir metin formatıdır. Geçerli bir JSON metninde tüm anahtar isimleri ve metin değerleri mutlaka çift tırnak (\") içine alınır; son elemandan sonra virgül bırakılmaz ve fonksiyon ya da yorum satırı yer almaz. JavaScript nesnesini metne çevirmek için 'JSON.stringify()', sunucudan gelen JSON metnini tekrar nesneye çevirmek için 'JSON.parse()' kullanılır.",
+      "examTip": "Sınavlarda verilen bir metnin neden geçersiz JSON olduğu sorulursa tek tırnak (') kullanımını, tırnaksız anahtar adını veya sondaki fazla virgülü ara.",
+      "codeExample": "const ogrenci = { id: 12, ad: \"Burak\", aktif: true };\n\n// Nesneden JSON metnine dönüşüm:\nconst jsonMetni = JSON.stringify(ogrenci);\n// Sonuç: '{\"id\":12,\"ad\":\"Burak\",\"aktif\":true}'\n\n// JSON metninden JavaScript nesnesine dönüşüm:\ntry {\n  const cozulmus = JSON.parse(jsonMetni);\n  console.log(cozulmus.ad); // Burak\n} catch (err) {\n  console.error(\"Geçersiz JSON formatı:\", err);\n}",
+      "commonMistakes": [
+        "El ile JSON yazarken anahtar adlarını tırnaksız bırakmak veya tek tırnak (') kullanmak.",
+        "Bozuk gelebilecek bir metni 'try-catch' içine almadan 'JSON.parse()' ile çözmeye çalışıp sayfayı kilitlemek."
+      ]
+    },
+    {
+      "heading": "Asenkron Programlama: Promise ve async / await",
+      "coreIdea": "Ağ üzerinden veri çekmek milisaniyeler veya saniyeler sürebilir; bu sırada sayfanın donmaması için web istekleri asenkron çalışır. Asenkron bir işlemin gelecekteki sonucunu temsil eden yapıya 'Promise' denir (beklemede, tamamlandı veya reddedildi durumlarında olabilir). Modern JavaScript'te '.then()' zincirleri yerine okunması daha kolay olan 'async' fonksiyonlar ve içinde bekletme yapan 'await' anahtar sözcüğü, hata yakalama içinse 'try-catch' kullanılır.",
+      "examTip": "'await' anahtar sözcüğünün yalnızca 'async' olarak işaretlenmiş bir fonksiyon içinde kullanılabileceğini yazılılarda mutlaka hatırla.",
+      "codeExample": "async function veriYukle() {\n  try {\n    durumYazisi.textContent = \"Yükleniyor...\";\n    const sonuc = await islemYap();\n    console.log(sonuc);\n  } catch (hata) {\n    durumYazisi.textContent = \"Bağlantı hatası oluştu.\";\n  } finally {\n    yukleniyorGosterge.hidden = true;\n  }\n}",
+      "commonMistakes": [
+        "Normal bir fonksiyonun içinde 'async' yazmadan 'await' kullanıp sözdizimi hatası almak.",
+        "'await' yazmayı unutarak verinin kendisi yerine 'Promise { <pending> }' nesnesiyle işlem yapmaya çalışmak."
+      ]
+    },
+    {
+      "heading": "Fetch API ile Veri Çekme ve Gönderme",
+      "coreIdea": "Tarayıcının yerleşik 'fetch()' fonksiyonu ağ istekleri göndermek için kullanılır. Önemli bir nokta şudur: 'fetch()', sunucu 404 veya 500 döndürse bile Promise'i reddetmez; bu yüzden mutlaka 'if (!yanit.ok)' kontrolü yapılmalıdır. Ardından yanıt gövdesini çözmek için 'await yanit.json()' çağrılır. POST isteğiyle veri gönderirken seçenek nesnesine 'method: \"POST\"', 'headers' ve 'body: JSON.stringify(veri)' eklenir.",
+      "examTip": "Kod inceleme sorularında 'fetch' sonrası 'yanit.ok' kontrolünün neden yazıldığı ve 'yanit.json()' önünde neden ikinci bir 'await' olduğu sıkça sorulur.",
+      "codeExample": "async function kullanicilariGetir() {\n  const yanit = await fetch(\"https://jsonplaceholder.typicode.com/users\");\n  if (!yanit.ok) {\n    throw new Error(`HTTP Hatası: ${yanit.status}`);\n  }\n  const liste = await yanit.json();\n  return liste;\n}\n\nasync function yeniKayitGonder(veri) {\n  await fetch(\"/api/kayit\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(veri)\n  });\n}",
+      "commonMistakes": [
+        "'fetch' çağrısından hemen sonra 'yanit.ok' kontrolü yapmadan doğrudan 'yanit.json()' okumaya çalışmak.",
+        "POST isteğinde 'body' içine nesneyi 'JSON.stringify()' yapmadan doğrudan JavaScript nesnesi olarak vermek."
+      ]
+    },
+    {
+      "heading": "İstemci Tarafı Depolama: localStorage ve sessionStorage",
+      "coreIdea": "Kullanıcı tercihlerini (tema, sepet, son arama) tarayıcıda saklamak için Web Storage API kullanılır. 'localStorage' veriyi tarayıcı kapatılsa bile kalıcı olarak tutarken, 'sessionStorage' yalnızca o sekme açık kaldığı sürece saklar. İki alan da yalnızca metin (string) saklayabildiği için dizi veya nesneler kaydedilirken 'JSON.stringify', okunurken 'JSON.parse' uygulanır. Güvenlik nedeniyle parolalar ve gizli anahtarlar tarayıcı deposunda saklanmamalıdır.",
+      "examTip": "Uygulama projelerinde 'localStorage.getItem()' boşken 'null' döner; 'JSON.parse(veri) || []' kalıbıyla ilk açılışta boş dizi güvenliği sağla.",
+      "codeExample": "// Kaydetme:\nconst sepet = [\"Klavye\", \"Kulaklık\"];\nlocalStorage.setItem(\"sepet\", JSON.stringify(sepet));\n\n// Okuma:\nconst hamVeri = localStorage.getItem(\"sepet\");\nconst kayitliSepet = hamVeri ? JSON.parse(hamVeri) : [];\n\n// Silme:\nlocalStorage.removeItem(\"sepet\");",
+      "commonMistakes": [
+        "Nesne veya diziyi 'JSON.stringify' yapmadan 'localStorage.setItem' ile kaydedip '[object Object]' metniyle karşılaşmak.",
+        "Kullanıcı parolasını veya kritik yetki bilgilerini herkesin görebileceği 'localStorage' içine yazmak."
+      ]
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "HTTP yanıtında istenen sayfanın veya API kaynağının sunucuda bulunamadığını belirten durum kodu hangisidir?",
+      "options": [
+        "200",
+        "201",
+        "404",
+        "500"
+      ],
+      "correctIndex": 2,
+      "explanation": "200 başarılı isteği, 201 yeni kaynak oluşturulduğunu, 404 istenen kaynağın bulunamadığını, 500 ise sunucu tarafında beklenmeyen hata oluştuğunu ifade eder."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi geçerli bir JSON veri yazımı kuralıdır?",
+      "options": [
+        "Anahtar isimleri tek tırnak veya tırnaksız yazılabilir.",
+        "Anahtar isimleri ve metin değerleri mutlaka çift tırnak içinde yazılır.",
+        "Son elemandan sonra mutlaka virgül konulmalıdır.",
+        "İçine doğrudan JavaScript fonksiyonları yazılabilir."
+      ],
+      "correctIndex": 1,
+      "explanation": "JSON standardına göre tüm anahtar adları ve string değerler çift tırnak (\") içinde olmalıdır; son elemandan sonra virgül konmaz ve fonksiyon/yorum desteklenmez."
+    },
+    {
+      "question": "Fetch API ile istek atıldığında sunucu 404 (Bulunamadı) yanıtı döndürürse 'fetch()' nasıl davranır ve doğru kontrol nasıl yapılır?",
+      "options": [
+        "Doğrudan catch bloğuna düşer, ek kontrol gerekmez.",
+        "Promise reddedilmez; 'yanit.ok' değerinin false olduğu elle kontrol edilmelidir.",
+        "Tarayıcı isteği otomatik 3 kez daha tekrarlar.",
+        "yanit.json() otomatik olarak boş dizi döndürür."
+      ],
+      "correctIndex": 1,
+      "explanation": "'fetch()' yalnızca ağ bağlantısı koptuğunda hata fırlatır. 404 veya 500 gibi HTTP hatalarını yakalamak için 'if (!yanit.ok)' kontrolü yapılmalıdır."
+    },
+    {
+      "question": "Bir JavaScript dizisini veya nesnesini 'localStorage' içine düzgün şekilde kaydedip daha sonra tekrar nesne olarak kullanabilmek için sırasıyla hangi metotlar uygulanır?",
+      "options": [
+        "Önce JSON.parse(), okurken JSON.stringify()",
+        "Önce JSON.stringify(), okurken JSON.parse()",
+        "Önce toString(), okurken Number()",
+        "Önce encode(), okurken decode()"
+      ],
+      "correctIndex": 1,
+      "explanation": "Web Storage yalnızca string veri saklar. Bu nedenle kaydederken 'JSON.stringify()' ile metne çevrilir, okurken 'JSON.parse()' ile tekrar nesne veya diziye dönüştürülür."
+    },
+    {
+      "question": "Tarayıcı sekmesi kapatıldığında verilerin otomatik olarak silinmesini istediğimiz geçici istemci tarafı depolama alanı hangisidir?",
+      "options": [
+        "localStorage",
+        "sessionStorage",
+        "indexedFile",
+        "manifestStorage"
+      ],
+      "correctIndex": 1,
+      "explanation": "'localStorage' tarayıcı kapansa dahi verileri silmezken, 'sessionStorage' yalnızca ilgili tarayıcı sekmesinin oturumu süresince veriyi tutar."
+    }
+  ]
+}

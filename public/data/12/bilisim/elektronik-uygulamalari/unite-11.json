@@ -1,0 +1,225 @@
+{
+  "id": "12-bilisim-eu-u11",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 11,
+  "title": "Sayıcılar",
+  "estimatedMinutes": 50,
+  "summaryCards": [
+    {
+      "heading": "Sayıcı Kavramı ve Asenkron Sayıcıların Temel Yapısı",
+      "coreIdea": "Sayıcılar, dijital sistemlerde işlemleri sıraya koymak, saat darbelerini saymak veya zamanlama kontrolü yapmak amacıyla JK ya da T tipi flip-flopların art arda bağlanmasıyla kurulan ardışık devrelerdir. Saat sinyalinin (CLK) flip-floplara bağlanma biçimine göre sayıcılar asenkron ve senkron olmak üzere iki ana gruba ayrılır. Asenkron sayıcılarda haricî saat sinyali yalnızca en düşük değerlikli bite (LSB - ilk flip-flop) uygulanır; diğer tüm flip-floplar tetiklemeyi kendilerinden bir önceki flip-flobun çıkışından alır.",
+      "bulletPoints": [
+        "'n' adet flip-floptan oluşan bir ikili sayıcı 0'dan başlayarak en fazla 2^n - 1 sayısına kadar sayabilir (ör. 2 flip-flop 2^2 - 1 = 3'e kadar).",
+        "Asenkron sayıcılarda tüm flip-floplar aynı anda tetiklenmediği için basamaklar arasında yayılma (propagation) gecikmesi oluşur.",
+        "Sayıcılar sayma yönüne göre ileri (up), geri (down) ve hem ileri hem geri (up/down) olarak tasarlanabilir."
+      ],
+      "examTip": "Yazılı sınavlarda 'n=4 flip-floplu bir sayıcı en fazla kaça kadar sayar?' sorusunda 2^n - 1 = 15 formülünü ve toplam 2^n = 16 farklı durum (0..15) olduğunu ayırt et.",
+      "commonMistake": "Asenkron sayıcılarda haricî saat sinyalinin (CLK) tüm flip-flopların CLK pinlerine paralel bağlandığını sanmak.",
+      "textDiagram": "SAYICI SINIFLANDIRMASI:\n                     SAYICILAR\n         +---------------+---------------+\n         |                               |\n  Tetiklemeye Göre               Kodlamasına Göre\n  - Asenkron (İleri/Geri/Çift)    - İkili (Binary) & BCD\n  - Senkron  (İleri/Geri/Çift)    - Mod, Kaskat, Halka, Johnson"
+    },
+    {
+      "heading": "Asenkron İleri Sayıcı ve Dalga Diyagramı",
+      "coreIdea": "Asenkron ileri sayıcı, sıfırdan başlayarak her saat darbesinde birer birer yukarı doğru sayan ve flip-flopların birbirini ardışık tetiklediği devredir. Düşen kenar (negatif) tetiklemeli JK flip-floplarla kurulan 2 bitlik bir asenkron ileri sayıcıda tüm J ve K girişleri +5 V (lojik 1) seviyesine bağlanarak toggle moduna alınır. Haricî CLK sinyali ilk flip-flobun saat ucuna, ilk flip-flobun Q0 çıkışı ise ikinci flip-flobun CLK girişine bağlanır; böylece 0, 1, 2, 3 sayıldıktan sonra 4. darbede 0'a dönülür.",
+      "bulletPoints": [
+        "İlk flip-flobun Q0 çıkışı her saat düşen kenarında terslendiği için frekansı yarıya böler.",
+        "3 bitlik asenkron ileri sayıcıda Q0, Q1 ve Q2 çıkışları 000'dan 111'e (0..7) kadar sayar ve 8. darbede başa döner.",
+        "Dalga diyagramında Q1 sinyali yalnızca Q0'ın 1'den 0'a düştüğü anlarda konum değiştirir."
+      ],
+      "examTip": "Sınavda 2 veya 3 bitlik asenkron ileri sayıcının dalga diyagramı sorulursa üstteki Q0 çıkışının düşen kenarlarını işaretleyip alt satırdaki Q1'in o anlarda terslendiğini göster.",
+      "commonMistake": "Düşen kenar tetiklemeli asenkron ileri sayıcıda ikinci flip-flobun CLK girişini Q0 yerine Q0' çıkışına bağlamak (bu durumda sayıcı geri sayar).",
+      "textDiagram": "2 BİTLİK ASENKRON İLERİ SAYICI (DÜŞEN KENAR TETİKLEMELİ):\n  +5V --+-- J0  Q0 --+------> (Q0)\n        |   FF0      |\n  CLK --|>o          +--|>o J1  Q1 ---> (Q1)\n        +-- K0          |   FF1\n                        +-- K1 (+5V)\n\n  CLK :  1    2    3    4     Sayı: 00 -> 01 -> 10 -> 11 -> 00\n  Q0  : _|--|_|--|_|--|_|--   (Her düşen kenarda terslenir)\n  Q1  : ____|----|____|----   (Q0 düşerken terslenir)"
+    },
+    {
+      "heading": "Asenkron Geri ve Asenkron İleri/Geri Sayıcılar",
+      "coreIdea": "Asenkron geri sayıcı, en yüksek değerden veya sıfırdan geriye doğru sayma işlemi yapar. Düşen kenar tetiklemeli JK flip-floplarla geri sayıcı oluşturmak için J ve K uçları yine lojik 1'de tutulur; ancak bir sonraki flip-flobun CLK girişine Q çıkışı yerine Q' (Q değil) çıkışı bağlanır. Başlangıçta 00 durumunda iken 1. düşen kenarda Q0=1, Q0'=0 olur ve Q0' düştüğü için ikinci flip-flop da tetiklenerek çıkış 11 (3) olur; ardından 2, 1, 0 şeklinde geri sayılır. İleri/geri sayıcıda ise arada bulunan VE-VEYA kapı düzeneği ve kontrol ucu (1: İleri, 0: Geri) hangi çıkışın sonraki CLK'ya gideceğini seçer.",
+      "bulletPoints": [
+        "Düşen kenar tetiklemeli 2 bitlik geri sayıcı 0 -> 3 -> 2 -> 1 -> 0 döngüsüyle sayar.",
+        "3 bitlik asenkron geri sayıcıda sayma sırası 0, 7, 6, 5, 4, 3, 2, 1, 0 biçimindedir.",
+        "Asenkron ileri/geri sayıcıda kontrol ucu lojik 1 ise ileri, lojik 0 ise geri sayma gerçekleşir."
+      ],
+      "examTip": "Yazılılarda 'Asenkron ileri/geri sayıcıda Geri/İleri kontrol ucu 0 ve 1 olduğunda sayıcı nasıl çalışır?' sorusuna '1 iken ileri, 0 iken geri sayar' yanıtını net ver.",
+      "commonMistake": "Başlangıcı 00 olan 2 bitlik geri sayıcının ilk saat darbesinde 2'ye geçeceğini sanmak; 00'dan bir geri adım 11 (3) değeridir.",
+      "textDiagram": "2 BİTLİK ASENKRON GERİ SAYICI VE KONTROL MANTIĞI:\n  +5V --+-- J0  Q0         (Q0)\n        |   FF0\n  CLK --|>o                Q1  Q0 | Sayı (Geri)\n        +-- K0  Q0' --|>o  FF1  --+-----------\n                       |          | 0   0 -> 0 (Başlangıç)\n                       +-> Q1     | 1   1 -> 3 (1. Darbe)\n                                  | 1   0 -> 2 (2. Darbe)\n                                  | 0   1 -> 1 (3. Darbe)"
+    },
+    {
+      "heading": "Kenar Tetiklemeye Göre Asenkron Sayıcı Tasarım Kuralları",
+      "coreIdea": "Asenkron sayıcı tasarlarken kullanılacak JK veya T flip-flopların yükselen kenar (pozitif) mı yoksa düşen kenar (negatif) mı tetiklemeli olduğu devre bağlantısını doğrudan belirler. Düşen kenar tetiklemeli yapılarda ileri sayım için Q, geri sayım için Q' sonraki saate bağlanır. Yükselen kenar tetiklemeli flip-floplarda ise tam tersi bir kural işler: ileri sayıcı yapmak için Q' çıkışı, geri sayıcı yapmak için ise Q çıkışı bir sonraki flip-flobun CLK girişine bağlanır.",
+      "bulletPoints": [
+        "Tüm flip-flopların J ve K uçları POWER (+5 V) hattına, kullanılmayan R ve S kontrol uçları ise pasif duruma (ör. 4027'de GND'ye) bağlanır.",
+        "Yükselen kenar tetiklemeli 4 bitlik (4027 entegreli) bir ileri sayıcıda Q' çıkışları sonraki CLK pinlerine bağlanarak 0..F (0..15) saydırılır.",
+        "Haricî saat darbesi her zaman yalnızca en düşük değerlikli bit olan ilk flip-flobun CLK ucuna verilir."
+      ],
+      "examTip": "Bu dörtlü kural yazılılarda tablo sorusu olarak sık gelir: 'Düşen kenar + İleri -> Q', 'Düşen kenar + Geri -> Q'', 'Yükselen kenar + İleri -> Q'', 'Yükselen kenar + Geri -> Q'.",
+      "commonMistake": "4027 gibi yükselen kenar tetiklemeli JK flip-flopta ileri sayıcı kurarken Q çıkışını sonraki CLK'ya bağlayıp farkında olmadan geri sayıcı elde etmek.",
+      "textDiagram": "ASENKRON SAYICI TETİKLEME BAĞLANTI MATRİSİ:\n+----------------------+--------------------+--------------------+\n| Flip-Flop Tetikleme  | İleri Sayıcı (Up)  | Geri Sayıcı (Down) |\n+----------------------+--------------------+--------------------+\n| Düşen Kenar (Neg.)   |  Q  ---> Sonraki   |  Q' ---> Sonraki   |\n| Yükselen Kenar (Poz.)|  Q' ---> Sonraki   |  Q  ---> Sonraki   |\n+----------------------+--------------------+--------------------+"
+    },
+    {
+      "heading": "Senkron Sayıcılar: İleri ve Geri Senkron Sayıcılar",
+      "coreIdea": "Senkron sayıcılarda haricî saat sinyali (CLK) tüm flip-flopların saat girişlerine aynı anda (paralel olarak) uygulanır. Bu sayede tüm çıkış bitleri ortak saat darbesiyle eş zamanlı durum değiştirir ve asenkron sayıcılardaki yayılma gecikmesi ortadan kalkar. 2 bitlik düşen kenarlı senkron ileri sayıcıda 1. flip-flobun J-K girişleri lojik 1'e, 2. flip-flobun J-K girişleri ise Q0 çıkışına bağlanır; senkron geri sayıcıda ise 2. flip-flobun J-K girişlerine Q0' (Q0 değil) bağlanır.",
+      "bulletPoints": [
+        "Senkron sayıcılar yüksek frekanslı devrelerde asenkron sayıcılara göre çok daha hızlı ve kararlı çalışır.",
+        "Senkron tasarımda JK, T, D veya RS flip-flopların tamamı kullanılabilir.",
+        "3 bit ve daha fazla bitli senkron sayıcılarda üst basamakların tetiklenme şartları VE kapılarıyla veya Karno sadeleştirmesiyle oluşturulur."
+      ],
+      "examTip": "Sınavda asenkron ile senkron sayıcının en temel farkı sorulursa: 'Asenkron sayıcıda CLK sadece ilk flip-floba, senkron sayıcıda ise tüm flip-floplara aynı anda uygulanır' yaz.",
+      "commonMistake": "Senkron sayıcıda tüm flip-flopların J ve K uçlarını doğrudan +5 V'a bağlamak (bu durumda hepsi birlikte her darbede terslenir ve sayma yapmaz).",
+      "textDiagram": "2 BİTLİK SENKRON İLERİ VE GERİ SAYICI BAĞLANTISI:\n\n  Senkron İleri:                       Senkron Geri:\n  +5V -- J0  Q0 --+--> J1  Q1          +5V -- J0  Q0          Q0\n  CLK --|>o      |    |>o              CLK --|>o             |>o\n  +5V -- K0  |   +---> K1              +5V -- K0  Q0' --+---> J1  Q1\n             |        ^                                 +---> K1\n             +--------+ (Ortak CLK)              (Ortak CLK her ikisine)"
+    },
+    {
+      "heading": "Senkron İleri/Geri Sayıcı Devresi",
+      "coreIdea": "Senkron ileri/geri sayıcı, ortak bir saat sinyaliyle eş zamanlı tetiklenirken haricî bir yön kontrol ucunun (Geri/İleri) durumuna göre hem ileri hem geri sayabilen devredir. 2 bitlik yapıda ilk flip-flobun J0 ve K0 girişleri daima lojik 1'de tutulur; ikinci flip-flobun J1 ve K1 girişlerine gidecek sinyal ise Q0, Q0' ve kontrol ucunun bağlandığı bir VE-VEYA kapı ağı üzerinden belirlenir. Kontrol ucu lojik 1 iken Q0 aktif edilerek ileri, lojik 0 iken Q0' aktif edilerek geri sayma sağlanır.",
+      "bulletPoints": [
+        "3 bitlik senkron ileri/geri sayıcıda 3. basamak için Q0·Q1 (ileri) veya Q0'·Q1' (geri) şartı ek VE kapılarıyla üretilir.",
+        "Saat sinyali tüm flip-floplara ortak ulaştığı için yön değişiminde sahte darbe (glitch) riski düşüktür.",
+        "Endüstriyel otopark, asansör kat göstergesi ve pozisyon takip sistemlerinde çift yönlü senkron sayıcılar kullanılır."
+      ],
+      "examTip": "Senkron ileri/geri sayıcı ile asenkron ileri/geri sayıcı şemasını ayırt etmek için saat (CLK) hatlarına bak: Ortak CLK hattı senkron, kapılardan geçen CLK hattı asenkrondur.",
+      "commonMistake": "Kontrol ucu 0 yapıldığında sayıcının durduğunu sanmak; kontrol ucu saymayı durdurmaz, yönü geri sayma moduna çevirir.",
+      "textDiagram": "2 BİTLİK SENKRON İLERİ/GERİ SAYICI KONTROL MANTIĞI:\n  Kontrol (1=İleri, 0=Geri)\n       |----\\            J1 = K1 = (Kontrol · Q0) + (Kontrol' · Q0')\n       |    [AND]--\\\n  Q0 --|----/       \\\n                     +--[OR]---> J1, K1 (FF1)\n  Kontrol'--\\       /\n            [AND]--/\n  Q0' ------/"
+    },
+    {
+      "heading": "Flip-Flop Geçiş Tabloları ve Senkron Sayıcı Tasarımı",
+      "coreIdea": "Rastgele bir sayı dizisini (örneğin 0-2-4-6 veya 1-3-5-7) sayan senkron sayıcılar sistematik bir tasarım adımı izlenerek kurulur. Önce sayılacak en büyük sayıya göre bit (flip-flop) sayısı belirlenir ve kullanılacak flip-flop türünün geçiş (uyarma) tablosu çıkarılır. Ardından şimdiki durum (Q) ile sonraki durum (Q+) arasındaki geçişler doğruluk tablosuna yazılır; kullanılmayan sayılar 'farksız (X)' kabul edilerek her J ve K girişi için Karno haritasında sadeleştirme yapılır ve kapı devresi çizilir.",
+      "bulletPoints": [
+        "JK Geçiş Tablosu: 0->0 (0,X), 0->1 (1,X), 1->0 (X,1), 1->1 (X,0).",
+        "D Geçiş Tablosu: D girişi doğrudan sonraki durum olan Q+ değerine eşittir (0, 1, 0, 1).",
+        "T Geçiş Tablosu: Durum değişmiyorsa T=0 (0->0, 1->1), değişiyorsa T=1 (0->1, 1->0) olur.",
+        "Kullanılmayan ikili durumların Karno haritasına 'X' olarak yazılması daha büyük gruplar kurup devreyi sadeleştirir."
+      ],
+      "examTip": "Yazılı sınavlarda senkron sayıcı tasarım sıralaması (1. Flip-flop sayısı -> 2. Geçiş tablosu -> 3. Doğruluk tablosu -> 4. Karno sadeleştirme -> 5. Devre çizimi) ve JK geçiş tablosu mutlaka sorulur!",
+      "commonMistake": "Doğruluk tablosunda kullanılmayan durumları (ör. 0-2-4-6 sayıcısında 1, 3, 5, 7) 'X' yerine '0' yazarak devreyi gereksiz yere karmaşıklaştırmak.",
+      "codeExample": "JK GEÇİŞ TABLOSU VE 0-2-4-6 SAYICI ÖRNEĞİ:\n  Q -> Q+ | J  K        Durum Geçişi (Q2 Q1 Q0 -> Q2+ Q1+ Q0+):\n  --------+-----        000 (0) -> 010 (2) : J2=0, K2=X, J1=1, K1=X, J0=0, K0=X\n  0 -> 0  | 0  X        010 (2) -> 100 (4) : J2=1, K2=X, J1=X, K1=1, J0=0, K0=X\n  0 -> 1  | 1  X        100 (4) -> 110 (6) : J2=X, K2=0, J1=1, K1=X, J0=0, K0=X\n  1 -> 0  | X  1        110 (6) -> 000 (0) : J2=X, K2=1, J1=X, K1=1, J0=0, K0=X\n  1 -> 1  | X  0        (1, 3, 5, 7 kullanılmayan durumlardır -> X)"
+    },
+    {
+      "heading": "İkili (Binary) Sayıcılar",
+      "coreIdea": "İkili (binary) sayıcılar, genellikle 4 veya 8 adet flip-flobun asenkron biçimde art arda bağlanmasıyla oluşturulan ve tüm ikili sayı kombinasyonlarını kesintisiz sayan temel sayıcılardır. Örneğin 4 bitlik negatif tetiklemeli bir ikili sayıcı her saat sinyalinde bir artarak (0000)2 ile (1111)2 arasındaki 16 farklı ikili değeri (0-15) sayar ve ardından sıfırlanarak döngüyü yineler. Dijital saatler, frekans bölücüler ve zamanlayıcı devrelerinde temel sayma birimi olarak görev yaparlar.",
+      "bulletPoints": [
+        "4 bitlik ikili sayıcıda çıkışlar Q0 (LSB) ile Q3 (MSB) arasında 4 adet LED veya BCD gösterge ile izlenebilir.",
+        "15. saat darbesinde çıkış (1111)2 olur; 16. saat darbesinde tüm çıkışlar (0000)2 konumuna döner.",
+        "Doğal ikili sayıcıda sayma aralığını sınırlandıran ek bir sıfırlama kapısına ihtiyaç yoktur."
+      ],
+      "examTip": "4 bitlik ikili sayıcı tablosunda Q3'ün en yüksek değerlikli (8 ağırlıklı), Q0'ın en düşük değerlikli (1 ağırlıklı) bit olduğunu karıştırma.",
+      "commonMistake": "4 bitlik ikili sayıcının 16 sayısına ulaşıp 16'yı gösterdiğini sanmak; 0 dahil toplam 16 durum sayar ve en büyük değer 15 (1111) olur.",
+      "textDiagram": "4 BİTLİK İKİLİ SAYICI DOĞRULUK TABLOSU (ÖZET):\n  CLK | Q3 Q2 Q1 Q0 | Onlu     CLK | Q3 Q2 Q1 Q0 | Onlu\n  ----+-------------+-----     ----+-------------+-----\n   0  |  0  0  0  0 |  0        8  |  1  0  0  0 |  8\n   1  |  0  0  0  1 |  1        9  |  1  0  0  1 |  9\n   2  |  0  0  1  0 |  2       10  |  1  0  1  0 | 10\n   5  |  0  1  0  1 |  5       15  |  1  1  1  1 | 15 -> Sonraki: 0"
+    },
+    {
+      "heading": "BCD (İkili Kodlanmış Onlu) Sayıcı Devresi",
+      "coreIdea": "BCD (Binary Coded Decimal) sayıcı, onlu sayı sisteminin bir basamağını temsil etmek üzere yalnızca 0'dan 9'a kadar (0000-1001) sayan ve 10 sayısına ulaştığı anda kendisini sıfırlayan 4 bitlik sayıcıdır. Dört flip-floptan oluşan normal ikili sayıcıya eklenen bir VE-DEĞİL (NAND) kapısı, Q3=1 ve Q1=1 olduğunda yani (1010)2 = 10 sayısı oluştuğu anda çıkışını lojik 0'a çekerek tüm flip-flopların aktif-düşük Clear/Reset uçlarını tetikler ve sayıcıyı anında 0000'a döndürür.",
+      "bulletPoints": [
+        "BCD sayıcı toplam 10 farklı durum (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) saydığı için aynı zamanda Mod-10 sayıcıdır.",
+        "Sıfırlama bağlantısı 10 sayısının ikili karşılığı olan Q3 ve Q1 (1010) çıkışlarından alınır.",
+        "7447 gibi 7 segment kod çevirici entegrelerle doğrudan bağlanarak onlu dijital göstergeler oluşturulur."
+      ],
+      "examTip": "Yazılılarda 'BCD sayıcı en büyük kaça kadar sayar?' (9) ve 'Sıfırlama için VE-DEĞİL kapısının girişlerine hangi çıkışlar bağlanır?' (Q3 ve Q1, çünkü 1010 = 10) soruları çok sık sorulur.",
+      "commonMistake": "BCD sayıcıyı sıfırlamak için 9 (1001) sayısını seçmek; 9 da ekranda görünmesi gerektiğinden sıfırlama 10 (1010) anında yapılmalıdır.",
+      "textDiagram": "BCD (0-9) SAYICI SIFIRLAMA MANTIĞI:\n  [FF0 (Q0)] ---> [FF1 (Q1)] ---> [FF2 (Q2)] ---> [FF3 (Q3)]\n                      |                              |\n                      +--------> [ NAND ] <----------+\n                                    |\n                                    +---> Tüm FF'lerin CLR' (Reset) Ucuna\n  (Q3=1 ve Q1=1 yani 1010 = 10 oluştuğu anda anlık olarak 0000'a döner)"
+    },
+    {
+      "heading": "Mod Sayıcılar (Mod 5, Mod 6 ve Sınırlandırma)",
+      "coreIdea": "Mod sayıcı, normalde 2^n'e kadar sayabilen bir sayıcının ek lojik kapılarla sıfırlanarak istenilen daha küçük bir aralıkta saydırılmasıyla elde edilir. Mod sayısı, sayıcının sahip olduğu toplam farklı durum sayısını gösterir; yani sayabileceği en büyük tam sayının bir fazlasıyla adlandırılır. Örneğin 0, 1, 2, 3, 4 sayılarını sayan devre Mod-5 sayıcı, 0..5 arası altı durumu sayan devre ise Mod-6 sayıcı olarak isimlendirilir.",
+      "bulletPoints": [
+        "Mod-5 sayıcıda 0..4 arası sayılır; çıkış (101)2 = 5 olduğunda Q2 ve Q0 uçları bir NAND kapısına verilerek tüm flip-floplar sıfırlanır.",
+        "Mod-6 sayıcıda 0..5 arası sayılır; sıfırlama (110)2 = 6 sayısında (Q2=1 ve Q1=1) gerçekleştirilir.",
+        "Mod-13 sayıcı 0'dan başlayarak en büyük 12 sayısına kadar sayar (toplam 13 durum)."
+      ],
+      "examTip": "Sınavda '12 sayısına kadar sayan mod sayıcı hangisidir?' sorusunda 0..12 arası 13 durum bulunduğu için cevabın 'Mod 13' olduğunu; 'Mod 4 sayıcı hangi sayıları sayar?' sorusunda 0, 1, 2, 3 sayılarını saydığını unutma.",
+      "commonMistake": "Mod-5 sayıcının 5 sayısına kadar (1,2,3,4,5) saydığını düşünmek; 0 da sayıldığı için 0, 1, 2, 3, 4 sayılarını sayar ve 5'te sıfırlanır.",
+      "textDiagram": "MOD-5 SAYICI DURUM DÖNGÜSÜ:\n  000 (0) -> 001 (1) -> 010 (2) -> 011 (3) -> 100 (4)\n     ^                                           |\n     +--- [ NAND (Q2=1, Q0=1) -> RESET ] <--- 101 (5 anlık)"
+    },
+    {
+      "heading": "Kaskat Sayıcılar ve Sayma Aralığını Genişletme",
+      "coreIdea": "Tek bir BCD sayıcı en fazla 0 ile 9 arasındaki bir onlu basamağı sayabilir. Daha büyük sayıları (0-99, 0-999 vb.) saymak için birden fazla BCD sayıcı bloğunun art arda bağlanmasıyla kaskat (cascade) sayıcı oluşturulur. Bu yapıda haricî saat sinyali yalnızca birler basamağını sayan ilk sayıcıya uygulanır; ilk sayıcı 9'dan 0'a döndüğü anda ürettiği taşma sinyali bir sonraki basamak olan onlar basamağının saat girişini tetikler.",
+      "bulletPoints": [
+        "0-99 arası sayan iki basamaklı kaskat sayıcıda iki adet BCD sayıcı, iki 7447 kod çözücü ve iki 7 segment display kullanılır.",
+        "Birler basamağı her 10 saat darbesinde bir tam tur atarak onlar basamağını 1 artırır (frekansı 10'a böler).",
+        "Yüzler ve binler basamağı eklenerek sayma kapasitesi istenildiği kadar büyütülebilir."
+      ],
+      "examTip": "Yazılı sınavlarda 'Sayma aralığını artırmak için BCD sayıcılar birbirine nasıl bağlanır?' ve 'İkinci basamağın saat sinyali nereden gelir?' sorularına 'Kaskat (art arda) bağlanır, birler basamağının 9'dan 0'a dönüşünden alır' cevabını ver.",
+      "commonMistake": "Kaskat bağlı 0-99 sayıcıda haricî saat sinyalini hem birler hem onlar basamağına aynı anda bağlamak.",
+      "textDiagram": "0-99 KASKAT SAYICI BLOK DİYAGRAMI:\n  CLK ---> [ Birler BCD Sayıcı ] ---> [ 7447 ] ---> [ Display 1 (0-9) ]\n                    |\n          (9->0 dönüş tetiği)\n                    v\n           [ Onlar BCD Sayıcı  ] ---> [ 7447 ] ---> [ Display 2 (0-9) ]"
+    },
+    {
+      "heading": "Halka (Ring) Sayıcı Yapısı ve Çalışması",
+      "coreIdea": "Halka (Ring) sayıcı, kaydırma mantığıyla çalışan ve D tipi flip-flopların art arda bağlanıp en sondaki flip-flobun Q çıkışının en baştaki flip-flobun D girişine geri bağlanmasıyla elde edilen özel bir sayıcıdır. Başlangıçta yalnızca bir flip-flobun çıkışı (örneğin Q0) lojik 1 olarak ayarlanır; tüm flip-floplara ortak CLK darbesi uygulandıkça bu tek '1' biti sırasıyla Q0 -> Q1 -> Q2 -> Q3 boyunca döner ve tekrar başa ulaşır.",
+      "bulletPoints": [
+        "4 bitlik bir halka sayıcıda her zaman yalnızca bir çıkış lojik 1, diğer üç çıkış lojik 0 değerindedir.",
+        "4 bitlik halka sayıcı toplam 4 farklı adım (Mod-4) sayar ve 4. saat darbesinde başlangıç durumuna döner.",
+        "Çıkışların sırayla tek tek aktifleşmesi sayesinde yürüyen ışık ve adım motoru kontrolü gibi uygulamalarda kullanılır."
+      ],
+      "examTip": "Halka sayıcı ile Johnson sayıcı arasındaki temel bağlantı farkı sınavda kesin sorulur: Halka sayıcıda son flip-flobun 'Q' çıkışı, Johnson sayıcıda ise 'Q değil (Q')' çıkışı ilk girişe bağlanır.",
+      "commonMistake": "4 bitlik halka sayıcının ikili sayıcı gibi 16 durum saydığını düşünmek; n bitlik halka sayıcı yalnızca n farklı durum üretir.",
+      "textDiagram": "4 BİTLİK HALKA (RING) SAYICI VE DOĞRULUK TABLOSU:\n    +---------------------------------------------+\n    |                                             |\n    +->[D0 Q0]--->[D1 Q1]--->[D2 Q2]--->[D3 Q3]---+\n          ^          ^          ^          ^\n  CLK ----+----------+----------+----------+\n\n  CLK | Q0 Q1 Q2 Q3\n  ----+------------\n   0  |  1  0  0  0\n   1  |  0  1  0  0\n   2  |  0  0  1  0\n   3  |  0  0  0  1  (Sonraki darbede 1 0 0 0'a döner)"
+    },
+    {
+      "heading": "Johnson Sayıcı Yapısı ve Doğruluk Tablosu",
+      "coreIdea": "Johnson (bükümlü halka) sayıcı, D tipi flip-floplardan oluşan yapıda en son flip-flobun Q değil (Q') çıkışının ilk flip-flobun D girişine geri bağlanmasıyla oluşturulur. Başlangıçta tüm çıkışlar sıfır veya ilk giriş 1 iken her ortak saat palsinde 1 bilgisi sırasıyla çıkışları doldurur; Q3 çıkışı 1 olduğunda Q3' sıfıra düşeceği için bu kez sıfırlar sırayla flip-floplara dolar. Bu sayede n bitlik bir Johnson sayıcı, halka sayıcının iki katı kadar yani 2n farklı durum sayar.",
+      "bulletPoints": [
+        "4 bitlik Johnson sayıcı 2×4 = 8 farklı durum (0..7 arası adımlar) üretir.",
+        "8 bitlik bir Johnson sayıcıda ilk flip-flobun D girişi son aşama olan Q7' çıkışından beslenir ve toplam 16 durum sayılır.",
+        "Ardışık iki durum arasında yalnızca tek bit değiştiği için çıkış kod çözme işleminde hatalı darbe (glitch) oluşmaz."
+      ],
+      "examTip": "Sınavda '8 bitlik Johnson sayıcıda ilk flip-flobun giriş bilgisi hangi flip-floptan alınır?' sorusuna son çıkış olan 'Q7' (Q7 değil)' yanıtını ver; 4 bit için 8 durum, 8 bit için 16 durum üretildiğini bil.",
+      "commonMistake": "Johnson sayıcı doğruluk tablosunda 1111'den sonra doğrudan 0000'a geçildiğini sanmak; sırayla 0111 -> 0011 -> 0001 -> 0000 şeklinde boşalır.",
+      "textDiagram": "4 BİTLİK JOHNSON SAYICI VE DOĞRULUK TABLOSU:\n    +----------------------------------------------+\n    |                                              |\n    +->[D0 Q0]--->[D1 Q1]--->[D2 Q2]--->[D3 Q3']---+\n          ^          ^          ^          ^\n  CLK ----+----------+----------+----------+\n\n  CLK | Q0 Q1 Q2 Q3     CLK | Q0 Q1 Q2 Q3\n  ----+------------     ----+------------\n   0  |  1  0  0  0      4  |  0  1  1  1\n   1  |  1  1  0  0      5  |  0  0  1  1\n   2  |  1  1  1  0      6  |  0  0  0  1\n   3  |  1  1  1  1      7  |  0  0  0  0"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Yükselen kenar (pozitif) tetiklemeli flip-floplar kullanılarak bir asenkron ileri sayıcı tasarlanmak istendiğinde, bir sonraki flip-flobun saat (CLK) girişine önceki flip-flobun hangi çıkışı bağlanmalıdır?",
+      "options": [
+        "Q çıkışı",
+        "Q' (Q değil) çıkışı",
+        "J girişi",
+        "Reset (R) ucu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yükselen kenar tetiklemeli asenkron ileri sayıcılarda Q' çıkışı bir sonraki flip-flobun CLK girişine bağlanır; düşen kenarlılarda ise Q çıkışı bağlanır."
+    },
+    {
+      "question": "Senkron bir sayıcı devresini asenkron sayıcı devresinden ayıran en temel tasarım özelliği aşağıdakilerden hangisidir?",
+      "options": [
+        "Senkron sayıcıda haricî saat sinyalinin yalnızca ilk flip-floba bağlanması",
+        "Senkron sayıcıda haricî saat sinyalinin tüm flip-floplara aynı anda uygulanması",
+        "Senkron sayıcılarda sadece RS flip-flop kullanılabilmesi",
+        "Asenkron sayıcıların daha yüksek frekanslarda gecikmesiz çalışması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Senkron sayıcılarda saat sinyali (CLK) tüm flip-flopların saat girişine paralel olarak aynı anda uygulanır; böylece tüm çıkışlar eş zamanlı güncellenir."
+    },
+    {
+      "question": "0'dan başlayarak en büyük 12 sayısına kadar sayabilen (toplam 13 farklı durum üreten) sayıcı çeşidi aşağıdakilerden hangisidir?",
+      "options": [
+        "BCD sayıcı",
+        "Mod 12 sayıcı",
+        "Mod 13 sayıcı",
+        "4 bit halka sayıcı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mod sayıcılar sayabileceği en büyük sayının bir fazlasıyla (toplam durum sayısıyla) adlandırılır; 0..12 arası 13 sayı sayan devre Mod 13 sayıcıdır."
+    },
+    {
+      "question": "0-99 arası sayabilen iki basamaklı bir kaskat sayıcı devresinde onlar basamağındaki BCD sayıcının saat sinyali nereden sağlanır?",
+      "options": [
+        "Doğrudan haricî saat üretecinden",
+        "Birler basamağındaki sayıcının 9'dan 0'a dönüş taşmasından",
+        "7447 kod çözücünün a segmenti çıkışından",
+        "Güç kaynağının 5 V hattından"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kaskat sayıcılarda haricî CLK yalnızca birler basamağına uygulanır; birler basamağı 9'dan 0'a döndüğünde ürettiği sinyal onlar basamağını tetikler."
+    },
+    {
+      "question": "8 bitlik bir Johnson sayıcı devresinde en baştaki D tipi flip-flobun veri girişi (D0) aşağıdaki çıkışlardan hangisinden geri besleme olarak alınır?",
+      "options": [
+        "Q3",
+        "Q4",
+        "Q7",
+        "Q7' (Q7 değil)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Johnson sayıcılarda son flip-flobun ters (Q') çıkışı ilk flip-flobun girişine bağlanır; 8 bitlik (Q0..Q7) devrede son çıkış Q7'nin tersi olan Q7' ucudur."
+    }
+  ]
+}

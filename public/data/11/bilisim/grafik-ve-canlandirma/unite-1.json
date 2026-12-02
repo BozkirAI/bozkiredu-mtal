@@ -1,0 +1,235 @@
+{
+  "id": "11-bilisim-gc-u1",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Grafik ve Canlandırma",
+  "unitNumber": 1,
+  "title": "Görüntü İşleme",
+  "estimatedMinutes": 70,
+  "summaryCards": [
+    {
+      "heading": "Görüntü İşleme Yazılımı Kurulumu, Arayüz ve Çalışma Alanları",
+      "coreIdea": "Görüntü işleme yazılımları dijital görselleri oluşturma, kusurları giderme, renk düzenleme ve kolaj hazırlama amacıyla kullanılır; verimli çalışma için sistem mimarisine uygun kurulum ve arayüz panellerini tanımak gerekir.",
+      "bulletPoints": [
+        "Kurulum öncesinde işletim sisteminin 32/64 bit mimarisi kontrol edilir, yazılım varsayılan disk dizinine kurulup internet bağlantısı ile lisans kaydı tamamlanır.",
+        "Application Bar ana menü komutlarını taşırken, Options Bar o anda seçili aracın boyut, sertlik veya hizalama gibi dinamik ayarlarını gösterir.",
+        "Title Tab açık belgelerin adını, yakınlaştırma yüzdesini ve renk modunu listeler; belgeler arası geçiş bu sekmelerden yapılır.",
+        "Toolbox boyama, seçim ve rötuş araçları ile ön/arka plan renk kutularını barındırır; Panels bölümü ise Layers gibi yardımcı pencerelere erişim sunar.",
+        "Choose a Workspace düğmesiyle Painting veya 3D gibi işe özgü hazır arayüz düzenlerine tek tıkla geçiş yapılabilir."
+      ],
+      "examTip": "Okul yazılılarında arayüz bölümlerinin görevleri eşleştirme olarak sorulur: Araca göre sürekli değişen üst çubuk Options Bar, sol taraftaki araç kutusu ise Toolbox'tır.",
+      "commonMistake": "Options Bar ile Application Bar'ı karıştırmak yaygındır; Application Bar sabit File/Edit menülerini tutarken Options Bar seçili araca göre değişir.",
+      "textDiagram": "+------------------------------------------------------------------+\n| Application Bar (File, Edit, Image, Layer, Type, Select, Filter) |\n+------------------------------------------------------------------+\n| Options Bar (Seçili araca özgü ayarlar + Workspace Seçimi)       |\n+---------+-------------------------------------------+------------+\n| Toolbox | [Title Tab: Dosya.psd @ %100 (RGB/8)]     |  Panels    |\n| (Araç-  |                                           |  (Layers,  |\n|  lar +  |         Image Window (Çalışma Tuvali)     |   Actions, |\n|  Ön/Arka|                                           |   Paths)   |\n|  Renk)  |                                           |            |\n+---------+-------------------------------------------+------------+\n| Status Bar (Yakınlaştırma oranı, belge boyutu ve mod bilgisi)    |\n+------------------------------------------------------------------+"
+    },
+    {
+      "heading": "Temel Menü Komutları, Renk Modları ve Dosya Formatları",
+      "coreIdea": "Görüntü işleme sürecinde belge oluşturma, renk uzayı belirleme ve çıktı alma işlemleri ilgili menüler üzerinden yürütülür; projenin dijital veya basılı olmasına göre doğru renk modu ve dosya uzantısı seçilmelidir.",
+      "bulletPoints": [
+        "File menüsü yeni belge (Ctrl+N), açma (Ctrl+O), kaydetme (Ctrl+S), dışa aktarma (Export) ve yazdırma (Ctrl+P) komutlarını yönetir.",
+        "Edit menüsü geri alma, kopyalama, dönüştürme (Transform) ve yazılım tercihlerini; Image menüsü ise renk modu (Mode), tuval ve görüntü boyutunu düzenler.",
+        "Ekran tabanlı dijital işlerde ışık temelli RGB renk modu, matbaa ve baskı işlerinde ise boya/mürekkep temelli CMYK renk modu tercih edilir.",
+        "Katmanları ve düzenlenebilir yapıyı korumak için ham proje dosyası .psd olarak saklanır.",
+        "Web ortamında şeffaflık gereken grafiklerde .png, küçük dosya boyutu gereken fotoğraflarda ise .jpg formatı kullanılır."
+      ],
+      "examTip": "Uygulama ve teori sınavlarında baskı ile ekran ayrımı çok önemlidir: Dijital web tasarımı = RGB (72 ppi); baskı tasarımı = CMYK (yüksek ppi/dpi).",
+      "commonMistake": "Üzerinde sonradan düzenleme yapılacak katmanlı bir çalışmayı yalnızca .jpg olarak kaydetmek katmanları birleştirir ve ham düzenleme imkânını kaybettirir.",
+      "textDiagram": "+-------------------+-----------------------+----------------------------+\n| Kısayol / Menü    | Temel İşlev           | Kullanım Amacı / Format    |\n+-------------------+-----------------------+----------------------------+\n| Ctrl + N          | File > New            | Yeni tuval, mod ve çözünürlük|\n| Ctrl + O / S / P  | Open / Save / Print   | Açma, .psd kaydetme, baskı |\n| RGB Color         | Işık temelli renkler  | Web, mobil, ekran (%100 dijital)|\n| CMYK Color        | Boya temelli renkler  | Matbaa, afiş, dergi baskısı|\n| .psd / .png / .jpg| Kayıt formatları      | Ham katmanlı / Şeffaf web / Sıkışık web|\n+-------------------+-----------------------+----------------------------+"
+    },
+    {
+      "heading": "Seçim, Kırpma, Boyama, Rötuş ve Gezinme Araçları",
+      "coreIdea": "Araç kutusundaki (Toolbox) araçlar görevlerine göre seçim, kesme-dilimleme, yazı, çizim-boyama, rötuş ve gezinme-ölçüm gruplarına ayrılır; alt köşesinde ok bulunan simgeler gizli alt araçlar içerir.",
+      "bulletPoints": [
+        "Seçim grubunda Marquee araçları geometrik alanları, Lasso araçları serbest/çokgen/manyetik sınırları, Object Selection, Quick Selection ve Magic Wand ise nesne veya benzer renk bölgelerini seçer.",
+        "Crop aracı tuvaldeki fazlalıkları kırpar; Perspective Crop eğik çekimlerdeki perspektif bozulmasını düzelterek kırpma yapar.",
+        "Çizim ve boyama araçlarından Brush yumuşak, Pencil keskin kenarlı boyar; Gradient renk geçişi oluştururken Paint Bucket benzer renkteki pikselleri doldurur.",
+        "Rötuş araçlarından Spot Healing Brush ve Patch lekeleri onarır, Clone Stamp Alt tuşuyla alınan doku örneğini kopyalar; Dodge açar, Burn koyulaştırır, Sponge doygunluğu değiştirir.",
+        "Gezinme ve ölçüm için Hand tuvali kaydırır, Zoom yaklaştırır (Alt ile uzaklaştırır), Eyedropper renk örnekler; gizli araçlar arasında Shift + araç kısayolu ile geçiş yapılır."
+      ],
+      "examTip": "Stüdyo uygulamalarında Clone Stamp kullanmadan önce mutlaka Alt tuşuna basıp temiz bir doku bölgesinden örnek alman gerektiği yazılılarda sıkça yoklanır.",
+      "commonMistake": "Magic Eraser ile Eraser aracını aynı sanmak hatalıdır; klasik Eraser sürüklendiği pikselleri silerken, Magic Eraser tıklanan benzer renkteki tüm alanı tek seferde saydamlaştırır.",
+      "textDiagram": "[Toolbox Araç Grupları Özeti]\n  |-- Seçim (Selection) : Marquee (M), Lasso (L), Magic Wand / Quick Sel (W), Pen (P)\n  |-- Kırpma & Dilim    : Crop (C), Perspective Crop, Slice / Slice Select\n  |-- Boyama & Şekil    : Brush / Pencil (B), Gradient / Paint Bucket (G), Shapes (U)\n  |-- Rötuş & Onarım    : Spot Healing / Patch (J), Clone Stamp (S), Dodge/Burn (O), Eraser (E)\n  |-- Gezinme & Ölçüm   : Hand (H), Zoom (Z - Alt ile küçültür), Eyedropper / Ruler (I)\n  * İpucu: Aynı yuvadaki gizli araçlar arasında Shift + Kısayol ile geçiş yapılır."
+    },
+    {
+      "heading": "Görüntü Boyutu, Piksel, Çözünürlük (PPI/DPI) ve Yeniden Örnekleme",
+      "coreIdea": "Bir görselin kullanım hedefine uygun netlikte ve dosya boyutunda hazırlanabilmesi için piksel boyutları, inç başına düşen piksel yoğunluğu (ppi) ve baskı noktası (dpi) kavramlarının doğru yönetilmesi şarttır.",
+      "bulletPoints": [
+        "Piksel, dijital ekranlardaki en küçük görüntü birimidir; toplam genişlik ve yükseklik piksel sayısı arttıkça görselin ayrıntı kapasitesi yükselir.",
+        "Görüntü çözünürlüğü ppi (pixels per inch), yazıcı baskı çözünürlüğü ise dpi (dots per inch) ile ölçülür; kaliteli fotoğraf baskısı için en az 220 ppi önerilir.",
+        "Büyük alan baskılarında (örneğin billboard) düşük ppi ve küçük piksel boyutu kullanıldığında görüntüde bozulma ve piksellenme oluşur.",
+        "Image > Image Size penceresinde Resample seçeneği işaretlenirse piksel sayısı değiştirilir ve üstte görünen dosya disk boyutu doğrudan etkilenir.",
+        "Genişlik ve yükseklik oranının bozulmaması için boyutlandırma sırasında en-boy oranı kilidi (Constrain Aspect Ratio) aktif tutulmalıdır."
+      ],
+      "examTip": "Sınavlarda PPI ve DPI ayrımına dikkat et: PPI dijital görüntüdeki inç başına piksel sayısıdır, DPI ise yazıcının kağıda bıraktığı inç başına mürekkep noktasıdır.",
+      "commonMistake": "Image Size penceresinde en-boy oranı kilidini kapatarak yalnızca genişliği değiştirmek görselin basık veya uzamış görünmesine yol açar.",
+      "textDiagram": "+--------------------+-----------------------------------------------+------------------+\n| Kavram / Ayar      | Açıklama                                      | Örnek Değer      |\n+--------------------+-----------------------------------------------+------------------+\n| Piksel Boyutu      | Yatay x Dikey toplam piksel adedi             | 1920 x 1080 px   |\n| PPI (Pixel/Inch)   | Görüntü çözünürlüğü (netlik yoğunluğu)        | Web:72 / Baskı:300|\n| DPI (Dot/Inch)     | Yazıcının inç başına bastığı mürekkep noktası | Kaliteli: >=220  |\n| Resample Açık      | Piksel ekler/çıkarır; disk boyutunu değiştirir| Boyut küçültme   |\n| Resample Kapalı    | Piksel sayısı sabit kalır, baskı boyutu değişir| Kalite koruma   |\n+--------------------+-----------------------------------------------+------------------+"
+    },
+    {
+      "heading": "Seçili Alan Yönetimi ve Ton-Kontrast (Renk) Ayarları",
+      "coreIdea": "Görüntünün tamamını etkilemeden belirli bir bölgeyi düzenlemek için seçim alanları oluşturulur; seçilen alanlarda veya tüm görselde parlaklık (ton) ve açık-koyu karşıtlığı (kontrast) ayarlanarak netlik kazandırılır.",
+      "bulletPoints": [
+        "Seçili alanın çevresi yanıp sönen kesikli çizgilerle belirtilir ve yapılan boyama, silme veya filtreleme işlemleri yalnızca bu sınır içinde geçerli olur.",
+        "Select menüsünde All (Ctrl+A) tümünü seçer, Deselect (Ctrl+D) seçimi iptal eder, Reselect (Shift+Ctrl+D) son seçimi geri getirir ve Inverse (Shift+Ctrl+I) seçimi tersine çevirir.",
+        "Options Bar üzerindeki dört simge ile yeni seçim oluşturma, seçime ekleme, seçimden çıkarma ve kesişim alma işlemleri yapılır.",
+        "Ton rengin açıklık-koyuluk (parlaklık) derecesini, kontrast ise en aydınlık ile en karanlık bölgeler arasındaki karşıtlık farkını ifade eder.",
+        "Otomatik düzeltme için Image > Auto Tone ve Auto Contrast; elle hassas ayar için Image > Adjustments > Brightness/Contrast komutu kullanılır."
+      ],
+      "examTip": "Bir nesneyi seçtikten sonra arka planını silmek istediğinde önce nesneyi seçip ardından Shift+Ctrl+I (Select > Inverse) ile seçimi tersine çevirmen gerekir.",
+      "commonMistake": "Seçimi iptal ettikten (Ctrl+D) sonra aynı alanı yeniden çizmeye çalışmak vakit kaybettirir; bunun yerine Shift+Ctrl+D (Reselect) ile önceki seçim hemen geri çağrılır.",
+      "textDiagram": "+-------------------+-------------------+----------------------------------------+\n| İşlem             | Menü Komutu       | Klavye Kısayolu                        |\n+-------------------+-------------------+----------------------------------------+\n| Tümünü Seç        | Select > All      | Ctrl + A                               |\n| Seçimi İptal Et   | Select > Deselect | Ctrl + D                               |\n| Yeniden Seç       | Select > Reselect | Shift + Ctrl + D                       |\n| Seçimi Ters Çevir | Select > Inverse  | Shift + Ctrl + I                       |\n+-------------------+-------------------+----------------------------------------+\nTon = Işık/parlaklık düzeyi | Kontrast = En açık ve en koyu ton arasındaki fark"
+    },
+    {
+      "heading": "Katmanlar (Layers): Oluşturma, Kilitler, Hizalama ve Gruplama",
+      "coreIdea": "Katmanlar tasarım ögelerini birbirinden bağımsız düzlemlerde tutarak çalışma düzenini korur; yeni belge açıldığında kilitli gelen Background katmanı dışındaki tüm katmanlar sıraya konabilir, bağlanabilir ve gruplanabilir.",
+      "bulletPoints": [
+        "Layers paneli F7 ile açılıp kapatılır; Ctrl+Shift+N veya panel altındaki + simgesi ile yeni katman eklenir ve çift tıklanarak anlamlı isim verilir.",
+        "Background katmanı kilitli olduğu için doğrudan taşınamaz veya silinemez; üzerine çift tıklanarak ya da Layer from Background ile normal katmana dönüştürülür.",
+        "Dört kilit seçeneği saydam pikselleri, görüntü piksellerini, konumu veya katmanın tamamını kilitleyerek yanlışlıkla yapılacak değişiklikleri önler.",
+        "Birden fazla katman seçilerek Link Layers ile birbirine bağlanabilir, Align/Distribute ile tuvale veya seçime göre hizalanabilir, Ctrl+E (Merge Layers) ile birleştirilebilir.",
+        "Çok sayıda katmanı düzenli tutmak için klasör (Group) oluşturulur; grup silinirken Group and Contents içindekileri de silerken Only Group yalnızca klasörü kaldırır."
+      ],
+      "examTip": "Yazılı sınavlarda katman birleştirme komutları sık sorulur: Merge Layers seçili katmanları, Merge Visible görünür katmanları, Flatten Image ise tümünü tek kilitli Background'a dönüştürür.",
+      "commonMistake": "Bir katman grubunu çöp kutusuna doğrudan sürüklemek içindeki tüm katmanları da siler; yalnızca klasör yapısını kaldırmak için Ungroup Layers veya Only Group seçilmelidir.",
+      "textDiagram": "[Layers Paneli Hiyerarşisi ve Temel İşlemler]\n  [Grup Klasörü: Uçaklar]  <-- Ctrl+G / Create a new group\n    |-- [Göz] Uçak 1       <-- Opacity (%100) / Fill (%100)\n    |-- [Göz] Uçak 2       <-- Link (Zincir): Seçili katmanları birlikte taşır\n  [Katman: Kare]           <-- Ctrl+Shift+N (Yeni) | Ctrl+E (Seçilileri Birleştir)\n  [Background] (Kilitli)   <-- Çift tıkla -> Layer 0 (Kilidi aç, maske/taşıma yap)"
+    },
+    {
+      "heading": "Katman Maskeleme, Opaklık, Harmanlama ve Katman Stilleri",
+      "coreIdea": "Katman maskeleri pikselleri kalıcı olarak silmeden gizleyip gösterme imkânı sunarken; opaklık, harmanlama modları ve katman stilleri katmanlar arası görsel etkileşim ve derinlik oluşturur.",
+      "bulletPoints": [
+        "Layer Mask boyama veya seçimle düzenlenebilen bitmap maskedir; Vector Mask kalem/şekil ile keskin vektörel maskeleme yapar; Create Clipping Mask ise üst katmanı alttaki katman sınırları içine kırpar.",
+        "Background katmanına maske ekleyebilmek için önce normal katmana dönüştürülmesi gerekir.",
+        "Opacity katmanın içeriğini ve efektlerini birlikte saydamlaştırırken, Fill yalnızca katman dolgusunu saydamlaştırıp Drop Shadow gibi efektleri görünür bırakır.",
+        "Blending Modes (Normal, Darken, Hue vb.) en az iki katman açıkken üstteki katman piksellerinin alttaki katmanla renk ve ışık etkileşimini belirler.",
+        "Add a layer style üzerinden Bevel & Emboss, Stroke, Inner/Outer Glow, Satin, Color/Gradient/Pattern Overlay ve Drop Shadow eklenir; stiller Copy/Paste Layer Style ile başka katmana aktarılır."
+      ],
+      "examTip": "Uygulama sınavında 'Opacity ile Fill farkı nedir?' sorusu gelirse: Opacity hem katmanı hem efektleri saydamlaştırır; Fill sadece katman dolgusunu saydamlaştırır, katman stillerini korur.",
+      "commonMistake": "Maske yerine Silgi (Eraser) aracıyla arka planı silmek veriyi kalıcı yok eder; geri dönüşümlü ve profesyonel düzenleme için her zaman Add Layer Mask kullanılmalıdır.",
+      "textDiagram": "+--------------------+--------------------------------------------------------+\n| Özellik / Yöntem   | İşlevi ve Farkı                                        |\n+--------------------+--------------------------------------------------------+\n| Layer Mask         | Seçim/fırça ile gizle-göster (orijinal piksel korunur) |\n| Vector Mask        | Pen/Shape ile keskin kenarlı vektörel maskeleme        |\n| Clipping Mask      | Üst katmanı alttaki şekil veya yazının içine hapseder  |\n| Opacity vs Fill    | Opacity = İçerik+Efekt saydam | Fill = Sadece dolgu    |\n| Copy/Paste Style   | Bir katmandaki gölge/kontur/kabartmayı diğerine kopyalar|\n+--------------------+--------------------------------------------------------+"
+    },
+    {
+      "heading": "Filtreler (Filters): Galeri, Düzeltme, Bulanıklaştırma ve Efektler",
+      "coreIdea": "Filter menüsü altındaki filtreler görüntülere sanatsal dokular, mercek/perspektif düzeltmeleri, bulanıklık, gürültü ve keskinlik katar; bazı filtreler yalnızca RGB gibi belirli renk modlarında aktif olur.",
+      "bulletPoints": [
+        "Filter Gallery Artistic, Brush Strokes, Distort, Sketch, Stylize ve Texture kategorilerindeki sanatsal filtreleri canlı ön izleme ile sunar; Neural Filters ise yapay zekâ tabanlı yeni pikseller üretir.",
+        "Camera Raw Filter fotoğrafın tüm renk ve ışık ayarlarını tek pencerede yönetir; Adaptive Wide Angle ve Lens Correction mercek eğriliklerini, Vanishing Point ise yüzey perspektiflerini düzeltir; Liquify görüntüyü itip çekerek deforme eder.",
+        "Blur grubunda Gaussian Blur yumuşak bulanıklık, Motion Blur hareket izi, Radial Blur dairesel dönüş verir; Blur Gallery (Field, Iris, Tilt-Shift, Path, Spin) bölgesel odak sağlar.",
+        "Distort (Ripple, Twirl, Wave, ZigZag) geometrik çarpıtma; Noise (Add/Reduce Noise) kumlanma ekleme/azaltma; Pixelate (Mosaic, Crystallize) piksel blokları oluşturur.",
+        "Render grubu Flame, Tree, Clouds ve Lens Flare gibi ışık/doğa unsurları üretirken; Sharpen (Unsharp Mask, Smart Sharpen, Shake Reduction) kenar netliğini artırır."
+      ],
+      "examTip": "Bir yazıya veya akıllı nesneye klasik filtre uygulamak istediğinde Filter menüsü pasif görünüyorsa katmanın renk modunu (RGB) veya metnin rasterize edilip edilmediğini kontrol et.",
+      "commonMistake": "CMYK renk modunda çalışırken bazı sanatsal filtrelerin neden görünmediğini/pasif kaldığını gözden kaçırmak yaygındır; Filter Gallery gibi birçok filtre RGB modunda çalışır.",
+      "textDiagram": "[Filter Menüsü Temel Kategorileri]\n  |-- Düzeltme & Deformasyon : Camera Raw, Lens Correction, Adaptive Wide Angle, Liquify, Vanishing Point\n  |-- Sanatsal & Doku        : Filter Gallery (Artistic, Sketch, Texture...), Stylize (Emboss, Oil Paint)\n  |-- Bulanıklık & Netlik    : Blur (Gaussian, Motion, Radial), Blur Gallery, Sharpen (Unsharp Mask)\n  |-- Bozulma & Piksel       : Distort (Twirl, ZigZag, Wave), Pixelate (Mosaic, Crystallize), Noise\n  |-- Işık & Özel            : Render (Flame, Tree, Lens Flare, Clouds), Other (High Pass, Offset)"
+    },
+    {
+      "heading": "Biçimli Yazılar Tasarlamak: Karakter, Transform, Yol, Şekil ve 3D",
+      "coreIdea": "Type Tool ile oluşturulan yazılar Character ve Paragraph panelleriyle biçimlendirilebilir, Transform ve Warp Text ile eğilip bükülebilir, yol (Path) veya şekle (Shape) dönüştürülerek maske ve filtrelerle zenginleştirilebilir.",
+      "bulletPoints": [
+        "Character paneli font, boyut, satır/harf aralığı ve renk ayarlarını; Paragraph paneli hizalama ve girinti düzenini; Warp Text ise yazıya Bulge veya Arc gibi kavisli stiller verir.",
+        "Ctrl+T (Free Transform) ve Edit > Transform altındaki Scale, Rotate, Skew, Flip işlemleri metne uygulanabilir; ancak Distort veya filtre uygulamak için Type > Rasterize Type Layer ile yazıyı pikselleştirmek gerekir.",
+        "Kalem veya elipsle çizilen bir yolun kenarına tıklandığında metin o çizgiyi takip eder (Yol Boyunca Metin).",
+        "Type > Create Work Path yazıyı Paths panelinde düzenlenebilir vektörel yola çevirir (Direct Selection Tool ile harf noktaları şekillendirilir); Convert to Shape ise yazıyı şekil katmanına dönüştürür.",
+        "Horizontal/Vertical Type Mask Tool yazının sınırlarını seçim alanına çevirerek arka plandaki görseli harflerin içine maskelemeyi sağlar; 3D menüsü ise yazıya derinlik (Extrusion Depth) kazandırır."
+      ],
+      "examTip": "Yazılılarda en sık karışan üç komut: Rasterize Layer yazıyı resme (piksele) çevirip filtre uygulanmasını sağlar; Create Work Path yola çevirir; Convert to Shape ise şekil katmanı yapar.",
+      "commonMistake": "Düzenlenebilir bir metin katmanına doğrudan Distort veya ZigZag filtresi uygulamaya çalışmak başarısız olur; önce katmanı rasterize etmek gerekir.",
+      "textDiagram": "[Metin Katmanı Dönüşüm Akışı]\n  [Normal Yazı (T)] ---> Warp Text / Character / Layer Style (Metin düzenlenebilir kalır)\n         |\n         +---> Type > Create Work Path  ---> Paths paneli + Direct Selection Tool (Harf formu değiştir)\n         +---> Type > Convert to Shape  ---> Vektör şekil katmanı (Dolgu/kontur değiştir)\n         +---> Type > Rasterize Layer   ---> Piksel katmanı (Distort ve Filter menüsü açılır)\n         +---> 3D > New 3D Extrusion    ---> Derinlik (Extrusion Depth) ve 3D döndürme"
+    },
+    {
+      "heading": "Eylemler (Actions) ve Batch ile Toplu İşlem Otomasyonu",
+      "coreIdea": "Actions özelliği, görüntü üzerinde art arda yapılan boyutlandırma, çerçeveleme veya filtre adımlarını kaydederek tek tıkla farklı görsellere veya klasör dolusu dosyaya otomatik uygulanmasını sağlar.",
+      "bulletPoints": [
+        "Actions paneli Window > Actions veya Alt+F9 kısayolu ile açılır; yeni eylem gruplamak için Create new set (klasör), kayıt başlatmak için Create new action ve Record kullanılır.",
+        "Kayıt aktifken yapılan katman kilidi açma, filtre uygulama, boyut veya renk modu değiştirme gibi her adım sırasıyla listelenir; işlem bitince Stop playing/recording düğmesine basılır.",
+        "Kaydedilen bir eylem başka bir görsel açıkken Play selection düğmesiyle yeniden oynatılabilir ve panel menüsündeki Save Actions komutuyla paylaşılabilir.",
+        "Yüzlerce fotoğrafa aynı işlemi uygulamak için File > Automate > Batch komutu seçilir.",
+        "Batch penceresinde çalışılacak eylem, görsellerin bulunduğu Source (Kaynak) klasörü ve işlenmiş dosyaların kaydedileceği Destination (Hedef) klasörü belirlenir."
+      ],
+      "examTip": "Bir eylem kaydederken adımları tamamladıktan sonra Stop düğmesine basmayı unutmamak ve Batch işleminde Source (kaynak) ile Destination (hedef) klasörlerini ayrı seçmek pratikte hayat kurtarır.",
+      "commonMistake": "Actions kaydını durdurmadan farklı denemeler yapmaya devam etmek, gereksiz tüm adımların eyleme kaydedilmesine ve sonraki dosyalarda hata alınmasına yol açar.",
+      "textDiagram": "[Actions Paneli ve Batch İş Akışı]\n  Alt+F9 -> Create New Set (Klasör) -> Create New Action -> [● Record]\n     |\n     v (Yapılan işlemler: Background aç -> Gaussian Blur -> Stroke)\n  [■ Stop] -> Save Actions (.atn dosyası olarak sakla)\n     |\n     v (Çoklu dosya otomasyonu)\n  File > Automate > Batch -> [Action Seç] + [Source Folder] -> [Destination Folder]"
+    },
+    {
+      "heading": "Web Arayüzü Hazırlama, Artboards ve Web Düğmeleri",
+      "coreIdea": "Görüntü işleme programında web ve mobil arayüzler için 72 ppi çözünürlüklü ve RGB modlu belgeler hazırlanır; Artboards farklı ekran boyutlarını tek dosyada yönetmeyi sağlarken web sayfaları Header, Content ve Footer bölümlerinden oluşur.",
+      "bulletPoints": [
+        "New Document penceresinden Web şablonu seçildiğinde renk modu RGB, çözünürlük genellikle 72 Pixels/Inch ve Artboards onay kutusu aktif olarak gelir.",
+        "Artboard özel bir katman grubu gibi çalışır; Move Tool altındaki Artboard Tool ile seçilip kenarındaki + simgesine tıklandığında boş kopya, Alt + (+) ile katmanlarıyla birlikte kopya oluşturulur.",
+        "Özgün web düğmesi tasarlarken Polygon Tool ile çokgen çizilip Direct Selection Tool ile bir kenarı uzatılır, Bevel & Emboss / Gradient Overlay uygulanır ve Background silinerek şeffaf kaydedilir.",
+        "Standart bir web arayüzü üç ana bölgeden oluşur: Header (üst alan; logo ve gezinme düğmeleri), Content (orta alan; ana içerik) ve Footer (altbilgi; telif ve sosyal medya bağlantıları)."
+      ],
+      "examTip": "Artboard kopyalarken düz '+' simgesine basmak boş bir çalışma yüzeyi oluştururken, klavyeden Alt tuşunu basılı tutarak '+' simgesine basmak içindeki katmanları da kopyalar.",
+      "commonMistake": "Web düğmesi tasarladıktan sonra en alttaki beyaz Background katmanını silmeyi unutmak, düğmenin web sayfasında beyaz kutu içinde görünmesine neden olur.",
+      "textDiagram": "+---------------------------------------------------+\n| HEADER (Başlık) : Logo | [ANA SAYFA] [TARİHÇE]    |\n+---------------------------------------------------+\n| CONTENT (İçerik): Ana görseller, metin blokları   |\n|                   ve sayfa içi bileşenler         |\n+---------------------------------------------------+\n| FOOTER (Altbilgi): İletişim, sosyal bağlantılar   |\n+---------------------------------------------------+\nArtboard Kopyalama: (+) = Boş Artboard | Alt + (+) = Katmanlı Kopya"
+    },
+    {
+      "heading": "Web Arayüzünü Dilimleme (Slice Tool) ve HTML Olarak Kaydetme",
+      "coreIdea": "Tasarlanan web arayüzünün tarayıcıda hızlı yüklenmesi ve düğmelerin tıklanabilir bağlantılara dönüşmesi için görsel Slice Tool ile dilimlenir ve Save for Web komutuyla HTML ile görüntüler birlikte dışa aktarılır.",
+      "bulletPoints": [
+        "Hazırlanan düğmeler File > Place Embedded komutuyla arayüz belgesine yerleştirildikten sonra Slice Tool ile her düğme ve görsel alan ayrı birer dilime ayrılır.",
+        "Dilimin üzerinde sağ tıklanıp Edit Slice Options açıldığında Name, URL (gidilecek sayfa, örn. index.html), Target (_self, _blank), Message Text ve Alt Tag (ekran okuyucu açıklaması) girilir.",
+        "Target alanında _self sayfayı aynı sekmede, _blank ise yeni sekmede açar.",
+        "Sayfayı dışa aktarmak için File > Export > Save for Web (Legacy) penceresinden Save seçilir.",
+        "Kayıt penceresinde dosya adı (örn. index.html veya tarih.html) yazılır ve Format kutusundan HTML and Images seçilerek dilimlenmiş görsellerle birlikte HTML kodu üretilir."
+      ],
+      "examTip": "Sınavlarda Edit Slice Options içindeki URL ve Alt Tag kutularının görevi sorulur: URL tıklanınca açılacak HTML sayfasını, Alt Tag ise görme engelli kullanıcıların ekran okuyucuları için alternatif metni belirler.",
+      "commonMistake": "Save for Web penceresinde Format seçeneğini yalnızca Images olarak bırakmak HTML dosyasını üretmez; etkileşimli bağlantılar için HTML and Images seçilmelidir.",
+      "codeExample": "<!-- Save for Web (HTML and Images) çıktısında oluşan örnek dilim mantığı -->\n<a href=\"tarih.html\" target=\"_self\">\n  <img src=\"images/tarihce_buton.png\" alt=\"Tarihçe Sayfası\" width=\"180\" height=\"48\">\n</a>\n<!-- Edit Slice Options: URL='tarih.html' | Target='_self' | Alt Tag='Tarihçe Sayfası' -->"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Baskı için hazırlanacak yüksek çözünürlüklü bir afiş tasarımında New Document penceresinde seçilmesi gereken renk modu ve dijital web arayüzlerinde tercih edilen renk modu aşağıdakilerin hangisinde doğru verilmiştir?",
+      "options": [
+        "Baskı için CMYK, web arayüzü için RGB",
+        "Baskı için RGB, web arayüzü için CMYK",
+        "Baskı için Index, web arayüzü için Bitmap",
+        "Her ikisi için de yalnızca Gri Tonlama"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boyalarla elde edilen CMYK modu basılı işlerde, ışıkla oluşturulan RGB modu ise ekran ve web tasarımlarında kullanılır."
+    },
+    {
+      "question": "Bir fotoğrafta yalnızca nesneyi seçtikten sonra nesnenin dışındaki arka planı seçili duruma getirip temizlemek isteyen bir öğrenci sırasıyla hangi kısayolu kullanmalıdır?",
+      "options": [
+        "Ctrl + D",
+        "Shift + Ctrl + I",
+        "Shift + Ctrl + D",
+        "Ctrl + E"
+      ],
+      "correctIndex": 1,
+      "explanation": "Select > Inverse (Shift+Ctrl+I) komutu mevcut seçimin dışında kalan alanları seçili duruma getirir."
+    },
+    {
+      "question": "Layers panelinde bir katmana Drop Shadow (gölge) stili uygulandıktan sonra yalnızca şeklin iç dolgusunu görünmez yapıp gölge efektinin korunması isteniyorsa hangi ayar düşürülmelidir?",
+      "options": [
+        "Opacity",
+        "Blending Mode",
+        "Fill",
+        "Lock Pixels"
+      ],
+      "correctIndex": 2,
+      "explanation": "Opacity değeri katmanla birlikte efektleri de saydamlaştırırken, Fill değeri yalnızca katman dolgusunu saydamlaştırır ve katman stillerini etkilemez."
+    },
+    {
+      "question": "Oluşturulan bir yazı katmanına Distort dönüştürmesi veya Filter > Distort > ZigZag filtresi uygulayabilmek için öncelikle hangi işlem yapılmalıdır?",
+      "options": [
+        "Katmanı kilitlemek",
+        "Type > Rasterize Type Layer ile yazıyı pikselleştirmek",
+        "Create New Action ile eylem kaydetmek",
+        "View menüsünden cetvelleri açmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Distort ve filtreler piksel tabanlı katmanlarda çalıştığı için metin katmanı önce Rasterize edilerek görüntü katmanına dönüştürülmelidir."
+    },
+    {
+      "question": "Web arayüzü tasarımında Slice Tool ile dilimlenen bir düğmeye tıklandığında 'iletisim.html' sayfasının açılması ve ekran okuyucular için açıklama eklenmesi amacıyla Edit Slice Options penceresinde hangi alanlar doldurulur?",
+      "options": [
+        "Message Text ve Dimensions",
+        "URL ve Alt Tag",
+        "Slice Type ve Name",
+        "Width ve Resolution"
+      ],
+      "correctIndex": 1,
+      "explanation": "Edit Slice Options penceresinde URL kutusu yönlendirilecek web sayfasını, Alt Tag kutusu ise ekran okuyucu programlar için alternatif açıklamayı belirler."
+    }
+  ]
+}

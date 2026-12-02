@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-iot-u5",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Nesnelerin İnterneti",
+  "unitNumber": 5,
+  "title": "Nesnelerin İnternetinde Güvenlik",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "IoT Ağlarında Güvenlik Gereksinimleri ve Temel Önlemler",
+      "coreIdea": "Kablosuz algılayıcı ağları (düğümler) üzerinde çalışan IoT sistemleri sürekli veri topladığı için kablolu ağlardan farklı güvenlik riskleriyle karşılaşır. Güvenli bir IoT ağı on temel gereksinimi sağlamalıdır: veri gizliliği, veri bütünlüğü, tutarlılık, gerçek zamanlı izleme/görüntüleme, kaynak doğrulama, kullanılabilirlik (DoS altında bile servis sürekliliği), ölçeklenebilirlik, lokalizasyon (örneğin yangın sensörünün doğru konum tespiti), şifreleme ve yetkili erişim. Bu gereksinimleri karşılamak için uygulamada beş temel kural izlenir: web yönetim arayüzünün varsayılan parolaları değiştirilir, yönetici/kullanıcı yetkileri ayrılır, ağ trafiğindeki veriler şifrelenir, gereksiz açık servisler kapatılır ve üretici yazılım güncellemeleri düzenli yüklenir.",
+      "bulletPoints": [
+        "Veri gizliliği verinin yetkisiz kişilere sızmasını önlerken, veri bütünlüğü yolda değiştirilip bozulmasını engeller.",
+        "Kaynak doğrulama, sahte bir düğümün başka bir sensörü taklit ederek ağ verilerini ele geçirmesini engeller.",
+        "Cihazlarda ne kadar çok gereksiz servis açık bırakılırsa saldırganların kullanabileceği zafiyet yüzeyi o kadar genişler.",
+        "Üretici firmaların yayınladığı yazılım güncellemelerini (firmware update) yüklemek bilinen açıkları kapatmanın en hızlı yoludur."
+      ],
+      "examTip": "Yazılılarda 'IoT sistemlerinde güvenlik risklerini azaltmak için alınacak 5 temel önlemi yazınız' sorusu çok sık sorulur; varsayılan şifre değişimi, yetkilendirme, şifreleme, gereksiz servisleri kapatma ve güncelleme maddelerini eksiksiz yaz.",
+      "commonMistake": "Veri gizliliği (yetkisiz okuma engeli) ile veri bütünlüğü (yetkisiz değiştirme engeli) kavramlarını birbiriyle karıştırmak.",
+      "textDiagram": "IoT GÜVENLİK RİSKİNİ AZALTAN 5 TEMEL UYGULAMA:\n[1. Web Arayüzü] -> Varsayılan şifreyi değiştir\n[2. Yetki Kontrolü] -> Rolleri ayır, güçlü parola kullan\n[3. Şifreleme] -> İletilen veriyi açık metin bırakma\n[4. Servis Kısıtlama] -> Sadece gerekli port/servisleri aç\n[5. Güncelleme] -> Üretici güvenlik yamalarını takip et"
+    },
+    {
+      "heading": "IoT Sistem Mimarisi Katmanları ve Güvenlik Yaklaşımı",
+      "coreIdea": "IoT ekosistemindeki donanım çeşitliliği, enerji kısıtları ve büyük veri yönetimi sistemin katmanlı mimarilerle modellenmesini zorunlu kılar. Özelleşmiş projelerde 4, 5 veya 7 katmanlı modeller kullanılabilse de temel yapı 3 katmandan oluşur: Donanım (Fiziksel) Katmanı, İletişim Katmanı ve Uygulama Katmanı. Donanım katmanında sensörler, düğümler ve bağlı portlar yer alır ve çevresel veriler burada toplanır. İletişim katmanı düğümler, yönlendiriciler ve sunucular arasında veri aktarımını yönetir. Uygulama katmanı ise kullanıcının sistemi izlediği, yönettiği ve verileri anlamlı çıktı olarak gördüğü yazılım arayüzüdür. Güvenlik önlemleri en alttaki donanım katmanından başlayıp üst katmanlara doğru bütüncül biçimde uygulanmalıdır.",
+      "bulletPoints": [
+        "IoT saldırıları kaynaklarına göre ağ içinden gelen iç ataklar ve dışarıdan yönelen dış ataklar olarak ikiye ayrılır.",
+        "Fiziksel katmanda zayıflayan bir düğüm, tüm ağın iletişim ayrıntılarını saldırgana sızdırarak üst katmanları da tehlikeye atar.",
+        "Güvenlik yalnızca uygulama arayüzüne parola koymakla sağlanamaz; her katmanın kendi saldırı tiplerine karşı önlem gerekir.",
+        "Mimari katmanlar yöneticilerin sistem tutarlılığını değerlendirmesini ve izleme süreçlerini kolaylaştırır."
+      ],
+      "examTip": "Sınavda 'IoT mimarisi genellikle kaç katmandan oluşur ve katmanların görevleri nelerdir?' sorusuna Donanım (algılama), İletişim (iletim) ve Uygulama (yönetim/arayüz) katmanlarını sıralayarak cevap ver.",
+      "commonMistake": "Güvenlik tasarımını yalnızca son kullanıcı uygulamasında (en üst katmanda) ele alıp donanım ve iletişim katmanlarını ihmal etmek.",
+      "textDiagram": "+----------------------------------------------------------+\n| 3. UYGULAMA KATMANI  : Kullanıcı arayüzü, izleme yazılımı|\n|    (Tehdit: MitM, SQLi, Kopyalama, DoS, Boğulma)         |\n+----------------------------------------------------------+\n| 2. İLETİŞİM KATMANI  : Düğüm/sunucu arası veri aktarımı  |\n|    (Tehdit: Sinkhole, Blackhole, Wormhole, Sybil, Hello) |\n+----------------------------------------------------------+\n| 1. DONANIM KATMANI   : Sensörler, düğümler, portlar      |\n|    (Tehdit: Tampering, Jamming, Kod Aşılama, Uyku İhlali)|\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Donanım (Fiziksel) Katmanı Saldırıları ve Önlemleri",
+      "coreIdea": "Fiziksel katmana yönelik saldırılar doğrudan algılayıcı düğümleri hedef alır. Düğümü Ele Geçirme (Tampering / Kurcalama) saldırısında saldırgan sensöre fiziksel erişim sağlayıp cihazın yazılımını değiştirir veya kendi özel yazılımını yükler. Yayın Bozma (Jamming) saldırısında kablosuz iletişim frekansı gürültüyle bozularak veri aktarımı engellenir; buna karşı sinyal gücü ve paket teslim oranı izlenir, FHSS veya DSSS gibi dağınık yayılma teknikleri ile bölgesel haritalama uygulanıp iletişim kanalı değiştirilir. Zararlı Kod Aşılama saldırısında düğüme zararlı kod yerleştirilir; IRS rastgeleleştirme ve AES şifreleme ile işlemcinin yetkisiz kodu çalıştırması önlenir. Uykudan Yoksun Bırakma saldırısında ise saldırgan düğümü sürekli meşgul ederek uyku moduna geçmesini engeller ve bataryasını hızla tüketir.",
+      "bulletPoints": [
+        "Yayın bozma (Jamming) saldırılarına karşı FHSS (Frekans Atlamalı) ve DSSS (Düz Sıralı) dağınık yayılma teknikleri etkilidir.",
+        "Bölgesel haritalama ile yayın bozulması yaşanan alanlar tespit edilerek farklı bir iletişim kanalına geçiş yapılır.",
+        "Zararlı kod aşılama saldırısına karşı Rastgeleleştirme Algoritmaları (IRS) ve AES şifreleme koruma sağlar.",
+        "Uykudan yoksun bırakma saldırısını yakalamak için düğümlerin enerji tüketimi düzenli izlenip aşırı trafik üreten kaynak incelenir."
+      ],
+      "examTip": "Yazılılarda bir saldırı senaryosu verilip katmanı sorulursa: 'batarya tüketimi / uyku modu bozma', 'radyo frekansı bozma (Jamming)' ve 'fiziksel ele geçirme (Tampering)' ifadelerinin Donanım Katmanına ait olduğunu hatırla.",
+      "commonMistake": "Uykudan yoksun bırakma ve yayın bozma (Jamming) saldırılarını uygulama katmanı saldırıları arasında saymak.",
+      "textDiagram": "DONANIM KATMANI SALDIRI-ÖNLEM EŞLEŞTİRMESİ:\n- Kurcalama (Tampering)       --> Fiziksel koruma, donanım kilidi\n- Yayın Bozma (Jamming)       --> FHSS / DSSS, bölgesel haritalama, kanal değişimi\n- Zararlı Kod Aşılama         --> IRS anahtarlama, AES şifreleme\n- Uykudan Yoksun Bırakma      --> Enerji tüketimi ve iletişim günlüğü takibi"
+    },
+    {
+      "heading": "İletişim Katmanı Saldırıları ve Tespit Teknikleri",
+      "coreIdea": "İletişim katmanındaki saldırılar ağdaki yönlendirmeyi ve düğümler arası paket iletimini bozar. Gider Deliği (Sinkhole) ve Karadelik (Blackhole) saldırılarında saldırgan düğüm yönlendirme tablosunu manipüle ederek komşularına en kısa yolun kendisinden geçtiğini bildirir; özellikle Karadelik saldırısında topladığı paketleri bir sonraki düğüme veya baz istasyonuna (Sink) iletmeden yutarak veri akışını durdurur. Solucan Deliği (Wormhole) saldırısında iki farklı bölgedeki saldırgan düğüm düşük gecikmeli gizli bir tünel kurup paketleri başka konuma yönlendirir; tespiti için mesafe-zaman kontrolü yapan Packet Leash ve atlama gecikmesini ölçen Delphi teknikleri kullanılır. Sybil saldırısında bir düğüm birden fazla sahte kopya kimlik üretir; Merhaba Seli (Hello Flood) saldırısında ise güçlü sinyalle 'Hello' paketleri yayılarak komşu düğümler yanıt vermeye zorlanır ve bataryaları tüketilir.",
+      "bulletPoints": [
+        "Karadelik (Blackhole) saldırısında saldırgan düğüm en erken sahte en kısa yol bildirimiyle trafiği üzerine çeker ve paketleri düşürür.",
+        "Solucan Deliği (Wormhole) saldırısını tespit etmede Packet Leash (iletim zamanından mesafe hesabı) ve Delphi (gecikme analizi) kullanılır.",
+        "Sybil saldırısı tek bir düğümün sahte kimliklerle çoğulmuş gibi görünmesidir; kimlik doğrulama ve şifreleme ile önlenir.",
+        "Merhaba Seli (Hello Flood) saldırısında uzak saldırgan güçlü yayınla tüm düğümleri yakın komşuymuş gibi yanıt vermeye zorlar."
+      ],
+      "examTip": "Sınavda 'Karadelik saldırısı', 'Packet Leash ve Delphi tekniklerinin hangi saldırıyı tespit ettiği (Solucan Deliği)' ve 'sahte kopya düğüm üreten saldırı (Sybil)' soruları neredeyse her yazılıda çıkar.",
+      "commonMistake": "Karadelik (Blackhole) saldırısı ile Solucan Deliği (Wormhole) saldırısını karıştırmak: Karadelik paketleri yutar, Solucan Deliği ise tünel üzerinden başka bir bölgeye aktarır.",
+      "textDiagram": "KARADELİK (BLACKHOLE) SALDIRISI:\n[Düğüm 1] --(gerçek en kısa yol)--> [Düğüm 2] --> [Düğüm 4] --> [5: Sink]\n    |\n    +--(sahte en erken bildirim!)--> [3: Saldırgan] --(paketleri yutar, iletmez!)--X"
+    },
+    {
+      "heading": "Uygulama Katmanı Saldırıları ve Yapay Zekâ Destekli Savunma",
+      "coreIdea": "Kullanıcıların sistemle etkileştiği uygulama katmanı en yoğun saldırı alan katmandır. Aradaki Adam (MitM) saldırısında iletişim gizlice dinlenir veya değiştirilir. SQL Injection açığında veri giriş alanlarına yazılan özel sorgularla veri tabanına ve özel anahtarlara erişilir; girdi filtreleme ve dijital imza kontrolüyle önlenir. Kopyalama saldırısında ele geçirilen düğümün kodları başka cihaza kopyalanır; komşuların düğüm imzası ve önbellekteki cihaz ID'lerini doğrulamasıyla yakalanır. Yeniden programlama saldırısına karşı erişim izni protokolleri uygulanır. Yol Tabanlı Servis Yalanlaması (Path-Based DoS) için paket kimlik doğrulaması, zaman damgası ve anti-replay teknikleri kullanılır. DoS ve Algılayıcı Düğümün Boğulması (Overwhelming) saldırılarında ise yoğun SYN/mesaj trafiğiyle bant genişliği ve batarya tüketilir; tespit için Bayes ağları, KNN, SVM ve derin yapay sinir ağları gibi yapay zekâ yaklaşımlarından yararlanılır.",
+      "bulletPoints": [
+        "SQL Injection riskini azaltmak için kullanıcı girdileri filtrelenmeli, dijital imza ve erişim kısıtlaması doğrulanmalıdır.",
+        "Kopyalama saldırısında aynı kimlik numarasıyla ağa sonradan katılan cihaz saldırgan kabul edilip iletişim kesilir.",
+        "Path-Based DoS saldırılarına karşı zaman damgası ve yeniden tekrarlamaya karşı koruma (anti-replay) yöntemleri uygulanır.",
+        "DoS ve düğüm boğulması tespitinde Bayes ağları, KNN, SVM ve derin yapay sinir ağları ile trafik analizi yapılır."
+      ],
+      "examTip": "Yazılılarda DoS saldırılarının aslında tüm katmanlarda görülebileceğini ama SYN paketleri veya yoğun mesajlarla servis/batarya tüketiminin özellikle uygulama ve iletişimde kritik olduğunu, savunmada da yapay zekâ algoritmalarının (Bayes, KNN, SVM) kullanıldığını yaz.",
+      "commonMistake": "DoS saldırısının yalnızca web sitelerine yönelik olduğunu düşünmek; oysa IoT ağlarında donanım (gürültü), iletişim (paket düşürme) ve uygulama katmanlarının tümünde yaşanabilir.",
+      "textDiagram": "UYGULAMA KATMANI SAVUNMA KALKANI:\n[Girdi / Paket] --> (Filtreleme & SQLi Kontrolü) --> (Zaman Damgası & Anti-Replay)\n                                                               |\n                                                               v\n[Düğüm ID / İmza Doğrulama] <--- [Yapay Zekâ Trafik Analizi: Bayes / KNN / SVM / DNN]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "IoT sistemlerinde güvenlik risklerini azaltmak için aşağıdakilerden hangisinin yapılması doğru bir uygulama değildir?",
+      "options": [
+        "Yönetim web arayüzündeki varsayılan kullanıcı adı ve parolanın değiştirilmesi",
+        "Ağ içinde iletilen sensör ve kontrol verilerinin şifrelenmesi",
+        "Gelecekte lazım olabileceği düşüncesiyle cihaz üzerindeki tüm ağ servislerinin açık tutulması",
+        "Üretici firma tarafından yayınlanan güvenlik güncellemelerinin düzenli yüklenmesi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Açık servis sayısı arttıkça güvenlik açığı riski de büyür; bu nedenle IoT cihazlarında yalnızca ihtiyaç duyulan servislere izin verilmeli, diğer tüm servisler kapatılmalıdır."
+    },
+    {
+      "question": "Aşağıdaki IoT saldırı türlerinden hangisi donanım katmanında yer almayıp doğrudan 'iletişim katmanı' saldırıları arasında sınıflandırılır?",
+      "options": [
+        "Karadelik (Blackhole) saldırısı",
+        "Yayın bozma (Jamming) saldırısı",
+        "Uykudan yoksun bırakma saldırısı",
+        "Düğümü ele geçirme (Tampering) saldırısı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Karadelik (Blackhole), Gider Deliği, Solucan Deliği, Sybil ve Hello Flood iletişim katmanı saldırılarıdır; diğer üç seçenek donanım (fiziksel) katmanı saldırısıdır."
+    },
+    {
+      "question": "İki uzak bölgedeki saldırgan düğümün aralarında düşük gecikmeli gizli bir tünel kurarak ağ paketlerini başka bir noktaya yönlendirdiği Solucan Deliği (Wormhole) saldırısını tespit etmek için hangi teknikler kullanılır?",
+      "options": [
+        "FHSS ve DSSS teknikleri",
+        "Packet Leash ve Delphi teknikleri",
+        "IRS ve Pull-Up teknikleri",
+        "HTML filtreleme ve SQL imzalama"
+      ],
+      "correctIndex": 1,
+      "explanation": "Solucan deliği saldırılarını tespit etmek için iletim süresinden mesafe hesaplayan Packet Leash ve atlama gecikmelerini inceleyen Delphi teknikleri kullanılır."
+    },
+    {
+      "question": "Bir IoT ağında tek bir saldırgan düğümün sahte olarak birden fazla kopya düğüm kimliği üretip ağı yanılttığı ve kimlik doğrulama ile şifrelemenin birlikte kullanılmasıyla önlenen saldırı türü hangisidir?",
+      "options": [
+        "Sybil saldırısı",
+        "Merhaba Seli (Hello Flood) saldırısı",
+        "Yayın bozma (Jamming) saldırısı",
+        "SQL Injection saldırısı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sybil saldırısında tek bir düğüm birden çok sahte/kopya kimliğe bürünür; bunu önlemek için güçlü kimlik doğrulama ve şifreleme yöntemleri bir arada uygulanır."
+    },
+    {
+      "question": "Uygulama katmanında Yol Tabanlı Servis Yalanlaması (Path-Based DoS) riskini en aza indirmek için aşağıdaki önlemlerden hangisi birlikte uygulanmalıdır?",
+      "options": [
+        "Varsayılan Telnet portunu herkese açmak ve şifrelemeyi kaldırmak",
+        "Paket kimlik doğrulaması, zaman damgası ve yeniden tekrarlamaya karşı koruma (anti-replay) kullanmak",
+        "Cihazların bataryalarını daha yüksek kapasiteli pillerle değiştirmek",
+        "Tüm sensör verilerini açık metin (plain text) biçiminde yayınlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Path-Based DoS saldırılarında sahte veya tekrarlanan paket akışını engellemek için paket kimlik doğrulaması, zaman damgası ve anti-replay teknikleri kullanılır."
+    }
+  ]
+}

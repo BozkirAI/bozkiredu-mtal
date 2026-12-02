@@ -1,0 +1,176 @@
+{
+  "id": "12-bilisim-eu-u12",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Elektronik Uygulamaları",
+  "unitNumber": 12,
+  "title": "Kaydediciler",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Kaydedici (Register) Kavramı ve Sınıflandırılması",
+      "coreIdea": "Kaydediciler (registers), sayısal ikili verileri geçici veya kalıcı olarak depolayan ve gerektiğinde bit düzeyinde kaydırabilen ardışık mantık devreleridir. İç yapılarında art arda bağlanmış flip-floplar bulunur ve her bir flip-flop 1 bitlik veri tutar; bu nedenle 4 bitlik bir kaydedicide 4 adet, 8 bitlik bir kaydedicide 8 adet flip-flop yer alır. Saat sinyali (CLK) ile eş zamanlı (senkron) olarak bilgi yükleyen, silen veya kaydıran bu devreler bilgisayar, hesap makinesi ve cep telefonu işlemcilerinde yaygın biçimde kullanılır.",
+      "bulletPoints": [
+        "Kaydedicilerde veri aktarımı çoğunlukla bitlerin kaydırılmasıyla yapıldığı için 'kaymalı kaydedici (shift register)' olarak da adlandırılır.",
+        "Genellikle girişteki veriyi değiştirmeden çıkışa aktaran D tipi flip-floplarla tasarlanır (JK ve RS ile de kurulabilir).",
+        "Kaydediciler bilginin yüklenme şekline göre (paralel / seri) ve giriş-çıkış şekline göre (SISO, SIPO, PIPO, PISO) sınıflandırılır."
+      ],
+      "examTip": "Yazılı sınavlarda 'Kaydediciler hangi flip-flop türüyle daha pratik tasarlanır ve bir kaydedicide her flip-flop kaç bit saklar?' sorusuna 'D tipi flip-flop, her biri 1 bit' yanıtını ver.",
+      "commonMistake": "Kaydedicilerin yalnızca dirençlerden oluştuğunu veya saat sinyali (CLK) olmadan veriyi kendiliğinden kaydırdığını düşünmek.",
+      "textDiagram": "KAYDEDİCİ SINIFLANDIRMA ŞEMASI:\n                        KAYDEDİCİLER\n           +------------------+------------------+\n           |                                     |\n  Yükleme Yöntemine Göre             Giriş-Çıkış Şekline Göre\n  - Paralel Girişli                  - SISO (Seri Giriş - Seri Çıkış)\n  - Seri Girişli Kaymalı             - SIPO (Seri Giriş - Paralel Çıkış)\n    (Sağa / Sola / Sağa-Sola)        - PIPO (Paralel Giriş - Paralel Çıkış)\n                                     - PISO (Paralel Giriş - Seri Çıkış)"
+    },
+    {
+      "heading": "Paralel Girişli Kaydediciler",
+      "coreIdea": "Paralel girişli kaydediciler, girişindeki tüm veri bitlerini ayrı hatlardan alarak tek bir saat sinyali (CLK) darbesiyle eş zamanlı olarak flip-floplara yükleyen ve çıkışlara aktaran devrelerdir. D tipi flip-floplarla kurulan 4 bitlik paralel kaydedicide D0, D1, D2 ve D3 girişleri doğrudan kendi flip-flobunun D ucuna bağlanır, saat girişleri ise ortaktır. Tüm bitler aynı anda aktarıldığından veri transferi çok hızlıdır; ancak her bit için ayrı iletim hattı gerektiğinden donanım bağlantısı daha maliyetlidir.",
+      "bulletPoints": [
+        "4 bitlik veriyi paralel girişli kaydediciye yüklemek için yalnızca 1 adet saat sinyali (CLK) yeterlidir.",
+        "Hız avantajına karşılık yüksek pin ve kablo sayısı dezavantaj oluşturur.",
+        "İşlemci içindeki veri yollarında (data bus) anlık veri kilitleme (latch/buffer) amacıyla kullanılır."
+      ],
+      "examTip": "Sınavda sık çıkan soru: '4 bitlik bilgiyi paralel girişli kaydediciye kaydetmek için kaç saat sinyali gerekir?' Cevap: Tek bir (1 adet) saat sinyali yeterlidir.",
+      "commonMistake": "4 bitlik bilgi için paralel kaydedicide de 4 adet saat darbesi gerektiğini düşünmek (paralel yapıda tüm bitler tek darbede yüklenir).",
+      "textDiagram": "4 BİTLİK PARALEL GİRİŞLİ KAYDEDİCİ:\n  D0 --->| D  Q |---> Q0\n  D1 --->| D  Q |---> Q1      Örnek:\n  D2 --->| D  Q |---> Q2      Giriş (D0..D3) = 1011\n  D3 --->| D  Q |---> Q3      1. CLK Sonrası (Q0..Q3) = 1011\n          ^  ^  ^  ^\n  CLK ----+--+--+--+"
+    },
+    {
+      "heading": "Seri Girişli Sağa Kaymalı Kaydediciler",
+      "coreIdea": "Seri girişli kaymalı kaydedicilerde veriler tek bir veri hattından bit bit sırayla uygulanır ve her ortak saat (CLK) darbesiyle bir basamak yana aktarılır. Sağa kaymalı kaydedicide seri bilgi ilk saat darbesinde en soldaki flip-floba (Q0) yüklenir. Sonraki her saat darbesinde Q0'daki bilgi Q1'e, Q1'deki Q2'ye ve Q2'deki Q3'e aktarılır; böylece en soldan girilen ilk bit 4. saat sinyalinin sonunda en sağdaki Q3 çıkışına ulaşır.",
+      "bulletPoints": [
+        "Bağlantı düzeni soldan sağa doğrudur: Seri Giriş -> D0, Q0 -> D1, Q1 -> D2, Q2 -> D3.",
+        "Tek saat darbesinde yalnızca bir bitlik kaydırma gerçekleşir.",
+        "4 bitlik boş bir sağa kaymalı kaydedicide ilk girilen '1' biti 1. CLK'da Q0'da, 2. CLK'da Q1'de, 3. CLK'da Q2'de ve 4. CLK'da Q3'te görülür."
+      ],
+      "examTip": "Yazılılarda 'Sağa kaymalı kaydedicide ilk bilgi hangi flip-floba kaydedilir?' sorusunun yanıtı 'En soldaki flip-floba (Q0)' şeklindedir.",
+      "commonMistake": "Sağa kaymalı kaydedicide ilk saat sinyalinde verinin doğrudan son çıkış olan Q3'te görüneceğini sanmak.",
+      "textDiagram": "4 BİTLİK SAĞA KAYMALI KAYDEDİCİ VE TABLO:\n  Seri Giriş --->|D0 Q0|--->|D1 Q1|--->|D2 Q2|--->|D3 Q3|\n                    ^          ^          ^          ^\n  CLK --------------+----------+----------+----------+\n\n  Giriş | CLK | Q0 Q1 Q2 Q3\n  ------+-----+------------\n    1   |  1  |  1  0  0  0\n    0   |  2  |  0  1  0  0\n    0   |  3  |  0  0  1  0\n    0   |  4  |  0  0  0  1"
+    },
+    {
+      "heading": "Seri Girişli Sola Kaymalı Kaydediciler",
+      "coreIdea": "Sola kaymalı kaydediciler, veriyi en sağdaki flip-floptan alıp her saat darbesinde bir basamak sola doğru aktaran kaymalı kaydedici türüdür. 4 bitlik bir sola kaymalı devrede seri veri girişi en sağdaki flip-flobun D girişine bağlanır; her flip-flobun Q çıkışı ise kendisinin solundaki bir sonraki flip-flobun D girişini besler. İlk saat darbesiyle en sağdaki flip-floba yerleşen bit, dördüncü saat darbesinin sonunda en soldaki flip-flop çıkışından alınır.",
+      "bulletPoints": [
+        "Sola kaymalı yapıda veri akış yönü sağdan sola doğrudur (en sağdan girer, sola doğru ilerler).",
+        "Her saat sinyali geldiğinde önceki bitler bir konum sola kayarken girişteki yeni bit ilk basamağa yazılır.",
+        "İkili sayılarda sola 1 bit kaydırma işlemi matematiksel olarak sayıyı 2 ile çarpmaya eş değerdir."
+      ],
+      "examTip": "Sağa ve sola kaymalı kaydedicileri karşılaştırırken giriş noktasını vurgula: Sağa kaymalıda ilk bilgi en soldaki flip-floba, sola kaymalıda ise en sağdaki flip-floba yüklenir.",
+      "commonMistake": "Sola kaymalı kaydedicide de veri girişini sol taraftaki flip-floba bağlamak (veri akışı mutlaka yönün tersi taraftan başlar).",
+      "textDiagram": "4 BİTLİK SOLA KAYMALI KAYDEDİCİ:\n  |Q3 D3|<---|Q2 D2|<---|Q1 D1|<---|Q0 D0|<--- Seri Giriş\n     ^          ^          ^          ^\n     +----------+----------+----------+------- CLK\n\n  (İlk saat darbesinde sağdaki D0'a giren bit 4. darbede soldaki Q3'e ulaşır)"
+    },
+    {
+      "heading": "Sağa-Sola Kaymalı Kaydediciler ve 74S194 Entegresi",
+      "coreIdea": "Sağa-sola kaymalı (çift yönlü) kaydediciler, sağa ve sola kaydırma işlevlerini tek devrede birleştirerek yön seçici kontrol uçlarına göre veriyi her iki yöne de aktarabilir. Bu amaçla yaygın olarak kullanılan 74S194 entegresi 4 bitlik evrensel bir kaymalı kaydedicidir; üzerinde bulunan S1 ve S0 seçici uçları devrenin çalışma modunu (tutma, sağa kaydırma, sola kaydırma veya paralel yükleme) belirler.",
+      "bulletPoints": [
+        "74S194 uygulamasında S1=0, S0=1 yapıldığında SAĞA_KAYDIR girişindeki veri sağa doğru kaydırılır.",
+        "S1=1, S0=0 yapıldığında SOLA_KAYDIR girişindeki veri sola doğru kaydırılır.",
+        "S1=0, S0=0 modunda saat gelse bile kaydedici mevcut veriyi korur; S1=1, S0=1 modunda ise paralel veri yüklenir."
+      ],
+      "examTip": "74S194 entegresi uygulamasında S1 ve S0 kontrol uçlarının mod tablosunu (01: Sağa kaydır, 10: Sola kaydır) mutlaka öğren.",
+      "commonMistake": "74S194 entegresinde hem sağa hem sola kaydırma uçlarına aynı anda veri verip S1-S0 seçicilerini ayarlamayı unutmak.",
+      "textDiagram": "74S194 ÇİFT YÖNLÜ KAYDEDİCİ KONTROL MODLARI:\n  S1  S0 | Çalışma Modu\n --------+---------------------------\n   0   0 | Bekleme (Mevcut veri korunur)\n   0   1 | Sağa Kaydırma (SAĞA_KAYDIR girişi aktif)\n   1   0 | Sola Kaydırma (SOLA_KAYDIR girişi aktif)\n   1   1 | Paralel Yükleme (D0..D3 aktif)"
+    },
+    {
+      "heading": "Seri Giriş-Seri Çıkışlı (SISO) Kaydediciler",
+      "coreIdea": "Seri Giriş-Seri Çıkışlı (SISO - Serial In Serial Out) kaydediciler, verinin en düşük değerlikli bitten (LSB) itibaren tek bir giriş hattından birer birer yüklendiği ve yine tek bir çıkış hattından bit bit alındığı devrelerdir. Tek saat darbesinde yalnızca bir bit içeri alınabildiği ve kaydırılabildiği için 4 bitlik bir bilginin tamamen yüklenip aynı seri çıkıştan tamamen okunabilmesi için toplam 8 adet saat sinyaline ihtiyaç vardır (4 darbe yükleme + 4 darbe boşaltma).",
+      "bulletPoints": [
+        "74HC165 entegresi seri giriş (SI) ve seri çıkış (SO) uygulamalarında sıklıkla tercih edilen 8 bitlik bir kaymalı kaydedicidir.",
+        "Örneğin (1101)2 verisi 4 saat darbesinde kaydediciye yerleşir, sonraki 4 saat darbesinde (5.-8. darbeler) seri çıkıştan sırayla alınır.",
+        "Az pin gerektirmesi nedeniyle uzun mesafeli seri veri iletiminde ve donanımsal gecikme hattı olarak kullanılır."
+      ],
+      "examTip": "Yazılı sınavlarda '4 bitlik bilginin SISO kaydediciden tamamen çıkışa aktarılması için kaç saat sinyali gerekir?' sorusu banko çıkar; cevabın 8 (4 yükleme + 4 kaydırma) olduğunu unutma.",
+      "commonMistake": "4 bitlik SISO devrede 4 saat darbesi sonunda tüm 4 bitin seri çıkıştan okunup bittiğini sanmak (4. darbede yalnızca ilk bit çıkışa ulaşır, tamamı için 8 darbe gerekir).",
+      "textDiagram": "4 BİTLİK SISO'DA (1101)2 VERİSİNİN AKTARIMI:\n  Adım | Giriş (LSB->MSB) | Flip-Flop İçeriği | Seri Çıkış\n  -----+------------------+-------------------+-----------\n   1   |        1         |    1  0  0  0     |     0\n   2   |        0         |    0  1  0  0     |     0\n   3   |        1         |    1  0  1  0     |     0\n   4   |        1         |    1  1  0  1     |     0  (Yüklendi)\n   5   |        0         |    0  1  1  0     |     1  (1. bit çıktı)\n   6   |        0         |    0  0  1  1     |     0  (2. bit çıktı)\n   7   |        0         |    0  0  0  1     |     1  (3. bit çıktı)\n   8   |        0         |    0  0  0  0     |     1  (4. bit çıktı)"
+    },
+    {
+      "heading": "Seri Giriş-Paralel Çıkışlı (SIPO) Kaydediciler ve 74HC164",
+      "coreIdea": "Seri Giriş-Paralel Çıkışlı (SIPO - Serial In Parallel Out) kaydediciler, tek bir veri hattından seri olarak gelen bitleri flip-floplar boyunca kaydırıp tüm flip-flopların çıkışlarını dışarıya paralel olarak sunan devrelerdir. 4 bitlik bir SIPO kaydediciye seri bilgiyi yükleyip tüm çıkışlarda aynı anda hazır görmek için 4 adet saat sinyali yeterlidir. Mikrodenetleyicilerin az sayıdaki pinini çoğaltmak amacıyla kullanılan 74HC164 entegresi 8 bitlik bir SIPO kaydedicidir ve 8 saat sinyali sonunda Q0-Q7 çıkışlarını verir.",
+      "bulletPoints": [
+        "SISO'ya göre iki kat hızlı okuma sağlar; 4 bit için 4 saat darbesi, 8 bit (74HC164) için 8 saat darbesi gerekir.",
+        "Örneğin 4 bit SIPO devrede (1011)2 verisi LSB'den itibaren girildiğinde 4. CLK sonunda Q0..Q3 çıkışlarında paralel olarak okunur.",
+        "Seri haberleşme hatlarından gelen veriyi paralel çalışan LED sürücülere veya LCD ekranlara aktarmada idealdir."
+      ],
+      "examTip": "Doğru/Yanlış sorularında '74HC164 entegresi 8 bit seri giriş-paralel çıkış entegresidir' ifadesinin DOĞRU olduğunu bil; ayrıca 4 bit SIPO için 4 CLK gerektiğini hatırla.",
+      "commonMistake": "74HC164 (SIPO) ile 74HC165 (PISO/SISO) entegrelerinin görevlerini birbirine karıştırmak.",
+      "textDiagram": "4 BİTLİK SIPO KAYDEDİCİ VE ÖRNEK (1011)2:\n                    Q0    Q1    Q2    Q3  (Paralel Çıkışlar)\n                    ^     ^     ^     ^\n  Seri Giriş ----->|FF0|->|FF1|->|FF2|->|FF3|\n\n  CLK=1 (D=1): Q0..Q3 = 1 0 0 0\n  CLK=2 (D=1): Q0..Q3 = 1 1 0 0\n  CLK=3 (D=0): Q0..Q3 = 0 1 1 0\n  CLK=4 (D=1): Q0..Q3 = 1 0 1 1 (Tamamı çıkışta hazır!)"
+    },
+    {
+      "heading": "Paralel Giriş-Paralel Çıkışlı (PIPO) Kaydediciler ve 74179",
+      "coreIdea": "Paralel Giriş-Paralel Çıkışlı (PIPO - Parallel In Parallel Out) kaydediciler, verinin tüm bitlerini paralel giriş hatlarından alıp tek bir saat sinyali (CLK) darbesiyle eş zamanlı olarak paralel çıkış hatlarına aktaran en hızlı kaydedici türüdür. 4 bitlik yapıda (1001)2 gibi bir veri D0-D3 girişlerine uygulanıp tek bir CLK darbesi verildiğinde aynı anda Q0-Q3 çıkışlarından okunur. Uygulamalarda bu amaçla 4 bitlik 74179 (veya 74174/74175) entegresi sıkça kullanılır.",
+      "bulletPoints": [
+        "Veri bit sayısı 4, 8 veya 16 olsa dahi yükleme ve okuma için tek bir (1 adet) saat sinyali yeterlidir.",
+        "Kaydırma yapılmadan veriyi saat darbesine kadar sakladığı için yüksek hızlı tampon (buffer) bellek olarak görev yapar.",
+        "Tüm giriş ve çıkış bitleri için ayrı bacak gerektirdiğinden entegre pin sayısı diğer türlere göre daha fazladır."
+      ],
+      "examTip": "Dört kaydedici türünü saat darbesi sayısına göre kıyasla (4 bit veri için): PIPO -> 1 CLK, SIPO -> 4 CLK, PISO -> yükleme + 3 kaydırma CLK, SISO -> 8 CLK.",
+      "commonMistake": "PIPO kaydedicide verinin Q0'dan Q3'e doğru saat darbeleriyle kaydırıldığını sanmak (PIPO'da yatay kaydırma değil paralel aktarım yapılır).",
+      "textDiagram": "4 BİTLİK PIPO KAYDEDİCİ (74179):\n   D0=1   D1=0   D2=0   D3=1\n    |      |      |      |\n    v      v      v      v\n  +--------------------------+\n  |   PIPO KAYDEDİCİ (CLK)   | <--- 1 Adet Saat Darbesi (CLK)\n  +--------------------------+\n    |      |      |      |\n    v      v      v      v\n   Q0=1   Q1=0   Q2=0   Q3=1"
+    },
+    {
+      "heading": "Paralel Giriş-Seri Çıkışlı (PISO) Kaydediciler ve 74166",
+      "coreIdea": "Paralel Giriş-Seri Çıkışlı (PISO - Parallel In Serial Out) kaydediciler, birden çok hattan paralel olarak alınan veriyi tek seferde içine yükleyip çıkışta tek bir seri hat üzerinden bit bit dışarı aktaran devrelerdir. Devrede bulunan Yaz/Kaydır (SH/LD - Shift/Load) kontrol ucu, paralel yükleme ile seri kaydırma modları arasında geçiş yapar. 4 bitlik bir PISO devresinde yükleme yapıldığında son bit (D3) doğrudan çıkışta göründüğü için kalan 3 bitin seri çıkıştan alınması amacıyla 3 saat sinyali uygulanır; 8 bitlik 74166 entegresinde ise paralel yüklemeden sonra (SH/LD=0 -> 1) 7 saat darbesiyle tüm bitler SO çıkışından okunur.",
+      "bulletPoints": [
+        "74166 entegresinde SH/LD (Shift/Load) ucu lojik 0 yapılırken paralel D0-D7 bilgileri yüklenir; lojik 1 yapılırken kaydırma modu başlar.",
+        "Paralel çalışan sensör veya DIP anahtar bloklarından gelen çok bitli veriyi tek kabloyla uzak bir birime göndermek için kullanılır.",
+        "Uygulama simülasyonlarında CLK girişine bağlanan 'LOGICTOGGLE' elemanı her tıklamada bir saat darbesi üretmek için kullanılır."
+      ],
+      "examTip": "Yazılılarda 'Logictoggle uygulama devrelerinde ne için kullanılır?' (saat sinyali / lojik 0-1 girişi uygulamak) ve '4 bitlik PISO devrede yükleme sonrası tüm çıkış için kaç CLK gerekir?' (3 saat sinyali) soruları doğrudan çıkabilir.",
+      "commonMistake": "74166 entegresinde SH/LD ucunu kaydırma konumuna (lojik 1) getirmeden CLK uygulayıp seri çıkışta kaydırma oluşmasını beklemek.",
+      "textDiagram": "PISO (74166) ÇALIŞMA MODLARI VE VERİ DÖNÜŞÜMÜ:\n  D0..D7 (Paralel Girişler)\n    | | | | | | | |\n    v v v v v v v v\n  +-----------------+       SH/LD = 0 : Paralel Yükleme (Load)\n  |   74166 PISO    |---> SO (Seri Çıkış)\n  +-----------------+       SH/LD = 1 : Sağa Kaydırarak Seri Çıkış (Shift)\n        ^       ^\n      SH/LD    CLK"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "4 bitlik bir veriyi paralel girişli (PIPO) kaydediciye yükleyip çıkışlarından alabilmek için gereken saat sinyali (CLK) sayısı aşağıdakilerden hangisidir?",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "8"
+      ],
+      "correctIndex": 0,
+      "explanation": "Paralel giriş-paralel çıkışlı (PIPO) kaydedicilerde tüm bitler ayrı hatlardan bağlandığı için tek bir (1 adet) saat sinyali ile bilginin tamamı çıkışa aktarılır."
+    },
+    {
+      "question": "4 bitlik Seri Giriş-Seri Çıkışlı (SISO) bir kaydedicinin girişinden uygulanan 4 bitlik verinin tamamını seri çıkıştan alabilmek için toplam kaç adet saat sinyali uygulanmalıdır?",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "correctIndex": 3,
+      "explanation": "4 bitlik bilginin SISO kaydediciye yüklenmesi için 4 saat sinyali, ardından tamamının seri çıkıştan dışarı aktarılması için 4 saat sinyali daha olmak üzere toplam 8 saat sinyali gerekir."
+    },
+    {
+      "question": "4 bitlik sağa kaymalı seri girişli bir kaydedicinin tüm flip-flopları sıfır (0000) iken, seri girişinden 1, 1, 0, 1 sırasıyla bitler uygulandığında 3. saat sinyali sonundaki (Q0 Q1 Q2 Q3) durumu ne olur?",
+      "options": [
+        "0110",
+        "1011",
+        "1100",
+        "0011"
+      ],
+      "correctIndex": 0,
+      "explanation": "1. CLK (giriş=1): 1000; 2. CLK (giriş=1): 1100; 3. CLK (giriş=0): Q0=0 ve önceki bitler sağa kayarak Q1=1, Q2=1, Q3=0 yani 0110 olur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi 8 bitlik Seri Giriş-Paralel Çıkışlı (SIPO) kaydedici olarak yaygın kullanılan tümleşik devredir?",
+      "options": [
+        "74HC164",
+        "74S194",
+        "7447",
+        "4027"
+      ],
+      "correctIndex": 0,
+      "explanation": "74HC164 entegresi 8 bit seri giriş-paralel çıkışlı (SIPO) kaymalı kaydedicidir; 74S194 çift yönlü 4 bit kaydedici, 7447 7-segment çözücü, 4027 ise çift JK flip-floptur."
+    },
+    {
+      "question": "74166 paralel giriş-seri çıkışlı (PISO) kaydedici entegresinde D0-D7 girişlerindeki paralel bilgiyi içeri yüklemek ve ardından seri olarak kaydırmak için SH/LD (Yaz/Kaydır) girişi sırasıyla hangi lojik seviyelere alınmalıdır?",
+      "options": [
+        "Yüklemek için 1, kaydırmak için 0",
+        "Yüklemek için 0, kaydırmak için 1",
+        "Her iki işlemde de 0",
+        "Her iki işlemde de 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "74166 entegresinde SH/LD girişi lojik 0 yapıldığında D0-D7 paralel verileri yüklenir, lojik 1 yapıldığında ise her saat darbesiyle veriler SO seri çıkışına doğru kaydırılır."
+    }
+  ]
+}

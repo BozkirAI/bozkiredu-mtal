@@ -1,0 +1,133 @@
+{
+  "id": "12-bilisim-ap-u1",
+  "grade": 12,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Ağ Projesi",
+  "unitNumber": 1,
+  "title": "Proje Hazırlık",
+  "estimatedMinutes": 25,
+  "summaryCards": [
+    {
+      "heading": "Proje Kavramı ve Planlamanın Önemi",
+      "coreIdea": "Proje; başlangıcı ve bitişi belli bir zaman aralığında, sınırlandırılmış bir bütçe içinde ve tanımlı bir hedefe ulaşmak için insan, donanım ve yazılım kaynaklarının bir araya getirildiği planlı çalışma bütünüdür. Bir problemi çözmek üzere yola çıkılırken önce sorun net biçimde ortaya konur, ardından çözüm yöntemi, gerekli malzemeler, maliyet, riskler ve takvim belirlenir. Planlama aşaması tüm sürecin omurgasını oluşturur; çünkü çalışma alanının fiziksel koşulları, kullanılacak teknikler ve bitiş süresi bu evrede kararlaştırılır.",
+      "bulletPoints": [
+        "Her proje belirli bir zaman dilimi, bütçe, hedef ve kaynak planlaması üzerine kurulur.",
+        "Hazırlık evresinde önce mevcut problem saptanır, sonra yöntem, malzeme ve olası engeller analiz edilir.",
+        "İyi yapılmamış bir planlama, uygulama sırasında kablo yetersizliği, uyumsuz cihaz ve bütçe aşımı doğurur."
+      ],
+      "examTip": "Okul yazılılarında projenin dört temel ögesi (zaman, bütçe, amaç, kaynaklar) ile hazırlık aşamasının ilk basamağının 'problemi tespit etmek' olduğu sıkça sorulur.",
+      "commonMistake": "Proje planlamasını yalnızca donanım satın alma listesi sanıp risk, süre ve fiziksel koşul analizini atlamak.",
+      "textDiagram": "+--------------------+    +--------------------+    +--------------------+\n| 1. Sorun Tespiti   | -> | 2. Yöntem & Malzeme| -> | 3. Risk, Süre ve   |\n| (İhtiyaç Analizi)  |    | (Çözüm Tasarımı)   |    |    Bütçe Hesabı    |\n+--------------------+    +--------------------+    +--------------------+"
+    },
+    {
+      "heading": "Ağ Projesinin Kapsamı ve Gereksinim Analizi",
+      "coreIdea": "Bir ağ projesi; mantıksal ağ haritasından cihaz tür ve yerleşimlerine, kablolama planından IP adresleme şemasına ve güvenlik mimarisine kadar geniş bir çerçeveyi kapsar. Kuruluma başlamadan önce işletmenin mevcut durumu ile gelecekteki büyüme hedefleri yöneticilerden ve kullanıcılardan öğrenilmelidir. Kapasite, amaç, performans, konum, zaman, bütçe ve teknik ihtiyaçlar ayrı başlıklar halinde yazılı hale getirilmeden sağlıklı bir ağ kurulamaz.",
+      "bulletPoints": [
+        "Ağ gereksinimi işletmenin bugünkü yapısını ve büyüme beklentilerini ortaya koyar.",
+        "Kapasite ve performans gereksinimleri çalışan sayısını, günlük hizmet hacmini ve kabul edilebilir yanıt sürelerini belirler.",
+        "Konum gereksinimi tek ofis, çok katlı bina veya uzaktan erişim koşullarını tanımlar.",
+        "Zaman ve bütçe kısıtlayıcıları projenin teslim tarihini ve harcanabilecek üst sınırı netleştirir.",
+        "Teknik gereksinim son kullanıcı cihazları, yazıcı, depolama, yazılım ve bant genişliği ihtiyacını listeler."
+      ],
+      "examTip": "Sınavda bir işletme senaryosu verilip gereksinim türlerini eşleştirmen istendiğinde hız ve yanıt süresi için 'Performans', çalışan/cihaz sayısı için 'Kapasite' başlığını seç.",
+      "commonMistake": "Kullanıcı gereksinimleri ile teknik gereksinimleri karıştırıp ağdaki kablo veya bant genişliği ihtiyacını zaman kısıtı gibi göstermek.",
+      "textDiagram": "AĞ PROJESİ GEREKSİNİMLERİ\n|-- İşletme & Ağ: Mevcut durum + gelecekteki büyüme\n|-- Kapasite & Performans: Kullanıcı sayısı + kabul edilebilir hız/gecikme\n|-- Konum: Tek ofis / Çoklu bina / Uzaktan çalışma\n|-- Kısıtlar: Teslim süresi (Zaman) + Üst harcama limiti (Bütçe)\n+-- Teknik: PC, yazıcı, sunucu, switch, router, yazılım, bant genişliği"
+    },
+    {
+      "heading": "Fiziksel Yerleşim, Kablo Metrajı ve Bütçe Çıkarma",
+      "coreIdea": "Gereksinimler netleştiğinde ofislerin ve cihaz odalarının bulunduğu mimari plan çizilerek bilgisayar, yazıcı ve sunucu noktaları işaretlenir. Anahtar (switch), yönlendirici (router), modem, erişim noktası, tekrarlayıcı ve güvenlik duvarı gibi merkezi cihazlar kablo mesafelerini kısaltacak şekilde mümkün olduğunca orta bir noktaya yerleştirilir; çünkü kablo uzadıkça sinyal zayıflaması artar. Ardından seçilen topolojiye göre odalara gidecek kablo metrajı, RJ45 konnektör adetleri, alt ağ ve IP planı çıkarılarak donanım ile işçilik kalemlerini içeren bütçe tablosu oluşturulur.",
+      "bulletPoints": [
+        "Modem ve anahtarların merkezi bir noktaya yerleştirilmesi kablo uzunluğunu ve sinyal kaybını azaltır.",
+        "Kablo planı yapılırken işletmenin ileride ekleyeceği yeni cihaz ve portlar için pay bırakılmalıdır.",
+        "IP adresleme ve alt ağ planı, fiziksel kablolama şemasının hemen ardından netleştirilir.",
+        "Proje bütçesi hem aktif/pasif cihaz birim fiyatlarını hem de işçilik maliyetini içermelidir."
+      ],
+      "examTip": "Yazılılarda 'Modem ve anahtar neden binanın merkezine yakın konumlandırılır?' sorusuna 'Kablo mesafesini kısaltmak ve sinyal kayıplarını önlemek için' yanıtını ver.",
+      "commonMistake": "Bütçe tablosunda switch, modem ve kablo fiyatlarını toplayıp konnektör, kanal ve işçilik maliyetini unutmak.",
+      "codeExample": "PROJE BÜTÇE ÖRNEĞİ (2 Ofis - 5 PC - 1 Ağ Yazıcısı)\n------------------------------------------------------\nKalem                  Adet / Miktar   Birim    Toplam\nVDSL Kablosuz Modem    1 adet          1.800 TL 1.800 TL\n8 Port Gigabit Switch  1 adet          1.200 TL 1.200 TL\nCAT6 UTP Kablo         100 metre       18 TL    1.800 TL\nRJ45 Konnektör + Kanal 1 set           600 TL     600 TL\nKurulum ve Test İşçilik 1 paket        2.500 TL 2.500 TL\n------------------------------------------------------\nGENEL TOPLAM                                    7.900 TL"
+    },
+    {
+      "heading": "Proje Uygulama Süreci ve Yapısal Kablolama",
+      "coreIdea": "Uygulama süreci, hazırlanan plana bağlı kalarak ağın fiilen kurulması, mevcut sistemle bütünleştirilmesi, test edilmesi ve kullanıcılara devredilmesi aşamasıdır. İşlem sırası; donanımların temin edilip sağlamlık kontrolünün yapılması, cihazların duvara veya kabinete montajı, yapısal kablolama ve kablo testleri, IP adreslerinin atanması, cihaz yapılandırmaları, güvenlik izinlerinin tanımlanması ve son sistem doğrulaması şeklinde ilerler. Doğru planlanan yapısal kablolama sayesinde ses, veri, IP telefon, kamera ve yazıcı trafiği tek düzenli altyapı üzerinden sorunsuz taşınır.",
+      "bulletPoints": [
+        "Temin -> Fiziksel montaj -> Yapısal kablolama -> IP yapılandırma -> Cihaz/Güvenlik ayarları -> Test sırası izlenir.",
+        "Yapısal kablolama arızaların hızlı tespit edilmesini sağlar ve ilerideki ağ genişlemelerine kolayca uyum sağlar.",
+        "Aynı kablolama altyapısı bilgisayar, ağ yazıcısı, IP telefon ve video konferans sistemlerini destekleyerek maliyeti düşürür.",
+        "Yetkisiz kullanıcıların modem veya anahtar ayarlarını değiştirmemesi için güvenlik ve erişim izinleri mutlaka tanımlanır."
+      ],
+      "examTip": "Sınavda uygulama adımlarının sıralaması veya yapısal kablolamanın üç avantajı (hızlı arıza tespiti, büyümeye uyum, düşük ses-veri maliyeti) sıkça sorulur.",
+      "commonMistake": "Kabloları çektikten sonra kablo test cihazıyla sağlamlık kontrolü yapmadan doğrudan IP ve cihaz ayarlarına geçmek.",
+      "textDiagram": "UYGULAMA SIRASI:\n[Donanım Temini] -> [Montaj] -> [Yapısal Kablolama + Kablo Testi]\n                                           |\n[Sistem Onayı] <- [Güvenlik & Test] <- [IP + Cihaz Ayarları]"
+    },
+    {
+      "heading": "Proje Sonuç Raporunun Hazırlanması",
+      "coreIdea": "Proje sonuç raporu, kurulum ve testler tamamlandıktan sonra baştan sona yapılan tüm teknik çalışmaları özet ve anlaşılır biçimde belgeleyen resmi çıktıdır. İyi bir raporda gözlem ve ölçüm verileri kayıt altına alınır ancak okuyucuyu boğacak gereksiz ayrıntılara yer verilmez. Raporun içinde projenin adı ve amacı, başlangıçtaki mevcut durum ile planlanan adımlar, uygulama sürecinde kurulan cihazlar ve yapısal kablolama şeması, IP/kablosuz ağ bilgileri ve son doğrulama testlerinin sonuçları eksiksiz bulunmalıdır.",
+      "bulletPoints": [
+        "Rapor dili öz, net ve ölçüm sonuçlarına dayalı olmalı; gereksiz tekrarlar içermemelidir.",
+        "Standart başlıklar: Projenin Adı, Projenin Amacı, Proje Planlaması, Proje Uygulama Süreci ve Test-Sonuç.",
+        "Yapısal kablolama şeması, IP adresleme bilgisi, kullanıcı adı-parola notları ve cihaz çalışma çıktıları rapora eklenir.",
+        "Bu belge ileride yaşanacak arızalarda ve yeni personel devirlerinde temel başvuru kaynağı olarak kullanılır."
+      ],
+      "examTip": "Yazılı sınavlarda bir ağ proje raporunun beş ana başlığını sırasıyla yazman ve raporda neden kablolama şeması ile test çıktılarının bulunması gerektiğini açıklaman istenebilir.",
+      "commonMistake": "Raporu yalnızca 'kurulum bitti, ağ çalışıyor' gibi tek cümleyle geçiştirip IP planını, test sonuçlarını ve şemaları eklememek.",
+      "codeExample": "AĞ PROJE RAPORU ŞABLONU\n1. Projenin Adı   : X İşletmesi Yerel Ağ Kurulumu Raporu\n2. Projenin Amacı : 2 ofisteki 5 PC ve 1 ağ yazıcısının VDSL internete bağlanması\n3. Planlama       : Mevcut durum (ağ yok) + 1 Modem, 1 Switch, CAT6 kablolama\n4. Uygulama       : Montaj, CAT6 çekimi ve uç testi, IP/Wi-Fi ve yazıcı paylaşımı\n5. Test & Sonuç   : Kablo testi OK, ping yanıtları başarılı, cihaz ayar yedekleri eklendi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir ağ projesinin hazırlık aşamasında uygulanacak ilk ve en temel adım aşağıdakilerden hangisidir?",
+      "options": [
+        "Çözülmesi gereken sorunu ve ihtiyacı tespit etmek",
+        "Hemen CAT6 kablo ve RJ45 konnektör satın almak",
+        "Modemin kablosuz ağ şifresini belirlemek",
+        "Proje sonuç raporunun kapak sayfasını yazmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proje hazırlığında ilk adım mevcut sorunun ve işletme ihtiyaçlarının net biçimde tespit edilmesidir; yöntem, donanım, süre ve bütçe buna göre planlanır."
+    },
+    {
+      "question": "Ağ projesi gereksinimleri belirlenirken cihazlar arasındaki kabul edilebilir yanıt süresi ve aktarım hızı hangi gereksinim başlığı altında incelenir?",
+      "options": [
+        "Konum gereksinimleri",
+        "Performans gereksinimleri",
+        "Zaman kısıtlayıcıları",
+        "Bütçe kısıtlamaları"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ağ hızı, bant genişliği yeterliliği ve cihazlar arası kabul edilebilir yanıt süreleri performans gereksinimleri kapsamında belirlenir."
+    },
+    {
+      "question": "Fiziksel yerleşim planlanırken anahtar (switch) ve modem gibi merkezi cihazların binanın orta noktasına yakın konumlandırılmasının temel teknik nedeni nedir?",
+      "options": [
+        "Kablo mesafesini kısaltarak sinyal kayıplarını azaltmak",
+        "IP adreslerinin otomatik değişmesini engellemek",
+        "Bilgisayarların güç tüketimini yarıya indirmek",
+        "Proje raporunun sayfa sayısını azaltmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kablo uzunluğu arttıkça sinyal zayıflaması artar. Merkezi cihazların orta noktaya konması tüm uç birimlere giden kablo metrajını kısaltır."
+    },
+    {
+      "question": "Proje uygulama sürecinde yapısal kablolamanın doğru planlanıp uygulanmasının sağladığı avantajlardan biri aşağıdakilerden hangisi değildir?",
+      "options": [
+        "Kablolama arızalarının kısa sürede tespit edilip giderilmesi",
+        "Gelişen ağ ihtiyaçlarına ve yeni cihazlara hızlı uyum sağlaması",
+        "Ses, veri ve yazıcı sistemlerinin aynı altyapıda maliyet avantajı sunması",
+        "Yönlendirici ve anahtar cihazlarına olan ihtiyacı tamamen ortadan kaldırması"
+      ],
+      "correctIndex": 3,
+      "explanation": "Yapısal kablolama arıza çözümünü hızlandırır, büyümeye uyum sağlar ve maliyeti düşürür; ancak aktif ağ cihazları olan switch ve router ihtiyacını ortadan kaldırmaz."
+    },
+    {
+      "question": "Ağ projesi sonuç raporu hazırlanırken aşağıdaki ilkelerden hangisine dikkat edilmelidir?",
+      "options": [
+        "Gözlem ve ölçüm verileri kaydedilmeli, gereksiz ayrıntılardan kaçınılarak öz yazılmalıdır",
+        "Teknik terimler yerine yalnızca tahmini yorumlara yer verilmelidir",
+        "Yapısal kablolama şeması ve test çıktıları gizlilik nedeniyle rapordan çıkarılmalıdır",
+        "Sadece başarısız olan adımlar yazılıp çalışan yapılandırmalar eklenmemelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proje raporu gözlem ve ölçüm sonuçlarına dayanmalı, öz ve anlaşılır olmalı; kablolama şeması, IP/cihaz ayarları ve test çıktıları mutlaka eklenmelidir."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "9-bilisim-btt-u5",
+  "grade": 9,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Bilişim Teknolojilerinin Temelleri",
+  "unitNumber": 5,
+  "title": "Ağ Temelleri",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Ağ Sistemleri ve Veri İletim Yöntemleri",
+      "coreIdea": "Ağ sistemi, birden fazla bilgisayarın, sunucunun, yazıcının veya akıllı cihazın ortak kurallar çerçevesinde veri ve donanım paylaşımı yapmasını sağlayan altyapıdır. Tüm dijital içerikler 0 ve 1 değerlerinden oluşan bitler hâlinde taşınır; farklı marka cihazların birbirini anlayabilmesi için bu iletimi düzenleyen protokollere uyulur. Fiziksel ortamda bitler tek hattan arka arkaya gönderildiğinde seri iletişim, birden fazla hattan aynı anda gönderildiğinde ise paralel iletişim gerçekleşir.",
+      "bulletPoints": [
+        "Seri iletişimde tek hat kullanıldığı için kablo maliyeti düşüktür ve uzun mesafelerde sinyal bozulması azdır (USB, Ethernet).",
+        "Senkron seri iletişim ortak saat sinyaliyle (clock) sürekli ve hızlı veri taşırken asenkron iletişimde başlangıç-bitiş kontrol bitleri eklenir (UART, barkod okuyucu).",
+        "Seri iletimde hız ölçütü baud değeridir; yönüne göre tek yönlü (Simplex), sırayla iki yönlü (Half Duplex) ve eş zamanlı iki yönlü (Full Duplex) yöntemler uygulanır.",
+        "Paralel iletişim kısa mesafelerde yüksek hız sunar ancak mesafe uzadıkça hatlar arası zamanlama farkı arttığı için yalnızca anakart içi yollarda tercih edilir."
+      ],
+      "examTip": "Yazılılarda iletişim yönü örnekleri sık sorulur: Klavye ve TV yayını Simplex, telsiz Half Duplex, telefon görüşmesi ise Full Duplex örneğidir.",
+      "commonMistake": "Paralel iletişimin çok hatlı olduğu için uzun mesafeli ağlarda da daha hızlı olduğunu sanmak; oysa uzun kabloda hatlar arası kayma veri bozulmasına yol açar.",
+      "textDiagram": "VERİ İLETİM YÖNTEMLERİ\n\n[Seri İletişim]     Verici --- 1 - 0 - 1 - 1 ---> Alıcı  (Tek hat, uzun mesafe)\n[Paralel İletişim]  Verici === 4/8 hat aynı anda ===> Alıcı (Kısa mesafe, anakart)\n\nİLETİM YÖNLERİ\nSimplex     : A ----------> B  (Tek yön: TV, Klavye)\nHalf Duplex : A <---------> B  (Sırayla iki yön: Telsiz)\nFull Duplex : A <=========> B  (Aynı anda çift yön: Telefon, Switch)"
+    },
+    {
+      "heading": "Ağ Çeşitleri ve Fiziksel Bağlantı Tasarımı",
+      "coreIdea": "Kurulacak ağın kapsama alanı ve kullanıcı sayısı, seçilecek ağ türünü doğrudan belirler. Bir kullanıcının birkaç metrelik kişisel cihaz ağından kıtalar arası omurgalara kadar uzanan bu ölçek; PAN, LAN, MAN ve WAN olarak sınıflandırılır. Kuruluma başlamadan önce cihaz yerleşimlerinin ve kablo güzergâhlarının şema üzerinde planlanması, hem elektromanyetik paraziti önler hem de arıza tespitini hızlandırır.",
+      "bulletPoints": [
+        "PAN birkaç metrelik kişisel cihazları (akıllı saat-telefon), LAN ise okul laboratuvarı veya ofis gibi tek bina/yerleşkeyi kapsar.",
+        "MAN bir şehirdeki kampüs veya belediye binalarını birbirine bağlarken WAN şehirler ve ülkeler arası ağları birleştirir (en büyük örnek İnternet).",
+        "VPN (Sanal Özel Ağ), ortak internet altyapısı üzerinde şifreli bir tünel açarak uzaktan çalışanların kurum ağına güvenli erişmesini sağlar.",
+        "Fiziksel tasarımda ağ kabloları elektrik hatlarından ayrı geçirilir, keskin bükülmez, kablo kanalına alınır ve geçiş yollarını kapatmaz."
+      ],
+      "examTip": "Ağ türlerini küçükten büyüğe sıralama ve günlük senaryo eşleştirme sorularında 'okul laboratuvarı = LAN', 'farklı şehir şubeleri = WAN', 'şifreli uzak bağlantı = VPN' anahtarını kullan.",
+      "commonMistake": "Ağ kablolarını enerji kablolarıyla aynı kanalın içine döşemek; yüksek akımlı elektrik hatları bakır ağ kablolarında veri kaybına yol açan girişim oluşturur.",
+      "textDiagram": "KAPSAMA ALANINA GÖRE AĞ ÖLÇEĞİ\n\nPAN (1-10 m)  --->  LAN (Bina/Okul)  --->  MAN (Şehir/Kampüs)  --->  WAN (Ülke/Dünya)\n[Saat-Tel]          [Lab Switch]           [Belediye Ağı]          [İnternet]\n\nVPN TÜNELİ:  [Evdeki Öğretmen] ===(Şifreli Tünel / İnternet)===> [Okul Sunucusu]"
+    },
+    {
+      "heading": "Fiziksel, Mantıksal Topolojiler ve Organizasyon Yapısı",
+      "coreIdea": "Fiziksel topoloji kabloların ve cihazların fiziksel dizilimini, mantıksal topoloji ise veri paketlerinin ağ içinde izlediği yolu ve erişim kuralını tanımlar. Günümüz yerel ağlarının neredeyse tamamı fiziksel olarak yıldız veya ağaç topolojisiyle kurulur; ancak veri iletiminde tekil hedefleme veya yayın paketleri gibi farklı mantıksal akışlar birlikte çalışır. Ağdaki yetki ve kaynak paylaşımı ise istemci/sunucu ya da eşten eşe (P2P) modele göre biçimlenir.",
+      "bulletPoints": [
+        "Yıldız topolojide tüm uçlar merkezî bir switch'e bağlanır; tek kablo kopması diğerlerini bozmaz ancak merkez cihaz arızalanırsa tüm ağ durur.",
+        "Veri yolu (Bus) ortak kablo kullanır ve kablo koparsa ağ çöker; Halka (Ring) veriyi sırayla dolaştırır; Ağaç büyük kampüsleri hiyerarşik yönetir.",
+        "Örgü (Mesh) topolojisi yedekli yollarıyla veri merkezlerinde kesintisiz hizmet sunar; modern yapılarda Leaf-Spine ve 4G/5G Hücresel topoloji de yaygındır.",
+        "Unicast tek hedefe, Multicast belirli gruba, Broadcast ise tüm ağa veri yollar; İstemci/Sunucu modelinde yönetim merkezîyken P2P ağda tüm cihazlar eşittir."
+      ],
+      "examTip": "Yazılılarda 'fiziksel topoloji' ile 'mantıksal topoloji' farkı mutlaka istenir: Kablo bağlantısı fiziksel, verinin yayın (Broadcast) veya jetonla (Token) dolaşması mantıksal topolojidir.",
+      "commonMistake": "Yıldız topolojide bir bilgisayarın kablosu koptuğunda tüm laboratuvarın bağlantısının kesileceğini düşünmek; oysa yalnızca o bilgisayar ağdan düşer.",
+      "textDiagram": "TEMEL FİZİKSEL TOPOLOJİLER\n\nYıldız (Star)        Veri Yolu (Bus)       Örgü (Mesh)\n   [PC]                  [PC]   [PC]          [A]-------[B]\n    |                     |       |            | \\     / |\n[PC]-[SW]-[PC]       =====+=======+=====       |   \\ /   |\n    |                     |       |            |   / \\   |\n   [PC]                  [PC]   [PC]          [C]-------[D]"
+    },
+    {
+      "heading": "Temel Ağ Cihazları ve Görev Dağılımı",
+      "coreIdea": "Sağlıklı bir ağ altyapısında her cihaz veri trafiğinin farklı bir basamağını yönetir. Uç cihazların ağa giriş kapısı olan Ağ Arabirim Kartı (NIC), üretimden gelen benzersiz MAC adresiyle cihazı fiziksel katmanda tanıtır. Yerel ağ içindeki paketler anahtar (Switch) üzerinden hedef porta iletilirken, farklı ağlar arasındaki yönlendirmeyi Router, dış saldırılara karşı korumayı ise Güvenlik Duvarı (Firewall) üstlenir.",
+      "bulletPoints": [
+        "NIC kablolu (RJ-45, fiber) veya kablosuz (Wi-Fi 6/6E/7) bağlantı sağlar; gönderilecek veriyi sinyale dönüştürür ve MAC adresini taşır.",
+        "Modem servis sağlayıcı hattını (Fiber/DSL/Kablo) yerel ağa dönüştürür; Switch aynı ağdaki cihazları bağlayarak paketi sadece hedef porta gönderir.",
+        "Router farklı ağları birbirine bağlar ve en uygun rotayı seçer; Layer 3 Switch ise hem yüksek hızlı anahtarlama hem de ağlar arası yönlendirme yapar.",
+        "Access Point (AP) kablolu ağı kablosuz kapsama alanına çevirir; Firewall ve WAF trafiği kurallara göre süzüp SQL/XSS gibi saldırıları engeller."
+      ],
+      "examTip": "Cihaz görev eşleştirme sorularında: 'Aynı ağ içi iletim = Switch', 'Farklı ağlar arası yol seçimi = Router', 'Kabloluyu kablosuza çevirme = Access Point' ayrımını net yaz.",
+      "commonMistake": "Access Point cihazını Router sanmak; AP tek başına farklı ağları yönlendirmez, mevcut kablolu ağa kablosuz erişim köprüsü kurar.",
+      "textDiagram": "KURUMSAL AĞ CİHAZ ZİNCİRİ\n\n[İnternet] <---> [Modem] <---> [Firewall] <---> [Router]\n                                                    |\n          +--------------------+--------------------+--------------------+\n          v                    v                                         v\n    [VPN Gateway]        [Switch / L3]                             [Access Point]\n    (Uzak Erişim)        /     |     \\                             (Wi-Fi 6 / 7)\n                     [PC-1]  [PC-2] [Sunucu]                    [Dizüstü / Tablet]"
+    },
+    {
+      "heading": "Ağ Kabloları, T568B Sonlandırma ve Yapısal Kablolama",
+      "coreIdea": "Kablolu bağlantılar düşük gecikme ve kararlılık nedeniyle kurumsal ağların omurgasını oluşturur. Yerel ağlarda elektrik sinyali taşıyan çift bükümlü bakır kablolar (UTP/STP) standart RJ-45 konnektörüyle sonlandırılırken, uzun mesafelerde ve omurgalarda ışık sinyali kullanan fiber optik kablolar elektromanyetik girişimden etkilenmeden yüksek hız sunar. Büyük binalarda tüm uçların Patch Panel ve Rack Kabin içinde etiketlenerek toplanması yapısal kablolama disiplinini oluşturur.",
+      "bulletPoints": [
+        "UTP korumasız ve ekonomikken STP parazitin yoğun olduğu alanlarda ekranlı koruma sağlar; Cat6 ve Cat6A kablolar 100 m mesafeye kadar 10 Gbps hızlara ulaşır.",
+        "Tek Modlu Fiber (SMF, sarı, lazer) onlarca kilometre omurgada; Çok Modlu Fiber (MMF, turuncu/turkuaz, LED) bina ve kampüs içi bağlantılarda kullanılır.",
+        "Düz kablo her iki uçta aynı standardı (ör. T568B), çapraz kablo ise bir uçta T568A diğerinde T568B dizilimini kullanır; modern cihazlarda Auto MDI-X vardır.",
+        "Atölyede kablo soyucu ile dış kılıf ~2 cm açılır, teller T568B sırasına dizilip RJ-45 sonuna kadar itilir, sıkma pensesiyle sıkılır, etiketlenir ve test cihazıyla denenir."
+      ],
+      "examTip": "Atölye uygulama ve yazılı sınavlarında T568B renk sırası sıkça sorulur: Beyaz/Turuncu - Turuncu - Beyaz/Yeşil - Mavi - Beyaz/Mavi - Yeşil - Beyaz/Kahverengi - Kahverengi.",
+      "commonMistake": "Bakır kabloyu soyarken iç iletkenlerin yalıtımını kesmek veya telleri RJ-45 konnektörün en ucundaki bakır bıçaklara kadar tam itmeden sıkmak.",
+      "textDiagram": "T568B DÜZ KABLO PİN DİZİLİMİ (RJ-45)\n1: Beyaz/Turuncu   5: Beyaz/Mavi\n2: Turuncu         6: Yeşil\n3: Beyaz/Yeşil     7: Beyaz/Kahverengi\n4: Mavi            8: Kahverengi\n\nYAPISAL KABLOLAMA HATTI\n[PC] ==Patch Kablo==> [Duvar Prizi / Keystone Jack] ===Duvar İçi Hat===> [Patch Panel] <---> [Switch @ Rack Kabin]"
+    },
+    {
+      "heading": "TCP/IP Adresleme, Alt Ağ Maskesi ve IP Atama",
+      "coreIdea": "Ağ üzerindeki her cihazın veri paketlerini doğru adrese ulaştırabilmesi için mantıksal bir IP adresine ihtiyacı vardır. Yaygın kullanılan IPv4 adresleri 32 bitten oluşur ve noktayla ayrılan dört oktet (0–255) biçiminde yazılır; adres yetersizliğine karşı NAT ve 128 bitlik IPv6 geliştirilmiştir. Alt ağ maskesi ise bir IP adresinin hangi bölümünün ağ adresini, hangi bölümünün o ağdaki cihazı gösterdiğini ayırt eder.",
+      "bulletPoints": [
+        "MAC adresi ağ kartına fabrikada kalıcı yazılan donanımsal kimliktir; IP adresi ise ağ yöneticisi veya DHCP tarafından mantıksal atanır ve değişebilir.",
+        "Özel IP adresleri (192.168.x.x, 10.x.x.x, 172.16.x.x) yerel ağlarda kullanılır; 255.255.255.0 maskesinde ilk üç oktet ağ adresini belirtir.",
+        "Büyük ağları yönetilebilir alt ağlara bölmek performans ve güvenlik sağlar; modern ağlarda CIDR ve VLSM yöntemleriyle esnek adresleme yapılır.",
+        "Sunucu, yazıcı ve kamera gibi sabit erişilen cihazlara Statik IP, son kullanıcı cihazlarına ise çakışmayı önlemek için DHCP üzerinden Dinamik IP verilir."
+      ],
+      "examTip": "Sınavda verilen iki IP adresinin aynı ağda olup olmadığını kontrol etmek için alt ağ maskesindeki 255 olan oktetlerin birebir aynı olmasına bak (ör. 255.255.255.0 için ilk 3 oktet).",
+      "commonMistake": "Aynı ağdaki iki cihaza elle aynı Statik IP adresini girmek; bu durum IP çakışmasına yol açar ve her iki cihazın da ağ iletişimini bozar.",
+      "codeExample": "# Statik IP yapılandırması sonrası bağlantı doğrulama (Windows CMD / PowerShell)\nipconfig /all\nping 192.168.1.1\n\n# Örnek Statik IP Parametreleri (Yerel Ağ)\n# IP Adresi        : 192.168.1.50\n# Alt Ağ Maskesi   : 255.255.255.0\n# Varsayılan Geçit : 192.168.1.1\n# DNS Sunucusu     : 8.8.8.8",
+      "textDiagram": "IPv4 ADRES YAPISI (32 BİT / 4 OKTET)\nIP Adresi      :  192 . 168 .  1  .  25\nAlt Ağ Maskesi :  255 . 255 . 255 .   0\n                  |------ AĞ -----| |CİHAZ|"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir okulun bilişim laboratuvarında kurulan yıldız topolojili ağda yalnızca 12 numaralı bilgisayarın ağ kablosu yerinden çıkmıştır. Bu durum ağın çalışmasını nasıl etkiler?",
+      "options": [
+        "Merkezî switch üzerinden bağlı diğer tüm bilgisayarların interneti kesilir",
+        "Yalnızca 12 numaralı bilgisayar ağ erişimini kaybeder, diğer cihazlar çalışmaya devam eder",
+        "Ağdaki tüm bilgisayarların MAC adresleri sıfırlanır",
+        "Ağ otomatik olarak veri yolu topolojisine dönüşür"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yıldız topolojisinde her cihaz merkezî switch'e ayrı bir kabloyla bağlanır. Tek bir uçtaki kablo arızası yalnızca o cihazı etkiler, tüm ağı durdurmaz."
+    },
+    {
+      "question": "Aynı yerel ağda bulunan iki bilgisayardan ilkinin IPv4 adresi 192.168.10.15, alt ağ maskesi 255.255.255.0 olarak tanımlanmıştır. İkinci bilgisayarın bu cihazla doğrudan haberleşebilmesi için hangi adresleme uygundur?",
+      "options": [
+        "IP: 192.168.10.40, Alt Ağ Maskesi: 255.255.255.0",
+        "IP: 192.168.10.15, Alt Ağ Maskesi: 255.255.255.0",
+        "IP: 192.168.20.40, Alt Ağ Maskesi: 255.255.255.0",
+        "IP: 10.0.0.40, Alt Ağ Maskesi: 255.255.255.0"
+      ],
+      "correctIndex": 0,
+      "explanation": "255.255.255.0 alt ağ maskesi ilk üç oktetin (192.168.10) ağ adresi olduğunu gösterir. Son oktet ise her cihazda benzersiz olmalıdır."
+    },
+    {
+      "question": "Atölyede bir öğrenci bilgisayar ile switch bağlantısı için T568B standardına uygun düz (straight-through) bakır kablo hazırlamaktadır. Kablonun iki ucundaki renk sırası nasıl olmalıdır?",
+      "options": [
+        "Bir uçta T568A, diğer uçta T568B dizilimi yapılmalıdır",
+        "Her iki uçta da T568B standardına göre aynı renk sırası uygulanmalıdır",
+        "Yalnızca mavi ve kahverengi teller konnektöre takılmalıdır",
+        "İki uçtaki renk sırası birbirinin tam tersi olmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düz kablo (straight-through), kablonun her iki ucunda da aynı standardın (her iki uç T568B veya her iki uç T568A) uygulandığı bağlantı biçimidir."
+    },
+    {
+      "question": "Bir teknisyen, okul binasındaki güvenlik kameralarına ve ortak ağ yazıcısına IP adresi atayacaktır. Kullanıcıların bu cihazlara her zaman aynı adresten sorunsuz ulaşabilmesi için hangi yöntemi seçmelidir?",
+      "options": [
+        "Cihazların her açılışta DHCP sunucusundan farklı dinamik IP almasını sağlamak",
+        "Her iki cihaza da çakışmaması için aynı IPv4 adresini girmek",
+        "Cihazlara kullanılmayan birer Statik (sabit) IP adresi tanımlamak",
+        "Alt ağ maskesini 0.0.0.0 olarak değiştirmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sunucu, ağ yazıcısı ve kamera gibi sürekli aynı adresten erişilmesi gereken cihazlara değişmeyen Statik IP adresi atanır."
+    },
+    {
+      "question": "İki farklı şehirdeki şirket şubelerinin yerel ağlarını birbirine bağlayan ve veri paketlerinin en uygun yoldan karşı tarafa ulaşmasını sağlayan temel ağ cihazı aşağıdakilerden hangisidir?",
+      "options": [
+        "Yönlendirici (Router)",
+        "Keystone Jack",
+        "Kablo test cihazı",
+        "Yalnızca Hub"
+      ],
+      "correctIndex": 0,
+      "explanation": "Router (Yönlendirici), farklı ağları birbirine bağlayarak veri paketlerinin hedef ağa hangi yoldan iletileceğine karar verir."
+    }
+  ]
+}

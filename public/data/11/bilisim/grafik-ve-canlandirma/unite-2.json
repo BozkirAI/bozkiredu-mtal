@@ -1,0 +1,150 @@
+{
+  "id": "11-bilisim-gc-u2",
+  "grade": 11,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Grafik ve Canlandırma",
+  "unitNumber": 2,
+  "title": "Görsel Efekt Yazılımında Temel Düzenlemeler",
+  "estimatedMinutes": 55,
+  "summaryCards": [
+    {
+      "heading": "Görsel Efekt Yazılımı Kurulumu ve Render Kavramı",
+      "coreIdea": "Görsel efekt programları iki veya üç boyutlu animasyon oluşturmak, video sahnelerine efekt eklemek ve metinleri hareketlendirmek için kullanılır; kurulum ve çıktı performansı donanım gücüyle doğrudan ilişkilidir.",
+      "bulletPoints": [
+        "Kurulum paketi sıkıştırılmış arşivden sabit diske çıkarıldıktan sonra setup dosyası çalıştırılarak deneme ya da tam sürüm kurulumu tamamlanır.",
+        "Render işlemi, sahnede hazırlanan 2D/3D görüntü, animasyon ve efekt bileşenlerinin işlenip izlenebilir video veya görsel dizisi çıktısına dönüştürülmesidir.",
+        "Render hızını artırmak için bilgisayarın işlemci (CPU), bellek (RAM) ve ekran kartı (GPU) bileşenlerinin yeterli kapasitede olması büyük önem taşır.",
+        "Projeleri farklı formatlarda, daha düşük dosya boyutu veya yüksek kalite seçenekleriyle dışa aktarmak için yardımcı kodlama (encoder) yazılımlarından yararlanılır."
+      ],
+      "examTip": "Yazılı sınavlarda 'Render nedir ve hangi donanımlar süreyi etkiler?' sorusu klasik olarak gelir: Render sahnenin son çıktıya dönüştürülmesidir; CPU, RAM ve ekran kartı gücü doğrudan hızı belirler.",
+      "commonMistake": "Projeyi yalnızca çalışma dosyası (.aep) olarak kaydetmenin her bilgisayarda doğrudan video gibi izlenebileceğini sanmak yanlıştır; oynatılabilir video için Render almak gerekir.",
+      "textDiagram": "[Görsel Efekt Proje Döngüsü]\n  1. Kurulum (Setup -> Deneme / Tam Sürüm)\n  2. Proje Tasarımı (Materyal + Kompozisyon + Efekt + Dönüştürme)\n  3. Render İşlemi (CPU + RAM + GPU hesaplaması)\n  4. Son Çıktı (.avi, .mp4 H.264, JPEG/PNG Sequence)"
+    },
+    {
+      "heading": "Çalışma Sahnesi, Paneller, Kişiselleştirme ve Klavye Kısayolları",
+      "coreIdea": "Görsel efekt yazılımı açıldığında menü çubuğu, araç kutusu ve çeşitli işlevlere sahip panellerden oluşan varsayılan çalışma alanı gelir; paneller ihtiyaca göre taşınıp kaydedilebilir ve kısayollar özelleştirilebilir.",
+      "bulletPoints": [
+        "Üst menü çubuğunda File, Edit, Composition, Layer, Effect, Animation, View, Window ve Help menüleri yer alır; gizli paneller Window menüsünden açılıp kapatılır.",
+        "Project paneli (Ctrl+0) dış dosyaları barındırır; Composition paneli sahneyi gösterir; Timeline paneli zaman ve katman akışını yönetir.",
+        "Info paneli imleç koordinatlarını (X, Y) ve RGB renk değerlerini gösterirken, Preview paneli Space tuşu ile Half/Quarter çözünürlükte veya Full Screen modunda ön izleme sunar.",
+        "Effects & Presets panelinden efektler katmanlara sürüklenir ve Effect Controls üzerinden ayarlanır; Tracker paneli ise Track Motion ve Track Camera araçlarını içerir.",
+        "Bozulan panel düzenini ilk hâline döndürmek için Window > Workspace > Default > Reset \"Default\" to Saved Layout yolu izlenir; kısayollar Edit > Keyboard Shortcuts üzerinden değiştirilir."
+      ],
+      "examTip": "Sınavlarda Preview panelindeki Resolution (Half, Third, Quarter) ayarının işlevi sorulur: Bu ayar yalnızca ön izlemeyi hızlandırır, gerçek render kalitesini düşürmez.",
+      "commonMistake": "Bir paneli kapattıktan sonra arayüzün bozulduğunu düşünüp programı yeniden kurmaya çalışmak yerine Window menüsünden paneli geri açmak veya Workspace sıfırlaması yapmak yeterlidir.",
+      "textDiagram": "+-------------------------------------------------------------------------+\n| Üst Menü: File | Edit | Composition | Layer | Effect | Animation | Window|\n| Araç Kutusu (Toolbox): V (Seç) | H (Kaydır) | Z (Yakınlaştır) | W (Döndür)|\n+------------------+-------------------------------+----------------------+\n| Project (Ctrl+0) |    Composition (Sahne)        | Preview (Space)      |\n| - Medya dosyaları|    (Full / Half / Quarter)    | Info (X,Y & RGB)     |\n| - Klasörler      |                               | Effects & Presets    |\n| - Kompozisyonlar |                               | Align / Character    |\n+------------------+-------------------------------+----------------------+\n| Timeline Paneli (Katmanlar, Zaman İmleci, Anahtar Kareler)              |\n+-------------------------------------------------------------------------+"
+    },
+    {
+      "heading": "Materyal Aktarımı (Import), Klasörleme ve Kompozisyon Oluşturma",
+      "coreIdea": "Projede kullanılacak fotoğraf, video, ses veya katmanlı grafik dosyaları önce Project paneline aktarılır ve düzenli klasörlerde toplanır; ardından sahne çözünürlüğü ve kare hızı (fps) belirlenerek kompozisyon kurulur.",
+      "bulletPoints": [
+        "Project panelinin boş alanına sağ tıklanıp Import > File veya Multiple Files seçilerek medya dosyaları projeye eklenir; düzenli çalışmak için New Folder ile klasör oluşturulur.",
+        "Photoshop (.psd) veya Illustrator dosyaları aktarılırken Import As listesinden Composition seçilirse tüm katmanlar ayrı ayrı korunur; Footage seçilirse içerik tek katman olarak alınır.",
+        "Project panelinde her dosyanın Name, Type, Size, Frame Rate, In/Out Point ve File Path bilgileri izlenir; dosyaya çift tıklandığında Footage panelinde ön izlenir.",
+        "Composition > New Composition (Ctrl+N) ile genişlik, yükseklik (örn. HDTV 1080: 1920x1080), süre, arka plan rengi ve Frame Rate (fps) ayarlanır; Lock Aspect Ratio en-boy oranını korur.",
+        "Akıcı bir video ve animasyon için Frame Rate değeri en az 24 fps ve üzerinde seçilmelidir; aksi hâlde görüntüde takılmalar oluşur."
+      ],
+      "examTip": "Yazılılarda 'PSD dosyası katmanlarını kaybetmeden nasıl aktarılır?' sorusunun yanıtı nettir: Import penceresinde Import As seçeneği 'Composition' olarak işaretlenmelidir.",
+      "commonMistake": "Kompozisyon oluştururken 24 fps'nin altında kare hızı seçmek animasyonların kesik kesik ve takılarak oynamasına neden olur.",
+      "textDiagram": "[Import As Farkı - PSD / AI Dosyaları]\n  Import > File (.psd)\n    |-- Import As: Composition  --> Tüm katmanlar ayrı ve düzenlenebilir gelir\n    |-- Import As: Footage      --> Dosya tek katmanlı düz görüntü olarak gelir\n\n[Kompozisyon Temel Ayarları (Ctrl+N)]\n  Preset: HDTV 1080 (1920 x 1080 px) | Frame Rate: >= 24 fps (örn. 25 veya 29.97)\n  Lock Aspect Ratio: Oranı korur     | Preview Resolution: Full / Half / Third / Quarter"
+    },
+    {
+      "heading": "Araç Çubuğu (Toolbar): Seçim, Şekil, Pen, Roto Brush ve Kukla Araçları",
+      "coreIdea": "Üst araç çubuğu sahnedeki nesneleri seçme, taşıma, merkez noktasını ayarlama, şekil veya yol çizme, boyama/klonlama yapma, videodan nesne ayırma ve karakterleri eklem noktalarıyla hareketlendirme araçlarını bir arada sunar.",
+      "bulletPoints": [
+        "Selection (V) nesneleri seçer; Hand (H) tuvali kaydırır; Zoom (Z) yakınlaştırır; Rotation (W) nesneyi döndürür (Shift ile 45 derecelik adımlarla); Pan Behind aracı ise dönme merkezi olan Anchor Point'i taşır.",
+        "Shape araçları (Q) hiçbir katman seçili değilken veya New > Shape Layer üzerinden yeni şekil çizer; ancak bir resim/video katmanı seçiliyken çizilirse o katmanı maskeler.",
+        "Pen Tool (G) serbest yol çizer; Add/Delete Vertex ile nokta eklenip silinir, Mask Feather aracı maske kenarını noktasal olarak yumuşatır.",
+        "Type (Ctrl+T) yazı ekler; Brush, Clone Stamp (Alt ile doku örneği alır) ve Eraser (Ctrl+B) piksel düzenlemesi yapar; Roto Brush (Alt+W) ve Refine Edge hareketli nesneleri videodan ayırır.",
+        "Puppet Position Pin ile eklem noktaları konur (Mesh: Show), Starch Pin esnemeyi dengeler, Advanced Pin konum/ölçek/dönüş verir, Bend Pin eğme hareketi sağlar, Overlap Pin ise katman çakışmasını önler."
+      ],
+      "examTip": "Stüdyoda Shape veya Pen aracıyla yeni şekil çizmek isterken yanlışlıkla fotoğrafın maskelenmesinin sebebi, o anda Timeline'da fotoğraf katmanının seçili olmasıdır.",
+      "commonMistake": "Bir nesnenin köşesinden dönmesini isterken Anchor Point'i (Pan Behind aracı) taşımadan doğrudan Rotation uygulamak, nesnenin kendi merkezinden dönmesine yol açar.",
+      "textDiagram": "+--------------------+----------+---------------------------------------------------+\n| Araç               | Kısayol  | Temel Görev                                       |\n+--------------------+----------+---------------------------------------------------+\n| Selection / Hand   | V / H    | Nesne seçme / Görünümü kaydırma                   |\n| Zoom / Rotation    | Z / W    | Yakınlaştırma / Döndürme (Shift = 45° adım)       |\n| Pan Behind         | Y        | Anchor Point (hareket/dönüş merkezi) taşıma       |\n| Rectangle / Shape  | Q        | Şekil çizme (Katman seçiliyse maskeleme yapar!)   |\n| Pen Tool           | G        | Vertex noktalarıyla serbest şekil / maske çizimi  |\n| Type / Brush-Clone | Ctrl+T/B | Metin ekleme / Fırça, Klonlama (Alt), Silgi       |\n| Roto Brush         | Alt + W  | Videodan nesne/kişi ayırarak maskeleme            |\n+--------------------+----------+---------------------------------------------------+"
+    },
+    {
+      "heading": "Dönüştürme (Transform) İşlemleri ve Sığdırma Seçenekleri",
+      "coreIdea": "Kompozisyona eklenen her katmanın sahnedeki konumu, boyutu, dönme açısı, hareket merkezi ve saydamlığı Transform menüsü veya katman alt özellikleri üzerinden hassas biçimde yönetilir.",
+      "bulletPoints": [
+        "Sahnede katmana sağ tıklayıp Transform menüsünden Fit to Comp (tuvale tam sığdır), Fit to Comp Width (genişliğe sığdır) ve Fit to Comp Height (yüksekliğe sığdır) komutları uygulanabilir.",
+        "Flip Horizontal katmanı yatayda (sağa-sola), Flip Vertical ise dikeyde ters çevirerek aynalama yapar.",
+        "Anchor Point hareket ve dönme merkezinin koordinatlarını belirler; Center Anchor Point in Layer Content komutu bu noktayı nesnenin tam ortasına taşır.",
+        "Position konumu, Scale orantılı veya serbest ölçeklendirmeyi, Rotation dönme açısını, Opacity ise şeffaflık yüzdesini ayarlar; Reset tüm dönüşüm değerlerini başlangıca döndürür."
+      ],
+      "examTip": "Yazılılarda Anchor Point kavramı mutlaka sorulur: Rotation ve Scale işlemleri her zaman nesnenin Anchor Point (çıpa/merkez) noktası referans alınarak gerçekleşir.",
+      "commonMistake": "Farklı en-boy oranındaki bir görseli doğrudan Fit to Comp ile zorla sığdırmak görseli esnetip bozabilir; oran korumak için Fit to Comp Width veya Height tercih edilmelidir.",
+      "textDiagram": "[Transform Menüsü ve Temel Özellikler]\n  Sağ Tık > Transform\n    |-- Fit to Comp / Width / Height  -> Sahneye otomatik sığdırma\n    |-- Flip Horizontal / Vertical    -> Yatay ve dikey aynalama\n    |-- Center Anchor Point...        -> Merkez noktasını içeriğin ortasına al\n    |-- Anchor Point / Position       -> Merkez koordinatı / Sahne konumu\n    |-- Scale / Rotation / Opacity    -> Boyut (%) / Açı (°) / Saydamlık (%)\n    |-- Reset                         -> Tüm Transform değerlerini sıfırla"
+    },
+    {
+      "heading": "Çıktı (Render) Alma: Render Queue ve Adobe Media Encoder",
+      "coreIdea": "Düzenlenebilir proje dosyası .aep olarak saklanırken, başka cihazlarda oynatılabilen video veya görsel dizisi elde etmek için program içi Render Queue veya Media Encoder üzerinden çıktı alınır.",
+      "bulletPoints": [
+        "Çalışmayı daha sonra düzenlemek üzere File > Save ile .aep uzantısında kaydetmek gerekir; oynatılabilir çıktı için File > Export > Add to Render Queue veya Add to Adobe Media Encoder Queue kullanılır.",
+        "Render Queue içinde Render Settings (Best Settings) bölümünden Quality (Best/Draft/Wireframe), Resolution (Full), Frame Rate ve Start/End zaman aralığı ayarlanır.",
+        "Output Module (Lossless) penceresinden Format (.avi, JPEG Sequence, PNG Sequence) seçilir; PNG Sequence ve Animation codec'li RGB + Alpha kanalı şeffaf arka plan bilgisini korur.",
+        "Render Queue'da Output To ile hedef dosya adı ve klasörü belirlenip Render düğmesine basıldığında mavi Loading Bar ilerleyişi gösterir.",
+        "MP4 (H.264) gibi düşük boyutlu ve yüksek uyumlu web/sosyal medya çıktıları ile .mp3, .mpeg veya .avi dönüşümleri için Adobe Media Encoder Queue kullanılır."
+      ],
+      "examTip": "Sınavlarda 'Şeffaf arka planlı (Alpha kanallı) video veya kare çıktısı nasıl alınır?' sorusuna Output Module > Video Output > Channels kısmından 'RGB + Alpha' seçilir yanıtını ver.",
+      "commonMistake": "Render Settings içindeki Frame Rate değerini kompozisyonun kendi kare hızından çok daha yüksek girmek akıcılığı artırmaz, aksine programın aynı kareleri tekrar tekrar çoğaltmasına yol açar.",
+      "textDiagram": "[Çıktı Alma (Export / Render) Karar Şeması]\n  File > Save (.aep) ----------------------> Düzenlenebilir ham proje dosyası\n  File > Export > Add to Render Queue -----> Program içi çıktı\n    |-- Render Settings: Quality=Best | Resolution=Full | Frame Rate=Comp FPS\n    |-- Output Module  : Format=AVI / PNG Seq | Channels=RGB veya RGB+Alpha\n    |-- Output To      : Kayıt yolu ve dosya adı -> [Render]\n  File > Export > Add to Media Encoder ----> Sıkıştırılmış çıktı\n    |-- Format: H.264 (.mp4) / AVI / MPEG / MP3 -> [Kuyruğu Başlat / Enter]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Katmanlı bir Photoshop (.psd) dosyasını görsel efekt programına aktarırken tüm katmanların ayrı ayrı korunup düzenlenebilmesi için Import penceresinde hangi seçenek işaretlenmelidir?",
+      "options": [
+        "Import As: Footage",
+        "Import As: Composition",
+        "Render Queue: Lossless",
+        "Resolution: Quarter"
+      ],
+      "correctIndex": 1,
+      "explanation": "Photoshop ve Illustrator dosyaları Import As açılır listesinden Composition seçilerek aktarılırsa tüm katmanlarıyla ayrı ayrı kullanılabilir; Footage yalnızca tek katman olarak alır."
+    },
+    {
+      "question": "Görsel efekt yazılımında panellerin yerini değiştirdikten veya bazılarını kapattıktan sonra arayüzü varsayılan ilk düzenine geri döndürmek için hangi menü yolu kullanılır?",
+      "options": [
+        "Edit > Keyboard Shortcuts",
+        "File > Export > Add to Render Queue",
+        "Window > Workspace > Default > Reset \"Default\" to Saved Layout",
+        "Composition > Composition Settings"
+      ],
+      "correctIndex": 2,
+      "explanation": "Window > Workspace > Default > Reset \"Default\" to Saved Layout komutu değiştirilmiş tüm panel yerleşimlerini varsayılan düzene geri yükler."
+    },
+    {
+      "question": "Timeline panelinde bir fotoğraf veya video katmanı seçiliyken Toolbar'dan Rectangle (Q) ya da Pen (G) aracıyla sahneye çizim yapıldığında aşağıdakilerden hangisi gerçekleşir?",
+      "options": [
+        "Seçili katman çizilen şekil veya yol sınırlarına göre maskelenir.",
+        "Program otomatik olarak Render Queue penceresini açar.",
+        "Katmanın Frame Rate değeri 24 fps'nin altına düşer.",
+        "Proje dosyası .mp4 formatında dışa aktarılır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Resim veya video katmanı seçiliyken Shape (Q) ya da Pen (G) aracı kullanıldığında yeni bir şekil katmanı yerine seçili katman üzerinde maske oluşturulur."
+    },
+    {
+      "question": "Bir katmanı belirli bir köşesi etrafında döndürmek isteyen bir öğrenci, dönme merkezini değiştirmek için Toolbar'daki hangi aracı kullanmalıdır?",
+      "options": [
+        "Hand Tool (H)",
+        "Pan Behind (Anchor Point) Aracı",
+        "Clone Stamp Aracı",
+        "Roto Brush Tool (Alt+W)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pan Behind (Anchor Point) aracı katmanın hareket ve dönüş merkezini görüntüleyip istenen konuma taşımak için kullanılır."
+    },
+    {
+      "question": "Hazırlanan bir animasyonu düşük dosya boyutunda ve yaygın oynatılabilir .mp4 (H.264) formatında dışa aktarmak için hangi çıktı yolu tercih edilmelidir?",
+      "options": [
+        "File > Save (.aep)",
+        "Edit > Transform > Reset",
+        "File > Export > Add to Adobe Media Encoder Queue",
+        "Window > Preview > Full Screen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Adobe Media Encoder kuyruğunda Format alanından H.264 seçilerek proje .mp4 formatında verimli biçimde render edilir."
+    }
+  ]
+}
