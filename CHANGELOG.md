@@ -2,6 +2,16 @@
 
 BozkırEdu projesindeki tüm önemli güncellemeler ve sürüm notları burada listelenir.
 
+## [1.1.0.5] - 2026-12-03
+
+### Yüksek Grafik Modu, Kod & Cihaz Laboratuvarı ve Yan Bar Animasyonları
+- **Yüksek Grafik Modu (`Siyah / Beyaz` & `Beyaz / Siyah`):** Ayarlar ekranına ana sade arayüzden tamamen izole, varsayılan olarak kapalı gelen 2 yeni monokrom Yüksek Grafik teması eklendi (`src/high-graphics/`). Kapalıyken hiçbir WebGL/Three.js veya stil paketi yüklenmez; açıldığında Three.js WebGL2 3D mimari sahne, GSAP ScrollTrigger üst okuma ilerleme çubuğu ve optik cam/derinlik katmanı devreye girer (`prefers-reduced-motion`, `visibilitychange` ve `webglcontextlost` uyumlu).
+- **Kod & Cihaz Laboratuvarı (`#/kod-lab`):** Yüksek Grafik modu açıkken erişilebilen 3 sekmeli etkileşimli eğitim stüdyosu eklendi:
+  - *Cihaz & Sistem Akışı:* CPU komut döngüsü (Fetch–Decode–Execute), SQL sorgu motoru ve HTTP/TCP ağ paketi akışının adım adım görsel anlatımı.
+  - *Kod Nasıl Çalışır?:* Python, JavaScript ve SQL kodlarının satır satır yürütme ve RAM/değişken durumu takibi.
+  - *Kod Yaz & Hata Bul:* `eval`/`new Function` kullanmayan güvenli statik analiz motoruyla 6 hazır MTAL Bilişim hata ayıklama görevi ve serbest kod denetleme alanı.
+- **Yan Bar Animasyonları:** Masaüstü yan menüsü daraltma/genişletme geçişi (`76px ↔ 240px`) ve mobil çekmece menüsünün açılış/kapanışı (`AnimatePresence` + `motion.aside`) akıcı spring animasyonlarına kavuşturuldu.
+
 ## [1.1.0.2] - 2026-12-03
 
 ### Dokümantasyon, Güvenlik ve CI
