@@ -1,0 +1,231 @@
+/* ==========================================================================
+   BozkırEdu — Yüksek Grafik Modu (Isolated Monochrome Architectural UI)
+   Loaded dynamically ONLY when High Graphics Mode is enabled in Settings.
+   Zero impact on default minimal themes or core stylesheets.
+   ========================================================================== */
+
+:root[data-high-graphics="hg-dark"] {
+  color-scheme: dark;
+  --surface-page: #050506;
+  --surface-subtle: #0e0e11;
+  --surface-elevated: #17171c;
+  --surface-glass: rgba(8, 8, 10, 0.72);
+  --ink-primary: #fafafa;
+  --ink-secondary: #c4c4cc;
+  --ink-muted: #93939e;
+  --border-hairline: rgba(255, 255, 255, 0.13);
+  --border-strong: #ffffff;
+  --inv-bg: #ffffff;
+  --inv-ink: #050506;
+  --inv-muted: #52525b;
+  --dot-color: rgba(255, 255, 255, 0.05);
+
+  --hg-card-bg: rgba(14, 14, 17, 0.76);
+  --hg-card-bg-hover: rgba(22, 22, 27, 0.88);
+  --hg-panel-bg: rgba(11, 11, 14, 0.8);
+  --hg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --hg-rim-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --hg-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.48),
+    0 24px 64px rgba(0, 0, 0, 0.56);
+  --hg-shadow-hover:
+    0 8px 24px rgba(0, 0, 0, 0.58),
+    0 32px 76px rgba(0, 0, 0, 0.68);
+  --hg-spotlight: rgba(255, 255, 255, 0.055);
+}
+
+:root[data-high-graphics="hg-light"] {
+  color-scheme: light;
+  --surface-page: #f6f6f4;
+  --surface-subtle: #ecece9;
+  --surface-elevated: #e2e2de;
+  --surface-glass: rgba(246, 246, 244, 0.76);
+  --ink-primary: #09090b;
+  --ink-secondary: #3f3f46;
+  --ink-muted: #5c5c66;
+  --border-hairline: rgba(9, 9, 11, 0.12);
+  --border-strong: #09090b;
+  --inv-bg: #09090b;
+  --inv-ink: #fafafa;
+  --inv-muted: #a1a1aa;
+  --dot-color: rgba(9, 9, 11, 0.045);
+
+  --hg-card-bg: rgba(255, 255, 255, 0.8);
+  --hg-card-bg-hover: rgba(255, 255, 255, 0.94);
+  --hg-panel-bg: rgba(255, 255, 255, 0.84);
+  --hg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --hg-rim-hover: inset 0 1px 0 rgba(255, 255, 255, 1);
+  --hg-shadow:
+    0 2px 6px rgba(9, 9, 11, 0.04),
+    0 18px 44px rgba(9, 9, 11, 0.07);
+  --hg-shadow-hover:
+    0 4px 12px rgba(9, 9, 11, 0.06),
+    0 26px 56px rgba(9, 9, 11, 0.11);
+  --hg-spotlight: rgba(9, 9, 11, 0.035);
+}
+
+/* Layer the live 3D architectural stage cleanly behind app content */
+:root[data-high-graphics] .app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-high-graphics] body {
+  background-color: var(--surface-page);
+  background-image: none;
+}
+
+/* Elevated frosted architectural surfaces (monochrome luxury, zero slop) */
+:root[data-high-graphics] .panel-frame {
+  background-color: var(--hg-panel-bg);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  box-shadow: var(--hg-rim), var(--hg-shadow);
+}
+
+:root[data-high-graphics] .surface-card {
+  background-color: var(--hg-card-bg);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  box-shadow: var(--hg-rim), var(--hg-shadow);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-high-graphics] .surface-card-interactive:hover {
+    background-color: var(--hg-card-bg-hover);
+    border-color: var(--border-strong);
+    box-shadow: var(--hg-rim-hover), var(--hg-shadow-hover);
+    transform: translateY(-3px);
+  }
+}
+
+:root[data-high-graphics] .glass-header,
+:root[data-high-graphics] aside {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+}
+
+:root[data-high-graphics] footer {
+  background-color: var(--surface-glass) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Display typography polish */
+:root[data-high-graphics] h1 {
+  letter-spacing: -0.032em;
+}
+
+/* Three.js fixed backdrop canvas */
+.hg-stage-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Scroll-linked reading hairline at very top */
+.hg-scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 55;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background-color: var(--border-strong);
+  pointer-events: none;
+}
+
+/* Pointer spotlight (subtle neutral architectural sheen) */
+.hg-spotlight-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--hg-mx, 50%) var(--hg-my, 28%),
+    var(--hg-spotlight),
+    transparent 68%
+  );
+}
+
+/* Floating High Graphics Studio Dock */
+.hg-dock {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+}
+
+.hg-dock-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--hg-panel-bg);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  box-shadow: var(--hg-rim), var(--hg-shadow);
+}
+
+/* CodeLab editor & animated pipeline helpers */
+.hg-code-editor {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+@media (pointer: coarse) {
+  .hg-code-editor {
+    font-size: 16px;
+  }
+}
+
+.hg-node-active {
+  border-color: var(--border-strong) !important;
+  background-color: var(--inv-bg) !important;
+  color: var(--inv-ink) !important;
+  box-shadow: var(--hg-shadow-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-spotlight-layer {
+    display: none;
+  }
+  :root[data-high-graphics] .surface-card-interactive:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .hg-stage-canvas,
+  .hg-scroll-bar,
+  .hg-spotlight-layer,
+  .hg-dock {
+    display: none !important;
+  }
+  :root[data-high-graphics] .panel-frame,
+  :root[data-high-graphics] .surface-card {
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}
