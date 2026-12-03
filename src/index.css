@@ -148,6 +148,131 @@
   );
 }
 
+/* Preset 6: Kuzey Mavisi (Arktik Koyu) */
+:root[data-preset="nordic"] {
+  color-scheme: dark;
+  --surface-page: #111821;
+  --surface-subtle: #18222e;
+  --surface-elevated: #212e3e;
+  --surface-glass: rgba(17, 24, 33, 0.85);
+  --ink-primary: #eef4fa;
+  --ink-secondary: #bfd0e0;
+  --ink-muted: #95aec5;
+  --border-hairline: #5c7691;
+  --border-strong: #8ecae6;
+  --inv-bg: #8ecae6;
+  --inv-ink: #0c131b;
+  --inv-muted: #1f3c4f;
+  --dot-color: rgba(142, 202, 230, 0.085);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(142, 202, 230, 0.075) 6px,
+    rgba(142, 202, 230, 0.075) 7px
+  );
+}
+
+/* Preset 7: Çam Atölyesi (Botanik Koyu) */
+:root[data-preset="forest"] {
+  color-scheme: dark;
+  --surface-page: #111a14;
+  --surface-subtle: #18241c;
+  --surface-elevated: #203026;
+  --surface-glass: rgba(17, 26, 20, 0.85);
+  --ink-primary: #edf5ee;
+  --ink-secondary: #bdd3c2;
+  --ink-muted: #93b09b;
+  --border-hairline: #5d7865;
+  --border-strong: #a8d5b0;
+  --inv-bg: #a8d5b0;
+  --inv-ink: #0d1710;
+  --inv-muted: #21402a;
+  --dot-color: rgba(168, 213, 176, 0.085);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(168, 213, 176, 0.075) 6px,
+    rgba(168, 213, 176, 0.075) 7px
+  );
+}
+
+/* Preset 8: Sütlü Kahve (Sıcak Aydınlık) */
+:root[data-preset="latte"] {
+  color-scheme: light;
+  --surface-page: #f5eee6;
+  --surface-subtle: #ebe1d5;
+  --surface-elevated: #e1d3c2;
+  --surface-glass: rgba(245, 238, 230, 0.86);
+  --ink-primary: #291e16;
+  --ink-secondary: #4b382b;
+  --ink-muted: #6a5240;
+  --border-hairline: #8b7663;
+  --border-strong: #362519;
+  --inv-bg: #362519;
+  --inv-ink: #f8f2ea;
+  --inv-muted: #d4c3b2;
+  --dot-color: rgba(41, 30, 22, 0.075);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(41, 30, 22, 0.055) 6px,
+    rgba(41, 30, 22, 0.055) 7px
+  );
+}
+
+/* Preset 9: Grafit Stüdyo (Soğuk Aydınlık) */
+:root[data-preset="slate"] {
+  color-scheme: light;
+  --surface-page: #f2f5f8;
+  --surface-subtle: #e6ecf2;
+  --surface-elevated: #d9e2ec;
+  --surface-glass: rgba(242, 245, 248, 0.86);
+  --ink-primary: #131c26;
+  --ink-secondary: #324356;
+  --ink-muted: #4b5f75;
+  --border-hairline: #72859a;
+  --border-strong: #1c2b3c;
+  --inv-bg: #1c2b3c;
+  --inv-ink: #f4f7fa;
+  --inv-muted: #bac8d8;
+  --dot-color: rgba(19, 28, 38, 0.075);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(19, 28, 38, 0.055) 6px,
+    rgba(19, 28, 38, 0.055) 7px
+  );
+}
+
+/* Preset 10: Gece Kehribarı (Sıcak Koyu) */
+:root[data-preset="amber"] {
+  color-scheme: dark;
+  --surface-page: #14100c;
+  --surface-subtle: #1e1812;
+  --surface-elevated: #292118;
+  --surface-glass: rgba(20, 16, 12, 0.86);
+  --ink-primary: #faf0e1;
+  --ink-secondary: #dbc4a4;
+  --ink-muted: #b69b75;
+  --border-hairline: #7b6651;
+  --border-strong: #f0b865;
+  --inv-bg: #f0b865;
+  --inv-ink: #171008;
+  --inv-muted: #473114;
+  --dot-color: rgba(240, 184, 101, 0.085);
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(240, 184, 101, 0.075) 6px,
+    rgba(240, 184, 101, 0.075) 7px
+  );
+}
+
 [data-theme-switching] *,
 [data-theme-switching] *::before,
 [data-theme-switching] *::after {

@@ -4,118 +4,158 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Mobil Uygulamalar",
   "unitNumber": 3,
-  "title": "Ekranlar Arası Geçiş, Durum Yönetimi ve Etkileşim",
-  "estimatedMinutes": 30,
+  "title": "Temel Komutlar",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Bileşenlere Erişim: ViewBinding ve Tıklama Olayları",
-      "coreIdea": "XML dosyasında tasarlanan bir butona veya metin kutusuna Kotlin kodundan ulaşmak gerekir. Eski yöntem olan findViewById() yanlış id yazıldığında çalışma anında çökme riski taşırken, modern yöntem olan ViewBinding her layout dosyası için otomatik ve tip güvenli bir bağlama sınıfı üretir (örneğin ActivityMainBinding). Böylece var olmayan bir bileşene erişmek derleme aşamasında yakalanır ve null güvenliği sağlanır. Etkileşim ise setOnClickListener { ... } gibi olay dinleyicileriyle (Event Listeners) kurulur; kullanıcı butona dokunduğunda kod bloğu tetiklenir.",
-      "examTip": "Uygulama sınavlarında findViewById yerine ViewBinding'in tercih edilme sebebini sorarlarsa iki kelimeyi mutlaka yaz: 'Null güvenliği (null safety) ve tip güvenliği (type safety)'.",
-      "codeExample": "class MainActivity : AppCompatActivity() {\n    private lateinit var binding: ActivityMainBinding\n\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        binding = ActivityMainBinding.inflate(layoutInflater)\n        setContentView(binding.root)\n\n        binding.btnHesapla.setOnClickListener {\n            val ad = binding.edtAd.text.toString().trim()\n            if (ad.isEmpty()) {\n                binding.edtAd.error = \"Ad alanı boş bırakılamaz\"\n            } else {\n                binding.txtSonuc.text = \"Merhaba, $ad!\"\n            }\n        }\n    }\n}",
-      "commonMistakes": [
-        "ViewBinding kullanırken setContentView(R.layout.activity_main) yazıp binding.root vermeyi unutmak (tıklama olayları çalışmaz!).",
-        "EditText.text değerini doğrudan String sanıp .toString() çağırmamak (EditText.text Editable tipindedir).",
-        "Kullanıcı girdisini alırken trim() ve boş kontrolü yapmayıp sayısal dönüşümde NumberFormatException almak."
-      ]
+      "heading": "Veri Kavramı, Değişken Yapısı, Tanımlama ve Değer Atama",
+      "coreIdea": "Mobil uygulamalarda kullanıcı adı, sepet tutarı, puan veya giriş durumu gibi işlenmeye hazır her ham bilgiye veri adı verilir. Uygulama çalışırken bu verileri cihazın geçici belleğinde (RAM) saklamak ve gerektiğinde güncellemek için değişkenler kullanılır. Java statik tipli bir dil olduğundan bir değişken tanımlanırken önce veri tipi, ardından benzersiz değişken adı yazılır; eşittir (`=`) operatörüyle ilk değer atanır. Aynı değişkenin değeri program akışı boyunca tipiyle uyumlu yeni verilerle değiştirilebilir.",
+      "bulletPoints": [
+        "Değişken tanımlama temel sözdizimi `veriTipi degiskenAdi = deger;` biçimindedir ve her deyim noktalı virgül (`;`) ile biter.",
+        "Değişken önce tanımlanıp (`int puan;`) değeri daha sonraki bir satırda (`puan = 85;`) atanabilir.",
+        "Aynı veri tipindeki birden çok değişken virgülle ayrılarak tek satırda tanımlanabilir (`int x = 5, y = 10;`).",
+        "Yerel (metot içi) değişkenler okunmadan önce mutlaka bir başlangıç değeri almalıdır; aksi halde derleyici hata verir."
+      ],
+      "examTip": "Kod izleme sorularında bir değişkene yeni değer atandığında önceki değerin silinip yerine yenisinin yazıldığını adım adım tablo çıkararak takip et.",
+      "commonMistake": "Java'da metot içinde tanımlanan bir değişkene ilk değer atamadan onu ekrana yazdırmaya veya hesaplamada kullanmaya çalışmak.",
+      "codeExample": "// Değişken tanımlama ve ilk değer atama\nint ogrenciSayisi = 28;\ndouble dersOrtalamasi = 84.5;\nString sinifAdi = \"11-B\";\n\n// Mevcut değişkenin değerini güncelleme\nogrenciSayisi = 30;\ndersOrtalamasi = dersOrtalamasi + 2.5;"
     },
     {
-      "heading": "Intent ile Ekranlar Arası Geçiş ve Veri Taşıma",
-      "coreIdea": "Mobil uygulamalar birden çok ekrandan (Activity) oluşur. Bir ekrandan diğerine geçmek ve veri aktarmak için Intent mekanizması kullanılır. Açık (Explicit) Intent, hedef sınıfı doğrudan belirterek uygulama içi geçiş yapar: Intent(this, DetayActivity::class.java). Veri taşımak için putExtra(\"anahtar\", deger) metoduyla bilgi eklenir, hedef ekranda ise intent.getStringExtra(\"anahtar\") veya getIntExtra(\"anahtar\", 0) ile okunur. Örtük (Implicit) Intent ise 'bir web sayfasını aç' veya 'paylaş' gibi işi cihazdaki uygun bir dış uygulamaya devreder.",
-      "examTip": "Yazılılarda 'Explicit Intent ve Implicit Intent farkı nedir?' sorusu sık sorulur. Explicit uygulama içi hedef sınıfı doğrudan açar; Implicit ise ACTION_VIEW veya ACTION_SEND gibi bir eylem belirterek uygun dış uygulamayı başlatır.",
-      "codeExample": "// 1. Ekranda veri göndererek geçiş yapma\nval intent = Intent(this, DetayActivity::class.java)\nintent.putExtra(\"ogrenci_ad\", \"Elif Yılmaz\")\nintent.putExtra(\"sinif\", 11)\nstartActivity(intent)\n\n// 2. Ekranda (DetayActivity onCreate içinde) veriyi okuma\nval ad = intent.getStringExtra(\"ogrenci_ad\") ?: \"Bilinmiyor\"\nval sinif = intent.getIntExtra(\"sinif\", 0)\nbinding.txtBilgi.text = \"$ad - $sinif. Sınıf\"",
-      "commonMistakes": [
-        "putExtra ile gönderilen anahtar ismiyle getStringExtra'da okunan anahtar ismini farklı yazmak (büyük/küçük harf duyarlıdır).",
-        "Veri gönderirken Int koyup alırken getStringExtra ile okumaya çalışmak (varsayılan/null değer döner).",
-        "Yeni açılan Activity'yi AndroidManifest.xml içine eklemeyi unutmak ve ActivityNotFoundException hatası almak."
-      ]
+      "heading": "İlkel (Primitive) Veri Tipleri",
+      "coreIdea": "Java'da doğrudan belleğin hızlı bölümünde (stack) değerin kendisini tutan sekiz adet ilkel (primitive) veri tipi bulunur. Tam sayılar için bellek boyutuna göre `byte`, `short`, `int` ve `long`; ondalıklı sayılar için `float` ve `double`; tek bir karakter saklamak için tek tırnakla yazılan `char`; yalnızca `true` veya `false` mantıksal sonucunu tutmak içinse `boolean` tipi kullanılır. Mobil cihazlarda bellek verimliliği için verinin aralığına uygun tipi seçmek önemlidir.",
+      "bulletPoints": [
+        "Tam sayı tipleri küçükten büyüğe: `byte` (1 bayt, -128..127), `short` (2 bayt), `int` (4 bayt, en yaygın) ve `long` (8 bayt, sonuna `L` eklenir).",
+        "Ondalıklı sayılarda `float` (4 bayt) değerlerinin sonuna `f` harfi konur (`3.14f`); `double` (8 bayt) daha yüksek hassasiyet sunar ve varsayılan ondalıklı tiptir.",
+        "`char` tipi yalnızca tek bir Unicode karakteri tutar ve tek tırnak (`'A'`, `'5'`) içinde yazılır.",
+        "`boolean` tipi yalnızca `true` (doğru) veya `false` (yanlış) değerlerini alır; karar ve döngü yapılarının temelidir."
+      ],
+      "examTip": "Yazılı sınavlarda `float` sonundaki `f` ve `long` sonundaki `L` ekleri ile `char` için tek tırnak (`'A'`), `String` için çift tırnak (`\"A\"`) farkı sıkça tuzak olarak sorulur.",
+      "commonMistake": "`float oran = 2.5;` yazıp `f` ekini unutmak (derleyici `2.5` değerini `double` saydığı için hata verir) ya da `char` değerini çift tırnakla yazmak.",
+      "textDiagram": "JAVA İLKEL (PRIMITIVE) VERİ TİPLERİ TABLOSU\n+---------+-------+---------------------------------------+\n| Tip     | Boyut | Kullanım / Örnek                      |\n+---------+-------+---------------------------------------+\n| byte    | 1 B   | Küçük tam sayı (-128..127) -> 45      |\n| short   | 2 B   | Orta tam sayı -> 12500                |\n| int     | 4 B   | Standart tam sayı -> 2025             |\n| long    | 8 B   | Çok büyük tam sayı -> 9000000000L     |\n| float   | 4 B   | Tek duyarlıklı ondalık -> 18.5f       |\n| double  | 8 B   | Çift duyarlıklı ondalık -> 99.95      |\n| char    | 2 B   | Tek karakter -> 'K'                   |\n| boolean | 1 bit | Mantıksal durum -> true / false       |\n+---------+-------+---------------------------------------+"
     },
     {
-      "heading": "Durum Yönetimi (State Management) ve Ekran Döndürme",
-      "coreIdea": "Bir kullanıcı form doldururken veya sayaç artırırken telefonu yan çevirdiğinde Android varsayılan olarak Activity'yi yok edip (onDestroy) yeni ekran yönüyle baştan kurar (onCreate). Eğer veriler yalnızca sıradan bir değişkende tutuluyorsa ekran döndüğünde sıfırlanır! Küçük arayüz verileri onSaveInstanceState ile kurtarılabilir; ancak kalıcı ve temiz çözüm ViewModel kullanmaktır. ViewModel, Activity yeniden oluşturulsa bile yaşamaya devam eden bir veri tutucudur. LiveData veya StateFlow ile birleştirildiğinde veri değiştiğinde arayüz otomatik güncellenir.",
-      "examTip": "Sınavda 'Telefon yan çevrildiğinde sayaç neden sıfırlanır ve ViewModel bunu nasıl çözer?' sorusu gelirse: Yapılandırma değişikliğinde Activity yeniden yaratılır, ViewModel ise yaşam döngüsünden bağımsız olarak veriyi korur cevabını ver.",
-      "textDiagram": "EKRAN DÖNDÜRMEDE DURUM KORUMA\n[Activity v1] --(Ekran Döndü)--> onDestroy() --> [Activity v2 (Yeni)]\n      |                                                  ^\n      +----------> [ ViewModel (Yaşamaya Devam Eder) ] --+\n                   (Sayaç / Liste / Form Durumu Korunur)",
-      "codeExample": "class SayacViewModel : ViewModel() {\n    private val _sayac = MutableLiveData(0)\n    val sayac: LiveData<Int> = _sayac\n\n    fun artir() {\n        _sayac.value = (_sayac.value ?: 0) + 1\n    }\n}\n\n// Activity içinde gözlemleme:\n// viewModel.sayac.observe(this) { deger -> binding.txtSayac.text = deger.toString() }",
-      "commonMistakes": [
-        "ViewModel içinde Activity veya View referansı (context) tutmak (bellek sızıntısına yol açar!).",
-        "Veri akışını MutableLiveData olarak dışarı açıp arayüzün yanlışlıkla veriyi değiştirmesine izin vermek."
-      ]
+      "heading": "Referans Veri Tipleri ve Sabitler (final)",
+      "coreIdea": "İlkel tiplerin aksine referans veri tipleri bellekte değerin kendisini değil, nesnenin bulunduğu bellek adresini (referansını) tutar. Android projelerinde en sık kullanılan referans tipleri metin saklayan `String`, birden fazla veriyi tutan diziler (`int[]`, `String[]`) ve `Button`, `TextView` gibi sınıflardan üretilen nesnelerdir. Program boyunca hiç değişmemesi gereken değerler (örneğin KDV oranı, PI sayısı veya sabit uygulama anahtarları) ise `final` anahtar sözcüğü ile sabit olarak tanımlanır.",
+      "bulletPoints": [
+        "`String` bir ilkel tip değil sınıftır; baş harfi büyük yazılır, metinler çift tırnak (`\"...\"`) içinde verilir ve `.length()`, `.equals()` gibi hazır metotlara sahiptir.",
+        "Referans değişkenler henüz bir nesneye işaret etmiyorsa `null` değerini alabilir; `null` referans üzerinden metot çağırmak uygulamayı çökertir.",
+        "`final` ile tanımlanan bir sabite yalnızca bir kez değer atanır; sonradan değiştirilmeye çalışılırsa derleme hatası oluşur.",
+        "Farklı sayısal tipler arası geçişte küçükten büyüğe (`int -> double`) otomatik, büyükten küçüğe (`double -> int`) ise açık tip dönüşümü (`(int) sayi`) yapılır."
+      ],
+      "examTip": "Sınavda iki `String` değerini karşılaştırırken `==` yerine `.equals()` kullanılması gerektiği ve `final` sabitine ikinci kez atama yapılırsa derleme hatası çıkacağı mutlaka bilinmelidir.",
+      "commonMistake": "Sabit olarak `final double KDV = 0.20;` tanımladıktan sonra alt satırda `KDV = 0.18;` yazarak değerini değiştirmeye çalışmak.",
+      "codeExample": "// Referans tipler\nString okulAdi = \"Bilişim MTAL\";\nint[] yaziliNotlari = {75, 88, 92};\n\n// Sabit tanımlama (sonradan değiştirilemez)\nfinal double PI_SAYISI = 3.14159;\nfinal int MAKSIMUM_DENEME = 3;\n\n// Açık tip dönüşümü (casting) ve String'den sayıya çevirme\nint tamDeger = (int) 19.8;           // Sonuç: 19\nint yas = Integer.parseInt(\"17\");    // Metni tam sayıya çevirir"
     },
     {
-      "heading": "Fragment ve Alt Gezinme (Navigation) Mantığı",
-      "coreIdea": "Modern uygulamalarda her sekme için ayrı Activity açmak yerine tek bir Ana Activity içinde alt parçalar (Fragment) değiştirilir. Fragment, kendi arayüzüne ve yaşam döngüsüne sahip modüler bir ekran parçasıdır; örneğin alt gezinme çubuğundaki (BottomNavigationView) Ana Sayfa, Arama ve Profil sekmelerinin her biri birer Fragment olabilir. Jetpack Navigation bileşeniyle ekranlar arası geçişler görsel bir grafik (nav_graph.xml) üzerinde tanımlanır ve geri tuşu (Back Stack) yönetimi otomatik olarak düzenli çalışır.",
-      "examTip": "Activity ve Fragment farkı sorulduğunda: Activity uygulamanın bağımsız tam ekran penceresidir; Fragment ise mutlaka bir Activity içinde yaşayan, yeniden kullanılabilir modüler ekran bölümüdür.",
-      "textDiagram": "TEK ACTIVITY - ÇOK FRAGMENT MİMARİSİ\n+-----------------------------------+\n| MainActivity                      |\n|  +-----------------------------+  |\n|  | FragmentContainerView       |  |\n|  |  [AnaSayfaFragment]   <--+  |  |\n|  |  [DerslerFragment]    <--+  |  |\n|  +--------------------------|--+  |\n|  [Ana]   [Dersler]  [Profil]|     |\n|       BottomNavigationView        |\n+-----------------------------------+",
-      "commonMistakes": [
-        "Fragment içinde context gerektiğinde doğrudan 'this' yazmak (Activity yerine requireContext() kullanılmalıdır).",
-        "Fragment'ın onCreateView içinde oluşturduğu binding nesnesini onDestroyView içinde null yapmayı unutmak."
-      ]
+      "heading": "Java ve Android İsimlendirme Kuralları (camelCase, PascalCase)",
+      "coreIdea": "Kodun hem geliştirici hem de ekip arkadaşları tarafından kolay okunabilmesi için hem dilin zorunlu kurallarına hem de evrensel yazım standartlarına (naming conventions) uyulmalıdır. Java büyük/küçük harf duyarlıdır (`not` ile `Not` iki farklı değişkendir). Zorunlu kurallar derleyicinin kabul ettiği sözdizimini belirlerken; değişken ve metotlarda `camelCase`, sınıflarda `PascalCase`, sabitlerde `UPPER_SNAKE_CASE` kullanımı profesyonel kod kalitesinin temelidir.",
+      "bulletPoints": [
+        "Değişken adları harf, `_` veya `$` ile başlayabilir; kesinlikle rakamla başlayamaz (`1sinav` geçersizdir) ve boşluk içeremez.",
+        "Java'nın ayrılmış anahtar sözcükleri (`int`, `class`, `if`, `final`, `return` vb.) değişken adı olarak kullanılamaz.",
+        "Değişken, metot ve XML bileşen kimliklerinde `camelCase` kullanılır: ilk kelime küçük, sonraki kelimelerin baş harfi büyüktür (`ogrenciNotu`, `btnHesapla`).",
+        "Sınıf adlarında `PascalCase` (her kelimenin ilk harfi büyük: `MainActivity`, `OgrenciKarti`), `final` sabitlerde ise tümü büyük harf ve alt çizgi (`KDV_ORANI`) tercih edilir.",
+        "Türkçe karakterler (`ç, ğ, ı, ö, ş, ü`) yerine İngilizce alfabe harfleri kullanmak çapraz platform ve derleme sorunlarını önler."
+      ],
+      "examTip": "Çoktan seçmeli sorularda hangisinin geçerli veya standartlara uygun değişken adı olduğu sorulur; boşluk, tire (`-`), baştaki rakam ve anahtar kelimeleri hemen ele.",
+      "commonMistake": "Değişken adında tire işareti (`ogrenci-notu`) kullanarak çıkarma operatörüyle çakışma yaratmak veya `MainActivity` gibi sınıf adını küçük harfle başlatmak.",
+      "textDiagram": "JAVA İSİMLENDİRME STANDARTLARI\n+------------------+------------------+-------------------------+\n| Öğe              | Kural            | Doğru Örnek             |\n+------------------+------------------+-------------------------+\n| Sınıf (Class)    | PascalCase       | MainActivity, UrunKart  |\n| Değişken / Metot | camelCase        | toplamTutar, notHesapla |\n| Sabit (final)    | UPPER_SNAKE_CASE | MAKS_PENS, PI_SAYISI    |\n| XML Dosya / res  | snake_case       | activity_main, ic_logo  |\n+------------------+------------------+-------------------------+\nGeçersiz: 2not, ad soyad, toplam-fiyat, class, int"
     },
     {
-      "heading": "Kullanıcı Geri Bildirimi: Toast, Snackbar ve AlertDialog",
-      "coreIdea": "Kullanıcı bir işlem yaptığında arayüz sessiz kalmamalı, anlaşılır bir geri bildirim vermelidir. Toast, ekranın alt kısmında kısa süre görünüp kaybolan basit bilgi mesajıdır ('Kayıt eklendi'). Snackbar ise Toast'a benzer ama üzerinde 'Geri Al' gibi bir aksiyon butonu barındırabilir. Kritik kararlarda (örneğin 'Bu kaydı silmek istediğinize emin misiniz?') kullanıcının onayını almak için AlertDialog penceresi açılır.",
-      "examTip": "Pratik sınavlarda silme işlemi öncesi mutlaka AlertDialog ile onay istemek ve işlem sonrası Toast veya Snackbar göstermek iyi kullanıcı deneyimi puanı kazandırır.",
-      "codeExample": "// Toast ile hızlı bildirim\nToast.makeText(this, \"Not kaydedildi\", Toast.LENGTH_SHORT).show()\n\n// AlertDialog ile silme onayı\nAlertDialog.Builder(this)\n    .setTitle(\"Kayıt Silme\")\n    .setMessage(\"Seçili öğrenci kaydı silinsin mi?\")\n    .setPositiveButton(\"Evet\") { _, _ -> /* silme işlemi */ }\n    .setNegativeButton(\"Vazgeç\", null)\n    .show()",
-      "commonMistakes": [
-        "Toast.makeText(...) veya AlertDialog.Builder(...) yazdıktan sonra sondaki .show() çağrısını unutmak.",
-        "Kritik silme işlemlerini onay penceresi sormadan tek dokunuşla gerçekleştirmek."
-      ]
+      "heading": "Aritmetik ve Atama Operatörleri",
+      "coreIdea": "Veriler üzerinde matematiksel hesaplamalar yapmak ve çıkan sonuçları değişkenlere aktarmak için aritmetik ve atama operatörleri kullanılır. Dört temel işlem (`+`, `-`, `*`, `/`) yanında bölmeden kalanı veren mod alma (`%`) ile birer artırma/azaltma (`++`, `--`) operatörleri günlük Android kodlamasının vazgeçilmezidir. Bileşik atama operatörleri (`+=`, `-=`, `*=`, `/=`, `%=`) ise mevcut değişken üzerinde işlem yapıp sonucu tekrar aynı değişkene kısa yoldan yazar.",
+      "bulletPoints": [
+        "İki `int` sayının bölümü (`7 / 2`) tam sayı sonucu (`3`) verir; ondalıklı sonuç (`3.5`) için sayılardan en az biri `double` olmalıdır (`7.0 / 2`).",
+        "Mod operatörü (`%`) tam bölmeden kalanı verir; bir sayının tek/çift kontrolü (`sayi % 2 == 0`) için sıkça kullanılır.",
+        "`++` değişkeni 1 artırır, `--` 1 azaltır: `++x` (önce artır sonra kullan) ile `x++` (önce kullan sonra artır) arasında işlem sırası farkı vardır.",
+        "`puan += 10;` ifadesi `puan = puan + 10;` ile birebir aynı sonucu üretir ve kodu sadeleştirir."
+      ],
+      "examTip": "Çıktı tahmin sorularında tam sayı bölmesi (`9 / 2 = 4`) ile `++x` / `x++` ön-artırma son-artırma farkına çok dikkat et; en çok puan kaybettiren ayrıntı budur.",
+      "commonMistake": "Ortalama hesaplarken `(not1 + not2) / 2` yazıp iki tam sayının bölünmesi sonucu virgülden sonraki kısmı kaybetmek.",
+      "codeExample": "int a = 15, b = 4;\nint bolum = a / b;          // 3 (tam sayı bölmesi)\nint kalan = a % b;          // 3 (mod alma)\ndouble gercekBolum = (double) a / b; // 3.75\n\nint skor = 10;\nskor += 5;                  // skor artık 15\nint once = ++skor;          // skor 16 olur, once = 16\nint sonra = skor++;         // sonra = 16, ardından skor 17 olur"
+    },
+    {
+      "heading": "Karşılaştırma ve Mantıksal Operatörler",
+      "coreIdea": "Uygulamanın kullanıcı verilerine göre doğru karar verebilmesi için değerleri kıyaslaması ve birden fazla koşulu birleştirmesi gerekir. Karşılaştırma operatörleri (`==`, `!=`, `>`, `<`, `>=`, `<=`) iki değeri kıyaslayarak her zaman `boolean` (`true` veya `false`) sonuç üretir. Mantıksal operatörler (`&&` VE, `||` VEYA, `!` DEĞİL) ise birden fazla `boolean` ifadeyi tek bir doğruluk sonucuna bağlar; örneğin hem şifre doğru hem de hesap aktifse girişe izin vermek gibi.",
+      "bulletPoints": [
+        "`==` eşitliği, `!=` eşit olmamayı kontrol eder; tek `=` ise karşılaştırma değil atama operatörüdür.",
+        "`&&` (VE) operatöründe tüm koşullar `true` ise sonuç `true` olur; biri bile `false` ise sonuç `false` döner.",
+        "`||` (VEYA) operatöründe koşullardan en az birinin `true` olması sonucun `true` olması için yeterlidir.",
+        "`!` (DEĞİL) operatörü mantıksal değeri tersine çevirir (`!true` -> `false`, `!false` -> `true`)."
+      ],
+      "examTip": "Mantıksal ifade değerlendirme sorularında işlem önceliği sırasını unutma: önce parantezler, sonra `!`, ardından `&&`, en son `||` değerlendirilir.",
+      "commonMistake": "Eşitlik kontrolü yaparken `==` yerine tek `=` yazmak veya iki metni `sifre == \"1234\"` şeklinde kıyaslamak (metinlerde `sifre.equals(\"1234\")` kullanılmalıdır).",
+      "textDiagram": "MANTIKSAL OPERATÖR DOĞRULUK TABLOSU\n+-------+-------+----------+----------+-------+\n|   A   |   B   |  A && B  |  A || B  |  !A   |\n+-------+-------+----------+----------+-------+\n| true  | true  |   true   |   true   | false |\n| true  | false |   false  |   true   | false |\n| false | true  |   false  |   true   | true  |\n| false | false |   false  |   false  | true  |\n+-------+-------+----------+----------+-------+"
+    },
+    {
+      "heading": "Hata Ayıklama ve Hata Düzeltme: Logcat, Breakpoint ve Watch",
+      "coreIdea": "Kod yazmak kadar hataları hızlıca bulup düzeltmek de mobil geliştiricinin temel becerisidir. Yazılımda hatalar genel olarak üç gruba ayrılır: derleyicinin kırmızı çizgiyle hemen yakaladığı sözdizimi (syntax) hataları, uygulama çalışırken çökmeye yol açan çalışma zamanı (runtime) hataları ve programın çökmeden yanlış sonuç ürettiği mantık hataları. Android Studio bu hataları bulmak için sistem ve uygulama kayıtlarını gösteren Logcat panelini, kodu belirli satırda durduran Durak Noktasını (Breakpoint) ve değişken değerlerini canlı izleyen Watch aracını sunar.",
+      "bulletPoints": [
+        "Logcat panelinde `Log.d()` (Debug), `Log.i()` (Info), `Log.w()` (Warning) ve `Log.e()` (Error) metotlarıyla etiketli kayıtlar yazdırılıp filtrelenebilir.",
+        "Durak Noktası (Breakpoint), kod satır numarasının yanına tıklanarak konan kırmızı noktadır; uygulama Debug (böcek simgesi) modunda çalıştırıldığında o satırda duraklar.",
+        "Değişken İzleme (Watch) paneli sayesinde hata ayıklama sırasında belirli değişkenlerin veya ifadelerin (`toplam / adet` gibi) her adımda nasıl değiştiği canlı izlenir.",
+        "Step Over (F8) mevcut satırı çalıştırıp sonraki satıra geçer; Step Into (F7) çağrılan metodun içine girerek ayrıntılı inceleme sağlar.",
+        "Çalışma zamanı hatalarında (`NullPointerException`, `NumberFormatException` vb.) Logcat içindeki kırmızı istisna yığını (Stack Trace) hatanın tam sınıf ve satır numarasını gösterir."
+      ],
+      "examTip": "Sınavda sözdizimi hatası, çalışma zamanı hatası ve mantık hatası örnekleri verilir; örneğin boş `EditText` içeriğini `Integer.parseInt(\"\")` ile çevirmek çalışma zamanı (`NumberFormatException`) hatasıdır.",
+      "commonMistake": "Koduna Breakpoint koyduktan sonra uygulamayı Debug yerine normal Run (▶) tuşuyla başlatıp programın neden duraklamadığına şaşırmak.",
+      "codeExample": "String giris = edtSayi.getText().toString().trim();\nLog.d(\"HESAP_TAKIP\", \"Kullanıcı girişi: \" + giris);\n\nif (!giris.isEmpty()) {\n    int deger = Integer.parseInt(giris);\n    int karesi = deger * deger; // Bu satıra Breakpoint koyup Watch ile izle\n    Log.i(\"HESAP_TAKIP\", \"Hesaplanan kare: \" + karesi);\n} else {\n    Log.w(\"HESAP_TAKIP\", \"Boş veri girildi, işlem atlandı.\");\n}"
     }
   ],
   "quickCheck": [
     {
-      "question": "Android projelerinde findViewById() yerine ViewBinding kullanılmasının en önemli avantajı aşağıdakilerden hangisidir?",
+      "question": "Aşağıdaki Java ilkel veri tipi tanımlamalarından hangisi derleme hatası vermeden doğru şekilde çalışır?",
       "options": [
-        "İnternet bağlantısı olmadan sunucudan veri çekebilmesi",
-        "XML bileşenlerine derleme zamanında tip güvenli ve null güvenli erişim sağlaması",
-        "AndroidManifest.xml dosyasını tamamen ortadan kaldırması",
-        "Uygulama dosya boyutunu her zaman 1 MB'ın altına düşürmesi"
-      ],
-      "correctIndex": 1,
-      "explanation": "ViewBinding her layout dosyası için derleme anında bağlama sınıfı ürettiğinden yanlış ID veya yanlış bileşen türü kaynaklı çalışma zamanı çökmelerini önler."
-    },
-    {
-      "question": "Bir ekrandan diğerine geçerken putExtra(\"puan\", 95) ile gönderilen tamsayı değerini hedef Activity içinde doğru şekilde okumak için hangi kod yazılmalıdır?",
-      "options": [
-        "val puan = intent.getStringExtra(\"puan\")",
-        "val puan = intent.getIntExtra(\"puan\", 0)",
-        "val puan = binding.puan.text",
-        "val puan = startActivity(\"puan\")"
-      ],
-      "correctIndex": 1,
-      "explanation": "putExtra ile Int türünde gönderilen veri, hedef ekranda yine aynı anahtar ve uygun tip metodu olan getIntExtra(\"anahtar\", varsayilanDeger) ile okunur."
-    },
-    {
-      "question": "Kullanıcı ekranı dikeyden yataya çevirdiğinde sayaç veya liste verilerinin kaybolmasını önlemek için kullanılan Jetpack mimari bileşeni hangisidir?",
-      "options": [
-        "Toast",
-        "ViewModel",
-        "ImageView",
-        "Implicit Intent"
-      ],
-      "correctIndex": 1,
-      "explanation": "ViewModel, ekran döndürme gibi yapılandırma değişikliklerinde Activity yeniden oluşturulsa bile verileri bellekte korur."
-    },
-    {
-      "question": "Aşağıdakilerden hangisi bir örtük (Implicit) Intent kullanımına örnektir?",
-      "options": [
-        "MainActivity içinden DetayActivity sınıfını açmak",
-        "Bir internet adresini cihazdaki varsayılan tarayıcıda açmak (ACTION_VIEW)",
-        "ViewBinding ile buton metnini değiştirmek",
-        "onPause metodunun içinde müzik çaları duraklatmak"
-      ],
-      "correctIndex": 1,
-      "explanation": "Örtük (Implicit) Intent belirli bir sınıf adı vermez; gerçekleştirilecek eylemi (örneğin ACTION_VIEW ile URL açma) bildirir ve Android uygun uygulamayı açar."
-    },
-    {
-      "question": "Aşağıdaki kod parçasında Toast mesajının ekranda hiç görünmemesinin sebebi nedir?\nToast.makeText(this, \"İşlem başarılı\", Toast.LENGTH_SHORT)",
-      "options": [
-        "Metin çok kısadır.",
-        "LENGTH_SHORT yerine sıfır yazılmalıdır.",
-        "Sonunda .show() metodu çağrılmamıştır.",
-        "this yerine null yazılmalıdır."
+        "`float kdv = 0.20;`",
+        "`char harf = \"A\";`",
+        "`boolean aktifMi = true;`",
+        "`byte skor = 300;`"
       ],
       "correctIndex": 2,
-      "explanation": "Toast.makeText() yalnızca Toast nesnesini hazırlar; ekranda görüntülenmesi için mutlaka .show() metodu çağrılmalıdır."
+      "explanation": "`boolean` yalnızca `true` veya `false` alır ve doğru tanımlanmıştır. `float` için `0.20f` gerekir, `char` tek tırnakla (`'A'`) yazılır, `byte` ise en fazla 127 değerini tutabilir."
+    },
+    {
+      "question": "Java isimlendirme kurallarına ve standartlarına göre bir değişken adı olarak aşağıdakilerden hangisi hem geçerli hem de `camelCase` standardına uygundur?",
+      "options": [
+        "1donemNotu",
+        "donem-notu",
+        "donemNotu",
+        "Donem Notu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Değişken adları rakamla başlayamaz, tire ve boşluk içeremez; `donemNotu` hem geçerli hem de standart `camelCase` biçimindedir."
+    },
+    {
+      "question": "`int x = 11; int y = 4;` tanımlamalarından sonra `int sonuc = (x / y) + (x % y);` satırı çalıştırıldığında `sonuc` değişkeninin değeri kaç olur?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "2"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tam sayı bölmesinde `11 / 4` sonucu `2`, mod işleminde `11 % 4` kalanı `3` olur; toplamları `2 + 3 = 5` olarak hesaplanır."
+    },
+    {
+      "question": "Program boyunca değeri asla değişmemesi gereken bir sabit tanımlamak için Java'da hangi anahtar sözcük kullanılır?",
+      "options": [
+        "static",
+        "final",
+        "void",
+        "new"
+      ],
+      "correctIndex": 1,
+      "explanation": "`final` anahtar sözcüğü ile tanımlanan bir değişkene yalnızca bir kez değer atanabilir ve sonradan değiştirilmesi derleyici tarafından engellenir."
+    },
+    {
+      "question": "Android Studio'da kodun belirli bir satırda durmasını sağlayıp o andaki değişken değerlerini adım adım incelemek için hangi iki hata ayıklama aracı birlikte kullanılır?",
+      "options": [
+        "Palette ve Blueprint",
+        "AndroidManifest ve Gradle",
+        "Durak Noktası (Breakpoint) ve Değişken İzleme (Watch)",
+        "AVD Manager ve SDK Manager"
+      ],
+      "correctIndex": 2,
+      "explanation": "Debug modunda çalıştırılan uygulama Breakpoint konulan satırda duraklar; bu esnada Watch paneli üzerinden değişkenlerin ve ifadelerin anlık değerleri izlenir."
     }
   ]
 }

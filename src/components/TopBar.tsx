@@ -10,6 +10,7 @@ import {
   Home,
   ListMusic,
   Menu,
+  Package,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -235,6 +236,13 @@ export function TopBar({
       icon: FileText,
       route: { kind: "library" },
       active: route.kind === "library" || route.kind === "custom-unit",
+    },
+    {
+      id: "software",
+      label: "Programlar & Kılavuz",
+      icon: Package,
+      route: { kind: "software" },
+      active: route.kind === "software",
     },
     {
       id: "review",
@@ -477,7 +485,7 @@ export function TopBar({
             title={
               profile
                 ? `${profile.firstName} ${profile.lastName} — Ayarlar`
-                : "Ayarlar & 5 Tema"
+                : "Ayarlar & 10 Tema"
             }
           >
             {initials ? (
@@ -513,7 +521,7 @@ export function TopBar({
               isCompact ? "w-full" : "w-9"
             }`}
             aria-label="Hızlı tema değiştir"
-            title="Hızlı tema değiştir (5 tema için Ayarlar)"
+            title="Hızlı tema değiştir (10 tema için Ayarlar)"
           >
             <Contrast className="h-4 w-4" />
           </button>

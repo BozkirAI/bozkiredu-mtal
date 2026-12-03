@@ -299,7 +299,7 @@ export function SettingsView({
               <span>Görünüm ve Temalar</span>
             </h2>
             <p className="mt-1 text-xs" style={{ color: "var(--ink-muted)" }}>
-              Yüksek kontrastlı 5 tema arasında tek tıkla anında geçiş yap.
+              Yüksek kontrastlı {THEME_PRESETS.length} tema (4 aydınlık, 6 koyu) arasında tek tıkla anında geçiş yap.
             </p>
           </div>
 
@@ -339,7 +339,7 @@ export function SettingsView({
                         />
                       ))}
                     </div>
-                    {active && (
+                    {active ? (
                       <span
                         className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold"
                         style={{
@@ -348,6 +348,16 @@ export function SettingsView({
                         }}
                       >
                         <Check className="h-3 w-3" /> Aktif
+                      </span>
+                    ) : (
+                      <span
+                        className="border px-1.5 py-0.5 text-[10px] font-semibold"
+                        style={{
+                          borderColor: "var(--border-hairline)",
+                          color: "var(--ink-muted)",
+                        }}
+                      >
+                        {t.mode === "dark" ? "Koyu" : "Aydınlık"}
                       </span>
                     )}
                   </div>

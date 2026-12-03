@@ -21,12 +21,8 @@ const FORBIDDEN_TERM_REGEX =
   /(?<![\p{L}\p{N}_])(YKS|TYT|AYT|ÖSYM|ösym)(?![\p{L}\p{N}_])/iu;
 
 const LEGACY_V1_SUBJECTS = [
-  { grade: 9, subject: "bilisim-teknolojileri-temelleri" },
-  { grade: 9, subject: "programlama-temelleri" },
-  { grade: 10, subject: "nesne-tabanli-programlama" },
   { grade: 10, subject: "web-tabanli-uygulama-gelistirme" },
   { grade: 11, subject: "veri-tabani" },
-  { grade: 11, subject: "mobil-uygulamalar" },
 ];
 
 const LEGACY_V1_PATHS = new Set(

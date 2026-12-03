@@ -17,29 +17,29 @@
                 {
                   "id": "9-bilisim-btt-u1",
                   "unitNumber": 1,
-                  "title": "Bilgisayar Donanımı ve İç Bileşenler",
-                  "estimatedMinutes": 25,
+                  "title": "Dijital Dönüşüm",
+                  "estimatedMinutes": 35,
                   "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-1.json"
                 },
                 {
                   "id": "9-bilisim-btt-u2",
                   "unitNumber": 2,
-                  "title": "Çevre Birimleri, Bağlantı Portları ve Kurulum",
-                  "estimatedMinutes": 25,
+                  "title": "Yapay Zekâ Teknolojileri",
+                  "estimatedMinutes": 35,
                   "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-2.json"
                 },
                 {
                   "id": "9-bilisim-btt-u3",
                   "unitNumber": 3,
-                  "title": "İşletim Sistemleri, Dosya Yönetimi ve Sanallaştırma",
-                  "estimatedMinutes": 30,
+                  "title": "Donanım Birimleri",
+                  "estimatedMinutes": 40,
                   "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-3.json"
                 },
                 {
                   "id": "9-bilisim-btt-u4",
                   "unitNumber": 4,
-                  "title": "Ağ Temelleri, İnternet Güvenliği ve Bakım",
-                  "estimatedMinutes": 25,
+                  "title": "İşletim Sistemleri",
+                  "estimatedMinutes": 40,
                   "path": "public/data/9/bilisim/bilisim-teknolojileri-temelleri/unite-4.json"
                 },
                 {
@@ -65,29 +65,29 @@
                 {
                   "id": "9-bilisim-pt-u1",
                   "unitNumber": 1,
-                  "title": "Algoritma, Akış Diyagramları ve Problem Çözme",
-                  "estimatedMinutes": 25,
+                  "title": "Algoritmik Düşünme ve Tasarım",
+                  "estimatedMinutes": 30,
                   "path": "public/data/9/bilisim/programlama-temelleri/unite-1.json"
                 },
                 {
                   "id": "9-bilisim-pt-u2",
                   "unitNumber": 2,
-                  "title": "Değişkenler, Veri Tipleri ve Operatörler",
-                  "estimatedMinutes": 25,
+                  "title": "Temel Programlama Yapıları",
+                  "estimatedMinutes": 35,
                   "path": "public/data/9/bilisim/programlama-temelleri/unite-2.json"
                 },
                 {
                   "id": "9-bilisim-pt-u3",
                   "unitNumber": 3,
-                  "title": "Kontrol Yapıları ve Döngüler",
-                  "estimatedMinutes": 30,
+                  "title": "Karar Yapıları ve Döngüler",
+                  "estimatedMinutes": 40,
                   "path": "public/data/9/bilisim/programlama-temelleri/unite-3.json"
                 },
                 {
                   "id": "9-bilisim-pt-u4",
                   "unitNumber": 4,
-                  "title": "Listeler, Fonksiyonlar ve Hata Ayıklama",
-                  "estimatedMinutes": 30,
+                  "title": "Modüler Programlama ve Fonksiyonlar",
+                  "estimatedMinutes": 35,
                   "path": "public/data/9/bilisim/programlama-temelleri/unite-4.json"
                 },
                 {
@@ -234,29 +234,29 @@
                 {
                   "id": "10-bilisim-ntp-u1",
                   "unitNumber": 1,
-                  "title": "Sınıf, Nesne ve Yapıcı Metotlar",
-                  "estimatedMinutes": 30,
+                  "title": "Çalışma Ortamı ve Temel İşlemler",
+                  "estimatedMinutes": 35,
                   "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-1.json"
                 },
                 {
                   "id": "10-bilisim-ntp-u2",
                   "unitNumber": 2,
-                  "title": "Kapsülleme ve Erişim Belirleyiciler",
-                  "estimatedMinutes": 25,
+                  "title": "Karar ve Döngü Yapıları",
+                  "estimatedMinutes": 35,
                   "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-2.json"
                 },
                 {
                   "id": "10-bilisim-ntp-u3",
                   "unitNumber": 3,
-                  "title": "Kalıtım, Çok Biçimlilik ve Arayüzler",
-                  "estimatedMinutes": 35,
+                  "title": "Sınıflar (Class)",
+                  "estimatedMinutes": 45,
                   "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-3.json"
                 },
                 {
                   "id": "10-bilisim-ntp-u4",
                   "unitNumber": 4,
-                  "title": "Koleksiyonlar, Hata Yakalama ve Olay Güdümlü Programlama",
-                  "estimatedMinutes": 30,
+                  "title": "Diziler (Arrays) ve Koleksiyonlar (Collections)",
+                  "estimatedMinutes": 35,
                   "path": "public/data/10/bilisim/nesne-tabanli-programlama/unite-4.json"
                 },
                 {
@@ -418,6 +418,33 @@
                   "path": "public/data/10/bilisim/robotik-ve-kodlama/unite-3.json"
                 }
               ]
+            },
+            {
+              "slug": "acik-kaynak-ag-uygulamalari",
+              "name": "Açık Kaynak Ağ Uygulamaları",
+              "units": [
+                {
+                  "id": "10-bilisim-akau-u1",
+                  "unitNumber": 1,
+                  "title": "Açık Kaynak İşletim Sistemi",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/10/bilisim/acik-kaynak-ag-uygulamalari/unite-1.json"
+                },
+                {
+                  "id": "10-bilisim-akau-u2",
+                  "unitNumber": 2,
+                  "title": "Açık Kaynak Ağ Araçları",
+                  "estimatedMinutes": 35,
+                  "path": "public/data/10/bilisim/acik-kaynak-ag-uygulamalari/unite-2.json"
+                },
+                {
+                  "id": "10-bilisim-akau-u3",
+                  "unitNumber": 3,
+                  "title": "Açık Kaynak Güvenlik Duvarı",
+                  "estimatedMinutes": 40,
+                  "path": "public/data/10/bilisim/acik-kaynak-ag-uygulamalari/unite-3.json"
+                }
+              ]
             }
           ]
         }
@@ -472,29 +499,29 @@
                 {
                   "id": "11-bilisim-mu-u1",
                   "unitNumber": 1,
-                  "title": "Mobil Ekosistem, Proje Yapısı ve Yaşam Döngüsü",
-                  "estimatedMinutes": 25,
+                  "title": "Mobil Uygulama Geliştirmeye Hazırlık",
+                  "estimatedMinutes": 30,
                   "path": "public/data/11/bilisim/mobil-uygulamalar/unite-1.json"
                 },
                 {
                   "id": "11-bilisim-mu-u2",
                   "unitNumber": 2,
-                  "title": "Mobil Arayüz Tasarımı, Yerleşim ve Bileşenler",
-                  "estimatedMinutes": 25,
+                  "title": "Ekran Tasarımı",
+                  "estimatedMinutes": 35,
                   "path": "public/data/11/bilisim/mobil-uygulamalar/unite-2.json"
                 },
                 {
                   "id": "11-bilisim-mu-u3",
                   "unitNumber": 3,
-                  "title": "Ekranlar Arası Geçiş, Durum Yönetimi ve Etkileşim",
-                  "estimatedMinutes": 30,
+                  "title": "Temel Komutlar",
+                  "estimatedMinutes": 35,
                   "path": "public/data/11/bilisim/mobil-uygulamalar/unite-3.json"
                 },
                 {
                   "id": "11-bilisim-mu-u4",
                   "unitNumber": 4,
-                  "title": "Yerel Depolama, REST/JSON Bağlantısı ve Uygulama Paketleme",
-                  "estimatedMinutes": 30,
+                  "title": "Karar ve Döngü Yapıları",
+                  "estimatedMinutes": 35,
                   "path": "public/data/11/bilisim/mobil-uygulamalar/unite-4.json"
                 },
                 {

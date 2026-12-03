@@ -4,122 +4,163 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Programlama Temelleri",
   "unitNumber": 4,
-  "title": "Listeler, Fonksiyonlar ve Hata Ayıklama",
-  "estimatedMinutes": 30,
+  "title": "Modüler Programlama ve Fonksiyonlar",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Listeler (Lists), İndeksleme ve Dilimleme",
-      "coreIdea": "Liste, birden fazla veriyi sıralı ve değiştirilebilir (mutable) şekilde tek bir değişkende saklayan veri yapısıdır; köşeli parantez `[]` ile tanımlanır. Liste elemanlarına sıfırdan başlayan pozitif indekslerle (`0, 1, 2...`) veya sondan başa doğru negatif indekslerle (`-1` son eleman) erişilir. Liste uzunluğunu bulmak için `len()`, belirli bir aralığı almak için ise `liste[baslangic:bitis]` dilimleme (slicing) söz dizimi kullanılır.",
-      "examTip": "Yazılılarda indeks sayarken mutlaka 0'dan başla! 5 elemanlı bir listenin son indeksi 5 değil `4` (veya `-1`)'dir; `liste[5]` yazmak `IndexError` hatası verir.",
-      "textDiagram": "Liste:       [\"Klavye\", \"Fare\", \"Monitör\", \"Yazıcı\"]\nPozitif İnd:     0         1         2          3\nNegatif İnd:    -4        -3        -2         -1",
-      "codeExample": "donanimlar = [\"Klavye\", \"Fare\", \"Monitör\", \"Yazıcı\"]\nprint(donanimlar[0])       # Klavye\nprint(donanimlar[-1])      # Yazıcı\nprint(donanimlar[1:3])     # ['Fare', 'Monitör'] (3 dahil değil)\n\ndonanimlar[1] = \"Kablosuz Fare\"  # Liste elemanı güncellenebilir\nprint(\"Eleman sayısı:\", len(donanimlar))",
-      "commonMistakes": [
-        "İlk elemana erişmek için `liste[0]` yerine `liste[1]` yazmak.",
-        "Listenin uzunluğu kadar indekse erişmeye çalışıp `IndexError: list index out of range` hatası almak.",
-        "Dilimlemede (`liste[1:3]`) bitiş indeksindeki elemanın da sonuca ekleneceğini sanmak (bitiş dahil edilmez)."
-      ]
+      "heading": "Kullanıcı Tanımlı Fonksiyonlar ve def Tanımlama Standartları",
+      "coreIdea": "Programlar büyüdükçe aynı hesaplamaları veya doğrulamaları kodun farklı yerlerinde tekrar tekrar yazmak hem dosya uzunluğunu şişirir hem de bakımı zorlaştırır. Python'un hazır sunduğu print() veya len() gibi yerleşik (built-in) fonksiyonların yanında, geliştiricinin belirli tek bir görevi yerine getirmek üzere def anahtar kelimesiyle oluşturduğu yeniden kullanılabilir kod bloklarına kullanıcı tanımlı fonksiyon denir.",
+      "bulletPoints": [
+        "Tanım Söz Dizimi: def fonksiyon_adi(): şeklinde yazılır; fonksiyon gövdesi 4 boşluk girintili olmalıdır.",
+        "Fonksiyon adları değişken kurallarına uyar ve PEP 8 standardına göre fiil içeren snake_case biçiminde (ör. ortalama_hesapla) adlandırılır.",
+        "Bir fonksiyon def ile tanımlandığında gövdesindeki kod hemen çalışmaz; ancak fonksiyon adıyla çağrıldığında (ör. selamla()) yürütülür.",
+        "Her fonksiyonun tek bir net sorumluluğu olmalıdır; böylece kod hem okunaklı hem de farklı projelerde yeniden kullanılabilir hâle gelir."
+      ],
+      "examTip": "Bir fonksiyonu çağırmadan yalnızca def ile tanımlamak ekrana hiçbir çıktı üretmez; kod izleme sorularında fonksiyonun kaç kez ve hangi sırayla çağrıldığını kontrol et.",
+      "commonMistake": "Fonksiyonu çağırırken parantezleri unutmak (ör. menu_goster yerine menu_goster() yazılmalıdır) ya da def satırının sonuna ':' koymamak.",
+      "codeExample": "# Kullanıcı tanımlı fonksiyon tanımı\ndef baslik_yazdir():\n    print(\"=\" * 30)\n    print(\"   ATÖLYE ENVANTER SİSTEMİ\")\n    print(\"=\" * 30)\n\n# Fonksiyonu çağırma (ancak burada çalışır)\nbaslik_yazdir()",
+      "textDiagram": "FONKSİYON TANIMLAMA vs ÇAĞIRMA\ndef ortalama_hesapla():   <-- 1. Tanımla (Belleğe kaydeder, çalıştırmaz)\n    ...\n\nortalama_hesapla()        <-- 2. Çağır (Gövdedeki satırları yürütür)"
     },
     {
-      "heading": "Liste Metotları ve Liste Üzerinde Gezinme",
-      "coreIdea": "Listelere dinamik olarak veri eklemek ve çıkarmak için yerleşik metotlar kullanılır: `append(deger)` listenin sonuna eleman ekler, `insert(indeks, deger)` belirtilen konuma ekler, `remove(deger)` değere göre ilk eşleşeni siler, `pop(indeks)` ise indeksteki elemanı listeden çıkarıp döndürür. `sort()` listeyi sıralar. Bir listedeki tüm verileri işlemek için `for eleman in liste:` döngüsü çok pratiktir.",
-      "examTip": "Sınavda `remove()` ve `pop()` farkı sık sorulur: `remove(\"Fare\")` değeri vererek siler, `pop(1)` indeks numarası vererek (boş bırakılırsa son elemanı) siler.",
-      "codeExample": "notlar = [70, 85, 60]\nnotlar.append(95)          # Sona 95 ekler -> [70, 85, 60, 95]\nnotlar.remove(60)          # 60 değerini siler -> [70, 85, 95]\n\ntoplam = 0\nfor n in notlar:\n    toplam += n\n\nprint(\"Ortalama:\", toplam / len(notlar))\nprint(\"En yüksek not:\", max(notlar))",
-      "commonMistakes": [
-        "`notlar = notlar.append(95)` yazıp listeyi kaybetmek (`append` listeyi yerinde değiştirir ve `None` döndürür).",
-        "`remove()` metoduna silinecek değer yerine indeks numarası vermeye çalışmak.",
-        "`for` döngüsü içinde üzerinden geçilen listenin elemanlarını aynı anda silip indekslerin kaymasına yol açmak."
-      ]
+      "heading": "Parametre Yönetimi ve return ile Veri Akışı",
+      "coreIdea": "Fonksiyonları gerçekten güçlü kılan özellik dışarıdan veri alıp işlenmiş sonucu geri verebilmeleridir. Fonksiyon tanımında parantez içine yazılan yer tutuculara parametre, çağrı anında gönderilen gerçek değerlere ise argüman denir. İşlem sonucunu yalnızca ekrana basan print() yerine return anahtar kelimesi kullanıldığında, üretilen değer bir değişkende saklanabilir ve başka hesaplamalara aktarılabilir.",
+      "bulletPoints": [
+        "Parametre (tanımda) -> def kare_al(sayi): | Argüman (çağrıda) -> kare_al(7). Bu ayrım teknik mülakat ve yazılılarda sık sorulur.",
+        "return ifadesi sonucu çağıran satıra geri gönderir ve çalıştığı anda fonksiyonu hemen sonlandırır; return altındaki satırlar çalışmaz.",
+        "İçinde return bulunmayan bir fonksiyon çağrıldığında Python otomatik olarak None (boş değer) döndürür.",
+        "print() yalnızca insanın ekranda görmesi içindir; return ise veriyi program akışında kullanılabilir hâle getirir."
+      ],
+      "examTip": "Yazılılarda klasik tuzak: print() kullanan bir fonksiyonun sonucunu değişkene atarsan (x = topla_yazdir(3, 5)), x'in değeri 8 değil None olur!",
+      "commonMistake": "Hesaplama yapan bir fonksiyonda return yerine print() kullanıp dönen değerle ikinci bir matematik işlemi yapmaya çalışırken TypeError (NoneType) hatası almak.",
+      "codeExample": "def kdv_ekle(fiyat, oran):\n    # fiyat ve oran -> parametre\n    toplam = fiyat * (1 + oran)\n    return toplam  # Sonucu çağırana veri olarak döndürür\n\n# 250 ve 0.20 -> argüman\nodenecek = kdv_ekle(250, 0.20)\nindirimli = odenecek - 20\nprint(f\"KDV'li: {odenecek} TL | İndirim sonrası: {indirimli} TL\")",
+      "textDiagram": "FONKSİYON VERİ AKIŞI (GİRDİ -> İŞLEM -> DÖNÜŞ)\nArgümanlar (250, 0.20) ---> [ def kdv_ekle(fiyat, oran) ] ---return---> 300.0 (Değişkene atanır)\n\nprint() : Sadece ekrana yazar (dönüş değeri = None)\nreturn  : Değeri geri verir ve fonksiyonu bitirir"
     },
     {
-      "heading": "Fonksiyon Tanımlama, Parametreler ve return",
-      "coreIdea": "Fonksiyonlar, belirli bir görevi yerine getiren ve ihtiyaç duyulduğunda tekrar tekrar çağrılabilen kod bloklarıdır (`def` anahtar kelimesiyle tanımlanır). Dışarıdan veri almak için parametre tanımlanır. Fonksiyonun içinde `print()` kullanmak sonucu yalnızca ekranda gösterir; sonucu başka bir hesaplamada kullanabilmek için `return` deyimiyle çağıran yere geri döndürmek gerekir.",
-      "examTip": "Yazılılarda en çok puan kıran fark `print` ile `return` farkıdır! Eğer `sonuc = topla(3, 5)` sonrasında `sonuc * 2` yapılıyorsa fonksiyonun içinde mutlaka `return` bulunmalıdır; aksi halde `None` döner ve hata verir.",
-      "textDiagram": "  hesapla(4, 6)  ----(argümanlar parametreye gider)---->  def hesapla(a, b):\n                                                              toplam = a + b\n  sonuc = 10     <---(return değeri geri gönderir)-------      return toplam",
-      "codeExample": "def kdv_hesapla(fiyat, oran=0.20):\n    \"\"\"Verilen fiyata KDV ekleyerek toplam tutarı döndürür.\"\"\"\n    return fiyat * (1 + oran)\n\n# Fonksiyonu çağırma ve dönen değeri kullanma\nakilli_tahta = kdv_hesapla(10000)\nindirimli_urun = kdv_hesapla(500, 0.10)\nprint(\"Toplam:\", akilli_tahta + indirimli_urun)",
-      "commonMistakes": [
-        "Fonksiyonu `def` ile tanımlayıp çağırmayı (`fonksiyon_adi()`) unutmak; tanımlanan fonksiyon çağrılmadan çalışmaz.",
-        "Fonksiyon içinde `return` satırından sonra başka kodların çalışacağını düşünmek (`return` fonksiyonu anında sonlandırır).",
-        "Değer döndüren fonksiyon yerine `print` yazıp dönen değerle matematiksel işlem yapmaya kalkışarak `TypeError` almak."
-      ]
+      "heading": "Pozisyonel/Anahtar Sözcüklü Argümanlar ve Varsayılan Değerli Parametreler",
+      "coreIdea": "Fonksiyon çağırırken argümanları parametrelere eşlemenin birden fazla esnek yolu vardır. Pozisyonel (positional) aktarımda değerler yazıldıkları sırayla eşleşirken, anahtar sözcüklü (keyword) aktarımda parametre adı açıkça belirtilerek sıra bağımlılığı ortadan kalkar. Sıkça aynı değerle kullanılan parametrelere ise varsayılan değer (default parameter) atanarak fonksiyon hem kısa hem özelleştirilebilir hâle getirilir.",
+      "bulletPoints": [
+        "Pozisyonel Argüman: bol(10, 2) çağrısında ilk değer ilk parametreye, ikinci değer ikinci parametreye sırasıyla aktarılır; sıra karışırsa sonuç değişir.",
+        "Anahtar Sözcüklü Argüman: bol(bolen=2, bolunen=10) şeklinde parametre adı yazılarak sıra bağımsız ve çok okunaklı çağrılar yapılır.",
+        "Varsayılan Parametre: def indirim_uygula(tutar, oran=0.10): tanımında oran gönderilmezse 0.10 kullanılır, gönderilirse yeni değer geçerli olur.",
+        "Sözdizimi Kuralı: Fonksiyon tanımında varsayılan değere sahip parametreler her zaman zorunlu (varsayılansız) parametrelerden SONRA yazılmalıdır."
+      ],
+      "examTip": "`def hesapla(oran=0.10, tutar):` geçersizdir (SyntaxError)! Varsayılan değerli parametreler her zaman parametre listesinin en sağında yer alır.",
+      "commonMistake": "Bir çağrıda anahtar sözcüklü argüman verdikten sonra pozisyonel argüman yazmaya çalışmak (ör. kayit(ad=\"Ece\", 9)); pozisyonel argümanlar daima önce gelmelidir.",
+      "codeExample": "def kargo_hesapla(tutar, ucretsiz_sinir=500, kargo_ucreti=45):\n    if tutar >= ucretsiz_sinir:\n        return tutar\n    return tutar + kargo_ucreti\n\n# 1. Varsayılan değerlerle çağrı\nprint(kargo_hesapla(300))                           # 345\n# 2. Pozisyonel argümanlarla çağrı\nprint(kargo_hesapla(300, 250, 40))                  # 300\n# 3. Anahtar sözcüklü (keyword) argümanla çağrı\nprint(kargo_hesapla(tutar=300, kargo_ucreti=60))    # 360",
+      "textDiagram": "ARGÜMAN AKTARIM YÖNTEMLERİ\nPozisyonel      : fonk(300, 250)             -> Sıraya göre eşleşir\nAnahtar Sözcüklü: fonk(sinir=250, tutar=300) -> İsme göre eşleşir\nVarsayılan Değer: def fonk(zorunlu, opsiyonel=10): -> Opsiyonel SONDA olmalı!"
     },
     {
-      "heading": "Değişken Kapsamı (Yerel ve Global Değişkenler)",
-      "coreIdea": "Bir fonksiyonun içinde oluşturulan değişkenler yerel (local) değişkendir ve yalnızca o fonksiyon çalışırken yaşar; fonksiyon dışından bu değişkenlere erişilemez. Fonksiyonların dışında, ana program gövdesinde tanımlanan değişkenler ise globaldir. Temiz ve hatasız kod yazmak için fonksiyonların dışarıdaki global değişkenleri doğrudan değiştirmesi yerine parametre alıp `return` ile sonuç döndürmesi tercih edilir.",
-      "examTip": "Kod çıktısı sorularında fonksiyonun içindeki aynı adlı yerel değişkenin dışarıdaki global değişkeni değiştirip değiştirmediği test edilir. Fonksiyon içinde yapılan atamalar aksi belirtilmedikçe yerel kalır.",
-      "codeExample": "puan = 50   # Global değişken\n\ndef puan_artir(mevcut_puan):\n    yeni_puan = mevcut_puan + 10   # yeni_puan yerel değişkendir\n    return yeni_puan\n\npuan = puan_artir(puan)\nprint(\"Güncel puan:\", puan)        # 60\n# print(yeni_puan)                 # NameError: dışarıdan erişilemez",
-      "commonMistakes": [
-        "Fonksiyon içinde tanımlanan bir değişkeni fonksiyon bittikten sonra ana programda kullanmaya çalışıp `NameError` almak.",
-        "Her değişkeni global yapıp hangi fonksiyonun veriyi ne zaman değiştirdiğini takip edemez hale gelmek.",
-        "Parametre adı ile global değişken adı aynı olduğunda ikisinin bellekte aynı değişken olduğunu sanmak."
-      ]
+      "heading": "Değişken Etki Alanı (Scope), İsim Çakışmaları ve Gizleme (Shadowing)",
+      "coreIdea": "Programdaki her değişkenin tanımlı olduğu ve erişilebildiği bir yaşam alanı vardır; buna değişken etki alanı (scope) denir. Bir fonksiyonun içinde oluşturulan yerel (local) değişkenler yalnızca o fonksiyon çalışırken bellekte yaşar ve dışarıdan erişilemez. Fonksiyon dışında tanımlanan küresel (global) değişkenler ise tüm programdan okunabilir; ancak fonksiyon içinde aynı isimle yeni bir atama yapılırsa küresel değişken değişmez, geçici olarak gizlenir (shadowing).",
+      "bulletPoints": [
+        "Yerel Değişken (Local): Fonksiyon içinde tanımlanır, fonksiyon bitince bellekten silinir; dışarıda çağrılırsa NameError verir.",
+        "Küresel Değişken (Global): Ana program gövdesinde tanımlanır; fonksiyon içinden okunabilir ancak doğrudan değiştirilemez.",
+        "Gizleme (Shadowing): Fonksiyon içinde küresel değişkenle aynı isimde yerel değişken tanımlanırsa fonksiyon içi yalnızca kendi yerel kopyasını görür.",
+        "global Anahtar Kelimesi: Zorunlu durumlarda küresel değişkeni içeriden değiştirmeye izin verir; ancak yan etki oluşturduğu için yerine parametre + return kullanılması önerilir."
+      ],
+      "examTip": "Kod izleme sorularında fonksiyon içinde `x = 20` yazılmışsa ve `global x` yoksa, fonksiyon bittiğinde dışarıdaki `x = 10` değeri hâlâ 10 olarak kalır!",
+      "commonMistake": "Yerel bir değişkeni fonksiyon dışında print() ile yazdırmaya çalışıp NameError almak veya her değişkene global yazarak hataları takip edilemez hâle getirmek.",
+      "codeExample": "puan = 100  # Küresel (global) değişken\n\ndef deneme_guncelle():\n    puan = 50  # Yerel (local) değişken -> küresel 'puan' gizlenir (shadowing)\n    print(\"Fonksiyon içi puan:\", puan)\n\ndeneme_guncelle()                  # Çıktı: 50\nprint(\"Fonksiyon dışı puan:\", puan)# Çıktı: 100 (Küresel değer korundu!)\n\n# Önerilen temiz yöntem: parametre al, return ile döndür\ndef puan_ekle(mevcut_puan, artis):\n    return mevcut_puan + artis\n\npuan = puan_ekle(puan, 25)\nprint(\"Güncel puan:\", puan)        # Çıktı: 125",
+      "textDiagram": "ETKİ ALANI (SCOPE) VE GİZLEME (SHADOWING)\n+-----------------------------------------+\n| KÜRESEL ALAN (Global): puan = 100       |\n|   +---------------------------------+   |\n|   | YEREL ALAN (Local): puan = 50   |   |  <- İçeride yerel olan görünür\n|   | (Fonksiyon bitince silinir)     |   |\n|   +---------------------------------+   |\n| Dışarıda puan hâlâ 100                  |\n+-----------------------------------------+"
     },
     {
-      "heading": "Hata Türleri ve Hata Ayıklama (Debugging)",
-      "coreIdea": "Programlamada üç temel hata türüyle karşılaşılır: 1) Sözdizimi hataları (SyntaxError: iki nokta veya parantez unutmak, kod hiç çalışmaz). 2) Çalışma zamanı hataları (Runtime: kod çalışırken sıfıra bölme `ZeroDivisionError`, hatalı sayı dönüşümü `ValueError` veya taşan indeks `IndexError` oluşması). 3) Mantık hataları (program hata vermeden çalışır ama yanlış formül yüzünden hatalı sonuç üretir). Hata ayıklarken ara değerleri yazdırmak, breakpoint ile satır satır izlemek ve kullanıcı girdilerini `try-except` bloğuyla korumak en etkili yöntemlerdir.",
-      "examTip": "Yazılılarda örnek kod verilip 'Bu hangi hata türüdür?' diye sorulur: Çalışmadan yakalanan yazım hatası -> Sözdizimi; 0'a bölünce çöken kod -> Çalışma zamanı; ortalamada toplamı yanlış sayıya bölen kod -> Mantık hatasıdır.",
-      "codeExample": "# Çalışma zamanı hatalarına karşı try-except ile güvenli bölme\ntry:\n    bolunen = int(input(\"Bölünecek sayı: \"))\n    bolen = int(input(\"Bölen sayı: \"))\n    print(\"Sonuç:\", bolunen / bolen)\nexcept ValueError:\n    print(\"Hata: Lütfen yalnızca tam sayı girin.\")\nexcept ZeroDivisionError:\n    print(\"Hata: Bir sayı 0'a bölünemez.\")",
-      "commonMistakes": [
-        "Program hata mesajı vermeyince sonucun kesinlikle doğru olduğunu sanmak (mantık hataları mesaj vermez, test verileriyle yakalanır).",
-        "Hata mesajındaki satır numarasını ve hata adını (`ValueError`, `IndentationError` vb.) okumadan rastgele satır silmek.",
-        "`try-except` bloğunda her hatayı gizleyip kullanıcıya neyin yanlış gittiğini bildirmemek."
-      ]
+      "heading": "Modüler Mimari: Modül Oluşturma, import ve as ile Takma İsim Verme",
+      "coreIdea": "Yüzlerce veya binlerce satırlık bir uygulamayı tek bir .py dosyasına yığmak kod yönetimini imkânsız kılar. Modüler mimaride birbiriyle ilişkili fonksiyonlar ayrı Python dosyalarına (modüllere) bölünür ve ihtiyaç duyulan ana dosyaya import ifadesiyle içe aktarılır. Uzun modül adlarını kısaltmak veya farklı modüllerdeki aynı isimli fonksiyonların çakışmasını önlemek için as anahtar kelimesiyle takma isim (alias) verilir.",
+      "bulletPoints": [
+        "Standart ve Özel Modüller: Python'ın yerleşik math, random, datetime modülleri gibi, aynı klasöre kaydettiğin hesaplama.py dosyası da kendi modülündür.",
+        "import modul: Tüm modülü yükler; içeriklere modul.fonksiyon() şeklinde nokta notasyonuyla erişilir ve isim çakışması riskini azaltır.",
+        "from modul import fonk: Yalnızca gereken fonksiyonu doğrudan çalışma alanına alır (fonk() olarak çağrılır).",
+        "as (Alias / Takma İsim): import matematik_araclari as mat veya from modul import hesapla as hsp kullanımı kodu kısaltır ve çakışmaları engeller."
+      ],
+      "examTip": "`from modul import *` kullanımı hangi fonksiyonun nereden geldiğini gizlediği ve isim çakışması doğurduğu için iyi bir pratik değildir; açık import veya as tercih et.",
+      "commonMistake": "Kendi Python dosyasına `random.py` veya `math.py` adını vermek; bu durumda Python standart kütüphane yerine senin dosyanı içe aktarmaya çalışır ve AttributeError verir.",
+      "codeExample": "# --- geometri.py (Kendi oluşturduğumuz modül) ---\n# PI = 3.14159\n# def daire_cevre(r):\n#     return 2 * PI * r\n\n# --- main.py (Ana program dosyası) ---\nimport math\nimport random as rnd                # Modüle takma isim verme\nfrom math import sqrt as karekok    # Fonksiyona takma isim verme\n\nsayi = rnd.randint(1, 100)\nprint(f\"Rastgele sayı: {sayi} | Karekökü: {karekok(sayi):.2f}\")",
+      "textDiagram": "MODÜLER PROJE MİMARİSİ\nproje/\n ├── main.py            <-- import hesaplama as hsp\n ├── hesaplama.py       <-- Ortalama ve KDV fonksiyonları\n └── dogrulama.py       <-- Girdi kontrol fonksiyonları\n\nimport mod as m         --> m.fonk()\nfrom mod import fonk as f --> f()"
+    },
+    {
+      "heading": "Kod Kalitesi: PEP 8 Standartları, DRY Prensibi ve Docstring Dokümantasyonu",
+      "coreIdea": "Kod bir kez yazılır ama hem geliştiricinin kendisi hem de ekip arkadaşları tarafından defalarca okunur. Profesyonel Python yazılımlarında görsel tutarlılık için PEP 8 stil rehberi, kod tekrarını önlemek için DRY (Don't Repeat Yourself - Kendini Tekrar Etme) prensibi ve fonksiyonların ne iş yaptığını belgelemek için üç tırnaklı teknik dokümantasyon (docstring) standart olarak uygulanır.",
+      "bulletPoints": [
+        "PEP 8 Temelleri: 4 boşluk girinti, fonksiyon/değişkenlerde snake_case, sabitlerde UPPER_SNAKE_CASE, operatör etrafında tek boşluk (x = a + b) ve fonksiyonlar arasında 2 boş satır.",
+        "DRY Prensibi: Aynı mantığı kopyala-yapıştır ile farklı yerlere dağıtmak yerine tek bir fonksiyonda topla; kural değiştiğinde tek noktayı güncellemek yeterlidir.",
+        "Docstring (\"\"\"...\"\"\"): Fonksiyonun ilk satırına yazılan teknik açıklama bloğudur; parametreleri, dönüş değerini ve kullanım amacını anlatır.",
+        "help(fonksiyon_adi) veya IDE ipuçları, fonksiyon içine yazdığın docstring metnini geliştiriciye otomatik rehber olarak gösterir."
+      ],
+      "examTip": "Satır içi yorum (#) kodun NEDEN öyle yazıldığını küçük notlarla açıklar; docstring (\"\"\"...\"\"\") ise fonksiyonun NE iş yaptığını belgeleyen resmi dokümantasyondur ve help() ile okunur.",
+      "commonMistake": "Tek harfli anlamsız değişken adları (a, b, x1) kullanmak, aynı 10 satırlık kodu programın 4 yerinde tekrar etmek ve fonksiyonlara docstring eklememek.",
+      "codeExample": "def ucgen_alani(taban, yukseklik):\n    \"\"\"Verilen taban ve yükseklik değerleriyle üçgenin alanını hesaplar.\n\n    Parametreler:\n        taban (float): Üçgenin taban uzunluğu.\n        yukseklik (float): Tabana ait yükseklik.\n\n    Dönüş:\n        float: Hesaplanan alan değeri.\n    \"\"\"\n    return (taban * yukseklik) / 2\n\nprint(ucgen_alani(10, 6))   # 30.0\n# help(ucgen_alani)         -> Docstring belgesini ekranda gösterir",
+      "textDiagram": "TEMİZ KODUN 3 TEMEL DİREĞİ\n[ PEP 8 ]     ---> Okunabilir biçimlendirme (4 boşluk, snake_case, boşluk düzeni)\n[ DRY ]       ---> Tekrar eden kodu fonksiyona taşı (Tek kaynak, kolay bakım)\n[ Docstring ] ---> \"\"\"...\"\"\" ile fonksiyonun girdi/çıktı sözleşmesini belgele"
+    },
+    {
+      "heading": "Kod Yeniden Yapılandırma (Refactoring) ve Yapay Zekâ ile Kalite Denetimi",
+      "coreIdea": "Bir programın çalışıyor olması, kodunun kaliteli ve sürdürülebilir olduğu anlamına gelmez. Kod yeniden yapılandırma (refactoring), yazılımın dışarıya verdiği çalışma sonucunu ve davranışını hiç değiştirmeden iç yapısını daha sade, modüler, okunaklı ve verimli hâle getirme sürecidir. Yapay zekâ araçları bu süreçte uzun fonksiyonları bölme veya PEP 8 uyumu önerme konusunda destek sunabilir; ancak önerilen her değişiklik testlerle doğrulanmalıdır.",
+      "bulletPoints": [
+        "Refactoring Ne Değildir?: Yeni özellik eklemek veya çalışan bir özelliği bozmak değildir; amaç yalnızca mevcut yapıyı temizlemek ve teknik borcu azaltmaktır.",
+        "Ne Zaman Yapılır?: Bir fonksiyon çok uzadığında, aynı kod blokları tekrarlandığında, iç içe derin koşullar arttığında veya değişken adları belirsiz kaldığında.",
+        "Yapay Zekâ ile Denetim: YZ'den 'Bu fonksiyonu PEP 8 ve DRY ilkelerine göre incele' istemiyle geri bildirim alınabilir; ancak kodun mantığını bozan aşırı karmaşık öneriler reddedilmelidir.",
+        "Altın Kural: Refactoring öncesi ve sonrası aynı test girdileriyle aynı çıktıların üretildiği mutlaka kontrol edilir."
+      ],
+      "examTip": "Sınavda refactoring tanımı sorulduğunda anahtar cümle şudur: 'Kodun dış davranışını (ürettiği çıktıyı) değiştirmeden iç yapısını daha okunaklı ve modüler hâle getirmek.'",
+      "commonMistake": "Yapay zekânın önerdiği yeniden yapılandırılmış kodu önceki çıktılarla karşılaştırmadan kabul etmek ve çalışan bir kenar durumu farkında olmadan bozmak.",
+      "codeExample": "# ÖNCE (Tekrarlı ve karmaşık yapı):\n# o1 = (60 + 80) / 2; print(\"Geçti\" if o1 >= 50 else \"Kaldı\")\n# o2 = (40 + 50) / 2; print(\"Geçti\" if o2 >= 50 else \"Kaldı\")\n\n# SONRA (Refactoring ile sade ve DRY uyumlu yapı):\ndef durum_belirle(not1, not2, baraj=50):\n    \"\"\"İki sınav notuna göre ortalama ve geçme durumunu döndürür.\"\"\"\n    ortalama = (not1 + not2) / 2\n    durum = \"Geçti\" if ortalama >= baraj else \"Kaldı\"\n    return ortalama, durum\n\nfor n1, n2 in [(60, 80), (40, 50)]:\n    ort, sonuc = durum_belirle(n1, n2)\n    print(f\"Ortalama: {ort:.1f} -> {sonuc}\")",
+      "textDiagram": "REFACTORING VE KALİTE DENETİM DÖNGÜSÜ\n[Çalışan Ama Karmaşık Kod] ---> [YZ / Geliştirici İncelemesi] ---> [Sadeleştirme]\n            |                                                            |\n            +======== (Aynı Girdi -> Aynı Çıktı Testi) <=================+"
     }
   ],
   "quickCheck": [
     {
-      "question": "`dersler = [\"BTT\", \"Programlama\", \"Matematik\", \"Fizik\"]` listesi için `dersler[-2]` ve `dersler[1:3]` ifadelerinin ürettiği değerler sırasıyla hangileridir?",
+      "question": "Aşağıdaki Python kodu çalıştırıldığında ekrana ne yazdırılır?\ndef carp(a, b):\n    print(a * b)\n\nsonuc = carp(4, 5)\nprint(sonuc)",
       "options": [
-        "\"Matematik\" ve [\"Programlama\", \"Matematik\"]",
-        "\"Programlama\" ve [\"Programlama\", \"Matematik\", \"Fizik\"]",
-        "\"Fizik\" ve [\"BTT\", \"Programlama\"]",
-        "\"Matematik\" ve [\"Matematik\", \"Fizik\"]"
+        "20 ve ardından 20",
+        "20 ve ardından None",
+        "Yalnızca 20",
+        "TypeError hatası"
       ],
-      "correctIndex": 0,
-      "explanation": "Negatif indeks sondan sayar: `-1` Fizik, `-2` Matematik'tir. `dersler[1:3]` dilimlemesi ise 1 ve 2. indeksleri alır (3 dahil değildir), yani `['Programlama', 'Matematik']`."
+      "correctIndex": 1,
+      "explanation": "carp(4, 5) çağrısı içeride print(20) çalıştırır ancak return ifadesi olmadığı için None döndürür. Bu yüzden sonuc değişkeni None değerini alır ve ikinci print satırı None yazar."
     },
     {
-      "question": "Aşağıdaki kod çalıştırıldığında ekrana ne yazdırılır?\n```python\ndef kare_al(x):\n    print(x * x)\n\nsonuc = kare_al(4)\nprint(sonuc)\n```",
+      "question": "Varsayılan değerli parametre kurallarına göre aşağıdaki fonksiyon tanımlarından hangisi Python'da SÖZDİZİMİ HATASI (SyntaxError) verir?",
       "options": [
-        "Yalnızca 16",
-        "Önce 16, alt satırda 16",
-        "Önce 16, alt satırda None",
-        "TypeError hatası verir"
+        "def selamla(ad, mesaj=\"Merhaba\"):",
+        "def topla(a=0, b=0):",
+        "def indirim(oran=0.10, tutar):",
+        "def kayit(ad, sinif=\"9-A\", aktif=True):"
       ],
       "correctIndex": 2,
-      "explanation": "`kare_al(4)` çağrıldığında içindeki `print(16)` çalışır ve ekrana 16 yazar; ancak fonksiyonda `return` olmadığı için `sonuc` değişkenine `None` atanır ve ikinci `print` ekrana `None` basar."
+      "explanation": "Python'da varsayılan değere sahip bir parametreden sonra varsayılan değeri olmayan zorunlu bir parametre yazılamaz; `oran=0.10` ifadesi `tutar` parametresinden sonra gelmelidir."
     },
     {
-      "question": "Bir öğrenci üç sınav notunun ortalamasını hesaplamak için `ortalama = not1 + not2 + not3 / 3` kodunu yazmıştır. Program hiç hata vermeden çalışmakta fakat yanlış ortalama göstermektedir. Bu durum hangi hata türüne örnektir?",
+      "question": "Aşağıdaki kod parçasında değişken etki alanı (scope) kurallarına göre ekrana sırasıyla hangi değerler yazdırılır?\nsayac = 10\ndef goster():\n    sayac = 25\n    print(sayac)\n\ngoster()\nprint(sayac)",
       "options": [
-        "Sözdizimi hatası (SyntaxError)",
-        "Mantık hatası (Logic Error)",
-        "Çalışma zamanı hatası (Runtime Error)",
-        "Girinti hatası (IndentationError)"
-      ],
-      "correctIndex": 1,
-      "explanation": "Parantez eksikliği nedeniyle yalnızca `not3` üçe bölünmüştür. Python kodu hatasız çalıştırdığı ancak sonuç yanlış çıktığı için bu bir mantık hatasıdır."
-    },
-    {
-      "question": "Aşağıdaki kod parçasında fonksiyon dışındaki son `print(mesaj)` satırı çalıştırılmak istendiğinde neden hata oluşur?\n```python\ndef selamla():\n    mesaj = \"Merhaba 9. Sınıf\"\n\nselamla()\nprint(mesaj)\n```",
-      "options": [
-        "`mesaj` fonksiyon içinde tanımlanan yerel bir değişkendir, dışarıdan erişilemez",
-        "`selamla` fonksiyonuna parametre verilmemiştir",
-        "Python metin değişkenlerini yazdırmaz",
-        "Fonksiyon adı büyük harfle başlamalıdır"
+        "25 ve 10",
+        "25 ve 25",
+        "10 ve 25",
+        "10 ve 10"
       ],
       "correctIndex": 0,
-      "explanation": "Fonksiyon içinde tanımlanan `mesaj` değişkeni yerel (local) kapsama sahiptir ve fonksiyon bittiğinde bellekten silinir; dışarıda `NameError` verir."
+      "explanation": "goster() içindeki `sayac = 25` yeni bir yerel (local) değişken oluşturur ve küresel değişkeni yalnızca fonksiyon içinde gizler (shadowing). Fonksiyon bittiğinde küresel sayac hâlâ 10'dur."
     },
     {
-      "question": "Bir listeden eleman silerken eleman değerini değil de sıra (indeks) numarasını belirterek elemanı çıkarmak için hangi liste metodu kullanılır?",
+      "question": "Farklı bir Python dosyası olan `hesaplama_araclari.py` modülünü ana programda daha kısa bir isimle (`ha`) kullanmak için hangi ifade yazılmalıdır?",
       "options": [
-        "`append()`",
-        "`pop()`",
-        "`sort()`",
-        "`len()`"
+        "from hesaplama_araclari import ha",
+        "import hesaplama_araclari alias ha",
+        "import hesaplama_araclari as ha",
+        "def hesaplama_araclari as ha"
+      ],
+      "correctIndex": 2,
+      "explanation": "Python'da modüllere veya içe aktarılan fonksiyonlara takma isim (alias) vermek için `as` anahtar kelimesi kullanılır: `import hesaplama_araclari as ha`."
+    },
+    {
+      "question": "Yazılım mühendisliğinde 'Kod Yeniden Yapılandırma (Refactoring)' kavramını en doğru ifade eden seçenek hangisidir?",
+      "options": [
+        "Programı tamamen silip farklı bir programlama dilinde yeniden yazmak",
+        "Programın dış davranışını ve ürettiği sonuçları değiştirmeden iç kod yapısını daha okunaklı, sade ve modüler hâle getirmek",
+        "Kodun içine yeni kullanıcı menüleri ve veritabanı özellikleri eklemek",
+        "Programdaki tüm fonksiyonları kaldırıp kodları tek bir uzun dosya hâlinde birleştirmek"
       ],
       "correctIndex": 1,
-      "explanation": "`pop(indeks)` belirtilen indeksteki elemanı listeden çıkarır ve değerini döndürür; `remove(deger)` ise değeri vererek siler."
+      "explanation": "Refactoring, yazılımın mevcut işlevini ve çıktılarını bozmadan iç yapısını PEP 8 ve DRY gibi kalite ilkelerine uygun biçimde iyileştirme işlemidir."
     }
   ]
 }

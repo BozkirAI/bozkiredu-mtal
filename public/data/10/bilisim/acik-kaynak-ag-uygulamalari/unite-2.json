@@ -1,0 +1,133 @@
+{
+  "id": "10-bilisim-akau-u2",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Açık Kaynak Ağ Uygulamaları",
+  "unitNumber": 2,
+  "title": "Açık Kaynak Ağ Araçları",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Ağ Arayüzü Yapılandırma ve Durum Komutları (ip, nmcli)",
+      "coreIdea": "Açık kaynak işletim sistemlerinde ağ kartlarının (NIC) IP adresi, alt ağ maskesi, varsayılan ağ geçidi ve bağlantı durumu modern 'iproute2' araç takımıyla yönetilir. Eskiden kullanılan 'ifconfig' ve 'route' komutları yerini daha kapsamlı olan 'ip addr', 'ip link' ve 'ip route' komutlarına bırakmıştır. Kalıcı yapılandırmalar dağıtıma göre NetworkManager ('nmcli') veya Netplan YAML dosyaları üzerinden kaydedilir.",
+      "bulletPoints": [
+        "'ip a' (ip addr show) tüm kablolu ve kablosuz arayüzlerin MAC, IPv4 ve IPv6 adreslerini listeler.",
+        "'ip r' (ip route show) yönlendirme tablosunu ve 'default via ...' satırıyla varsayılan ağ geçidini gösterir.",
+        "'ip link set eth0 up/down' komutu ilgili ağ arayüzünü yazılımsal olarak etkinleştirir veya devre dışı bırakır.",
+        "'nmcli device status' ve 'nmcli connection show' komutları NetworkManager profillerini hızlıca denetlemeni sağlar."
+      ],
+      "examTip": "Yazılılarda klasik 'ifconfig' komutunun modern Linux karşılığının 'ip addr' (kısaca 'ip a'), 'route -n' karşılığının ise 'ip route' olduğunu mutlaka bil.",
+      "commonMistake": "'ip addr add' ile terminalden elle eklenen IP adresinin bilgisayar yeniden başlatılınca kalıcı olacağını sanmak; kalıcılık için Netplan veya nmcli profili düzenlenmelidir.",
+      "codeExample": "# Ağ arayüzlerini ve IP bilgilerini görüntüleme\nip -br addr\n\n# Yönlendirme tablosunu ve varsayılan ağ geçidini görme\nip route show\n\n# NetworkManager ile bağlantı profillerini ve DNS'i kontrol etme\nnmcli device status\nnmcli con show"
+    },
+    {
+      "heading": "Erişilebilirlik, Rota ve DNS Tanılama Komutları",
+      "coreIdea": "Bir ağ bağlantısı koptuğunda sorunun yerel kartta mı, yönlendiricide mi yoksa DNS sunucusunda mı olduğunu adım adım doğrulamak gerekir. 'ping' komutu ICMP Yankı İsteği göndererek hedefe ulaşılabilirliği ve gidiş-dönüş gecikmesini (RTT) ölçer. 'traceroute' veya 'mtr' paketlerin hedefine ulaşana kadar geçtiği her yönlendiriciyi (hop) listeler; 'dig' ve 'nslookup' ise alan adlarının doğru IP adresine çözülüp çözülmediğini test eder.",
+      "bulletPoints": [
+        "Linux'ta 'ping' siz durdurana kadar (Ctrl+C) sürer; sınırlı paket için 'ping -c 4 <hedef>' parametresi kullanılır.",
+        "IP adresine ping gidip alan adına gitmiyorsa sorun fiziksel bağlantıda değil DNS yapılandırmasındadır ('/etc/resolv.conf').",
+        "'traceroute' her atlamadaki gecikmeyi göstererek kesintinin kurum içinde mi yoksa servis sağlayıcıda mı olduğunu ortaya çıkarır.",
+        "'dig example.com +short' DNS A, MX veya NS kayıtlarını yalın biçimde sorgular; 'ss -tulnp' açık TCP/UDP portlarını listeler."
+      ],
+      "examTip": "Atölye arıza senaryolarında altın sırayı unutma: 1) ping 127.0.0.1 (yerel TCP/IP yığını), 2) ping ağ geçidi, 3) ping 8.8.8.8 (dış erişim), 4) dig alan_adi (DNS).",
+      "commonMistake": "Bir sunucudan ping yanıtı gelmediğinde o sunucunun kesinlikle kapalı olduğunu düşünmek; birçok güvenlik duvarı ICMP paketlerini kasıtlı olarak engeller.",
+      "codeExample": "# 4 ICMP paketi ile erişilebilirlik ve gecikme ölçümü\nping -c 4 192.168.1.1\n\n# Hedefe kadar geçilen yönlendiricileri izleme\ntraceroute -n 1.1.1.1\n\n# DNS kaydı sorgulama ve yerel dinlenen portları listeleme\ndig meb.gov.tr A +short\nsudo ss -tulnp"
+    },
+    {
+      "heading": "Açık Kaynak Paket Analizi: tcpdump ve Wireshark",
+      "coreIdea": "Ağ sorunlarını en derin katmanda çözmek için ağ kartından geçen veri çerçevelerini canlı yakalayıp incelemek gerekir. Komut satırında çalışan 'tcpdump', özellikle grafik ekranı olmayan sunucularda trafiği hafif biçimde yakalar ve '.pcap' dosyasına kaydeder. Grafik arayüzlü açık kaynak analiz aracı Wireshark ise bu paketleri OSI/TCP-IP katmanlarına ayırarak başlık alanlarını, TCP el sıkışmasını ve hatalı aktarımları görsel olarak çözümlemeni sağlar.",
+      "bulletPoints": [
+        "'tcpdump -i eth0 port 80' yalnızca eth0 kartındaki 80 numaralı HTTP trafiğini yakalar; '-w kayit.pcap' çıktıyı dosyaya yazar.",
+        "Wireshark görüntüleme filtreleri (ör. 'dns', 'tcp.port == 443', 'ip.addr == 192.168.1.10') binlerce paket içinden ilgili akışı ayırır.",
+        "Paket yakalamada 'promiscuous' (karma) mod açık olduğunda kart yalnızca kendine değil, aynı yayın alanından gelen diğer paketlere de bakabilir.",
+        "Ağ trafiği dinleme araçları yalnızca yetkili olduğun laboratuvar veya kurum ağlarında tanılama amacıyla kullanılmalıdır."
+      ],
+      "examTip": "Yazılılarda 'tcpdump' ile 'Wireshark' karşılaştırması sık sorulur: tcpdump uçbirim (CLI) tabanlı hafif yakalayıcıdır, Wireshark grafik arayüzlü ayrıntılı protokol çözümleyicisidir; ikisi de .pcap formatıyla ortak çalışır.",
+      "commonMistake": "Wireshark'ta yakalama filtresi (capture filter: BPF sözdizimi 'tcp port 80') ile görüntüleme filtresini (display filter: 'tcp.port == 80') birbirine karıştırmak.",
+      "codeExample": "# eth0 arayüzünden 20 adet DNS (53) paketini yakalayıp pcap dosyasına kaydetme\nsudo tcpdump -i eth0 -c 20 -nn port 53 -w dns_analiz.pcap\n\n# Kaydedilen pcap dosyasını komut satırında özet okuma\ntcpdump -nn -r dns_analiz.pcap\n\n# Wireshark görüntüleme filtresi örnekleri:\n# http.request.method == \"GET\"\n# ip.src == 192.168.1.25 && tcp.flags.syn == 1"
+    },
+    {
+      "heading": "Açık Kaynak Ağ Keşfi ve Uzaktan Yönetim (Nmap, SSH)",
+      "coreIdea": "Kurumsal bir ağı yönetirken ağda hangi cihazların aktif olduğunu, hangi portların açık kaldığını ve cihazlara güvenli biçimde nasıl bağlanılacağını bilmek şarttır. Açık kaynak ağ tarayıcısı Nmap, izinli envanter ve güvenlik denetimlerinde canlı cihazları ve açık servis portlarını haritalar. Uzak sunucu ve ağ cihazlarına şifreli yönetim bağlantısı kurmak için ise düz metin gönderen Telnet yerine OpenSSH ('ssh', 'scp', 'sftp') kullanılır.",
+      "bulletPoints": [
+        "'nmap -sn 192.168.1.0/24' port taraması yapmadan yalnızca ağdaki aktif (canlı) cihazları keşfeder.",
+        "'nmap -sV <hedef>' açık portlarda çalışan servislerin ad ve sürüm bilgilerini tespit ederek yama ihtiyacını gösterir.",
+        "OpenSSH tüm oturum verilerini şifreleyerek TCP 22 portu üzerinden güvenli uzak terminal erişimi sağlar.",
+        "Parola yerine SSH anahtar çifti ('ssh-keygen' + 'ssh-copy-id') kullanmak kaba kuvvet saldırılarına karşı çok daha güvenlidir."
+      ],
+      "examTip": "Sınavlarda Telnet (port 23, şifresiz) ile SSH (port 22, şifreli) farkı ve Nmap'in yetkisiz ağlarda kullanımının bilişim suçu sayılacağı etik kuralı sıkça vurgulanır.",
+      "commonMistake": "İzinsiz dış IP adreslerine Nmap port taraması başlatmak; ağ keşif araçları yalnızca kendi laboratuvar veya yazılı izinli kurumsal ağlarda çalıştırılmalıdır.",
+      "codeExample": "# Yerel laboratuvar alt ağındaki aktif cihazları listeleme\nnmap -sn 192.168.10.0/24\n\n# Uzak sunucuya SSH ile güvenli bağlanma ve SCP ile dosya kopyalama\nssh ogrenci@192.168.10.5\nscp yedek.conf ogrenci@192.168.10.5:/tmp/"
+    },
+    {
+      "heading": "Açık Kaynak Ağ İzleme, Bant Genişliği ve Yönetim Platformları",
+      "coreIdea": "Büyük okul yerleşkelerinde ve veri merkezlerinde cihazların ayakta olup olmadığını elle ping atarak izlemek mümkün değildir. Açık kaynak izleme sistemleri (Zabbix, Nagios, Prometheus + Grafana), SNMP ve ajanlar aracılığıyla işlemci yükünü, bant genişliği kullanımını ve hat kesintilerini 7/24 takip eder. Anlık hız ve aktarım testleri için ise 'iperf3', 'curl' ve 'iftop' gibi terminal araçları hızlı teşhis imkânı sunar.",
+      "bulletPoints": [
+        "SNMP (Basit Ağ Yönetim Protokolü), anahtar, yönlendirici ve sunuculardan standart metrik (trafik, sıcaklık, çalışma süresi) toplar.",
+        "Zabbix ve Prometheus gibi açık kaynak platformlar eşik değer aşıldığında yöneticiye otomatik uyarı gönderir.",
+        "'iperf3' bir uçta sunucu ('iperf3 -s') diğer uçta istemci ('iperf3 -c <ip>') olarak çalışıp iki cihaz arasındaki gerçek ağ aktarım hızını ölçer.",
+        "'curl -I https://...' web sunucularının HTTP durum kodunu (200 OK, 404, 502) ve yanıt başlıklarını saniyeler içinde denetler."
+      ],
+      "examTip": "Ağ izleme sorularında SNMP'nin cihazlardan durum bilgisi toplama protokolü olduğunu ve 'iperf3' aracının iki uç arasındaki gerçek bant genişliğini ölçtüğünü ayırt et.",
+      "commonMistake": "İnternet hız testi ile yerel ağ (LAN) aktarım hızını karıştırmak; dahili switch/kablo performansını ölçmek için dış site yerine 'iperf3' kullanılmalıdır.",
+      "textDiagram": "AÇIK KAYNAK AĞ İZLEME MİMARİSİ\n\n[Switch / Router] --(SNMP)--> +\n[Linux Sunucu]    --(Ajan)--> +--> [Zabbix / Prometheus] ---> [Grafana Paneli]\n[Web Servisi]     --(HTTP)--> +             |\n                                            v\n                                   [Eşik Aşımı Uyarısı]"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir öğrenci Linux terminalinden 8.8.8.8 adresine ping atabiliyor ancak 'meb.gov.tr' adresine ping atamıyor. Sorunun kaynağını doğrulamak için ilk olarak hangi komut grubunu kullanmalıdır?",
+      "options": [
+        "dig veya nslookup ile DNS çözümlemesini test etmek",
+        "chmod ile dosya izinlerini değiştirmek",
+        "iperf3 ile yerel kablo hızını ölçmek",
+        "mkdir ile yeni bir kullanıcı klasörü açmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "IP adresine erişim olup alan adına erişim yoksa fiziksel ağ çalışıyor demektir; sorun DNS çözümlemesindedir ve 'dig' veya 'nslookup' ile doğrulanır."
+    },
+    {
+      "question": "Grafik arayüzü bulunmayan bir Linux sunucuda eth0 arayüzünden geçen 443 numaralı port trafiğini yakalayıp daha sonra Wireshark ile açmak üzere dosyaya kaydetmek için hangi araç kullanılır?",
+      "options": [
+        "tcpdump -i eth0 port 443 -w trafik.pcap",
+        "ping -c 443 eth0 > trafik.pcap",
+        "nmcli -w trafik.pcap",
+        "ss -w trafik.pcap"
+      ],
+      "correctIndex": 0,
+      "explanation": "tcpdump komut satırında çalışan paket yakalayıcıdır ve '-w' parametresiyle Wireshark'ın doğrudan açabildiği .pcap formatında kayıt alır."
+    },
+    {
+      "question": "Modern Linux dağıtımlarında bir cihazın varsayılan ağ geçidini (default gateway) ve yönlendirme tablosunu görüntülemek için kullanılan güncel komut hangisidir?",
+      "options": [
+        "ip route show",
+        "ls -la /route",
+        "grep gateway /dev",
+        "apt show route"
+      ],
+      "correctIndex": 0,
+      "explanation": "iproute2 paketindeki 'ip route show' (kısaca 'ip r') aktif yönlendirme tablosunu ve varsayılan ağ geçidini listeler."
+    },
+    {
+      "question": "Uzak bir Linux sunucusunu yönetmek için Telnet yerine OpenSSH tercih edilmesinin temel nedeni nedir?",
+      "options": [
+        "OpenSSH yalnızca yerel ağda çalışır.",
+        "OpenSSH oturum kimlik bilgilerini ve komut trafiğini şifreleyerek ağ dinlemesine karşı korur.",
+        "Telnet yalnızca dosya kopyalama işlemi yapar.",
+        "OpenSSH çalışmak için IP adresine ihtiyaç duymaz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Telnet tüm verileri ve parolaları düz metin gönderirken OpenSSH uçtan uca şifreli iletişim sağlar."
+    },
+    {
+      "question": "Linux bir sunucuda o anda dış bağlantıları dinleyen (listening) tüm TCP ve UDP portlarını ve bu portları açan süreçleri görmek için hangi komut kullanılır?",
+      "options": [
+        "sudo ss -tulnp",
+        "ping -c 4 localhost",
+        "traceroute -n localhost",
+        "ip link show"
+      ],
+      "correctIndex": 0,
+      "explanation": "'ss -tulnp' komutu TCP (-t), UDP (-u), dinleyen (-l), sayısal (-n) portları ve bunlara bağlı süreç (-p) bilgilerini gösterir."
+    }
+  ]
+}

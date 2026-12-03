@@ -4,121 +4,191 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Programlama Temelleri",
   "unitNumber": 3,
-  "title": "Kontrol Yapıları ve Döngüler",
-  "estimatedMinutes": 30,
+  "title": "Karar Yapıları ve Döngüler",
+  "estimatedMinutes": 40,
   "summaryCards": [
     {
-      "heading": "Koşullu Yapılar: if, elif ve else",
-      "coreIdea": "Programların şartlara göre farklı kararlar verebilmesi için `if`, `elif` (else if) ve `else` blokları kullanılır. Python'da süslü parantez yerine satır sonundaki iki nokta (`:`) ve alt satırdaki girintileme (genellikle 4 boşluk) bloğun sınırlarını belirler. Bir `if-elif-else` zincirinde koşullar yukarıdan aşağıya test edilir; ilk doğru olan blok çalıştırılır ve diğer seçenekler atlanır.",
-      "examTip": "Yazılılarda ardışık üç ayrı `if` yazmak ile `if-elif-else` kullanmak arasındaki fark çok sorulur: `if-elif` yapısında en fazla tek bir dal çalışırken, peş peşe bağımsız `if` bloklarında şartı sağlayan birden fazla dal çalışabilir.",
-      "codeExample": "puan = int(input(\"Yazılı notunuzu girin (0-100): \"))\n\nif puan >= 85:\n    print(\"Pekiyi\")\nelif puan >= 70:\n    print(\"İyi\")\nelif puan >= 50:\n    print(\"Geçer\")\nelse:\n    print(\"Geliştirilmeli / Kaldı\")",
-      "commonMistakes": [
-        "`if` veya `else` satırlarının sonuna iki nokta (`:`) koymayı unutmak.",
-        "`else` bloğunun yanına şart yazmaya çalışmak (`else puan < 50:` sözdizimi hatasıdır; şartlı son seçenek için `elif` kullanılır).",
-        "Aynı bloktaki satırlarda farklı sayıda boşluk bırakarak `IndentationError` (girinti hatası) oluşturmak."
-      ]
+      "heading": "Tek ve Çift Yönlü Koşul Yapıları (if, if-else) ve Girinti Mantığı",
+      "coreIdea": "Sıralı çalışan bir program tüm satırları koşulsuz yürütürken, gerçek yazılımlar durumlara göre farklı yollara sapabilmelidir. Python'da tek yönlü kararlar if, iki alternatiften birini seçen kararlar ise if-else bloğuyla kurulur. Süslü parantez kullanmayan Python, bir kod satırının hangi koşula bağlı olduğunu satır başındaki standart 4 boşlukluk girinti (indentation) ve koşul sonundaki iki nokta (:) ile belirler.",
+      "bulletPoints": [
+        "if kosul: yapısı yalnızca koşul True olduğunda altındaki girintili bloğu çalıştırır; False ise bloğu atlayıp devam eder.",
+        "if-else yapısında koşul True ise if bloğu, False ise else bloğu çalışır; iki blok aynı anda asla çalışmaz.",
+        "Koşul satırının sonuna ':' konulmaması SyntaxError, aynı blok içinde tutarsız boşluk bırakılması ise IndentationError üretir.",
+        "Girintiden çıkıldığı (sola yaslandığı) anda yazılan satır artık koşula bağlı değildir ve her durumda çalışır."
+      ],
+      "examTip": "Kod izleme sorularında girintiye dikkat et: if bloğunun dışına sola yaslanmış bir print() satırı koşul False olsa bile ekrana yazdırılır.",
+      "commonMistake": "else satırının yanına tekrar koşul yazmaya çalışmak (ör. else notu < 50:) veya if satırının sonunda iki nokta (:) unutmak.",
+      "codeExample": "bakiye = 35\nbilet_ucreti = 20\n\nif bakiye >= bilet_ucreti:\n    bakiye = bakiye - bilet_ucreti\n    print(f\"Geçiş onaylandı. Kalan bakiye: {bakiye} TL\")\nelse:\n    print(\"Yetersiz bakiye! Lütfen yükleme yapınız.\")\n\nprint(\"Turnike hazır.\")  # Girinti dışında: her zaman çalışır",
+      "textDiagram": "IF - ELSE DALLANMA VE GİRİNTİ YAPISI\nif koşul:                 <-- İki nokta zorunlu\n    [4 boşluk] Doğru blok <-- Yalnızca True ise çalışır\nelse:\n    [4 boşluk] Yanlış blok <-- Yalnızca False ise çalışır\nHer zaman çalışan satır    <-- Girintisiz ana akış"
     },
     {
-      "heading": "İç İçe Koşullar (Nested if) ve Çoklu Şartlar",
-      "coreIdea": "Bazı durumlarda bir şart sağlandıktan sonra ikinci bir alt koşulun kontrol edilmesi gerekir; buna iç içe koşul (nested if) denir. Örneğin öğrencinin dersten geçmesi için önce devamsızlık sınırını aşmaması, ardından notunun en az 50 olması kontrol edilebilir. Koşullar çok derinleştiğinde `and`/`or` operatörleriyle sadeleştirme yapmak kodu daha okunaklı kılar.",
-      "examTip": "Kağıt üzerinde kod takibi sorularında girintilere çok dikkat et! İçerideki `if` yalnızca dıştaki `if` doğru olduğunda çalışır; dış koşul yanlışsa içerideki blok tamamen atlanır.",
-      "codeExample": "devamsizlik = 6\nortalama = 62\n\nif devamsizlik <= 10:\n    if ortalama >= 50:\n        print(\"Sınıfı geçti\")\n    else:\n        print(\"Devamsızlık uygun ama ortalama yetersiz\")\nelse:\n    print(\"Devamsızlıktan kaldı\")",
-      "commonMistakes": [
-        "İçerideki `else` bloğunu yanlış hizalayıp dıştaki `if` ile eşleştirmek.",
-        "Gereksiz yere 4-5 katman iç içe `if` yazıp mantığı karmaşıklaştırmak (`and` ile birleştirilebilecek durumları sadeleştirmemek).",
-        "Sayı aralığı yazarken `0 <= puan <= 100` veya `puan >= 0 and puan <= 100` yerine `puan >= 0 and <= 100` şeklinde eksik yazmak."
-      ]
+      "heading": "Çok Kriterli Kararlar (if-elif-else), Mantıksal Operatörler ve İç İçe Koşullar",
+      "coreIdea": "İkiden fazla olasılığın bulunduğu durumlarda (ör. harf notu veya hız cezası dilimleri) if-elif-else merdiveni kullanılır. Python bu merdiveni yukarıdan aşağıya tarar ve True olan ilk bloğu çalıştırıp diğerlerini atlar. Birden fazla şartın aynı anda sağlanması için karşılaştırma operatörleri and/or/not ile birleştirilir; bir şartın doğrulanması başka bir ön koşula bağlıysa iç içe (nested) if blokları kurulur.",
+      "bulletPoints": [
+        "if-elif-else merdiveninde aralık sırası çok önemlidir; en dar veya en üst koşul üstte yazılmazsa alt basamaklara hiç ulaşılamaz.",
+        "and operatörü tüm alt koşulların True olmasını, or ise en az birinin True olmasını gerektirir; not koşulu tersine çevirir.",
+        "İç içe (nested) if yapısı, örneğin önce 'kullanıcı adı doğru mu?', ardından yalnızca doğruysa 'parola doğru mu?' gibi kademeli doğrulamalar yapar.",
+        "Çok derin iç içe if blokları okunabilirliği düşürür; mümkün olduğunda and operatörüyle sadeleştirilmelidir."
+      ],
+      "examTip": "Çoklu if ile if-elif arasındaki farkı unutma: Ardışık iki bağımsız if'in ikisi de True ise ikisi de çalışır; if-elif zincirinde ise sadece ilk eşleşen blok çalışır.",
+      "commonMistake": "Harf notu merdiveninde 'puan >= 50' koşulunu 'puan >= 85' koşulunun üstüne yazmak; bu durumda 95 puan bile ilk blokta yakalanır ve 85 bloğuna hiç geçilmez.",
+      "codeExample": "puan = 78\ndevamsizlik = 3\n\nif devamsizlik <= 10:\n    if puan >= 85 and puan <= 100:\n        print(\"Belge: Takdir\")\n    elif puan >= 70:\n        print(\"Belge: Teşekkür\")\n    elif puan >= 50:\n        print(\"Durum: Geçti\")\n    else:\n        print(\"Durum: Kaldı\")\nelse:\n    print(\"Devamsızlıktan başarısız.\")",
+      "textDiagram": "IF - ELIF - ELSE MERDİVENİ (YUKARIDAN AŞAĞIYA)\npuan >= 85? --Evet--> Takdir (Dur)\n     | Hayır\npuan >= 70? --Evet--> Teşekkür (Dur)\n     | Hayır\npuan >= 50? --Evet--> Geçti (Dur)\n     | Hayır\n   else     --------> Kaldı"
     },
     {
-      "heading": "Sayma Döngüleri: for ve range() Fonksiyonu",
-      "coreIdea": "Tekrar sayısı belirli olan işlemler için `for` döngüsü kullanılır. Python'da sayı aralığı üretmek için `range(baslangic, bitis, adim)` fonksiyonu tercih edilir; burada başlangıç dahil edilirken bitiş değeri hiçbir zaman aralığa dahil edilmez (bitiş - 1'e kadar gider). `for` döngüsü ayrıca bir metindeki her karakterin üzerinde tek tek gezinmek için de kullanılabilir.",
-      "examTip": "Sınavda `range(2, 11, 3)` ifadesinin hangi sayıları üreteceği kesin çıkar: 2'den başla, 3'er artır, 11'den küçük kaldıkça al -> 2, 5, 8!",
-      "textDiagram": "range(2, 10, 2) Üretim Adımları:\nBaşlangıç: 2  -->  +2: 4  -->  +2: 6  -->  +2: 8  -->  (10 bitiş olduğu için DUR!)",
-      "codeExample": "# 1'den 5'e kadar (5 dahil) sayıların toplamını bulma\ntoplam = 0\nfor sayi in range(1, 6):\n    toplam += sayi\nprint(\"1-5 Toplamı:\", toplam)   # Çıktı: 15\n\n# Geriye doğru sayma\nfor i in range(10, 0, -2):\n    print(i, end=\" \")             # Çıktı: 10 8 6 4 2",
-      "commonMistakes": [
-        "`range(1, 10)` yazdığında 10 sayısının da döngüye dahil olacağını sanmak (1'den 9'a kadar çalışır).",
-        "Azalan döngüde adım değerini negatif vermeyi unutmak (`range(10, 1)` boş kalır, `range(10, 1, -1)` yazılmalıdır).",
-        "Toplam değişkenini (`toplam = 0`) döngünün içine yazıp her turda sıfırlamak."
-      ]
+      "heading": "Kararlı Veri Kontrolü: Büyük / Küçük Harf Duyarlılığı",
+      "coreIdea": "Python metin karşılaştırmalarında büyük/küçük harf duyarlıdır (case-sensitive); yani kullanıcıdan alınan 'Evet', 'EVET' ve 'evet' ifadeleri bilgisayar için birbirine eşit değildir. Etkileşimli menülerde ve arama kutularında kullanıcı farklı harf büyüklükleri veya fazladan boşluk girse bile programın doğru karar verebilmesi için girdiler karşılaştırmadan önce .lower(), .upper() ve .strip() metotlarıyla normalize edilir.",
+      "bulletPoints": [
+        ".lower() metindeki tüm harfleri küçük harfe, .upper() ise büyük harfe çevirerek yeni bir metin döndürür (orijinal değişkeni değiştirmez).",
+        ".strip() metnin başında ve sonunda yanlışlıkla bırakılmış boşluk karakterlerini temizler (ör. ' evet ' -> 'evet').",
+        "Metotlar zincirlenebilir: cevap = input(\"Devam mı? (E/H): \").strip().lower() şeklinde tek satırda temizlik yapılır.",
+        "Bu standartlaştırma sayesinde 'EVET', 'Evet', 'evet' gibi tüm yazımlar tek bir koşulla güvenle yakalanır."
+      ],
+      "examTip": "Metin metotlarının orijinal değişkeni doğrudan değiştirmediğini unutma; sonucun kalıcı olması için `komut = komut.lower()` şeklinde yeniden atama yapmalısın.",
+      "commonMistake": "Kullanıcı girdisini temizlemeden doğrudan `if cevap == \"evet\":` yazıp kullanıcı 'Evet' veya ' evet' girdiğinde yanlış dala düşmek.",
+      "codeExample": "komut = input(\"İşlem seçin (Ekle / Sil / Çıkış): \").strip().lower()\n\nif komut == \"ekle\":\n    print(\"Yeni kayıt ekleme ekranı açıldı.\")\nelif komut == \"sil\":\n    print(\"Kayıt silme ekranı açıldı.\")\nelif komut == \"çıkış\":\n    print(\"Program sonlandırılıyor...\")\nelse:\n    print(\"Tanımsız komut girdiniz.\")",
+      "textDiagram": "GİRDİ NORMALİZASYON HATTI\nKullanıcı Girdisi: \"  EkLe  \"\n        |\n   .strip()  ---> \"EkLe\"\n        |\n   .lower()  ---> \"ekle\"   ===>  if komut == \"ekle\": (True)"
     },
     {
-      "heading": "Koşullu Döngüler: while ve Nöbetçi Değer",
-      "coreIdea": "İşlemin kaç kez tekrarlanacağı başlangıçta belli değilse ve bir şart doğru olduğu sürece devam etmesi gerekiyorsa `while` döngüsü kullanılır. Örneğin kullanıcı doğru parolayı girene kadar sormak veya `0` girilene kadar sayıları toplamak `while` ile yapılır. Döngünün sonsuza girmemesi için gövde içinde koşulu değiştirecek bir güncelleme (sayaç artırma veya yeni girdi alma) mutlaka bulunmalıdır.",
-      "examTip": "Yazılılarda `while` döngüsünün kaç kez çalışacağını veya neden sonsuz döngüye girdiğini soran sorular sık gelir. Sayaç güncelleme satırının girintili olup olmadığını mutlaka kontrol et.",
-      "codeExample": "toplam = 0\nsayi = int(input(\"Sayı girin (bitirmek için 0): \"))\n\nwhile sayi != 0:\n    toplam += sayi\n    sayi = int(input(\"Sayı girin (bitirmek için 0): \"))\n\nprint(\"Girilen sayıların toplamı:\", toplam)",
-      "commonMistakes": [
-        "`while` döngüsü içinde sayacı güncellemeyi unutup bilgisayarın kilitlendiği sonsuz döngü oluşturmak.",
-        "`while` şartına en başta yanlış olacak bir koşul yazıp döngünün hiç çalışmamasına neden olmak.",
-        "Nöbetçi değer (sentinel) okumasını döngü sonunda tekrar istemeyi unutarak ilk girilen sayıyı sonsuza kadar toplamak."
-      ]
+      "heading": "Belirli Sayıda Tekrar: for Döngüsü ve range() Fonksiyonu",
+      "coreIdea": "Aynı kod satırını onlarca kez alt alta kopyalamak yerine tekrar sayısı belirli olan işlemlerde for döngüsü kullanılır. Python'da for döngüsü bir sıralı veri kümesi (metin, liste veya range() sayı dizisi) üzerindeki her öğeyi sırasıyla döngü değişkenine aktararak bloğu yürütür. range() fonksiyonu başlangıç, bitiş ve adım parametreleriyle düzenli tam sayı aralıkları üretir.",
+      "bulletPoints": [
+        "range(n): 0'dan başlayarak n-1'e kadar toplam n adet sayı üretir; bitiş değeri hiçbir zaman aralığa dahil edilmez.",
+        "range(baslangic, bitis): baslangic değerinden başlayıp bitis - 1 değerine kadar birer birer artar.",
+        "range(baslangic, bitis, adim): Belirtilen adım kadar artar veya negatif adım (ör. range(10, 0, -2)) ile geriye doğru sayar.",
+        "for harf in \"Python\": kalıbıyla bir metnin her karakteri üzerinde de doğrudan döngü kurulabilir."
+      ],
+      "examTip": "Sınavlarda en çok sorulan tuzak range() bitiş sınırıdır: range(1, 6) dizisi 1, 2, 3, 4, 5 üretir; 6 sayısını asla üretmez.",
+      "commonMistake": "1'den 10'a kadar sayıları yazdırmak için range(1, 10) yazıp 10 sayısının neden ekrana çıkmadığını gözden kaçırmak; doğrusu range(1, 11) olmalıdır.",
+      "codeExample": "# 1'den 10'a kadar çift sayıları yazdırma\nfor sayi in range(2, 11, 2):\n    print(sayi, end=\" \")  # Çıktı: 2 4 6 8 10\nprint()\n\n# Geri sayım (negatif adım)\nfor geri in range(5, 0, -1):\n    print(f\"Başlamaya {geri}...\")",
+      "textDiagram": "range(başlangıç, bitiş, adım) KURALI\nrange(5)          ---> 0, 1, 2, 3, 4        (5 dahil değil)\nrange(2, 7)       ---> 2, 3, 4, 5, 6        (7 dahil değil)\nrange(10, 2, -2)  ---> 10, 8, 6, 4          (2 dahil değil)"
     },
     {
-      "heading": "Döngü Kontrolü (break, continue) ve İç İçe Döngüler",
-      "coreIdea": "Döngü akışını içeriden yönlendirmek için iki özel komut vardır: `break` komutu çalıştığı anda içinde bulunduğu döngüyü tamamen sonlandırır; `continue` komutu ise o turdaki geri kalan satırları atlayarak döngünün bir sonraki adımına geçer. Bir döngünün içine başka bir döngü yerleştirildiğinde (iç içe döngü), dıştaki döngünün her bir adımı için içteki döngü baştan sona tamamlanır (örneğin satır-sütun desenleri ve çarpım tablosu).",
-      "examTip": "Sınavda `break` ile `continue` farkı mutlaka sorulur: `break` döngüden tamamen çıkar, `continue` sadece o turu pas geçip döngünün başına döner.",
-      "codeExample": "# continue ve break örneği\nfor i in range(1, 8):\n    if i == 3:\n        continue      # 3'ü yazdırmadan sonraki tura geç\n    if i == 6:\n        break         # 6'ya gelince döngüyü tamamen bitir\n    print(i, end=\" \") # Çıktı: 1 2 4 5\n\nprint() # Yeni satır\n# İç içe döngü ile 3x4 yıldız dikdörtgeni\nfor satir in range(3):\n    for sutun in range(4):\n        print(\"*\", end=\" \")\n    print()",
-      "commonMistakes": [
-        "`while` döngüsünde sayacı artırmadan önce `continue` çağırıp sonsuz döngüye düşmek.",
-        "İç içe döngüde iç döngüdeki `break` komutunun dıştaki döngüyü de durduracağını sanmak (yalnızca kendi döngüsünü kırar).",
-        "İç içe döngülerde satır atlatan `print()` komutunu yanlış girintileyip tüm yıldızları tek satıra yazdırmak."
-      ]
+      "heading": "Koşula Bağlı Tekrar: while Döngüsü, Bileşik Atama ve break / continue",
+      "coreIdea": "Tekrar sayısının önceden bilinmediği, kullanıcının doğru parolayı girmesi veya 'çıkış' yazması gibi bir mantıksal koşula bağlı süreçlerde while döngüsü kullanılır. while bloğu, koşul True kaldığı sürece çalışmaya devam eder; bu yüzden döngü içinde koşulu değiştiren bir güncelleme (genellikle bileşik atama operatörleriyle) yapılmazsa sonsuz döngü oluşur. Döngünün normal akışı gerektiğinde break ve continue ile yönlendirilir.",
+      "bulletPoints": [
+        "Bileşik Atama Operatörleri: sayac += 1 (sayac = sayac + 1), toplam -= 5, puan *= 2, bakiye /= 2 şeklinde kodu kısaltır ve okunaklı yapar.",
+        "break: Çalıştığı anda içinde bulunduğu döngüyü koşul hâlâ True olsa bile anında sonlandırır ve döngü sonrasına geçer.",
+        "continue: Döngünün yalnızca o anki turunun kalan satırlarını atlar ve bir sonraki turun başına (koşul/sıradaki eleman kontrolüne) döner.",
+        "for vs while: Eleman sayısı veya tekrar adedi belliyse for, tekrar sayısı çalışma anındaki kullanıcı veya sensör koşuluna bağlıysa while tercih edilir."
+      ],
+      "examTip": "break tüm döngüyü kırıp dışarı çıkar; continue ise döngüyü bitirmez, yalnızca mevcut turu atlayıp sıradaki tura geçer. İkisinin farkını trace tablosuyla kanıtla.",
+      "commonMistake": "while döngüsünde continue ifadesini sayaç artışından (sayac += 1) önce yazıp sayacın hiç artmamasına ve sonsuz döngüye girmesine yol açmak.",
+      "codeExample": "deneme = 0\ndogru_pin = \"2026\"\n\nwhile deneme < 3:\n    girilen = input(\"PIN kodunu girin: \")\n    deneme += 1  # Bileşik atama (deneme = deneme + 1)\n    if girilen == dogru_pin:\n        print(\"Giriş başarılı!\")\n        break    # Doğru girilince döngüyü hemen bitir\n    print(f\"Hatalı PIN. Kalan hak: {3 - deneme}\")",
+      "textDiagram": "FOR vs WHILE ve BREAK vs CONTINUE\nTekrar sayısı BELLİ    ---> for i in range(...)\nKoşul sürdükçe TEKRAR  ---> while koşul:\n\nbreak    ---> Döngüden TAMAMEN ÇIK\ncontinue ---> Bu turu ATLA, sonraki tura geç"
+    },
+    {
+      "heading": "Listeler ve Dinamik Döngü-Liste Entegrasyonu",
+      "coreIdea": "Onlarca öğrencinin notunu veya bir market sepetindeki ürünleri not1, not2, not3 diye ayrı değişkenlerde tutmak yönetilemez. Python'da köşeli parantezle ([]) tanımlanan listeler, birden fazla veriyi sıralı ve değiştirilebilir tek bir koleksiyonda saklar. Listeler for döngüsüyle birleştirildiğinde eleman sayısı kaç olursa olsun tek bir kod bloğuyla toplam, ortalama, arama ve filtreleme işlemleri dinamik biçimde yapılır.",
+      "bulletPoints": [
+        "Liste indeksleri 0'dan başlar (liste[0] ilk eleman); negatif indeksler sondan sayar (liste[-1] son eleman).",
+        "len(liste) listedeki toplam eleman sayısını verir; boş liste [] olarak tanımlanır ve uzunluğu 0'dır.",
+        "for not_degeri in notlar: yapısı indeks hesaplamasına gerek kalmadan listenin her elemanını sırayla işler.",
+        "Hem sıra numarasına hem elemana ihtiyaç duyulduğunda range(len(liste)) veya enumerate(liste) kalıbı kullanılır."
+      ],
+      "examTip": "5 elemanlı bir listenin geçerli pozitif indeksleri 0, 1, 2, 3 ve 4'tür; liste[5] yazmak her zaman IndexError (aralık dışı) hatası verir.",
+      "commonMistake": "Liste uzunluğunu elle sabit sayı olarak yazmak (ör. range(5)) ve listeye yeni eleman eklendiğinde son elemanların döngü dışında kalması; her zaman len(liste) kullanılmalıdır.",
+      "codeExample": "notlar = [72, 85, 64, 91, 58]\ntoplam = 0\n\nfor puan in notlar:\n    toplam += puan\n\nortalama = toplam / len(notlar)\nprint(f\"Not sayısı: {len(notlar)} | Ortalama: {ortalama:.1f}\")\nprint(\"İlk not:\", notlar[0], \"| Son not:\", notlar[-1])",
+      "textDiagram": "LİSTE İNDEKSLEME HARİTASI\nElemanlar      : [  72,   85,   64,   91,   58  ]\nPozitif İndeks :    0     1     2     3     4\nNegatif İndeks :   -5    -4    -3    -2    -1"
+    },
+    {
+      "heading": "Liste Metotları, Bellek Davranışları ve Yapay Zekâ Denetimi",
+      "coreIdea": "Listeler değiştirilebilir (mutable) yapılar oldukları için program çalışırken .append(), .insert() ve .remove() gibi metotlarla dinamik olarak büyüyüp küçülebilirler. Ancak bu değiştirilebilirlik bellekte önemli bir etki yaratır: bir listeyi `yeni = eski` şeklinde doğrudan başka bir değişkene atamak kopya oluşturmaz, iki değişkenin bellekte aynı listeyi paylaşmasına yol açar. Yapay zekânın ürettiği döngü-liste kodlarında bu referans tuzağı ve sınır hataları mutlaka insan gözüyle denetlenmelidir.",
+      "bulletPoints": [
+        ".append(x) öğeyi listenin en sonuna ekler; .insert(i, x) belirtilen i indeksine araya ekler ve sonrakileri sağa kaydırır.",
+        ".remove(x) değer olarak x ile eşleşen İLK öğeyi siler (yoksa ValueError verir); .pop(i) ise belirtilen indeksteki öğeyi silip geri döndürür.",
+        "Bellek Davranışı: `yedek = liste` aynı bellek adresini paylaşır (aliasing); bağımsız kopya için `yedek = liste.copy()` veya `liste[:]` kullanılır.",
+        "YZ Kod Denetimi: Bir for döngüsüyle liste üzerinde gezerken aynı listeden .remove() ile eleman silmek indeks kaymasına ve bazı elemanların atlanmasına yol açar; yeni liste oluşturmak güvenlidir."
+      ],
+      "examTip": "Sınavlarda `a = [1, 2]; b = a; b.append(3); print(a)` çıktısı sorulursa cevap `[1, 2, 3]` olur; çünkü b yeni bir kopya değil a'nın bellek referansıdır.",
+      "commonMistake": "Bir listeyi yedeklediğini sanarak `eski_liste = mevcut_liste` yazmak ve yapılan değişikliklerin her iki listeyi birden bozduğunu fark etmemek.",
+      "codeExample": "gorevler = [\"Analiz\", \"Kodlama\"]\ngorevler.append(\"Test\")          # Sona ekler\ngorevler.insert(1, \"Akış Şeması\")# 1. indekse araya ekler\ngorevler.remove(\"Analiz\")        # İlk 'Analiz' değerini siler\n\n# Güvenli kopyalama (bağımsız bellek alanı)\nyedek = gorevler.copy()\nyedek.append(\"Yayın\")\n\nprint(\"Asıl:\", gorevler)  # ['Akış Şeması', 'Kodlama', 'Test']\nprint(\"Yedek:\", yedek)    # ['Akış Şeması', 'Kodlama', 'Test', 'Yayın']",
+      "textDiagram": "BELLEK DAVRANIŞI: REFERANS vs KOPYA\nb = a        --> a ve b AYNI [10, 20] kutusunu gösterir (b değişirse a da değişir)\nb = a.copy() --> a -> [10, 20]  |  b -> [10, 20] (İki ayrı bağımsız liste)"
+    },
+    {
+      "heading": "Turtle ile Koordinat Tabanlı Çizim ve İç İçe Döngülerle Geometrik Desenler",
+      "coreIdea": "Algoritmaların ve özellikle döngülerin nasıl çalıştığını görsel olarak kavramak için Python'ın yerleşik turtle grafik kütüphanesi kullanılır. Turtle penceresi merkezi (0, 0) olan bir X-Y koordinat düzlemidir; kalem ileri giderek ve belirli açılarla dönerek şekiller çizer. Tek bir döngüyle düzgün çokgenler, iç içe döngülerle ise her çokgenin ardından açıyı kaydırarak karmaşık geometrik desenler üretilir.",
+      "bulletPoints": [
+        "Temel Komutlar: forward(px) ileri çizer, right(aci)/left(aci) yön değiştirir, penup()/pendown() kalemi kaldırıp indirir, goto(x, y) hedef koordinata gider.",
+        "Düzgün Çokgen Formülü: n kenarlı bir çokgen çizmek için döngü n kez döner ve her adımda dış açı olan 360 / n derece dönülür (ör. kare 90°, altıgen 60°).",
+        "İç İçe Döngü Mantığı: İç döngü tek bir temel şekli (ör. kare veya beşgen) çizerken, dış döngü her şekil bittiğinde kalemi belirli bir açıyla döndürerek yıldız/çiçek desenleri oluşturur.",
+        "turtle.done() pencerenin çizim biter bitmez kapanmasını önler; kalem.speed(0) en hızlı çizim modunu açar."
+      ],
+      "examTip": "Bir düzgün çokgenin her köşesinde dönülecek açı iç açı değil DIŞ AÇIDIR: 360 / kenar_sayisi (ör. eşkenar üçgen için 60° değil 120° dönülür).",
+      "commonMistake": "Eşkenar üçgen çizdirirken `kalem.left(60)` yazmak; 60° dönmek altıgen kenarı oluşturur, üçgen için dış açı olan `120` derece dönülmelidir.",
+      "codeExample": "import turtle\n\nkalem = turtle.Turtle()\nkalem.speed(0)\nkalem.color(\"navy\")\n\n# İç içe döngü: 12 adet döndürülmüş kare ile geometrik desen\nfor _ in range(12):\n    for _ in range(4):\n        kalem.forward(80)\n        kalem.right(90)\n    kalem.right(30)  # 360 / 12 = 30 derece kaydır\n\nturtle.done()",
+      "textDiagram": "TURTLE KOORDİNAT DÜZLEMİ VE İÇ İÇE DÖNGÜ\n             +Y\n              |\n   (-x, +y)   |   (+x, +y)\n -X --------(0,0)-------- +X   Dış Döngü (12 kez): Deseni 30° döndür\n   (-x, -y)   |   (+x, -y)       └─ İç Döngü (4 kez): 80px ileri + 90° sağa\n              |\n             -Y"
+    },
+    {
+      "heading": "Dijital Depolarda Sürüm Yönetimi ve Release (Yayın) Kavramı",
+      "coreIdea": "Bir yazılım geliştirilirken dijital depoda onlarca küçük değişiklik kaydı (commit) birikir; ancak son kullanıcıya her ara kayıt değil, testleri tamamlanmış kararlı bir paket sunulur. Release (Yayın), projenin belirli bir anındaki kararlı durumunu bir sürüm etiketiyle (tag) dondurarak sürüm notlarıyla birlikte dağıtıma hazır hâle getirme sürecidir.",
+      "bulletPoints": [
+        "Anlamsal Sürümleme (Semantic Versioning - MAJOR.MINOR.PATCH): Örn. v1.2.3 -> 1 büyük mimari değişim, 2 yeni özellik, 3 hata düzeltmesi demektir.",
+        "Commit vs Release: Commit geliştirme sırasındaki günlük kayıt adımıdır; Release ise test edilmiş, etiketlenmiş ve kullanıcıya duyurulan kilometre taşıdır.",
+        "Sürüm Notları (Release Notes): Yeni sürümde hangi özelliklerin eklendiğini, hangi hataların giderildiğini ve varsa kırıcı değişiklikleri özetler.",
+        "Etiketleme (Tagging): v1.0.0 gibi bir sürüm etiketi sayesinde ileride sorun çıkarsa o kararlı sürümün koduna tek tıkla geri ulaşılabilir."
+      ],
+      "examTip": "Anlamsal sürümlemede v2.1.4 yapısını açman istenirse: 2 = MAJOR (büyük/uyumsuz değişim), 1 = MINOR (geriye uyumlu yeni özellik), 4 = PATCH (hata düzeltmesi).",
+      "commonMistake": "Henüz test edilmemiş ve çalışan hatalar içeren taslak kodları kararlı bir v1.0.0 Release (yayın) paketi olarak etiketlemek.",
+      "codeExample": "# Bir uygulamanın sürüm bilgisini anlamsal sürümleme ile yönetme\nMAJOR = 1   # Büyük mimari değişim\nMINOR = 2   # Yeni eklenen desen/menü özelliği\nPATCH = 0   # Hata düzeltme sayısı\n\nsurum_etiketi = f\"v{MAJOR}.{MINOR}.{PATCH}\"\nprint(f\"Kararlı Yayın (Release): {surum_etiketi}\")",
+      "textDiagram": "ANLAMSAL SÜRÜMLEME (SEMVER) VE RELEASE\nCommit 1 -> Commit 2 -> Commit 3 ===[ Etiketle: v1.0.0 ]===> RELEASE (Kararlı Yayın)\n\n     v  1  .  2  .  3\n        |     |     |\n     MAJOR  MINOR  PATCH\n   (Büyük) (Özellik) (Hata Düzeltme)"
     }
   ],
   "quickCheck": [
     {
-      "question": "Aşağıdaki Python kodu çalıştırıldığında `puan = 90` için ekrana hangi çıktı yazılır?\n```python\npuan = 90\nif puan >= 50:\n    print(\"Geçti\")\nelif puan >= 85:\n    print(\"Takdir\")\nelse:\n    print(\"Kaldı\")\n```",
+      "question": "Aşağıdaki Python kodu çalıştırıldığında ekranda hangi çıktı görülür?\nnot_ort = 74\nif not_ort >= 85:\n    print(\"Pekiyi\")\nelif not_ort >= 70:\n    print(\"İyi\")\nelif not_ort >= 50:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")",
       "options": [
-        "Takdir",
-        "Geçti ve Takdir",
+        "İyi ve Geçti",
+        "İyi",
         "Geçti",
-        "Kaldı"
+        "Pekiyi"
+      ],
+      "correctIndex": 1,
+      "explanation": "if-elif-else merdiveninde koşullar yukarıdan aşağıya incelenir. 74 >= 85 False, 74 >= 70 True olduğu için yalnızca 'İyi' yazdırılır ve alttaki elif/else blokları atlanır."
+    },
+    {
+      "question": "Aşağıdaki döngü çalıştırıldığında ekrana hangi sayılar yazdırılır?\nfor x in range(1, 10, 3):\n    print(x, end=\" \")",
+      "options": [
+        "1 4 7 10",
+        "1 3 6 9",
+        "1 4 7",
+        "3 6 9"
       ],
       "correctIndex": 2,
-      "explanation": "`if-elif-else` zincirinde koşullar yukarıdan aşağıya sınanır. İlk koşul olan `puan >= 50` (90 >= 50) doğru olduğu için `'Geçti'` yazdırılır ve `elif` bloğuna hiç bakılmaz."
+      "explanation": "range(1, 10, 3) 1'den başlar, 3'er artarak 10'dan küçük değerleri üretir: 1, 4 ve 7. Bitiş değeri 10 aralığa dahil değildir."
     },
     {
-      "question": "`for k in range(3, 15, 4):` döngüsü çalıştırıldığında `k` değişkeni sırasıyla hangi değerleri alır?",
+      "question": "Bir döngü içinde yalnızca o anki turun kalan satırlarını atlayıp döngüyü bitirmeden bir sonraki tura geçmek için hangi anahtar kelime kullanılır?",
       "options": [
-        "3, 7, 11, 15",
-        "3, 7, 11",
-        "4, 8, 12",
-        "3, 6, 9, 12"
+        "continue",
+        "break",
+        "pass",
+        "return"
+      ],
+      "correctIndex": 0,
+      "explanation": "continue ifadesi döngüyü sonlandırmadan yalnızca mevcut adımın geri kalanını atlar ve sonraki adıma geçer; break ise döngüden tamamen çıkar."
+    },
+    {
+      "question": "Aşağıdaki kod parçasının ekran çıktısı nedir?\nrenkler = [\"Kırmızı\", \"Mavi\"]\nkopya = renkler\nkopya.append(\"Yeşil\")\nprint(renkler)",
+      "options": [
+        "['Kırmızı', 'Mavi']",
+        "['Yeşil']",
+        "Hata verir (NameError)",
+        "['Kırmızı', 'Mavi', 'Yeşil']"
+      ],
+      "correctIndex": 3,
+      "explanation": "Listeler değiştirilebilir (mutable) olduğu için `kopya = renkler` yeni bir kopya oluşturmaz; iki değişken bellekte aynı listeyi gösterir. kopya üzerinden yapılan append() değişikliği renkler listesinde de görünür."
+    },
+    {
+      "question": "Python Turtle kütüphanesi ile düzgün bir beşgen (5 kenarlı kapalı şekil) çizdirmek isteyen bir öğrenci, 5 kez tekrar eden for döngüsü içinde her kenardan sonra kaç derece dönmelidir?",
+      "options": [
+        "60 derece",
+        "72 derece",
+        "90 derece",
+        "108 derece"
       ],
       "correctIndex": 1,
-      "explanation": "`range(3, 15, 4)` 3'ten başlar, 4'er artar ve 15 dahil olmadığı için 15'ten küçük olan 3, 7 ve 11 değerlerini üretir."
-    },
-    {
-      "question": "Döngülerde kullanılan `break` ve `continue` deyimleri arasındaki temel fark nedir?",
-      "options": [
-        "`break` yalnızca o turu atlar, `continue` döngüyü tamamen durdurur",
-        "`break` döngüyü tamamen sonlandırır, `continue` o turdaki kalan komutları atlayıp bir sonraki tura geçer",
-        "İkisi de yalnızca `for` döngüsünde kullanılabilir, `while` içinde hata verir",
-        "İkisi de programı tamamen kapatır"
-      ],
-      "correctIndex": 1,
-      "explanation": "`break` döngüden hemen çıkış yapar; `continue` ise mevcut iterasyonu yarım bırakıp döngünün bir sonraki adımını başlatır."
-    },
-    {
-      "question": "Aşağıdaki kod parçasında içteki `print(\"#\", end=\"\")` komutu toplamda kaç kez çalışır?\n```python\nfor i in range(4):\n    for j in range(3):\n        print(\"#\", end=\"\")\n```",
-      "options": [
-        "7",
-        "12",
-        "4",
-        "9"
-      ],
-      "correctIndex": 1,
-      "explanation": "Dış döngü 4 kez döner; dış döngünün her adımında iç döngü 3 kez çalıştığı için toplam 4 x 3 = 12 kez `#` yazdırılır."
-    },
-    {
-      "question": "Kullanıcı doğru şifreyi (`\"mtal123\"`) girene kadar şifre sormaya devam eden bir program yazmak için en uygun döngü yapısı hangisidir?",
-      "options": [
-        "`for` döngüsü ve `range(5)`",
-        "Tek seferlik `if-else` yapısı",
-        "`while` döngüsü",
-        "Yalnızca `print()` fonksiyonu"
-      ],
-      "correctIndex": 2,
-      "explanation": "Kullanıcının şifreyi kaçıncı denemede doğru gireceği önceden bilinmediği için koşula bağlı tekrar yapan `while` döngüsü en uygun seçimdir."
+      "explanation": "Turtle ile düzgün çokgen çizerken her köşede dış açı kadar dönülür: 360 / 5 = 72 derece."
     }
   ]
 }

@@ -4,118 +4,177 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Nesne Tabanlı Programlama",
   "unitNumber": 4,
-  "title": "Koleksiyonlar, Hata Yakalama ve Olay Güdümlü Programlama",
-  "estimatedMinutes": 30,
+  "title": "Diziler (Arrays) ve Koleksiyonlar (Collections)",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Genel Koleksiyonlar: List<T> ve Dictionary<TKey, TValue>",
-      "coreIdea": "Standart dizilerin boyutu oluşturulurken sabitlenir; eleman eklenip çıkarıldıkça otomatik büyümezler. C# dilinde System.Collections.Generic içindeki List<T> yapısı boyutu dinamik olarak büyüyen, tür güvenli bir liste sunar. Anahtar-değer eşleşmesi gereken durumlarda ise (örneğin plaka -> şehir veya öğrenci no -> ad) her anahtarın benzersiz olduğu Dictionary<TKey, TValue> koleksiyonu hızlı arama sağlar.",
-      "examTip": "Sınavlarda List<T> için Add, Remove, Count özelliklerini; Dictionary içinse aynı anahtarın ikinci kez eklenemeyeceğini bilmek gerekir.",
-      "codeExample": "using System.Collections.Generic;\n\nList<string> dersler = new List<string>();\ndersler.Add(\"NTP\");\ndersler.Add(\"Web\");\ndersler.Remove(\"Web\");\n\nDictionary<int, string> ogrenciler = new Dictionary<int, string>();\nogrenciler[101] = \"Arda\";\nogrenciler[102] = \"Zeynep\";\n\nif (ogrenciler.TryGetValue(101, out string ad))\n    Console.WriteLine(ad);",
-      "commonMistakes": [
-        "List<T> eleman sayısını almak için dizi gibi '.Length' yazmaya çalışmak (List için '.Count' kullanılır).",
-        "Dictionary içinde var olmayan bir anahtarı doğrudan 'sozluk[999]' ile okuyup KeyNotFoundException hatası almak.",
-        "Koleksiyon üzerinde 'foreach' döngüsü dönerken aynı anda listeden eleman silmeye çalışarak çalışma zamanı hatasına düşmek."
-      ]
+      "heading": "Tek Boyutlu Diziler: Tanımlama, Değer Atama ve İndeks Erişimi",
+      "coreIdea": "Aynı veri türünden onlarca veriyi (örneğin bir sınıftaki 30 öğrencinin notunu) ayrı ayrı değişkenlerle yönetmek hem zor hem de döngüyle işlenemez hale gelir. Dizi (Array), aynı türden birden fazla veriyi bellekte ardışık olarak tek bir isim altında saklayan sabit boyutlu bir referans tipi veri yapısıdır. Dizilerdeki her eleman 'indeks' (indis) adı verilen sıra numarasıyla adreslenir ve C#'ta indeksleme her zaman 0'dan başlar; yani N elemanlı bir dizinin son elemanının indeksi N - 1 olur. Bir dizi oluşturulduğunda eleman sayısı sabitlenir; sonradan doğrudan büyütülüp küçültülemez ve sınır dışı bir indekse erişilmeye çalışıldığında IndexOutOfRangeException hatası oluşur.",
+      "bulletPoints": [
+        "Dizi tanımlama yolları: 'int[] notlar = new int[5];' veya ilk değerlerle 'string[] gunler = { \"Pzt\", \"Sal\", \"Çar\" };'.",
+        "Değer atanmayan dizi elemanları varsayılan değerlerini alır: sayısal türler için 0, bool için false, string/nesneler için null.",
+        "Eleman okuma ve güncelleme köşeli parantez ile yapılır: 'notlar[0] = 85; int ilk = notlar[0];'.",
+        "5 elemanlı bir dizinin geçerli indeksleri 0, 1, 2, 3 ve 4'tür; notlar[5] yazmak çalışma zamanı hatası fırlatır."
+      ],
+      "examTip": "Yazılılarda 0 tabanlı indeksleme kuralı (son eleman: dizi[dizi.Length - 1]) ve dizi sınırını aşma hatası (IndexOutOfRangeException) en çok sorulan detaylardır.",
+      "commonMistake": "5 elemanlı bir dizinin son elemanına 'dizi[5]' yazarak ulaşmaya çalışmak ya da 'int[5] sayilar;' şeklinde boyutu tipin köşeli parantezine yazmak.",
+      "codeExample": "// Tek boyutlu dizi tanımlama, değer atama ve erişim\nint[] notlar = new int[4];\nnotlar[0] = 75;\nnotlar[1] = 90;\nnotlar[2] = 65;\nnotlar[3] = 80;\n\nstring[] sehirler = { \"Ankara\", \"İzmir\", \"Bursa\" };\nlblIlk.Text = sehirler[0];                  // Ankara\nlblSon.Text = sehirler[sehirler.Length - 1]; // Bursa",
+      "textDiagram": "4 Elemanlı 'notlar' Dizisinin Bellek Görünümü:\n\nİndeks:    [ 0 ]   [ 1 ]   [ 2 ]   [ 3 ]\n         +-------+-------+-------+-------+\nDeğer:   |  75   |  90   |  65   |  80   |\n         +-------+-------+-------+-------+\n           İlk                       Son (Length - 1 = 3)"
     },
     {
-      "heading": "Hata Yakalama: try, catch, finally ve throw",
-      "coreIdea": "Program çalışırken kullanıcının sayı yerine harf girmesi veya sıfıra bölme gibi durumlarda çalışma zamanı istisnaları (exception) oluşur ve program durur. 'try' bloğu hata çıkabilecek kodu sarar; 'catch' bloğu hatayı yakalayıp programın çökmesini engeller; 'finally' bloğu ise hata olsa da olmasa da mutlaka çalışarak dosya veya bağlantı kapatma işlerini yapar. Özel kurallarda 'throw' ile bilinçli hata fırlatılabilir.",
-      "examTip": "Birden fazla catch bloğu yazıldığında özel hata türleri (FormatException gibi) üstte, en genel 'Exception' bloğu ise en altta yer almalıdır.",
-      "codeExample": "try\n{\n    int sayi = int.Parse(\"abc\");\n    int sonuc = 100 / sayi;\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"Lütfen geçerli bir tam sayı giriniz.\");\n}\ncatch (DivideByZeroException)\n{\n    Console.WriteLine(\"Sıfıra bölme yapılamaz.\");\n}\ncatch (Exception ex)\n{\n    Console.WriteLine(\"Beklenmeyen hata: \" + ex.Message);\n}\nfinally\n{\n    Console.WriteLine(\"İşlem bloğu tamamlandı.\");\n}",
-      "textDiagram": "  [ try bloğu ] --(Hata Yok)---------------------------> [ finally ]\n        |\n    (Hata Var)\n        v\n  [ Uygun catch bloğu ] ------------------------------> [ finally ]",
-      "commonMistakes": [
-        "Genel 'catch (Exception)' bloğunu en başa yazarak altındaki özel catch bloklarının erişilemez hale gelmesine yol açmak.",
-        "Hata çıkınca hiçbir mesaj vermeden boş 'catch { }' bloğu bırakıp hatayı gizlemek."
-      ]
+      "heading": "Dizilerde for ve foreach Döngüsü Kullanımı",
+      "coreIdea": "Dizilerin gerçek gücü döngülerle birlikte kullanıldığında ortaya çıkar; yüzlerce verinin toplamını bulmak, ortalamasını almak veya bir ListBox'a aktarmak yalnızca birkaç satır kodla yapılır. 'for' döngüsü indeks numarası (i) üzerinden çalıştığı için hem okuma hem de dizi elemanlarını değiştirme işlemlerinde tam kontrol sağlar. Sadece dizinin baştan sona tüm elemanlarını sırayla okumak istediğimizde ise indeks takibi gerektirmeyen 'foreach' döngüsü çok daha sade ve hatasızdır; sınır aşma riskini tamamen ortadan kaldırır. Ancak foreach döngüsünde tanımlanan yineleme değişkeni salt okunurdur (read-only), yani döngü içinde dizi elemanına doğrudan yeni değer atanamaz.",
+      "bulletPoints": [
+        "foreach söz dizimi: 'foreach (veriTuru degisken in diziAdi) { ... }' şeklindedir.",
+        "foreach yalnızca baştan sona ileri yönde okuma yapar; tersten gezme, ikişer atlama veya elemanı güncelleme gerekiyorsa for döngüsü kullanılır.",
+        "for döngüsünde üst sınır olarak sabit sayı yerine 'i < dizi.Length' yazmak dizinin boyutu değiştiğinde kodun bozulmasını önler.",
+        "foreach döngüsü dizilerin yanı sıra List<T>, ArrayList ve diğer tüm koleksiyonlarda da sorunsuz çalışır."
+      ],
+      "examTip": "Sınavlarda 'foreach içinde dizi elemanının değeri doğrudan değiştirilebilir mi?' sorusu (Hayır, salt okunurdur) ve verilen for döngüsünü foreach'e çevirme soruları sıkça çıkar.",
+      "commonMistake": "foreach (int s in sayilar) bloğu içinde 's = s + 5;' yazarak dizi elemanlarını güncellemeye çalışmak; bu satır derleme hatası verir.",
+      "codeExample": "// for ile diziyi doldurma/güncelleme, foreach ile okuma ve toplama\nint[] puanlar = { 60, 75, 85, 90 };\n\n// Tüm puanlara 5 puan ekle (değişiklik için for gerekli)\nfor (int i = 0; i < puanlar.Length; i++)\n{\n    puanlar[i] += 5;\n}\n\n// Güncel puanları ListBox'a yazdır ve topla (okuma için foreach ideal)\nint toplam = 0;\nlstPuanlar.Items.Clear();\nforeach (int puan in puanlar)\n{\n    lstPuanlar.Items.Add(puan);\n    toplam += puan;\n}\nlblOrtalama.Text = \"Ortalama: \" + ((double)toplam / puanlar.Length);",
+      "textDiagram": "for vs foreach Seçim Rehberi:\n\n  İndeks numarası lazım mı veya eleman değişecek mi?\n        |\n   +----+----+\n   |         |\n (EVET)   (HAYIR, sadece tüm elemanları oku)\n   v         v\n[ for ]   [ foreach ]\n          (Daha temiz, sınır aşma riski yok)"
     },
     {
-      "heading": "Olay Güdümlü Programlama (Event-Driven) Mantığı",
-      "coreIdea": "Konsol programları genellikle yukarıdan aşağıya sırayla çalışıp biterken, masaüstü ve görsel arayüzlü uygulamalar olay güdümlü (event-driven) çalışır. Uygulama açıldıktan sonra bir olay döngüsü içinde bekler ve kullanıcının düğmeye tıklaması (Click), metin kutusuna yazması (TextChanged) veya formun kapanması (FormClosing) gibi olaylar gerçekleştiğinde ilgili metotları tetikler.",
-      "examTip": "Yazılılarda sıralı (ardışık) programlama ile olay güdümlü programlama arasındaki temel farkın 'kullanıcı veya sistem olaylarını bekleme' olduğunu açıkça yaz.",
-      "textDiagram": "  Kullanıcı Tıklar (Düğme)\n           |\n           v\n  İşletim Sistemi Olay Mesajı Üretir\n           |\n           v\n  Olay Dinleyicisi (btnKaydet_Click) Tetiklenir\n           |\n           v\n  Arayüz Güncellenir ve Beklemeye Dönülür",
-      "commonMistakes": [
-        "Görsel form uygulamasında kodların Main satırından itibaren tek seferde sırayla akıp biteceğini sanmak.",
-        "Olay metodunun formdaki ilgili kontrolün olayına bağlanmadan sadece adını yazarak çalışmasını beklemek."
-      ]
+      "heading": "Dizi Özellikleri ve Array Sınıfı Metotları",
+      "coreIdea": "C# dilindeki tüm diziler arka planda System.Array sınıfından türetilir; bu nedenle her dizi kullanışlı hazır özelliklere ve statik metotlara sahiptir. 'Length' özelliği dizideki toplam eleman sayısını, 'Rank' özelliği ise dizinin kaç boyutlu olduğunu (tek boyutlu için 1, iki boyutlu için 2) verir. Array sınıfının statik metotları sayesinde uzun sıralama veya arama algoritmaları yazmadan tek satırda işlem yapılabilir: Array.Sort() diziyi küçükten büyüğe (veya A'dan Z'ye) sıralar, Array.Reverse() elemanların sırasını tersine çevirir ve Array.IndexOf() aranan değerin ilk bulunduğu indeks numarasını döndürür.",
+      "bulletPoints": [
+        "Array.IndexOf(dizi, aranan) değeri bulamazsa geriye -1 döndürür; Array.LastIndexOf() ise sondan geriye arar.",
+        "Büyükten küçüğe (Z'den A'ya) sıralamak için önce Array.Sort(dizi), hemen ardından Array.Reverse(dizi) çağrılır.",
+        "Array.Clear(dizi, baslangicIndeksi, adet) belirtilen aralıktaki elemanları varsayılan değerine (0 veya null) sıfırlar.",
+        "Array.Resize(ref dizi, yeniBoyut) arka planda yeni boyutta bir dizi oluşturup mevcut elemanları kopyalar; System.Linq ekliyse dizi.Max(), dizi.Min() ve dizi.Sum() da kullanılabilir."
+      ],
+      "examTip": "Yazılılarda Array.IndexOf() metodunun eleman bulunamadığında -1 döndürdüğü ve büyükten küçüğe sıralama için Sort + Reverse ikilisinin kullanıldığı sıkça sorulur.",
+      "commonMistake": "Array.Reverse() metodunun tek başına diziyi büyükten küçüğe sıraladığını sanmak; oysa Reverse sadece mevcut dizilimi ters çevirir, önce Sort yapılmazsa sıralı olmaz.",
+      "codeExample": "// Array sınıfının temel özellik ve metotları\nint[] sayilar = { 45, 12, 78, 23, 12 };\nint elemanSayisi = sayilar.Length; // 5\nint boyut = sayilar.Rank;          // 1\n\nArray.Sort(sayilar);               // { 12, 12, 23, 45, 78 }\nArray.Reverse(sayilar);            // { 78, 45, 23, 12, 12 }\n\nint indeks = Array.IndexOf(sayilar, 23); // 2\nint yok = Array.IndexOf(sayilar, 99);    // -1 (bulunamadı)\n\nArray.Resize(ref sayilar, 6);      // Boyut 6'ya çıkar, yeni eleman 0 olur",
+      "textDiagram": "Array Metotları İşlem Akışı:\n\nBaşlangıç:          [ 45 | 12 | 78 | 23 ]\nArray.Sort()    --> [ 12 | 23 | 45 | 78 ]  (Küçükten büyüğe)\nArray.Reverse() --> [ 78 | 45 | 23 | 12 ]  (Büyükten küçüğe)\nArray.IndexOf(45)-> 1  (Bulunamazsa: -1)"
     },
     {
-      "heading": "Temsilciler (Delegate) ve Olay (Event) Aboneliği",
-      "coreIdea": "Olay güdümlü yapıda bir nesne (yayıncı/publisher) bir olay gerçekleştiğinde haberdar edilmek isteyen metotları (abone/subscriber) çalıştırır. C# dilinde metot adreslerini tutan tür güvenli yapılara temsilci (delegate), bu mekanizmanın kontrollü sunumuna ise 'event' denir. Bir olaya abone olmak için '+=' operatörü, abonelikten çıkmak için '-=' operatörü kullanılır. Standart olay metotları 'object sender' ve 'EventArgs e' parametreleri alır.",
-      "examTip": "Olay metodundaki 'sender' parametresinin olayı tetikleyen kontrolü (örneğin hangi butona basıldığını) temsil ettiğini bilmek ortak olay yazımında çok işe yarar.",
-      "codeExample": "public class ButonOrnek\n{\n    public event EventHandler Tiklandi;\n\n    public void Bas()\n    {\n        Tiklandi?.Invoke(this, EventArgs.Empty);\n    }\n}\n\n// Abone olma ve olay dinleme:\nButonOrnek btn = new ButonOrnek();\nbtn.Tiklandi += (sender, e) => Console.WriteLine(\"Butona basıldı!\");\nbtn.Bas();",
-      "commonMistakes": [
-        "Olaya abone olurken '+=' yerine '=' yazmaya çalışmak veya mevcut abonelikleri silmek.",
-        "Bir olay tetiklenmeden önce abone olup olmadığını kontrol etmeyip ('?.' kullanmadan) NullReferenceException almak.",
-        "Ortak olay metodunda 'sender' nesnesini 'as Button' ile dönüştürmeden doğrudan '.Text' özelliğine erişmeye çalışmak."
-      ]
+      "heading": "Çok Boyutlu ve İki Boyutlu Diziler (Matrisler)",
+      "coreIdea": "Veriler tek bir liste yerine satır ve sütunlardan oluşan bir tablo yapısındaysa (örneğin 3 öğrencinin 2 yazılı notu, sinema koltuk düzeni veya satranç tahtası) iki boyutlu diziler (matrisler) kullanılır. C#'ta iki boyutlu dizi tanımlarken köşeli parantez içine virgül konur: 'int[,] matris = new int[3, 4];' ifadesi 3 satır ve 4 sütundan oluşan toplam 12 hücreli bir tablo oluşturur. Hücrelere erişirken ilk indeks satırı, ikinci indeks sütunu temsil eder (matris[satir, sutun]). İki boyutlu bir dizinin tüm elemanlarını dolaşmak için dış döngüsü satırları, iç döngüsü sütunları gezen iç içe iki 'for' döngüsü kullanılır.",
+      "bulletPoints": [
+        "İki boyutlu dizide 'Length' toplam hücre sayısını (satır × sütun) verir; satır sayısı 'GetLength(0)', sütun sayısı ise 'GetLength(1)' ile alınır.",
+        "İlk değer ataması iç içe süslü parantezlerle yapılır: 'int[,] tablo = { { 80, 90 }, { 70, 85 }, { 60, 75 } };'.",
+        "Üç boyutlu diziler iki virgülle ('int[,,] kup = new int[2, 3, 4];') tanımlanabilir.",
+        "İç içe for döngüsünde dış döngü GetLength(0) kadar, iç döngü ise her satır için GetLength(1) kadar döner."
+      ],
+      "examTip": "Sınavlarda 'int[,] m = new int[3, 4];' dizisi için m.Length (12), m.GetLength(0) (3), m.GetLength(1) (4) ve m.Rank (2) değerlerini hesaplama soruları çok sık gelir.",
+      "commonMistake": "İki boyutlu dizide satır sayısını bulmak için 'matris.Length' kullanıp sütun sayısından fazla dönerek IndexOutOfRangeException hatası almak (doğrusu GetLength(0) ve GetLength(1)).",
+      "codeExample": "// 3 öğrencinin 2 sınav notunu iki boyutlu dizide tutup ortalamasını bulma\nint[,] notlar = {\n    { 80, 90 }, // 0. öğrenci\n    { 60, 70 }, // 1. öğrenci\n    { 85, 95 }  // 2. öğrenci\n};\n\nlstSonuc.Items.Clear();\nfor (int satir = 0; satir < notlar.GetLength(0); satir++)\n{\n    int toplam = 0;\n    for (int sutun = 0; sutun < notlar.GetLength(1); sutun++)\n    {\n        toplam += notlar[satir, sutun];\n    }\n    double ort = (double)toplam / notlar.GetLength(1);\n    lstSonuc.Items.Add($\"{satir + 1}. Öğrenci Ortalaması: {ort}\");\n}",
+      "textDiagram": "İki Boyutlu Dizi (3 Satır x 2 Sütun) Matris Yapısı:\n\n             Sütun 0   Sütun 1     GetLength(0) = 3 (Satır)\n           +---------+---------+   GetLength(1) = 2 (Sütun)\n  Satır 0  | [0,0]=80| [0,1]=90|   Length       = 6 (Toplam)\n           +---------+---------+   Rank         = 2 (Boyut)\n  Satır 1  | [1,0]=60| [1,1]=70|\n           +---------+---------+\n  Satır 2  | [2,0]=85| [2,1]=95|\n           +---------+---------+"
     },
     {
-      "heading": "Form Kontrolleri ve Güvenli Girdi İşleme",
-      "coreIdea": "Atölye uygulamalarında kullanıcıdan veri alırken TextBox, ComboBox, CheckBox gibi kontrollerden gelen değerler metin (string) tabanlıdır. Sayısal işlem yapılmadan önce 'int.TryParse' veya 'double.TryParse' ile güvenli dönüşüm yapılmalı, boş alan kontrolleri (string.IsNullOrWhiteSpace) uygulanmalıdır. Sonuçlar ise MessageBox veya Label aracılığıyla kullanıcıya açık biçimde gösterilir.",
-      "examTip": "Uygulama sınavında boş TextBox ile 'Hesapla' butonuna basıldığında programın çökmemesi için mutlaka 'TryParse' veya 'try-catch' kullan.",
-      "codeExample": "private void btnHesapla_Click(object sender, EventArgs e)\n{\n    if (int.TryParse(txtVize.Text, out int vize) &&\n        int.TryParse(txtFinal.Text, out int final))\n    {\n        double ort = vize * 0.4 + final * 0.6;\n        lblSonuc.Text = $\"Ortalama: {ort:F1}\";\n    }\n    else\n    {\n        MessageBox.Show(\"Lütfen geçerli sayısal notlar giriniz.\");\n    }\n}",
-      "commonMistakes": [
-        "Kullanıcı kutuyu boş bıraktığında doğrudan 'int.Parse(txtVize.Text)' çağırıp uygulamayı kilitlemek.",
-        "Sayısal veriyi doğrudan 'lblSonuc.Text = ort;' diye string dönüşümü yapmadan atamaya çalışmak."
-      ]
+      "heading": "Koleksiyonlara Giriş, Boxing-Unboxing ve ArrayList",
+      "coreIdea": "Dizilerin boyutu oluşturulduğu anda sabitlendiği için çalışma anında sürekli yeni kayıt eklenip silinen uygulamalarda esneklik yetmez; bu ihtiyacı dinamik olarak büyüyüp küçülebilen Koleksiyonlar (Collections) karşılar. 'System.Collections' isim uzayındaki klasik (generic olmayan) koleksiyonlardan en bilineni ArrayList'tir ve elemanlarını 'object' türünde tuttuğu için içine aynı anda int, string ve bool gibi farklı türlerden veriler eklenebilir. Bir değer tipinin (örneğin int) referans tipi olan object içine sarılarak Heap'e taşınmasına Boxing (Kutulama), object içindeki verinin tekrar değer tipine dönüştürülerek çıkarılmasına ise Unboxing (Kutu Açma) denir. Boxing ve Unboxing işlemleri ek bellek ve işlemci maliyeti oluşturur, ayrıca yanlış türe dönüştürmede çalışma zamanı hatası riski taşır.",
+      "bulletPoints": [
+        "ArrayList kullanmak için dosyanın üstüne 'using System.Collections;' eklenmelidir.",
+        "Add() sona eleman ekler, Insert(indeks, deger) araya ekler, Remove(deger) değeri siler, RemoveAt(indeks) indeksteki elemanı siler.",
+        "Count özelliği koleksiyondaki mevcut eleman sayısını, Capacity ise bellekte ayrılan kapasiteyi (doldukça ikiye katlanır) gösterir.",
+        "Contains(deger) elemanın varlığını bool olarak kontrol eder; Clear() tüm elemanları temizler."
+      ],
+      "examTip": "Yazılılarda Boxing ile Unboxing tanımı, diziler ile ArrayList arasındaki farklar (sabit boyut vs dinamik boyut, tek tip vs object) ve Remove() ile RemoveAt() farkı mutlaka sorulur.",
+      "commonMistake": "ArrayList içine hem string hem int ekleyip ardından 'Sort()' çağırmak veya Unboxing yaparken string bir öğeyi '(int)' ile dönüştürmeye çalışıp InvalidCastException hatası almak.",
+      "codeExample": "// Boxing-Unboxing ve ArrayList temel metotları\nusing System.Collections;\n\nint sayi = 42;\nobject kutulu = sayi;       // Boxing (Değer tipi -> object)\nint acilmis = (int)kutulu;  // Unboxing (object -> Değer tipi)\n\nArrayList karisik = new ArrayList();\nkarisik.Add(\"Bilişim\");\nkarisik.Add(10);            // Boxing gerçekleşir\nkarisik.Insert(1, true);    // 1. indekse araya ekler\nkarisik.Remove(\"Bilişim\");  // Değere göre siler\nkarisik.RemoveAt(0);        // İndekse göre siler\nint adet = karisik.Count;",
+      "textDiagram": "Boxing (Kutulama) ve Unboxing (Kutu Açma):\n\n  STACK (int: 42)  ===== Boxing ====>  HEAP (object: [ 42 ])\n  STACK (int: 42)  <==== Unboxing ===  HEAP (object: [ 42 ])\n\nArrayList: Farklı türler eklenebilir ama her değer tipinde Boxing/Unboxing maliyeti olur."
+    },
+    {
+      "heading": "Generic List<T> Koleksiyonu",
+      "coreIdea": "ArrayList'in tip güvenliği eksikliği ve Boxing/Unboxing performans kaybını çözmek için 'System.Collections.Generic' isim uzayındaki generic (jenerik) koleksiyonlar geliştirilmiştir. Bunların en yaygın kullanılanı olan 'List<T>' yapısında 'T' yerine saklanacak kesin veri türü (int, string veya kendi yazdığımız Ogrenci sınıfı) yazılır. Böylece liste dinamik olarak büyüyüp küçülme avantajını korurken yalnızca belirtilen türde veri kabul eder; yanlış türde eleman eklenmeye çalışıldığında hata daha derleme aşamasında yakalanır. Ayrıca Boxing/Unboxing yapılmadığı için List<T>, ArrayList'e göre çok daha hızlı ve güvenlidir; modern C# projelerinde sıralı liste ihtiyaçlarının ilk tercihidir.",
+      "bulletPoints": [
+        "Tanımlama: 'List<string> dersler = new List<string>();' veya 'List<Ogrenci> sinif = new List<Ogrenci>();'.",
+        "Add(), AddRange(), Insert(), Remove(), RemoveAt(), Contains(), Sort(), Reverse() ve Clear() metotlarıyla esnek biçimde yönetilir.",
+        "Dizilerdeki gibi köşeli parantez ile indeks erişimi destekler (dersler[0]) ve toplam eleman sayısı 'Count' özelliğiyle alınır.",
+        "Sınıf nesnelerini List<T> içinde tutmak, Windows Forms'ta DataGridView veya ComboBox'a veri bağlarken (DataSource) en temiz yöntemdir."
+      ],
+      "examTip": "Sınavlarda ArrayList yerine neden List<T> tercih edildiği (tip güvenliği ve Boxing/Unboxing olmaması) ile dizilerde Length, listelerde ise Count özelliği kullanıldığı sıkça vurgulanır.",
+      "commonMistake": "List<T> eleman sayısını alırken dizilerdeki gibi '.Length' yazmaya çalışmak (doğrusu '.Count') veya List<int> içine metin eklemeye çalışmak.",
+      "codeExample": "// Generic List<T> ile tip güvenli liste ve nesne koleksiyonu\nusing System.Collections.Generic;\n\nList<string> sehirler = new List<string> { \"Konya\", \"Adana\", \"Trabzon\" };\nsehirler.Add(\"Eskişehir\");\nsehirler.Sort(); // A'dan Z'ye sıralar\n\nif (sehirler.Contains(\"Adana\"))\n{\n    sehirler.Remove(\"Adana\");\n}\n\nlstSehirler.Items.Clear();\nforeach (string s in sehirler)\n{\n    lstSehirler.Items.Add(s);\n}\nlblAdet.Text = \"Toplam: \" + sehirler.Count;",
+      "textDiagram": "ArrayList vs List<T> Karşılaştırması:\n+--------------------+--------------------+------------------------+\n| Kriter             | ArrayList          | List<T>                |\n+--------------------+--------------------+------------------------+\n| İsim Uzayı         | System.Collections | System.Collections.Generic |\n| Tip Güvenliği      | Yok (object)       | Var (Sadece T türü)    |\n| Boxing / Unboxing  | Var (Yavaş)        | Yok (Hızlı)            |\n| Eleman Sayısı      | .Count             | .Count                 |\n+--------------------+--------------------+------------------------+"
+    },
+    {
+      "heading": "Queue (Kuyruk) ve Stack (Yığın) Koleksiyonları",
+      "coreIdea": "Bazı yazılımlarda verilere rastgele indeksten erişmek yerine belirli bir giriş-çıkış kuralına göre sırayla işlem yapmak gerekir; bu amaçla Queue (Kuyruk) ve Stack (Yığın) koleksiyonları kullanılır. Queue (Kuyruk), gerçek hayattaki banka veya yazıcı sırası gibi FIFO (First In, First Out — İlk Giren İlk Çıkar) prensibiyle çalışır: yeni öğe Enqueue() ile kuyruğun arkasına eklenir, Dequeue() ile en öndeki öğe kuyruktan çıkarılır. Stack (Yığın) ise üst üste dizilmiş tabaklar gibi LIFO (Last In, First Out — Son Giren İlk Çıkar) prensibiyle çalışır: Push() ile en üste ekleme yapılır, Pop() ile en üstteki öğe çıkarılır. Her iki yapıda da 'Peek()' metodu sıradaki elemanı koleksiyondan silmeden yalnızca göz atmak için kullanılır.",
+      "bulletPoints": [
+        "Queue (FIFO) kullanım alanları: Yazıcı kuyruğu, müşteri çağrı sırası, mesaj/işlem kuyrukları.",
+        "Stack (LIFO) kullanım alanları: Metin editöründe Geri Al (Ctrl+Z / Undo), tarayıcı geri tuşu geçmişi, metot çağrı yığını.",
+        "Hem generic olmayan (Queue, Stack) hem de tip güvenli generic (Queue<T>, Stack<T>) sürümleri mevcuttur; modern kodda generic sürüm tercih edilir.",
+        "Boş bir kuyruktan Dequeue() veya boş bir yığından Pop() çağırmak hata verir; öncesinde 'Count > 0' kontrolü yapılmalıdır."
+      ],
+      "examTip": "Yazılılarda FIFO (Queue -> Enqueue/Dequeue) ve LIFO (Stack -> Push/Pop) eşleştirmeleri ile bir dizi ekleme-çıkarma işlemi sonunda hangi elemanın çıkacağını bulma soruları kesin çıkar.",
+      "commonMistake": "Peek() metodunun elemanı koleksiyondan sildiğini sanmak (silmez, sadece okur) veya Queue ile Stack'in metot adlarını (Enqueue/Push, Dequeue/Pop) birbirine karıştırmak.",
+      "codeExample": "// Generic Queue<T> (FIFO) ve Stack<T> (LIFO) örnekleri\nQueue<string> sira = new Queue<string>();\nsira.Enqueue(\"Müşteri-1\");\nsira.Enqueue(\"Müşteri-2\");\nstring siradaki = sira.Peek();    // \"Müşteri-1\" (silinmez)\nstring islenen = sira.Dequeue();  // \"Müşteri-1\" kuyruktan çıkar\n\nStack<string> gecmis = new Stack<string>();\ngecmis.Push(\"Sayfa A\");\ngecmis.Push(\"Sayfa B\");\nstring sonSayfa = gecmis.Pop();   // \"Sayfa B\" (son giren ilk çıkar)",
+      "textDiagram": "Queue (FIFO) vs Stack (LIFO):\n\nQueue (İlk Giren İlk Çıkar):             Stack (Son Giren İlk Çıkar):\n  Enqueue --> [ 3 ] [ 2 ] [ 1 ] --> Dequeue       Push / Pop\n              Arka        Ön                       |    ^\n                                                   v    |\n                                                 +--------+\n                                                 | [ 3 ]  | <-- En Üst (Peek)\n                                                 | [ 2 ]  |\n                                                 | [ 1 ]  |\n                                                 +--------+"
+    },
+    {
+      "heading": "Anahtar-Değer Koleksiyonları: Dictionary<TKey,TValue>, Hashtable ve SortedList",
+      "coreIdea": "Verilere 0, 1, 2 gibi sıra numaralarıyla değil, plaka kodu, öğrenci numarası veya ürün barkodu gibi benzersiz bir anahtar (Key) üzerinden anında ulaşmak istediğimizde anahtar-değer (Key-Value) koleksiyonları kullanılır. Bu yapıların tümünde her anahtar benzersiz olmalıdır (aynı anahtar ikinci kez Add ile eklenirse hata oluşur), ancak değerler (Value) tekrar edebilir. Tip güvenli ve en hızlı modern seçenek 'Dictionary<TKey, TValue>' koleksiyonudur. Generic olmayan 'Hashtable' anahtar ve değerleri object olarak tutar, elemanları eklenme sırasıyla değil hash koduna göre sırasız saklar ve foreach ile 'DictionaryEntry' olarak gezilir. 'SortedList' (veya generic SortedList<TKey, TValue>) ise eklenen öğeleri anahtarına göre otomatik olarak küçükten büyüğe sıralı biçimde tutar.",
+      "bulletPoints": [
+        "Dictionary<int, string> örneğinde anahtar int (plaka), değer string (şehir) olur; KeyValuePair<int, string> ile foreach'te gezilir.",
+        "Arama yapmadan veya eklemeden önce ContainsKey(anahtar) ya da güvenli okuma için TryGetValue(anahtar, out deger) kullanmak hatayı önler.",
+        "Hashtable içindeki öğeler rastgele (hash) sırada gelir; SortedList ise her eklemede anahtarları otomatik artan sırada tutar.",
+        "Mevcut bir anahtarın değeri 'sozluk[anahtar] = yeniDeger;' şeklinde güncellenebilir; anahtar yoksa bu atama yeni kayıt ekler."
+      ],
+      "examTip": "Sınavlarda Dictionary<TKey,TValue>, Hashtable ve SortedList arasındaki üç temel fark (tip güvenliği, sıralama davranışı ve benzersiz anahtar kuralı) karşılaştırmalı olarak sorulur.",
+      "commonMistake": "Dictionary veya Hashtable'a zaten var olan bir anahtarı tekrar 'Add()' ile eklemeye çalışıp ArgumentException almak veya anahtar kontrolü yapmadan olmayan bir anahtarı okuyup KeyNotFoundException ile karşılaşmak.",
+      "codeExample": "// Dictionary<TKey, TValue>, Hashtable ve SortedList kullanımı\nDictionary<int, string> plakalar = new Dictionary<int, string>();\nplakalar.Add(6, \"Ankara\");\nplakalar.Add(34, \"İstanbul\");\nif (plakalar.ContainsKey(6))\n{\n    lblSehir.Text = plakalar[6]; // Ankara\n}\nforeach (KeyValuePair<int, string> item in plakalar)\n{\n    lstPlaka.Items.Add($\"{item.Key} - {item.Value}\");\n}\n\nSortedList<int, string> sirali = new SortedList<int, string>();\nsirali.Add(35, \"İzmir\");\nsirali.Add(1, \"Adana\"); // Anahtara göre otomatik sıralanır: 1 sonra 35\n\nHashtable ht = new Hashtable();\nht.Add(\"TR\", \"Türkiye\");\nforeach (DictionaryEntry de in ht) { /* de.Key, de.Value */ }",
+      "textDiagram": "Anahtar-Değer Koleksiyonları Özeti:\n+--------------------------+--------------+--------------------+----------------+\n| Koleksiyon               | Tip Güvenli? | Sıralama           | Döngü Öğesi    |\n+--------------------------+--------------+--------------------+----------------+\n| Dictionary<TKey, TValue> | Evet         | Ekleme / Hash      | KeyValuePair   |\n| Hashtable                | Hayır(object)| Sırasız (Hash)     | DictionaryEntry|\n| SortedList / <TKey,TVal> | Opsiyonel    | Anahtara göre A-Z  | DictionaryEntry|\n+--------------------------+--------------+--------------------+----------------+\nOrtak Kural: Anahtarlar (Key) BENZERSİZ olmalı, değerler (Value) tekrar edebilir."
     }
   ],
   "quickCheck": [
     {
-      "question": "C# dilinde 'List<string> sehirler' koleksiyonunun içindeki toplam eleman sayısını öğrenmek için hangi özellik kullanılır?",
+      "question": "`int[] sayilar = { 14, 28, 7, 35, 21 };` dizisi üzerinde sırasıyla `Array.Sort(sayilar);` ve `Array.Reverse(sayilar);` çalıştırıldıktan sonra `sayilar[1]` elemanı kaç olur?",
       "options": [
-        "sehirler.Length",
-        "sehirler.Count",
-        "sehirler.Size",
-        "sehirler.Index"
+        "14",
+        "28",
+        "35",
+        "7"
       ],
       "correctIndex": 1,
-      "explanation": "Normal dizilerde eleman sayısı '.Length' ile alınırken, List<T> ve Dictionary gibi koleksiyonlarda '.Count' özelliği kullanılır."
+      "explanation": "Array.Sort diziyi { 7, 14, 21, 28, 35 } yapar. Array.Reverse ters çevirerek { 35, 28, 21, 14, 7 } haline getirir. 1. indeksteki eleman 28'dir."
     },
     {
-      "question": "Hata yakalama yapısında hata oluşsa da oluşmasa da her durumda mutlaka çalıştırılan blok hangisidir?",
+      "question": "`int[,] tablo = new int[4, 3];` şeklinde tanımlanan iki boyutlu dizi için `tablo.Length`, `tablo.GetLength(0)` ve `tablo.GetLength(1)` değerleri sırasıyla hangileridir?",
       "options": [
-        "try",
-        "catch",
-        "finally",
-        "throw"
+        "7, 4, 3",
+        "12, 3, 4",
+        "12, 4, 3",
+        "2, 4, 3"
       ],
       "correctIndex": 2,
-      "explanation": "'finally' bloğu try içinde hata oluşup catch'e düşülse bile, ya da hiç hata oluşmasa bile her zaman en sonda çalışır."
+      "explanation": "Length toplam eleman sayısını (4 x 3 = 12), GetLength(0) satır sayısını (4), GetLength(1) ise sütun sayısını (3) döndürür."
     },
     {
-      "question": "Birden fazla 'catch' bloğu yazılırken dikkat edilmesi gereken doğru sıralama kuralı nedir?",
+      "question": "Generic `List<int>` koleksiyonunun `ArrayList` koleksiyonuna göre en önemli avantajı aşağıdakilerden hangisidir?",
       "options": [
-        "En genel Exception bloğu en üstte, özel hatalar altta olmalıdır.",
-        "Özel hata türleri üstte, en genel Exception bloğu en altta olmalıdır.",
-        "Sıralamanın hiçbir önemi yoktur.",
-        "Her try bloğunda yalnızca tek bir catch yazılabilir."
+        "İçine aynı anda hem metin hem sayı eklenebilmesi",
+        "Tip güvenliği sağlaması ve Boxing/Unboxing maliyeti oluşturmaması",
+        "Sabit boyutlu olması sayesinde indeks kullanmaması",
+        "Elemanları her zaman büyükten küçüğe otomatik sıralaması"
       ],
       "correctIndex": 1,
-      "explanation": "Hatalar yukarıdan aşağıya eşleştirilir. En genel Exception sınıfı üstte olursa altındaki özel catch bloklarına hiç ulaşılamaz ve derleyici hata verir."
+      "explanation": "List<int> yalnızca int değerleri kabul ederek derleme zamanında tip güvenliği sağlar ve object dönüşümü (Boxing/Unboxing) yapmadığı için daha performanslı çalışır."
     },
     {
-      "question": "C# olay güdümlü programlamada bir butonun 'Click' olayına yeni bir dinleyici metot bağlamak için hangi operatör kullanılır?",
+      "question": "Bir `Stack<string>` yığınına sırasıyla \"A\", \"B\" ve \"C\" elemanları `Push()` ile eklendikten sonra bir kez `Pop()` ve ardından bir kez `Peek()` çağrılırsa, `Peek()` metodunun döndürdüğü değer hangisidir?",
       "options": [
-        "+=",
-        "==",
-        "->",
-        "::"
-      ],
-      "correctIndex": 0,
-      "explanation": "Olaylara (event) yeni bir abone metot eklemek için '+=' operatörü, aboneliği kaldırmak için ise '-=' operatörü kullanılır."
-    },
-    {
-      "question": "Windows Forms olay metotlarındaki '(object sender, EventArgs e)' imzasında 'sender' parametresi neyi ifade eder?",
-      "options": [
-        "Programın toplam çalışma süresini",
-        "Olayı tetikleyen arayüz bileşenini (örneğin tıklanan butonu)",
-        "Kullanıcının girdiği metnin uzunluğunu",
-        "Oluşan çalışma zamanı hatasının kodunu"
+        "A",
+        "B",
+        "C",
+        "Hata verir"
       ],
       "correctIndex": 1,
-      "explanation": "'sender', o anki olayı başlatan nesneyi (örneğin tıklanan Button nesnesini) temsil eder; ortak olay metotlarında hangi kontrole basıldığını anlamak için kullanılır."
+      "explanation": "Stack LIFO (Son Giren İlk Çıkar) çalışır. İlk Pop() en üstteki \"C\" elemanını çıkarır; ardından çağrılan Peek() yeni en üst eleman olan \"B\" değerini silmeden döndürür."
+    },
+    {
+      "question": "Anahtar-değer (Key-Value) çiftlerini saklayan ve eklenen kayıtları anahtar değerine göre otomatik olarak artan sırada tutan koleksiyon hangisidir?",
+      "options": [
+        "Queue",
+        "Hashtable",
+        "SortedList",
+        "ArrayList"
+      ],
+      "correctIndex": 2,
+      "explanation": "SortedList, anahtar-değer çiftlerini benzersiz anahtarlarına göre otomatik olarak küçükten büyüğe (A'dan Z'ye) sıralı tutar."
     }
   ]
 }

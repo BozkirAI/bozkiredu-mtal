@@ -4,122 +4,178 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Programlama Temelleri",
   "unitNumber": 2,
-  "title": "Değişkenler, Veri Tipleri ve Operatörler",
-  "estimatedMinutes": 25,
+  "title": "Temel Programlama Yapıları",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Değişken Kavramı ve İsimlendirme Kuralları",
-      "coreIdea": "Değişken, program çalışırken verileri bilgisayarın RAM belleğinde geçici olarak tutan isimlendirilmiş bellek alanıdır. Python'da değişken oluşturmak için değer atamak (`=`) yeterlidir. Değişken isimleri harf veya alt çizgi (`_`) ile başlamalıdır; rakamla başlayamaz, boşluk ve Türkçe özel işaretler yerine İngilizce harflerle `snake_case` (örneğin `ogrenci_notu`) biçimi tercih edilir. Ayrıca `if`, `for`, `class`, `True` gibi Python'ın kendi anahtar kelimeleri değişken adı yapılamaz.",
-      "examTip": "Yazılılarda 4-5 tane değişken adı verilip 'Hangileri geçerlidir/geçersizdir?' diye mutlaka sorulur. Başında rakam olan (`1_not`), içinde tire veya boşluk bulunan (`ogrenci-adi`, `sinav notu`) isimlerin geçersiz olduğunu hemen ele.",
-      "codeExample": "# Geçerli değişken isimleri\nogrenci_no = 104\n_gecici = \"Deneme\"\nnot1 = 85\n\n# Geçersiz değişken isimleri (SyntaxError verir)\n# 1_not = 85        -> Rakamla başlayamaz\n# ogrenci adi = \"Ali\" -> Boşluk içeremez\n# ders-notu = 90    -> Tire (-) çıkarma operatörü sanılır\n# class = \"9A\"      -> Python anahtar kelimesidir",
-      "commonMistakes": [
-        "Matematikteki eşittir ile programlamadaki atama (`=`) operatörünü karıştırmak; `x = x + 1` soldaki değişkeni sağdaki yeni değerle günceller.",
-        "Değişken isimlerinde büyük-küçük harf duyarlılığını unutmak (`Puan` ile `puan` Python'da iki farklı değişkendir).",
-        "Değişken adında tire (`-`) kullanıp Python'ın bunu çıkarma işlemi olarak algılamasına yol açmak."
-      ]
+      "heading": "Programlama Dillerinin Seviyeleri, Derleyici ve Yorumlayıcı",
+      "coreIdea": "İşlemciler doğrudan yalnızca 0 ve 1'lerden oluşan makine dilini anlar; insanların bu dilde büyük yazılımlar yazması çok zordur. Bu nedenle donanıma yakın düşük seviyeli dillerden (Assembly) insan diline yakın yüksek seviyeli dillere (Python, Java, C#) uzanan bir yelpaze doğmuştur. Yüksek seviyeli kodları makine diline çevirmek için derleyici (compiler) veya yorumlayıcı (interpreter) kullanılır.",
+      "bulletPoints": [
+        "Düşük Seviyeli Diller: Donanım üzerinde tam kontrol ve yüksek hız sağlar ancak öğrenmesi ve başka sistemlere taşıması zordur.",
+        "Yüksek Seviyeli Diller: İngilizceye yakın okunabilir komutlar sunar; donanım ayrıntılarını gizleyerek hızlı yazılım geliştirmeyi sağlar.",
+        "Derleyici (Compiler): Kaynak kodun tamamını baştan sona tek seferde makine diline (.exe vb.) çevirir; çalışma anı hızlıdır (ör. C, C++).",
+        "Yorumlayıcı (Interpreter): Kodu satır satır okuyup anında çalıştırır; ilk hatada durduğu için hata ayıklamak kolaydır (ör. Python)."
+      ],
+      "examTip": "Derleyici ile yorumlayıcı farkı yazılıların favorisidir: Derleyici tüm kodu topluca çevirip çalıştırılabilir dosya üretir; yorumlayıcı ise satır satır çevirip hemen yürütür.",
+      "commonMistake": "Yüksek seviyeli dillerin 'daha zor' olduğunu sanmak; seviye yükseldikçe dil makineden uzaklaşıp insan algısına yaklaşır, dolayısıyla yazımı kolaylaşır.",
+      "codeExample": "# Python yüksek seviyeli ve yorumlamalı bir dildir.\n# Tek satırda okunabilir işlem yapılır; derleme adımı gerekmez.\nprint(\"Yorumlayıcı bu satırı okuyup hemen ekrana yazar.\")\n# Bu bir açıklama satırıdır; yorumlayıcı '#' işaretinden sonrasını yok sayar.",
+      "textDiagram": "DERLEYİCİ vs YORUMLAYICI ÇALIŞMA BİÇİMİ\nDerleyici   : [Tüm Kaynak Kod] ---> (Tek Seferde Çevir) ---> [Makine Kodu] ---> Çalıştır\nYorumlayıcı : [Satır 1] -> Çevir & Çalıştır -> [Satır 2] -> Çevir & Çalıştır -> ..."
     },
     {
-      "heading": "Temel Veri Tipleri ve Tür Dönüşümleri",
-      "coreIdea": "Python'da her verinin bir türü vardır: Tam sayılar `int`, ondalıklı sayılar `float`, metinsel ifadeler `str`, yalnızca `True` veya `False` değeri alan mantıksal veriler ise `bool` tipindedir. Veri tipini öğrenmek için `type()` fonksiyonu kullanılır. Kritik bir kural olarak `input()` fonksiyonu kullanıcı klavyeden rakam bile girse değeri her zaman `str` (metin) olarak döndürür; bu yüzden sayısal işlem öncesinde `int()` veya `float()` ile tür dönüşümü yapılmalıdır.",
-      "examTip": "Sınavların klasik tuzağı: `a = input('Sayı:')`, `b = input('Sayı:')`, `print(a + b)` kodunda kullanıcı 5 ve 3 girerse sonuç 8 değil `'53'` olur! Metin birleştirme ile sayı toplamayı mutlaka ayırt et.",
-      "codeExample": "ad = \"Zeynep\"                # str\nyas = 15                     # int\nortalama = 84.5              # float\ngecme_durumu = True          # bool\n\nprint(type(ortalama))        # <class 'float'>\n\n# input() metin döndürdüğü için tür dönüşümü yapılır\nyazili1 = int(input(\"1. Yazılı: \"))\nyazili2 = int(input(\"2. Yazılı: \"))\nsonuc = (yazili1 + yazili2) / 2\nprint(f\"{ad} öğrencisinin ortalaması: {sonuc}\")",
-      "commonMistakes": [
-        "Ondalıklı sayılarda nokta (`.`) yerine virgül (`,`) kullanmak; `ortalama = 84,5` yazdığınızda iki elemanlı bir demet (tuple) oluşur.",
-        "İçinde harf bulunan bir metni (`int(\"15a\")`) tam sayıya çevirmeye çalışıp `ValueError` hatası almak.",
-        "`True` ve `False` mantıksal değerlerini tırnak içine alıp (`\"True\"`) metin (str) tipine dönüştürmek."
-      ]
+      "heading": "Python Dili, Interactive Shell (IDLE) ve Geliştirme Ortamları (IDE)",
+      "coreIdea": "Python; sade sözdizimi, zengin kütüphane desteği ve farklı işletim sistemlerinde çalışabilme özelliğiyle başlangıçtan ileri düzey yapay zekâ ve web projelerine kadar yaygın kullanılan yüksek seviyeli bir dildir. Küçük denemeler Python Interactive Shell (IDLE) üzerinde anlık yapılabilirken, çok dosyalı gerçek projeler için VS Code veya PyCharm gibi tümleşik geliştirme ortamları (IDE) tercih edilir.",
+      "bulletPoints": [
+        "Interactive Shell (>>>): Tek satırlık komutları yazıp Enter'a basıldığında anında sonuç görmeye yarayan etkileşimli kabuktur; kodlar dosya olarak saklanmaz.",
+        "IDLE: Python kurulumuyla birlikte gelen hafif editördür; hem etkileşimli kabuk hem de .py uzantılı betik dosyası yazma penceresi sunar.",
+        "IDE (VS Code, PyCharm vb.): Sözdizimi renklendirme, otomatik tamamlama, hata ayıklayıcı (debugger), yerleşik terminal ve sürüm kontrolü araçlarını tek çatıda toplar.",
+        "Açıklama satırları (#) kodun çalışma mantığını belgelemek için eklenir ve programın çalışma performansını bozmaz."
+      ],
+      "examTip": "Etkileşimli kabuk (>>>) yalnızca hızlı test içindir; kalıcı ve tekrar çalıştırılabilir programlar mutlaka .py uzantılı betik dosyası olarak kaydedilir.",
+      "commonMistake": "Interactive Shell penceresine uzun bir program yazıp pencereyi kapattığında tüm kodların kaybolduğunu fark etmek.",
+      "codeExample": "# merhaba.py dosyası (VS Code veya IDLE editöründe kaydedilir)\n# Açıklama satırı: Uygulama başlangıç bilgisi\nuygulama = \"Atölye Hesaplayıcı\"\nsurum = \"1.0\"\nprint(f\"{uygulama} v{surum} çalışmaya hazır.\")",
+      "textDiagram": "ÇALIŞMA ORTAMI SEÇİMİ\nHızlı 1-2 satırlık deneme  ---> Interactive Shell (>>>)\nEğitim & küçük .py betiği  ---> IDLE Editör\nÇok dosyalı proje & Git    ---> IDE (VS Code / PyCharm)"
     },
     {
-      "heading": "Aritmetik Operatörler ve İşlem Önceliği",
-      "coreIdea": "Temel toplama (`+`), çıkarma (`-`) ve çarpma (`*`) dışında Python'da bölme işlemlerinin farkı önemlidir: Tek eğik çizgi (`/`) sonucu her zaman `float` döndürür (`8 / 2` sonucu `4.0` olur). Çift eğik çizgi (`//`) tam bölme yapar ve ondalık kısmı atar; yüzde işareti (`%`) ise bölümden kalanı (mod) verir. İki yıldız (`**`) üs alır. İşlem önceliği sırası: Parantez `()` > Üs `**` > Çarpma/Bölme/Mod `* / // %` > Toplama/Çıkarma `+ -` şeklindedir.",
-      "examTip": "Yazılılarda `17 // 5` ve `17 % 5` gibi ifadelerin çıktısı kesinlikle sorulur. Ayrıca bir sayının çift olup olmadığını kontrol etmek için `sayi % 2 == 0` ifadesini kullanmayı unutma.",
-      "textDiagram": "İşlem Önceliği Sırası (Yukarıdan Aşağıya):\n1. ( )            Parantez içi\n2. **             Üs alma (sağdan sola)\n3. *, /, //, %    Çarpma, bölme, tam bölme, mod (soldan sağa)\n4. +, -           Toplama, çıkarma (soldan sağa)",
-      "codeExample": "print(17 / 5)    # 3.4  (Normal bölme -> float)\nprint(17 // 5)   # 3    (Tam bölme -> bölümün tam kısmı)\nprint(17 % 5)    # 2    (Mod -> bölümden kalan)\nprint(2 ** 4)    # 16   (Üs alma -> 2 üzeri 4)\n\n# İşlem önceliği örneği\nsonuc = 2 + 3 * 4 ** 2   # Önce 4**2=16, sonra 3*16=48, en son 2+48=50\nprint(sonuc)",
-      "commonMistakes": [
-        "`/` ile `//` operatörlerini karıştırmak; `10 / 2` tam sayı gibi görünse de sonucu `5.0` (float) üretir.",
-        "Üs alma için `^` işaretini kullanmak; Python'da üs alma `**` ile yapılır (`^` bitsel XOR operatörüdür).",
-        "Kesirli ifadeleri tek satırda yazarken parantez koymamak (örneğin `(a + b) / 2` yerine `a + b / 2` yazmak)."
-      ]
+      "heading": "Temel Veri Türleri (int, float, str, bool) ve type() Analizi",
+      "coreIdea": "Bilgisayar belleğinde tutulan her bilginin bir türü vardır; çünkü bir sayı üzerinde çıkarma yapılabilirken bir metin üzerinde karakter birleştirme yapılır. Python dinamik tipli bir dildir, yani atanan değere bakarak değişkenin türünü otomatik belirler. Program içinde bir değişkenin o an hangi türde olduğunu incelemek için yerleşik type() fonksiyonu kullanılır.",
+      "bulletPoints": [
+        "int (Tam Sayı): Ondalık kısmı olmayan pozitif, negatif veya sıfır değerleridir (ör. -12, 0, 2026).",
+        "float (Ondalıklı Sayı): Kesirli sayıları tutar; Python'da ondalık ayracı virgül değil mutlaka noktadır (ör. 3.14, 75.0).",
+        "str (Metin / Karakter Dizisi): Tek ('...') veya çift (\"...\") tırnak içine alınan tüm metinsel ifadelerdir (ör. \"9-A\", \"100\").",
+        "bool (Mantıksal): Yalnızca True (Doğru) veya False (Yanlış) değerini alır; baş harfleri her zaman büyüktür.",
+        "type(degisken) çağrısı verinin sınıfını (<class 'int'>, <class 'str'> vb.) göstererek tür hatalarını tespit etmeyi sağlar."
+      ],
+      "examTip": "Bir değer tırnak içindeyse içeriği rakam olsa bile türü str'dir: type(\"45\") -> <class 'str'>, type(45.0) -> <class 'float'>.",
+      "commonMistake": "Ondalıklı sayı yazarken virgül kullanmak (ör. boy = 1,75); Python bunu ondalıklı sayı değil iki elemanlı demet (tuple) olarak algılar.",
+      "codeExample": "ogrenci_no = 148         # int\nortalama = 84.5          # float\nsinif = \"9-B\"            # str\ndevam_durumu = True      # bool\n\nprint(type(ogrenci_no))  # <class 'int'>\nprint(type(ortalama))    # <class 'float'>\nprint(type(sinif))       # <class 'str'>\nprint(type(devam_durumu))# <class 'bool'>",
+      "textDiagram": "PYTHON TEMEL VERİ TÜRLERİ\nint   --->  42, -7, 0        (Tam sayılar)\nfloat --->  3.14, 10.0       (Nokta ile ondalıklı)\nstr   --->  \"Python\", \"42\"   (Tırnak içindeki metin)\nbool  --->  True, False      (Baş harfi büyük mantıksal)"
     },
     {
-      "heading": "Karşılaştırma ve Mantıksal Operatörler",
-      "coreIdea": "İki değeri kıyaslamak için `==` (eşit mi), `!=` (eşit değil mi), `<`, `<=`, `>`, `>=` karşılaştırma operatörleri kullanılır ve sonuçları her zaman `True` ya da `False` olur. Birden fazla koşulu birleştirmek için mantıksal operatörler devreye girer: `and` tüm koşullar doğruysa `True`, `or` en az biri doğruysa `True` döndürür, `not` ise mantıksal sonucu tersine çevirir.",
-      "examTip": "Sınavda değerler verilip `not (a > 5 and b == 3)` gibi ifadelerin `True` mu `False` mu üreteceği sorulur. En içteki parantezden başlayarak adım adım sadeleştirme yap.",
-      "textDiagram": "   A       B     | A and B | A or B | not A\n-----------------+---------+--------+-------\n True    True    |  True   |  True  | False\n True    False   |  False  |  True  | False\n False   True    |  False  |  True  | True\n False   False   |  False  |  False | True",
-      "codeExample": "yas = 16\ndevamsizlik = 4\n\n# Aday belgesi alabilme kontrolü\nuygun_mu = (yas >= 14) and (devamsizlik <= 10)\nprint(\"Atölye için uygun mu?\", uygun_mu)   # True\n\n# Eşitlik kontrolünde == kullanılır\nprint(yas == 16)       # True\nprint(not (yas < 18))  # False",
-      "commonMistakes": [
-        "Eşitlik karşılaştırmasında `==` yerine tek eşittir `=` atama operatörünü yazmak.",
-        "`yas > 10 and < 20` şeklinde eksik yazmak; sağ tarafta da değişken adı belirtilmelidir (`yas > 10 and yas < 20`).",
-        "`and` ile `or` operatörünü karıştırmak; 'hem 50'den büyük hem 100'den küçük' cümlesi `and` gerektirir."
-      ]
+      "heading": "Değişken Tanımlama Kuralları, Adlandırma Standartları ve Sabitler",
+      "coreIdea": "Değişken, program çalışırken verileri geçici bellekte (RAM) saklamak için kullandığımız etiketli kutulardır. Python'da değişken adlarının geçerli sayılması için kesin sözdizimi kurallarına uyulması, kodun okunabilirliği içinse ekip standartlarına uygun adlandırma biçimlerinin (notasyonların) seçilmesi gerekir. Program boyunca değişmemesi amaçlanan değerler ise sabit (constant) geleneğiyle tanımlanır.",
+      "bulletPoints": [
+        "Kurallar: Değişken adı harf veya alt çizgi (_) ile başlamalıdır; rakamla başlayamaz (1not geçersiz), boşluk ve -, @, ! gibi özel karakterler içeremez.",
+        "Python'ın ayrılmış anahtar kelimeleri (if, for, class, True, def vb.) değişken adı olarak kullanılamaz; Python büyük/küçük harf duyarlıdır (Puan != puan).",
+        "snake_case (ogrenci_notu): Python'da değişken ve fonksiyonlar için standarttır. camelCase (ogrenciNotu) ve PascalCase (OgrenciNotu) diğer yaygın notasyonlardır.",
+        "Sabitler: Python'da donanımsal kilitli sabit türü olmasa da değişmemesi gereken değerler tamamen büyük harf ve alt çizgiyle yazılır (PI_SAYISI = 3.14159, KDV_ORANI = 0.20)."
+      ],
+      "examTip": "Sınavda 'Aşağıdakilerden hangisi geçerli bir Python değişken adıdır?' sorusunda rakamla başlayanları, boşluk/tire (-) içerenleri ve Python anahtar kelimelerini hemen ele.",
+      "commonMistake": "Değişken adında tire kullanmak (ders-notu) veya Türkçe harf/büyük-küçük harf tutarsızlığı nedeniyle sonradan NameError almak.",
+      "codeExample": "# Geçerli Python değişken ve sabit tanımlamaları\nogrenci_sayisi = 28        # snake_case (Python standardı)\n_gecici_toplam = 0         # Alt çizgi ile başlayabilir\n\n# Sabit geleneği (UPPER_SNAKE_CASE)\nMAKSIMUM_DEVAMSIZLIK = 10\nPI = 3.14159\n\nyaricap = 5\nalan = PI * (yaricap ** 2)\nprint(\"Daire alanı:\", alan)",
+      "textDiagram": "ADLANDIRMA STANDARTLARI (NOTASYONLAR)\nsnake_case        ---> kullanici_adi     (Python değişken/fonksiyon standardı)\ncamelCase         ---> kullaniciAdi      (JS/Java değişken geleneği)\nPascalCase        ---> KullaniciProfili  (Sınıf / Class adları)\nUPPER_SNAKE_CASE  ---> KDV_ORANI         (Sabit değerler)"
     },
     {
-      "heading": "Birleşik Atama Operatörleri ve Biçimli Çıktı",
-      "coreIdea": "Bir değişkenin mevcut değerini artırıp azaltırken `puan = puan + 10` yazmak yerine kısa yol olarak `puan += 10` şeklinde birleşik atama operatörleri (`+=`, `-=`, `*=`, `/=`, `%=`) kullanılır. Çıktı üretirken ise `f-string` yapısı değişkenleri metnin içine doğrudan yerleştirmeyi ve `:.2f` gibi biçimlendiricilerle ondalık basamak sayısını sınırlamayı sağlar. `print()` içindeki `sep` ayıracı, `end` ise satır sonu karakterini belirler.",
-      "examTip": "Uygulama sınavında KDV veya ortalama hesabı sonrası 'virgülden sonra 2 basamak göster' istenirse `f\"{tutar:.2f}\"` kalıbını kullanmak temiz ve tam puanlı bir çözümdür.",
-      "codeExample": "toplam_tutar = 250.0\ntoplam_tutar += 50       # toplam_tutar = 300.0\nkdvli_tutar = toplam_tutar * 1.20\n\nprint(f\"Ödenecek KDV dahil tutar: {kdvli_tutar:.2f} TL\")\nprint(\"9\", \"A\", \"Bilişim\", sep=\"-\", end=\" -> Kayıt Tamam\\n\")",
-      "commonMistakes": [
-        "`+=` yazarken işaretin yerini karıştırıp `=+` yazmak (`x =+ 5`, x'e doğrudan +5 atar, artırmaz).",
-        "`f-string` kullanırken tırnağın başına `f` harfini eklemeyi unutup ekrana süslü parantezlerin kendisini yazdırmak.",
-        "Sayı biçimlendirmede `:.2f` ifadesini yazarken iki nokta üst üste `:` işaretini unutmak."
-      ]
+      "heading": "Kullanıcı Etkileşimi: input() ve print() Fonksiyonları",
+      "coreIdea": "Statik değerlerle çalışan bir program her çalıştırıldığında aynı sonucu üretir; yazılımı etkileşimli hâle getiren şey kullanıcıdan veri alıp işlenmiş sonucu anlaşılır biçimde sunmaktır. Python'da dışarıdan veri almak için input(), ekrana düzenli çıktı üretmek için print() fonksiyonu kullanılır. En kritik kural, input() fonksiyonunun kullanıcı ne yazarsa yazsın sonucu her zaman metin (str) olarak döndürmesidir.",
+      "bulletPoints": [
+        "input(\"Mesaj: \") komutu parantez içindeki yönlendirici metni ekranda gösterir, kullanıcının Enter'a basmasını bekler ve girilen veriyi str olarak döndürür.",
+        "print() fonksiyonunda sep parametresi birden fazla çıktı arasındaki ayracı (varsayılan boşluk), end parametresi ise satır sonu karakterini (varsayılan '\\n') belirler.",
+        "f-string (f\"Merhaba {ad}, notun: {not_degeri}\") yöntemi metin ve değişkenleri tür çakışması yaşamadan tek satırda okunaklı biçimde birleştirir.",
+        "Kaçış karakterleri olan \\n yeni satıra geçer, \\t ise sekme boşluğu bırakarak düzenli tablo görünümleri oluşturur."
+      ],
+      "examTip": "input() ile alınan iki sayıyı dönüştürmeden toplarsan (ör. '5' + '3') sonuç 8 değil '53' çıkar; aritmetik işlem yapacaksan mutlaka sayısal türe çevir.",
+      "commonMistake": "print() içinde metin ile sayıyı '+' işaretiyle birleştirmeye çalışıp TypeError almak; bunun yerine f-string veya virgül kullanılmalıdır.",
+      "codeExample": "ad = input(\"Adınız: \")\nsinif = input(\"Sınıfınız: \")\n\n# sep ve end kullanımı\nprint(\"Bilişim\", \"Teknolojileri\", \"9\", sep=\" - \", end=\" | \")\nprint(\"Python Dersi\")\n\n# f-string ile temiz çıktı\nprint(f\"Hoş geldin {ad}!\\nKayıtlı sınıfın: {sinif}\")",
+      "textDiagram": "KULLANICI ETKİLEŞİM AKIŞI\nKlavye ---> [ input(\"Sayı gir: \") ] ---> Her zaman str (\"25\")\nDeğişkenler ---> [ print(f\"Sonuç: {x}\", sep=\" \", end=\"\\n\") ] ---> Ekran"
+    },
+    {
+      "heading": "Tür Dönüşümü ve Sınır Durum Analizi",
+      "coreIdea": "Klavyeden input() ile gelen metinsel verileri hesaplamalarda kullanmak veya sayısal bir değeri metin işlemlerine sokmak için açık tür dönüşümü (type casting) gerekir. Python'da int(), float(), str() ve bool() fonksiyonları bu dönüşümü sağlar; ancak her veri her türe sorunsuz dönüşmez. Bu yüzden olası hataları önceden öngörmeye sınır durum (edge case) analizi denir.",
+      "bulletPoints": [
+        "int(\"42\") -> 42 üretir; int(3.9) ise yuvarlama yapmaz, ondalık kısmı doğrudan keserek 3 değerini verir.",
+        "float(\"12.5\") -> 12.5 üretir; ancak kullanıcı virgülle \"12,5\" veya harfle \"on\" yazarsa ValueError çalışma zamanı hatası oluşur.",
+        "int(\"12.5\") doğrudan çalışmaz ve ValueError verir; önce float(\"12.5\") sonra int(...) biçiminde dönüştürülmelidir.",
+        "bool() dönüşümünde 0, 0.0, boş metin \"\" ve None değerleri False; bunların dışındaki sıfır olmayan sayılar ve dolu metinler (hatta \"False\" metni bile) True verir."
+      ],
+      "examTip": "Sınır durum sorularına dikkat: bool(\"False\") ifadesi boş olmayan bir metin olduğu için True döndürür; int(\"7.8\") ise ValueError fırlatır!",
+      "commonMistake": "Kullanıcının yaş veya fiyat alanına ondalıklı sayı ya da yanlışlıkla harf girebileceğini hesaba katmadan doğrudan int(input()) yazıp sınır durumlarını test etmemek.",
+      "codeExample": "fiyat_metin = \"49.90\"\nadet_metin = \"3\"\n\nfiyat = float(fiyat_metin)   # 49.9\nadet = int(adet_metin)       # 3\ntoplam = fiyat * adet\nprint(f\"Toplam tutar: {toplam:.2f} TL\")\n\n# Sınır durum örnekleri:\nprint(int(9.95))             # 9 (yuvarlamaz, ondalığı atar)\nprint(bool(\"\"))              # False (boş metin)\nprint(bool(\"0\"))             # True (dolu metin!)",
+      "textDiagram": "TÜR DÖNÜŞÜMÜ SINIR DURUMLARI\n\"42\"   --int()-->    42           (Başarılı)\n3.99   --int()-->     3           (Yuvarlamaz, keser!)\n\"12.5\" --int()-->   ValueError!   (Önce float() gerekir)\n\"abc\"  --float()->  ValueError!   (Sayısal değil)\n\"\"     --bool()-->  False   |  \"False\" --bool()--> True"
+    },
+    {
+      "heading": "Operatörler ve İşlem Önceliği Kuralları",
+      "coreIdea": "Operatörler, değişkenler ve değerler üzerinde matematiksel hesaplama, karşılaştırma ve mantıksal birleştirme yapan özel simgelerdir. Tek bir ifadede birden fazla operatör bulunduğunda Python işlemleri soldan sağa rastgele değil, kesin bir işlem önceliği sırasına göre yürütür. Parantez kullanımı hem önceliği kontrol etmenin hem de kodu okunaklı kılmanın en güvenli yoludur.",
+      "bulletPoints": [
+        "Aritmetik Operatörler: +, -, *, / (her zaman float döndürür), // (tam sayı bölme), % (mod / kalan), ** (üs alma).",
+        "Karşılaştırma Operatörleri: == (eşit mi), != (eşit değil mi), <, >, <=, >= ifadeleri her zaman True veya False (bool) döndürür.",
+        "Mantıksal Operatörler: and (her iki koşul True ise True), or (en az biri True ise True), not (sonucu tersine çevirir).",
+        "Öncelik Sırası: 1) Parantez (), 2) Üs **, 3) Çarpma/Bölme/Mod (* / // %), 4) Toplama/Çıkarma (+ -), 5) Karşılaştırma, 6) not -> and -> or."
+      ],
+      "examTip": "Python'da 10 / 2 sonucu 5.0 (float), 10 // 2 sonucu 5 (int) olur. Ayrıca '=' atama yapar, '==' ise eşitlik kontrolü yapar; ikisini asla karıştırma.",
+      "commonMistake": "Ortalama hesaplarken parantez koymadan a + b / 2 yazmak; bölme öncelikli olduğu için yalnızca b ikiye bölünür, doğrusu (a + b) / 2 olmalıdır.",
+      "codeExample": "print(17 // 5)        # 3 (tam bölüm)\nprint(17 % 5)         # 2 (bölümden kalan)\nprint(2 ** 3)         # 8 (üs alma)\n\n# İşlem önceliği farkı\nprint(4 + 6 * 2)      # 16\nprint((4 + 6) * 2)    # 20\n\n# Karşılaştırma ve mantıksal operatör\nnot_ort = 72\ndevamsizlik = 4\nbasarili = (not_ort >= 50) and (devamsizlik <= 10)\nprint(\"Geçme durumu:\", basarili)  # True",
+      "textDiagram": "İŞLEM ÖNCELİĞİ PİRAMİDİ (YUKARIDAN AŞAĞIYA)\n1. ( )               -> Parantez içi (En yüksek öncelik)\n2. **                -> Üs alma\n3. *, /, //, %       -> Çarpma, bölme, tam bölme, mod\n4. +, -              -> Toplama, çıkarma\n5. ==, !=, <, <=, >, >= -> Karşılaştırma\n6. not -> and -> or  -> Mantıksal operatörler"
+    },
+    {
+      "heading": "Yapay Zekâ Kod Denetimi: İnsan Denetimi ve Sorumluluk Sınırı",
+      "coreIdea": "Üretken yapay zekâ araçları saniyeler içinde Python kodu yazabilse de ürettikleri çıktılar zaman zaman mantık hataları, yanlış tür dönüşümleri veya eski kütüphane kullanımları içerebilir. İnsan Denetimi İlkesi (Human-in-the-Loop), yapay zekâyı bir karar verici değil yardımcı araç olarak görmeyi ve her kod satırının bir geliştirici tarafından okunup doğrulanmasını esas alır.",
+      "bulletPoints": [
+        "Doğrulama Adımları: Yapay zekâdan gelen kod satır satır okunmalı, değişken türleri kontrol edilmeli ve normal/sınır değerlerle çalıştırılarak test edilmelidir.",
+        "Halüsinasyon ve Mantık Hatası: Yapay zekâ sözdizimi düzgün görünen ancak yanlış formül kullanan (ör. işlem önceliği hatalı) kodlar üretebilir.",
+        "Sorumluluk Sınırı: Yazılım bir hata yaptığında veya veri kaybına yol açtığında yasal, etik ve teknik sorumluluk yapay zekâya değil kodu onaylayıp yayımlayan geliştiriciye aittir.",
+        "Veri Gizliliği: Yapay zekâ sohbet araçlarına gerçek kişilerin T.C. kimlik numarası, şifre, telefon veya kurumsal gizli verileri kesinlikle yapıştırılmamalıdır."
+      ],
+      "examTip": "Yazılılarda 'İnsan Denetimi İlkesi nedir ve sorumluluk kime aittir?' sorusunda: Kodun anlaşılması, test edilmesi ve tüm sonuçların sorumluluğunun insana (geliştiriciye) ait olduğunu vurgula.",
+      "commonMistake": "Yapay zekânın ürettiği kodu çalışma mantığını anlamadan doğrudan projeye kopyalayıp yapıştırmak ve farklı girdilerle test etmeden 'çalışıyor' kabul etmek.",
+      "codeExample": "# Örnek Denetim: YZ'nin ürettiği hatalı indirim kodu\n# Hatalı YZ çıktısı: indirimli = fiyat - fiyat * 20 / 100  (fiyat str ise çöker!)\n\n# İnsan denetimi sonrası düzeltilmiş sürüm:\nfiyat = float(input(\"Ürün fiyatı: \"))\nINDIRIM_ORANI = 0.20\nindirimli_fiyat = fiyat * (1 - INDIRIM_ORANI)\nprint(f\"İndirimli tutar: {indirimli_fiyat:.2f} TL\")",
+      "textDiagram": "İNSAN DENETİMİ (HUMAN-IN-THE-LOOP) DÖNGÜSÜ\n[Geliştirici İstemi] -> [YZ Kod Önerisi] -> [İnsan Okuma & Mantık Kontrolü]\n                                                        |\n[Onay & Sorumluluk Geliştiricide] <--- [Sınır Değer Testi] <--+"
     }
   ],
   "quickCheck": [
     {
-      "question": "Aşağıdaki Python değişken isimlendirmelerinden hangisi sözdizimi (syntax) kurallarına uygundur?",
+      "question": "Aşağıdaki ifadelerden hangisi derleyici (compiler) ile yorumlayıcı (interpreter) arasındaki temel farkı doğru biçimde açıklar?",
       "options": [
-        "2_sinav_notu",
-        "ogrenci-numarasi",
-        "toplam_puan_1",
-        "ders ortalamasi"
+        "Yorumlayıcı yalnızca düşük seviyeli dillerde çalışır, derleyici yüksek seviyeli dillerde çalışır.",
+        "Derleyici kaynak kodun tamamını tek seferde makine diline çevirirken, yorumlayıcı kodu satır satır okuyup anında çalıştırır.",
+        "Derleyici internet bağlantısı gerektirir, yorumlayıcı çevrimdışı çalışır.",
+        "Yorumlayıcı hata olduğunda programı durdurmaz, derleyici her satırda durur."
       ],
-      "correctIndex": 2,
-      "explanation": "Değişken isimleri harf veya alt çizgi ile başlamalı, boşluk ya da tire içermemelidir. `toplam_puan_1` harfle başlayıp yalnızca harf, rakam ve alt çizgi kullandığı için geçerlidir."
+      "correctIndex": 1,
+      "explanation": "Derleyici tüm kaynak kodu baştan sona çevirip çalıştırılabilir bir dosya oluşturur; Python'un kullandığı yorumlayıcı ise komutları satır satır çevirerek anında yürütür."
     },
     {
-      "question": "Aşağıdaki Python kodu çalıştırıldığında kullanıcı sırasıyla `12` ve `8` değerlerini girerse ekrana ne yazdırılır?\n```python\nx = input(\"1. sayı: \")\ny = input(\"2. sayı: \")\nprint(x + y)\n```",
+      "question": "Python değişken tanımlama kurallarına göre aşağıdakilerden hangisi GEÇERLİ bir değişken adıdır?",
+      "options": [
+        "2_sinav_notu",
+        "ogrenci-adi",
+        "toplam_puan_1",
+        "for"
+      ],
+      "correctIndex": 2,
+      "explanation": "Değişken adları rakamla başlayamaz (2_sinav_notu), tire içeremez (ogrenci-adi) ve ayrılmış anahtar kelime olamaz (for). Harf veya alt çizgiyle başlayıp içinde rakam ve alt çizgi barındıran toplam_puan_1 geçerlidir."
+    },
+    {
+      "question": "Bir öğrenci aşağıdaki Python kodunu çalıştırdığında klavyeden sırasıyla 12 ve 8 değerlerini girmiştir. Ekranda hangi çıktı görünür?\na = input(\"Birinci sayı: \")\nb = input(\"İkinci sayı: \")\nprint(a + b)",
       "options": [
         "20",
         "128",
-        "12 8",
-        "Hata verir"
+        "20.0",
+        "TypeError hatası"
       ],
       "correctIndex": 1,
-      "explanation": "`input()` fonksiyonu girilen veriyi her zaman metin (`str`) olarak döndürür. İki `str` arasında `+` kullanıldığında toplama değil metin birleştirme yapılır ve `'128'` yazdırılır."
+      "explanation": "input() fonksiyonu klavyeden girilen veriyi her zaman metin (str) olarak döndürür. İki metin '+' ile birleştirildiğinde \"12\" + \"8\" sonucu \"128\" olur."
     },
     {
-      "question": "`sonuc = 25 // 4 + 25 % 4 * 2` işleminde `sonuc` değişkeninin alacağı değer kaçtır?",
+      "question": "Python'da işlem önceliği kurallarına göre `sonuc = 10 + 2 * 3 ** 2 - 4 // 2` ifadesinin sonucu kaçtır?",
       "options": [
-        "14",
-        "8",
-        "10",
-        "8.25"
+        "26",
+        "106",
+        "24",
+        "34"
       ],
-      "correctIndex": 1,
-      "explanation": "İşlem önceliğine göre önce `//`, `%` ve `*` soldan sağa yapılır: `25 // 4 = 6`, `25 % 4 = 1`, `1 * 2 = 2`. Ardından `6 + 2 = 8` bulunur."
+      "correctIndex": 0,
+      "explanation": "Önce üs alma: 3 ** 2 = 9. Sonra çarpma ve tam bölme: 2 * 9 = 18 ve 4 // 2 = 2. En son toplama ve çıkarma: 10 + 18 - 2 = 26."
     },
     {
-      "question": "`a = 10`, `b = 4` olmak üzere `not (a > 12 or b == 4)` mantıksal ifadesinin sonucu nedir?",
+      "question": "Yapay zekâ destekli yazılım geliştirmede 'İnsan Denetimi İlkesi' ve sorumluluk sınırı göz önüne alındığında aşağıdaki davranışlardan hangisi doğrudur?",
       "options": [
-        "True",
-        "False",
-        "10",
-        "4"
+        "Yapay zekâ kodu hatasız ürettiği varsayılarak test edilmeden doğrudan teslim edilir.",
+        "Hata çıkarsa yasal ve teknik sorumluluk tamamen yapay zekâ aracına aittir.",
+        "Gerçek kullanıcı şifreleri ve kimlik bilgileri daha iyi kod yazması için yapay zekâya verilir.",
+        "Yapay zekânın önerdiği kod geliştirici tarafından satır satır incelenir, sınır değerlerle test edilir ve nihai sorumluluk geliştirici tarafından üstlenilir."
       ],
-      "correctIndex": 1,
-      "explanation": "Parantez içinde `a > 12` False ve `b == 4` True olduğundan `False or True` sonucu `True` olur. Başındaki `not` operatörü bunu tersine çevirerek sonucu `False` yapar."
-    },
-    {
-      "question": "Bir değişkenin değerini `x = x * 3` şeklinde kendi değerinin 3 katına çıkarmak için kullanılan birleşik atama ifadesi aşağıdakilerden hangisidir?",
-      "options": [
-        "x =* 3",
-        "x ** 3",
-        "x *= 3",
-        "x == 3"
-      ],
-      "correctIndex": 2,
-      "explanation": "Birleşik çarpma ataması `*= ` şeklinde yazılır; `x *= 3` ifadesi `x = x * 3` ile aynı işi yapar."
+      "correctIndex": 3,
+      "explanation": "İnsan Denetimi İlkesine göre yapay zekâ bir yardımcı araçtır; üretilen her kodun doğrulanması, gizliliğin korunması ve nihai sorumluluk geliştiriciye aittir."
     }
   ]
 }

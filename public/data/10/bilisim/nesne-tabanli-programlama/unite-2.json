@@ -4,117 +4,163 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Nesne Tabanlı Programlama",
   "unitNumber": 2,
-  "title": "Kapsülleme ve Erişim Belirleyiciler",
-  "estimatedMinutes": 25,
+  "title": "Karar ve Döngü Yapıları",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Kapsülleme (Encapsulation) ve Veri Gizleme",
-      "coreIdea": "Kapsülleme, bir sınıfın içindeki verilerin dış dünyadan doğrudan ve kontrolsüz biçimde değiştirilmesini engelleyip, bu verilere yalnızca belirli kurallar çerçevesinde erişim sağlamaktır. Örneğin bir banka hesabının bakiyesi veya bir öğrencinin sınav notu dışarıdan doğrudan eksi değer olarak atanmamalıdır. Alanlar gizlenir (private yapılır), dışarıyla iletişim ise denetimli metotlar veya özellikler (property) aracılığıyla kurulur.",
-      "examTip": "Yazılılarda kapsüllemenin amacı sorulduğunda 'veri güvenliği, hatalı veri girişini engelleme ve sınıf içi değişimi dışarıdan gizleme' maddelerini vurgula.",
-      "codeExample": "class BankaHesabi\n{\n    private double _bakiye;\n\n    public void ParaYatir(double miktar)\n    {\n        if (miktar > 0)\n            _bakiye += miktar;\n    }\n\n    public double BakiyeGetir()\n    {\n        return _bakiye;\n    }\n}",
-      "textDiagram": "  Dış Kod ---> [ public Bakiye Property / Metot ] ---> (Kontrol: >= 0 mı?)\n                                                             |\n                                                             v\n                                                    [ private _bakiye ]",
-      "commonMistakes": [
-        "Tüm alanları kolaylık olsun diye 'public' yapıp kapsülleme ilkesini tamamen bozmak.",
-        "Sınıf içinde doğrulama yazmadan gelen değeri doğrudan alana aktarmak."
-      ]
+      "heading": "Karşılaştırma Operatörleri ve Temel if / if-else Yapıları",
+      "coreIdea": "Programlar her zaman baştan sona düz bir çizgide çalışmaz; kullanıcıdan gelen verilere veya hesaplanan değerlere göre farklı yollara dallanması gerekir. Bu dallanmayı sağlayan karar ifadeleri, iki değeri birbiriyle kıyaslayıp geriye yalnızca true (doğru) ya da false (yanlış) döndüren karşılaştırma operatörlerine dayanır. Tek bir koşulun sağlanması durumunda belirli kodların çalışmasını istiyorsak 'if' yapısını kullanırız. Koşul sağlandığında bir kod bloğu, sağlanmadığında ise mutlaka alternatif başka bir kod bloğu çalışacaksa 'if-else' yapısı tercih edilir.",
+      "bulletPoints": [
+        "Karşılaştırma operatörleri: == (eşittir), != (eşit değildir), > (büyüktür), < (küçüktür), >= (büyük veya eşittir), <= (küçük veya eşittir).",
+        "Tek eşittir (=) değer atama operatörüdür; eşitlik kontrolü mutlaka çift eşittir (==) ile yapılmalıdır.",
+        "if bloğu yalnızca koşul true olduğunda çalışır; false olduğunda program varsa else bloğuna, yoksa if sonrasındaki satıra geçer.",
+        "Koşul parantezinin hemen sonuna yanlışlıkla noktalı virgül (;) koymak if kararını boş bir ifadeye bağlayarak blok içindeki kodun her durumda çalışmasına neden olur."
+      ],
+      "examTip": "Yazılılarda if(x = 5) ile if(x == 5) arasındaki fark ve if(kosul); şeklindeki noktalı virgül hatasının programa etkisi sıkça sorulur.",
+      "commonMistake": "Eşitlik kontrolünde '==' yerine tek '=' yazmak ya da if(ortalama >= 50); şeklinde koşul sonuna noktalı virgül koyarak koşulu etkisiz hale getirmek.",
+      "codeExample": "// Öğrenci geçme-kalma durumunu kontrol eden if-else yapısı\nint ortalama = Convert.ToInt32(txtOrtalama.Text);\n\nif (ortalama >= 50)\n{\n    lblDurum.Text = \"Dersten Geçti\";\n    lblDurum.ForeColor = Color.Green;\n}\nelse\n{\n    lblDurum.Text = \"Dersten Kaldı\";\n    lblDurum.ForeColor = Color.Red;\n}",
+      "textDiagram": "if-else Karar Akış Şeması:\n\n            [ Başla ]\n                |\n        < ortalama >= 50? >\n         /               \\\n     (true)            (false)\n       /                   \\\n[ \"Dersten Geçti\" ]   [ \"Dersten Kaldı\" ]\n       \\                   /\n        +--------+--------+\n                 |\n             [ Devam Et ]"
     },
     {
-      "heading": "Erişim Belirleyiciler (Access Modifiers)",
-      "coreIdea": "Erişim belirleyiciler, bir sınıfın veya sınıf üyelerinin programın hangi bölümlerinden görülebileceğini belirler. 'public' her yerden erişime izin verir. 'private' yalnızca tanımlandığı sınıfın süslü parantezleri içinden erişilmesini sağlar. 'protected' tanımlandığı sınıf ve ondan kalıtım alan alt sınıflara açıktır. 'internal' ise yalnızca aynı proje (derleme birimi) içindeki kodların erişimine izin verir.",
-      "examTip": "C# sınavlarında en çok sorulan detaylardan biri varsayılan erişim belirleyicidir: sınıf üyeleri yazılmazsa 'private', en dış sınıflar yazılmazsa 'internal' kabul edilir.",
-      "codeExample": "class Personel\n{\n    private string _tcKimlik;      // Sadece Personel içinden erişilir\n    protected int _tabanMaas;      // Personel ve alt sınıflardan erişilir\n    internal string SubeKodu;      // Aynı proje içinden erişilir\n    public string AdSoyad;         // Her yerden erişilir\n}",
-      "textDiagram": "+-------------+-------------+------------------+---------------+\n| Belirleyici | Aynı Sınıf  | Türeyen Alt Sınıf| Dış Proje     |\n+-------------+-------------+------------------+---------------+\n| private     | Evet        | Hayır            | Hayır         |\n| protected   | Evet        | Evet             | Hayır         |\n| internal    | Evet        | Aynı proje ise   | Hayır         |\n| public      | Evet        | Evet             | Evet          |\n+-------------+-------------+------------------+---------------+",
-      "commonMistakes": [
-        "Erişim belirleyici yazılmamış bir sınıf alanının otomatik 'public' olduğunu sanmak (aslında 'private' olur).",
-        "'private' ve 'protected' farkını karıştırıp alt sınıftan 'private' alana erişmeye çalışmak."
-      ]
+      "heading": "Çoklu Karar: else if, İç İçe Şartlar ve switch-case",
+      "coreIdea": "İkiden fazla olasılığın bulunduğu durumlarda (örneğin 5'lik not sistemi veya hava sıcaklığı aralıkları) koşulları zincirleme biçimde kontrol etmek için 'else if' yapısı kullanılır; yukarıdan aşağıya ilk doğru koşulun bloğu çalışır ve diğerleri atlanır. Bir koşulun ancak başka bir ana koşul sağlandıktan sonra test edilmesi gerekiyorsa bir if bloğunun içine başka bir if yazılır; buna iç içe şart (nested if) denir. Tek bir değişkenin belirli sabit değerlerle (gün numarası, menü seçeneği, harf kodu gibi) eşitlik karşılaştırması yapılacaksa, uzun else if zincirleri yerine daha okunaklı olan 'switch-case' yapısı tercih edilir.",
+      "bulletPoints": [
+        "else if zincirinde hiçbir koşul sağlanmazsa en sondaki isteğe bağlı else bloğu varsayılan işlem olarak çalışır.",
+        "switch-case yapısında aralık kontrolü (<, >) doğrudan yapılamaz; sabit değer (int, char, string, enum) eşleştirilir.",
+        "C#'ta kod içeren her case bloğu mutlaka break (veya return) ile sonlandırılmalıdır; hiçbir case eşleşmezse default bloğu çalışır.",
+        "İç içe if kullanımında okunabilirliği korumak için girintilere (indentation) ve süslü parantezlere dikkat edilmelidir."
+      ],
+      "examTip": "Sınavlarda else if sıralamasının önemi (dar/yüksek aralıktan başlama) ve switch-case yapısında break ile default anahtar sözcüklerinin görevleri mutlaka test edilir.",
+      "commonMistake": "switch-case içinde bir case bloğunun sonuna break yazmayı unutup derleme hatası almak veya else if aralığını küçükten büyüğe yanlış sıralayıp üstteki koşulun alttakileri gölgelemesine neden olmak.",
+      "codeExample": "// else if ile not aralığı ve switch-case ile gün seçimi\nint not = 78;\nif (not >= 85)      lblHarf.Text = \"Pekiyi (5)\";\nelse if (not >= 70) lblHarf.Text = \"İyi (4)\";\nelse if (not >= 50) lblHarf.Text = \"Geçer\";\nelse                lblHarf.Text = \"Kaldı\";\n\nint gunNo = 3;\nswitch (gunNo)\n{\n    case 1: lblGun.Text = \"Pazartesi\"; break;\n    case 2: lblGun.Text = \"Salı\";      break;\n    case 3: lblGun.Text = \"Çarşamba\";  break;\n    default: lblGun.Text = \"Diğer gün\"; break;\n}",
+      "textDiagram": "switch-case Çalışma Mantığı:\n\n  [ gunNo = 3 ]\n        |\n        +--> case 1? (Hayır)\n        +--> case 2? (Hayır)\n        +--> case 3? (EVET!) --> lblGun.Text = \"Çarşamba\" --> [ break ]\n        +--> default (Eşleşme olmasaydı çalışırdı)             |\n                                                               v\n                                                          [ Sonraki Kod ]"
     },
     {
-      "heading": "C# Property (Özellik) Yapısı: get ve set",
-      "coreIdea": "C# dilinde her alan için ayrı Get ve Set metotları yazmak yerine Property (Özellik) yapısı kullanılır. Property dışarıdan bir değişken gibi okunup yazılır ama arka planda iki blok çalıştırır: 'get' bloğu değeri okumak için 'return' kullanır, 'set' bloğu ise dışarıdan atanan yeni değeri temsil eden 'value' anahtar sözcüğünü kontrol ederek gizli alana (backing field) aktarır.",
-      "examTip": "Bir property içinde 'set' bloğunun sağdaki yeni değeri 'value' anahtar sözcüğüyle yakaladığını ve alan adıyla property adının büyük/küçük harfle ayrıldığını unutma.",
-      "codeExample": "class OgrenciNotu\n{\n    private int _not;\n\n    public int Not\n    {\n        get { return _not; }\n        set\n        {\n            if (value >= 0 && value <= 100)\n                _not = value;\n            else\n                _not = 0;\n        }\n    }\n}",
-      "commonMistakes": [
-        "Property içindeki 'get' veya 'set' bloğunda gizli alan (_not) yerine property adının kendisini (Not) yazarak sonsuz özyineleme (StackOverflowException) oluşturmak.",
-        "'set' bloğu içinde gelen değeri almak için 'value' yerine parametre adı uydurmaya çalışmak."
-      ]
+      "heading": "Mantıksal Operatörler (&&, ||, !) ve Öncelik Sırası",
+      "coreIdea": "Gerçek uygulamalarda bir karar çoğu zaman tek bir koşula değil, birden fazla şartın birleşimine bağlıdır; örneğin kullanıcı adı doğru VE şifre doğru ise giriş yapılması gibi. C#'ta birden fazla mantıksal ifadeyi birleştirmek için VE (&&), VEYA (||) ve DEĞİL (!) operatörleri kullanılır. VE (&&) operatörü yalnızca birleştirdiği tüm koşullar true olduğunda true üretirken, VEYA (||) operatörü koşullardan en az biri true olduğunda true sonucunu verir. DEĞİL (!) operatörü ise önüne geldiği mantıksal değerin tersini alır (true ise false, false ise true).",
+      "bulletPoints": [
+        "Öncelik sırası: Önce parantez (), ardından DEĞİL (!), sonra VE (&&), en son VEYA (||) değerlendirilir.",
+        "Kısa devre (short-circuit) özelliği: && işleminde sol taraf false ise sağ tarafa hiç bakılmaz; || işleminde sol taraf true ise sağ taraf kontrol edilmez.",
+        "Bir sayının 0 ile 100 arasında olduğunu kontrol etmek için '0 <= x <= 100' değil, 'x >= 0 && x <= 100' yazılmalıdır.",
+        "Karmaşık ifadelerde öncelik sırasına güvenmek yerine parantez kullanmak hem hataları önler hem kodu okunur kılar."
+      ],
+      "examTip": "Yazılılarda mantıksal doğruluk tabloları ve '!false && true || false' gibi öncelik sırasını ölçen karmaşık bool ifadelerinin sonucunu bulma soruları çok sık çıkar.",
+      "commonMistake": "Matematikteki gibi 'if (50 <= not <= 100)' yazmaya çalışmak ya da '&&' (VE) ile '||' (VEYA) operatörlerini birbirine karıştırıp aralık dışı değerleri yanlış yakalamak.",
+      "codeExample": "// Kullanıcı girişi ve aralık kontrolünde mantıksal operatörler\nstring kAdi = txtKullanici.Text;\nstring sifre = txtSifre.Text;\nbool aktifMi = chkAktif.Checked;\n\nif (kAdi == \"admin\" && sifre == \"1234\" && aktifMi)\n{\n    MessageBox.Show(\"Giriş başarılı!\");\n}\nelse if (kAdi == \"\" || sifre == \"\")\n{\n    MessageBox.Show(\"Alanlar boş bırakılamaz.\");\n}\n\nif (!aktifMi) // aktifMi == false ile eşdeğer\n{\n    lblUyari.Text = \"Hesap pasif durumda.\";\n}",
+      "textDiagram": "Mantıksal Operatör Doğruluk Tablosu ve Öncelik:\n\n+-------+-------+--------+--------+-------+\n|   A   |   B   | A && B | A || B |  !A   |\n+-------+-------+--------+--------+-------+\n| true  | true  |  true  |  true  | false |\n| true  | false |  false |  true  | false |\n| false | true  |  false |  true  | true  |\n| false | false |  false |  false | true  |\n+-------+-------+--------+--------+-------+\nÖncelik:  ( )  >  !  >  &&  >  ||"
     },
     {
-      "heading": "Otomatik Özellikler, Salt Okunur Alanlar ve Sabitler",
-      "coreIdea": "Özel bir doğrulama kuralı gerekmiyorsa C# gizli alanı arka planda kendisi oluşturur; buna otomatik özellik (auto-implemented property) denir ve '{ get; set; }' şeklinde yazılır. Sadece sınıf içinden değiştirilip dışarıdan yalnızca okunmasını istediğimiz veriler için '{ get; private set; }' kullanılır. Ayrıca program boyunca hiç değişmeyecek sabitler için 'const', yalnızca yapıcı metotta bir kez atanabilen değerler için 'readonly' tercih edilir.",
-      "examTip": "Sadece okunabilir (read-only) özellik istendiğinde 'set' bloğunu tamamen kaldırmak ya da 'private set' yapmak arasındaki farkı bilmek büyük avantaj sağlar.",
-      "codeExample": "class UrunKarti\n{\n    public const double KdvOrani = 0.20;      // Derleme zamanı sabiti\n    public readonly string Barkod;            // Sadece yapıcıda atanır\n\n    public string Ad { get; set; }            // Otomatik özellik\n    public int Stok { get; private set; }     // Dışarıya salt okunur\n\n    public UrunKarti(string barkod, int ilkStok)\n    {\n        Barkod = barkod;\n        Stok = ilkStok;\n    }\n}",
-      "commonMistakes": [
-        "'const' ile tanımlanan bir sabitin değerini yapıcı metot içinde değiştirmeye çalışmak.",
-        "'{ get; private set; }' olan bir özelliğe sınıf dışından değer atamaya çalışmak."
-      ]
+      "heading": "Sayaçlar, Artırma/Azaltma Operatörleri ve for Döngüsü",
+      "coreIdea": "Aynı veya benzer işlemleri onlarca kez alt alta yazmak yerine belirli bir koşul sağlandığı sürece otomatik tekrar eden döngü yapıları kullanılır. Döngülerin kaç kez çalıştığını takip eden değişkenlere sayaç (counter) denir ve sayaçları birer birer değiştirmek için artırma (++) ile azaltma (--) operatörleri kullanılır. Tekrar sayısı baştan bilinen durumlarda en düzenli çözüm 'for' döngüsüdür; çünkü başlangıç değeri, devam etme koşulu ve artış/azalış miktarı tek bir parantez içinde derli toplu biçimde tanımlanır. İki boyutlu tablolar veya çarpım tablosu gibi işlemlerde bir for döngüsünün içine ikinci bir for döngüsü yerleştirilebilir.",
+      "bulletPoints": [
+        "Son artırma (i++) önce değişkenin mevcut değerini kullanır sonra 1 artırır; ön artırma (++i) ise önce 1 artırır sonra yeni değeri kullanır.",
+        "for (başlangıç; koşul; artış) yapısında başlangıç kısmı yalnızca 1 kez çalışır; her turda önce koşul kontrol edilir, gövde çalışır, sonra artış uygulanır.",
+        "Döngü yalnızca 1'er artmak zorunda değildir; i += 2 ile ikişer artabilir veya i-- ile geriye doğru sayabilir.",
+        "İç içe for döngülerinde dış döngünün her 1 adımı için iç döngü baştan sona tüm turlarını tamamlar."
+      ],
+      "examTip": "Sınavlarda i++ ile ++i arasındaki çıktı farkı ve bir for döngüsünün toplam kaç kez döneceğini (örneğin i=1; i<=10; i+=2 -> 5 tur) hesaplama soruları klasikleşmiştir.",
+      "commonMistake": "for(int i = 1; i <= 10; i--); yazarak sonsuz döngü oluşturmak veya for parantezinin içine noktalı virgül yerine virgül koymak.",
+      "codeExample": "// 1'den 20'ye kadar çift sayıları ListBox'a ekleme ve toplamını bulma\nint toplam = 0;\nlstSayilar.Items.Clear();\n\nfor (int i = 2; i <= 20; i += 2)\n{\n    lstSayilar.Items.Add(i);\n    toplam += i;\n}\nlblToplam.Text = \"Çiftler Toplamı: \" + toplam;\n\n// Ön ve son artırma farkı\nint a = 5;\nint b = a++; // b = 5, ardından a = 6 olur\nint c = ++a; // önce a = 7 olur, ardından c = 7",
+      "textDiagram": "for Döngüsü Çalışma Sırası:\n\n      (1) Başlangıç     (2) Koşul       (4) Artış\n  for ( int i = 0  ;    i < 5     ;       i++    )\n  {\n      (3) Döngü Gövdesi (koşul true oldukça çalışır)\n  }\n\nAkış: (1) -> (2) true -> (3) -> (4) -> (2) true -> ... -> (2) false -> Çık"
     },
     {
-      "heading": "Yapıcı Metot ve Özellik Doğrulamasının Birlikte Kullanımı",
-      "coreIdea": "Sınıf tasarlanırken sık yapılan bir hata, doğrulama kurallarını sadece özellik (property) içine yazıp yapıcı metotta doğrudan gizli alana atama yapmaktır. Bu durum, nesne oluşturulurken geçersiz verinin sızmasına yol açar. Doğru yaklaşımda yapıcı metot içinde gizli alan yerine doğrudan özellik (this.Yas = yas;) üzerinden atama yapılır; böylece nesne ilk oluşturulduğu anda da aynı doğrulama kuralı çalışır.",
-      "examTip": "Atölye uygulamalarında yapıcı metot üzerinden hatalı veri gönderildiğinde de sınıfın kendini koruduğunu göstermek için atamayı Property üzerinden yap.",
-      "codeExample": "class Oyuncu\n{\n    private int _can;\n\n    public int Can\n    {\n        get { return _can; }\n        set { _can = (value < 0) ? 0 : value; }\n    }\n\n    public Oyuncu(int baslangicCan)\n    {\n        // _can = baslangicCan yerine Property çağrılır:\n        Can = baslangicCan;\n    }\n}",
-      "commonMistakes": [
-        "Doğrulama kodunu hem yapıcı metotta hem de 'set' bloğunda iki kez yazarak kod tekrarı yapmak.",
-        "Yapıcı metotta doğrudan '_can = baslangicCan;' yazıp Property doğrulamasını atlamak."
-      ]
+      "heading": "while ve do-while Döngüleri",
+      "coreIdea": "Döngünün tam olarak kaç tur döneceği baştan bilinmediğinde, örneğin kullanıcı doğru şifreyi girene kadar veya rastgele üretilen sayı hedefe ulaşana kadar tekrar edilmesi gerektiğinde 'while' ve 'do-while' döngüleri kullanılır. 'while' döngüsü koşulu gövdeye girmeden önce kontrol eder; koşul ilk anda bile false ise döngü gövdesi hiç çalışmaz. 'do-while' döngüsünde ise önce gövde bir kez çalıştırılır, ardından koşul sonda sınanır; bu nedenle koşul başlangıçta yanlış olsa bile kod bloğu en az bir kere mutlaka yürütülür. Her iki döngüde de koşulu değiştirecek bir güncelleme satırı gövde içinde yer almalıdır, aksi halde uygulama sonsuz döngüye girerek donar.",
+      "bulletPoints": [
+        "while döngüsü 'önce kontrol, sonra işlem'; do-while döngüsü 'önce işlem, sonra kontrol' mantığıyla çalışır.",
+        "do-while yapısında sondaki while(koşul); ifadesinin sonunda mutlaka noktalı virgül bulunur.",
+        "Tekrar sayısı belliyse for, bir olay veya şart bozulana kadar tekrar gerekiyorsa while, en az bir çalışma şartsa do-while seçilir.",
+        "Windows Forms içinde sonsuz döngü oluşursa form arayüzü kilitlenir ve yanıt vermez."
+      ],
+      "examTip": "Yazılı sınavlarda while ile do-while arasındaki temel fark ('en az bir kez çalışma garantisi') ve verilen bir while kodunu for döngüsüne dönüştürme soruları sıkça gelir.",
+      "commonMistake": "while döngüsünün gövdesinde sayaç değişkenini artırmayı (sayac++) unutup programı sonsuz döngüye sokmak ya da do-while sonundaki noktalı virgülü unutmak.",
+      "codeExample": "// while ile faktöriyel hesabı (koşul başta kontrol edilir)\nint sayi = 5, faktoriyel = 1, i = 1;\nwhile (i <= sayi)\n{\n    faktoriyel *= i;\n    i++; // Bu satır unutulursa sonsuz döngü olur!\n}\nlblSonuc.Text = \"5! = \" + faktoriyel;\n\n// do-while: koşul false olsa bile en az 1 kez çalışır\nint deneme = 10;\ndo\n{\n    lstCikti.Items.Add(\"Çalıştı: \" + deneme);\n    deneme++;\n} while (deneme < 5);",
+      "textDiagram": "while vs do-while Karşılaştırması:\n\n  [ while ]                       [ do-while ]\n  < Koşul? > --(false)--> Çık     [ Gövdeyi Çalıştır ] (En az 1 kez)\n      |                                   |\n    (true)                           < Koşul? > --(false)--> Çık\n      v                                   |\n  [ Gövdeyi Çalıştır ]                  (true)\n      |                                   |\n      +---(Geri dön)                      +---(Yukarı dön)"
+    },
+    {
+      "heading": "Döngü Akış Kontrolü: break ve continue",
+      "coreIdea": "Döngüler normal şartlarda koşul false olana kadar çalışmaya devam eder; ancak bazı durumlarda döngünün doğal akışına müdahale etmek gerekir. Aranan bir kayıt bulunduğunda veya kritik bir koşul gerçekleştiğinde kalan turları beklemeden döngüyü tamamen sonlandırmak için 'break' komutu kullanılır. Döngüyü bitirmeden yalnızca o anki turda geri kalan satırları atlayıp bir sonraki adıma geçmek istediğimizde ise 'continue' komutundan yararlanırız. Bu iki komut gereksiz işlem yükünü azaltarak algoritmaların daha hızlı ve temiz çalışmasını sağlar.",
+      "bulletPoints": [
+        "break komutu içinde bulunduğu en yakın döngüyü (veya switch bloğunu) anında kırar ve kontrolü döngü dışındaki ilk satıra geçirir.",
+        "continue komutu döngüyü sonlandırmaz; yalnızca mevcut turdaki kalan kodları pas geçerek bir sonraki iterasyona atlar.",
+        "for döngüsünde continue çalıştığında artış bölümü (i++) normal şekilde yürütülür ve koşul yeniden sınanır.",
+        "while döngüsünde continue kullanılıyorsa sayaç artışı continue satırından ÖNCE yapılmalıdır; aksi halde aynı değerde sonsuz döngü oluşur."
+      ],
+      "examTip": "Sınavlarda içinde break ve continue bulunan kısa bir for döngüsünün ekrana hangi sayıları yazdıracağını takip etme (trace) soruları neredeyse kesindir.",
+      "commonMistake": "continue komutunun döngüyü tamamen bitirdiğini sanmak ya da while döngüsünde continue'dan sonra kalan i++ satırına hiç ulaşılamayacağını fark etmemek.",
+      "codeExample": "// 1..10 arası sayılarda 3'ün katlarını atla, 8'e gelince döngüyü durdur\nlstSonuc.Items.Clear();\nfor (int i = 1; i <= 10; i++)\n{\n    if (i % 3 == 0)\n    {\n        continue; // 3 ve 6 eklenmez, sonraki tura geçilir\n    }\n    if (i == 8)\n    {\n        break;    // 8'de döngü tamamen sonlanır\n    }\n    lstSonuc.Items.Add(i); // Eklenenler: 1, 2, 4, 5, 7\n}",
+      "textDiagram": "break ve continue Akış Farkı:\n\n  for (int i = 1; i <= 10; i++)\n  {\n      if (i % 3 == 0) continue;  ----> [ Bu turu atla, i++'ya git ]\n      if (i == 8)     break;     ----> [ Döngüden TAMAMEN çık ]\n      lstSonuc.Items.Add(i);\n  }\n\n  Çıktı İzleme: 1, 2, (3 atla), 4, 5, (6 atla), 7, (8 -> DUR!)"
+    },
+    {
+      "heading": "Hata Ayıklama ve Try-Catch-Finally Bloku",
+      "coreIdea": "Yazılım geliştirirken üç temel hata türüyle karşılaşılır: yazım kurallarına uymamaktan kaynaklanan derleme (syntax) hataları, kod çalışıyor görünse de yanlış sonuç üreten mantık hataları ve program çalışırken ortaya çıkan çalışma zamanı (runtime) hataları. Kullanıcının sayı yerine harf girmesi (FormatException) veya bir sayıyı sıfıra bölmeye çalışması (DivideByZeroException) çalışma zamanı istisnalarına örnektir. Bu istisnaların uygulamayı çökertmesini önlemek için riskli kodlar 'try' bloğuna yazılır; hata oluştuğunda program 'catch' bloğuna atlayarak kontrollü bir uyarı verir. İsteğe bağlı 'finally' bloğu ise hata oluşsa da oluşmasa da her durumda çalıştırılarak açık kaynakların kapatılmasını veya alanların temizlenmesini sağlar.",
+      "bulletPoints": [
+        "try bloğunda hata oluşmazsa catch blokları tamamen atlanır; hata oluştuğu satırdan itibaren try içindeki kalan satırlar çalışmaz.",
+        "Birden fazla catch bloğu yazılarak FormatException, DivideByZeroException veya OverflowException gibi özel hatalara ayrı mesajlar verilebilir.",
+        "Genel Exception sınıfı tüm istisnaların atasıdır; özel catch blokları yazılacaksa genel 'catch (Exception ex)' bloğu en sona konmalıdır.",
+        "finally bloğu hata durumu ne olursa olsun mutlaka yürütülür (dosya/veritabanı bağlantısı kapatma, kutu temizleme vb.)."
+      ],
+      "examTip": "Yazılılarda try, catch ve finally bloklarının hangi durumlarda çalıştığı, özel hata türlerinin genel Exception'dan önce yazılması gerektiği ve ex.Message özelliği sorulur.",
+      "commonMistake": "Genel 'catch (Exception ex)' bloğunu 'catch (FormatException)' bloğundan önce yazıp alttaki özel catch bloğunun ulaşılamaz (unreachable) hale gelmesine yol açmak.",
+      "codeExample": "// Bölme işleminde çalışma zamanı hatalarını yakalama\ntry\n{\n    int bolunen = Convert.ToInt32(txtBolunen.Text);\n    int bolen = Convert.ToInt32(txtBolen.Text);\n    int sonuc = bolunen / bolen;\n    lblSonuc.Text = \"Sonuç: \" + sonuc;\n}\ncatch (FormatException)\n{\n    MessageBox.Show(\"Lütfen yalnızca tam sayı giriniz!\");\n}\ncatch (DivideByZeroException)\n{\n    MessageBox.Show(\"Bir sayı sıfıra bölünemez!\");\n}\ncatch (Exception ex)\n{\n    MessageBox.Show(\"Beklenmeyen hata: \" + ex.Message);\n}\nfinally\n{\n    lblDurum.Text = \"İşlem denemesi tamamlandı.\";\n}",
+      "textDiagram": "Try-Catch-Finally Çalışma Akışı:\n\n          [ try Bloğu (Riskli Kod) ]\n                 /          \\\n       (Hata YOK)            (Hata VAR)\n           /                      \\\n   [ catch atlanır ]      [ Uygun catch Bloğu ]\n           \\                      /\n            +----------+---------+\n                       |\n                       v\n         [ finally Bloğu (HER ZAMAN ÇALIŞIR) ]"
     }
   ],
   "quickCheck": [
     {
-      "question": "C# dilinde bir sınıfın içinde erişim belirleyici yazılmadan tanımlanan bir alan (field) varsayılan olarak hangi erişim düzeyine sahip olur?",
+      "question": "Bir öğrencinin notunun 50 ile 100 arasında (sınırlar dahil) olup olmadığını C# dilinde doğru biçimde kontrol eden ifade aşağıdakilerden hangisidir?",
       "options": [
-        "public",
-        "private",
-        "protected",
-        "internal"
+        "if (50 <= not <= 100)",
+        "if (not >= 50 || not <= 100)",
+        "if (not >= 50 && not <= 100)",
+        "if (not > 50 && not < 100)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sınırlar dahil aralık kontrolünde iki koşulun aynı anda sağlanması gerekir; bu nedenle >= ve <= operatörleri && (VE) ile birleştirilir."
+    },
+    {
+      "question": "`int x = 4; int y = x++; int z = ++x;` kod bloğu çalıştırıldığında `x`, `y` ve `z` değişkenlerinin son değerleri sırasıyla ne olur?",
+      "options": [
+        "x=6, y=4, z=6",
+        "x=6, y=5, z=6",
+        "x=5, y=4, z=5",
+        "x=6, y=4, z=5"
+      ],
+      "correctIndex": 0,
+      "explanation": "x++ önce x'in mevcut değeri olan 4'ü y'ye atar sonra x'i 5 yapar. ++x ise önce x'i 6 yapar sonra 6'yı z'ye atar."
+    },
+    {
+      "question": "Koşul başlangıçta yanlış (false) olsa bile gövdesindeki kodların en az bir kez çalışmasını garanti eden döngü yapısı hangisidir?",
+      "options": [
+        "for",
+        "while",
+        "do-while",
+        "switch-case"
+      ],
+      "correctIndex": 2,
+      "explanation": "do-while döngüsü koşulu bloğun sonunda kontrol ettiği için koşul false olsa dahi kod bloğunu en az bir kere çalıştırır."
+    },
+    {
+      "question": "Bir `for` döngüsünde `if (i == 4) continue;` satırı ile karşılaşıldığında programın davranışı nasıl olur?",
+      "options": [
+        "Döngü tamamen sonlanır ve döngü dışındaki satıra geçilir.",
+        "Program çalışma zamanı hatası vererek durur.",
+        "i=4 adımı için geri kalan kodlar atlanır ve döngü i=5 ile devam eder.",
+        "Döngü en baştan i=0 değerinden tekrar başlar."
+      ],
+      "correctIndex": 2,
+      "explanation": "continue komutu döngüyü kırmaz; sadece mevcut turda kendisinden sonra gelen satırları atlayarak bir sonraki adıma geçer."
+    },
+    {
+      "question": "`try-catch-finally` hata yakalama yapısıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "finally bloğu yalnızca try içinde hata oluştuğunda çalışır.",
+        "try içinde hata oluşmazsa catch bloğu atlanır ama finally bloğu yine de çalışır.",
+        "Bir try bloğu için en fazla bir tane catch bloğu yazılabilir.",
+        "Genel Exception yakalayan catch bloğu her zaman en üstte yazılmalıdır."
       ],
       "correctIndex": 1,
-      "explanation": "C# kuralına göre bir sınıf içindeki üyeler (alanlar, metotlar) erişim belirleyici yazılmadığında varsayılan olarak 'private' kabul edilir."
-    },
-    {
-      "question": "Bir property (özellik) tanımlanırken 'set' bloğuna dışarıdan gönderilen yeni değeri yakalamak için hangi özel anahtar sözcük kullanılır?",
-      "options": [
-        "this",
-        "param",
-        "value",
-        "return"
-      ],
-      "correctIndex": 2,
-      "explanation": "C# özelliklerinin 'set' erişimcisi içinde atanan değeri otomatik olarak temsil eden örtük değişken adı 'value'dur."
-    },
-    {
-      "question": "Aşağıdaki özellik tanımlarından hangisi sınıf dışından yalnızca okunabilir, ancak sınıf içindeki metotlardan değiştirilebilir bir yapı sağlar?",
-      "options": [
-        "public int Puan { get; set; }",
-        "public int Puan { private get; set; }",
-        "public int Puan { get; private set; }",
-        "private int Puan { get; set; }"
-      ],
-      "correctIndex": 2,
-      "explanation": "'{ get; private set; }' tanımında okuma işlemi (get) herkese açık, yazma işlemi (private set) ise yalnızca tanımlandığı sınıfın içine açıktır."
-    },
-    {
-      "question": "Aşağıdaki property kodunda program çalıştırıldığında ne olur?\n\npublic int Yas\n{\n    get { return Yas; }\n    set { Yas = value; }\n}",
-      "options": [
-        "Değeri normal şekilde okur ve yazar",
-        "Yas alanı otomatik 0 değerini alır",
-        "Sonsuz döngüye girerek StackOverflowException hatası verir",
-        "Yalnızca okunabilir bir özellik oluşturur"
-      ],
-      "correctIndex": 2,
-      "explanation": "'get' veya 'set' bloğu gizli bir alan (_yas) yerine yine aynı property adını (Yas) çağırırsa metot sürekli kendini çağırır ve yığın taşması (StackOverflowException) hatası oluşur."
-    },
-    {
-      "question": "Değeri sadece nesne oluşturulurken yapıcı metot içinde bir kez atanabilen ve sonrasında değiştirilemeyen sınıf alanı hangi anahtar sözcükle tanımlanır?",
-      "options": [
-        "static",
-        "readonly",
-        "internal",
-        "protected"
-      ],
-      "correctIndex": 1,
-      "explanation": "'readonly' alanlar tanımlandıkları satırda veya sınıfın yapıcı metodunda değer alabilir, ardından değiştirilemez. 'const' ise yalnızca tanımlandığı yerde sabit değer alabilir."
+      "explanation": "Hata oluşmadığında catch blokları çalışmaz; ancak finally bloğu hata oluşsa da oluşmasa da her durumda mutlaka yürütülür."
     }
   ]
 }

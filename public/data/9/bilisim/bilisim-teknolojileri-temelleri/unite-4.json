@@ -4,120 +4,156 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Bilişim Teknolojilerinin Temelleri",
   "unitNumber": 4,
-  "title": "Ağ Temelleri, İnternet Güvenliği ve Bakım",
-  "estimatedMinutes": 25,
+  "title": "İşletim Sistemleri",
+  "estimatedMinutes": 40,
   "summaryCards": [
     {
-      "heading": "Bilgisayar Ağları, Topolojiler ve Ağ Cihazları",
-      "coreIdea": "İki veya daha fazla bilgisayarın veri ve kaynak paylaşımı amacıyla birbirine bağlanmasıyla bilgisayar ağı oluşur. Okul veya ev içi ağlar LAN (Yerel Alan Ağı), şehir/ülke çapındaki büyük ağlar ise WAN (Geniş Alan Ağı) olarak adlandırılır. Günümüzde en yaygın fiziksel düzen, tüm cihazların ortadaki bir Switch'e bağlandığı Yıldız (Star) topolojisidir. Switch aynı yerel ağdaki cihazları fiziksel MAC adresine göre haberleştirirken, Router (Yönlendirici) farklı ağları IP adresine göre birbirine ve internete bağlar.",
-      "examTip": "Yazılılarda Switch ve Router farkı kesinlikle sorulur: Switch -> yerel ağ içi ve MAC adresi (Katman 2), Router -> farklı ağlar arası yönlendirme ve IP adresi (Katman 3) anahtar kelimelerini yaz.",
-      "textDiagram": "[ PC-1 ]---+                       +---[ PC-3 ]\n           |                       |\n           v                       v\n     +-----------------------------------+\n     |         SWITCH (Yerel Ağ)         |  <-- MAC Adresi ile Dağıtım\n     +-----------------------------------+\n                       |\n                       v\n     +-----------------------------------+\n     |        ROUTER (Yönlendirici)      |  <-- IP Adresi / Ağ Geçidi\n     +-----------------------------------+\n                       |\n                       v\n                 [ İNTERNET (WAN) ]",
-      "commonMistakes": [
-        "Switch ile Router'ı aynı cihaz sanmak; ev modemleri aslında modem, router, switch ve kablosuz erişim noktasını tek kutuda birleştirir.",
-        "Yıldız topolojisinde bir bilgisayarın kablosu koptuğunda tüm ağın çökeceğini düşünmek; yalnızca merkezdeki Switch arızalanırsa ağ durur.",
-        "Hub ile Switch'i aynı hızda zannetmek; Hub veriyi tüm portlara gönderip çarpışmaya yol açarken Switch sadece hedef porta iletir."
-      ]
+      "heading": "Sistem İlk Açılış Süreci: POST, BIOS ve UEFI",
+      "coreIdea": "Bilgisayarın güç düğmesine basıldığında işletim sistemi hemen devreye girmez; önce anakart üzerindeki kalıcı bellekte (Flash ROM) bulunan donanım yazılımı (BIOS veya UEFI) çalışır. Bu yazılım, POST (Power-On Self-Test) adı verilen hızlı bir donanım öz sınaması yaparak işlemci, RAM, ekran kartı ve klavye gibi temel bileşenlerin hazır olduğunu doğrular. Günümüz bilgisayarlarında eski metin tabanlı Legacy BIOS'un yerini; daha hızlı açılan, fare destekli grafik arayüze sahip, yüksek kapasiteli diskleri (GPT) ve güvenli önyüklemeyi destekleyen UEFI almıştır.",
+      "bulletPoints": [
+        "POST aşamasında temel donanımlarda arıza saptanırsa sistem açılışı durdurur ve anakart bip kodları ya da uyarı LED'leriyle arızayı bildirir.",
+        "Legacy BIOS yalnızca MBR bölümleme tablosunu kullanır, disk boyutunda 2 TB sınırı vardır ve en fazla 4 birincil bölüm destekler.",
+        "UEFI, GPT (GUID Bölümleme Tablosu) yapısıyla 2 TB üzerindeki büyük diskleri ve 128'e kadar bölümü destekler, modern güvenlik özellikleri sunar.",
+        "CMOS pili, bilgisayarın fişi çekildiğinde bile sistem saatini ve yapılan BIOS/UEFI yapılandırma ayarlarını hafızada tutmaya yardımcı olur."
+      ],
+      "examTip": "Yazılılarda Legacy BIOS ile UEFI karşılaştırması sık sorulur: BIOS = MBR, 2 TB sınırı, klavye tabanlı; UEFI = GPT, 2 TB+ desteği, grafik/fare arayüzü, Secure Boot ve hızlı açılış.",
+      "commonMistake": "BIOS/UEFI yazılımının sabit diskte (SSD/HDD) kurulu olduğunu sanmak; oysa BIOS/UEFI anakart üzerindeki yongada bulunur ve disk sökülse bile açılış ekranına girilebilir.",
+      "textDiagram": "BİLGİSAYAR İLK AÇILIŞ ZİNCİRİ\n\n  [Güç Düğmesi] --> [BIOS / UEFI Başlar] --> [POST Donanım Testi]\n                                                   |\n                           (Arıza var) ------------+------------ (Başarılı)\n                                |                                    |\n                                v                                    v\n                    [Bip Kodu / Hata LED]            [Önyükleyici (Bootloader)]\n                                                                     |\n                                                                     v\n                                                          [İşletim Sistemi Açılır]"
     },
     {
-      "heading": "IP Adresleme, MAC Adresi, DHCP ve DNS",
-      "coreIdea": "Her ağ kartının fabrikada üretilirken aldığı ve değişmeyen 48-bitlik fiziksel kimliğine MAC adresi denir. Ağ üzerinde iletişim kurmak için atanan mantıksal adrese ise IP adresi (örneğin IPv4: 192.168.1.25) adı verilir. Alt ağ maskesi (Subnet Mask) IP adresinin ağ ve cihaz kısmını ayırır; Varsayılan Ağ Geçidi (Default Gateway) ise diğer ağlara çıkış kapısı olan Router'ın IP'sidir. DHCP sunucusu cihazlara otomatik IP dağıtırken, DNS sunucusu yazdığımız alan adlarını (meb.gov.tr gibi) sayısal IP adreslerine çevirir.",
-      "examTip": "Sınavda bir senaryo verilir: 'IP ile siteye giriliyor ama alan adı yazınca açılmıyor, sorun hangi servistedir?' Cevap doğrudan DNS sunucusudur. Ayrıca `ipconfig /all` çıktısını yorumlamayı bil.",
-      "codeExample": "# Windows komut isteminde ağ yapılandırmasını (IP, Ağ Geçidi, DNS, MAC) görme\nipconfig /all\n\n# Alan adının hangi IP adresine çözümlendiğini test etme\nnslookup ogm.meb.gov.tr\n\n# Linux ortamında IP ve ağ arayüzlerini görüntüleme\nip addr show",
-      "commonMistakes": [
-        "IPv4 adresindeki dört sayı bölümünün (oktet) 255'ten büyük olabileceğini sanmak (192.168.1.300 geçersizdir, aralık 0-255'tir).",
-        "Aynı yerel ağda iki bilgisayara elle (statik) aynı IP adresini verip IP çakışması hatasına neden olmak.",
-        "DNS ile DHCP'yi karıştırmak: DHCP IP dağıtır, DNS alan adını IP'ye çevirir."
-      ]
+      "heading": "BIOS/UEFI Ayarları, Boot Sırası ve Secure Boot",
+      "coreIdea": "İşletim sistemi kurulumu yapmadan veya donanım yükseltmesi sonrasında sistemin doğru aygıttan ve güvenli biçimde başlaması için BIOS/UEFI ayar ekranı kullanılır. Bilgisayar açılırken üreticiye göre genellikle Del, F2, F10 veya F12 tuşlarıyla girilen bu menüde; başlangıç disk sırası (Boot Order), tarih-saat, sanallaştırma desteği, fan profilleri ve güvenlik seçenekleri yapılandırılır. Değişikliklerin geçerli olması için mutlaka 'Save & Exit' (Kaydet ve Çık) seçeneği kullanılmalıdır.",
+      "bulletPoints": [
+        "Boot Sırası (Boot Order), bilgisayarın işletim sistemini önce hangi aygıtta (NVMe SSD, USB bellek, ağ/PXE) arayacağını belirler; format atarken kurulum USB'si ilk sıraya alınır veya Boot Menu kullanılır.",
+        "Secure Boot (Güvenli Önyükleme), yalnızca dijital olarak imzalanmış güvenilir işletim sistemi önyükleyicilerinin çalışmasına izin vererek açılış zararlılarını (rootkit) engeller.",
+        "Donanım Sanallaştırma (Intel VT-x / AMD-V) seçeneği etkinleştirildiğinde sanal makine yazılımları yüksek performansla çalışır.",
+        "BIOS/UEFI yönetici parolası yetkisiz kişilerin ayarları değiştirmesini önler; hatalı bir ayar yapıldığında 'Load Optimized Defaults' ile fabrika ayarlarına dönülebilir."
+      ],
+      "examTip": "Atölye sınavlarında işletim sistemi kurulumu sonrası USB belleği çıkarmazsan veya Boot sırasını düzeltmezsen kurulumun başa döneceğini unutma; kurulum ilk yeniden başlatmada sabit diskten devam etmelidir.",
+      "commonMistake": "BIOS/UEFI ayarlarını değiştirip 'Discard Changes and Exit' (Değişiklikleri yok sayarak çık) seçeneğine basmak ve Boot sırasının neden değişmediğini aramak.",
+      "textDiagram": "ÖRNEK UEFI ÖNYÜKLEME (BOOT) SIRASI SENARYOSU\n\n  Normal Günlük Kullanım                 İşletim Sistemi Kurulumu\n  ----------------------                 ------------------------\n  1. Windows / Pardus Boot Manager       1. UEFI: USB Kurulum Belleği  <-- Geçici 1. sıra\n  2. NVMe SSD                            2. NVMe SSD\n  3. Ağ (PXE Boot)                       3. Ağ (PXE Boot)\n\n  [Güvenlik] Secure Boot: Enabled  |  [Gelişmiş] Intel VT-x / AMD-V: Enabled"
     },
     {
-      "heading": "Kablolama (UTP/RJ45) ve Kablosuz Ağ Standartları",
-      "coreIdea": "Yerel ağlarda veri iletimi için genellikle içinde 4 çift (8 tel) bükümlü bakır tel bulunan Cat5e veya Cat6 UTP kablolar ve uçlarında RJ45 konnektör kullanılır. Bilişim atölyelerinde en yaygın düz kablo (Straight-Through) standardı her iki uçta da T568B renk dizilimini uygulamaktır; farklı uçları ezilmeden doğru sırayla konnektörün sonuna kadar itip sıkma pensesiyle (crimping tool) sabitlemek gerekir. Kablosuz ağlarda (Wi-Fi) günümüzde WPA2 veya daha güvenli olan WPA3 şifreleme protokolü tercih edilir.",
-      "examTip": "Atölye sınavında kablo çakma puanı direkt T568B renk sırasından gelir! Turuncu-Beyaz, Turuncu, Yeşil-Beyaz, Mavi, Mavi-Beyaz, Yeşil, Kahverengi-Beyaz, Kahverengi sırasını eksiksiz öğren.",
-      "textDiagram": "T568B RJ45 Kablo Renk Dizilimi (Mandalsız Düz Yüz Size Bakarken Soldan Sağa):\nPin 1: Turuncu - Beyaz\nPin 2: Turuncu\nPin 3: Yeşil - Beyaz\nPin 4: Mavi\nPin 5: Mavi - Beyaz\nPin 6: Yeşil\nPin 7: Kahverengi - Beyaz\nPin 8: Kahverengi",
-      "commonMistakes": [
-        "T568B diziliminde 3 ve 6 numaralı yeşil telleri ayırmak yerine Mavi çiftle yer değiştirmeyi unutmak.",
-        "Kablo dış kılıfını RJ45 konnektörün içine sokmadan telleri açıkta bırakıp kablonun kolayca kopmasına yol açmak.",
-        "Kablosuz modem güvenliği için eski ve kolay kırılan WEP şifreleme seçeneğini açık bırakmak."
-      ]
+      "heading": "Kapalı Kaynak Kodlu İşletim Sistemi Kurulumu ve Sürücüler",
+      "coreIdea": "Kapalı kaynak kodlu (ticari/sahipli) işletim sistemlerinde yazılımın kaynak kodları üretici firmaya aittir; kullanıcılar programı lisans sözleşmesi çerçevesinde kullanır ancak kaynak kodunu görüp değiştiremez (en yaygın masaüstü örneği Windows). Sağlıklı bir kurulum; özgün ISO kalıbının önyüklenebilir USB belleğe yazdırılması, disk bölümlerinin (UEFI için GPT + NTFS) yapılandırılması, işletim sisteminin kurulması ve hemen ardından donanım sürücülerinin (driver) eksiksiz tanıtılması aşamalarından oluşur.",
+      "bulletPoints": [
+        "Kurulum öncesi yedek alınır, resmi ISO dosyası Rufus veya Ventoy benzeri araçla UEFI/GPT uyumlu önyüklenebilir USB belleğe hazırlanır.",
+        "Kurulum sırasında dil-klavye seçilir, hedef disk bölümlemesi yapılır (NTFS dosya sistemi) ve kurulum bitince yönetici/standart kullanıcı hesabı oluşturulur.",
+        "Sürücü (Driver), işletim sisteminin ekran kartı, ses, ağ ve yonga seti gibi donanımlarla konuşmasını sağlayan tercüman yazılımdır.",
+        "Aygıt Yöneticisi'nde (Device Manager) sarı ünlem işareti eksik veya hatalı sürücüyü gösterir; sürücüler yalnızca Windows Update ya da donanım üreticisinin resmi sitesinden indirilmelidir."
+      ],
+      "examTip": "Kurulum sonrası sürücü yükleme önceliğini bil: Önce Anakart Yonga Seti (Chipset), ardından Ekran Kartı (GPU), Ağ (LAN/Wi-Fi) ve Ses sürücüleri kurulur.",
+      "commonMistake": "Üçüncü parti bilinmeyen 'otomatik sürücü bulucu' sitelerinden veya programlarından sürücü indirmek; bu araçlar çoğu zaman yanlış sürücü veya reklam/zararlı yazılım yükler.",
+      "textDiagram": "KAPALI KAYNAK İŞLETİM SİSTEMİ KURULUM AKIŞI\n\n  [Yedek Alma] --> [UEFI USB Hazırlama] --> [BIOS/Boot Seçimi] --> [Disk Bölümleme (NTFS)]\n                                                                             |\n  [Sistem Hazır] <-- [Sürücü Kurulumu (Chipset/GPU/Ağ)] <-- [İlk Yapılandırma & Hesap]"
     },
     {
-      "heading": "İnternet Güvenliği, Zararlılar ve Sosyal Mühendislik",
-      "coreIdea": "Ağ güvenliği yalnızca antivirüs kurmaktan ibaret değildir; kullanıcı farkındalığı ve katmanlı savunma gerektirir. Truva atı (Trojan) faydalı bir program gibi gizlenirken, fidye yazılımı (Ransomware) dosyaları şifreleyerek para talep eder. Oltalama (Phishing) saldırılarında ise sahte banka veya okul e-postalarıyla parola çalınmaya çalışılır. Korunmak için güçlü ve benzersiz parolalar, iki faktörlü doğrulama (2FA), güncel güvenlik duvarı (Firewall) ve tarayıcı adres çubuğunda HTTPS bağlantısının doğrulanması şarttır.",
-      "examTip": "Yazılılarda 'Oltalama (Phishing) saldırısı nasıl anlaşılır?' ve 'Fidye yazılımına karşı en etkili önlem nedir?' soruları sık sorulur. Alan adı yazım hatası/aceleci tehdit dili (Phishing) ve çevrimdışı düzenli yedekleme (Ransomware) yanıtlarını ver.",
-      "textDiagram": "Katmanlı Güvenlik Kalkanı:\n[ Güçlü Parola + 2FA ] -> [ Bilinçli Kullanıcı (Phishing Kontrolü) ]\n          |\n          v\n[ Güvenlik Duvarı (Firewall) ] -> [ Güncel İşletim Sistemi & Antivirüs ]\n          |\n          v\n[ Düzenli Çevrimdışı Yedekleme (3-2-1 Kuralı) ]",
-      "commonMistakes": [
-        "Tarayıcıda kilit simgesi (HTTPS) görünce o sitenin kesinlikle güvenilir ve resmi site olduğunu sanmak; sahte siteler de ücretsiz SSL sertifikası alabilir, alan adı kontrol edilmelidir.",
-        "Tüm hesaplarda aynı basit parolayı kullanıp bir sitedeki sızıntıda tüm hesapları riske atmak.",
-        "Yedek diskini bilgisayara sürekli takılı bırakmak; fidye yazılımı bulaştığında takılı yedek diski de şifreler."
-      ]
+      "heading": "Kapalı Kaynak Sistemde Yardımcı Yazılımlar, Uygulama ve Güvenlik Ayarları",
+      "coreIdea": "İşletim sistemi ve donanım sürücüleri kurulduktan sonra bilgisayarın verimli ve güvenli çalışması için temel yardımcı yazılımların eklenmesi, uygulama davranışlarının düzenlenmesi ve güvenlik katmanlarının sıkılaştırılması gerekir. Bu yapılandırma adımı, yalnızca günlük kullanım kolaylığı sağlamaz; aynı zamanda zararlı yazılımlara, yetkisiz erişime ve sistem yavaşlamasına karşı güçlü bir koruma kalkanı oluşturur.",
+      "bulletPoints": [
+        "Yardımcı yazılımlar: Arşiv yöneticisi (7-Zip vb.), PDF okuyucu, güncel web tarayıcısı, ofis paketi, medya oynatıcı ve geliştirme ortamları resmi kaynaklardan kurulur.",
+        "Uygulama ayarları: Dosya uzantıları için varsayılan programları belirleme, gereksiz başlangıç (Startup) uygulamalarını kapatarak açılışı hızlandırma ve Sistem Geri Yükleme noktası oluşturma.",
+        "Kullanıcı hesapları: Günlük işlerde sınırlı haklara sahip Standart kullanıcı, sistem değişikliklerinde ise Yönetici (Admin) hesabı ile Kullanıcı Hesabı Denetimi (UAC) kullanılır.",
+        "Güvenlik ayarları: İşletim sistemi güncellemelerini açık tutma, Güvenlik Duvarı (Firewall) ve antivirüs (Defender) koruması, güçlü parola ve veri şifreleme (BitLocker)."
+      ],
+      "examTip": "Yazılılarda 'standart kullanıcı hesabı neden önerilir?' sorusuna şu net cevabı ver: Olası bir zararlı yazılım çalıştırıldığında yönetici haklarına doğrudan erişip tüm sistemi ele geçirmesini zorlaştırır.",
+      "commonMistake": "Güncelleme bildirimlerini rahatsız edici bulup işletim sistemi ve güvenlik duvarı korumasını tamamen kapatmak; kapatılmayan güvenlik açıkları siber saldırılara davetiye çıkarır.",
+      "textDiagram": "KURULUM SONRASI SİSTEM SERTLEŞTİRME KONTROL LİSTESİ\n\n  [1. Güncelleme]      İşletim sistemi ve güvenlik yamalarını tamamla\n  [2. Koruma]          Güvenlik Duvarı (Firewall) + Antivirüs aktif\n  [3. Yetki]           Güçlü parola + UAC açık + Günlük standart hesap\n  [4. Performans]      Gereksiz başlangıç uygulamalarını devre dışı bırak\n  [5. Kurtarma]        Sağlıklı durum için Sistem Geri Yükleme noktası al"
     },
     {
-      "heading": "Önleyici Bakım ve Sistematik Arıza Giderme",
-      "coreIdea": "Donanımların ömrünü uzatmak için periyodik önleyici bakım yapılır: kasa içi tozların basınçlı hava ile (fan kanatlarını tutarak) temizlenmesi, hava akışının düzenlenmesi ve yazılımsal olarak gereksiz geçici dosyaların temizlenip güncellemelerin uygulanması gerekir. Ağ veya sistem arızalarında ise rastgele deneme yapmak yerine en alttan yukarıya sistematik ilerlenir: Önce kablo ve port ışığı kontrol edilir, ardından kendi ağ kartımız (127.0.0.1), sonra ağ geçidi (Router) ve en son internet IP'si/DNS test edilir.",
-      "examTip": "Uygulama ve yazılı sınavlarda `ping 127.0.0.1` komutunun anlamı (Loopback / yerel TCP-IP yığını testi) ve arıza tespit sırası mutlaka sorulur. Adımları katman sırasıyla yaz.",
-      "codeExample": "# Sistematik Ağ Arıza Giderme Adımları (Aşağıdan Yukarıya)\nping 127.0.0.1        # 1. Bilgisayarın kendi ağ protokolü (TCP/IP) sağlam mı?\nping 192.168.1.1      # 2. Yerel ağ geçidine (Modem/Router) erişilebiliyor mu?\nping 8.8.8.8          # 3. Dış internete IP üzerinden çıkış var mı?\nnslookup meb.gov.tr   # 4. DNS alan adı çözümlemesi çalışıyor mu?",
-      "commonMistakes": [
-        "İnternet kesildiğinde ilk iş ağ kablosunu kontrol etmeden bilgisayara format atmaya karar vermek.",
-        "Elektrikli süpürgeyle anakart yüzeyini temizlemeye çalışıp statik elektrik oluşturmak veya parça koparmak.",
-        "Fanları kompresörle temizlerken pervane kanatlarını parmakla sabitlememek (aşırı hızda dönen fan dinamo etkisiyle anakarta ters akım verebilir)."
-      ]
+      "heading": "Açık Kaynak Kodlu İşletim Sistemi ve Pardus Kurulumu",
+      "coreIdea": "Açık kaynak kodlu işletim sistemleri, kaynak kodlarının herkes tarafından incelenebildiği, geliştirilebildiği, güvenliğinin denetlenebildiği ve lisans ücreti ödemeden özgürce kullanılabildiği sistemlerdir. GNU/Linux çekirdeği üzerine kurulu ve TÜBİTAK ULAKBİM tarafından geliştirilen yerli-millî işletim sistemimiz Pardus, okullarda, kamu kurumlarında ve kişisel bilgisayarlarda güvenle kullanılmaktadır. Pardus kurulumu öncesinde sistemi diske hiç dokunmadan USB üzerinden 'Çalışan (Live)' modda test etmek de mümkündür.",
+      "bulletPoints": [
+        "Açık kaynak avantajları: Lisans maliyeti yoktur, şeffaf kod yapısı sayesinde güvenlik açıkları hızla kapanır, düşük donanımlı bilgisayarlarda bile akıcı çalışır.",
+        "Pardus, hafif ve hızlı XFCE veya modern görünümlü GNOME masaüstü ortamı seçenekleriyle Debian tabanlı kararlı bir altyapı sunar.",
+        "Linux sistemlerde varsayılan disk dosya sistemi genellikle ext4'tür; kök dizin `/` ile gösterilir, RAM yetersiz kaldığında destek veren Takas Alanı (Swap) oluşturulabilir.",
+        "Kurulum adımları: Resmi Pardus ISO'sunu USB'ye yazdır -> UEFI/Boot ile aç -> Dil/klavye ve saat dilimini seç -> Diski otomatik veya elle (`/`, `/home`, `swap`) bölümle -> Kullanıcı ve parola tanımla."
+      ],
+      "examTip": "Sınavda Windows ile Pardus dosya sistemi ve lisans farkı sık gelir: Windows = Kapalı kaynak, NTFS, sürücü harfleri (`C:\\`); Pardus = Açık kaynak (GNU/Linux), ext4, tek kök dizin (`/`).",
+      "commonMistake": "Pardus'ta disk bölümlerinin Windows'taki gibi `C:` ve `D:` harfleriyle adlandırıldığını sanmak; Linux sistemlerde tüm dosya ve diskler kök dizin (`/`) altında ağaç yapısında bağlanır.",
+      "textDiagram": "PARDUS (LINUX) DİZİN VE KURULUM BÖLÜM YAPISI\n\n                    [ /  (Kök Dizin - ext4) ]\n         +------------+------------+------------+------------+\n         v            v            v            v            v\n      [/home]      [/etc]       [/usr]       [/var]      [swap]\n    Kullanıcı    Sistem ayar  Uygulama ve  Günlükler    RAM destek\n    dosyaları    dosyaları    programlar   (loglar)     takas alanı"
+    },
+    {
+      "heading": "Pardus'ta Sürücüler, Paket Yönetimi ve Uygulama Ayarları",
+      "coreIdea": "Pardus gibi modern GNU/Linux dağıtımlarında donanım sürücülerinin büyük çoğunluğu doğrudan Linux çekirdeği (kernel) içinde yerleşik geldiği için kurulum biter bitmez ses, ağ ve birçok çevre birimi ek işleme gerek kalmadan çalışır. Yardımcı yazılımlar ise internette rastgele kurulum dosyası aramak yerine, dijital olarak imzalanmış resmi yazılım depolarından Pardus Yazılım Merkezi veya uçbirimdeki APT paket yöneticisi aracılığıyla tek komutla güvenli biçimde kurulur ve güncellenir.",
+      "bulletPoints": [
+        "Donanım kontrolü için uçbirimde `lspci` (anakart/PCIe aygıtları) ve `lsusb` (USB aygıtları) komutları kullanılır; özel ekran kartı sürücüleri Sürücü Yöneticisi veya resmi depodan eklenir.",
+        "Pardus Debian tabanlı olduğu için `.deb` yazılım paketlerini kullanır; grafik arayüzden Pardus Yazılım Merkezi ile, komut satırından ise `apt` ile program yönetilir.",
+        "Yönetici yetkisi gerektiren sistem işlemlerinde komut başına `sudo` eklenir; bu yapı sistem dosyalarını yanlışlıkla bozulmaktan korur.",
+        "Uygulama ayarları bölümünden varsayılan tarayıcı/ofis programı, ağ profili, güç yönetimi, güvenlik duvarı (UFW) ve otomatik depo güncellemeleri kolayca düzenlenir."
+      ],
+      "examTip": "Pardus atölye ve yazılı sınavlarında temel APT komutları mutlaka sorulur: `sudo apt update` (paket listesini yeniler), `sudo apt upgrade` (kurulu paketleri günceller), `sudo apt install <paket>` (kurar).",
+      "commonMistake": "`sudo apt update` komutunu çalıştırınca tüm programların hemen güncellendiğini sanmak; `update` yalnızca depo listesini tazeler, gerçek yükseltmeyi `sudo apt upgrade` yapar.",
+      "codeExample": "# Pardus Uçbirim (Terminal) Temel Donanım ve Paket Komutları\nlspci                          # PCIe/anakart donanımlarını listele\nlsusb                          # Takılı USB aygıtlarını listele\n\nsudo apt update                # Resmi depo paket listesini güncelle\nsudo apt upgrade               # Kurulu sistem ve uygulamaları yükselt\nsudo apt install vlc gimp      # Örnek yardımcı yazılımları kur\nsudo apt remove vlc            # Kurulu bir yazılımı kaldır"
+    },
+    {
+      "heading": "Donanım Arızalarını Teşhis Etme ve Yazılım Hatalarını Saptama",
+      "coreIdea": "Bir bilgisayar açılmadığında, aniden kapandığında veya hata ekranı verdiğinde rastgele parça sökmek yerine sistematik arıza giderme (troubleshooting) uygulanır. İlk adım sorunun donanım kaynaklı mı yoksa yazılım kaynaklı mı olduğunu ayırt etmektir: Hiç güç gelmemesi, POST bip sesleri, aşırı ısınma veya diskten mekanik tıklama sesi gelmesi donanım arızasına; işletim sistemi açıldıktan sonra ortaya çıkan Mavi Ekran (BSOD), Kernel Panic, sürücü çakışması veya uygulama donmaları ise çoğunlukla yazılım/sürücü hatalarına işaret eder.",
+      "bulletPoints": [
+        "Donanım teşhis yöntemleri: Kablo ve güç kontrolü, POST bip kodu/LED okuma, sıcaklık takibi, RAM slotu temizleme-değiştirme ve 'minimum sistemle başlatma' (eleme yöntemi).",
+        "Yazılım hatası belirtileri: Mavi Ekran (BSOD) durdurma kodları, Linux'ta Kernel Panic, yüksek CPU/RAM tüketimiyle kilitlenme ve güncelleme sonrası açılmama.",
+        "Yazılım teşhis araçları: Windows'ta Güvenli Mod (Safe Mode), Görev Yöneticisi, Olay Görüntüleyici (Event Viewer), `sfc /scannow` sistem dosya onarımı ve Sistem Geri Yükleme.",
+        "Linux/Pardus'ta `journalctl` veya `/var/log` sistem günlükleri, kaynak izleyicisi (`htop`/`top`) ve kurtarma (recovery) kipi sorunlu hizmeti hızla bulmayı sağlar."
+      ],
+      "examTip": "Arıza giderme senaryolarında her zaman 'en basit ve risksiz kontrolden başla' kuralını yaz: Önce güç/kablo -> POST/sıcaklık -> Güvenli Mod ve olay günlükleri -> parça eleme testi.",
+      "commonMistake": "Mavi Ekran (BSOD) veya tek bir sürücü hatası görür görmez verileri yedeklemeden doğrudan diski biçimlendirmek (format atmak); oysa Güvenli Mod'da hatalı sürücüyü kaldırmak çoğu sorunu dakikalar içinde çözer.",
+      "textDiagram": "SİSTEMATİK ARIZA GİDERME KARAR AĞACI\n\n  [Sorun Bildirimi]\n         |\n         +--> Bilgisayar hiç açılmıyor / POST geçmiyor / Aşırı ısınıyor\n         |        ==> DONANIM KONTROLÜ: Güç-kablo -> Bip kodu -> RAM/GPU/PSU eleme -> Fan/macun\n         |\n         +--> POST geçiyor, işletim sistemi açılırken/sonrasında çöküyor (BSOD / Donma)\n                  ==> YAZILIM KONTROLÜ: Güvenli Mod -> Olay Günlüğü -> Sürücü/Güncelleme geri al -> sfc /scannow"
     }
   ],
   "quickCheck": [
     {
-      "question": "Bir okul laboratuvarındaki bilgisayarların aynı yerel ağ içinde veri iletebilmesini sağlayan ve gelen paketleri hedef cihazın MAC adresine göre yalnızca ilgili porta gönderen ağ cihazı hangisidir?",
+      "question": "Yeni nesil 4 TB kapasiteli bir NVMe SSD üzerine modern güvenlik özellikleriyle işletim sistemi kuracak bir teknisyen, BIOS/UEFI ve disk bölümleme tercihini nasıl yapmalıdır?",
       "options": [
-        "Switch (Anahtar)",
-        "Repeater (Tekrarlayıcı)",
-        "Modem (Yalnızca sinyal çevirici)",
-        "Güç Kaynağı (PSU)"
-      ],
-      "correctIndex": 0,
-      "explanation": "Switch cihazı yerel ağdaki cihazları fiziksel MAC adreslerini tuttuğu tabloya göre eşleştirir ve veriyi sadece hedef porta iletir."
-    },
-    {
-      "question": "Bir öğrenci bilgisayarından `ping 8.8.8.8` komutunu çalıştırdığında başarılı yanıt alıyor ancak tarayıcıya bir web sitesinin alan adını yazdığında sayfaya ulaşamıyorsa sorun büyük olasılıkla hangi servis veya ayardadır?",
-      "options": [
-        "MAC adresi çakışması",
-        "DNS (Alan Adı Sistemi) ayarı",
-        "Ekran kartı sürücüsü",
-        "RJ45 kablo kopukluğu"
+        "Legacy BIOS ve MBR bölümleme tablosu",
+        "UEFI modu ve GPT bölümleme tablosu",
+        "Yalnızca CMOS pilini sökerek MBR modu",
+        "Secure Boot kapalı olarak 2 TB sınırlı FAT16"
       ],
       "correctIndex": 1,
-      "explanation": "IP adresine ping atılabilmesi internet bağlantısının olduğunu gösterir; alan adının IP'ye çevrilememesi DNS sunucusu yapılandırma sorununa işaret eder."
+      "explanation": "MBR 2 TB disk sınırına sahiptir; 4 TB diskin tamamını kullanmak ve modern önyükleme güvenliğinden yararlanmak için UEFI + GPT birlikte tercih edilir."
     },
     {
-      "question": "Ağ bağlantısı kesilen bir bilgisayarda teknisyenin çalıştırdığı `ping 127.0.0.1` komutunun temel amacı nedir?",
+      "question": "UEFI içerisinde yer alan 'Secure Boot' (Güvenli Önyükleme) özelliğinin temel görevi aşağıdakilerden hangisidir?",
       "options": [
-        "Modemin internete bağlı olup olmadığını ölçmek",
-        "Bilgisayarın kendi ağ yazılımı (TCP/IP) katmanının düzgün çalışıp çalışmadığını test etmek",
-        "Karşıdaki sunucunun indirme hızını hesaplamak",
-        "Kablosuz ağ şifresini sıfırlamak"
-      ],
-      "correctIndex": 1,
-      "explanation": "127.0.0.1 özel geri döngü (loopback) adresidir; ağ kablosu takılı olmasa bile cihazın kendi TCP/IP yığınının çalışıp çalışmadığını doğrular."
-    },
-    {
-      "question": "T568B standardına göre düz bir UTP Ethernet kablosu hazırlanırken RJ45 konnektörün 1 ve 2 numaralı pinlerine hangi renk çifti yerleştirilmelidir?",
-      "options": [
-        "Yeşil-Beyaz, Yeşil",
-        "Mavi-Beyaz, Mavi",
-        "Turuncu-Beyaz, Turuncu",
-        "Kahverengi-Beyaz, Kahverengi"
+        "İşlemci fanlarının dönüş hızını iki katına çıkarmak",
+        "Monitörün parlaklık ve kontrast ayarlarını sabitlemek",
+        "Yalnızca dijital imzalı güvenilir önyükleyicilerin çalışmasına izin vererek açılış zararlılarını engellemek",
+        "Sabit diskteki tüm belgeleri otomatik olarak silmek"
       ],
       "correctIndex": 2,
-      "explanation": "T568B pin dizilimi Pin 1'de Turuncu-Beyaz ve Pin 2'de Turuncu ile başlar; ardından Yeşil-Beyaz, Mavi, Mavi-Beyaz, Yeşil, Kahverengi-Beyaz ve Kahverengi gelir."
+      "explanation": "Secure Boot, bilgisayar açılırken dijital imzasız veya yetkisiz önyükleme yazılımlarının (rootkit vb.) işletim sisteminden önce devreye girmesini önler."
     },
     {
-      "question": "Bir kullanıcının bilgisayarına bulaşarak tüm belgelerini şifreleyen ve dosyaları açmak için ücret talep eden zararlı yazılım türü ile buna karşı en etkili önlem hangi seçenekte doğru verilmiştir?",
+      "question": "Windows kurulumu tamamlandıktan sonra Aygıt Yöneticisi'nde ağ kartının yanında sarı ünlem işareti görülmektedir. Bu durum neyi ifade eder ve en güvenli çözüm nedir?",
       "options": [
-        "Fidye yazılımı (Ransomware) - Düzenli çevrimdışı yedekleme yapmak",
-        "Reklam yazılımı (Adware) - Monitör parlaklığını azaltmak",
-        "Keylogger - Klavye tuşlarını değiştirmek",
-        "Solucan (Worm) - Ekran koruyucu kullanmak"
+        "Donanım sürücüsü eksik veya hatalıdır; üreticinin resmi sitesinden ya da Windows Update üzerinden doğru sürücü kurulmalıdır",
+        "Bilgisayarın güç kaynağı yetersizdir; hemen yeni monitör alınmalıdır",
+        "İşletim sistemi açık kaynak kodludur; sarı ünlem her zaman normaldir",
+        "Rastgele bir forumdan kaynağı belirsiz sürücü paketleyici indirilmelidir"
       ],
       "correctIndex": 0,
-      "explanation": "Dosyaları şifreleyerek fidye isteyen zararlılara Ransomware denir. Sisteme sürekli bağlı olmayan (çevrimdışı) düzenli yedekler sayesinde dosyalar fidye ödenmeden kurtarılabilir."
+      "explanation": "Aygıt Yöneticisi'ndeki sarı ünlem işareti ilgili donanımın sürücüsünün eksik, uyumsuz veya sorunlu olduğunu gösterir; çözüm resmi kaynaktan doğru sürücüyü kurmaktır."
+    },
+    {
+      "question": "Pardus işletim sisteminde uçbirim (terminal) üzerinden resmi yazılım depolarının güncel paket listesini almak ve ardından kurulu yazılımları yükseltmek için hangi komut ikilisi sırasıyla kullanılır?",
+      "options": [
+        "lspci ve lsusb",
+        "ipconfig ve ping",
+        "sudo apt remove ve sudo apt purge",
+        "sudo apt update ve sudo apt upgrade"
+      ],
+      "correctIndex": 3,
+      "explanation": "Debian/Pardus sistemlerinde `sudo apt update` resmi depo indeksini günceller, `sudo apt upgrade` ise sistemde kurulu paketleri yeni sürümlerine yükseltir."
+    },
+    {
+      "question": "Yeni bir ekran kartı sürücüsü yüklendikten sonra bilgisayar açılışta Mavi Ekran (BSOD) vererek yeniden başlamaktadır. Veri kaybı yaşamadan sorunu teşhis edip çözmek için ilk olarak hangi adım izlenmelidir?",
+      "options": [
+        "Diski hemen biçimlendirip tüm dosyaları silmek",
+        "Sistemi Güvenli Mod'da (Safe Mode) başlatarak hatalı ekran kartı sürücüsünü kaldırmak veya önceki sürüme döndürmek",
+        "Anakartın tüm kablolarını kesip yeniden lehimlemek",
+        "BIOS'tan sistem saatini on yıl geriye almak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sürücü kaynaklı Mavi Ekran hatalarında Güvenli Mod yalnızca temel sürücülerle açılır; böylece sorunlu sürücü güvenle kaldırılıp sistem veriler silinmeden kurtarılabilir."
     }
   ]
 }

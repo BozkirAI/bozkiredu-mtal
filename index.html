@@ -18,8 +18,8 @@
         var legacy = localStorage.getItem("color-scheme");
         var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         var chosen = preset || (legacy === "dark" ? "bw-dark" : legacy === "light" ? "bw-light" : osDark ? "bw-dark" : "bw-light");
-        var darkPresets = { "bw-dark": "#000000", midnight: "#0b0f17", terminal: "#070c09" };
-        var lightPresets = { "bw-light": "#ffffff", paper: "#f7f4ec" };
+        var darkPresets = { "bw-dark": "#000000", midnight: "#0b0f17", terminal: "#070c09", nordic: "#111821", forest: "#111a14", amber: "#14100c" };
+        var lightPresets = { "bw-light": "#ffffff", paper: "#f7f4ec", latte: "#f5eee6", slate: "#f2f5f8" };
         var validPreset = darkPresets[chosen] || lightPresets[chosen] ? chosen : (osDark ? "bw-dark" : "bw-light");
         var isDark = Boolean(darkPresets[validPreset]);
         var mode = isDark ? "dark" : "light";

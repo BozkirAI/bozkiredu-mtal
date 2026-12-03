@@ -1,0 +1,133 @@
+{
+  "id": "10-bilisim-akau-u1",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Açık Kaynak Ağ Uygulamaları",
+  "unitNumber": 1,
+  "title": "Açık Kaynak İşletim Sistemi",
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "heading": "Açık Kaynak Sistemler ve Lisanslama Mantığı",
+      "coreIdea": "Açık kaynak yazılım, kaynak kodlarının herkes tarafından incelenebildiği, değiştirilebildiği ve paylaşılabilen lisanslarla dağıtıldığı yazılım geliştirme yaklaşımıdır. Ağ işletmenliği alanında açık kaynak çözümler hem lisans maliyeti gerektirmediği hem de güvenlik açıkları topluluk tarafından hızla denetlenip yamalandığı için sunucu ve ağ altyapılarında standart hâline gelmiştir. GNU GPL, MIT ve Apache 2.0 gibi lisanslar yazılımın yeniden dağıtım ve değişiklik koşullarını yasal çerçeveye oturtur.",
+      "bulletPoints": [
+        "Özgür yazılımın dört temel özgürlüğü: çalıştırma, inceleme/değiştirme, kopyasını paylaşma ve geliştirilmiş sürümü dağıtma haklarıdır.",
+        "GPL (Copyleft) lisanslı bir kodu değiştirip dağıttığında türev çalışmayı da aynı lisansla açık tutman gerekir; MIT ve Apache 2.0 ise daha esnektir.",
+        "Açık kaynak her zaman 'desteksiz' demek değildir; kurumsal dağıtımlar (ör. Pardus, Ubuntu LTS, Rocky Linux) uzun süreli güvenlik güncellemesi sunar.",
+        "Kapalı kaynak yazılımlardan farklı olarak ağ yöneticisi sistemin arka planda hangi servisi çalıştırdığını doğrudan denetleyebilir."
+      ],
+      "examTip": "Yazılılarda açık kaynak ile ücretsiz (freeware) yazılım arasındaki fark sıkça sorulur: Freeware bedelsizdir ama kaynak kodu kapalıdır; açık kaynakta kod incelenebilir ve değiştirilebilir.",
+      "commonMistake": "Açık kaynak yazılımların ticari şirketlerde kullanılamayacağını veya tamamen lisanssız olduğunu düşünmek; oysa her açık kaynak projenin uymak zorunda olduğun bir lisansı vardır.",
+      "textDiagram": "YAZILIM DAĞITIM MODELLERİ\n\n[Kapalı Kaynak / Ticari]  -> Kaynak kod gizli, ücretli lisans\n[Ücretsiz / Freeware]     -> Kaynak kod gizli, kullanım bedelsiz\n[Açık Kaynak / Özgür]     -> Kaynak kod açık, incele + değiştir + paylaş\n       |\n       +--> Copyleft (GPL)       : Türevler de aynı lisansla kalır\n       +--> İzin Verici (MIT/Apache 2.0) : Esnek ticari kullanım ve entegrasyon"
+    },
+    {
+      "heading": "Açık Kaynak İşletim Sistemi Mimarisi ve Dağıtımlar",
+      "coreIdea": "Linux tabanlı açık kaynak işletim sistemleri, donanım kaynaklarını yöneten çekirdek (kernel), kullanıcı komutlarını çekirdeğe ileten kabuk (shell) ve yardımcı GNU araçlarının birleşiminden oluşur. Aynı çekirdek etrafında farklı paket yöneticileri ve masaüstü ortamlarıyla paketlenmiş sistemlere dağıtım (distro) adı verilir. Ağ laboratuvarlarında ve Türkiye'deki kamu kurumlarında Debian tabanlı Pardus ve Ubuntu ile RHEL tabanlı Rocky/AlmaLinux dağıtımları öne çıkar.",
+      "bulletPoints": [
+        "Çekirdek (Kernel), işlemci zamanlaması, bellek tahsisi, disk erişimi ve ağ kartı sürücülerini doğrudan yöneten en alt yazılım katmanıdır.",
+        "Kabuk (Bash, Zsh), kullanıcının yazdığı metin komutlarını yorumlayarak işletim sistemi çağrılarına dönüştürür ve otomasyon betiklerine imkân verir.",
+        "Debian/Pardus/Ubuntu ailesi '.deb' paketlerini ve 'apt' yöneticisini; RHEL/Fedora/Rocky ailesi '.rpm' paketlerini ve 'dnf' yöneticisini kullanır.",
+        "Sunucu ve ağ cihazı kurulumlarında grafik arayüz (GUI) yerine düşük kaynak tüketen metin tabanlı (CLI) kurulum tercih edilir."
+      ],
+      "examTip": "Sınavda dağıtım ailelerini paket yöneticileriyle eşleştirmen istenebilir: Pardus ve Ubuntu = apt (.deb), Fedora ve Rocky Linux = dnf (.rpm).",
+      "commonMistake": "Linux çekirdeğini tek başına eksiksiz bir işletim sistemi sanmak; günlük kullanımda çekirdeğin yanında kabuk, paket yöneticisi ve servis araçları birlikte çalışır.",
+      "textDiagram": "AÇIK KAYNAK İŞLETİM SİSTEMİ KATMANLARI\n\n+-----------------------------------------------+\n| Kullanıcı Uygulamaları (Ağ Araçları, Sunucu)  |\n+-----------------------------------------------+\n| Kabuk / Shell (Bash) & Sistem Kütüphaneleri   |\n+-----------------------------------------------+\n| Linux Çekirdeği (Kernel: CPU, RAM, Ağ, Disk)  |\n+-----------------------------------------------+\n| Fiziksel Donanım (Sunucu, NIC, Depolama)      |\n+-----------------------------------------------+"
+    },
+    {
+      "heading": "Linux Dosya Yapısı ve Dizin Hiyerarşisi (FHS)",
+      "coreIdea": "Açık kaynak işletim sistemlerinde Windows'taki C: ve D: sürücü harfleri yerine tüm diskler ve aygıtlar tek bir kök dizin ('/') altında ağaç biçiminde birleştirilir. Dosya Sistemi Hiyerarşi Standardı (FHS), ağ yapılandırma dosyalarının, günlük kayıtlarının ve sistem ikili dosyalarının hangi klasörde bulunacağını tüm dağıtımlarda ortaklaştırır. Linux dünyasında donanım aygıtları, soketler ve çalışan süreç bilgileri bile dosya olarak temsil edilir.",
+      "bulletPoints": [
+        "'/etc' dizini ağ arayüzü ayarları, DNS çözümleyici (resolv.conf), SSH ve güvenlik duvarı gibi tüm sistem yapılandırma dosyalarını barındırır.",
+        "'/var/log' dizini sistem, güvenlik ve ağ servislerinin günlük (log) kayıtlarını tutar; arıza tespitinde ilk bakılan yerdir.",
+        "'/home' standart kullanıcıların kişisel klasörlerini, '/root' ise süper kullanıcı (root) ev dizinini barındırır.",
+        "'/bin' ve '/usr/bin' temel kullanıcı komutlarını, '/sbin' sistem yönetimi araçlarını, '/dev' donanım aygıt dosyalarını, '/proc' anlık çekirdek/süreç bilgilerini içerir."
+      ],
+      "examTip": "Uygulama ve yazılı sınavlarında en çok sorulan üç dizin: yapılandırma dosyaları '/etc', günlük kayıtları '/var/log', geçici dosyalar '/tmp'.",
+      "commonMistake": "Linux dosya sisteminde dosya ve klasör adlarının büyük/küçük harf duyarlı olduğunu unutup 'Ag.conf' ile 'ag.conf' dosyasını aynı dosya sanmak.",
+      "textDiagram": "KÖK DİZİN HİYERARŞİSİ (/)\n\n/\n├── etc/       -> Yapılandırma dosyaları (hosts, netplan, ssh)\n├── var/log/   -> Sistem ve ağ servis günlükleri\n├── home/      -> Standart kullanıcı ev dizinleri\n├── root/      -> Yönetici (root) ev dizini\n├── bin/ sbin/ -> Temel ve yönetsel komutlar\n├── dev/       -> Donanım aygıtları (disk, terminal)\n├── proc/      -> Bellek, CPU ve süreç bilgileri\n└── tmp/       -> Geçici çalışma dosyaları"
+    },
+    {
+      "heading": "Temel Komut Satırı İşlemleri ve Dosya Yönetimi",
+      "coreIdea": "Ağ sunucularının büyük bölümü grafik ekran olmadan yalnızca uçbirim (terminal) üzerinden yönetildiği için komut satırına hâkimiyet temel bir meslek becerisidir. Komutlar genellikle 'komut [seçenekler] [hedef]' kalıbıyla çalışır; mutlak yol '/' karakteriyle başlarken göreceli yol bulunulan dizine göre hesaplanır. Metin akışlarını boru ('|') ile birbirine bağlayarak ve yönlendirme ('>', '>>') operatörlerini kullanarak sistem kayıtlarını saniyeler içinde süzebilirsin.",
+      "bulletPoints": [
+        "Gezinme ve listeleme için 'pwd' (bulunulan dizin), 'cd' (dizin değiştirme) ve 'ls -la' (gizli dosyalar dahil ayrıntılı liste) kullanılır.",
+        "Dosya ve klasör işlemlerinde 'mkdir -p', 'cp -r', 'mv', 'rm -i' ve metin incelemede 'cat', 'less', 'head', 'tail -f' temel komutlardır.",
+        "'grep' metin içinde desen ararken 'find' dizin ağacında ad, boyut veya tarihe göre dosya bulur.",
+        "'|' (pipe) bir komutun çıktısını sonraki komuta girdi yapar; '>' dosyayı sıfırlayıp yazar, '>>' sonuna ekler."
+      ],
+      "examTip": "Yazılılarda 'tail -f /var/log/syslog' komutunun canlı log izleme yaptığını ve '>' ile '>>' arasındaki üzerine yazma/ekleme farkını net biçimde açıkla.",
+      "commonMistake": "'rm -rf' komutunu hedef yolu kontrol etmeden çalıştırmak; Linux komut satırında silinen dosyalar çöp kutusuna gitmez ve geri alınamaz.",
+      "codeExample": "# Bulunulan dizini görme ve yapılandırma klasörünü ayrıntılı listeleme\npwd\nls -la /etc/netplan\n\n# Sistem günlüğünde 'error' geçen son 10 satırı süzüp rapora kaydetme\ngrep -i \"error\" /var/log/syslog | tail -n 10 > ~/hata_ozeti.txt\n\n# Yapılandırma dosyası yedekleme ve satır farkını karşılaştırma\ncp /etc/hosts /tmp/hosts.yedek\nmkdir -p ~/ag_calismalari/yedekler"
+    },
+    {
+      "heading": "Kullanıcı Yetkileri, Dosya İzinleri ve Paket Yönetimi",
+      "coreIdea": "Açık kaynak işletim sistemleri çok kullanıcılı güvenlik mimarisi üzerine kuruludur; günlük işlemler kısıtlı yetkili normal hesapla yapılır, sistem dosyalarını değiştirmek gerektiğinde 'sudo' ile geçici yönetici yetkisi alınır. Her dosya ve dizinin sahip (user), grup (group) ve diğerleri (others) için ayrı ayrı okuma (r=4), yazma (w=2) ve çalıştırma (x=1) izinleri vardır. Yeni ağ yazılımları ve güvenlik yamaları ise doğrulanmış depolardan paket yöneticisiyle kurulur.",
+      "bulletPoints": [
+        "İzinler sekizlik (octal) toplamla ifade edilir: 7=rwx, 6=rw-, 5=r-x, 4=r--; örneğin 'chmod 640' sahibe okuma/yazma, gruba sadece okuma verir.",
+        "'chown kullanici:grup dosya' komutu dosyanın sahipliğini değiştirir; yanlış sahiplik ağ servislerinin başlamasını engelleyebilir.",
+        "Debian/Pardus sistemlerde 'sudo apt update' depo indeksini yeniler, 'sudo apt install <paket>' güvenli biçimde kurulum yapar.",
+        "Çalışan ağ servislerini başlatma, durdurma ve durumunu görme işlemleri 'systemctl status/start/restart/enable <servis>' ile yürütülür."
+      ],
+      "examTip": "Sayısal chmod hesaplaması yazılılarda neredeyse kesin çıkar: r=4, w=2, x=1 değerlerini toplayarak 'chmod 755' (rwxr-xr-x) ve 'chmod 600' (rw-------) kodlarını ezbere çözebil.",
+      "commonMistake": "Bir betik veya yapılandırma dosyası çalışmadığında çözüm olarak 'chmod 777' vermek; herkese yazma izni açmak ciddi bir güvenlik zafiyetidir.",
+      "codeExample": "# İzin ve sahiplik düzenleme örnekleri\nchmod 750 ~/ag_kontrol.sh\nchmod 600 ~/.ssh/id_ed25519\nsudo chown root:root /etc/hosts\n\n# Debian/Pardus paket güncelleme ve servis kontrolü\nsudo apt update && sudo apt install -y net-tools\nsudo systemctl status ssh"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Linux tabanlı açık kaynak bir işletim sisteminde ağ arayüzü ayarları, DNS çözümleyici ve servis yapılandırma dosyaları varsayılan olarak hangi kök alt dizininde bulunur?",
+      "options": [
+        "/etc",
+        "/tmp",
+        "/dev",
+        "/home"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dosya Sistemi Hiyerarşi Standardına (FHS) göre sistem ve ağ yapılandırma dosyaları '/etc' dizininde saklanır."
+    },
+    {
+      "question": "Bir ağ yöneticisi hazırladığı 'yedekle.sh' betiğine yalnızca dosyanın sahibinin okuma-yazma-çalıştırma, grup üyelerinin okuma-çalıştırma yetkisine sahip olmasını, diğer kullanıcıların ise hiçbir erişimi olmamasını istiyor. Hangi chmod komutu uygulanmalıdır?",
+      "options": [
+        "chmod 777 yedekle.sh",
+        "chmod 644 yedekle.sh",
+        "chmod 750 yedekle.sh",
+        "chmod 705 yedekle.sh"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sahip için rwx (4+2+1=7), grup için r-x (4+0+1=5) ve diğerleri için --- (0) toplamı 750 iznini verir."
+    },
+    {
+      "question": "Aşağıdaki komutlardan hangisi '/var/log/auth.log' dosyasındaki satırlar içinden 'Failed' kelimesini arayıp sonuçları mevcut 'rapor.txt' dosyasının içeriğini silmeden sonuna ekler?",
+      "options": [
+        "grep \"Failed\" /var/log/auth.log > rapor.txt",
+        "grep \"Failed\" /var/log/auth.log >> rapor.txt",
+        "find \"Failed\" /var/log/auth.log | rapor.txt",
+        "cat /var/log/auth.log < rapor.txt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çift yönlendirme operatörü '>>' çıktıyı hedef dosyanın sonuna ekler; tek '>' ise dosyanın önceki içeriğini silip üzerine yazar."
+    },
+    {
+      "question": "Pardus veya Ubuntu gibi Debian tabanlı bir açık kaynak işletim sisteminde depo paket listesini güncelleyip yeni bir ağ aracı kurmak için hangi komut dizisi kullanılır?",
+      "options": [
+        "sudo apt update && sudo apt install <paket>",
+        "sudo mkdir update && sudo mv <paket>",
+        "sudo chmod update && sudo cat <paket>",
+        "sudo pwd update && sudo ls <paket>"
+      ],
+      "correctIndex": 0,
+      "explanation": "Debian tabanlı dağıtımlarda 'apt update' depo bilgilerini günceller, 'apt install' ise paketi bağımlılıklarıyla birlikte kurar."
+    },
+    {
+      "question": "Açık kaynak yazılım ile ücretsiz (freeware) yazılım arasındaki temel fark aşağıdakilerden hangisidir?",
+      "options": [
+        "Ücretsiz yazılımlar yalnızca Linux üzerinde çalışır.",
+        "Açık kaynak yazılımlarda kaynak kod incelenebilir, değiştirilebilir ve lisans şartlarına göre paylaşılabilir; freeware yazılımda kaynak kod kapalıdır.",
+        "Açık kaynak yazılımların hiçbir lisansı bulunmaz.",
+        "Freeware yazılımlar sunucularda kullanılmak zorundadır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Freeware yalnızca bedelsiz kullanım sunar ancak kaynak kodunu gizli tutar; açık kaynak yazılım ise kaynak koduna erişim ve değiştirme hakkı tanır."
+    }
+  ]
+}

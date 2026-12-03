@@ -1,0 +1,133 @@
+{
+  "id": "10-bilisim-akau-u3",
+  "grade": 10,
+  "field": "Bilişim Teknolojileri",
+  "subject": "Açık Kaynak Ağ Uygulamaları",
+  "unitNumber": 3,
+  "title": "Açık Kaynak Güvenlik Duvarı",
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "heading": "Güvenlik Duvarı Temelleri ve Netfilter Mimarisi",
+      "coreIdea": "Güvenlik duvarı (Firewall), tanımlanan güvenlik politikalarına göre ağa giren ve ağdan çıkan veri paketlerini inceleyerek izin veren ya da engelleyen savunma katmanıdır. Linux işletim sistemlerinde bu denetim doğrudan çekirdek içinde yer alan Netfilter altyapısı tarafından yapılır. Paketler kaynak/hedef IP, protokol, port ve bağlantı durumuna (stateful: NEW, ESTABLISHED, RELATED) göre süzülür; güvenli tasarımın temeli 'varsayılan olarak engelle, yalnızca gerekli olana izin ver' (Default Deny) ilkesidir.",
+      "bulletPoints": [
+        "Durumsuz (stateless) filtreleme her paketi tek başına değerlendirirken durumlu (stateful) güvenlik duvarı aktif oturumları izleyerek yanıt paketlerine otomatik izin verir.",
+        "Netfilter üç ana zincirle çalışır: INPUT (bu cihaza gelen), OUTPUT (bu cihazdan çıkan) ve FORWARD (cihaz üzerinden başka ağa yönlendirilen).",
+        "DROP eylemi paketi sessizce düşürerek saldırgana bilgi vermez; REJECT ise kaynağa reddedildiğine dair hata paketi döndürür.",
+        "Kurallar yukarıdan aşağıya sırayla okunur; ilk eşleşen kural uygulanır ve altındaki kurallar o paket için işlenmez."
+      ],
+      "examTip": "Yazılılarda Netfilter zincirlerinin farkı sıkça sorulur: Sunucunun kendisine gelen trafik INPUT, yönlendirici/firewall üzerinden başka ağa geçen trafik FORWARD zincirinden geçer.",
+      "commonMistake": "Genel bir 'tüm trafiği engelle' kuralını özel izin kurallarının en üstüne yazıp kendi SSH yönetim bağlantısını kilitlemek.",
+      "textDiagram": "LINUX NETFILTER PAKET AKIŞI\n\n[Gelen Paket] ---> (Yönlendirme Kararı)\n                       |\n        +--------------+--------------+\n        | Bu cihaza mı?               | Başka ağa mı?\n        v                             v\n   [ INPUT ]                    [ FORWARD ]\n        |                             |\n   [Yerel Servis]                     v\n        |                      [Ağ Çıkışı]\n   [ OUTPUT ] ---> [Ağ Çıkışı]"
+    },
+    {
+      "heading": "UFW (Uncomplicated Firewall) ile Hızlı Kural Yapılandırma",
+      "coreIdea": "Pardus ve Ubuntu gibi Debian tabanlı sistemlerde karmaşık paket filtreleme kurallarını insan tarafından kolayca okunabilir komutlarla yönetmek için UFW (Uncomplicated Firewall) kullanılır. UFW arka planda çekirdek filtreleme tablolarını otomatik oluşturur; birkaç satırlık komutla gelen tüm bağlantıları kapatıp yalnızca SSH, HTTP ve HTTPS gibi gerekli servislere erişim açabilirsin. Kuralları etkinleştirmeden önce mutlaka yönetim portuna (ör. SSH 22) izin verilmesi gerekir.",
+      "bulletPoints": [
+        "'sudo ufw default deny incoming' ve 'sudo ufw default allow outgoing' en yaygın güvenli başlangıç politikasıdır.",
+        "'sudo ufw allow 22/tcp' veya belirli alt ağdan erişim için 'sudo ufw allow from 192.168.10.0/24 to any port 22' kullanılır.",
+        "'sudo ufw limit ssh' aynı IP'den kısa sürede gelen aşırı bağlantı denemelerini yavaşlatarak kaba kuvvet saldırılarını zorlaştırır.",
+        "'sudo ufw status numbered' kuralları sıra numarasıyla gösterir; 'sudo ufw delete <no>' ile hatalı kural güvenle kaldırılır."
+      ],
+      "examTip": "Uygulama sınavlarında UFW'yi etkinleştirirken sırayı bozma: önce 'ufw allow ssh' (veya ilgili yönetim portu), sonra 'ufw enable', ardından 'ufw status verbose' ile doğrulama!",
+      "commonMistake": "Uzak bir sunucuda SSH portuna izin vermeden 'sudo ufw enable' çalıştırıp sunucuyla bağlantıyı tamamen koparmak.",
+      "codeExample": "# Varsayılan politikaları ayarlama\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\n\n# Yalnızca yerel yönetim ağından SSH ve herkese HTTPS izni\nsudo ufw allow from 192.168.10.0/24 to any port 22 proto tcp\nsudo ufw allow 443/tcp\n\n# Etkinleştirme ve numaralı kural listesini kontrol etme\nsudo ufw enable\nsudo ufw status numbered"
+    },
+    {
+      "heading": "iptables ve Modern nftables ile İleri Paket Filtreleme",
+      "coreIdea": "Daha ayrıntılı ağ topolojilerinde, NAT (Ağ Adresi Dönüşümü) veya port yönlendirme gerektiğinde UFW'nin ötesine geçip doğrudan 'iptables' veya yeni nesil 'nftables' kullanılır. nftables, eski iptables/ip6tables/arptables araçlarını tek bir tutarlı sözdizimi altında birleştirerek hem IPv4 hem IPv6 trafiğini tek tabloda yüksek performansla işler. Bu sayede bir Linux sunucusu aynı anda hem yönlendirici hem de kurumsal düzeyde paket filtreleyici olarak görev yapabilir.",
+      "bulletPoints": [
+        "iptables'ta '-A' kural ekler, '-p' protokolü (tcp/udp/icmp), '--dport' hedef portu, '-j' hedef eylemi (ACCEPT/DROP) belirtir.",
+        "Durumlu bağlantı takibi için '-m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT' kuralı dönüş trafiğine izin verir.",
+        "nftables yapısında kurallar 'tablo (table) -> zincir (chain) -> kural (rule)' hiyerarşisinde ve 'inet' ailesiyle hem IPv4 hem IPv6 için birlikte tanımlanır.",
+        "Yapılandırmanın yeniden başlatmada kaybolmaması için iptables kuralları 'iptables-persistent' ile, nftables kuralları '/etc/nftables.conf' dosyasında saklanır."
+      ],
+      "examTip": "Yazılılarda 'iptables' ile 'nftables' arasındaki temel gelişimi şöyle özetle: nftables tek araçla IPv4+IPv6'yı (inet) yönetir, atomik kural güncellemesi yapar ve yüksek kural sayısında daha hızlıdır.",
+      "commonMistake": "iptables komutlarını terminalden çalıştırıp kaydetmeden sunucuyu yeniden başlatmak; bellekte tutulan kurallar yeniden başlatmada sıfırlanır.",
+      "codeExample": "# iptables ile yalnızca kurulu bağlantılara ve 80/tcp portuna izin verme\nsudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\nsudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT\nsudo iptables -P INPUT DROP\n\n# nftables mevcut kural kümesini tek komutla görüntüleme\nsudo nft list ruleset"
+    },
+    {
+      "heading": "Açık Kaynak Güvenlik Duvarı İşletim Sistemleri (pfSense / OPNsense)",
+      "coreIdea": "Kurumların dış dünya ile yerel ağı arasındaki geçiş noktasında tek bir bilgisayarın yerel duvarı yetmez; tüm ağı koruyan adanmış bir güvenlik duvarı işletim sistemi kurulur. FreeBSD tabanlı açık kaynak pfSense ve OPNsense dağıtımları, en az iki ağ kartına (WAN ve LAN) sahip fiziksel bir sunucuya veya sanal makineye kurulup web arayüzünden yönetilir. Bu sistemler yalnızca paket filtreleme değil; NAT, DHCP, DNS, VPN, VLAN yönlendirme ve saldırı tespit (IDS/IPS) rollerini tek çatı altında toplar.",
+      "bulletPoints": [
+        "Kurulum öncesi en az iki ağ arayüzü planlanır: WAN (dış ağ / internet) ve LAN (iç kurum ağı); isteğe bağlı üçüncü arayüz DMZ (halka açık sunucular) için ayrılır.",
+        "Kurulum tamamlandığında konsol menüsünden WAN/LAN arayüz atamaları ve LAN statik IP adresi (ör. 192.168.1.1/24) tanımlanır.",
+        "Yönetim web arayüzüne LAN tarafındaki bir istemcinin tarayıcısından erişilir; ilk girişte varsayılan yönetici parolası mutlaka değiştirilir.",
+        "DMZ (Arındırılmış Bölge) tasarımı, dışarıya açık web veya e-posta sunucusuna saldırı olsa bile iç LAN ağına sıçramasını engeller."
+      ],
+      "examTip": "Sınavlarda adanmış güvenlik duvarı işletim sisteminin en az kaç ağ arayüzüne ihtiyaç duyduğu (WAN + LAN = en az 2) ve DMZ bölgesinin amacı sıkça sorulur.",
+      "commonMistake": "Güvenlik duvarı web yönetim panelini WAN arayüzünden tüm internete açık bırakmak; yönetim arayüzüne yalnızca güvenli LAN veya VPN üzerinden erişilmelidir.",
+      "textDiagram": "AÇIK KAYNAK GÜVENLİK DUVARI AĞ TOPOLOJİSİ (pfSense / OPNsense)\n\n[İnternet] <---> (WAN) [ Güvenlik Duvarı OS ] (LAN) <---> [Okul İç Ağı / Switch]\n                                 |\n                               (DMZ)\n                                 |\n                       [Halka Açık Web Sunucu]"
+    },
+    {
+      "heading": "NAT, Port Yönlendirme, Günlükleme ve Güvenlik Testi",
+      "coreIdea": "Güvenlik duvarı işletim sistemi kurulduktan sonra iç ağdaki özel IP adresli cihazların internete çıkabilmesi için NAT (Ağ Adresi Dönüşümü) yapılandırılır. İçerideki veya DMZ'deki bir web sunucusuna dışarıdan yalnızca belirli bir porttan erişim vermek gerektiğinde Port Yönlendirme (Port Forwarding / DNAT) kuralı eklenir. Yapılandırmanın sağlıklı çalıştığından emin olmak için güvenlik duvarı günlükleri (log) incelenir ve istemci üzerinden bağlantı testleri gerçekleştirilir.",
+      "bulletPoints": [
+        "Outbound NAT (SNAT/Masquerade), yerel ağdaki 192.168.x.x gibi özel IP adreslerini dışarı çıkarken WAN genel IP adresine çevirir.",
+        "Port Yönlendirme (DNAT), WAN'ın belirli bir portuna gelen isteği iç/DMZ ağındaki hedef sunucunun iç IP ve portuna aktarır.",
+        "Engellenen veya şüpheli paketlerin günlüklenmesi (logging), port taramalarını ve hatalı yazılmış kuralları tespit etmeni sağlar.",
+        "Kural değişikliğinden sonra farklı ağ segmentlerinden 'ping', 'curl' veya 'nc -zv <ip> <port>' ile izin verilen ve engellenen portlar doğrulanmalıdır."
+      ],
+      "examTip": "Yazılılarda SNAT (içten dışa çıkışta kaynak IP gizleme) ile DNAT / Port Forwarding (dıştan gelen isteği içerideki sunucuya yönlendirme) farkını örnek IP ile açıklayabil.",
+      "commonMistake": "Port yönlendirme kuralı oluşturduktan sonra güvenlik duvarı kurallarını test etmeden bırakmak veya gereksiz geniş port aralıklarını (ör. 1-65535) dış dünyaya açmak.",
+      "codeExample": "# İstemciden hedef sunucunun 443 portunun açık, 23 (Telnet) portunun kapalı olduğunu test etme\nnc -zv -w 3 192.168.10.20 443\nnc -zv -w 3 192.168.10.20 23\n\n# Linux üzerinde canlı güvenlik duvarı engelleme kayıtlarını izleme\nsudo tail -f /var/log/ufw.log"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Linux Netfilter mimarisinde, cihazın kendisindeki bir servise değil de cihaz üzerinden başka bir ağ segmentine yönlendirilerek geçen paketleri denetleyen zincir hangisidir?",
+      "options": [
+        "INPUT",
+        "OUTPUT",
+        "FORWARD",
+        "LOCAL"
+      ],
+      "correctIndex": 2,
+      "explanation": "INPUT cihaza gelen, OUTPUT cihazdan çıkan paketleri işlerken; cihaz üzerinden başka bir ağa aktarılan paketler FORWARD zincirinden geçer."
+    },
+    {
+      "question": "Uzak bir Linux sunucusunda UFW güvenlik duvarını varsayılan 'geleni engelle' politikasıyla etkinleştirmeden önce mutlaka yapılması gereken ilk işlem nedir?",
+      "options": [
+        "SSH yönetim portuna (ör. 22/tcp) izin kuralı eklemek",
+        "Tüm ağ kartlarını 'ip link down' ile kapatmak",
+        "Sunucunun DNS dosyasını silmek",
+        "Tüm portları 1-65535 aralığında dışarıya açmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gelen trafiği varsayılan olarak engelleyen bir duvarı SSH izni vermeden etkinleştirirsen uzak yönetim bağlantın kesilir."
+    },
+    {
+      "question": "pfSense veya OPNsense gibi açık kaynak bir güvenlik duvarı işletim sisteminin iç ağı dış dünyadan ayırıp yönlendirebilmesi için en az kaç ağ arayüzüne (NIC) ihtiyacı vardır?",
+      "options": [
+        "1 (yalnızca LAN)",
+        "2 (WAN ve LAN)",
+        "4 (en az dört fiziksel kart)",
+        "Ağ arayüzüne gerek yoktur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bir güvenlik duvarı işletim sistemi trafiği dış ağ (WAN) ile iç ağ (LAN) arasında süzmek için en az iki ağ arayüzü gerektirir; DMZ eklenirse üçüncü arayüz kullanılır."
+    },
+    {
+      "question": "Güvenlik duvarı kuralında 'DROP' eylemi ile 'REJECT' eylemi arasındaki temel fark nedir?",
+      "options": [
+        "DROP paketi kabul eder, REJECT yalnızca log tutar.",
+        "DROP paketi kaynağa bildirim göndermeden sessizce düşürür; REJECT ise kaynağa reddedildiğine dair hata yanıtı döndürür.",
+        "REJECT yalnızca UDP protokolünde çalışır.",
+        "DROP kuralı sadece çıkış trafiğinde kullanılır."
+      ],
+      "correctIndex": 1,
+      "explanation": "DROP sessiz düşürme yaparak dış saldırgana portun durumu hakkında ipucu vermez; REJECT ise bağlantının reddedildiğini anında bildirir."
+    },
+    {
+      "question": "Halka açık bir okul web sunucusunu hem internetten erişilebilir tutmak hem de olası bir saldırıda iç öğrenci/personel LAN ağını korumak için en uygun ağ bölgesi tasarımı hangisidir?",
+      "options": [
+        "Web sunucusunu ayrı bir DMZ (Arındırılmış Bölge) arayüzüne yerleştirmek",
+        "Web sunucusuna iç ağdaki tüm bilgisayarlarla aynı yönetici yetkilerini vermek",
+        "Güvenlik duvarının tüm kurallarını devre dışı bırakmak",
+        "WAN ve LAN kablolarını aynı anahtarda birbirine bağlamak"
+      ],
+      "correctIndex": 0,
+      "explanation": "DMZ, dış dünyaya hizmet veren sunucuları iç yerel ağdan (LAN) izole ederek olası bir sızmanın iç ağa yayılmasını sınırlar."
+    }
+  ]
+}

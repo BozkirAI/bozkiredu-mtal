@@ -5,8 +5,10 @@ import {
   CalendarDays,
   Clock,
   FileText,
+  Package,
   Play,
   Terminal,
+  UserRound,
   Zap,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -234,7 +236,7 @@ export function CampusHome({
       >
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="space-y-2">
-            {profile?.firstName && (
+            {profile?.firstName ? (
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                 <span
                   className="inline-flex items-center gap-1.5 border px-2.5 py-0.5"
@@ -254,6 +256,18 @@ export function CampusHome({
                     {profile.school}
                   </span>
                 )}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ kind: "settings" })}
+                  className="pressable btn-subtle inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold"
+                >
+                  <UserRound className="h-3.5 w-3.5 shrink-0" />
+                  <span>Konuk Modu — Profilini Ayarlar&apos;dan ekleyebilirsin</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                </button>
               </div>
             )}
             <h1 className="text-3xl tracking-tight sm:text-4xl">
@@ -429,10 +443,10 @@ export function CampusHome({
         })}
       </motion.section>
 
-      {/* Quick tools: Atölye, 60s Sprint, Yazılı Takvimi, PDF & JSON Library */}
+      {/* Quick tools: Atölye, 60s Sprint, Yazılı Takvimi, PDF & JSON Library, Programlar */}
       <section
         aria-label="Hızlı araçlar"
-        className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
         {[
           {
@@ -441,6 +455,13 @@ export function CampusHome({
             desc: "HTML/CSS/JS canlı editör, tarayıcı içi SQL ve Binary/IPv4 Subnet hesaplayıcı.",
             cta: "Atölyeyi aç",
             route: { kind: "atelier" } as AppRoute,
+          },
+          {
+            icon: Package,
+            title: "Programlar & Kılavuz",
+            desc: "VS Code, Python, Packet Tracer, SQL Server, Arduino ve 21 temel aracın resmi indirme ve kurulum rehberi.",
+            cta: "Kılavuzu aç",
+            route: { kind: "software" } as AppRoute,
           },
           {
             icon: Zap,

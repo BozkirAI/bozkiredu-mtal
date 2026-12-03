@@ -4,109 +4,157 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Mobil Uygulamalar",
   "unitNumber": 1,
-  "title": "Mobil Ekosistem, Proje Yapısı ve Yaşam Döngüsü",
-  "estimatedMinutes": 25,
+  "title": "Mobil Uygulama Geliştirmeye Hazırlık",
+  "estimatedMinutes": 30,
   "summaryCards": [
     {
-      "heading": "Mobil Platformlar: Yerel (Native), Çapraz (Cross-Platform) ve Hibrit",
-      "coreIdea": "Mobil uygulama geliştirirken üç temel yaklaşım vardır. Yerel (Native) geliştirme, Android için Kotlin/Java ve iOS için Swift kullanarak doğrudan işletim sisteminin sunduğu SDK'lara erişir; en yüksek performansı ve kamera/sensör uyumunu sağlar. Çapraz platform (Cross-Platform) yaklaşımlarda ise Flutter (Dart) veya React Native (JavaScript/TypeScript) ile tek kod tabanından hem Android hem iOS çıktı alınır. Hibrit veya PWA yapıları web teknolojilerini bir kabuk içinde çalıştırır. Küçük ekip ve hızlı teslim hedefleniyorsa çapraz platform, donanıma yakın oyun veya yoğun arka plan servisi gerekiyorsa yerel geliştirme seçilir.",
-      "examTip": "Yazılı sınavlarda 'Native ve Cross-Platform uygulama geliştirme arasındaki 2 avantaj ve 2 dezavantajı karşılaştırınız' sorusu sıkça gelir. Performans/donanım erişimi ile tek kod tabanı/maliyet dengesini net yaz.",
-      "textDiagram": "MOBİL GELİŞTİRME YAKLAŞIMLARI\n+-----------------------+-------------------------+-------------------------+\n| Özellik               | Yerel (Native)          | Çapraz (Cross-Platform) |\n+-----------------------+-------------------------+-------------------------+\n| Dil / Araç            | Kotlin (Android), Swift | Dart (Flutter), JS (RN) |\n| Kod Tabanı            | Her platforma ayrı kod  | Tek ortak kod tabanı    |\n| Performans & Donanım  | En yüksek, doğrudan API | Yüksek, köprü/motor ile |\n+-----------------------+-------------------------+-------------------------+",
-      "commonMistakes": [
-        "Flutter veya React Native ile yazılan uygulamanın hiçbir şekilde donanıma erişemeyeceğini sanmak (platform kanallarıyla erişebilir).",
-        "Kotlin'in hem iOS hem Android'de doğrudan aynı XML arayüzünü çalıştırdığını düşünmek.",
-        "Web sitesini tarayıcıda açmayı yerel mobil uygulama sanmak."
-      ]
+      "heading": "Temel Geliştirme Bileşenleri: JDK, Android Studio ve SDK",
+      "coreIdea": "Android platformu için Java tabanlı mobil uygulama geliştirmeye başlamadan önce bilgisayarın doğru araçlarla hazırlanması gerekir. Bu sürecin temelinde Java kodlarını derleyen ve çalıştıran JDK (Java Development Kit), kodlama ve tasarım işlerini tek pencerede toplayan Android Studio IDE'si ile Android işletim sistemine özgü kütüphaneleri, derleme araçlarını ve sistem imajlarını barındıran Android SDK (Software Development Kit) yer alır. Bu üç bileşen birbiriyle uyumlu biçimde kurulduğunda proje hatasız derlenip çalıştırılabilir.",
+      "bulletPoints": [
+        "JDK (Java Development Kit), Java kaynak kodlarını makinenin anlayacağı bayt koduna çeviren derleyici (javac) ve çalışma araçlarını içerir.",
+        "Android Studio, kod düzenleyici, görsel ekran tasarımcısı, hata ayıklayıcı ve Gradle derleme sistemini bir arada sunan resmi geliştirme ortamıdır.",
+        "Android SDK; hedef Android sürümlerinin kütüphanelerini (SDK Platforms) ve derleme/hata ayıklama araçlarını (SDK Tools) barındırır.",
+        "SDK Manager üzerinden farklı Android API seviyeleri sonradan indirilebilir veya güncellenebilir.",
+        "Kurulum sırasında dosya yollarında Türkçe karakter ve boşluk bulunmaması ileride oluşabilecek derleme hatalarını önler."
+      ],
+      "examTip": "Yazılı sınavlarda JDK, IDE ve SDK kavramlarının görevleri sıkça karşılaştırılır; JDK'nın Java derleme altyapısı, SDK'nın ise Android kütüphane ve araç paketi olduğunu net biçimde ayır.",
+      "commonMistake": "Android Studio'yu kurduktan sonra SDK bileşenlerini indirmeden proje açmaya çalışıp eksik platform hatası almak.",
+      "textDiagram": "ANDROİD GELİŞTİRME ORTAMI KATMANLARI\n+-------------------------------------------------------+\n|  Android Studio (IDE: Kod + Tasarım + Hata Ayıklama)  |\n+-------------------------------------------------------+\n            |                              |\n            v                              v\n+-------------------------+   +-------------------------+\n|  JDK (Java Dev. Kit)    |   |  Android SDK            |\n|  - Java derleyici       |   |  - API kütüphaneleri    |\n|  - Standart sınıflar    |   |  - Build/Platform Tools |\n+-------------------------+   +-------------------------+"
     },
     {
-      "heading": "Android Studio Proje Klasör Yapısı ve Gradle",
-      "coreIdea": "Bir Android (Kotlin) projesi açıldığında dosyalar düzenli bir hiyerarşide yer alır. AndroidManifest.xml dosyası uygulamanın kimlik kartıdır; uygulama adını, ikonunu, başlangıç ekranını (launcher activity) ve kamera/internet gibi izinleri (uses-permission) burada bildiririz. 'java/kotlin' klasöründe ekran mantığını yöneten .kt sınıfları bulunur. 'res' (kaynaklar) klasörü altında arayüz tasarımları (layout/*.xml), görseller (drawable) ve çoklu dil metinleri (values/strings.xml) saklanır. Tüm bu parçaları derleyip dış kütüphaneleri projeye bağlayan yapılandırma sistemi ise Gradle'dır (build.gradle.kts).",
-      "examTip": "Uygulama ve yazılılarda 'İnternet izni nereye yazılır?' veya 'Çoklu dil desteği için metinler hangi klasörde tutulur?' soruları çıkar. İzinler için AndroidManifest.xml, metinler için res/values/strings.xml cevabını unutma.",
-      "textDiagram": "ANDROID PROJE HİYERARŞİSİ\napp/\n ├── manifests/\n │    └── AndroidManifest.xml   (İzinler, Activity tanımları, uygulama adı)\n ├── java/com.okul.uygulama/\n │    └── MainActivity.kt       (Ekran davranışları ve Kotlin kodları)\n ├── res/\n │    ├── layout/activity_main.xml (Görsel ekran tasarımı)\n │    ├── drawable/             (İkonlar, görseller, şekiller)\n │    └── values/strings.xml    (Sabit metinler, renkler, temalar)\n └── build.gradle.kts           (SDK sürümleri ve bağımlılıklar)",
-      "commonMistakes": [
-        "Metinleri doğrudan Kotlin kodu içine gömüp strings.xml kullanmamak (dil desteğini zorlaştırır).",
-        "Yeni bir Activity sınıfı oluşturup AndroidManifest.xml içine kaydetmeyi unutmak.",
-        "res klasöründeki dosya adlarında büyük harf, Türkçe karakter veya boşluk kullanmak (derleme hatası verir)."
-      ]
+      "heading": "Emülatör ve Sanal Cihaz (AVD) Kurulumu",
+      "coreIdea": "Geliştirilen mobil uygulamaları her değişiklikte fiziksel bir telefona aktarmak yerine bilgisayar ekranında çalışan sanal cihazlarda test etmek büyük hız kazandırır. Android Studio içinde yer alan Device Manager (AVD Manager) aracıyla farklı ekran boyutlarına, çözünürlüklere ve Android API sürümlerine sahip sanal cihazlar (Android Virtual Device - AVD) oluşturulabilir. Emülatörün akıcı çalışması için işlemcide donanım sanallaştırma (Intel VT-x veya AMD-V) desteğinin BIOS üzerinden etkin olması önemlidir.",
+      "bulletPoints": [
+        "AVD (Android Virtual Device), gerçek bir akıllı telefon veya tabletin donanım ve yazılım özelliklerini taklit eden sanal cihaz profilidir.",
+        "Sanal cihaz eklerken önce donanım profili (örneğin Pixel serisi), ardından çalışacak Android sürümüne ait sistem imajı (System Image) seçilir.",
+        "Emülatör yan paneli üzerinden pil seviyesi, konum (GPS), ekran döndürme ve gelen arama gibi senaryolar kolayca simüle edilebilir.",
+        "Donanım sanallaştırma kapalıysa veya RAM miktarı yetersizse emülatör çok yavaş açılır ya da hiç başlamaz."
+      ],
+      "examTip": "Uygulama ve teorik sınavlarda AVD açılımı ile emülatör kurulum adımları (donanım seçimi -> sistem imajı -> yapılandırma) sıralı biçimde sorulabilir.",
+      "commonMistake": "Sistem imajı indirilmeden AVD oluşturmayı bitirmeye çalışmak veya bilgisayarın RAM kapasitesini aşan yüksek bellekli emülatör ayarlamak.",
+      "textDiagram": "AVD (SANAL CİHAZ) OLUŞTURMA AKIŞI\n[Device Manager] -> [Create Device]\n         |\n         v\n[1. Donanım Profili Seç]  (Ekran boyutu, çözünürlük)\n         |\n         v\n[2. Sistem İmajı İndir]   (API seviyesi, Android sürümü)\n         |\n         v\n[3. AVD Ayarlarını Onayla] (İsim, ekran yönü, RAM) -> [Finish]"
     },
     {
-      "heading": "AndroidManifest.xml, İzinler ve SDK Sürümleri",
-      "coreIdea": "Android'de uygulama güvenliği izin modeline dayanır. Normal izinler (örneğin INTERNET) manifest dosyasında tanımlandığında kurulumda otomatik kabul edilir. Ancak kamera, konum veya rehber gibi hassas (tehlikeli) izinler hem manifeste yazılmalı hem de uygulama çalışırken kullanıcıdan onay penceresiyle istenmelidir. Ayrıca Gradle dosyasında üç kritik sürüm yer alır: minSdk uygulamanın çalışabileceği en eski Android sürümünü, targetSdk uygulamanın test edildiği ve davranış kurallarını esas aldığı hedef sürümü, compileSdk ise derleyicinin kullandığı SDK sürümünü belirler.",
-      "examTip": "Sınavda minSdk ile targetSdk farkı sorulduğunda: 'minSdk uygulamanın kurulabileceği en alt sınırı, targetSdk ise uygulamanın uyumlu tasarlandığı hedef sürümü gösterir' şeklinde açıkla.",
-      "codeExample": "<!-- AndroidManifest.xml içinde izin ve ana ekran tanımı -->\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <uses-permission android:name=\"android.permission.INTERNET\" />\n    <uses-permission android:name=\"android.permission.CAMERA\" />\n\n    <application android:label=\"@string/app_name\">\n        <activity android:name=\".MainActivity\" android:exported=\"true\">\n            <intent-filter>\n                <action android:name=\"android.intent.action.MAIN\" />\n                <category android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>",
-      "commonMistakes": [
-        "Android 12 ve sonrasında LAUNCHER intent-filter'ına sahip Activity'de android:exported=\"true\" özelliğini unutmak.",
-        "Kamera iznini sadece manifeste yazmanın yeni Android sürümlerinde yeterli olacağını sanmak (çalışma zamanı izni de gerekir)."
-      ]
+      "heading": "Tasarım Yapıları (Activity Templates) ve Activity Çeşitleri",
+      "coreIdea": "Android uygulamalarında kullanıcının doğrudan gördüğü ve dokunarak etkileşime geçtiği her bir ekrana Activity (Aktivite) adı verilir. Android Studio yeni proje başlatırken geliştiricinin işini kolaylaştırmak için hazır şablonlar (Activity Templates) sunar. Boş bir ekranla sıfırdan başlamak için Empty Views Activity seçilebilirken, alt gezinti çubuğu, yan menü veya kayan eylem düğmesi içeren şablonlar sık kullanılan arayüz kalıplarını hazır dosyalarla oluşturur.",
+      "bulletPoints": [
+        "Activity, bir ekranın görsel düzenini (XML) ve davranış kodlarını (Java) birbirine bağlayan temel uygulama bileşenidir.",
+        "Empty Views Activity (Empty Activity), yalnızca temel bir boş ekran ve tek bir Java sınıfı üreterek eğitim projelerinde en sık tercih edilen şablondur.",
+        "Basic Views Activity üst çubuk ve sağ altta kayan eylem düğmesi (FAB) ekler; Bottom Navigation Activity ise alt sekme menüsü hazırlar.",
+        "Navigation Drawer Activity soldan açılan kayar menü, Login Activity ise hazır giriş formu taslağı sunar."
+      ],
+      "examTip": "Sınavlarda verilen ekran ihtiyacına (örneğin alt menülü uygulama veya boş başlangıç ekranı) hangi Activity şablonunun uygun olduğu eşleştirme sorusu olarak gelir.",
+      "commonMistake": "Sade bir uygulama yazacakken gereksiz yere karmaşık şablon seçip otomatik üretilen fazla dosyalar arasında kaybolmak.",
+      "textDiagram": "SIK KULLANILAN ACTIVITY ŞABLONLARI\n- Empty Views Activity      -> Boş tek ekran (sıfırdan tasarım)\n- Basic Views Activity      -> Üst araç çubuğu + FAB butonu\n- Bottom Navigation Activity-> Alt kısımda sekmeli gezinti menüsü\n- Navigation Drawer Activity-> Soldan açılan çekmece menü\n- No Activity               -> Başlangıç ekranı olmadan boş proje"
     },
     {
-      "heading": "Activity Yaşam Döngüsü (Lifecycle)",
-      "coreIdea": "Mobil cihazlarda kullanıcı bir uygulamayı kullanırken telefon çalabilir, başka uygulamaya geçebilir veya ekranı döndürebilir. Bu durumlarda işletim sistemi ekranı (Activity) farklı durumlardan geçirir. İlk açılışta onCreate() çalışır ve arayüz bağlanır; ardından onStart() ile ekran görünür olur, onResume() ile kullanıcıyla etkileşime geçer. Başka bir pencere öne geldiğinde onPause(), ekran tamamen arka plana düştüğünde onStop(), uygulama kapatılırken veya ekran yönü değişip yeniden kurulurken onDestroy() çağrılır. Örneğin video oynatıcı onPause() içinde duraklatılmazsa ekran kapansa bile ses çalmaya devam eder.",
-      "examTip": "Yazılıların değişmez sorusu Activity yaşam döngüsü sırasıdır: Açılışta onCreate -> onStart -> onResume; arka plana alınırken onPause -> onStop; kapanırken onDestroy sırasını ezberlemek yerine mantığıyla çiz.",
-      "textDiagram": "ACTIVITY YAŞAM DÖNGÜSÜ AKIŞI\n[Başlat] -> onCreate() -> onStart() -> onResume() -> [EKRAN AKTİF]\n                                                          |\n   +------------------ onRestart() <----------------------+ (Kullanıcı geri dönerse)\n   |                                                      v\n   +------------------ onStop() <---- onPause() <---------+ (Başka uygulama açılırsa)\n                          |\n                          v\n                     onDestroy() -> [Ekran Yok Edildi]",
-      "codeExample": "class MainActivity : AppCompatActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n        Log.d(\"YasamDongusu\", \"onCreate: Arayüz oluşturuldu\")\n    }\n\n    override fun onPause() {\n        super.onPause()\n        Log.d(\"YasamDongusu\", \"onPause: Animasyon veya video duraklatılabilir\")\n    }\n\n    override fun onDestroy() {\n        super.onDestroy()\n        Log.d(\"YasamDongusu\", \"onDestroy: Kaynaklar temizlendi\")\n    }\n}",
-      "commonMistakes": [
-        "setContentView() çağrısını onCreate yerine onResume içine yazıp her geri dönüşte arayüzü sıfırlamak.",
-        "Yaşam döngüsü metotlarını override ederken super.onCreate() / super.onPause() satırını silmek.",
-        "Ağır veritabanı veya ağ işlemlerini yaşam döngüsünün ana arayüz iş parçacığında (Main Thread) çalıştırıp ekranı dondurmak."
-      ]
+      "heading": "Activity Yaşam Döngüsü (Lifecycle) Kavramı",
+      "coreIdea": "Mobil cihazlar kısıtlı bellek ve pil kaynağına sahip olduğundan Android işletim sistemi uygulama ekranlarını sürekli bir durum akışı içinde yönetir. Bir Activity açıldığında, başka bir uygulama öne geçtiğinde, telefon çaldığında ya da ekran döndürüldüğünde sistem bu değişiklikleri yaşam döngüsü (Activity Lifecycle) boyunca ilgili geri çağırma metotlarını tetikleyerek bildirir. Bu döngüyü anlamak; veri kaybını önlemek, kamerayı ya da sensörleri zamanında kapatmak ve pil tüketimini azaltmak için kritik önem taşır.",
+      "bulletPoints": [
+        "Yaşam döngüsü; oluşturulma (Created), başlatılma (Started), sürdürülme (Resumed), duraklatılma (Paused), durdurulma (Stopped) ve yok edilme (Destroyed) evrelerinden oluşur.",
+        "Kullanıcı ekranla aktif olarak etkileşim kurarken Activity 'Resumed' (çalışır) durumdadır.",
+        "Ekranın önüne yarı saydam bir iletişim kutusu geldiğinde Activity 'Paused' durumuna geçer; tamamen arka plana itildiğinde ise 'Stopped' olur.",
+        "Kullanıcı durdurulmuş bir ekrana geri döndüğünde sistem `onRestart()` ardından `onStart()` ve `onResume()` adımlarını çalıştırır."
+      ],
+      "examTip": "Yaşam döngüsü akış şemasındaki 6 ana metodun sırasını (`onCreate -> onStart -> onResume -> onPause -> onStop -> onDestroy`) ezber değil, ekranın görünürlük mantığıyla öğren; klasik sıralama sorusudur.",
+      "commonMistake": "Uygulama arka plana alındığında her zaman doğrudan `onDestroy()` çağrıldığını sanmak; oysa sistem önce `onPause()` ve `onStop()` çalıştırır.",
+      "textDiagram": "ACTIVITY YAŞAM DÖNGÜSÜ AKIŞI\n   [Açılış]\n      |\n      v\n  onCreate()  --> Arayüz yüklenir (setContentView)\n      |\n      v\n  onStart()   --> Ekran görünür olmaya hazırlanır  <-- onRestart()\n      |                                                    ^\n      v                                                    |\n  onResume()  --> Kullanıcı etkileşime hazır (Aktif)       |\n      |                                                    |\n  [Başka pencere/arama]                                    |\n      v                                                    |\n  onPause()   --> Kısa duraklama (animasyon/sensör durur)  |\n      |                                                    |\n  [Ekran tamamen gizlenir]                                 |\n      v                                                    |\n  onStop()    --> Arka planda gizli -----------------------+\n      |\n  [Uygulama kapanır / sistem sonlandırır]\n      v\n  onDestroy() --> Bellek kaynakları tamamen temizlenir"
+    },
+    {
+      "heading": "Activity Yaşam Döngüsü Metotlarının Kullanımı",
+      "coreIdea": "Activity sınıfı içindeki yaşam döngüsü metotları üst sınıf olan `AppCompatActivity` üzerinden `@Override` edilerek kullanılır ve her metodun ilk satırında `super` çağrısı korunur. Arayüz XML dosyasının ekrana bağlanması (`setContentView`) ve bileşen referanslarının hazırlanması `onCreate()` içinde yapılır. Kullanıcı uygulamadan ayrılırken form verilerini geçici olarak kaydetmek veya video/ses oynatmayı durdurmak için `onPause()` ve `onStop()` metotlarından yararlanılır.",
+      "bulletPoints": [
+        "`onCreate(Bundle savedInstanceState)` ekran oluşturulduğunda bir kez çalışır ve `setContentView(R.layout.activity_main)` ile XML tasarımını bağlar.",
+        "`onStart()` ekran kullanıcıya görünür hale gelmeden hemen önce, `onResume()` ise dokunma ve veri girişi başlamadan hemen önce tetiklenir.",
+        "`onPause()` çok hızlı tamamlanmalıdır; burada ağır dosya veya ağ işlemleri yapmak yerine yalnızca geçici durum durdurulmalıdır.",
+        "`onStop()` ekran artık görünmez olduğunda büyük kaynakları serbest bırakmak, `onDestroy()` ise kalan bağlantıları tamamen kapatmak için kullanılır."
+      ],
+      "examTip": "Kod tamamlama sorularında `super.onCreate(savedInstanceState);` satırının ve `setContentView(...)` çağrısının `onCreate` içinde yer alması mutlaka aranır.",
+      "commonMistake": "Yaşam döngüsü metotlarını ezerken `super.onPause()` gibi üst sınıf çağrısını silip çalışma zamanında `SuperNotCalledException` hatası almak.",
+      "codeExample": "public class MainActivity extends AppCompatActivity {\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        setContentView(R.layout.activity_main);\n        Log.d(\"YASAM_DONGUSU\", \"onCreate calisti\");\n    }\n\n    @Override\n    protected void onStart() {\n        super.onStart();\n        Log.d(\"YASAM_DONGUSU\", \"onStart calisti\");\n    }\n\n    @Override\n    protected void onResume() {\n        super.onResume();\n        Log.d(\"YASAM_DONGUSU\", \"onResume calisti\");\n    }\n\n    @Override\n    protected void onPause() {\n        super.onPause();\n        Log.d(\"YASAM_DONGUSU\", \"onPause calisti\");\n    }\n\n    @Override\n    protected void onStop() {\n        super.onStop();\n        Log.d(\"YASAM_DONGUSU\", \"onStop calisti\");\n    }\n\n    @Override\n    protected void onDestroy() {\n        super.onDestroy();\n        Log.d(\"YASAM_DONGUSU\", \"onDestroy calisti\");\n    }\n}"
+    },
+    {
+      "heading": "Proje Oluşturma, Tasarım Ekranı ve Ön İzleme Görünümü",
+      "coreIdea": "Android Studio'da yeni proje oluştururken uygulama adı (Name), benzersiz kimlik görevi gören paket adı (Package name), kayıt klasörü, programlama dili (Java) ve en düşük desteklenen Android sürümü (Minimum SDK) belirlenir. Proje açıldığında üst araç çubuğundaki Run (▶) düğmesiyle uygulama seçili emülatörde çalıştırılır. XML ekran dosyası açıldığında geliştirici; yalnızca kodu gösteren Code, hem kodu hem tasarımı yan yana sunan Split ve görsel düzenleme sağlayan Design modları arasında geçiş yapabilir.",
+      "bulletPoints": [
+        "Package Name genellikle ters alan adı biçiminde (`com.okul.ilkuygulama`) yazılır ve uygulamanın mağazadaki benzersiz kimliğidir.",
+        "Minimum SDK seçimi uygulamanın hangi en eski Android sürümünde çalışabileceğini ve kaç cihazı kapsayacağını belirler.",
+        "Tasarım ekranında sol tarafta bileşen listesi (Palette) ve hiyerarşi ağacı (Component Tree), sağ tarafta ise özellikler paneli (Attributes) bulunur.",
+        "Ön izleme görünümünden Design (gerçek görünüm), Blueprint (mavi taslak çizgileri) veya ikisi birlikte seçilebilir; ayrıca cihaz modeli, ekran yönü (dikey/yatay) ve tema anlık değiştirilebilir."
+      ],
+      "examTip": "Lab uygulamalarında tasarım ekranındaki Code / Split / Design geçişi ile Design ve Blueprint ön izleme farkı sıkça sorulur; Blueprint'in yalnızca sınır ve hizalama çizgilerini gösterdiğini unutma.",
+      "commonMistake": "Proje oluştururken programlama dili olarak varsayılan seçili kalabilen Kotlin'i değiştirmeyi unutup Java yerine yanlış dilde proje açmak.",
+      "textDiagram": "ANDROID STUDIO TASARIM EKRANI DÜZENİ\n+------------+-----------------------------+---------------+\n| Palette    |  Ön İzleme (Design/Blueprint)| Attributes    |\n| (TextView, |  +-----------------------+  | (id, text,    |\n|  Button,   |  |   Ekran Tasarımı      |  |  width/height |\n|  EditText) |  |   [Code|Split|Design] |  |  constraints) |\n+------------+  +-----------------------+  |               |\n| Component  |                             |               |\n| Tree       |  Üst çubuk: Cihaz, Yön,     |               |\n| (Hiyerarşi)|  Tema ve API ön izleme      |               |\n+------------+-----------------------------+---------------+"
+    },
+    {
+      "heading": "Android Proje Dosya ve Dizin Yapıları",
+      "coreIdea": "Android görünümü (Android view) seçili olan proje gezgininde tüm kaynaklar düzenli klasörler altında toplanır. Uygulamanın kimlik kartı niteliğindeki `manifests` klasörü, Java kaynak kodlarının tutulduğu `java` klasörü, görsel ve metin kaynaklarını barındıran `res` klasörü ile projenin derleme ve kütüphane bağımlılıklarını yöneten `Gradle Scripts` bölümü bir Android projesinin dört ana sütunudur. Her dosyanın doğru klasöre konması `R` sınıfının otomatik üretilmesini sağlar.",
+      "bulletPoints": [
+        "`manifests/AndroidManifest.xml`: Uygulama adı, simgesi, başlangıç Activity'si (LAUNCHER), izinler ve bileşen tanımları bu dosyada yer alır.",
+        "`java`: Paket adı altında `MainActivity.java` gibi tüm Java sınıflarını ve test dosyalarını barındırır.",
+        "`res` (Resources): `drawable` (görseller/şekiller), `layout` (XML ekran tasarımları), `mipmap` (uygulama başlatıcı simgeleri) ve `values` (`strings.xml`, `colors.xml`, `themes.xml`) alt klasörlerinden oluşur.",
+        "`Gradle Scripts`: `build.gradle` dosyaları üzerinden SDK sürümleri, uygulama versiyonu ve harici kütüphane bağımlılıkları yönetilir."
+      ],
+      "examTip": "Sınavda bir dosya türü verilip hangi klasörde yer aldığı sorulur: ekran XML'leri `res/layout`, metin/renk tanımları `res/values`, izinler `manifests/AndroidManifest.xml`, kütüphaneler ise `Gradle Scripts` içindedir.",
+      "commonMistake": "`res` altındaki dosya adlarında büyük harf, boşluk veya Türkçe karakter kullanmak; Android kaynak dosyaları yalnızca küçük harf, rakam ve alt çizgi (`_`) kabul eder.",
+      "textDiagram": "ANDROID PROJE DİZİN YAPISI\napp/\n├── manifests/\n│   └── AndroidManifest.xml   (İzinler, Activity bildirimleri)\n├── java/\n│   └── com.ornek.uygulama/\n│       └── MainActivity.java (Java uygulama kodları)\n├── res/\n│   ├── drawable/             (Resimler, ikonlar, XML şekiller)\n│   ├── layout/               (activity_main.xml ekran düzenleri)\n│   ├── mipmap/               (Uygulama başlatıcı simgeleri)\n│   └── values/               (strings.xml, colors.xml, themes.xml)\n└── Gradle Scripts/\n    └── build.gradle          (SDK seviyeleri ve bağımlılıklar)"
     }
   ],
   "quickCheck": [
     {
-      "question": "Bir Android projesinde internet erişim izni ve uygulamanın başlangıç Activity tanımı hangi dosyada yer alır?",
+      "question": "Android Studio'da fiziksel telefon kullanmadan uygulamayı bilgisayar ekranında test etmek için oluşturulan sanal cihaza ne ad verilir?",
       "options": [
-        "res/values/strings.xml",
-        "AndroidManifest.xml",
-        "res/layout/activity_main.xml",
-        "gradle-wrapper.properties"
+        "JDK (Java Development Kit)",
+        "AVD (Android Virtual Device)",
+        "Gradle Wrapper",
+        "Android Manifest"
       ],
       "correctIndex": 1,
-      "explanation": "AndroidManifest.xml uygulamanın temel yapılandırma dosyasıdır; izinler (<uses-permission>), Activity bildirimleri ve başlangıç ekranı burada tanımlanır."
+      "explanation": "AVD (Android Virtual Device), Device Manager üzerinden oluşturularak gerçek cihaz donanımını ve Android sürümünü bilgisayarda simüle eden sanal cihaz profilidir."
     },
     {
-      "question": "Kullanıcı bir mobil uygulamayı kullanırken gelen telefon araması nedeniyle uygulama ekranı kısmen veya tamamen görünmez hale geldiğinde, çalan müziği veya sayacı durdurmak için en uygun yaşam döngüsü metodu hangisidir?",
+      "question": "Bir Activity ilk kez açılıp kullanıcının etkileşimine hazır hale gelene kadar yaşam döngüsü metotları hangi sırayla çalışır?",
       "options": [
-        "onCreate()",
-        "onStart()",
-        "onPause()",
-        "onRestart()"
+        "onStart() -> onCreate() -> onResume()",
+        "onCreate() -> onResume() -> onStart()",
+        "onCreate() -> onStart() -> onResume()",
+        "onResume() -> onStart() -> onCreate()"
       ],
       "correctIndex": 2,
-      "explanation": "Ekran odak kaybettiğinde veya başka bir ekran öne çıktığında ilk olarak onPause() tetiklenir; medya ve sensör duraklatmaları burada yapılır."
+      "explanation": "Activity önce `onCreate()` ile oluşturulur, ardından `onStart()` ile görünür hale hazırlanır ve `onResume()` çağrısıyla kullanıcının dokunabileceği aktif duruma geçer."
     },
     {
-      "question": "build.gradle.kts dosyasında tanımlanan 'minSdk = 24' ayarı neyi ifade eder?",
+      "question": "Android proje dizin yapısında uygulamanın ekran tasarımlarını tutan XML dosyaları ile internet/kamera gibi izin bildirimleri sırasıyla hangi konumlarda bulunur?",
       "options": [
-        "Uygulamanın dosya boyutunun en fazla 24 MB olabileceğini",
-        "Uygulamanın en az API Level 24 (Android 7.0) ve üzeri cihazlara kurulabileceğini",
-        "Projede en fazla 24 adet ekran (Activity) bulunabileceğini",
-        "Uygulamanın yalnızca 24 saniye arka planda kalabileceğini"
+        "res/layout ve manifests/AndroidManifest.xml",
+        "res/values ve java klasörü",
+        "res/drawable ve Gradle Scripts",
+        "res/mipmap ve res/layout"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ekran yerleşim dosyaları `res/layout` klasöründe, uygulama izinleri ve Activity kayıtları ise `manifests/AndroidManifest.xml` dosyasında tutulur."
+    },
+    {
+      "question": "Android Studio tasarım ekranında bileşenlerin yalnızca dış sınırlarını, kenar boşluklarını ve hizalama bağlantılarını mavi taslak çizgileriyle gösteren ön izleme modu hangisidir?",
+      "options": [
+        "Logcat",
+        "Blueprint",
+        "Gradle Sync",
+        "Debug Watch"
       ],
       "correctIndex": 1,
-      "explanation": "minSdk, uygulamanın çalışması için cihazda bulunması gereken en düşük Android API seviyesini belirtir."
+      "explanation": "Blueprint ön izleme modu, görsel renk ve resimleri gizleyip yalnızca bileşen çerçevelerini ve yerleşim kısıtlarını göstererek hizalama kontrolünü kolaylaştırır."
     },
     {
-      "question": "Aşağıdakilerden hangisi Android projesindeki 'res/drawable' klasöründe dosya adlandırırken derleme hatasına yol açar?",
+      "question": "Aşağıdakilerden hangisi bir Android projesinde `res/drawable` klasörü içine eklenecek görsel dosya adı için geçerlidir?",
       "options": [
-        "okul_logosu.png",
-        "btn_giris_arka_plan.xml",
-        "Ogrenci Kartı.png",
-        "ikon_01.webp"
+        "OkulLogosu.png",
+        "okul logosu.png",
+        "okul_logosu_1.png",
+        "öğrenci-foto.png"
       ],
       "correctIndex": 2,
-      "explanation": "Android kaynak (res) dosya adları yalnızca küçük İngilizce harfler (a-z), rakamlar (0-9) ve alt çizgi (_) içerebilir; büyük harf, boşluk ve Türkçe karakter derleme hatası üretir."
-    },
-    {
-      "question": "Tek bir kod tabanı yazarak hem Android hem iOS için uygulama çıktısı almak isteyen bir MTAL proje ekibinin tercih edeceği teknoloji aşağıdakilerden hangisidir?",
-      "options": [
-        "Yalnızca Swift ile Xcode",
-        "Flutter (Dart)",
-        "Yalnızca XML Layout",
-        "SQLite Veritabanı"
-      ],
-      "correctIndex": 1,
-      "explanation": "Flutter (Dart), tek kod tabanından hem Android hem iOS (ve diğer platformlar) için derleme yapabilen çapraz platform (cross-platform) bir araç kitidir."
+      "explanation": "Android `res` klasöründeki kaynak dosya adları yalnızca küçük İngilizce harfler (`a-z`), rakamlar (`0-9`) ve alt çizgi (`_`) içerebilir; büyük harf, boşluk, tire ve Türkçe karakter hata üretir."
     }
   ]
 }

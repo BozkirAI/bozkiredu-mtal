@@ -4,122 +4,157 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Bilişim Teknolojilerinin Temelleri",
   "unitNumber": 1,
-  "title": "Bilgisayar Donanımı ve İç Bileşenler",
-  "estimatedMinutes": 25,
+  "title": "Dijital Dönüşüm",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Kasa İçi Mimari ve Anakart (Motherboard)",
-      "coreIdea": "Bilgisayar, veriyi dışarıdan alıp işleyen, geçici ya da kalıcı olarak saklayan ve sonucu kullanıcıya sunan bir bütündür. Anakart, tüm bu iç bileşenlerin üzerine takıldığı ve aralarında elektrik ile veri yollarını (bus) taşıyan ana devre kartıdır. Üzerindeki yonga seti (chipset), işlemcinin RAM, depolama birimleri ve genişletme yuvalarıyla uyumlu haberleşmesini yönetir.",
-      "examTip": "Yazılılarda anakart üzerindeki yuvaların görevleri sık sorulur: PCIe yuvasının ekran kartı ve hızlı genişletme kartları, M.2 yuvasının yüksek hızlı SSD, DIMM yuvasının ise RAM için kullanıldığını eşleştirme sorularında net ayırt et.",
-      "textDiagram": "+----------------------------------------------------------+\n|                        ANAKART                           |\n|  +--------------+        +----------------------------+  |\n|  | CPU Soketi   |<------>| DIMM (RAM) Yuvaları        |  |\n|  +--------------+        +----------------------------+  |\n|         ^                                                |\n|         | (Yüksek Hızlı Veri Yolu)                       |\n|         v                                                |\n|  +--------------+   +---------------+   +-------------+  |\n|  | PCIe x16     |   | M.2 NVMe      |   | SATA        |  |\n|  | (Ekran Kartı)|   | (Hızlı SSD)   |   | (HDD / SSD) |  |\n|  +--------------+   +---------------+   +-------------+  |\n|         ^                                                |\n|  +------+---------------------------------------------+  |\n|  | Yonga Seti (Chipset) + Arka G/Ç Portları           |  |\n|  +----------------------------------------------------+  |\n+----------------------------------------------------------+",
-      "commonMistakes": [
-        "Anakartın işlemci soket tipini (örneğin AM5 veya LGA1700) kontrol etmeden işlemci seçmeye çalışmak.",
-        "Kasa içine anakart montajında yükseltme vidalarını (standoff) takmayıp kısa devreye yol açmak.",
-        "Yonga setini (chipset) tek başına işlemci sanmak; oysa chipset veri trafiğini koordine eden yardımcı köprüdür."
-      ]
+      "heading": "Bilişim Teknolojileri Etiği ve Yapay Zekâ Etiği",
+      "coreIdea": "Bilişim etiği, dijital ortamlarda üretilen, paylaşılan ve işlenen verilerin insan haklarına, mahremiyete ve adalete uygun kullanılmasını sağlayan ahlaki ilkeler bütünüdür. Yapay zekâ sistemlerinin karar alma süreçlerine dahil olmasıyla birlikte şeffaflık, algoritmik adalet, hesap verebilirlik ve kişisel verilerin korunması gibi yeni etik sorumluluklar ön plana çıkmıştır. Bir bilişim öğrencisi yalnızca çalışan kod veya sistem üretmekten değil, bu teknolojinin toplum üzerindeki etkilerinden de sorumludur.",
+      "bulletPoints": [
+        "Bilişim etiği; başkalarının dijital kimliğine, özel hayatına ve sistemlerine izinsiz erişmemeyi, dijital zorbalıktan kaçınmayı ve kaynak göstermeyi gerektirir.",
+        "Yapay zekâ etiğinde temel ilkeler şeffaflık (kararın nasıl verildiğinin açıklanabilmesi), adalet (önyargısız veri), gizlilik ve insan denetimidir.",
+        "Eğitim verisinde dengesizlik varsa yapay zekâ modelleri ayrımcı veya hatalı sonuçlar üretebilir; bu duruma algoritmik önyargı (bias) denir.",
+        "Yapay zekâ araçlarıyla hazırlanan ödev, görsel veya kodlarda aracın katkısını dürüstçe belirtmek akademik ve mesleki dürüstlüğün parçasıdır."
+      ],
+      "examTip": "Yazılılarda bilişim etiği ile yapay zekâ etiği ayrımı sorulduğunda; yapay zekâ için özellikle 'algoritmik önyargı, şeffaflık, hesap verebilirlik ve kişisel veri gizliliği' kavramlarını vurgula.",
+      "commonMistake": "Yapay zekânın bilgisayar programı olduğu için her zaman tarafsız karar verdiğini düşünmek; oysa model, eğitildiği insan kaynaklı verilerdeki önyargıları aynen öğrenebilir.",
+      "textDiagram": "BİLİŞİM VE YAPAY ZEKÂ ETİĞİ SÜTUNLARI\n\n              [ SORUMLU DİJİTAL VATANDAŞ / BİLİŞİMCİ ]\n          +------------------+------------------+------------------+\n          v                  v                  v                  v\n     [Mahremiyet]      [Şeffaflık]        [Adalet]       [Hesap Verebilirlik]\n    Kişisel veriyi    Karar mantığını   Önyargısız veri   Sonuçtan insanın\n       koruma          açıklayabilme     ve eşit erişim      sorumlu olması"
     },
     {
-      "heading": "Merkezi İşlem Birimi (CPU) ve Soğutma",
-      "coreIdea": "İşlemci (CPU), program komutlarını okuyup çözen ve hesaplamaları gerçekleştiren temel bileşendir. İçerisinde mantıksal ve matematiksel işlemleri yapan ALU (Aritmetik Mantık Birimi), komut sırasını yöneten Kontrol Birimi ve çok hızlı geçici hücreler olan yazmaçlar (register) bulunur. Çekirdek sayısı arttıkça aynı anda yürütülen iş parçacığı sayısı da artar; işlemcinin aşırı ısınıp hız düşürmemesi (thermal throttling) için termal macun ve soğutucu montajı şarttır.",
-      "examTip": "Sınavda önbellek (Cache) hız sıralaması ve CPU alt birimleri mutlaka çıkar: Yazmaçlar > L1 > L2 > L3 > RAM şeklinde hızdan yavaşa (kapasitede tam tersi) sıralamayı ve ALU ile Kontrol Birimi arasındaki görev farkını tek cümleyle yazabil.",
-      "textDiagram": "HIZ (En Hızlı)                                 KAPASİTE (En Büyük)\n    ^                                                    |\n    |   [ Yazmaçlar (Register) ]  -> Baytlar             |\n    |   [ L1 Önbellek          ]  -> Kilobaytlar         |\n    |   [ L2 Önbellek          ]  -> Megabaytlar         |\n    |   [ L3 Önbellek          ]  -> Onlarca Megabayt    |\n    |   [ Ana Bellek (RAM)     ]  -> Gigabaytlar         v",
-      "codeExample": "# Windows PowerShell ile işlemci çekirdek ve mantıksal işlemci bilgisini okuma\nGet-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed\n\n# Linux terminalde işlemci mimarisi ve önbellek özetini görme\nlscpu | grep -E \"Model name|CPU\\(s\\)|Thread|L1|L2|L3\"",
-      "commonMistakes": [
-        "Sadece GHz (saat hızı) değerine bakarak eski bir işlemcinin yeni nesil çok çekirdekli işlemciden hızlı olduğunu düşünmek.",
-        "Termal macunu işlemcinin tamamına taşırmak yerine ince ve eşit bir tabaka bırakmak gerektiğini unutmak.",
-        "L1 önbelleğin L3 önbellekten daha büyük kapasiteli olduğunu zannetmek; tam tersine L1 en küçük ama en hızlıdır."
-      ]
+      "heading": "Fikrî ve Sınai Mülkiyet Hakları",
+      "coreIdea": "İnsan zihninin emeğiyle ortaya koyduğu özgün eserler, yazılımlar, buluşlar ve ticari tasarımlar hukuk düzeni tarafından koruma altına alınır. Bu koruma iki ana dalda incelenir: Fikrî mülkiyet (telif hakları) kitap, müzik, grafik tasarım ve bilgisayar yazılımları gibi sanat ve bilim eserlerini kapsarken; sınai mülkiyet sanayi ve ticarette kullanılan patent, faydalı model, marka ve endüstriyel tasarımları güvenceye alır. Lisans kurallarına uymak hem yasal bir zorunluluk hem de emek saygısıdır.",
+      "bulletPoints": [
+        "Telif hakkı (Copyright), yazılım kodu, fotoğraf, video ve makale gibi eserler üretildiği anda doğar ve izinsiz kopyalanmasını engeller.",
+        "Patent yeni ve buluş basamağı taşıyan teknik icatları korur; faydalı model daha küçük teknik iyileştirmeler için hızlı koruma sağlar.",
+        "Marka bir ürün veya hizmeti diğerlerinden ayıran ad, logo ve işaretleri; tasarım ise ürünün dış görünüm özelliklerini koruma altına alır.",
+        "Creative Commons (CC) ve açık kaynak lisansları (MIT, GPL), eserin hangi koşullarda (atıf, ticari olmayan kullanım vb.) paylaşılabileceğini tanımlar."
+      ],
+      "examTip": "Sınavda verilen örnekleri sınıflandırırken: 'Yazılım kodu/müzik/fotoğraf = Fikrî Mülkiyet (Telif)', 'Yeni teknik buluş = Patent', 'Firma logosu/adı = Marka' eşleştirmesini net yap.",
+      "commonMistake": "İnternette herkese açık görünen her fotoğrafın, fontun veya yazılımın ücretsiz ve izinsiz kullanılabileceğini sanmak; internette yayınlanmak telif hakkını ortadan kaldırmaz.",
+      "textDiagram": "FİKRÎ VE SINAİ MÜLKİYET AYRIMI\n\n                  [ MÜLKİYET HAKLARI ]\n               /                        \\\n      [ FİKRÎ MÜLKİYET ]        [ SINAİ MÜLKİYET ]\n      (Telif Hakları)           (Sanayi & Ticaret)\n      - Yazılım / Kod           - Patent (Teknik buluş)\n      - Grafik / Fotoğraf       - Faydalı Model\n      - Müzik / Video           - Marka (Logo / İsim)\n      - Kitap / Makale          - Endüstriyel Tasarım"
     },
     {
-      "heading": "Birincil Bellekler: RAM, ROM ve POST Süreci",
-      "coreIdea": "RAM (Rastgele Erişimli Bellek), o anda çalışan programların ve açık dosyaların tutulduğu geçici çalışma alanıdır; elektrik kesildiğinde içindeki veriler silinir (volatile). ROM (Salt Okunur Bellek) ise bilgisayar açılırken donanımı test eden BIOS veya modern UEFI yazılımını barındıran kalıcı (non-volatile) bellektir. Güç tuşuna basıldığında ilk çalışan POST (Power-On Self-Test) işlemi, işlemci, RAM ve ekran kartında sorun olup olmadığını kontrol eder.",
-      "examTip": "Açık uçlu yazılı sorularında 'Elektrik kesilince RAM ve ROM içindeki verilere ne olur?' ve 'Çift kanal (Dual Channel) RAM nasıl takılır?' soruları çok yaygındır. Aynı renkli veya kullanım kılavuzunda belirtilen A2-B2 yuvalarına eş modül takıldığını vurgula.",
-      "textDiagram": "Güç Tuşuna Basıldı\n       |\n       v\n[ ROM / UEFI Çalışır ] ---> [ POST Donanım Testi ]\n                                   |\n               +-------------------+-------------------+\n               | Hata Var (Bip / LED)                  | Sorun Yok\n               v                                       v\n      [ Başlatma Durur ]                    [ İşletim Sistemi RAM'e Yüklenir ]",
-      "commonMistakes": [
-        "RAM kapasitesi dolduğunda bilgisayarın bozulacağını sanmak; sistem yavaşlayarak diskteki sanal belleği (pagefile/swap) kullanır.",
-        "İki adet RAM modülünü çift kanal yerine yan yana yanlış yuvalara takıp bellek bant genişliğini yarıda bırakmak.",
-        "ROM belleği sabit disk veya SSD gibi kullanıcı dosyalarının kaydedildiği bir alanla karıştırmak."
-      ]
+      "heading": "Dezenformasyon ve Dijital İçerik Doğrulama",
+      "coreIdea": "Dijital platformlarda bilginin saniyeler içinde milyonlarca kişiye yayılması, yanlış veya kasıtlı olarak çarpıtılmış içeriklerin oluşturduğu riskleri büyütmüştür. Gerçek dışı bir bilginin kasıtlı biçimde aldatma amacıyla üretilip yayılmasına dezenformasyon, kişinin doğru sanarak farkında olmadan yanlış bilgi paylaşmasına ise misenformasyon denir. Özellikle yapay zekâyla üretilen sahte ses ve video kayıtları (deepfake) karşısında her içeriği paylaşmadan önce sistematik olarak doğrulamak zorunludur.",
+      "bulletPoints": [
+        "Dezenformasyonda kasıtlı yanıltma ve manipülasyon vardır; misenformasyonda ise kötü niyet olmaksızın hatalı bilgi paylaşılır.",
+        "İçerik doğrulamada ilk adım kaynağın kimliğini, yayın tarihini ve aynı haberin güvenilir başka mecralarda yer alıp almadığını kontrol etmektir.",
+        "Tersine görsel arama araçları, eski bir fotoğrafın güncel bir olaymış gibi servis edilip edilmediğini ortaya çıkarır.",
+        "Aşırı duygusal başlıklar, tıklama tuzağı (clickbait) ifadeleri ve kaynağı belirsiz ekran görüntüleri sahte içerik için güçlü uyarı işaretleridir."
+      ],
+      "examTip": "Yazılı sorularında 'kasıtlı yanlış bilgi = Dezenformasyon', 'farkında olmadan yanlış paylaşım = Misenformasyon' ayrımını ve en az 3 içerik doğrulama adımını maddeler hâlinde yaz.",
+      "commonMistake": "Çok beğeni alan veya yakın bir tanıdıktan mesajla gelen haberlerin otomatik olarak doğru olduğunu varsaymak; popülerlik hiçbir zaman doğruluk kanıtı değildir.",
+      "textDiagram": "İÇERİK DOĞRULAMA SÜZGECİ (5 ADIM)\n\n[Şüpheli İçerik] --> 1. Kaynağı İncele (Kim yayınladı?)\n                 --> 2. Tarih ve Bağlamı Kontrol Et (Eski olay mı?)\n                 --> 3. Tersine Görsel Arama Yap (Fotoğraf özgün mü?)\n                 --> 4. Çapraz Kontrol Et (En az 2 güvenilir kaynakta var mı?)\n                 --> 5. Karar Ver: Doğrulandıysa Paylaş / Şüpheliyse Durdur"
     },
     {
-      "heading": "Kalıcı Depolama: HDD, SATA SSD ve M.2 NVMe",
-      "coreIdea": "Verileri bilgisayar kapandıktan sonra da saklamak için ikincil depolama birimleri kullanılır. HDD (Sabit Disk) dönen manyetik plakalar ve hareketli okuma/yazma kafasıyla çalıştığı için sarsıntıya duyarlıdır ve yavaştır. SSD'ler ise hareketli parça içermez; flash bellek yongaları kullanır. SATA arayüzlü SSD'ler yaklaşık 550 MB/sn hıza ulaşırken, doğrudan PCIe hatlarını kullanan M.2 NVMe SSD'ler birkaç bin MB/sn hızlara çıkarak işletim sistemini saniyeler içinde açar.",
-      "examTip": "Uygulama ve yazılı sınavlarında depolama karşılaştırma tablosu doldurman istenebilir. HDD'nin mekanik/yüksek kapasite-düşük maliyet, SATA SSD'nin orta hız, NVMe'nin ise PCIe üzerinden en yüksek okuma/yazma hızı sunduğunu belirt.",
-      "textDiagram": "+-----------------+--------------------+---------------------+------------------------+\n| Özellik         | HDD (3.5\" / 2.5\") | SATA SSD (2.5\")     | M.2 NVMe SSD           |\n+-----------------+--------------------+---------------------+------------------------+\n| Yapı            | Mekanik plaka      | NAND Flash          | NAND Flash             |\n| Bağlantı Yolu   | SATA               | SATA                | PCIe (M.2 yuvası)      |\n| Yaklaşık Hız    | 100 - 160 MB/sn    | 500 - 560 MB/sn     | 3000 - 7000+ MB/sn     |\n| Darbe Dayanımı  | Düşük              | Yüksek              | Yüksek                 |\n+-----------------+--------------------+---------------------+------------------------+",
-      "codeExample": "# Windows PowerShell ile takılı fiziksel disklerin türünü ve arayüzünü listeleme\nGet-PhysicalDisk | Format-Table FriendlyName, MediaType, BusType, @{Name=\"GB\";Expression={[math]::Round($_.Size/1GB,1)}}\n\n# Linux ortamında diskleri ve NVMe/SATA aygıtlarını görme\nlsblk -d -o NAME,MODEL,TRAN,SIZE",
-      "commonMistakes": [
-        "M.2 formundaki her SSD'nin NVMe olduğunu sanmak; M.2 yuvasına takılan ama SATA protokolü kullanan daha yavaş modeller de vardır.",
-        "Çalışır durumdaki bir HDD'yi kasayla birlikte sertçe sarsarak disk plakasında fiziksel çizik (bad sector) oluşturmak.",
-        "Birincil bellek (RAM) ile kalıcı depolamayı (SSD) karıştırıp '1 TB RAM'im var' şeklinde hatalı ifade kullanmak."
-      ]
+      "heading": "Dijital Güvenlik ve Siber Tehditler",
+      "coreIdea": "Dijital güvenlik; kişisel cihazların, kurumsal ağların ve çevrim içi hesapların yetkisiz erişim, veri hırsızlığı ve hizmet kesintilerine karşı korunmasını amaçlar. Siber saldırganlar yalnızca teknik açıklardan değil, çoğu zaman kullanıcıların dikkatsizliğinden ve güven duygusundan yararlanır. Bu nedenle hem zararlı yazılım türlerini tanımak hem de güçlü parola, iki faktörlü doğrulama ve düzenli yedekleme gibi temel savunma alışkanlıklarını uygulamak kritik önem taşır.",
+      "bulletPoints": [
+        "Zararlı yazılımlar arasında kendini dosyalara ekleyen virüs, ağda kendi kendine yayılan solucan (worm), masum program kılığındaki Truva atı (Trojan) ve dosyaları şifreleyip ücret isteyen fidye yazılımı (ransomware) yer alır.",
+        "Sosyal mühendislik ve oltalama (phishing), sahte banka veya kargo mesajlarıyla kullanıcıyı kandırarak parola ve kart bilgisi çalmayı hedefler.",
+        "DDoS saldırıları bir sunucuya aynı anda çok sayıda sahte istek göndererek hizmetin çökmesine ve gerçek kullanıcıların erişememesine yol açar.",
+        "En etkili temel önlemler: benzersiz güçlü parolalar, iki faktörlü kimlik doğrulama (2FA), işletim sistemi güncellemeleri, HTTPS kontrolü ve çevrim dışı yedeklemedir."
+      ],
+      "examTip": "Siber tehdit eşleştirme sorularında: 'Dosyaları kilitleyip para isteme = Ransomware (Fidye Yazılımı)', 'Sahte e-posta/link ile şifre çalma = Phishing (Oltalama)', 'Faydalı program gibi gizlenme = Truva Atı' anahtarlarını kullan.",
+      "commonMistake": "Aynı kolay parolayı e-posta, sosyal medya ve okul sistemlerinde ortak kullanmak; tek bir platformdaki veri sızıntısı diğer tüm hesapların ele geçirilmesine neden olur.",
+      "textDiagram": "TEMEL SİBER TEHDİTLER VE SAVUNMA KALKANI\n\n  TEHDİTLER                         SAVUNMA KATMANLARI\n  ---------                         ------------------\n  - Phishing (Oltalama)    ------>  Adres (URL) kontrolü + 2FA\n  - Ransomware (Fidye)     ------>  Düzenli çevrim dışı yedek + Güncelleme\n  - Truva Atı / Virüs      ------>  Resmî mağaza + Güvenlik yazılımı\n  - Parola Kırma           ------>  Uzun, karmaşık ve benzersiz parola"
     },
     {
-      "heading": "Ekran Kartı, Güç Kaynağı (PSU) ve Atölye Güvenliği",
-      "coreIdea": "Ekran kartı (GPU), görüntü oluşturma ve paralel grafik hesaplamalarını kendi VRAM belleğiyle üstlenir; günlük ofis işlerinde işlemci içindeki dahili GPU yeterliyken, 3B tasarım ve oyunlarda harici PCIe ekran kartı gerekir. Güç kaynağı (PSU), prizden gelen 220V alternatif akımı (AC), bilgisayar bileşenlerinin ihtiyaç duyduğu +3.3V, +5V ve +12V doğru akıma (DC) dönüştürür. Atölyede kasa içi işlem yapmadan önce fiş çekilmeli ve vücuttaki statik elektriği (ESD) boşaltmak için antistatik bileklik takılmalı ya da kasanın boyasız metal şasisine dokunulmalıdır.",
-      "examTip": "Atölye uygulama sınavlarında puan kırılan en kritik nokta güvenliktir: Fişi çekip güç düğmesine birkaç saniye basarak kapasitörleri boşaltmayı ve ESD önlemi almayı her adımda uygula veya yazılıda maddeler halinde yaz.",
-      "textDiagram": "Priz (220V AC) ---> [ PSU (Güç Kaynağı) ]\n                         |\n                         +---> 24-Pin ATX      -> Anakart Ana Gücü\n                         +---> 4+4 Pin EPS     -> İşlemci (CPU) Beslemesi\n                         +---> 6+2 Pin PCIe    -> Harici Ekran Kartı\n                         +---> SATA Güç        -> HDD / SSD / Fan Kontrolcü",
-      "commonMistakes": [
-        "İşlemci için ayrılan 4+4 pin EPS güç kablosunu zorlayarak ekran kartının 6+2 pin PCIe yuvasına takmaya çalışmak.",
-        "Bilgisayar fişe takılıyken veya güç kaynağı anahtarı açıkken kasa içine RAM ya da ekran kartı takıp sökmek.",
-        "PSU seçerken sadece watt değerine bakıp 80+ verimlilik sertifikası ve kısa devre koruması gibi güvenlik özelliklerini göz ardı etmek."
-      ]
+      "heading": "Dijital Hijyen, Dijital Bağımlılık ve Dijital Detoks",
+      "coreIdea": "Dijital hijyen, hem cihazlarımızın yazılımsal sağlığını (gereksiz dosya, izin ve bildirim temizliği) hem de kendi bedensel ve zihinsel sağlığımızı dengede tutma disiplinidir. Kontrolsüz ekran kullanımı zamanla dijital bağımlılığa dönüşerek uyku düzenini, akademik başarıyı, göz-omurga sağlığını ve yüz yüze iletişimi olumsuz etkiler. Dijital detoks ise teknolojiden tamamen kopmak değil, belirli aralıklarla ekran molaları verip bildirimleri yöneterek bilinçli kullanım dengesini yeniden kurmaktır.",
+      "bulletPoints": [
+        "Dijital bağımlılığın temel belirtileri arasında telefonsuz kalma korkusu (nomofobi), gelişmeleri kaçırma kaygısı (FOMO) ve ekran süresini kontrol edememe bulunur.",
+        "Uzun süre hatalı duruşla ekrana bakmak boyun-bel ağrısı, göz kuruluğu ve odaklanma güçlüğü yaratır; 20-20-20 kuralı göz yorgunluğunu azaltır.",
+        "Dijital detoks uygulamaları; gereksiz uygulama bildirimlerini kapatmayı, uykudan en az 1 saat önce ekranı bırakmayı ve ekransız zaman dilimleri planlamayı içerir.",
+        "Cihaz düzeyinde dijital hijyen; kullanılmayan uygulamaları kaldırmak, uygulama izinlerini gözden geçirmek ve dijital ayak izini düzenli kontrol etmektir."
+      ],
+      "examTip": "Yazılılarda 'dijital detoks teknolojiyi tamamen bırakmak mıdır?' sorusu sık gelir: Hayır, amacı teknolojiyi reddetmek değil, ekran süresini ve bildirimleri dengeleyerek sağlıklı dijital alışkanlık kazanmaktır.",
+      "commonMistake": "Dijital hijyeni yalnızca bilgisayar ekranını ve klavyeyi bezle silmek sanmak; kavram asıl olarak hem cihaz güvenliği/izin temizliğini hem de sağlıklı ekran kullanım alışkanlığını ifade eder.",
+      "textDiagram": "SAĞLIKLI DİJİTAL DENGE DÖNGÜSÜ\n\n  [Farkındalık]       Ekran süresi takibi & gereksiz bildirimleri kapatma\n        |\n        v\n  [Dijital Detoks]    Uyku öncesi ekransız 1 saat + 20-20-20 göz molası\n        |\n        v\n  [Dijital Hijyen]    Uygulama izinlerini sadeleştirme + Dijital ayak izi kontrolü"
+    },
+    {
+      "heading": "Sanayi Devrimleri (Endüstri 1.0'dan 5.0'a)",
+      "coreIdea": "Üretim biçimleri tarih boyunca enerji kaynakları ve bilişim teknolojilerindeki kırılmalarla beş büyük aşamadan geçmiştir. Buhar gücüyle başlayan makineleşme, elektrikle seri üretime, bilgisayar ve programlanabilir makinelerle otomasyona, nesnelerin interneti ve yapay zekâyla da akıllı fabrikalara evrilmiştir. Günümüzde tartışılan Endüstri 5.0 ise yalnızca verimlilik ve hız yerine insan-makine iş birliğini, çevresel sürdürülebilirliği ve krizlere karşı dirençli üretimi merkeze alır.",
+      "bulletPoints": [
+        "Endüstri 1.0 (18. yy): Su ve buhar gücüyle çalışan mekanik dokuma tezgâhları ve lokomotifler el emeğinden makineye geçişi başlattı.",
+        "Endüstri 2.0 (19. yy sonu): Elektrik enerjisi ve montaj hattı (bant sistemi) sayesinde yüksek hacimli seri üretim mümkün hâle geldi.",
+        "Endüstri 3.0 (20. yy ikinci yarısı): Elektronik devreler, bilgisayarlar, PLC sistemleri ve erken dönem internet ile dijital otomasyon dönemi açıldı.",
+        "Endüstri 4.0 (21. yy): Siber-fiziksel sistemler, IoT, büyük veri ve yapay zekâyla makinelerin birbiriyle haberleştiği akıllı fabrikalar kuruldu.",
+        "Endüstri 5.0 (Günümüz ve gelecek): Robotların insanın yerini alması yerine insan yaratıcılığıyla otonom sistemlerin birlikte çalıştığı sürdürülebilir üretim hedeflenir."
+      ],
+      "examTip": "Sanayi devrimleri eşleştirme sorularında anahtar kelimeleri ezberle: 1.0 = Buhar/Mekanik, 2.0 = Elektrik/Seri Üretim, 3.0 = Bilgisayar/Otomasyon, 4.0 = IoT/Akıllı Fabrika, 5.0 = İnsan Odaklı/Sürdürülebilirlik.",
+      "commonMistake": "Bilgisayarların ve ilk otomasyon sistemlerinin Endüstri 4.0 ile ortaya çıktığını sanmak; bilgisayar destekli otomasyon Endüstri 3.0'da başlamış, 4.0 ise cihazların internete bağlanıp veriyle akıllı karar vermesini getirmiştir.",
+      "textDiagram": "SANAYİ DEVRİMLERİ ZAMAN ÇİZELGESİ\n\n[1.0] Buhar & Su  -->  [2.0] Elektrik &   -->  [3.0] Bilgisayar &  -->  [4.0] IoT, YZ &     -->  [5.0] İnsan Odaklı &\n      Mekanizasyon           Seri Üretim             Otomasyon (PLC)          Akıllı Fabrika           Sürdürülebilirlik"
+    },
+    {
+      "heading": "Yeni Nesil Teknolojiler, Dijital Dönüşüm ve AR/VR",
+      "coreIdea": "Dijital dönüşüm, yalnızca kâğıt belgeleri bilgisayara aktarmak değil; iş süreçlerini, eğitim yöntemlerini ve hizmet modellerini yeni nesil teknolojilerle baştan tasarlamaktır. Bulut bilişim, büyük veri, nesnelerin interneti (IoT), blokzincir ve 3B yazıcılar bu dönüşümün temel yapı taşlarıdır. Görsel deneyim tarafında ise Artırılmış Gerçeklik (AR) gerçek dünyanın üzerine dijital katmanlar eklerken, Sanal Gerçeklik (VR) kullanıcıyı tamamen bilgisayar tarafından üretilen üç boyutlu bir ortama taşır.",
+      "bulletPoints": [
+        "Bulut Bilişim verileri ve uygulamaları yerel disk yerine internet üzerindeki sunuculardan esnek biçimde kullanmayı sağlar; Büyük Veri ise devasa veri yığınlarından anlamlı örüntüler çıkarır.",
+        "Nesnelerin İnterneti (IoT), sensörlü cihazların (akıllı tarım, akıllı sayaç, giyilebilir saat) ağ üzerinden veri toplayıp haberleşmesidir; Dijital İkiz fiziksel bir sistemin canlı sanal kopyasıdır.",
+        "Blokzincir (Blockchain) verileri merkezi tek bir otorite yerine dağıtık ve değiştirilemez bloklar hâlinde kaydeder; 3B yazıcılar dijital modelleri katman katman fiziksel nesneye dönüştürür.",
+        "AR (Artırılmış Gerçeklik) telefon kamerası veya akıllı gözlükle gerçek ortama dijital nesne yerleştirir; VR (Sanal Gerçeklik) kapalı başlık aracılığıyla dış dünyayı kesip tamamen sanal bir simülasyon sunar."
+      ],
+      "examTip": "AR ve VR farkı yazılılarda en çok çıkan konulardandır: 'Gerçek çevre görünmeye devam ediyor ve üzerine bilgi/nesne ekleniyorsa = AR', 'Dış dünya tamamen kapanıp sanal dünyaya giriliyorsa = VR'.",
+      "commonMistake": "Artırılmış Gerçeklik (AR) ile Sanal Gerçekliği (VR) aynı şey sanmak; bir odaya mobilyanın telefon kamerasıyla yerleştirilmesini görmek AR iken, kapalı gözlükle uzay istasyonunda dolaşmak VR'dır.",
+      "textDiagram": "GERÇEKLİK SPEKTRUMU: AR vs VR\n\n  [ GERÇEK DÜNYA ]        [ ARTIRILMIŞ GERÇEKLİK (AR) ]        [ SANAL GERÇEKLİK (VR) ]\n  Doğrudan fiziksel   -->  Gerçek ortam + Dijital katman  -->   %100 Dijital simülasyon\n  çevre algısı             (Telefon kamerası, navigasyon)       (Kapalı VR başlığı, eğitim)"
     }
   ],
   "quickCheck": [
     {
-      "question": "Bir öğrenci atölyede bilgisayar kasasının güç tuşuna bastığında fanlar dönüyor ancak ekrana görüntü gelmiyor ve anakarttan belirli aralıklarla uzun bip sesleri duyuluyor. Bu durum aşağıdakilerden hangisiyle doğrudan ilgilidir?",
+      "question": "Bir öğrenci, okul projesi için hazırladığı özgün yazılım kodlarını ve tasarladığı kurum logosunu yasal güvence altına almak istemektedir. Bu iki unsur sırasıyla hangi mülkiyet alanına girer?",
       "options": [
-        "RAM modülünün yuvasına tam oturmaması nedeniyle POST testinin hata vermesi",
-        "HDD içerisindeki işletim sistemi dosyalarının silinmiş olması",
-        "Monitör parlaklık ayarının sıfırlanmış olması",
-        "Klavye kablosunun yanlış USB portuna takılması"
+        "Yazılım kodu: Fikrî mülkiyet (Telif) — Logo: Sınai mülkiyet (Marka)",
+        "Yazılım kodu: Sınai mülkiyet (Patent) — Logo: Fikrî mülkiyet (Telif)",
+        "Her ikisi de yalnızca faydalı model kapsamındadır",
+        "İnternette paylaşıldıkları için ikisi de koruma dışındadır"
       ],
       "correctIndex": 0,
-      "explanation": "Bilgisayar açılırken ilk çalışan POST (Power-On Self-Test) işlemi temel donanımları denetler. RAM algılanmadığında veya temas etmediğinde görüntü gelmez ve anakart bip sesleriyle uyarı verir."
+      "explanation": "Bilgisayar yazılımları fikrî mülkiyet (telif hakkı) kapsamında korunurken, bir kurumu veya ürünü ayırt eden logo ve adlar sınai mülkiyet altındaki marka tesciline girer."
     },
     {
-      "question": "Aynı nesil mimariye sahip bir sistemde veriye erişim hızı en yüksekten en düşüğe doğru hangi seçenekte doğru sıralanmıştır?",
+      "question": "Sosyal medyada bir deprem fotoğrafının güncel bir olaya aitmiş gibi yeniden paylaşıldığını fark eden bir öğrenci, görselin aslında 5 yıl öncesine ait olduğunu kanıtlamak için hangi doğrulama yöntemini kullanmalıdır?",
       "options": [
-        "RAM > L3 Önbellek > L1 Önbellek > NVMe SSD",
-        "L1 Önbellek > L3 Önbellek > RAM > NVMe SSD",
-        "NVMe SSD > RAM > L1 Önbellek > L3 Önbellek",
-        "L3 Önbellek > L1 Önbellek > RAM > HDD"
+        "Gönderinin beğeni sayısına bakmak",
+        "Tersine görsel arama yapmak",
+        "Fotoğrafın çözünürlüğünü düşürmek",
+        "İçeriği doğrudan kendi hesabında paylaşmak"
       ],
       "correctIndex": 1,
-      "explanation": "İşlemci çekirdeğine en yakın bellek olan L1 önbellek en hızlıdır; onu L2/L3 önbellek, ardından ana bellek (RAM) ve kalıcı depolama olan NVMe SSD izler."
+      "explanation": "Tersine görsel arama, bir fotoğrafın internette ilk kez ne zaman ve hangi bağlamda yayınlandığını bulmaya yarayan en etkili içerik doğrulama araçlarından biridir."
     },
     {
-      "question": "Atölyede eski bir masaüstü bilgisayarın açılış ve program yükleme süresini en belirgin biçimde hızlandırmak isteyen bir teknisyen, anakartta M.2 yuvası varsa hangi yükseltmeyi yapmalıdır?",
+      "question": "Bir bilişim atölyesindeki bilgisayara e-posta ekinden bulaşan zararlı yazılım, diskteki tüm proje dosyalarını şifreleyerek açmak için belirli bir süre içinde ödeme talep etmiştir. Bu saldırı türü hangisidir?",
       "options": [
-        "Güç kaynağını daha yüksek watt değerli bir modelle değiştirmek",
-        "Mekanik HDD yerine işletim sistemini M.2 NVMe SSD üzerine taşımak",
-        "ROM belleği söküp daha büyük kapasiteli bir ROM takmak",
-        "Kasa fan sayısını ikiden dörde çıkarmak"
+        "DDoS saldırısı",
+        "Reklam yazılımı (Adware)",
+        "Fidye yazılımı (Ransomware)",
+        "İki faktörlü doğrulama (2FA)"
       ],
-      "correctIndex": 1,
-      "explanation": "M.2 NVMe SSD'ler PCIe veri yolunu kullandığı için mekanik HDD'lere kıyasla katbekat yüksek okuma/yazma hızı sunar ve açılış süresini dramatik biçimde düşürür."
+      "correctIndex": 2,
+      "explanation": "Fidye yazılımı (Ransomware), hedef sistemdeki dosyaları şifreleyerek erişilemez hâle getirir ve şifre çözme anahtarı karşılığında fidye talep eder."
     },
     {
-      "question": "Kasa içi montaj sırasında işlemci veya RAM modülüne dokunmadan önce öğrencinin metal kasa şasisine dokunması ya da antistatik bileklik kullanmasının temel nedeni nedir?",
+      "question": "Sensörlerin, nesnelerin internetinin (IoT) ve yapay zekânın birleşerek makinelerin birbiriyle veri paylaştığı akıllı fabrikaları ortaya çıkardığı dönem aşağıdakilerden hangisidir?",
       "options": [
-        "Bileşenlerin ısısını el sıcaklığına eşitlemek",
-        "Elektrostatik deşarj (ESD) kaynaklı hassas devre hasarını önlemek",
-        "Vidalama sırasında mıknatıslanmayı artırmak",
-        "Termal macunun daha hızlı kurumasını sağlamak"
+        "Endüstri 1.0",
+        "Endüstri 2.0",
+        "Endüstri 3.0",
+        "Endüstri 4.0"
       ],
-      "correctIndex": 1,
-      "explanation": "İnsan vücudunda biriken statik elektrik fark edilmese bile mikroçiplerdeki hassas transistörleri kalıcı olarak bozabilir. ESD önlemleri bu yükü güvenli şekilde toprağa aktarır."
+      "correctIndex": 3,
+      "explanation": "Endüstri 4.0; siber-fiziksel sistemler, IoT, bulut bilişim ve yapay zekânın üretim süreçlerine entegre edilmesiyle akıllı fabrikaların doğduğu dönemdir."
     },
     {
-      "question": "Anakart üzerindeki bileşen bağlantılarıyla ilgili aşağıdaki eşleştirmelerden hangisi doğrudur?",
+      "question": "Bir teknik servis öğrencisi, tablet kamerasını gerçek bir bilgisayar anakartına tuttuğunda ekranda anakartın parçaları üzerinde anlık açıklayıcı etiketler ve 3B oklar görmektedir. Bu uygulama hangi teknolojiye örnektir?",
       "options": [
-        "24-pin ATX kablosu -> Yalnızca kasa ön panel USB portlarını besler",
-        "PCIe x16 yuvası -> Genellikle harici ekran kartının takıldığı genişletme yuvasıdır",
-        "Chipset (Yonga Seti) -> Bilgisayar kapalıyken kullanıcı fotoğraflarını depolar",
-        "SATA veri kablosu -> İşlemci soğutucusunun fan hızını kontrol eder"
+        "Sanal Gerçeklik (VR)",
+        "Artırılmış Gerçeklik (AR)",
+        "Blokzincir (Blockchain)",
+        "Dijital Detoks"
       ],
       "correctIndex": 1,
-      "explanation": "PCIe x16 yuvası yüksek bant genişliği sunar ve harici ekran kartlarının bağlandığı standart yuvadır. 24-pin ATX anakartı besler, chipset veri trafiğini yönetir, SATA ise depolama birimlerini bağlar."
+      "explanation": "Gerçek fiziksel görüntünün üzerine kamera ve yazılım aracılığıyla anlık dijital bilgi ve görsellerin bindirilmesi Artırılmış Gerçeklik (AR) teknolojisidir."
     }
   ]
 }

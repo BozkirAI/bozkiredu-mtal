@@ -4,119 +4,156 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Mobil Uygulamalar",
   "unitNumber": 2,
-  "title": "Mobil Arayüz Tasarımı, Yerleşim ve Bileşenler",
-  "estimatedMinutes": 25,
+  "title": "Ekran Tasarımı",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Görsel Ölçü Birimleri: dp, sp ve px Farkı",
-      "coreIdea": "Mobil cihazların ekran boyutları ve piksel yoğunlukları (DPI) birbirinden çok farklıdır. Tasarımda doğrudan piksel (px) kullanılırsa bir düğme düşük yoğunluklu telefonda dev gibi görünürken yüksek yoğunluklu telefonda küçücük kalır. Bunu çözmek için buton, kutu ve boşluk ölçülerinde dp (Density-independent Pixel — yoğunluktan bağımsız piksel) kullanılır; sistem 1 dp'yi her ekranda yaklaşık aynı fiziksel boyutta çizer. Yazı boyutlarında ise kullanıcının telefon ayarlarından seçtiği yazı büyütme tercihine saygı gösteren sp (Scale-independent Pixel) birimi tercih edilir.",
-      "examTip": "Yazılı sınavlarda 'Neden buton genişliğinde dp, yazı boyutunda sp kullanırız?' sorusu neredeyse banko sorudur. dp'nin ekran yoğunluğuna, sp'nin ise hem yoğunluğa hem kullanıcı yazı tipi boyutuna uyarlandığını yaz.",
-      "textDiagram": "MOBİL ÖLÇÜ BİRİMLERİ\n+------+-----------------------------------+-----------------------------+\n| Birim| Nerede Kullanılır?                | Neden Tercih Edilir?        |\n+------+-----------------------------------+-----------------------------+\n| dp   | Genişlik, yükseklik, margin, pad  | Farklı ekranlarda sabit fiz.|\n| sp   | textSize (yazı boyutları)         | Erişilebilirlik ayarına uyar|\n| px   | Önerilmez (ekrana bağımlıdır)     | DPI değişince boyut bozulur |\n+------+-----------------------------------+-----------------------------+",
-      "commonMistakes": [
-        "Yazı boyutlarında (android:textSize) sp yerine dp veya px kullanmak.",
-        "Margin (dış boşluk) ile Padding (iç boşluk) kavramlarını karıştırmak: margin kutunun dışından, padding kutunun içinden boşluk verir.",
-        "Bileşen boyutlarını tüm ekranlarda sabit px değeriyle kilitlemek."
-      ]
+      "heading": "Mobil Ekran Yapısı ve View / ViewGroup Hiyerarşisi",
+      "coreIdea": "Android arayüzleri ağaç (hiyerarşi) yapısında düzenlenmiş görsel bileşenlerden oluşur. Bu yapının en temel yapı taşı olan `View`, ekranda dikdörtgen bir alan kaplayan ve kullanıcıyla etkileşime girebilen tekil bileşenlerdir (metin, düğme, resim gibi). Birden fazla `View` nesnesini kendi içinde barındırıp ekranda nasıl dizileceğini belirleyen kapsayıcı sınıflara ise `ViewGroup` (Layout) adı verilir. Her Android ekranı kök (root) bir `ViewGroup` ile başlar ve içine başka bileşenler veya alt kapsayıcılar eklenerek büyür.",
+      "bulletPoints": [
+        "Mobil ekran tasarımı yapılırken okunabilirlik, tek elle erişilebilirlik, sade hiyerarşi ve farklı ekran boyutlarına uyum temel ilkelerdir.",
+        "`View` sınıfı tüm arayüz bileşenlerinin (`TextView`, `Button`, `ImageView` vb.) atasıdır.",
+        "`ViewGroup` sınıfı da `View` sınıfından türemiştir; bu sayede bir yerleşim düzeninin içine başka bir yerleşim düzeni yerleştirilebilir.",
+        "Gereksiz derecede derin iç içe `ViewGroup` kullanımı ekran çizim performansını düşürdüğünden olabildiğince yalın hiyerarşi kurulmalıdır."
+      ],
+      "examTip": "Yazılı sınavlarda `View` ile `ViewGroup` farkı ve ağaç hiyerarşisi şeması sıkça sorulur; `LinearLayout` gibi düzenlerin `ViewGroup`, `Button` gibi öğelerin `View` olduğunu örnekle açıkla.",
+      "commonMistake": "Bir XML ekran dosyasında kök kapsayıcı (`ViewGroup`) olmadan doğrudan iki `TextView` etiketini alt alta yazıp XML ayrıştırma hatası almak.",
+      "textDiagram": "ANDROID VIEW / VIEWGROUP AĞAÇ HİYERARŞİSİ\n                [ViewGroup: ConstraintLayout]\n                 /            |            \\\n                v             v             v\n      [View: TextView] [View: EditText] [ViewGroup: LinearLayout]\n                                           /               \\\n                                          v                 v\n                                   [View: Button]    [View: Button]"
     },
     {
-      "heading": "Temel Yerleşim Yöneticileri: LinearLayout ve ConstraintLayout",
-      "coreIdea": "Arayüz bileşenlerini ekrana dizmek için ViewGroup adı verilen taşıyıcı yerleşimler (Layout) kullanılır. LinearLayout bileşenleri orientation=\"vertical\" (dikey) veya \"horizontal\" (yatay) olarak tek sıra halinde dizer; layout_weight özelliğiyle kalan boşluğu oransal paylaştırır. ConstraintLayout ise modern Android arayüzlerinin standardıdır: her bileşeni diğer bileşenlere veya ekran kenarlarına (parent) bağlayarak iç içe katman açmadan esnek ve hızlı ekranlar kurar. İç içe çok fazla LinearLayout kullanmak ekran çizimini yavaşlatırken düz bir ConstraintLayout yüksek performans verir.",
-      "examTip": "Uygulama sınavında bir bileşenin genişliğini 'match_parent' (taşıyıcıyı kapla) ile 'wrap_content' (içeriği kadar yer kapla) ve ConstraintLayout'taki '0dp' (bağlantılar arasını doldur) farkıyla bilmen beklenir.",
-      "codeExample": "<!-- LinearLayout ile dikey yerleşim örneği -->\n<LinearLayout\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:orientation=\"vertical\"\n    android:padding=\"16dp\">\n\n    <TextView\n        android:id=\"@+id/txtBaslik\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"@string/giris_baslik\"\n        android:textSize=\"22sp\" />\n\n    <Button\n        android:id=\"@+id/btnGiris\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:layout_marginTop=\"12dp\"\n        android:text=\"Giriş Yap\" />\n</LinearLayout>",
-      "commonMistakes": [
-        "LinearLayout içine birden fazla eleman koyup android:orientation özelliğini yazmayı unutmak (varsayılan horizontal olduğu için elemanlar sağdan taşar).",
-        "ConstraintLayout içinde bir bileşene hem yatay hem dikey kısıtlama (constraint) vermeden bırakmak; çalışma anında bileşen sol üst köşeye (0,0) kayar.",
-        "ScrollView içine birden fazla doğrudan alt bileşen koymak (ScrollView tek bir çocuk kapsayıcı alabilir)."
-      ]
+      "heading": "Ölçü Birimleri (dp, sp) ve Boyutlandırma Özellikleri",
+      "coreIdea": "Android ekosisteminde yüzlerce farklı ekran boyutu ve piksel yoğunluğu (dpi) bulunur. Bileşenlerin boyutlarını ham piksel (`px`) ile vermek küçük yüksek çözünürlüklü ekranlarda öğelerin küçülüp okunmaz olmasına yol açar. Bu sorunu çözmek için genişlik, yükseklik ve boşluklarda yoğunluktan bağımsız piksel anlamına gelen `dp` (density-independent pixel), yazı boyutlarında ise kullanıcının telefon yazı tipi ayarını da dikkate alan `sp` (scale-independent pixel) birimi kullanılır.",
+      "bulletPoints": [
+        "`dp` (dip): Bileşen boyutları (`layout_width`, `layout_height`), `margin` ve `padding` değerleri için standart birimdir.",
+        "`sp`: Yalnızca metin boyutları (`textSize`) için kullanılır; kullanıcı sistem ayarlarından yazıyı büyüttüğünde metin de orantılı büyür.",
+        "`match_parent` bileşeni bulunduğu kapsayıcının tüm genişliğini veya yüksekliğini kaplayacak şekilde uzatır; `wrap_content` ise yalnızca kendi içeriği kadar yer kaplatır.",
+        "`padding` bileşenin kenarı ile kendi içeriği arasındaki iç boşluğu, `margin` ise bileşenin dışındaki diğer öğelerle arasındaki dış boşluğu belirler."
+      ],
+      "examTip": "Sınavlarda `dp` ile `sp` farkı ve `padding` ile `margin` farkı klasik iki sorudur; kutu modelini zihninde canlandırıp 'padding içten, margin dıştan boşluk bırakır' kuralını yaz.",
+      "commonMistake": "Buton genişliğinde `sp` kullanmak ya da metin boyutunu `px` vererek farklı telefonlarda bozuk görünüm oluşturmak.",
+      "textDiagram": "KUTU MODELİ: MARGIN VE PADDING FARKI\n+----------------- Dış Alan (margin) -----------------+\n|  +-------------- Bileşen Sınırı -----------------+  |\n|  |            İç Boşluk (padding)                |  |\n|  |      +-------------------------------+        |  |\n|  |      |   İçerik (Örn: Kaydet Metni)  |        |  |\n|  |      +-------------------------------+        |  |\n|  +-----------------------------------------------+  |\n+-----------------------------------------------------+\nBirim Kuralı: Boyut/Boşluk -> dp  |  Yazı Boyutu -> sp"
     },
     {
-      "heading": "Temel Görsel Bileşenler (Views) ve Form Elemanları",
-      "coreIdea": "Kullanıcıyla etkileşimin temel taşları View bileşenleridir. TextView ekranda sabit veya dinamik metin gösterir; EditText (veya Material TextInputEditText) kullanıcıdan klavye ile veri alır ve inputType=\"number\" veya \"textPassword\" gibi özelliklerle uygun klavyeyi açar. Button ve ImageButton tıklama aksiyonunu başlatır. Seçenek sunmak için tekli seçimde RadioGroup içinde RadioButton, çoklu seçimde CheckBox, açık/kapalı durumlarda Switch kullanılır. Görseller ise ImageView ile ekrana yerleştirilir ve scaleType ile kırpma/sığdırma davranışı ayarlanır.",
-      "examTip": "Sınavda 'Birden fazla seçenekten sadece birinin seçilebilmesi için hangi yapı kullanılır?' sorusunun cevabı RadioGroup + RadioButton; 'Birden çok seçeneğin aynı anda işaretlenebilmesi için hangisi kullanılır?' sorusunun cevabı ise CheckBox'tır.",
-      "codeExample": "<EditText\n    android:id=\"@+id/edtSifre\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"wrap_content\"\n    android:hint=\"Şifrenizi giriniz\"\n    android:inputType=\"textPassword\" />\n\n<RadioGroup\n    android:id=\"@+id/rgAlan\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"wrap_content\">\n    <RadioButton\n        android:id=\"@+id/rbYazilim\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Yazılım Geliştirme\" />\n    <RadioButton\n        android:id=\"@+id/rbAg\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Ağ ve Siber Güvenlik\" />\n</RadioGroup>",
-      "commonMistakes": [
-        "RadioButton elemanlarını RadioGroup içine koymayı unutup tüm seçeneklerin aynı anda seçilebilir hale gelmesine yol açmak.",
-        "EditText bileşeninde hint (ipucu metni) yerine text kullanıp kullanıcının alanı elle silmek zorunda kalmasına neden olmak.",
-        "ImageView veya ImageButton'da erişilebilirlik için contentDescription özelliğini boş bırakmak."
-      ]
+      "heading": "Görünüm Yerleştirme Yöntemleri: XML, Palette ve Java",
+      "coreIdea": "Android Studio'da ekrana arayüz bileşeni eklemenin üç temel yolu vardır. Birinci yöntem `res/layout` altındaki XML dosyasını doğrudan kodlayarak tam denetim sağlamaktır. İkinci yöntem Design görünümündeki Palette panelinden bileşenleri sürükleyip bırakarak (drag & drop) görsel olarak yerleştirmektir; bu işlem arka planda yine XML kodu üretir. Üçüncü yöntem ise bileşen sayısı çalışma zamanında (örneğin veritabanından gelen kayıt adedine göre) belirlendiğinde Java kodu içinde `new` ile nesne oluşturup kapsayıcıya `addView()` ile eklemektir.",
+      "bulletPoints": [
+        "XML yöntemi tasarımı iş mantığından ayırır, okunması ve farklı ekran boyutları için kopyalanması kolaydır.",
+        "Palette sürükle-bırak yöntemi yeni başlayanlar için hızlı prototipleme sunar ve Attributes panelinden özellik düzenlemeyi kolaylaştırır.",
+        "Java ile dinamik görünüm ekleme, çalışma anında kullanıcı etkileşimine göre değişen sayıda buton veya etiket üretmek gerektiğinde tercih edilir.",
+        "Hangi yöntem seçilirse seçilsin Java tarafından erişilecek XML bileşenlerine mutlaka benzersiz bir `android:id=\"@+id/...\"` verilmelidir."
+      ],
+      "examTip": "Uygulama sınavında statik ekranlarda XML/Palette kullanırken, 'butona basıldıkça yeni TextView ekle' gibi dinamik senaryolarda Java kodu ile `addView()` kullanman gerekir.",
+      "commonMistake": "Java ile dinamik olarak `new TextView(this)` oluşturup metnini ayarladıktan sonra kapsayıcı layout'a `addView()` ile eklemeyi unuttuğu için bileşeni ekranda görememek.",
+      "codeExample": "// Java koduyla kapsayıcıya dinamik olarak TextView ekleme\nLinearLayout kapsayici = findViewById(R.id.anaLayout);\n\nTextView bilgiMetni = new TextView(this);\nbilgiMetni.setText(\"Dinamik olarak eklendi\");\nbilgiMetni.setTextSize(18f);\nbilgiMetni.setPadding(16, 16, 16, 16);\n\nkapsayici.addView(bilgiMetni);"
     },
     {
-      "heading": "Listeleme: RecyclerView ve Adapter Mimarisi",
-      "coreIdea": "Mobil uygulamalarda 500 öğrencinin veya 1000 ürünün listesini tek tek TextView ile oluşturmak belleği tüketir ve ekranı dondurur. RecyclerView bu sorunu 'görünüm geri dönüşümü' (ViewHolder) ile çözer: ekrana sığan yalnızca 8-10 satır bellekte tutulur, kullanıcı aşağı kaydırdıkça yukarıdan çıkan satır kutusu yeni verilerle doldurulup alttan tekrar kullanılır. Bu yapının üç ayağı vardır: veri listesi, her satırın tasarımını tutan satır XML'i ve veriyi satır tasarımına bağlayan Adapter (ViewHolder ile birlikte) + LayoutManager (dikey, yatay veya ızgara dizilim).",
-      "examTip": "Yazılılarda 'RecyclerView'da Adapter ve ViewHolder ne işe yarar?' sorusu sık sorulur. Adapter veriyi arayüze bağlayan köprüdür; ViewHolder ise satır içindeki bileşen referanslarını bellekte önbelleğe alarak kaydırmayı akıcı yapar.",
-      "textDiagram": "RECYCLERVIEW ÇALIŞMA MANTIĞI\n[ Veri Listesi: List<Ogrenci> ] ---> [ Adapter ] ---> [ RecyclerView ]\n                                          |               (LayoutManager:\n                                    [ ViewHolder ]         Linear / Grid)\n                             (Satır XML bileşenlerini\n                              önbellekte tutar & yeniler)",
-      "commonMistakes": [
-        "RecyclerView'a LayoutManager (örneğin LinearLayoutManager) atamayı unutup listenin ekranda hiç görünmemesine neden olmak.",
-        "Adapter içindeki getItemCount() metodunda 0 döndürmek ve verilerin neden listelenmediğini aramak.",
-        "Çok sayıda elemanlı liste için RecyclerView yerine LinearLayout içinde elle alt alta satır eklemek."
-      ]
+      "heading": "Temel Görünüm Sınıfları: TextView, EditText ve Button",
+      "coreIdea": "Kullanıcıya bilgi göstermek, kullanıcıdan veri almak ve bir işlemi tetiklemek mobil uygulamaların en temel döngüsüdür. `TextView` yalnızca ekranda metin göstermek için kullanılır. `EditText`, `TextView` sınıfından türeyerek kullanıcının klavyeyle veri girmesine olanak tanır ve `inputType` özelliğiyle klavye türünü (sayı, e-posta, şifre) özelleştirir. `Button` ise dokunulduğunda bir eylemi başlatan tıklanabilir düğmedir ve Java tarafında `setOnClickListener` ile dinlenir.",
+      "bulletPoints": [
+        "`TextView` için en sık kullanılan özellikler `text`, `textSize` (sp), `textColor`, `textStyle` (`bold`/`italic`) ve `gravity` değerleridir.",
+        "`EditText` içinde kullanıcıya ne yazacağını anlatan silik ipucu metni `android:hint` özelliğiyle tanımlanır.",
+        "`EditText` içindeki `android:inputType` değerine `number`, `textEmailAddress` veya `textPassword` verilerek hatalı giriş önlenir.",
+        "`Button` bileşeni Java'da `findViewById(R.id.btnGiris)` ile bağlanır ve tıklama olayı `setOnClickListener` içinde yönetilir."
+      ],
+      "examTip": "`EditText` içinden metin okurken `editAd.getText().toString()` yazıldığını unutma; `getText()` doğrudan `String` değil `Editable` döndürür.",
+      "commonMistake": "`EditText` kutusuna kullanıcıya rehberlik edecek metni `android:hint` yerine `android:text` olarak yazıp kullanıcının her seferinde o yazıyı silmek zorunda kalması.",
+      "codeExample": "<TextView\n    android:id=\"@+id/txtBaslik\"\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    android:text=\"Öğrenci Girişi\"\n    android:textSize=\"20sp\"\n    android:textStyle=\"bold\" />\n\n<EditText\n    android:id=\"@+id/edtNumara\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"wrap_content\"\n    android:hint=\"Okul numaranızı girin\"\n    android:inputType=\"number\" />\n\n<Button\n    android:id=\"@+id/btnGonder\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"wrap_content\"\n    android:text=\"Giriş Yap\" />"
     },
     {
-      "heading": "Tema, Renk Paleti ve Material Design İlkeleri",
-      "coreIdea": "İyi bir mobil arayüz yalnızca çalışmakla kalmaz, tutarlı ve okunaklı olur. Material Design ilkeleri buton boyutlarının parmakla rahat dokunulacak kadar büyük (en az 48dp x 48dp dokunma alanı) olmasını, arka plan ile metin arasında yeterli renk kontrastı bulunmasını ve uygulama genelinde tek bir renk paletinin themes.xml üzerinden yönetilmesini önerir. Ayrıca gece/gündüz modu (Dark Mode) desteği için renklerin doğrudan hex koduyla (#000000) değil, values/colors.xml ve values-night/colors.xml üzerinden semantik isimlerle verilmesi iyi uygulama pratiğidir.",
-      "examTip": "Uygulama projelerinde buton yüksekliğinin en az 48dp seçilmesi ve metinlerin strings.xml, renklerin colors.xml üzerinden bağlanması puan kriteridir.",
-      "codeExample": "<!-- res/values/colors.xml -->\n<resources>\n    <color name=\"ana_renk\">#1565C0</color>\n    <color name=\"yuzey_arka_plan\">#F8FAFC</color>\n    <color name=\"metin_birincil\">#0F172A</color>\n</resources>",
-      "commonMistakes": [
-        "XML tasarımlarında renkleri her bileşene ayrı ayrı hex kodu olarak yapıştırmak.",
-        "Küçücük 24dp ikon butonlara tıklama alanı eklemeyip kullanıcının basmasını zorlaştırmak."
-      ]
+      "heading": "Görsel, Seçim ve İlerleme Bileşenleri: ImageView, CheckBox, ProgressBar",
+      "coreIdea": "Metin ve düğmelere ek olarak zengin bir mobil deneyim sunmak için görseller, onay kutuları ve yükleme göstergeleri kullanılır. `ImageView`, `res/drawable` klasöründeki resim veya vektör simgeleri ekranda görüntüler ve `scaleType` özelliğiyle görselin çerçeveye nasıl sığacağını ayarlar. `CheckBox`, kullanıcının birden fazla seçeneği bağımsız olarak işaretleyip kaldırabilmesini sağlar. `ProgressBar` ise indirme veya veri yükleme gibi zaman alan işlemlerde kullanıcıya sürecin devam ettiğini görsel olarak bildirir.",
+      "bulletPoints": [
+        "`ImageView` bileşeninde görsel kaynağı `android:src=\"@drawable/logo\"` ile atanır; erişilebilirlik için `android:contentDescription` eklenmelidir.",
+        "`scaleType` özelliği (`centerCrop`, `fitCenter`, `fitXY`) görselin en-boy oranını koruyarak veya kırparak sığdırılmasını yönetir.",
+        "`CheckBox` durumunu Java'da kontrol etmek için `isChecked()` metodu, XML'de başlangıç durumu için `android:checked=\"true\"` kullanılır.",
+        "`ProgressBar` varsayılan olarak dönen daire biçimindedir; yatay çubuk görünümü için `Widget.AppCompat.ProgressBar.Horizontal` stili ve `max`/`progress` değerleri verilir."
+      ],
+      "examTip": "Sınavda `CheckBox` ile `RadioButton` arasındaki temel fark sorulabilir: `CheckBox` aynı anda birden çok bağımsız seçime izin verirken, `RadioGroup` içindeki `RadioButton` yalnızca tek seçime izin verir.",
+      "commonMistake": "`ImageView` içine çok yüksek çözünürlüklü ham fotoğraf koyup `scaleType` ayarlamamak veya `CheckBox` durumunu `getText()` ile kontrol etmeye çalışmak.",
+      "codeExample": "<ImageView\n    android:id=\"@+id/imgLogo\"\n    android:layout_width=\"120dp\"\n    android:layout_height=\"120dp\"\n    android:src=\"@drawable/ic_launcher_foreground\"\n    android:scaleType=\"centerCrop\"\n    android:contentDescription=\"Uygulama logosu\" />\n\n<CheckBox\n    android:id=\"@+id/chkBeniHatirla\"\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    android:text=\"Beni hatırla\" />\n\n<ProgressBar\n    android:id=\"@+id/pbYukleme\"\n    style=\"?android:attr/progressBarStyleHorizontal\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"wrap_content\"\n    android:max=\"100\"\n    android:progress=\"65\" />"
+    },
+    {
+      "heading": "Layout Çeşitleri: ConstraintLayout ve LinearLayout",
+      "coreIdea": "Bileşenlerin ekranda nasıl konumlanacağını seçilen `Layout` (ViewGroup) belirler. Android Studio'nun varsayılan düzeni olan `ConstraintLayout`, her bileşeni ekran kenarlarına veya diğer bileşenlere yatay ve dikey kısıtlarla (constraints) bağlayarak iç içe kapsayıcıya gerek kalmadan karmaşık ve performanslı ekranlar oluşturur. `LinearLayout` ise içindeki tüm bileşenleri `orientation` özelliğine göre tek bir eksende ya yatay (`horizontal`) ya da dikey (`vertical`) sırayla dizer.",
+      "bulletPoints": [
+        "`ConstraintLayout` içindeki her bileşenin çalışma zamanında ekranın sol üstüne kaymaması için en az bir yatay ve bir dikey kısıta sahip olması gerekir.",
+        "`ConstraintLayout`'ta `0dp` (match_constraint) genişlik veya yükseklik verildiğinde bileşen bağlandığı kısıtların arasını tam doldurur.",
+        "`LinearLayout` içinde `android:orientation=\"vertical\"` öğeleri alt alta, `horizontal` ise yan yana sıralar.",
+        "`LinearLayout`'ta `android:layout_weight` özelliği kullanılarak kalan boşluk bileşenler arasında oransal olarak (örneğin 1:2) paylaştırılır."
+      ],
+      "examTip": "Sınavda `LinearLayout` ile oransal paylaşım sorulursa `layout_weight` kullanıldığında ilgili eksendeki boyutun (`layout_width` veya `layout_height`) `0dp` yapılmasının en verimli yol olduğunu belirt.",
+      "commonMistake": "`ConstraintLayout` tasarımında bileşeni sürükleyip bıraktıktan sonra kısıt (ok/yay) eklemeyi unutmak; ön izlemede yerinde görünse de emülatörde (0,0) noktasına yığılır.",
+      "codeExample": "<LinearLayout\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"wrap_content\"\n    android:orientation=\"horizontal\"\n    android:padding=\"12dp\">\n\n    <Button\n        android:id=\"@+id/btnIptal\"\n        android:layout_width=\"0dp\"\n        android:layout_height=\"wrap_content\"\n        android:layout_weight=\"1\"\n        android:text=\"İptal\" />\n\n    <Button\n        android:id=\"@+id/btnKaydet\"\n        android:layout_width=\"0dp\"\n        android:layout_height=\"wrap_content\"\n        android:layout_weight=\"2\"\n        android:text=\"Kaydet\" />\n</LinearLayout>"
+    },
+    {
+      "heading": "Layout Çeşitleri: RelativeLayout ve FrameLayout",
+      "coreIdea": "Bazı ekran tasarımlarında bileşenleri birbirine göre bağıl konumlandırmak veya birden fazla katmanı üst üste bindirmek gerekir. `RelativeLayout`, içindeki öğeleri kapsayıcı kenarlarına (`alignParentTop`, `centerInParent`) ya da başka bir bileşenin kimliğine göre (`below`, `toEndOf`) konumlandırır. `FrameLayout` ise en hafif yerleşim düzenlerinden biridir; tek bir bileşeni barındırmak (örneğin Fragment alanı) veya bir fotoğrafın üstüne metin etiketi/yükleme simgesi bindirmek gibi katmanlı görünümler için kullanılır.",
+      "bulletPoints": [
+        "`RelativeLayout` içinde konum ilişkileri `@id/digerBilesen` referansıyla kurulur (`android:layout_below=\"@id/txtBaslik\"` gibi).",
+        "Günümüzde karmaşık bağıl yerleşimlerde `ConstraintLayout` daha esnek ve performanslı olduğu için `RelativeLayout`'ın yerini büyük ölçüde almıştır.",
+        "`FrameLayout` içine eklenen bileşenler XML sırasına göre üst üste çizilir; en altta yazılan bileşen en üst katmanda görünür.",
+        "`FrameLayout` içinde öğelerin köşelere veya ortaya hizalanması `android:layout_gravity` özelliğiyle yapılır."
+      ],
+      "examTip": "Bir görselin sağ alt köşesine rozet veya metin bindirmek gibi üst üste (Z-ekseni) yerleştirme sorularında doğru cevap her zaman `FrameLayout` düzenidir.",
+      "commonMistake": "`FrameLayout` içine birden fazla `Button` ekleyip `layout_gravity` vermediği için tüm butonların sol üst köşede üst üste binip birbirini kapatması.",
+      "codeExample": "<FrameLayout\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"200dp\">\n\n    <ImageView\n        android:id=\"@+id/imgKapak\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\"\n        android:scaleType=\"centerCrop\"\n        android:src=\"@drawable/ic_launcher_background\"\n        android:contentDescription=\"Kapak görseli\" />\n\n    <TextView\n        android:id=\"@+id/txtEtiket\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_gravity=\"bottom|end\"\n        android:padding=\"12dp\"\n        android:text=\"Yeni Duyuru\"\n        android:textSize=\"16sp\" />\n</FrameLayout>"
     }
   ],
   "quickCheck": [
     {
-      "question": "Android arayüz tasarımında bir TextView'in yazı boyutunu belirlerken kullanıcının cihaz ayarlarındaki yazı tipi ölçeklendirme tercihine uyum sağlaması için hangi ölçü birimi kullanılmalıdır?",
+      "question": "Android ekran tasarımında yazı tipi boyutlarının (`textSize`) kullanıcının sistem yazı ölçeği ayarına duyarlı olması için hangi ölçü birimi kullanılmalıdır?",
       "options": [
         "px",
         "dp",
         "sp",
-        "pt"
+        "mm"
       ],
       "correctIndex": 2,
-      "explanation": "sp (Scale-independent Pixel) hem ekran yoğunluğunu hem de kullanıcının sistem ayarlarındaki yazı büyütme/küçültme tercihini dikkate aldığı için metin boyutlarında kullanılır."
+      "explanation": "`sp` (scale-independent pixel) hem ekran piksel yoğunluğunu hem de kullanıcının cihazdaki yazı boyutu tercihini dikkate aldığı için metin boyutlarında kullanılır."
     },
     {
-      "question": "Bir ConstraintLayout içinde yerleştirilen bir butonun çalışma anında ekranın sol üst köşesine (0,0 noktasına) yapışmasının en yaygın nedeni nedir?",
+      "question": "Bir `Button` bileşeninin kenar çizgisi ile içindeki yazı arasındaki boşluğu artırmak isteyen bir öğrenci hangi XML özelliğini değiştirmelidir?",
       "options": [
-        "Butonun text özelliğinin boş bırakılması",
-        "Butona yatay ve dikey hizalama kısıtlamalarının (constraint) tanımlanmamış olması",
-        "Buton yüksekliğinin wrap_content seçilmesi",
-        "Arka plan renginin belirtilmemesi"
+        "android:layout_margin",
+        "android:padding",
+        "android:layout_weight",
+        "android:orientation"
       ],
       "correctIndex": 1,
-      "explanation": "ConstraintLayout içindeki her bileşen en az bir yatay ve bir dikey kısıtlamaya sahip olmalıdır; aksi halde derleyici uyarısı verir ve çalışma zamanında (0,0) konumuna yerleşir."
+      "explanation": "`padding` bileşenin kenarı ile kendi içeriği arasındaki iç boşluğu belirler; `margin` ise bileşenin dışındaki öğelerle arasındaki dış mesafedir."
     },
     {
-      "question": "Bir kayıt formunda kullanıcının 'Ödeme Yöntemi' olarak Nakit, Kredi Kartı veya Havale seçeneklerinden yalnızca birini seçebilmesi için hangi bileşen kombinasyonu kullanılmalıdır?",
+      "question": "Kullanıcının yalnızca sayısal veri girebilmesi ve kutu boşken 'Yaşınızı giriniz' ipucunun görünmesi için `EditText` üzerinde hangi iki özellik birlikte kullanılmalıdır?",
       "options": [
-        "Üç adet bağımsız CheckBox",
-        "Bir RadioGroup içine yerleştirilmiş üç adet RadioButton",
-        "Üç adet bağımsız TextView",
-        "Bir ImageView ve bir Button"
+        "android:text ve android:src",
+        "android:hint ve android:inputType=\"number\"",
+        "android:checked ve android:gravity",
+        "android:scaleType ve android:max"
       ],
       "correctIndex": 1,
-      "explanation": "Aynı RadioGroup kapsayıcısı içindeki RadioButton bileşenleri birbirini dışlar; kullanıcı aynı anda yalnızca birini seçebilir."
+      "explanation": "`android:hint` kutu boşken silik ipucu metni gösterir, `android:inputType=\"number\"` ise klavyeyi sayısal girişe sınırlar."
     },
     {
-      "question": "RecyclerView ile büyük bir ürün listesini ekrana basarken hem bellek tüketimini düşüren hem de kaydırma performansını artıran temel mekanizma nedir?",
+      "question": "Bir `ConstraintLayout` içine eklenen `Button` ön izleme ekranında ortada görünmesine rağmen emülatörde çalıştırıldığında sol üst köşeye kaymaktadır. Bunun en olası sebebi nedir?",
       "options": [
-        "Tüm 1000 satırı başlangıçta bellekte ayrı ayrı oluşturup gizlemek",
-        "Ekran dışına çıkan satır görünümlerini ViewHolder aracılığıyla yeni veriler için yeniden kullanmak",
-        "Verileri ImageView içine çizim olarak kaydetmek",
-        "Her satır için ayrı bir Activity başlatmak"
+        "Butona `android:text` özelliği verilmemiştir.",
+        "Butonun yatay ve dikey kısıt (constraint) bağlantıları tanımlanmamıştır.",
+        "Projede `Gradle Scripts` dosyası eksiktir.",
+        "Buton yüksekliği `wrap_content` olarak ayarlanmıştır."
       ],
       "correctIndex": 1,
-      "explanation": "RecyclerView yalnızca ekranda görünen satırlar ve birkaç tampon satır kadar ViewHolder oluşturur; kaydırma sırasında çıkan görünümleri yeni verilerle geri dönüştürür."
+      "explanation": "`ConstraintLayout` içindeki her bileşen en az bir yatay ve bir dikey kısıt ile bağlanmalıdır; kısıtsız bileşenler çalışma anında (0,0) noktasına yani sol üst köşeye yerleşir."
     },
     {
-      "question": "Bir XML yerleşim dosyasında <Button> bileşenine android:padding=\"16dp\" ve android:layout_margin=\"16dp\" yazıldığında aralarındaki fark nedir?",
+      "question": "Bir ürün fotoğrafının tam üzerine, sağ üst köşeye 'İndirim' etiketi yerleştirmek için en uygun yerleşim düzeni (`ViewGroup`) hangisidir?",
       "options": [
-        "padding butonun içindeki yazı ile kenarlık arasındaki boşluğu; layout_margin ise butonun dışındaki komşu bileşenlerle olan boşluğu belirler.",
-        "padding yalnızca yatay, layout_margin yalnızca dikey boşluk bırakır.",
-        "İkisi tamamen aynı etkiyi yapar; sadece farklı Android sürümleri için yazılır.",
-        "layout_margin butonun metin boyutunu büyütür, padding rengini değiştirir."
+        "LinearLayout",
+        "FrameLayout",
+        "CheckBox",
+        "ProgressBar"
       ],
-      "correctIndex": 0,
-      "explanation": "Padding bileşenin iç boşluğunu (içerik ile kenar arası), margin ise bileşenin dış boşluğunu (diğer elemanlar veya kapsayıcı kenarı ile arası) tanımlar."
+      "correctIndex": 1,
+      "explanation": "`FrameLayout` içine eklenen bileşenleri katmanlar halinde üst üste çizdiği için fotoğraf üstüne etiket veya yükleme göstergesi bindirmede en uygun kapsayıcıdır."
     }
   ]
 }

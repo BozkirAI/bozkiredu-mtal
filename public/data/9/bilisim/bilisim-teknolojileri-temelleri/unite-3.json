@@ -4,121 +4,169 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Bilişim Teknolojilerinin Temelleri",
   "unitNumber": 3,
-  "title": "İşletim Sistemleri, Dosya Yönetimi ve Sanallaştırma",
-  "estimatedMinutes": 30,
+  "title": "Donanım Birimleri",
+  "estimatedMinutes": 40,
   "summaryCards": [
     {
-      "heading": "İşletim Sisteminin Görevleri ve Çekirdek (Kernel)",
-      "coreIdea": "İşletim sistemi (OS), donanım kaynaklarını yöneten ve uygulama yazılımlarının çalışması için düzenli bir ortam sunan temel sistem yazılımıdır. En alt katmanda bulunan çekirdek (kernel), işlemci zamanlaması (hangi programın ne kadar CPU kullanacağı), RAM bellek tahsisi, G/Ç aygıt erişimi ve dosya sistemi güvenliğinden sorumludur. Kullanıcılar sisteme grafik arayüz (GUI) veya komut satırı (CLI) üzerinden komut verir; kabuk (shell) bu komutları çekirdeğin anlayacağı sistem çağrılarına dönüştürür.",
-      "examTip": "Yazılılarda 'İşletim sisteminin 4 temel görevi nedir?' sorusu sık gelir: Süreç (işlem) yönetimi, bellek yönetimi, dosya/depolama yönetimi ve donanım/G-Ç aygıt yönetimi maddelerini eksiksiz yaz.",
-      "textDiagram": "[ Kullanıcı (GUI / Terminal) ]\n              |\n              v\n[ Kabuk (Shell: Explorer / Bash / PowerShell) ]\n              |\n              v\n[ Çekirdek (Kernel): CPU, Bellek, Dosya, Sürücü Yönetimi ]\n              |\n              v\n[ Fiziksel Donanım: CPU, RAM, Disk, Ağ Kartı ]",
-      "commonMistakes": [
-        "Web tarayıcısı veya ofis paketini işletim sistemi sanmak; bunlar işletim sistemi üzerinde çalışan uygulama yazılımlarıdır.",
-        "CLI (komut satırı) arayüzünün sadece eski sistemlerde kaldığını düşünmek; sunucu yönetimi ve otomasyonda CLI çok daha hızlı ve etkilidir.",
-        "Kernel (çekirdek) ile masaüstü ortamını (GUI) karıştırmak; çekirdek donanımı yönetir, masaüstü ise görsel pencere katmanıdır."
-      ]
+      "heading": "Statik Elektrik (ESD) Güvenliği ve Kasa İçi Çalışma Kuralları",
+      "coreIdea": "İnsan vücudunda yürüme, sürtünme veya sentetik kıyafetler nedeniyle biriken elektrostatik yükün elektronik bileşenlere ani boşalmasına Elektrostatik Deşarj (ESD) denir. İnsanın parmağıyla hissedebilmesi için birkaç bin voltluk boşalma gerekirken, işlemci ve RAM gibi hassas mikroçipler yalnızca 30–100 voltluk görünmez bir boşalmayla bile kalıcı hasar görebilir veya gizli arıza oluşturabilir. Bu yüzden kasa içi donanım montajı ve bakımında iş güvenliği ve ESD kuralları her adımdan önce gelir.",
+      "bulletPoints": [
+        "Kasa kapağını açmadan önce bilgisayarı kapat, fişi prizden çek ve anakarttaki kondansatörlerin boşalması için güç düğmesine 5 saniye basılı tut.",
+        "Antistatik bileklik ve antistatik çalışma matı kullan; bileklik yoksa kasanın boyasız metal gövdesine dokunarak vücuttaki statik yükü boşalt.",
+        "RAM, ekran kartı ve anakart gibi bileşenleri asla altın pinlerinden veya devre elemanlarından tutma; yalnızca yalıtımlı kenarlarından kavra.",
+        "Yedek donanım parçalarını çıplak masa üstüne veya halı/kumaş zeminlere değil, antistatik (ESD) koruyucu poşetlere yerleştir."
+      ],
+      "examTip": "Atölye uygulama sınavlarında ilk puanlama adımı güvenliktir: 'Fişi çek -> güç düğmesiyle artık yükü boşalt -> antistatik bileklik tak -> parçayı kenarından tut' sırasını mutlaka uygula.",
+      "commonMistake": "Bilgisayarın yalnızca Windows üzerinden kapatıldığını görüp fişi çekmeden kasa içine el sokmak; anakart üzerinde hâlâ bekleme (standby) voltajı dolaşır ve kısa devreye yol açar.",
+      "textDiagram": "KASA İÇİ MONTAJ GÜVENLİK PROTOKOLÜ (ESD)\n\n  [1. Gücü Kes]  --->  [2. Yükü Boşalt]  --->  [3. ESD Koruması]  --->  [4. Doğru Tutuş]\n  Fişi prizden         Güç tuşuna 5 sn         Antistatik bileklik      Kartları yalnızca\n  tamamen çıkar        basıp kondansatörü      veya boyasız metal       kenarlarından tut,\n                       boşalt                  gövdeye temas            pinlere dokunma"
     },
     {
-      "heading": "Dosya Sistemleri (FAT32, exFAT, NTFS, ext4) ve MBR/GPT",
-      "coreIdea": "Bir diske veri yazılmadan önce bölümleme tablosu (MBR veya GPT) oluşturulur ve bölümler bir dosya sistemiyle biçimlendirilir. FAT32 eski cihazlarla uyumludur ancak tek seferde en fazla 4 GB boyutunda dosya saklayabilir. exFAT bu 4 GB sınırını kaldırır ve taşınabilir flash belleklerde çok kullanılır. NTFS, Windows'un standart dosya sistemidir; dosya izinleri, şifreleme ve günlükleme (journaling) sunar. Linux dağıtımlarında ise genellikle ext4 tercih edilir.",
-      "examTip": "Sınavların favori vaka sorusu: '64 GB'lık USB bellekte 30 GB boş yer var ama 5 GB'lık ISO dosyası kopyalanamıyor, nedeni nedir?' Cevap: Bellek FAT32 ile biçimlendirilmiştir ve 4 GB tek dosya sınırına takılmıştır; çözüm exFAT veya NTFS'e dönüştürmektir.",
-      "textDiagram": "+------------+-------------------+-----------------+------------------------------+\n| Dosya Sist.| Maks. Tek Dosya   | Varsayılan OS   | Öne Çıkan Özellik            |\n+------------+-------------------+-----------------+------------------------------+\n| FAT32      | 4 GB              | Tüm OS / Cihaz  | Geniş uyumluluk, izin yok    |\n| exFAT      | Çok büyük (EB)    | Win / macOS     | Flash bellekler için ideal   |\n| NTFS       | Çok büyük (TB+)   | Windows         | Erişim izinleri, günlükleme  |\n| ext4       | 16 TB             | Linux           | Kararlılık, POSIX izinleri   |\n+------------+-------------------+-----------------+------------------------------+",
-      "commonMistakes": [
-        "Disk biçimlendirme (format) işleminin yalnızca boş alanı temizlediğini sanmak; biçimlendirme bölümdeki tüm verilerin erişim tablosunu siler.",
-        "2 TB üzerindeki bir diskte eski MBR bölümleme kullanıp kapasitenin geri kalanını kullanamamak; modern sistemlerde GPT seçilmelidir.",
-        "USB belleği NTFS yapıp Linux veya televizyon gibi cihazlarda her zaman sorunsuz yazma izni alacağını varsaymak."
-      ]
+      "heading": "Anakart Yapısı ve İşlemciler (CPU)",
+      "coreIdea": "Anakart, bilgisayarın içindeki tüm bileşenlerin takıldığı ve birbiriyle veri-güç alışverişi yaptığı temel baskılı devre kartıdır; üzerindeki yonga seti (chipset) veri trafiğini koordine eder. Anakartın merkezindeki sokete yerleşen Merkezi İşlem Birimi (CPU) ise program komutlarını okuyup çözen ve hesaplamaları yürüten beynidir. Bir işlemcinin performansı yalnızca saat hızına (GHz) değil, çekirdek sayısına, iş parçacığı (thread) desteğine, önbellek (L1/L2/L3) kapasitesine ve mimari nesline birlikte bağlıdır.",
+      "bulletPoints": [
+        "Anakart form faktörleri (ATX, Micro-ATX, Mini-ITX) kartın fiziksel boyutunu ve genişleme yuvası sayısını belirler; kasa ile uyumlu seçilmelidir.",
+        "Anakart üzerindeki temel yuvalar: CPU soketi (LGA/AM serisi), DIMM (RAM) yuvaları, PCIe genişleme yuvaları, M.2 NVMe ve SATA portları ile ayarları saklayan CMOS pilidir.",
+        "CPU üç ana iç birimden oluşur: Aritmetik Mantık Birimi (ALU), Kontrol Birimi (CU) ve veriyi anlık tutan en hızlı kaydediciler (Register).",
+        "Önbellek (Cache) hız sıralaması L1 > L2 > L3 şeklindedir; işlemci ısısını soğutucuya aktarmak için temas yüzeyine ince katman termal macun sürülür."
+      ],
+      "examTip": "Yazılılarda işlemci ve anakart uyumu sorulduğunda 'CPU soket tipi ve yonga seti uyumu'nu, işlemci iç yapısında ise 'ALU + Kontrol Birimi + Kaydediciler' üçlüsünü mutlaka yaz.",
+      "commonMistake": "Yalnızca GHz değeri daha yüksek olan eski bir işlemcinin, daha fazla çekirdek ve yeni mimariye sahip modern bir işlemciden her zaman hızlı olduğunu sanmak.",
+      "textDiagram": "ANAKART VE CPU TEMEL BAĞLANTI ŞEMASI\n\n                    +-------------------------------+\n                    |         İŞLEMCİ (CPU)         |\n                    |  [ALU]  [Kontrol]  [L1/L2/L3] |\n                    +---------------+---------------+\n                                    |\n       +----------------------------+----------------------------+\n       v                            v                            v\n  [RAM (DIMM)]               [PCIe x16 Yuvası]             [Yonga Seti / Chipset]\n  Çift Kanal Bellek          Ekran Kartı (GPU)             /      |        \\\n                                                      [M.2/SATA] [USB/Ses] [Ağ/BIOS]"
     },
     {
-      "heading": "Komut Satırı (CLI) ile Dosya ve Dizin Yönetimi",
-      "coreIdea": "Dizin (klasör) yapısı ağaç düzenindedir. Bir dosyaya ulaşmak için kök dizinden başlayan tam adresi yazarsak buna mutlak yol (absolute path: C:\\Dersler\\not.txt veya /home/ogrenci/not.txt), bulunduğumuz klasöre göre tarif edersek buna göreceli yol (relative path: ./not.txt veya ../yedek) denir. Komut satırından hızlıca klasör oluşturmak, kopyalamak veya dosya listelemek atölye çalışmalarında zaman kazandırır.",
-      "examTip": "Yazılılarda Windows ve Linux temel komut eşleştirmeleri sorulur: listeleme (dir / ls), dizin değiştirme (cd), klasör oluşturma (mkdir), silme (del / rm) ve bulunulan dizini görme (cd / pwd) komutlarını ezberle.",
-      "codeExample": "# --- WINDOWS CMD / POWERSHELL ---\ncd C:\\Atolye              # Mutlak yolla dizine geç\nmkdir Proje9              # Yeni klasör oluştur\ndir                       # İçeriği listele\ncopy rapor.txt ..\\Yedek\\  # Üst dizindeki Yedek klasörüne kopyala\n\n# --- LINUX BASH ---\npwd                       # Bulunulan tam yolu yazdır\nmkdir -p proje9/src       # İç içe klasör oluştur\nls -la                    # Gizli dosyalar dahil ayrıntılı listele\ncp rapor.txt ../yedek/    # Göreceli yolla kopyala",
-      "commonMistakes": [
-        "Klasör veya dosya adında boşluk varken tırnak işareti kullanmamak (örneğin `cd \"Yeni Klasor\"` yerine `cd Yeni Klasor` yazmak).",
-        "Windows'ta yol ayracı olarak ters eğik çizgi (`\\`), Linux'ta ise düz eğik çizgi (`/`) kullanıldığını karıştırmak.",
-        "Göreceli yolda bir üst klasöre çıkmak için `..` yerine tek nokta `.` (mevcut klasör) yazmak."
-      ]
+      "heading": "Bellekler (RAM/ROM) ve Disk Sürücüler (HDD, SSD, NVMe)",
+      "coreIdea": "Bilgisayarda veriler hız ve kalıcılık ihtiyacına göre farklı bellek katmanlarında saklanır. RAM (Rastgele Erişimli Bellek), o anda çalışan işletim sistemi ve programları tutan çok hızlı ancak elektrik kesildiğinde içeriği silinen geçici bellektir; ROM (Yalnızca Okunabilir Bellek) ise açılış yazılımı olan BIOS/UEFI gibi kalıcı temel kodları barındırır. Dosyaların uzun süreli depolandığı disk sürücüler ise mekanik diskli HDD'den, yarı iletken SATA SSD'ye ve doğrudan PCIe hattından ultra yüksek hıza ulaşan M.2 NVMe SSD'ye doğru evrilmiştir.",
+      "bulletPoints": [
+        "RAM geçicidir (volatile): Ana bellek olarak DRAM (DDR4/DDR5), işlemci önbelleğinde ise çok daha hızlı SRAM kullanılır; iki eş modülle Çift Kanal (Dual Channel) performans artırır.",
+        "ROM kalıcıdır (non-volatile): Bilgisayar kapansa bile veriyi korur; günümüzde güncellenebilir EEPROM / Flash ROM yapısında anakart üstünde bulunur.",
+        "HDD (Sabit Disk) dönen manyetik plakalar ve okuma-yazma kafasıyla çalışır; uygun maliyetle yüksek kapasite sunar ancak darbelere duyarlı ve yavaştır (5400/7200 RPM).",
+        "SATA SSD mekanik parça içermediği için sessiz ve hızlıdır (~550 MB/sn); M.2 NVMe SSD ise PCIe veri yolunu kullanarak 3500–7000+ MB/sn hızlara çıkar."
+      ],
+      "examTip": "Bellek hiyerarşisini en hızlıdan en yavaşa sıralama soruları klasiktir: Kaydedici (Register) > Önbellek (L1/L2/L3) > RAM > M.2 NVMe SSD > SATA SSD > HDD.",
+      "commonMistake": "RAM kapasitesi ile disk depolama alanını (ör. 16 GB RAM ile 512 GB SSD) birbirine karıştırmak; RAM çalışma masasıdır, SSD ise dosyaların kalıcı durduğu dolaptır.",
+      "textDiagram": "DEPOLAMA VE BELLEK HIZ PİRAMİDİ\n\n              /\\        En Hızlı & En Küçük (Geçici)\n             /  \\       1. CPU Register & L1/L2/L3 Cache\n            /----\\      2. RAM (DDR4 / DDR5)  --> Geçici\n           /------\\     3. M.2 NVMe SSD       --> Kalıcı (3500-7000+ MB/sn)\n          /--------\\    4. SATA SSD           --> Kalıcı (~550 MB/sn)\n         /__________\\   5. HDD (Mekanik)      --> Kalıcı (~120-200 MB/sn)"
     },
     {
-      "heading": "İşletim Sistemi Kurulumu ve Önyükleme (Boot)",
-      "coreIdea": "Bilgisayara temiz bir işletim sistemi kurmadan önce önemli kullanıcı verileri harici bir diske yedeklenmelidir. Ardından resmi kaynaktan indirilen ISO kalıp dosyası, önyüklenebilir (bootable) bir USB belleğe yazdırılır; UEFI sistemlerde GPT bölüm düzeni seçilir. Bilgisayar açılırken Boot Menu kısayoluyla USB bellekten başlatılır, kurulum yapılacak disk bölümü seçilir, kullanıcı hesabı ve bölge ayarları yapılandırılır.",
-      "examTip": "Uygulama sınavında UEFI + GPT ve Legacy BIOS + MBR eşleşmesi mutlaka kontrol edilir. Ayrıca 'Secure Boot' özelliğinin kurulum USB'siyle uyumunu bilmek puan kazandırır.",
-      "textDiagram": "1. Veri Yedeği Al  --->  2. ISO İndir & USB Yazdır (UEFI/GPT)\n                                      |\n                                      v\n4. Disk Bölümü Seç <---  3. Boot Menüden USB'yi Başlat\n        |\n        v\n5. Kurulum Tamamla -> Sürücüler ve Güncellemeleri Yükle",
-      "commonMistakes": [
-        "ISO dosyasını USB belleğe doğrudan kopyala-yapıştır ile atarak bilgisayarın o USB'den açılmasını beklemek (Rufus vb. araçla yazdırılmalıdır).",
-        "Kurulum ekranında yanlışlıkla yedeklerin bulunduğu D: disk bölümünü silip biçimlendirmek.",
-        "Kurulum biter bitmez ağ ve ekran kartı sürücülerini kontrol etmeden sistemin tamamen hazır olduğunu sanmak."
-      ]
+      "heading": "RAID Teknolojisi (RAID 0, 1, 5 ve 10)",
+      "coreIdea": "RAID (Bağımsız Disklerin Yedekli Dizisi), birden fazla fiziksel diski tek bir mantıksal depolama birimi gibi birleştirerek performansı, veri güvenliğini (hata toleransını) veya her ikisini birden artıran teknolojidir. Sunucularda ve kritik iş istasyonlarında tek bir diskin bozulmasıyla sistemin çökmesini önlemek için yaygın olarak kullanılır. Hangi RAID seviyesinin seçileceği; hız, kullanılabilir kapasite, maliyet ve kaç diskin arızasına dayanılacağı dengesine göre belirlenir.",
+      "bulletPoints": [
+        "RAID 0 (Şeritleme / Striping — en az 2 disk): Veriyi disklere bölerek yazar; okuma/yazma hızı ve kapasite en yüksektir ancak hata toleransı SIFIRDIR, 1 disk bozulursa tüm veri gider.",
+        "RAID 1 (Aynalama / Mirroring — en az 2 disk): Aynı veriyi iki diske birebir kopyalar; 1 disk bozulsa sistem çalışır ancak toplam kapasitenin yarısı kullanılır.",
+        "RAID 5 (Pariteli Şeritleme — en az 3 disk): Veri ve eşlik (parity) bilgisini disklere dağıtır; 1 disk bozulmasına dayanır, kullanılabilir kapasite (N - 1) disk kadardır.",
+        "RAID 10 (1+0 — en az 4 disk): Önce diskleri aynalar sonra şeritler; hem yüksek hız hem güçlü hata toleransı sunar ancak toplam kapasitenin yarısını verir."
+      ],
+      "examTip": "Yazılılarda en sık çıkan tablo sorusudur: En az disk sayısı ve hata toleransı -> RAID 0 (2 disk, 0 hata), RAID 1 (2 disk, 1 hata), RAID 5 (3 disk, 1 hata), RAID 10 (4 disk, her grupta 1 hata).",
+      "commonMistake": "RAID yapısının yedekleme (backup) yerine geçtiğini düşünmek; RAID yalnızca donanımsal disk arızasına karşı kesintisiz çalışmayı sağlar, yanlışlıkla silinen dosyayı veya fidye yazılımını engellemez.",
+      "textDiagram": "TEMEL RAID SEVİYELERİ KARŞILAŞTIRMASI\n\n  Seviye   Min. Disk   Yöntem           Kapasite    Disk Arızası Toleransı\n  ------   ---------   --------------   ---------   ----------------------\n  RAID 0      2        Şeritleme        %100        YOK (1 disk = veri kaybı)\n  RAID 1      2        Aynalama         %50         1 disk bozulabilir\n  RAID 5      3        Parite + Şerit   (N-1)/N     1 disk bozulabilir\n  RAID 10     4        Ayna + Şerit     %50         Aynı grupta olmamak üzere 2'ye kadar"
     },
     {
-      "heading": "Sanallaştırma (Virtualization) ve Sanal Makine Yönetimi",
-      "coreIdea": "Sanallaştırma, tek bir fiziksel bilgisayarın (Host) donanım kaynaklarını bölerek üzerinde birden fazla bağımsız sanal işletim sistemi (Guest) çalıştırma teknolojisidir. Bu işi yöneten yazılıma Hypervisor denir: Tip-1 hypervisor doğrudan donanım üzerine kurulur (sunucularda), Tip-2 hypervisor ise mevcut işletim sisteminin içine uygulama gibi kurulur (VirtualBox, VMware Workstation). Sanal makine oluştururken işlemcide sanallaştırma desteğinin (Intel VT-x / AMD-V) BIOS'tan açık olması ve test öncesi Anlık Görüntü (Snapshot) alınması atölyede büyük kolaylık sağlar.",
-      "examTip": "Yazılıda Tip-1 ile Tip-2 hypervisor farkı ve Snapshot'ın amacı çok sorulur: Snapshot'ın sistem ayarı bozulduğunda saniyeler içinde eski çalışma durumuna dönmek için alındığını belirt.",
-      "textDiagram": "   TİP-1 (Bare-Metal)                 TİP-2 (Hosted)\n+---------+  +---------+          +---------+  +---------+\n| Guest 1 |  | Guest 2 |          | Guest 1 |  | Guest 2 |\n+---------+  +---------+          +---------+  +---------+\n|      Hypervisor      |          | VirtualBox / VMware  |\n+----------------------+          +----------------------+\n|   Fiziksel Donanım   |          | Host OS (Win/Linux)  |\n+----------------------+          +----------------------+\n                                  |   Fiziksel Donanım   |\n                                  +----------------------+",
-      "codeExample": "# Windows'ta donanım sanallaştırma (VT-x / AMD-V) desteğinin aktif olup olmadığını kontrol etme\nsysteminfo | findstr /I \"Hyper-V Virtualization\"\n\n# Linux'ta CPU sanallaştırma bayrağını (vmx veya svm) kontrol etme\ngrep -E -c \"(vmx|svm)\" /proc/cpuinfo",
-      "commonMistakes": [
-        "8 GB RAM'i olan ana bilgisayarda sanal makineye 7 GB RAM ayırıp hem ana makineyi hem sanal makineyi kilitlemek.",
-        "BIOS üzerinden Intel VT-x / AMD-V özelliğini açmadan 64-bit sanal makine başlatmaya çalışıp hata almak.",
-        "Sanal makine üzerindeki Snapshot'ı fiziksel disk yedeği (backup) sanmak; ana sanal disk dosyası silinirse snapshot tek başına kurtarma sağlamaz."
-      ]
+      "heading": "Ekran Kartı, Ses Kartı, Ağ Kartı, Kasa ve Güç Kaynağı (PSU)",
+      "coreIdea": "Bilgisayarın görüntü işleme, ses dönüşümü ve ağ iletişimi görevlerini üstlenen genişleme birimleri anakarta entegre (dahili) veya PCIe yuvasına takılan harici kartlar hâlinde bulunur. Tüm bu kasa içi bileşenleri fiziksel darbelerden koruyan ve serin tutan yapı bilgisayar kasası, şebekeden gelen 220V alternatif akımı (AC) donanımların ihtiyaç duyduğu hassas doğru akım (DC) voltajlarına çeviren birim ise güç kaynağıdır (PSU).",
+      "bulletPoints": [
+        "Ekran Kartı (GPU), 3B grafik, video işleme ve yapay zekâ hesaplamalarında binlerce paralel çekirdek ve kendi yüksek hızlı belleği (VRAM) ile çalışır.",
+        "Ses Kartı dijital veriyi hoparlör için analog sese (DAC), mikrofondan gelen analog sesi dijital veriye (ADC) dönüştürür; Ağ Arabirim Kartı (NIC) kablolu (RJ-45) veya kablosuz ağ bağlantısı kurar.",
+        "Bilgisayar kasaları (Full/Mid/Mini Tower) anakart boyutuna göre seçilir; önden serin hava alıp arka-üstten sıcak havayı atan doğru fan akışı bileşen ömrünü uzatır.",
+        "Güç Kaynağı (PSU), anakart ve donanımlara 3.3V, 5V ve 12V DC enerji sağlar; 80 Plus (Bronze/Gold/Platinum) sertifikası yüksek enerji verimliliğini ve daha az ısı kaybını gösterir."
+      ],
+      "examTip": "PSU seçiminde toplam bileşen güç tüketiminin üstünde yeterli Watt payı bırakılması gerektiğini ve 80 Plus sertifikasının enerji verimliliğini ifade ettiğini sınavda net belirt.",
+      "commonMistake": "Güç kaynağının 24-pin anakart kablosunu takıp işlemciye özel 4/8-pin EPS güç kablosunu takmayı unutmak; bu durumda fanlar dönse bile bilgisayar hiç görüntü vermez.",
+      "textDiagram": "GÜÇ KAYNAĞI (PSU) VE KASA HAVA AKIŞI\n\n  [220V AC Priz] ===> [ PSU (80 Plus) ] ===> +12V (CPU, GPU, Fan)\n                                        ===> +5V  (USB, Disk Mantık)\n                                        ===> +3.3V (Anakart Yonga, M.2)\n\n  KASA HAVA AKIŞI:  Serin Hava (Ön Fanlar) ===> [CPU / GPU] ===> Sıcak Hava (Arka & Üst Egzoz)"
+    },
+    {
+      "heading": "Dış Donanım Birimleri: Giriş, Çıkış ve Giriş/Çıkış Aygıtları",
+      "coreIdea": "Kullanıcı ile bilgisayar arasındaki köprüyü kuran ve kasa dışından bağlanan çevre aygıtlarına dış donanım birimleri denir. Bu birimler veri akışının yönüne göre üç grupta sınıflandırılır: Dış dünyadan bilgisayara komut ve veri aktaranlar Giriş Birimleri, bilgisayarın işlediği sonuçları kullanıcıya görüntü, ses veya baskı olarak sunanlar Çıkış Birimleri, her iki yönde birden veri alışverişi yapabilenler ise Giriş/Çıkış (G/Ç) Birimleridir.",
+      "bulletPoints": [
+        "Giriş birimleri: Klavye, fare, tarayıcı (scanner), mikrofon, web kamerası, barkod/karekod okuyucu, parmak izi okuyucu ve grafik çizim tableti.",
+        "Çıkış birimleri: Monitör (IPS/VA/OLED panel, çözünürlük, yenileme hızı Hz ve tepki süresi ms), yazıcı (lazer, mürekkep püskürtmeli, termal, 3B), hoparlör ve projeksiyon.",
+        "Giriş ve Çıkış (G/Ç) birimleri: Dokunmatik ekran/etkileşimli tahta, çok fonksiyonlu yazıcı (yazıcı+tarayıcı), mikrofonlu kulaklık, harici disk ve USB bellek.",
+        "İş ihtiyacına göre doğru çevre birimi seçilir: Yüksek hacimli ofis metin baskısında tonerli lazer yazıcı, fotoğraf baskısında mürekkep püskürtmeli, fiş baskısında termal yazıcı avantajlıdır."
+      ],
+      "examTip": "Sınıflandırma sorularında özellikle 'Giriş/Çıkış' örneklerine dikkat et: Dokunmatik ekran hem görüntü verir (çıkış) hem dokunuşu algılar (giriş); aynı şekilde USB bellek ve akıllı tahta da G/Ç birimidir.",
+      "commonMistake": "Tarayıcıyı (scanner) çıkış birimi veya yazıcıyı (printer) giriş birimi olarak karıştırmak; kâğıttan bilgisayara aktaran tarayıcı GİRİŞ, bilgisayardan kâğıda aktaran yazıcı ÇIKIŞ birimidir.",
+      "textDiagram": "DIŞ DONANIM VERİ AKIŞ YÖNÜ\n\n  [GİRİŞ BİRİMLERİ]         [BİLGİSAYAR KASASI]         [ÇIKIŞ BİRİMLERİ]\n  Klavye, Fare, Mikrofon  ----->  (CPU / RAM)  ----->   Monitör, Yazıcı, Hoparlör\n  Tarayıcı, Kamera                                      Projeksiyon, 3B Yazıcı\n                                      ^\n                                      |  (Çift Yönlü: GİRİŞ / ÇIKIŞ)\n                                      v\n                     Dokunmatik Ekran, USB Bellek, Çok Fonksiyonlu Yazıcı"
+    },
+    {
+      "heading": "Tak Çalıştır (PnP) Aygıtları ve Bağlantı Noktası Türleri",
+      "coreIdea": "Tak Çalıştır (Plug and Play — PnP) teknolojisi, bir dış donanım bilgisayarın bağlantı noktasına takıldığında işletim sisteminin aygıtı otomatik algılayıp uygun sürücüyü yükleyerek yeniden başlatma gerekmeden kullanıma hazır hâle getirmesini sağlar. Çevre birimlerinin veri, görüntü, ses veya ağ iletimini eksiksiz yapabilmesi için her bağlantı noktasının (port) fiziksel biçimini ve taşıdığı sinyal türünü tanımak atölye uygulamalarında büyük hız kazandırır.",
+      "bulletPoints": [
+        "USB-A (dikdörtgen klasik), USB-C (ters-düz takılabilen simetrik modern port); USB 3.x portları genellikle mavi renktedir ve USB 2.0'a göre çok daha yüksek veri hızı sunar.",
+        "Thunderbolt ve gelişmiş USB-C portları tek kablodan yüksek hızlı veri, 4K/8K görüntü çıkışı ve yüksek Watt güç aktarımı (Power Delivery) yapabilir.",
+        "Görüntü portları: VGA yalnızca eski analog görüntü taşır; HDMI dijital görüntü + sesi birlikte taşır; DisplayPort (DP) yüksek yenileme hızlı monitörlerde ve çoklu ekranlarda tercih edilir.",
+        "RJ-45 kablolu Ethernet ağ bağlantısı, 3.5 mm ses jakları ise analog hoparlör/kulaklık (genellikle yeşil) ve mikrofon (genellikle pembe) bağlantısı içindir."
+      ],
+      "examTip": "Port eşleştirme sorularında: 'HDMI = Dijital Görüntü + Ses', 'DisplayPort = Yüksek Hz Dijital Görüntü + Ses', 'VGA = Yalnızca Analog Görüntü', 'RJ-45 = Kablolu Ağ' farklarını mutlaka bil.",
+      "commonMistake": "Harici ekran kartı takılı bir kasada monitör kablosunu yanlışlıkla anakartın arka panelindeki görüntü portuna takmak; harici kart varken görüntü kablosu doğrudan ekran kartına bağlanmalıdır.",
+      "textDiagram": "TEMEL BAĞLANTI NOKTALARI ÖZET TABLOSU\n\n  Port Türü      Sinyal / Görev                  Öne Çıkan Özellik\n  ------------   -----------------------------   ---------------------------------\n  USB-C / 3.x    Veri + Güç (+ Görüntü)          Simetrik takış, yüksek hız, PnP\n  HDMI           Dijital Görüntü + Ses           TV, monitör, projeksiyon standardı\n  DisplayPort    Dijital Görüntü + Ses           Yüksek Hz, kilitlemeli uç\n  VGA (15-pin)   Analog Görüntü (Ses yok)        Eski nesil, mavi konnektör\n  RJ-45          Kablolu Ağ (Ethernet)           8 pinli mandallı ağ girişi"
+    },
+    {
+      "heading": "Elektronik Atık (E-Atık) Yönetimi ve Sağlamlık Testleri",
+      "coreIdea": "Kullanım ömrünü tamamlamış, bozulmuş veya teknolojisi eskimiş tüm elektrikli ve elektronik cihazlara Elektronik Atık (E-Atık) denir. Bilgisayar bileşenleri bir yandan kurşun, cıva, kadmiyum ve bromlu alev geciktiriciler gibi toprağı ve yeraltı sularını zehirleyen tehlikeli maddeler, diğer yandan altın, bakır ve nadir toprak elementleri gibi geri kazanılabilir değerli metaller içerir. Bu nedenle arızalı donanımlar asla evsel çöpe atılmamalı; önce sağlamlık testinden geçirilerek çalışan parçalar yeniden kullanılmalı, kullanım dışı kalanlar lisanslı geri dönüşüm merkezlerine teslim edilmelidir.",
+      "bulletPoints": [
+        "E-atık grupları: Bilişim ve telekomünikasyon ekipmanları (PC, telefon, switch), ekran/monitörler, pil ve bataryalar ile küçük-büyük elektrikli aletlerdir.",
+        "Atık hiyerarşisi: Önce azaltma ve onarım/yeniden kullanım (eğitim atölyesinde parça değerlendirme), mümkün değilse güvenli geri dönüşüm ve bertaraf.",
+        "E-atık sağlamlık testleri: Gözle fiziksel inceleme (yanık izi, şişmiş kondansatör, kırık pin), güç kaynağı voltaj testi (PSU tester/multimetre), RAM bellek testi ve disk sağlık (S.M.A.R.T.) kontrolü.",
+        "Geri dönüşüme veya başka bir kullanıcıya verilecek disk ve telefonlardaki kişisel veriler, sıradan silme yerine güvenli veri imhası yöntemleriyle kalıcı olarak temizlenmelidir."
+      ],
+      "examTip": "Yazılılarda e-atık yönetiminin iki yönünü mutlaka birlikte yaz: 1) Ağır metallerin (kurşun, cıva, kadmiyum) çevreye sızmasını önlemek, 2) Altın/bakır gibi değerli hammaddeleri ekonomiye geri kazandırmak.",
+      "commonMistake": "Eski bir sabit diski yalnızca 'Sil' tuşuyla boşaltıp geri dönüşüme vermek veya şişmiş bir lityum bataryayı normal çöp kutusuna atmak; hem veri sızıntısı hem de yangın riski doğurur.",
+      "textDiagram": "E-ATIK DEĞERLENDİRME VE SAĞLAMLIK TESTİ AKIŞI\n\n  [Kullanım Dışı Cihaz] --> [1. Görsel İnceleme: Yanık / Şişmiş Kondansatör / Pil]\n                                          |\n                                          v\n                            [2. Sağlamlık Testi: PSU / RAM / Disk / Ekran]\n                                     /                  \\\n                           (Parça Sağlam)          (Onarılamaz / Hurda)\n                                 |                          |\n                                 v                          v\n                       [Veri Temizliği &]         [Güvenli Veri İmhası &]\n                       [Yeniden Kullanım]         [Lisanslı E-Atık Geri Dönüşümü]"
     }
   ],
   "quickCheck": [
     {
-      "question": "Bir öğrenci 32 GB kapasiteli USB belleğinde 22 GB boş alan bulunmasına rağmen 4,8 GB boyutundaki bir kurulum dosyasını belleğe kopyalarken 'Dosya hedef dosya sistemi için çok büyük' uyarısı alıyor. Bu sorunun nedeni ve çözümü nedir?",
+      "question": "Bir öğrenci bilgisayar kasasının kapağını açıp yeni RAM modülü takmadan önce ilk olarak hangi güvenlik adımını uygulamalıdır?",
       "options": [
-        "USB bellek NTFS ile biçimlendirilmiştir; FAT32'ye dönüştürülmelidir",
-        "USB bellek FAT32 ile biçimlendirilmiştir; veriler yedeklenip exFAT veya NTFS ile biçimlendirilmelidir",
-        "USB portu 2.0 hızındadır; USB 3.0 portuna takılmalıdır",
-        "Dosya uzantısı .zip olmadığı için işletim sistemi engellemektedir"
+        "Bilgisayar çalışırken hızlıca RAM yuvasının mandallarını açmak",
+        "Bilgisayarı kapatıp fişi prizden çekmek, artık elektriği boşaltmak ve statik elektrik önlemi almak",
+        "RAM modülünün altın temas pinlerini ıslak mendille silmek",
+        "Anakartın CMOS pilini penseyle yerinden sökmek"
       ],
       "correctIndex": 1,
-      "explanation": "FAT32 dosya sistemi tek parça halinde en fazla 4 GB boyutundaki dosyaları destekler. 4,8 GB'lık dosyayı kopyalamak için bellek exFAT veya NTFS olarak biçimlendirilmelidir."
+      "explanation": "Kasa içi müdahalede fişin çekilmesi, kondansatörlerdeki artık yükün boşaltılması ve antistatik (ESD) önlem alınması hem kullanıcı güvenliğini hem donanım sağlığını korur."
     },
     {
-      "question": "İşletim sisteminin doğrudan donanımla iletişim kuran, işlemci zamanlamasını ve bellek tahsisini yöneten çekirdek katmanına ne ad verilir?",
+      "question": "Bir sunucuda 3 adet 2 TB'lık disk ile hem yüksek okuma performansı elde edilmek hem de bu disklerden herhangi biri bozulduğunda veri kaybı yaşanmadan çalışmaya devam edilmek istenmektedir. En uygun RAID seviyesi ve kullanılabilir alan nedir?",
       "options": [
-        "Shell (Kabuk)",
-        "Kernel",
-        "Hypervisor",
-        "Registry"
-      ],
-      "correctIndex": 1,
-      "explanation": "Kernel (çekirdek), işletim sisteminin merkezidir; donanım kaynaklarını, süreçleri, belleği ve sistem çağrılarını doğrudan yönetir."
-    },
-    {
-      "question": "Komut satırında şu anda `C:\\Ogrenciler\\9A` klasörü içinde bulunan bir öğrenci, yalnızca `..\\9B\\liste.txt` ifadesini kullanarak bir dosyaya erişmek istediğinde hangi yol türünü kullanmış olur?",
-      "options": [
-        "Mutlak yol (Absolute path)",
-        "Ağ yolu (UNC path)",
-        "Göreceli yol (Relative path)",
-        "Kök yol (Root path)"
+        "RAID 0 — 6 TB kullanılabilir alan",
+        "RAID 1 — 6 TB kullanılabilir alan",
+        "RAID 5 — 4 TB kullanılabilir alan",
+        "RAID 10 — 6 TB kullanılabilir alan"
       ],
       "correctIndex": 2,
-      "explanation": "Başında sürücü harfi veya kök `/` bulunmayan, bulunulan konuma göre `..` (bir üst dizin) gibi referanslar içeren yollar göreceli (relative) yoldur."
+      "explanation": "RAID 5 en az 3 diskle kurulur, parite dağılımı sayesinde 1 disk arızasına dayanır ve kullanılabilir toplam kapasitesi (N - 1) disk yani 2 x 2 TB = 4 TB olur."
     },
     {
-      "question": "Atölyede VirtualBox kullanarak sanal makineye Linux kuracak olan bir öğrenci, kurulum sırasında tehlikeli bir sistem yapılandırması denemeden önce eski haline kolayca dönebilmek için hangi özelliği kullanmalıdır?",
+      "question": "Aşağıdaki donanım birimlerinden hangisi bilgisayara hem veri girişi hem de veri çıkışı yapabilen Giriş/Çıkış (G/Ç) birimine örnektir?",
       "options": [
-        "Anlık Görüntü (Snapshot)",
-        "Disk Birleştirme (Defragment)",
-        "BIOS Sıfırlama (Clear CMOS)",
-        "Güvenli Mod (Safe Mode)"
+        "Yalnızca lazer yazıcı",
+        "Barkod okuyucu",
+        "Standart hoparlör",
+        "Dokunmatik etkileşimli tahta"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dokunmatik etkileşimli tahta, ekranda görüntü göstererek çıkış, dokunma komutlarını algılayarak giriş işlevini aynı anda yerine getirir."
+    },
+    {
+      "question": "Hem dijital görüntüyü hem de dijital sesi tek bir kablo üzerinden monitöre veya televizyona iletebilen modern bağlantı noktası aşağıdakilerden hangisidir?",
+      "options": [
+        "HDMI",
+        "VGA",
+        "RJ-45",
+        "3.5 mm mikrofon jakı"
       ],
       "correctIndex": 0,
-      "explanation": "Snapshot (Anlık Görüntü), sanal makinenin o andaki disk ve durum bilgisini kaydeder; hata yapıldığında tek tıkla o noktaya geri dönmeyi sağlar."
+      "explanation": "HDMI (ve DisplayPort) tek kablo üzerinden yüksek çözünürlüklü dijital görüntü ile dijital sesi birlikte aktarır; VGA ise yalnızca analog görüntü taşır."
     },
     {
-      "question": "VirtualBox veya VMware Workstation gibi bir sanallaştırma yazılımını Windows işletim sisteminin üzerine normal bir program gibi kurduğumuzda kullandığımız yapı hangi sınıfa girer?",
+      "question": "Okul atölyesinde bozuk olduğu düşünülen eski masaüstü bilgisayarların e-atık sürecinde ilk olarak sağlamlık testinden geçirilmesinin temel amacı nedir?",
       "options": [
-        "Tip-1 (Bare-Metal) Hypervisor",
-        "Tip-2 (Hosted) Hypervisor",
-        "Salt Okunur Bellek (ROM)",
-        "Dosya Sistemi Sürücüsü"
+        "Tüm parçaları doğrudan evsel çöpe atmak için ağırlığını ölçmek",
+        "Hâlâ çalışan bileşenleri yeniden kullanıma kazandırıp yalnızca arızalı parçaları lisanslı geri dönüşüme yönlendirmek",
+        "Disklerdeki eski kişisel dosyaları herkesin erişimine açmak",
+        "Bilgisayar kasasının rengini değiştirmek"
       ],
       "correctIndex": 1,
-      "explanation": "Mevcut bir ana işletim sistemi (Host OS) üzerinde uygulama olarak çalışan sanallaştırma katmanlarına Tip-2 (Hosted) Hypervisor denir."
+      "explanation": "E-atık sağlamlık testleri, çalışır durumdaki RAM, disk veya güç kaynağı gibi parçaların yeniden kullanılmasını sağlayarak atık miktarını azaltır ve çevreyi korur."
     }
   ]
 }

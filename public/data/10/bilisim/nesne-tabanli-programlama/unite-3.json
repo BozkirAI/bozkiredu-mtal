@@ -4,117 +4,191 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Nesne Tabanlı Programlama",
   "unitNumber": 3,
-  "title": "Kalıtım, Çok Biçimlilik ve Arayüzler",
-  "estimatedMinutes": 35,
+  "title": "Sınıflar (Class)",
+  "estimatedMinutes": 45,
   "summaryCards": [
     {
-      "heading": "Kalıtım (Inheritance) ve 'base' Anahtar Sözcüğü",
-      "coreIdea": "Kalıtım, var olan bir temel sınıfın (base class) ortak özellik ve metotlarını yeni bir alt sınıfa (derived class) iki nokta ':' işaretiyle aktararak kod tekrarını önleme yöntemidir. Alt sınıf, üst sınıfın 'public' ve 'protected' üyelerini doğrudan devralır; 'private' üyelere ise doğrudan erişemez. Alt sınıftan nesne üretildiğinde önce üst sınıfın yapıcı metodu çalışır; parametreli üst sınıf yapıcısına veri göndermek için 'base(...)' kullanılır.",
-      "examTip": "Kalıtım zincirinde yapıcı metotların çalışma sırası (önce temel sınıf, sonra alt sınıf) klasik yazılılarda sıkça sorulur.",
-      "codeExample": "class Kisi\n{\n    public string Ad { get; set; }\n    public Kisi(string ad)\n    {\n        Ad = ad;\n    }\n}\n\nclass Ogretmen : Kisi\n{\n    public string Brans { get; set; }\n    public Ogretmen(string ad, string brans) : base(ad)\n    {\n        Brans = brans;\n    }\n}",
-      "textDiagram": "  [ Kisi (Temel Sınıf) ]\n    + Ad : string\n           ^\n           | (kalıtım alır: \":\")\n  [ Ogretmen (Alt Sınıf) ]\n    + Brans : string",
-      "commonMistakes": [
-        "C# dilinde bir sınıfın virgülle ayırarak birden fazla sınıftan kalıtım alabileceğini sanmak (tek sınıftan kalıtım desteklenir).",
-        "Üst sınıfta yalnızca parametreli yapıcı metot varken alt sınıfta ': base(...)' çağrısını yazmayı unutmak."
-      ]
+      "heading": "NTP Temel Prensipleri, Sınıf (Class) ve Nesne (Object) Oluşturma",
+      "coreIdea": "Yordamsal programlamada kodlar büyüdükçe veriler ile bu verileri işleyen fonksiyonlar birbirinden kopar ve bakım zorlaşır; Nesne Tabanlı Programlama (NTP) ise gerçek dünyadaki varlıkları verileri (özellikler) ve davranışlarıyla (metotlar) tek bir paket halinde modelleyerek bu sorunu çözer. NTP dört temel prensip üzerine kuruludur: Soyutlama (Abstraction), Kapsülleme (Encapsulation), Kalıtım (Inheritance) ve Çok Biçimlilik (Polymorphism). C# dilinde bir varlığın şablonunu tanımlamak için 'class' anahtar sözcüğü kullanılır; bu şablondan 'new' anahtar sözcüğüyle bellekte üretilen her somut örneğe ise nesne (object) denir. Örneğin 'Araba' bir sınıftır; kırmızı renkli 2024 model belirli bir araç ise o sınıftan üretilmiş bir nesnedir.",
+      "bulletPoints": [
+        "Sınıf bellekte şablon/plan görevi görür; 'Ogrenci ogr1 = new Ogrenci();' satırı ile Heap bellekte bağımsız bir nesne örneği oluşturulur.",
+        "Aynı sınıftan istenildiği kadar nesne üretilebilir ve her nesne kendi alanlarında birbirinden bağımsız değerler taşır.",
+        "Bir nesnenin üyelerine (alan, özellik, metot) nokta (.) operatörü kullanılarak erişilir.",
+        "NTP sayesinde kod tekrarı azalır, ekip çalışması kolaylaşır ve büyük projeler modüler hale gelir."
+      ],
+      "examTip": "Yazılı sınavlarda NTP'nin dört temel ilkesini (Soyutlama, Kapsülleme, Kalıtım, Çok Biçimlilik) sayma ve sınıf ile nesne arasındaki farkı gerçek hayat örneğiyle açıklama sıkça sorulur.",
+      "commonMistake": "Bir sınıf tipinde değişken tanımlayıp ('Ogrenci ogr;') 'new Ogrenci()' ile nesne örneği oluşturmadan alanlarına erişmeye çalışarak NullReferenceException hatası almak.",
+      "codeExample": "// Sınıf tanımı ve bu sınıftan iki bağımsız nesne üretme\nclass Ogrenci\n{\n    public int Numara;\n    public string AdSoyad;\n\n    public string BilgiVer()\n    {\n        return $\"{Numara} - {AdSoyad}\";\n    }\n}\n\n// Form veya metot içinde nesne oluşturma\nOgrenci ogr1 = new Ogrenci();\nogr1.Numara = 101;\nogr1.AdSoyad = \"Deniz Aksoy\";\n\nOgrenci ogr2 = new Ogrenci { Numara = 102, AdSoyad = \"Mert Demir\" };",
+      "textDiagram": "Sınıf (Şablon) ---> Nesneler (Örnekler):\n\n   [ class Ogrenci ] (Plan)\n    |- Numara\n    |- AdSoyad\n    +- BilgiVer()\n          |\n     +----+----+\n     |         |\n  (new)     (new)\n     v         v\n[ ogr1 ]   [ ogr2 ]\n 101        102\n Deniz      Mert"
     },
     {
-      "heading": "Çok Biçimlilik (Polymorphism): virtual ve override",
-      "coreIdea": "Çok biçimlilik, aynı metot çağrısının farklı alt sınıf nesnelerinde farklı davranışlar sergilemesidir. Bunu sağlamak için temel sınıftaki metot 'virtual' ile işaretlenir; alt sınıflar ise bu metodu kendi ihtiyacına göre 'override' anahtar sözcüğüyle yeniden yazar. Böylece temel sınıf tipindeki bir listede farklı alt sınıf nesneleri tutulup aynı metot çağrıldığında her nesne kendi sürümünü çalıştırır.",
-      "examTip": "Temel sınıf referansı üzerinden alt sınıf nesnesi tutulduğunda 'override' yapılmışsa alt sınıfın, 'new' ile gizlenmişse temel sınıfın metodu çalışır; bu ayrımı mutlaka bil.",
-      "codeExample": "class Sekil\n{\n    public virtual double AlanHesapla() => 0;\n}\n\nclass Kare : Sekil\n{\n    public double Kenar { get; set; }\n    public override double AlanHesapla() => Kenar * Kenar;\n}\n\n// Çok biçimli kullanım:\nSekil s = new Kare { Kenar = 5 };\nConsole.WriteLine(s.AlanHesapla()); // Çıktı: 25",
-      "commonMistakes": [
-        "Temel sınıfa 'virtual' yazmadan alt sınıfta 'override' yapmaya çalışıp derleme hatası almak.",
-        "Metodun adını aynı yazıp 'override' anahtar sözcüğünü unutmak (metot ezme yerine metot gizleme gerçekleşir)."
-      ]
+      "heading": "Kapsülleme (Encapsulation), Erişim Belirleyiciler ve Alanlar (Fields)",
+      "coreIdea": "Kapsülleme (Encapsulation), bir sınıfın iç verilerini dışarıdan gelecek kontrolsüz ve hatalı değişikliklere karşı koruma ilkesidir; tıpkı bir ilacın kapsül içinde korunması gibi veriler gizlenir ve yalnızca kontrollü kapılardan erişime açılır. Sınıf içinde veri tutan değişkenlere alan (field) denir ve iyi bir tasarımda alanlar dış dünyaya kapalı (private) tutulur. Hangi kodların bir sınıfa veya sınıf üyesine erişebileceğini ise Erişim Belirleyiciler (Access Modifiers) belirler: 'public' her yerden, 'private' yalnızca kendi sınıfı içinden, 'protected' kendi sınıfı ve ondan türeyen alt sınıflardan, 'internal' ise yalnızca aynı proje (assembly) içinden erişime izin verir.",
+      "bulletPoints": [
+        "Bir sınıf üyesine (alan, özellik, metot) erişim belirleyici yazılmazsa varsayılan değeri 'private' olur.",
+        "Bir sınıfın (class) başına erişim belirleyici yazılmazsa varsayılan değeri 'internal' olur.",
+        "protected internal belirleyicisi hem aynı proje içinden hem de başka projelerdeki türemiş sınıflardan erişim sağlar.",
+        "Alanlar (fields) doğrudan public yapılırsa örneğin bir yaş alanına -25 gibi anlamsız bir değerin atanması engellenemez."
+      ],
+      "examTip": "Sınavlarda dört temel erişim belirleyicinin (public, private, protected, internal) kapsam tablosu ve varsayılan erişim belirleyiciler mutlaka sorulur.",
+      "commonMistake": "Kapsülleme uygulamadan tüm alanları public bırakmak ya da private bir alana başka bir formdan doğrudan erişmeye çalışıp erişim hatası (inaccessible due to its protection level) almak.",
+      "codeExample": "// Erişim belirleyiciler ve private alan kullanımı\npublic class BankaHesabi\n{\n    private decimal bakiye;       // Sadece BankaHesabi içinden erişilir\n    protected string hesapTuru;   // Bu sınıf ve alt sınıflar erişir\n    internal string subeKodu;     // Aynı proje içinden erişilir\n    public string HesapSahibi;    // Her yerden erişilir\n\n    public void ParaYatir(decimal tutar)\n    {\n        if (tutar > 0) bakiye += tutar; // Kontrollü güncelleme\n    }\n}",
+      "textDiagram": "Erişim Belirleyiciler Kapsam Tablosu:\n+-----------+------------+------------+------------+-------------+\n| Belirleyici| Aynı Sınıf| Alt Sınıf  | Aynı Proje | Diğer Proje |\n+-----------+------------+------------+------------+-------------+\n| private   |    Evet    |   Hayır    |   Hayır    |    Hayır    |\n| protected |    Evet    |   Evet     |   Hayır*   |    Hayır*   |\n| internal  |    Evet    |   Evet**   |   Evet     |    Hayır    |\n| public    |    Evet    |   Evet     |   Evet     |    Evet     |\n+-----------+------------+------------+------------+-------------+\n(*Sadece türeyen sınıflar erişir, **Aynı proje içinde)"
     },
     {
-      "heading": "Soyut Sınıflar (abstract) ve Mühürlü Sınıflar (sealed)",
-      "coreIdea": "Bazı temel sınıflar sadece diğer sınıflara ortak çatı olmak için tasarlanır ve tek başına nesnesi üretilmez; bunlar 'abstract class' olarak tanımlanır. Soyut sınıf içindeki 'abstract' metotların gövdesi (kod bloğu) yoktur, ancak kalıtım alan somut alt sınıflar bu metotları 'override' etmek zorundadır. Tam tersi olarak kalıtım alınmasını istemediğimiz sınıfları ise 'sealed' anahtar sözcüğüyle mühürleriz.",
-      "examTip": "Yazılılarda 'abstract' bir sınıftan 'new' ile doğrudan nesne oluşturulamayacağını ve gövdesiz soyut metotların alt sınıfta zorunlu olarak ezileceğini belirt.",
-      "codeExample": "abstract class OdemeYontemi\n{\n    public abstract void Ode(double tutar); // Gövdesi yok\n}\n\nsealed class NakitOdeme : OdemeYontemi\n{\n    public override void Ode(double tutar)\n    {\n        Console.WriteLine($\"{tutar} TL nakit ödendi.\");\n    }\n}\n// OdemeYontemi o = new OdemeYontemi(); // HATA: abstract sınıftan nesne üretilmez!",
-      "commonMistakes": [
-        "Normal (abstract olmayan) bir sınıfın içine gövdesiz 'abstract' metot yazmaya çalışmak.",
-        "Bir 'abstract' sınıftan 'new' ile nesne türetmeye çalışmak."
-      ]
+      "heading": "Özellikler (Properties): get/set, Salt Okunur ve Salt Yazılır Yapılar",
+      "coreIdea": "Private olarak gizlenen alanlara dışarıdan güvenli ve denetimli biçimde erişmek için Özellikler (Properties) kullanılır. Bir özellik dışarıdan bakıldığında alan gibi görünür ancak arka planda değer okunurken çalışan 'get' bloğu ile değer atanırken çalışan 'set' bloğunu barındırır; dışarıdan gelen yeni veri set bloğunda 'value' anahtar sözcüğüyle yakalanır. Bu sayede atama öncesinde aralık kontrolü, büyük harfe çevirme veya hata engelleme gibi kurallar kolayca yazılabilir. Ayrıca yalnızca get bloğu yazılarak Sadece Okunabilir (Read-Only) veya yalnızca set bloğu yazılarak Sadece Yazılabilir (Write-Only) özellikler tasarlanabilir.",
+      "bulletPoints": [
+        "get bloğu return ile bir değer döndürür; set bloğu ise dışarıdan atanan değeri 'value' anahtar sözcüğü üzerinden denetleyip private alana yazar.",
+        "Özel bir kontrol gerekmiyorsa 'public string Ad { get; set; }' biçiminde otomatik uygulanan özellik (auto-property) tanımlanabilir.",
+        "Sadece okunabilir özellik (yalnızca get veya private set) dışarıdan değiştirilemez; örneğin bir dikdörtgenin Alan özelliği hesaplanarak döndürülür.",
+        "Sadece yazılabilir özellik (yalnızca set) dışarıdan okunamaz; örneğin parola atama senaryolarında kullanılır."
+      ],
+      "examTip": "Yazılılarda set bloğundaki 'value' anahtar kelimesinin görevi, salt okunur (read-only) özelliğin nasıl yazıldığı ve get/set ile kapsülleme örneği sıkça istenir.",
+      "commonMistake": "Özelliğin get veya set bloğu içinde private alan (_not) yerine özelliğin kendi adını (Not) kullanarak sonsuz özyineleme (StackOverflowException) oluşturmak.",
+      "codeExample": "// Kapsüllü property, salt okunur ve salt yazılır özellik örnekleri\nclass DersNotu\n{\n    private int _puan;\n    private string _gizliSifre;\n\n    public int Puan\n    {\n        get { return _puan; }\n        set\n        {\n            if (value >= 0 && value <= 100) _puan = value;\n            else _puan = 0; // Geçersiz değer engellendi\n        }\n    }\n\n    public bool GectiMi { get { return _puan >= 50; } } // Sadece okunabilir\n    public string Sifre { set { _gizliSifre = value; } } // Sadece yazılabilir\n}",
+      "textDiagram": "Property (Özellik) Kapsülleme Mekanizması:\n\nDış Kod: ders.Puan = 85;  --[value=85]-->  [ set { kontrol et } ] --> [ private _puan ]\n                                                                             |\nDış Kod: int p = ders.Puan; <---[ 85 ]---  [ get { return _puan } ] <--------+"
     },
     {
-      "heading": "Arayüzler (Interfaces) ve Çoklu Yetenek Kazandırma",
-      "coreIdea": "Arayüz (interface), bir sınıfın mutlaka uygulaması gereken metot ve özellik sözleşmesini tanımlar. İsimleri geleneksel olarak 'I' harfiyle başlar (IYazdirilabilir gibi). C# bir sınıfın birden fazla sınıftan kalıtım almasına izin vermese de, bir sınıf virgülle ayırarak istediği kadar arayüzü uygulayabilir. Arayüzler içinde alan (field) ve yapıcı metot bulunmaz; sınıfa 'ne yapabileceğini' kazandırır.",
-      "examTip": "Soyut sınıf ile arayüz farkı sınavların gözde sorusudur: sınıf en fazla 1 abstract sınıftan türeyebilir ama birden çok interface uygulayabilir.",
-      "codeExample": "interface IYazdirilabilir\n{\n    void Yazdir();\n}\n\ninterface IKayedilebilir\n{\n    void Kaydet();\n}\n\nclass Fatura : IYazdirilabilir, IKayedilebilir\n{\n    public void Yazdir() => Console.WriteLine(\"Fatura yazdırıldı.\");\n    public void Kaydet() => Console.WriteLine(\"Fatura kaydedildi.\");\n}",
-      "textDiagram": "+--------------------+----------------------+----------------------+\n| Özellik            | Abstract Class       | Interface            |\n+--------------------+----------------------+----------------------+\n| Çoklu Kalıtım      | Hayır (en fazla 1)   | Evet (sınırsız)      |\n| Yapıcı Metot       | Olabilir             | Olamaz               |\n| Alan (Field)       | Olabilir             | Olamaz               |\n| Gövdeli Metot      | Olabilir             | Varsayılan sözleşme  |\n+--------------------+----------------------+----------------------+",
-      "commonMistakes": [
-        "Arayüzdeki bir metodun imzasını sınıf içinde uygularken 'public' yazmayı unutmak.",
-        "Arayüz içine normal değişken alanı (private int x;) veya yapıcı metot eklemeye çalışmak."
-      ]
+      "heading": "Metotlar: Parametre Türleri, return ve Aşırı Yükleme (Overloading)",
+      "coreIdea": "Metotlar, belirli bir görevi yerine getiren ve ihtiyaç duyuldukça tekrar çağrılabilen sınıf içi kod bloklarıdır. Geriye değer döndürmeyen metotlar 'void' ile tanımlanır; değer döndüren metotlar ise dönüş türünü belirtir ve 'return' komutuyla hem sonucu çağırana iletir hem de metodu o noktada sonlandırır. C# metotları esnek hale getirmek için varsayılan değerli (optional) parametreler, sıra bağımsız isimlendirilmiş (named) parametreler ve değişken sayıda veri alabilen 'params' dizisi gibi güçlü özellikler sunar. Aynı sınıf içinde aynı isimde, ancak parametre sayısı veya parametre türleri farklı birden fazla metot tanımlanmasına ise Metot Aşırı Yükleme (Method Overloading) denir.",
+      "bulletPoints": [
+        "Varsayılan değerli parametreler (ör. double oran = 0.20) parametre listesinin en sonunda yer almalıdır; çağırırken gönderilmezse varsayılan değer kullanılır.",
+        "İsimlendirilmiş parametreler (Hesapla(tutar: 500, indirim: 50)) argümanların sırasına bağlı kalmadan okunaklı çağrı yapılmasını sağlar.",
+        "'params int[] sayilar' anahtar kelimesi metoda virgülle ayrılmış istenilen sayıda değer göndermeye imkan tanır ve son parametre olmalıdır.",
+        "Metot aşırı yüklemede (overloading) yalnızca dönüş tipini değiştirmek yeterli değildir; parametre sayısı veya türleri mutlaka farklı olmalıdır."
+      ],
+      "examTip": "Sınavlarda iki metodun geçerli bir overloading olup olmadığı (dönüş tipi farkı overloading sayılmaz!) ve params ile varsayılan parametrelerin kullanım kuralları çok sık sorulur.",
+      "commonMistake": "Aynı ada ve aynı parametrelere sahip iki metodun sadece dönüş tiplerini (int ve double) değiştirerek aşırı yükleme yapmaya çalışıp derleme hatası almak.",
+      "codeExample": "// Overloading, varsayılan parametre, isimlendirilmiş parametre ve params\nclass Hesaplayici\n{\n    // Aşırı yükleme (Overloading)\n    public int Topla(int a, int b) => a + b;\n    public double Topla(double a, double b) => a + b;\n\n    // params ile sınırsız sayıda sayı toplama\n    public int ToplamAl(params int[] sayilar)\n    {\n        int toplam = 0;\n        foreach (int s in sayilar) toplam += s;\n        return toplam;\n    }\n\n    // Varsayılan değerli parametre (son sırada)\n    public double KdvliFiyat(double fiyat, double kdvOrani = 0.20)\n    {\n        if (fiyat <= 0) return 0; // Metodu erken sonlandırır\n        return fiyat * (1 + kdvOrani);\n    }\n}\n// Çağrı: h.KdvliFiyat(kdvOrani: 0.10, fiyat: 200);  h.ToplamAl(3, 5, 8, 12);",
+      "textDiagram": "Metot Aşırı Yükleme (Overloading) Kuralı:\n\n  Topla(int a, int b)            -> Geçerli\n  Topla(int a, int b, int c)     -> Geçerli (Parametre SAYISI farklı)\n  Topla(double a, double b)      -> Geçerli (Parametre TÜRÜ farklı)\n  double Topla(int a, int b)     -> HATA! (Sadece dönüş tipi farklı olamaz)"
     },
     {
-      "heading": "Güvenli Tür Kontrolü: 'is' ve 'as' Operatörleri",
-      "coreIdea": "Çok biçimli bir koleksiyondaki temel sınıf referansının gerçekte hangi alt sınıf nesnesini tuttuğunu anlamak için tür kontrolü yapılır. Doğrudan '(AltSinif)nesne' dönüşümü tür uyuşmazsa programın çökmesine (InvalidCastException) yol açar. Bunun yerine 'is' operatörü ile tür kontrol edilip güvenli kalıp eşleştirme yapılabilir ya da 'as' operatörüyle dönüşüm başarısız olduğunda hata yerine 'null' alınabilir.",
-      "examTip": "Kodda 'as' kullanıldığında sonucun 'null' gelme ihtimalini 'if (x != null)' ile kontrol etmek hatasız uygulama puanı getirir.",
-      "codeExample": "Kisi k = new Ogretmen(\"Selin\", \"Bilişim\");\n\nif (k is Ogretmen ogr)\n{\n    Console.WriteLine(\"Branşı: \" + ogr.Brans);\n}\n\nOgretmen dene = k as Ogretmen;\nif (dene != null)\n{\n    Console.WriteLine(dene.Ad);\n}",
-      "commonMistakes": [
-        "Türden emin olmadan doğrudan '(Ogretmen)k' dönüşümü yapıp çalışma zamanında hata almak.",
-        "'as' operatörünü int veya double gibi değer tipleriyle kullanmaya çalışmak (yalnızca referans veya nullable tiplerle çalışır)."
-      ]
+      "heading": "Yapıcı (Constructor) ve Yıkıcı (Destructor) Metotlar",
+      "coreIdea": "Bir sınıftan 'new' ile yeni bir nesne oluşturulduğu anda otomatik olarak çalışan özel metotlara Yapıcı Metot (Constructor) denir. Yapıcı metotlar, nesnenin ilk değerlerini (örneğin başlangıç stok adedi, oluşturulma tarihi) güvenli biçimde hazırlamak için kullanılır; adları sınıf adıyla birebir aynıdır ve void dahil hiçbir dönüş tipleri yoktur. Hiç yapıcı yazılmazsa C# derleyicisi arka planda gizli ve parametresiz bir varsayılan yapıcı üretir; ancak parametreli bir yapıcı tanımlandığında varsayılan yapıcı devre dışı kalır. Yıkıcı Metot (Destructor) ise sınıf adının önüne '~' işareti konarak yazılır, parametre veya erişim belirleyici almaz ve nesne Çöp Toplayıcı (Garbage Collector) tarafından bellekten silinirken son temizlik işlemleri için çalışır.",
+      "bulletPoints": [
+        "Yapıcı metotlar aşırı yüklenebilir (overloading); böylece aynı sınıftan hem parametresiz hem parametreli nesneler üretilebilir.",
+        "'this' anahtar sözcüğü sınıfın o anki nesne örneğini temsil eder; parametre adı ile alan adı aynı olduğunda (this.ad = ad;) karışıklığı önler.",
+        "Bir sınıfta yalnızca bir tane yıkıcı metot (~SinifAdi()) bulunabilir ve kod içinden elle çağrılamaz.",
+        "Yıkıcı metodun ne zaman çalışacağına .NET Garbage Collector (GC) bellek ihtiyacına göre karar verir."
+      ],
+      "examTip": "Yazılılarda yapıcı metodun özellikleri (sınıf adıyla aynı, dönüş tipi yok, aşırı yüklenebilir) ile yıkıcı metodun özellikleri (~ işareti, parametresiz, erişim belirleyicisiz) karşılaştırmalı olarak sorulur.",
+      "commonMistake": "Yapıcı metodun başına yanlışlıkla 'void' yazıp onu sıradan bir metoda dönüştürmek veya parametreli yapıcı ekledikten sonra parametresiz 'new Urun()' çağrısının neden hata verdiğini anlayamamak.",
+      "codeExample": "// Yapıcı metot aşırı yükleme ve yıkıcı metot örneği\nclass Urun\n{\n    public string Ad { get; set; }\n    public decimal Fiyat { get; set; }\n\n    public Urun() // Parametresiz yapıcı\n    {\n        Ad = \"Tanımsız\";\n        Fiyat = 0;\n    }\n\n    public Urun(string ad, decimal fiyat) // Parametreli yapıcı\n    {\n        this.Ad = ad;\n        this.Fiyat = fiyat;\n    }\n\n    ~Urun() // Yıkıcı metot (Destructor): ~ ile başlar, parametre almaz\n    {\n        // Nesne bellekten temizlenirken çalışır\n    }\n}",
+      "textDiagram": "Nesne Yaşam Döngüsü:\n\n[ new Urun(\"Kalem\", 25m) ]\n           |\n           v\n  (Constructor çalışır) ---> Alanlar ilk değerlerini alır\n           |\n           v\n  [ Nesne Kullanılır ]\n           |\n   (Referans bittiğinde GC devreye girer)\n           v\n  (~Destructor çalışır) ---> Bellekten temizlenir"
+    },
+    {
+      "heading": "Değer ve Referans Tipler: Stack/Heap, ref ve out Parametreleri",
+      "coreIdea": "C# belleği iki ana bölgeye ayırır: hızlı erişimli Stack ve dinamik nesnelerin tutulduğu Heap. Tam sayılar, ondalıklı sayılar, char, bool ve struct yapıları Değer Tipleridir; verinin kendisini Stack'te saklar ve bir değişkenden diğerine kopyalandığında değerin bağımsız bir kopyası oluşur. Sınıflar (class), diziler ve string ise Referans Tipleridir; verinin kendisi Heap'te durur, Stack'teki değişken ise yalnızca o verinin bellek adresini tutar. Bir değer tipini metoda kopyası yerine doğrudan orijinal adresiyle göndermek için 'ref' ve 'out' anahtar sözcükleri kullanılır; böylece metot içinde yapılan değişiklik çağırandaki değişkeni de kalıcı olarak günceller.",
+      "bulletPoints": [
+        "İki referans değişkeni birbirine atandığında (ogr2 = ogr1;) yeni nesne oluşmaz; ikisi de Heap'teki aynı nesneyi gösterir.",
+        "'ref' ile gönderilen değişkene metot çağrılmadan ÖNCE mutlaka bir başlangıç değeri atanmış olmalıdır.",
+        "'out' ile gönderilen değişkene başlangıç değeri verilmesi zorunlu değildir; ancak metot sona ermeden önce içeride mutlaka bir değer atanmalıdır.",
+        "Hem metot tanımında hem de metot çağrısında 'ref' veya 'out' anahtar kelimesi açıkça yazılmalıdır."
+      ],
+      "examTip": "Sınavlarda ref ile out arasındaki temel fark (başlangıç değeri zorunluluğu nerede?) ve iki nesne referansının birbirine atanması sonrası çıktı tahmin soruları çok popülerdir.",
+      "commonMistake": "Metot parametresinde ref/out yazıp çağırırken yazmayı unutmak veya out parametresine metot gövdesi içinde değer atamadan metottan çıkmaya çalışmak.",
+      "codeExample": "// ref ve out parametrelerinin farkı\nvoid Artir(ref int sayi)\n{\n    sayi += 10; // Başlangıç değeri olduğu için doğrudan kullanılabilir\n}\n\nvoid BolmeYap(int bolunen, int bolen, out int bolum, out int kalan)\n{\n    bolum = bolunen / bolen; // out parametreleri içeride mutlaka atanır\n    kalan = bolunen % bolen;\n}\n\n// Kullanım:\nint puan = 50;\nArtir(ref puan); // puan artık 60 oldu\n\nint b, k; // İlk değer vermeye gerek yok\nBolmeYap(17, 5, out b, out k); // b = 3, k = 2",
+      "textDiagram": "Stack ve Heap Bellek Yapısı:\n\nDeğer Tipi (int a=10; int b=a; b=20;):       Referans Tipi (o2 = o1;):\n   STACK                                        STACK             HEAP\n  +------+                                    +--------+     +-------------+\n  | a:10 |  (Bağımsız kopya)                  | o1 ----+---->| Ad: \"Ali\"   |\n  | b:20 |                                    | o2 ----+---->| (Aynı nesne)|\n  +------+                                    +--------+     +-------------+"
+    },
+    {
+      "heading": "Kalıtım (Inheritance): Hiyerarşik Kalıtım, Shadowing (new) ve Virtual/Override",
+      "coreIdea": "Kalıtım (Inheritance), ortak özellik ve davranışlara sahip sınıflarda kod tekrarını önlemek için bir alt sınıfın (türemiş/derived) üst sınıfın (temel/base) public ve protected üyelerini miras almasıdır; C# dilinde iki nokta üst üste (:) operatörü ile tanımlanır. Bir temel sınıftan birden fazla alt sınıfın (örneğin Personel -> Ogretmen, Memur, Teknisyen) türetilmesine Hiyerarşik Kalıtım denir; C# bir sınıfın aynı anda birden fazla sınıftan miras almasına (çoklu sınıf kalıtımı) izin vermez. Alt sınıf, üst sınıftaki bir metodun davranışını kendi ihtiyacına göre değiştirmek istediğinde iki yol vardır: temel sınıftaki metot 'virtual' ise alt sınıfta 'override' ile gerçek anlamda geçersiz kılınabilir; ya da 'new' anahtar sözcüğüyle üst metot gizlenerek gölgeleme (shadowing) yapılabilir.",
+      "bulletPoints": [
+        "'base' anahtar kelimesi alt sınıf içinden üst sınıfın yapıcı metoduna (: base(...)) veya metotlarına erişmek için kullanılır.",
+        "private üyeler alt sınıftan doğrudan erişilemez; miras alınması istenen gizli üyeler 'protected' yapılmalıdır.",
+        "'virtual' ve 'override' kullanıldığında üst sınıf referansı üzerinden çağrı yapılsa bile alt sınıfın yeni metodu çalışır.",
+        "'new' ile metot gölgeleme (shadowing) yapıldığında üst metot ezilmez; referansın türüne göre üst veya alt sınıfın metodu çağrılır."
+      ],
+      "examTip": "Yazılılarda virtual/override ile new (shadowing) arasındaki davranış farkı, base anahtar sözcüğünün işlevi ve C#'ta tekli sınıf kalıtımı kuralı mutlaka sorulur.",
+      "commonMistake": "Üst sınıfta 'virtual' (veya abstract) işaretlemediği bir metodu alt sınıfta 'override' etmeye çalışarak derleme hatası almak.",
+      "codeExample": "// Hiyerarşik kalıtım, virtual/override ve new (shadowing)\nclass Calisan\n{\n    public string Ad { get; set; }\n    public virtual decimal MaasHesapla() => 20000m;\n    public string RolBilgisi() => \"Genel Çalışan\";\n}\n\nclass Yazilimci : Calisan\n{\n    public override decimal MaasHesapla() => base.MaasHesapla() + 12000m;\n    public new string RolBilgisi() => \"Yazılım Geliştirici\"; // Gölgeleme\n}\n\nclass Tasarimci : Calisan\n{\n    public override decimal MaasHesapla() => base.MaasHesapla() + 8000m;\n}",
+      "textDiagram": "Hiyerarşik Kalıtım ve Override vs Shadowing:\n\n                [ Calisan (Base) ]\n                /                \\\n   [ Yazilimci : Calisan ]   [ Tasarimci : Calisan ]\n\nCalisan c = new Yazilimci();\nc.MaasHesapla() -> 32000 (override: alt sınıf çalışır)\nc.RolBilgisi()  -> \"Genel Çalışan\" (new/shadowing: referans tipi çalışır)"
+    },
+    {
+      "heading": "Soyut Sınıflar (abstract), Arayüzler (interface) ve Çok Biçimlilik (Polymorphism)",
+      "coreIdea": "Bazı temel sınıflar (örneğin 'Sekil' veya 'Hayvan') tek başına anlamlı bir nesne üretmek için değil, yalnızca alt sınıflara ortak bir çatı sunmak için tasarlanır; bu tür sınıflar 'abstract' (soyut) olarak tanımlanır ve 'new' ile doğrudan nesneleştirilemezler. Soyut sınıflar hem gövdeli normal metotlar hem de alt sınıfların mutlaka 'override' etmek zorunda olduğu gövdesiz abstract metotlar içerebilir. Arayüzler (interface) ise bir sınıfın hangi yeteneklere sahip olması gerektiğini belirleyen sözleşmelerdir; adları geleneksel olarak 'I' ile başlar (IUcabilir, IKaydedilebilir) ve bir sınıf tek bir sınıftan kalıtım alabilirken birden fazla arayüzü aynı anda uygulayabilir. Çok Biçimlilik (Polymorphism) ise ortak bir üst sınıf veya arayüz üzerinden aynı metot çağrısının farklı alt nesnelerde kendi türüne özgü farklı davranışlar sergilemesidir.",
+      "bulletPoints": [
+        "Soyut (abstract) metotların gövdesi ({ }) yoktur ve yalnızca abstract sınıflarda tanımlanabilir; türeyen somut sınıflar bunları override etmek zorundadır.",
+        "Bir interface içinde alan (field) ve yapıcı metot bulunmaz; uygulayan sınıf arayüzdeki tüm metot ve özellikleri public olarak yazmalıdır.",
+        "Bir sınıf en fazla 1 sınıftan kalıtım alabilir ancak virgülle ayırarak istenildiği kadar interface uygulayabilir (class Drone : Arac, IUcabilir, IKamerali).",
+        "Çok biçimlilik sayesinde List<Sekil> koleksiyonundaki Daire ve Kare nesnelerinin her biri kendi AlanHesapla() metodunu tek bir döngüde doğru şekilde çalıştırır."
+      ],
+      "examTip": "Sınavların favori sorusu abstract sınıf ile interface arasındaki farklardır: çoklu uygulama, alan/yapıcı barındırma ve gövdeli metot farklarını net bilmelisin.",
+      "commonMistake": "Abstract sınıftan veya interface'ten doğrudan 'new Sekil()' şeklinde nesne üretmeye çalışmak ya da interface metodunu sınıfta uygularken 'public' yazmayı unutmak.",
+      "codeExample": "// Soyut sınıf, arayüz ve çok biçimlilik (Polymorphism)\ninterface ICizilebilir { string Ciz(); }\n\nabstract class Sekil : ICizilebilir\n{\n    public abstract double AlanHesapla(); // Alt sınıflar zorunlu override eder\n    public virtual string Ciz() => \"Şekil çizildi\";\n}\n\nclass Kare : Sekil\n{\n    public double Kenar { get; set; }\n    public override double AlanHesapla() => Kenar * Kenar;\n}\n\nclass Daire : Sekil\n{\n    public double Yaricap { get; set; }\n    public override double AlanHesapla() => Math.PI * Yaricap * Yaricap;\n}\n\n// Polymorphism: Farklı şekiller tek tür (Sekil) üzerinden yönetilir\nSekil s1 = new Kare { Kenar = 5 };\nSekil s2 = new Daire { Yaricap = 3 };",
+      "textDiagram": "Abstract Class vs Interface:\n+------------------------+------------------+--------------------+\n| Özellik                | abstract class   | interface          |\n+------------------------+------------------+--------------------+\n| new ile nesne üretme   | Hayır            | Hayır              |\n| Çoklu kalıtım/uygulama | Tek sınıf        | Birden fazla       |\n| Alan (Field) / Yapıcı  | İçerebilir       | İçeremez           |\n| Gövdeli metot          | İçerebilir       | Sözleşme odaklı    |\n+------------------------+------------------+--------------------+"
+    },
+    {
+      "heading": "Özel Sınıf Türleri (static, anonymous, sealed, partial) ve Enum",
+      "coreIdea": "C# standart sınıfların yanı sıra özel tasarım ihtiyaçları için özelleşmiş sınıf ve tip mekanizmaları sunar. 'static' sınıflar (Math, Convert gibi) nesne üretmeden doğrudan sınıf adıyla çağrılan ortak yardımcı metotlar içindir ve içindeki tüm üyeler static olmak zorundadır. 'sealed' (mühürlü) sınıflar güvenlik veya tasarım bütünlüğü gereği başka sınıflar tarafından miras alınmasını (kalıtımını) engeller; 'partial' (parçalı) sınıflar ise tek bir sınıfın kodunu birden fazla .cs dosyasına böler (örneğin Form1.cs ve Form1.Designer.cs). Geçici veri paketlemek için sınıf adı yazmadan 'var' ile oluşturulan yapılara İsimsiz Sınıflar (Anonymous Types), belirli sabit seçenekleri (günler, sipariş durumları) okunaklı isimlerle temsil eden yapılara ise Numaralandırma (Enum) denir.",
+      "bulletPoints": [
+        "Static sınıflardan 'new' ile nesne oluşturulamaz ve static sınıflar başka sınıflara kalıtım veremez.",
+        "İsimsiz (anonymous) nesneler 'var urun = new { Ad = \"Mouse\", Fiyat = 350 };' şeklinde tanımlanır ve özellikleri salt okunurdur (read-only).",
+        "Partial sınıfın tüm parçaları aynı isim uzayında, aynı sınıf adıyla ve 'partial class' anahtar sözcüğüyle tanımlanmalıdır.",
+        "Enum sabitleri varsayılan olarak 0'dan başlayıp 1'er artan tam sayılar tutar; istenirse 'Onaylandi = 10' gibi özel sayısal değer atanabilir."
+      ],
+      "examTip": "Yazılılarda bu 5 kavramın tek cümlelik ayırt edici görevi eşleştirme veya boşluk doldurma olarak sorulur: static (nesnesiz erişim), sealed (kalıtım yasak), partial (çoklu dosya), anonymous (isimsiz/var), enum (adlandırılmış sabitler).",
+      "commonMistake": "sealed olarak işaretlenmiş bir sınıftan kalıtım almaya çalışmak ya da isimsiz (anonymous) tipin bir özelliğini oluşturduktan sonra değiştirmeye çalışmak (salt okunurdur).",
+      "codeExample": "// static, sealed, partial, anonymous sınıf ve enum örnekleri\nenum SiparisDurumu { Hazirlaniyor = 1, Kargoda = 2, TeslimEdildi = 3 }\n\nstatic class MatematikYardimci\n{\n    public static double KareAl(double x) => x * x;\n}\n\nsealed class GuvenlikAnahtari { public string Kod { get; set; } }\n\n// İsimsiz (Anonymous) tip kullanımı ve Enum karşılaştırması\nvar kayit = new { Ogrenci = \"Arda\", Durum = SiparisDurumu.Kargoda };\ndouble sonuc = MatematikYardimci.KareAl(6); // Nesne üretmeden çağrılır\nint durumKodu = (int)SiparisDurumu.TeslimEdildi; // 3",
+      "textDiagram": "Özel Sınıf ve Tip Özeti:\n\n  static class    --> new YOK, doğrudan SinifAdi.Metot() ile erişim\n  sealed class    --> Kalıtım (:) YASAK (Mühürlü)\n  partial class   --> 1 Sınıf = Birden fazla .cs dosyası (Form1.cs + Designer.cs)\n  anonymous type  --> var x = new { Ad = \"...\" }; (Geçici, salt okunur)\n  enum            --> Sabit liste: Pazartesi=0, Sali=1, Carsamba=2 ..."
     }
   ],
   "quickCheck": [
     {
-      "question": "Bir alt sınıftan nesne oluşturulduğunda yapıcı metotların çalışma sırası nasıldır?",
+      "question": "Bir sınıf içinde tanımlanan alanın (field) önüne herhangi bir erişim belirleyici yazılmazsa C# derleyicisi bu alanın erişim düzeyini varsayılan olarak ne kabul eder?",
       "options": [
-        "Önce alt sınıfın, sonra temel sınıfın yapıcı metodu çalışır.",
-        "Önce temel sınıfın, sonra alt sınıfın yapıcı metodu çalışır.",
-        "Yalnızca alt sınıfın yapıcı metodu çalışır.",
-        "İkisi rastgele sırayla çalışır."
+        "public",
+        "private",
+        "protected",
+        "internal"
       ],
       "correctIndex": 1,
-      "explanation": "Kalıtım hiyerarşisinde alt sınıf, temel sınıfın üzerine inşa edildiği için nesne oluşturulurken önce temel (base) sınıfın, ardından alt (derived) sınıfın yapıcı metodu çalışır."
+      "explanation": "Sınıfların kendi varsayılan erişim belirleyicisi internal iken, sınıf içindeki alan, özellik ve metot gibi üyelerin varsayılan erişim belirleyicisi private'dır."
     },
     {
-      "question": "Temel sınıftaki bir metodun alt sınıfta 'override' ile ezilebilmesi için temel sınıfta hangi anahtar sözcükle işaretlenmiş olması gerekir?",
+      "question": "Bir özelliğin (property) yalnızca dışarıdan okunabilmesi ama değiştirilememesi (salt okunur / read-only) için hangi blok tanımlanmalıdır?",
       "options": [
-        "sealed",
-        "static",
-        "virtual veya abstract",
-        "private"
+        "Yalnızca set bloğu",
+        "Yalnızca get bloğu",
+        "Hem get hem public set bloğu",
+        "Yalnızca destructor bloğu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Salt okunur (read-only) özelliklerde yalnızca get bloğu (veya private set) bulunur; böylece değer okunabilir ancak dışarıdan atama yapılamaz."
+    },
+    {
+      "question": "Metotlarda kullanılan `ref` ve `out` parametreleri arasındaki en temel fark aşağıdakilerden hangisidir?",
+      "options": [
+        "ref yalnızca metinler, out yalnızca sayılar için kullanılır.",
+        "ref parametresine metot çağrılmadan önce değer atanması zorunludur; out parametresine ise metot içinde değer atanması zorunludur.",
+        "out kullanıldığında yapılan değişiklik çağıran değişkene yansımaz.",
+        "ref parametresi sadece static sınıflarda çalışır."
+      ],
+      "correctIndex": 1,
+      "explanation": "ref ile aktarılan değişkenin metot çağrısından önce başlangıç değeri olmalıdır; out ile aktarılan değişkende başlangıç değeri aranmaz ancak metot çıkmadan önce mutlaka değer atanmalıdır."
+    },
+    {
+      "question": "Soyut sınıflar (abstract class) ile arayüzler (interface) karşılaştırıldığında aşağıdakilerden hangisi DOĞRUDUR?",
+      "options": [
+        "Soyut sınıflardan new anahtar sözcüğü ile doğrudan nesne oluşturulabilir.",
+        "Bir sınıf birden fazla sınıftan kalıtım alabilir ama yalnızca bir arayüz uygulayabilir.",
+        "Bir sınıf aynı anda yalnızca bir sınıftan kalıtım alabilir, ancak birden fazla arayüzü (interface) uygulayabilir.",
+        "Arayüzlerin içine yapıcı metot (constructor) yazılabilir."
       ],
       "correctIndex": 2,
-      "explanation": "C# dilinde yalnızca 'virtual', 'abstract' veya halihazırda 'override' edilmiş metotlar alt sınıfta 'override' anahtar sözcüğüyle ezilebilir."
+      "explanation": "C# çoklu sınıf kalıtımını desteklemez; ancak bir sınıf tek bir temel sınıftan türeyip aynı anda birden fazla interface sözleşmesini uygulayabilir."
     },
     {
-      "question": "Aşağıdakilerden hangisi C# dilinde bir arayüzün (interface) özelliklerinden biridir?",
+      "question": "Başka hiçbir sınıfın kendisinden kalıtım (miras) almasını istemediğimiz bir sınıfı tanımlarken hangi anahtar sözcük kullanılır?",
       "options": [
-        "Bir sınıf en fazla bir adet arayüz uygulayabilir.",
-        "Arayüzlerden doğrudan 'new' ile nesne üretilebilir.",
-        "Bir sınıf birden fazla arayüzü virgülle ayırarak uygulayabilir.",
-        "Arayüzlerin içine kurucu (constructor) metot yazılabilir."
-      ],
-      "correctIndex": 2,
-      "explanation": "C# sınıf kalıtımında tekil kalıtımı desteklerken arayüzlerde çoklu uygulamaya izin verir; bir sınıf birden fazla arayüzün sözleşmesini aynı anda uygulayabilir."
-    },
-    {
-      "question": "Bir sınıfın kendisinden başka sınıflar tarafından miras alınmasını (kalıtım yapılmasını) kesin olarak engellemek için hangi anahtar sözcük kullanılır?",
-      "options": [
-        "abstract",
-        "sealed",
+        "partial",
         "virtual",
-        "protected"
+        "sealed",
+        "abstract"
       ],
-      "correctIndex": 1,
-      "explanation": "'sealed' anahtar sözcüğü bir sınıfın önüne yazıldığında o sınıftan kalıtım alınmasını engeller (sınıfı mühürler)."
-    },
-    {
-      "question": "Referans tipli bir değişkeni başka bir türe dönüştürürken uyumsuzluk durumunda hata fırlatmak yerine 'null' değerini döndüren operatör hangisidir?",
-      "options": [
-        "as",
-        "base",
-        "override",
-        "new"
-      ],
-      "correctIndex": 0,
-      "explanation": "'as' operatörü tür dönüşümü başarılıysa hedef türe çevrilmiş referansı, başarısızsa InvalidCastException hatası fırlatmak yerine 'null' döndürür."
+      "correctIndex": 2,
+      "explanation": "sealed (mühürlü) anahtar sözcüğü bir sınıfın miras verilmesini engelleyerek kalıtım zincirini o sınıfta sonlandırır."
     }
   ]
 }

@@ -18,6 +18,7 @@ import {
   ShieldAlert,
   Shuffle,
   Upload,
+  UserRound,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { toPublicUrl } from "../lib/data";
@@ -355,16 +356,27 @@ export function LandingPage({
                   <ArrowRight className="h-4 w-4" />
                 </button>
 
-                {existingProfile && (
-                  <button
-                    type="button"
-                    onClick={onSkipToCampus}
-                    className="pressable btn-outline px-4 py-2.5 text-sm font-bold"
-                  >
-                    Devam Et
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={onSkipToCampus}
+                  className="pressable btn-outline inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-bold"
+                >
+                  {!existingProfile && <UserRound className="h-4 w-4 shrink-0" />}
+                  <span>
+                    {existingProfile ? "Devam Et" : "Konuk Olarak Devam Et"}
+                  </span>
+                </button>
               </div>
+
+              {!existingProfile && (
+                <p
+                  className="text-[11px] leading-relaxed"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  Ad/soyad girmeden konuk olarak hemen başlayabilir, istersen
+                  profilini daha sonra Ayarlar’dan ekleyebilirsin.
+                </p>
+              )}
 
               <div
                 className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs"
@@ -871,7 +883,7 @@ export function LandingPage({
               <span className="brand-emphasis">senin kontrolünde</span>
             </h2>
             <p className="text-sm sm:text-base" style={{ color: "var(--ink-secondary)" }}>
-              Kendi PDF ders notlarını ekle, 5 temadan birini seç, düşük RAM
+              Kendi PDF ders notlarını ekle, 10 temadan birini seç, düşük RAM
               moduyla okul bilgisayarında bile sıfır kasma ile çalış.
             </p>
           </div>
@@ -886,12 +898,12 @@ export function LandingPage({
               {
                 icon: HardDrive,
                 title: "JSON İndir / İçeri Aktar",
-                desc: "Profilini, 184 ünite ilerlemeni, notlarını ve PDF’lerini tek JSON dosyasıyla başka cihaza taşı.",
+                desc: "Profilini, tüm ünite ilerlemeni, notlarını ve PDF’lerini tek JSON dosyasıyla başka cihaza taşı.",
               },
               {
                 icon: Palette,
-                title: "5 Özel Okuma Teması",
-                desc: "Beyaz/Siyah, Siyah/Beyaz, Sıcak Kâğıt, Gece Mürekkebi ve Bilişim Atölyesi.",
+                title: "10 Özel Okuma Teması",
+                desc: "Aydınlık, OLED Koyu, Sıcak Kâğıt, Gece Mürekkebi, Bilişim Atölyesi ve 5 yeni WCAG uyumlu tema.",
               },
               {
                 icon: Cpu,
@@ -942,28 +954,46 @@ export function LandingPage({
                 ünitenin ve A–Z sözlüğün tamamı anında açılsın.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                if (existingProfile) {
-                  onSkipToCampus();
-                } else {
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                  window.setTimeout(() => {
-                    document.getElementById("onboard-first-name")?.focus();
-                  }, 300);
-                }
-              }}
-              className="pressable inline-flex shrink-0 items-center gap-2 border px-5 py-2.5 text-sm font-bold"
-              style={{
-                borderColor: "var(--inv-ink)",
-                backgroundColor: "var(--inv-ink)",
-                color: "var(--inv-bg)",
-              }}
-            >
-              <span>{existingProfile ? "Kampüse Git" : "Yukarı Çık ve Başla"}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  if (existingProfile) {
+                    onSkipToCampus();
+                  } else {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    window.setTimeout(() => {
+                      document.getElementById("onboard-first-name")?.focus();
+                    }, 300);
+                  }
+                }}
+                className="pressable inline-flex shrink-0 items-center gap-2 border px-5 py-2.5 text-sm font-bold"
+                style={{
+                  borderColor: "var(--inv-ink)",
+                  backgroundColor: "var(--inv-ink)",
+                  color: "var(--inv-bg)",
+                }}
+              >
+                <span>{existingProfile ? "Kampüse Git" : "Yukarı Çık ve Başla"}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              {!existingProfile && (
+                <button
+                  type="button"
+                  onClick={onSkipToCampus}
+                  className="pressable inline-flex shrink-0 items-center gap-2 border px-4 py-2.5 text-sm font-bold"
+                  style={{
+                    borderColor: "var(--inv-ink)",
+                    backgroundColor: "transparent",
+                    color: "var(--inv-ink)",
+                  }}
+                >
+                  <UserRound className="h-4 w-4" />
+                  <span>Konuk Olarak Devam Et</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </section>

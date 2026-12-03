@@ -4,109 +4,156 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Mobil Uygulamalar",
   "unitNumber": 4,
-  "title": "Yerel Depolama, REST/JSON Bağlantısı ve Uygulama Paketleme",
-  "estimatedMinutes": 30,
+  "title": "Karar ve Döngü Yapıları",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Yerel Depolama: SharedPreferences ve Room (SQLite)",
-      "coreIdea": "Uygulama kapatılıp tekrar açıldığında verilerin silinmemesi için cihazda yerel depolama kullanılır. Küçük ayarlar, tema tercihi veya 'beni hatırla' gibi basit anahtar-değer çiftleri için SharedPreferences (veya modern DataStore) idealdir. Ancak öğrenci listesi, notlar veya çevrimdışı önbellek gibi ilişkisel ve çok satırlı veriler için SQLite tabanlı Room kütüphanesi kullanılır. Room; @Entity (tablo sınıfı), @Dao (SQL sorgularını tutan arayüz) ve @Database (veri tabanı yönetim sınıfı) olmak üzere üç parçadan oluşur ve SQL hatalarını daha derleme aşamasında yakalar.",
-      "examTip": "Yazılı sınavlarda 'Kullanıcı adı veya karanlık mod ayarını saklamak için Room mu yoksa SharedPreferences mı seçersiniz?' sorusu gelir. Basit ayarlar için SharedPreferences, tablo/liste şeklindeki yapısal veriler için Room (SQLite) cevabını ver.",
-      "codeExample": "// SharedPreferences ile basit ayar kaydetme ve okuma\nval prefs = getSharedPreferences(\"uygulama_ayarlari\", MODE_PRIVATE)\nprefs.edit().putBoolean(\"karanlik_mod\", true).apply()\nval karanlikMod = prefs.getBoolean(\"karanlik_mod\", false)\n\n// Room @Entity ve @Dao özeti\n@Entity(tableName = \"notlar\")\ndata class NotEntity(@PrimaryKey(autoGenerate = true) val id: Int = 0, val baslik: String)\n\n@Dao\ninterface NotDao {\n    @Query(\"SELECT * FROM notlar\")\n    suspend fun tumunuGetir(): List<NotEntity>\n}",
-      "commonMistakes": [
-        "SharedPreferences içinde parola veya hassas kimlik bilgilerini şifrelemeden düz metin olarak saklamak.",
-        "Room veri tabanı sorgularını ana arayüz iş parçacığında (Main Thread) çalıştırıp uygulamanın donmasına veya çökmesine neden olmak (Coroutine/suspend kullanılmalıdır).",
-        "Çok büyük ürün listelerini JSON metnine çevirip SharedPreferences içine kaydetmeye çalışmak."
-      ]
+      "heading": "Tek Yönlü ve İki Yönlü Koşul: if ve if-else Karar Yapıları",
+      "coreIdea": "Mobil uygulamalar her kullanıcı etkileşiminde aynı sırayla ilerlemez; şifrenin doğruluğuna, notun geçme sınırına ya da sepetteki tutara göre farklı yollar seçer. Java'da tek bir koşulun sağlanması halinde belirli kod bloğunu çalıştırmak için `if` yapısı kullanılır. Koşul sağlandığında bir işlem, sağlanmadığında ise alternatif başka bir işlem yapılacaksa `if-else` yapısı tercih edilir. `if` parantezi içine yazılan ifade her zaman `boolean` (`true` veya `false`) bir sonuç üretmelidir.",
+      "bulletPoints": [
+        "`if (koşul) { ... }` bloğu yalnızca koşul `true` olduğunda çalışır; `false` ise blok tamamen atlanır.",
+        "`if-else` yapısında iki bloktan mutlaka yalnızca biri çalışır; ikisinin aynı anda çalışması veya ikisinin de atlanması mümkün değildir.",
+        "Tek satırlık bloklarda süslü parantez (`{}`) isteğe bağlı görünse de mantık hatasını önlemek için her zaman süslü parantez kullanmak en güvenli alışkanlıktır.",
+        "Koşul parantezinin sonuna yanlışlıkla noktalı virgül (`if (x > 5);`) koymak boş bir karar oluşturur ve alt satır koşulsuz çalışır."
+      ],
+      "examTip": "Kod çıktısı sorularında `if (kosul);` şeklinde sona eklenmiş gizli noktalı virgül tuzağına ve süslü parantez kapsamına dikkat et.",
+      "commonMistake": "`if (not >= 50);` yazarak noktalı virgülle koşulu erken bitirmek veya `else` bloğunun yanına tekrar parantez içinde koşul yazmaya çalışmak.",
+      "codeExample": "int ortalama = 62;\n\nif (ortalama >= 50) {\n    txtSonuc.setText(\"Tebrikler, dersten geçtiniz.\");\n} else {\n    txtSonuc.setText(\"Ortalama yetersiz, tekrar çalışmalısınız.\");\n}"
     },
     {
-      "heading": "REST API ve JSON Veri Formatı",
-      "coreIdea": "Mobil uygulamalar güncel haberleri, hava durumunu veya okul duyurularını uzak sunuculardan REST API üzerinden alır. İstemci (mobil uygulama) HTTP metotlarıyla sunucuya istek atar: veri okumak için GET, yeni kayıt göndermek için POST, güncellemek için PUT/PATCH, silmek için DELETE kullanılır. Sunucu cevabı genellikle hafif ve okunabilir bir format olan JSON (JavaScript Object Notation) ile döner. JSON'da süslü parantez { } bir nesneyi, köşeli parantez [ ] bir diziyi temsil eder. Android tarafında Retrofit kütüphanesi HTTP isteklerini yönetirken, Gson veya Moshi gelen JSON'u otomatik olarak Kotlin data class nesnelerine çevirir.",
-      "examTip": "Sınavda bir JSON örneği verilip Kotlin data class karşılığını yazman veya tam tersi istenebilir. JSON'daki [ ] yapısının List<...>, { } yapısının ise bir nesne (data class) olduğunu bilmek soruyu çözdürür.",
-      "codeExample": "// Örnek JSON yanıtı:\n// { \"okul\": \"MTAL\", \"ogrenciler\": [ { \"id\": 1, \"ad\": \"Zeynep\" } ] }\n\ndata class OgrenciDto(\n    val id: Int,\n    val ad: String\n)\n\ninterface OkulApi {\n    @GET(\"ogrenciler\")\n    suspend fun ogrencileriGetir(): List<OgrenciDto>\n}",
-      "commonMistakes": [
-        "AndroidManifest.xml içine INTERNET iznini eklemeden Retrofit ile ağ isteği yapmaya çalışmak.",
-        "JSON alan adlarıyla Kotlin data class özellik adlarını farklı yazıp @SerializedName kullanmayı unutmak (değerler null gelir).",
-        "HTTP 200 (Başarılı), 401 (Yetkisiz), 404 (Bulunamadı) ve 500 (Sunucu Hatası) durum kodlarını kontrol etmeden veriyi ekrana basmaya çalışmak."
-      ]
+      "heading": "Çoklu Koşul Zinciri: if-else-if ve İç İçe Karar Yapıları",
+      "coreIdea": "Bir öğrencinin notuna göre beşlik derece belirlemek veya pil yüzdesine göre farklı uyarılar göstermek gibi ikiden fazla olasılık içeren durumlarda `if-else-if` merdiveni kullanılır. Program koşulları yukarıdan aşağıya sırayla test eder, ilk `true` olan bloğu çalıştırır ve kalan `else if` / `else` dallarını atlar. Bir koşulun geçerliliği başka bir ön koşula bağlıysa (örneğin önce alanın boş olmadığı, sonra yaşın 18'den büyük olduğu kontrol edilecekse) iç içe (nested) `if` blokları kurulur.",
+      "bulletPoints": [
+        "`if-else-if` zincirinde koşulların sırası kritik önem taşır; aralık kontrolleri genellikle en yüksekten en düşüğe veya en düşükten en yükseğe düzenli yazılır.",
+        "Sondaki `else` bloğu yukarıdaki hiçbir koşul sağlanmadığında devreye giren güvenli varsayılan daldır.",
+        "Aralık kontrolü yapılırken `50 <= not < 70` gibi matematiksel yazım Java'da geçersizdir; `not >= 50 && not < 70` şeklinde mantıksal operatörle yazılmalıdır.",
+        "Çok derin iç içe `if` blokları okumayı zorlaştırdığı için mümkün olan yerlerde `&&` ile koşullar sadeleştirilebilir."
+      ],
+      "examTip": "Yazılılarda not-harf dönüşümü veya indirim hesaplama sorusu geldiğinde sınır değerleri (`>= 85`, `>= 70`, `>= 50`) arasında boşluk veya çakışma bırakmadığını mutlaka kontrol et.",
+      "commonMistake": "İlk `if (not >= 50)` yazıp altına `else if (not >= 85)` koymak; bu durumda 90 alan öğrenci ilk koşula yakalanır ve ikinci dala hiç ulaşamaz.",
+      "codeExample": "int notDegeri = 78;\nString derece;\n\nif (notDegeri >= 85 && notDegeri <= 100) {\n    derece = \"Pekiyi (5)\";\n} else if (notDegeri >= 70) {\n    derece = \"İyi (4)\";\n} else if (notDegeri >= 50) {\n    derece = \"Orta (3)\";\n} else if (notDegeri >= 0) {\n    derece = \"Geliştirilmeli\";\n} else {\n    derece = \"Geçersiz not\";\n}"
     },
     {
-      "heading": "Asenkron Çalışma (Coroutines) ve Hata Yönetimi",
-      "coreIdea": "Sunucudan veri çekmek veya yerel veri tabanına yazmak milisaniyeler değil bazen saniyeler sürer. Bu işlemler arayüzü çizen Ana İş Parçacığı (Main Thread) üzerinde yapılırsa kullanıcı ekrana dokunamaz ve sistem 'Uygulama Yanıt Vermiyor (ANR)' hatası verir. Bunu önlemek için Kotlin Coroutines kullanılır: lifecycleScope.launch içinde ağ veya disk işlemleri Dispatchers.IO üzerinde arka planda çalıştırılır, sonuç geldiğinde arayüz güncellemesi ana iş parçacığında güvenle yapılır. Ayrıca internet kesintisi ihtimaline karşı ağ çağrıları mutlaka try-catch bloğuyla sarılmalıdır.",
-      "examTip": "Yazılılarda 'ANR (Application Not Responding) hatası neden oluşur ve nasıl önlenir?' sorusuna: 'Ağır disk/ağ işlemlerinin Main Thread üzerinde yapılmasıyla oluşur; Coroutines (Dispatchers.IO) ile arka plana alınarak önlenir' şeklinde cevap ver.",
-      "textDiagram": "ASENKRON İŞLEM AKIŞI (COROUTINES)\n[Main Thread (Arayüz)] --(Yükleniyor göster)--> [Dispatchers.IO (Arka Plan)]\n         ^                                              |\n         |                                     (REST API / Room Sorgusu)\n         |                                              |\n  (try-catch ile sonuç / hata göster) <-----------------+",
-      "codeExample": "lifecycleScope.launch {\n    try {\n        val liste = withContext(Dispatchers.IO) { api.ogrencileriGetir() }\n        binding.txtDurum.text = \"${liste.size} kayıt yüklendi\"\n    } catch (e: Exception) {\n        binding.txtDurum.text = \"Bağlantı hatası: İnternetinizi kontrol edin\"\n    }\n}",
-      "commonMistakes": [
-        "İnternet kesildiğinde try-catch yazmadığı için uygulamanın aniden kapanmasına yol açmak.",
-        "Arka plan iş parçacığının (Dispatchers.IO) içinden doğrudan TextView güncellemeye çalışmak."
-      ]
+      "heading": "Sabit Değerlere Göre Dallanma: switch-case Yapısı",
+      "coreIdea": "Tek bir değişkenin belirli sabit değerlere eşitliğine göre (haftanın gün numarası, menü seçeneği, kullanıcı rolü gibi) çok sayıda dala ayrılmak gerektiğinde `switch-case` yapısı uzun `if-else-if` zincirlerinden çok daha okunaklı bir çözüm sunar. `switch` ifadesi `int`, `byte`, `short`, `char` ve `String` tipleriyle çalışır. Eşleşen `case` bloğunun ardından diğer dallara sarkmayı engellemek için `break` anahtar sözcüğü eklenir; hiçbir `case` eşleşmezse `default` bloğu çalışır.",
+      "bulletPoints": [
+        "`switch` yapısı aralık kontrolü (`not >= 70`) yapamaz; yalnızca doğrudan eşitlik eşleştirmeleri için uygundur.",
+        "Her `case` bloğunun sonuna `break;` yazılmazsa akış alttaki `case` kodlarını da çalıştırmaya devam eder (fall-through durumu).",
+        "`default:` bloğu `if-else-if` yapısındaki son `else` gibi davranır ve eşleşmeyen tüm durumları yakalar.",
+        "Aynı işlemi paylaşan birden fazla `case` etiketi alt alta yazılarak tek blokta gruplanabilir (`case 6: case 7:`)."
+      ],
+      "examTip": "Çıktı bulma sorularında `break;` unutulmuş bir `case` bloğunun altındaki satırların da çalışacağını gözden kaçırma; en klasik `switch-case` sınav sorusudur.",
+      "commonMistake": "`switch` içinde `double` veya `boolean` tipi kullanmaya çalışmak ya da `case` bloklarının sonuna `break;` eklemeyi unutmak.",
+      "codeExample": "int gunNo = 3;\nString gunAdi;\n\nswitch (gunNo) {\n    case 1:\n        gunAdi = \"Pazartesi\";\n        break;\n    case 2:\n        gunAdi = \"Salı\";\n        break;\n    case 3:\n        gunAdi = \"Çarşamba\";\n        break;\n    default:\n        gunAdi = \"Diğer gün veya geçersiz giriş\";\n        break;\n}"
     },
     {
-      "heading": "Uygulama Paketleme: APK, AAB ve İmzalama (Signing)",
-      "coreIdea": "Uygulama geliştirme ve test bittikten sonra cihazlara yüklenebilir hale getirilir. Android'de iki paket formatı vardır: APK (Android Package) doğrudan cihaza atılıp kurulabilen klasik pakettir; AAB (Android App Bundle) ise Google Play Store'un istediği modern yayın paketidir ve kullanıcının cihazına yalnızca kendi işlemcisine ve ekran yoğunluğuna uygun kaynakları indirerek boyutu küçültür. Yayınlanacak her paket geliştiriciye ait özel bir dijital anahtar deposuyla (.jks / keystore) imzalanmalıdır; aksi halde Android cihazlar ve mağazalar paketi kabul etmez.",
-      "examTip": "Sınavda 'APK ile AAB arasındaki fark nedir?' ve 'Keystore dosyası kaybolursa ne olur?' soruları çıkar. AAB mağaza için optimize dağıtımdır; keystore kaybolursa mevcut uygulamanın üzerine güncelleme yayınlanamaz.",
-      "textDiagram": "UYGULAMA PAKETLEME VE YAYIN SÜRECİ\n[Kaynak Kod + Kaynaklar] -> [Release Derleme (R8/ProGuard küçültme)]\n                                     |\n                           [Keystore (.jks) ile İmzalama]\n                            /                          \\\n                           v                            v\n              [.apk (Doğrudan Kurulum)]     [.aab (Google Play Yayın)]",
-      "commonMistakes": [
-        "Debug (test) imzalı APK dosyasını mağazaya yüklemeye çalışmak.",
-        "Uygulamayı imzalayan Keystore (.jks) dosyasını ve şifresini yedeklemeyi unutmak.",
-        "Yayın derlemesinde (Release) gereksiz test loglarını veya gizli API anahtarlarını kodda açık bırakmak."
-      ]
+      "heading": "Android Arayüz Bileşenleriyle Koşullu Etkileşim",
+      "coreIdea": "Karar yapıları Android uygulamalarında çoğunlukla kullanıcının `Button` tıklaması, `EditText` kutusuna veri girmesi veya `CheckBox` işaretlemesi sonucunda devreye girer. Bir düğmeye tıklandığında önce `EditText` alanının boş olup olmadığı denetlenir, ardından metin sayıya çevrilerek ya da `CheckBox.isChecked()` durumu sorgulanarak ekrandaki `TextView` güncellenir veya `Toast` mesajı gösterilir. Bu doğrulama zinciri uygulamanın hatalı kullanıcı girdisiyle çökmesini engeller.",
+      "bulletPoints": [
+        "Kullanıcı girişini okumadan önce `.trim()` kullanmak baştaki ve sondaki yanlışlıkla bırakılmış boşlukları temizler.",
+        "`metin.isEmpty()` kontrolü yapmadan `Integer.parseInt(metin)` çağırmak boş alanda `NumberFormatException` hatasıyla çökme yaratır.",
+        "`CheckBox` nesnesinin işaretli olup olmadığı `chkOnay.isChecked()` ile doğrudan `if` koşulu içinde sorgulanır.",
+        "Koşul sonucuna göre `txtSonuc.setText(...)`, `btnDevam.setEnabled(true)` veya `Toast.makeText(...).show()` ile kullanıcıya anlık geri bildirim verilir."
+      ],
+      "examTip": "Uygulama sınavında bir buton tıklama olayı yazarken önce boş giriş kontrolü (`isEmpty()`), sonra sayısal dönüşüm ve iş mantığı sırasını izlemen tam puan kazandırır.",
+      "commonMistake": "`EditText` içeriğini `if (edtAd.getText() == \"\")` biçiminde karşılaştırmaya çalışmak; doğru yöntem `edtAd.getText().toString().trim().isEmpty()` kullanmaktır.",
+      "codeExample": "btnKontrol.setOnClickListener(v -> {\n    String yasMetni = edtYas.getText().toString().trim();\n    if (yasMetni.isEmpty()) {\n        Toast.makeText(this, \"Lütfen yaşınızı girin\", Toast.LENGTH_SHORT).show();\n        return;\n    }\n\n    int yas = Integer.parseInt(yasMetni);\n    if (yas >= 18 && chkSozlesme.isChecked()) {\n        txtDurum.setText(\"Kayıt onaylandı.\");\n    } else {\n        txtDurum.setText(\"18 yaş ve sözleşme onayı gereklidir.\");\n    }\n});"
+    },
+    {
+      "heading": "Sayaç Kavramı ve for Döngüsü",
+      "coreIdea": "Bir işlemi (örneğin 1'den 100'e kadar sayıları toplamak, çarpım tablosu oluşturmak ya da listedeki 20 ürünü taramak) onlarca kez kopyala-yapıştır yapmak yerine döngü yapıları kullanılır. Tekrar sayısını takip eden tam sayı değişkenine sayaç (counter) adı verilir. Tekrar adedi baştan belliyse en düzenli ve güvenli tercih `for` döngüsüdür; çünkü başlangıç değeri, devam koşulu ve sayaç artırma/azaltma adımı tek satırda bir arada görülür.",
+      "bulletPoints": [
+        "`for (başlangıç; koşul; güncelleme)` yapısında başlangıç yalnızca bir kez çalışır; her turda önce koşul sınanır, gövde işlenir, sonra güncelleme çalışır.",
+        "Sayaç birer artabileceği gibi (`i++`), ikişer artabilir (`i += 2`) veya geriye doğru sayabilir (`i--`).",
+        "Toplama işlemlerinde biriktirici değişken (accumulator) döngüden önce `0`, çarpma işlemlerinde ise `1` ile başlatılır.",
+        "Döngü koşulunun eninde sonunda `false` olmasını sağlayacak güncelleme adımı yazılmazsa sonsuz döngü oluşur ve Android ekranı donar."
+      ],
+      "examTip": "Sınavda `for (int i = 1; i <= 10; i += 2)` gibi bir döngünün kaç kez döneceğini ve `toplam` değişkeninin son değerini küçük bir izleme tablosu (i | toplam) yaparak hatasız bulabilirsin.",
+      "commonMistake": "Toplam hesaplayan `int toplam = 0;` değişkenini `for` döngüsünün içine yazıp her turda sıfırlamak veya `i <= 10` ile `i < 10` sınırını karıştırmak.",
+      "codeExample": "// 1'den 20'ye kadar çift sayıların toplamını hesaplama\nint toplam = 0;\nfor (int i = 2; i <= 20; i += 2) {\n    toplam += i;\n}\ntxtSonuc.setText(\"Çift sayılar toplamı: \" + toplam);"
+    },
+    {
+      "heading": "Koşula Bağlı Tekrar: while ve do-while Döngüleri",
+      "coreIdea": "Tekrar sayısının baştan bilinmediği, döngünün belirli bir durum sağlanana kadar devam etmesi gereken senaryolarda `while` ve `do-while` döngüleri kullanılır. `while` döngüsü ön-kontrollüdür: koşul en başta sınanır, ilk anda `false` ise gövde hiç çalışmaz. `do-while` döngüsü ise son-kontrollüdür: gövde önce en az bir kez çalıştırılır, ardından `while (koşul);` satırında devam edilip edilmeyeceğine karar verilir.",
+      "bulletPoints": [
+        "`while (koşul) { ... }` yapısında sayaç veya koşulu değiştiren değişken döngüden önce hazırlanır ve gövde içinde mutlaka güncellenir.",
+        "`do { ... } while (koşul);` yapısında sondaki `while` parantezinden sonra noktalı virgül (`;`) konulması zorunludur.",
+        "Koşul başlangıçta yanlış bile olsa gövdenin en az 1 kez çalışması gereken menü tekrarı veya ilk deneme senaryolarında `do-while` tercih edilir.",
+        "Android'in ana arayüz iş parçacığında (UI Thread) sonsuz bir `while (true)` döngüsü çalıştırmak uygulamanın yanıt vermemesine (ANR) yol açar."
+      ],
+      "examTip": "Yazılı sınavların favori teorik sorusu `while` ile `do-while` farkıdır: 'while koşulu baştan kontrol eder (0 veya daha fazla kez çalışır), do-while koşulu sonda kontrol eder (en az 1 kez çalışır).' cümlesini net yaz.",
+      "commonMistake": "`while` döngüsü içinde sayaç artırmayı unutup sonsuz döngüye girmek veya `do-while` sonundaki noktalı virgülü (`;`) unutmak.",
+      "textDiagram": "WHILE vs DO-WHILE AKIŞ KARŞILAŞTIRMASI\n  while (Ön Kontrollü)            do-while (Son Kontrollü)\n  +------------------+            +------------------+\n  |  Koşul doğru mu? |            |  Kod bloğunu     |\n  +--------+---------+            |  ÇALIŞTIR        |\n     Evet/   \\Hayır               +--------+---------+\n        v     v                            |\n  [Bloğu Çalıştır] [Çık]                   v\n        |                         +------------------+\n        +--(Tekrar kontrol)       | Koşul doğru mu?  |\n                                  +--------+---------+\n                                     Evet/   \\Hayır\n                                    (Dön)     [Çık]"
+    },
+    {
+      "heading": "Akış Kontrolü (break / continue) ve Mobil Ekranlarda Tekrarlı Veri İşleme",
+      "coreIdea": "Döngüler çalışırken belirli bir koşul gerçekleştiğinde döngüyü tamamen sonlandırmak veya yalnızca o turu atlayıp sonraki tura geçmek gerekebilir. `break` komutu içinde bulunduğu döngüyü anında kırıp dışına çıkar; `continue` ise döngünün kalan satırlarını o adım için atlayıp doğrudan sonraki yinelemeye geçer. Android uygulamalarında `StringBuilder` ile döngü içinde çok satırlı çıktı hazırlamak veya dinamik liste elemanlarını tarayıp `TextView` üzerinde göstermek çok yaygın bir kullanım örneğidir.",
+      "bulletPoints": [
+        "`break`: Aranan kayıt bulunduğunda gereksiz yere kalan yüzlerce öğeyi taramayı durdurarak performans kazandırır.",
+        "`continue`: Örneğin yalnızca pozitif sayıları işlerken negatif bir değerle karşılaşıldığında o adımı pas geçip döngüyü sürdürür.",
+        "Döngü içinde sürekli `metin = metin + ...` yapmak yerine `StringBuilder` kullanmak bellek açısından çok daha verimlidir.",
+        "Döngü sonunda hazırlanan metin `txtListe.setText(sb.toString())` ile tek seferde ekrana yazdırılır; her adımda `setText` çağırmak yerine bu yöntem tercih edilir."
+      ],
+      "examTip": "Kod izleme sorularında `break` ile `continue` farkı sık test edilir: `break` döngüyü tamamen bitirirken, `continue` yalnızca o turu atlayıp sayaç artışıyla sıradaki tura devam eder.",
+      "commonMistake": "Döngünün her adımında `txtSonuc.setText(String.valueOf(i));` yazarak önceki değerlerin üstüne yazıp ekranda yalnızca en son sayının kalmasına sebep olmak.",
+      "codeExample": "StringBuilder sonuc = new StringBuilder();\n\nfor (int i = 1; i <= 10; i++) {\n    if (i == 4) {\n        continue; // 4 sayısını atla, 5'ten devam et\n    }\n    if (i == 8) {\n        break;    // 8'e gelince döngüyü tamamen sonlandır\n    }\n    sonuc.append(i).append(\". satır işlendi\\n\");\n}\n\ntxtListe.setText(sonuc.toString());"
     }
   ],
   "quickCheck": [
     {
-      "question": "Bir mobil uygulamada kullanıcının seçtiği 'Bildirimler Açık/Kapalı' ayarını uygulama kapansa bile saklamak için en pratik ve uygun yerel depolama yöntemi hangisidir?",
+      "question": "Aşağıdaki `if-else-if` bloğunda `int puan = 92;` değeri verildiğinde `sonuc` değişkeni hangi metni alır?\n`if (puan >= 50) sonuc = \"Geçti\"; else if (puan >= 85) sonuc = \"Takdir\"; else sonuc = \"Kaldı\";`",
       "options": [
-        "SharedPreferences",
-        "Retrofit",
-        "RecyclerView",
-        "AlertDialog"
-      ],
-      "correctIndex": 0,
-      "explanation": "Tekil ve küçük anahtar-değer çiftleri (ayarlar, tercihler) için SharedPreferences en hafif ve uygun yerel depolama yöntemidir."
-    },
-    {
-      "question": "Android'de Room kütüphanesi kullanılırken SQL sorgularının tanımlandığı bileşen aşağıdakilerden hangisidir?",
-      "options": [
-        "@Entity sınıfı",
-        "@Dao (Data Access Object) arayüzü",
-        "AndroidManifest.xml",
-        "LinearLayoutManager"
+        "Takdir",
+        "Geçti",
+        "Kaldı",
+        "Derleme hatası verir"
       ],
       "correctIndex": 1,
-      "explanation": "Room mimarisinde @Entity tabloyu temsil eder, @Dao ise @Query, @Insert, @Delete gibi veri tabanı işlemlerini tanımlayan arayüzdür."
+      "explanation": "Koşullar yukarıdan aşağıya kontrol edilir; `92 >= 50` ilk satırda `true` olduğu için `\"Geçti\"` atanır ve alttaki `else if (puan >= 85)` bloğuna hiç geçilmez."
     },
     {
-      "question": "Bir REST API'ye yeni bir öğrenci kaydı göndermek isteyen mobil uygulama standart olarak hangi HTTP metodunu kullanmalıdır?",
+      "question": "Bir `switch-case` yapısında eşleşen `case` bloğunun sonuna `break;` yazılmazsa ne gerçekleşir?",
       "options": [
-        "GET",
-        "POST",
-        "HEAD",
-        "SELECT"
+        "Program derleme hatası verir ve hiç çalışmaz.",
+        "Yalnızca `default` bloğu çalışır.",
+        "Akış bir sonraki `case` bloklarına da girerek bir `break` görene kadar devam eder.",
+        "Uygulama otomatik olarak kapanır."
+      ],
+      "correctIndex": 2,
+      "explanation": "`break;` komutu bulunmadığında `switch` yapısı akışı durdurmaz ve alttaki `case` satırlarını da çalıştırmaya devam eder (fall-through)."
+    },
+    {
+      "question": "`int sayi = 10;` iken `do { sayi++; } while (sayi < 5);` döngüsü tamamlandığında `sayi` değişkeninin değeri kaç olur?",
+      "options": [
+        "10",
+        "11",
+        "5",
+        "Sonsuz döngüye girer"
       ],
       "correctIndex": 1,
-      "explanation": "REST mimarisinde veri okumak için GET, sunucuda yeni kayıt oluşturmak için POST, güncellemek için PUT/PATCH ve silmek için DELETE kullanılır."
+      "explanation": "`do-while` son-kontrollü döngü olduğundan koşul (`11 < 5`) yanlış olsa bile gövde en az bir kez çalışır ve `sayi` değeri `10`'dan `11`'e çıkar."
     },
     {
-      "question": "Ağ isteği veya büyük veri tabanı sorgusu ana arayüz iş parçacığı (Main Thread) üzerinde çalıştırıldığında ortaya çıkan donma sorunu aşağıdakilerden hangisiyle önlenir?",
+      "question": "`for (int i = 1; i <= 6; i++) { if (i % 2 == 0) continue; toplam += i; }` kod parçası (`toplam = 0` iken) bittiğinde `toplam` kaç olur?",
       "options": [
-        "Tüm butonları invisible yapmakla",
-        "İşlemi Kotlin Coroutines kullanarak Dispatchers.IO üzerinde arka planda yürütmekle",
-        "minSdk değerini yükseltmekle",
-        "Ekran parlaklığını artırmakla"
+        "21",
+        "12",
+        "9",
+        "6"
+      ],
+      "correctIndex": 2,
+      "explanation": "`continue` komutu çift sayıları (2, 4, 6) atladığı için yalnızca tek sayılar (1 + 3 + 5) toplanır ve sonuç `9` olur."
+    },
+    {
+      "question": "Bir Android ekranında 1'den 10'a kadar çarpım tablosunu tek bir `TextView` içinde alt alta göstermek için en doğru yaklaşım hangisidir?",
+      "options": [
+        "Döngünün her turunda `txtSonuc.setText(String.valueOf(i))` çağırmak",
+        "Satırları `StringBuilder` içinde biriktirip döngü bitiminde tek seferde `txtSonuc.setText(sb.toString())` yapmak",
+        "10 tane ayrı `switch-case` bloğu yazmak",
+        "Döngü içinde `break` komutunu ilk satıra koymak"
       ],
       "correctIndex": 1,
-      "explanation": "Ağ ve disk işlemleri Main Thread'i kilitlememek için Coroutines (Dispatchers.IO) yardımıyla arka plan iş parçacığına alınmalıdır."
-    },
-    {
-      "question": "Google Play Store'a yeni bir uygulama sürümü yüklerken kullanılan ve kullanıcının yalnızca kendi cihazına uygun kaynakları indirmesini sağlayan paket formatı hangisidir?",
-      "options": [
-        "AAB (Android App Bundle)",
-        "XML",
-        "JSON",
-        "SQL"
-      ],
-      "correctIndex": 0,
-      "explanation": "AAB (Android App Bundle) Google Play'in kullandığı yayın formatıdır; cihaz yapılandırmasına göre özelleştirilmiş küçük APK'lar üretir."
+      "explanation": "Her turda `setText` çağırmak önceki içeriği siler; `StringBuilder` ile satırları biriktirip döngü sonunda tek seferde `setText` yapmak hem tüm satırları gösterir hem de performanslıdır."
     }
   ]
 }

@@ -4,120 +4,164 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Programlama Temelleri",
   "unitNumber": 1,
-  "title": "Algoritma, Akış Diyagramları ve Problem Çözme",
-  "estimatedMinutes": 25,
+  "title": "Algoritmik Düşünme ve Tasarım",
+  "estimatedMinutes": 30,
   "summaryCards": [
     {
-      "heading": "Problem Çözme Aşamaları ve Algoritma Özellikleri",
-      "coreIdea": "Bilgisayara bir iş yaptırmadan önce sorunu iyi anlamak ve çözüm adımlarını kağıt üzerinde planlamak gerekir. Problem çözme süreci şu sırayla ilerler: problemi tanımlama, girdi-işlem-çıktı (IPO) analizi yapma, algoritma tasarlama, programa dönüştürme ve test etme. İyi bir algoritmanın belirsizliğe yer bırakmayan kesin adımları olmalı, her adımda uygulanabilir (etkin) olmalı ve mutlaka sonlu sayıda adımda bitmelidir.",
-      "examTip": "Yazılılarda 'Algoritmanın temel özellikleri nelerdir?' sorusu sık çıkar: Başlangıcı ve sonu bellidir (sonluluk), her adım nettir (kesinlik), girdi alır ve çıktı üretir, adımlar uygulanabilir (etkin) olmalıdır.",
-      "textDiagram": "[ Problemi Anla ] --> [ Girdi / İşlem / Çıktı Analizi ]\n                               |\n                               v\n[ Test Et & Düzelt ] <-- [ Kodla ] <-- [ Algoritma & Akış Şeması ]",
-      "commonMistakes": [
-        "Hiç analiz yapmadan ve algoritmayı kurmadan doğrudan kod yazmaya başlayıp mantık hatalarına düşmek.",
-        "Sonsuz döngüye giren bir adım dizisini geçerli algoritma sanmak; her algoritma sonlu adımda durmalıdır.",
-        "Algoritma adımlarını yoruma açık yazmak (örneğin 'Sayıyı biraz büyüt' yerine 'Sayıya 5 ekle' yazılmalıdır)."
-      ]
+      "heading": "Algoritmik Düşünme ve Algoritma Tasarım Kriterleri",
+      "coreIdea": "Algoritma, belirli bir problemi çözmek veya bir görevi tamamlamak için oluşturulan, başlangıcı ile bitişi net, mantıksal sıraya dizilmiş ve yoruma yer bırakmayan adımlar dizisidir. Bir bilgisayar yalnızca kendisine tanımlanan komutları harfiyen uygular; bu nedenle iyi bir algoritma açık, sonlu, sıralı ve verimli olacak biçimde tasarlanmalıdır.",
+      "bulletPoints": [
+        "Belirlilik (Açıklık): Her adım tek bir anlama gelmeli; 'biraz bekle' veya 'uygun bir sayı seç' gibi muğlak ifadeler kullanılmamalıdır.",
+        "Sonluluk: Algoritma sonsuz bir döngüye saplanmadan sonlu sayıda adım sonunda mutlaka durmalıdır.",
+        "Girdi ve Çıktı: Sıfır ya da daha fazla dış veri alabilir ancak en az bir anlamlı sonuç (çıktı) üretmelidir.",
+        "Etkinlik ve Sıralılık: İşlemler en az bellek/zaman harcayacak şekilde doğru mantıksal sırada dizilmelidir."
+      ],
+      "examTip": "Yazılılarda 'İyi bir algoritmanın 5 temel özelliği nedir?' sorusu sık gelir: Girdi, Çıktı, Belirlilik (Açıklık), Sonluluk ve Etkinlik maddelerini örneklerle sırala.",
+      "commonMistake": "Algoritma adımlarında başlangıç veya bitiş adımını yazmayı unutmak ya da bilgisayarın yorumlayamayacağı belirsiz ifadeler kullanmak.",
+      "codeExample": "# Belirli ve sonlu algoritma örneği: Dikdörtgen çevre hesabı\n# 1. Başla\n# 2. Kısa kenar (a) ve uzun kenar (b) değerlerini al\n# 3. cevre = 2 * (a + b) işlemini yap\n# 4. cevre sonucunu ekrana yazdır\n# 5. Bitir\n\na = 6\nb = 10\ncevre = 2 * (a + b)\nprint(\"Dikdörtgenin çevresi:\", cevre)  # Çıktı: 32",
+      "textDiagram": "İYİ BİR ALGORİTMANIN 5 KRİTERİ\n[Girdi] -> [Belirlilik / Açıklık] -> [Sıralılık & Etkinlik] -> [Sonluluk] -> [Çıktı]"
     },
     {
-      "heading": "Sözde Kod (Pseudocode) ve İzleme Tablosu (Dry Run)",
-      "coreIdea": "Sözde kod, algoritmayı belirli bir programlama dilinin katı yazım kurallarına takılmadan ama yapılandırılmış bir mantıkla ifade etme yöntemidir. BAŞLA, OKU, HESAPLA, EĞER...İSE, YAZ ve BİTİR gibi anlaşılır ifadeler kullanılır. Yazılan algoritmanın doğru çalışıp çalışmadığını kodlamadan önce görmek için değişkenlerin aldığı değerler adım adım kağıt üzerinde bir izleme tablosuna (dry run) yazılır.",
-      "examTip": "Sınavda verilen bir sözde kodun belirli girdiler için ekrana ne yazdıracağını bulmak için mutlaka sütunları değişken adlarından oluşan bir izleme tablosu çiz; kafadan takip ederken satır atlama riskini sıfırlarsın.",
-      "codeExample": "ALGORİTMA IndirimliFiyatHesapla\n1. BAŞLA\n2. OKU etiket_fiyati\n3. EĞER etiket_fiyati >= 500 İSE\n     odenecek = etiket_fiyati * 0.85\n   DEĞİLSE\n     odenecek = etiket_fiyati\n4. YAZ odenecek\n5. BİTİR",
-      "commonMistakes": [
-        "Sözde kod yazarken girdi (OKU) adımını atlayıp değeri tanımlanmamış bir değişkenle işlem yapmaya çalışmak.",
-        "İzleme tablosunda bir değişkenin yeni değeri hesaplandığında eski değerinin üzerine yazıldığını unutmak.",
-        "EĞER koşulunun yanlış olduğu durumda DEĞİLSE dalını yazmayı ihmal edip çıktı değişkenini boş bırakmak."
-      ]
+      "heading": "Problemi Bileşenlerine Ayırma (Ayrıştırma Yaklaşımı)",
+      "coreIdea": "Büyük ve karmaşık bir yazılım problemini tek hamlede çözmeye çalışmak hem hata riskini artırır hem de kontrolü zorlaştırır. Problemi bileşenlerine ayırma (ayrıştırma / decomposition), ana sorunu bağımsız olarak tasarlanıp test edilebilecek daha küçük alt problemlere bölerek adım adım çözüme ulaşma tekniğidir.",
+      "bulletPoints": [
+        "Karmaşık görevler (ör. okul kütüphanesi ödünç alma sistemi) üye kaydı, kitap arama, teslim süresi hesabı gibi alt parçalara ayrılır.",
+        "Her alt bileşen kendi başına daha kolay anlaşılır, ayrı ayrı sınanır ve hatalar nokta atışı tespit edilir.",
+        "Takım çalışmalarında farklı geliştiriciler aynı projenin ayrı alt bileşenlerini eş zamanlı olarak üstlenebilir.",
+        "Ayrıştırma aşamasında gereksiz ayrıntılar ayıklanarak (soyutlama) sadece çözümü etkileyen verilere odaklanılır."
+      ],
+      "examTip": "Senaryo sorularında bir sistemi bileşenlerine ayırman istendiğinde her alt görevi 'veri alma', 'hesaplama/kontrol' ve 'raporlama' biçiminde net başlıklara böl.",
+      "commonMistake": "Problemi analiz edip alt parçalara bölmeden doğrudan uzun ve karmaşık kod yazmaya başlamak, ardından nerede hata çıktığını bulamamak.",
+      "codeExample": "# Kütüphane gecikme cezası probleminin alt bileşenleri:\n# Alt Problem 1: Geciken gün sayısını al\n# Alt Problem 2: Günlük tarife ile toplam tutarı hesapla\n# Alt Problem 3: Kullanıcıya özet mesaj göster\n\ngeciken_gun = 4\ngunluk_ucret = 5\ntoplam_ceza = geciken_gun * gunluk_ucret\nprint(f\"{geciken_gun} gün gecikme için tutar: {toplam_ceza} TL\")",
+      "textDiagram": "AYRIŞTIRMA AĞACI (OKUL KANTİN SİPARİŞ SİSTEMİ)\nAna Problem: Kantin Sipariş Takibi\n  ├── 1. Ürün Listeleme ve Seçim\n  ├── 2. Sepet Toplamı ve İndirim Hesabı\n  ├── 3. Bakiye Kontrolü ve Ödeme\n  └── 4. Fiş / Sipariş Numarası Üretimi"
     },
     {
-      "heading": "Akış Diyagramı (Flowchart) Sembolleri ve Kuralları",
-      "coreIdea": "Akış diyagramı, algoritmadaki adımların ve karar noktalarının standart geometrik şekiller ve yön oklarıyla görselleştirilmiş halidir. Elips şekli algoritmanın başlangıç ve bitişini, paralelkenar kullanıcıdan veri almayı veya ekrana çıktı vermeyi, dikdörtgen matematiksel işlem ve atamaları, eşkenar dörtgen (baklava) ise evet/hayır şeklinde dallanan karar yapılarını temsil eder. Akış okları genel olarak yukarıdan aşağıya ve soldan sağa yönelir.",
-      "examTip": "Yazılı sınavlarında akış diyagramı sembollerini çizme veya boş bırakılan sembolü tamamlama sorusu neredeyse kesindir. Özellikle Paralelkenar (Girdi/Çıktı) ile Dikdörtgen (İşlem) şekillerini birbirine karıştırma.",
-      "textDiagram": "  ( BAŞLA )          --> Elips: Başlangıç / Bitiş\n      |\n      v\n / OKU not /         --> Paralelkenar: Girdi / Çıktı\n      |\n      v\n< not >= 50 ? >      --> Baklava: Karar (Evet / Hayır)\n  |        |\nEvet     Hayır\n  |        |\n  v        v\n[Geçti]  [Kaldı]     --> İşlem / Çıktı dalları\n  |        |\n  +---+----+\n      v\n  ( BİTİR )",
-      "commonMistakes": [
-        "Baklava (karar) sembolünün içine soru yerine doğrudan işlem ataması (`x = x + 1`) yazmak.",
-        "Karar sembolünden en az iki çıkış oku (Doğru/Yanlış veya Evet/Hayır) çıkarmayı unutmak.",
-        "Başla ve Bitir dışında kalan normal işlem adımlarını elips içine çizmek."
-      ]
+      "heading": "Girdi - İşlem - Çıktı (IPO) Modeli",
+      "coreIdea": "Her bilgi işleme sistemi temel olarak Girdi (Input), İşlem (Process) ve Çıktı (Output) olmak üzere üç aşamadan oluşur. Problemi koda dönüştürmeden önce hangi ham verilerin sisteme gireceğini, bu verilere hangi formül veya kuralların uygulanacağını ve kullanıcıya ne sunulacağını IPO tablosuyla belirlemek tasarım hatalarını baştan engeller.",
+      "bulletPoints": [
+        "Girdi (Input): Klavyeden, sensörden, dosyadan veya veritabanından sisteme aktarılan ham verilerdir (ör. iki yazılı notu).",
+        "İşlem (Process): Girdiler üzerinde gerçekleştirilen aritmetik hesaplama, karşılaştırma, sıralama veya dönüştürme adımlarıdır.",
+        "Çıktı (Output): İşlem sonucunda üretilip ekranda gösterilen, dosyaya yazılan veya başka bir birime iletilen anlamlı bilgidir.",
+        "Eksik bir girdi belirlenirse işlem adımı eksik veri yüzünden tamamlanamaz; bu yüzden IPO analizi kodlamadan önce yapılır."
+      ],
+      "examTip": "Bir problem metni verildiğinde önce 'Hangi bilgiler dışarıdan veriliyor? (Girdi)', 'Hangi formül uygulanıyor? (İşlem)' ve 'Sonuçta ne isteniyor? (Çıktı)' sorularını üç sütun hâlinde yaz.",
+      "commonMistake": "Sabit formülleri veya hesaplanan ara sonuçları girdi sütununa yazmak; yalnızca dışarıdan sisteme gelen başlangıç verileri girdidir.",
+      "codeExample": "# IPO Örneği: İki sınav notundan ortalama ve geçme durumu\n# GİRDİ: sinav1, sinav2\nsinav1 = 68\nsinav2 = 82\n\n# İŞLEM: ortalama hesabı ve 50 baraj kontrolü\nortalama = (sinav1 + sinav2) / 2\ndurum = \"Geçti\" if ortalama >= 50 else \"Kaldı\"\n\n# ÇIKTI: ekrana sonuç yazdırma\nprint(f\"Ortalama: {ortalama} | Durum: {durum}\")",
+      "textDiagram": "IPO (GİRDİ - İŞLEM - ÇIKTI) TABLOSU\n+--------------------+------------------------------+----------------------+\n| GİRDİ (Input)      | İŞLEM (Process)              | ÇIKTI (Output)       |\n+--------------------+------------------------------+----------------------+\n| sinav1, sinav2     | ort = (sinav1 + sinav2) / 2  | ort, durum           |\n|                    | ort >= 50 kontrolü           | (Geçti / Kaldı)      |\n+--------------------+------------------------------+----------------------+"
     },
     {
-      "heading": "Üç Temel Algoritmik Akış Yapısı",
-      "coreIdea": "Bütün bilgisayar programları karmaşık görünse de temel olarak üç yapı taşından oluşur: Sıralı yapı (adımların yukarıdan aşağıya sırayla çalışması), Koşullu yapı (bir şarta göre farklı dallardan birinin seçilmesi) ve Tekrarlı yapı (belirli bir şart sağlandığı sürece veya belirli sayıda adımın döngü halinde yinelenmesi). Bir problemin çözümünde bu üç yapı ihtiyaca göre bir arada kullanılır.",
-      "examTip": "Sınavda verilen bir günlük hayat örneği ya da kod parçası için 'Hangi akış yapıları kullanılmıştır?' diye sorulursa: Veri okuma ve basit hesaplamalar Sıralı, şart kontrolleri Koşullu, tekrar eden toplama/sayma işlemleri Tekrarlı yapıdır.",
-      "codeExample": "# 3 Öğrencinin Notunu Okuyup Geçme Durumunu Gösteren Sözde Kod\n1. BAŞLA\n2. sayac = 1                           # Sıralı adım\n3. TEKRARLA (sayac <= 3)               # Tekrarlı (Döngü) yapı\n     OKU puan\n     EĞER puan >= 50 İSE               # Koşullu (Karar) yapı\n       YAZ \"Geçti\"\n     DEĞİLSE\n       YAZ \"Kaldı\"\n     sayac = sayac + 1\n4. BİTİR",
-      "commonMistakes": [
-        "Tekrarlı yapıda sayaç değişkenini artırmayı unutup algoritmayı sonsuz döngüde bırakmak.",
-        "Sıralı adımlarda mantıksal sırayı bozmak (örneğin ortalamayı hesapladıktan sonra sınav puanlarını okumaya çalışmak).",
-        "Koşullu yapıda iki ayrı şarta göre tek bir çıktı verilecekken iki dalı birleştirmeden akışı kopuk bırakmak."
-      ]
+      "heading": "Sözde Kod (Pseudocode) ve İzleme (Trace) Tablosu",
+      "coreIdea": "Sözde kod (pseudocode), belirli bir programlama dilinin katı yazım kurallarına bağlı kalmadan, günlük konuşma diline yakın ama yapısal ifadelerle algoritma yazma yöntemidir. Tasarlanan sözde kodun hatasız çalıştığından emin olmak için bilgisayara geçmeden önce elle çalıştırma yapılır ve değişkenlerin adım adım aldığı değerler İzleme (Trace) Tablosuna kaydedilir.",
+      "bulletPoints": [
+        "Sözde kodda BAŞLA, OKU, HESAPLA, EĞER-İSE-DEĞİLSE, DÖNGÜ ve YAZ gibi standart ve sade anahtar ifadeler tercih edilir.",
+        "Programlama dilinden bağımsızdır; aynı sözde kod Python, C# veya JavaScript dillerinin hepsine kolayca çevrilebilir.",
+        "İzleme (Trace) Tablosu her satırda bir adımı, her sütunda ise bir değişkenin veya koşulun o anki değerini gösterir.",
+        "Elle çalıştırma (kuru çalıştırma / dry run), mantık hatalarını ve yanlış koşul sınırlarını henüz tek satır kod yazmadan yakalar."
+      ],
+      "examTip": "Trace tablosu doldururken her yeni atamada değişkenin önceki değerinin silinip güncel değerinin geçtiğini unutma; koşul sütununa mutlaka Doğru/Yanlış yaz.",
+      "commonMistake": "İzleme tablosunda bir değişken güncellendiğinde eski değeriyle hesaplamaya devam etmek ya da sınır değerlerini (ör. 0, negatif sayı) hiç test etmemek.",
+      "codeExample": "# Sözde Kodun Python Karşılığı (1'den 3'e kadar sayıların toplamı)\ntoplam = 0\nfor sayac in range(1, 4):\n    toplam = toplam + sayac\nprint(\"Toplam:\", toplam)  # Çıktı: 6",
+      "textDiagram": "SÖZDE KOD                         | İZLEME (TRACE) TABLOSU\n1. BAŞLA                          | Adım | sayac | toplam | Ekran\n2. toplam = 0                     |  2   |   -   |   0    |  -\n3. sayac = 1'den 3'e kadar TEKRAR |  3-4 |   1   |   1    |  -\n4.   toplam = toplam + sayac      |  3-4 |   2   |   3    |  -\n5. YAZ toplam                     |  3-4 |   3   |   6    |  -\n6. BİTİR                          |  5   |   3   |   6    |  6"
     },
     {
-      "heading": "Algoritmadan Python Koduna Geçiş",
-      "coreIdea": "Kağıt üzerinde doğrulanan algoritma ve akış diyagramı, programlama dilinin sözdizimine (syntax) uyarlanarak çalıştırılabilir koda dönüştürülür. Python dilinde kullanıcıdan veri almak için `input()`, sayıya çevirmek için `int()` veya `float()`, ekrana yazdırmak için ise `print()` fonksiyonu kullanılır. Kod yazarken açıklamalar için `#` yorum satırı eklemek ve blokları düzenli girintilemek okunabilirliği artırır.",
-      "examTip": "Uygulama ve yazılı sınavlarında kısa bir akış diyagramının Python karşılığını yazman istenebilir. `OKU` yerine `input()`, `YAZ` yerine `print()` yazıldığını ve sayısal işlem yapılacaksa `int()` dönüşümü gerektiğini unutma.",
-      "codeExample": "# Sözde kodun Python programlama diline aktarımı\n# Adım 1: Kullanıcıdan iki kenar uzunluğunu al\nkisa_kenar = float(input(\"Kısa kenarı girin: \"))\nuzun_kenar = float(input(\"Uzun kenarı girin: \"))\n\n# Adım 2: Çevre ve alanı hesapla\ncevre = 2 * (kisa_kenar + uzun_kenar)\nalan = kisa_kenar * uzun_kenar\n\n# Adım 3: Sonuçları ekrana yazdır\nprint(\"Dikdörtgenin Çevresi:\", cevre)\nprint(\"Dikdörtgenin Alanı:\", alan)",
-      "commonMistakes": [
-        "Python'da `input()` ile alınan sayıyı `int()` veya `float()` içine almadan çarpma/toplama yapmaya çalışmak.",
-        "Değişkenlere değer atarken matematikteki gibi sonucu sola değil sağa yazmak (`cevre = ...` yerine `2*(a+b) = cevre` yazmak).",
-        "Programda tek bir mantık hatası çıktığında tüm kodu silmek; adım adım çıktı kontrolüyle sorunlu satırı bulmak gerekir."
-      ]
+      "heading": "Akış Şeması (Flowchart) Sembolleri ve Görsel Modelleme",
+      "coreIdea": "Akış şeması (flowchart), bir algoritmanın adımlarını, karar noktalarını ve veri akış yönünü uluslararası standart sembollerle görselleştiren diyagramdır. Metin tabanlı adımları tek bakışta okunabilir bir haritaya dönüştürerek özellikle dallanma ve döngü içeren algoritmaların kontrol edilmesini büyük ölçüde kolaylaştırır.",
+      "bulletPoints": [
+        "Elips (Oval): Algoritmanın yalnızca başlangıç (BAŞLA) ve bitiş (BİTİR) noktalarını gösterir.",
+        "Paralelkenar: Klavyeden veri alma (Girdi) veya ekrana sonuç yazdırma (Çıktı) işlemlerini temsil eder.",
+        "Dikdörtgen: Aritmetik hesaplama, değişken atama ve veri işleme (İşlem) adımları için kullanılır.",
+        "Baklava (Eşkenar Dörtgen): Evet/Hayır (Doğru/Yanlış) sonucuna göre akışı iki yöne ayıran karar (koşul) sembolüdür.",
+        "Oklar (Akış Çizgileri): Semboller arasındaki işlem sırasını ve çalışma yönünü kesin olarak belirtir."
+      ],
+      "examTip": "Sınavlarda en çok karıştırılan iki şekil paralelkenar (Girdi/Çıktı) ile dikdörtgendir (İşlem). Karar baklavasından her zaman 'Evet' ve 'Hayır' etiketli iki çıkış oku çizilmelidir.",
+      "commonMistake": "Hesaplama formülünü paralelkenar içine yazmak veya karar sembolünün çıkış oklarına Evet/Hayır etiketlerini eklemeyi unutmak.",
+      "codeExample": "# Akış şemasındaki tek/çift kontrolünün Python eşdeğeri\nsayi = 14\nif sayi % 2 == 0:\n    print(\"Sayı çifttir.\")\nelse:\n    print(\"Sayı tektir.\")",
+      "textDiagram": "AKIŞ ŞEMASI SEMBOL REHBERİ VE ÖRNEK AKIŞ\n  (  BAŞLA  )            <- Elips: Başlangıç\n       |\n  / sayi oku /           <- Paralelkenar: Girdi\n       |\n < sayi % 2 == 0? >      <- Baklava: Karar\n   | Evet      | Hayır\n   v           v\n / Çift yaz / / Tek yaz / <- Paralelkenar: Çıktı\n   \\           /\n    v         v\n  (  BİTİR  )            <- Elips: Bitiş"
+    },
+    {
+      "heading": "Algoritmalarda Metinsel Veriler ve Temel Metin İşlemleri",
+      "coreIdea": "Algoritmalar yalnızca sayılarla değil; kullanıcı adları, şehir isimleri, ürün kodları ve uyarı mesajları gibi metinsel verilerle (karakter dizileri / string) de çalışır. Metinsel veriler algoritma ve kod içinde tırnak işaretleriyle sayısal değerlerden ayrılır; birleştirme, uzunluk ölçme ve eşitlik karşılaştırması gibi temel metin işlemleri tasarım aşamasında planlanır.",
+      "bulletPoints": [
+        "Tırnak içindeki \"45\" bir metinsel veridir; sayısal 45 gibi aritmetik toplama yerine metin birleştirmeye tabi tutulur.",
+        "Birleştirme (Concatenation): İki metinsel veriyi uç uca ekler (ör. \"9-A\" + \" Sınıfı\" -> \"9-A Sınıfı\").",
+        "Uzunluk Kontrolü: Parola veya kimlik numarası gibi girdilerin kaç karakterden oluştuğunu doğrulamada kullanılır.",
+        "Metin Karşılaştırma: Kullanıcıdan alınan \"Evet\" ile \"evet\" bilgisayar için farklı karakter kodlarına sahiptir; tutarlı karşılaştırma için harf düzeni standartlaştırılır."
+      ],
+      "examTip": "Algoritma sorularında \"10\" + \"20\" işleminin sonucunun 30 değil \"1020\" olduğuna dikkat et; tırnak işareti verinin metinsel olduğunu gösterir.",
+      "commonMistake": "Metin birleştirirken kelimeler arasına boşluk koymayı unutmak (\"Ali\" + \"Yılmaz\" -> \"AliYılmaz\") ya da sayısal değerle metni dönüştürmeden doğrudan toplamaya çalışmak.",
+      "codeExample": "ad = \"Kerem\"\nsoyad = \"Aydın\"\ntam_ad = ad + \" \" + soyad\n\nprint(\"Hoş geldin,\", tam_ad)\nprint(\"Karakter sayısı:\", len(tam_ad))  # Boşluk dahil 11 karakter\n\n# Sayısal toplama ile metin birleştirme farkı\nprint(15 + 25)        # 40\nprint(\"15\" + \"25\")    # 1525",
+      "textDiagram": "SAYISAL VERİ vs METİNSEL VERİ\nSayısal  :   15  +  25    ===>   40        (Aritmetik toplama)\nMetinsel : \"15\" + \"25\"   ===>  \"1525\"     (Uç uca birleştirme)\nUzunluk  : len(\"Bilişim\") ===>    7        (Karakter adedi)"
+    },
+    {
+      "heading": "Dijital Depo ve Sürüm Yönetimine Giriş",
+      "coreIdea": "Bir yazılım veya algoritma projesi geliştikçe dosyaların tek bir bilgisayarda 'final_son_v2.py' gibi dağınık isimlerle saklanması veri kaybına ve ekip içi karmaşaya yol açar. Dijital depo (repository), proje dosyalarını merkezi veya bulut tabanlı bir ortamda düzenli biçimde saklayan, yapılan her değişikliği tarih ve açıklama notuyla kaydeden sürüm yönetimi altyapısıdır.",
+      "bulletPoints": [
+        "Yedekleme ve Erişim: Dijital depoda tutulan çalışmalar bilgisayar arızalansa bile kaybolmaz ve farklı cihazlardan erişilebilir.",
+        "Değişiklik Geçmişi: Kimin, ne zaman, hangi satırı neden değiştirdiği kayıt altına alınır; hatalı bir düzenleme yapıldığında önceki çalışan sürüme dönülebilir.",
+        "Düzenli Klasörleme: Akış şemaları, dokümantasyon ve kod dosyaları anlamlı klasör yapısı ve Türkçe karakter/boşluk içermeyen dosya adlarıyla saklanır.",
+        "Ekip İş Birliği: Birden fazla öğrenci aynı proje deposunda birbirinin çalışmasını ezmeden ortak geliştirme yapabilir."
+      ],
+      "examTip": "Dijital depo (ör. GitHub, GitLab) yalnızca bir bulut disk değildir; temel farkı dosyaların geçmiş sürümlerini karşılaştırabilme ve geri alabilme yeteneğidir.",
+      "commonMistake": "Proje dosyalarını 'odev_son_gercek_son_2' gibi belirsiz adlarla çoğaltmak ve yapılan değişiklikler için açıklayıcı kayıt notu yazmamak.",
+      "codeExample": "# Düzenli bir öğrenci proje deposu için örnek sürüm notu günlüğü\nsurum_gecmisi = [\n    \"v0.1 - Problem analizi ve IPO tablosu eklendi\",\n    \"v0.2 - Akış şeması ve sözde kod tamamlandı\",\n    \"v0.3 - İlk Python prototipi test edildi\"\n]\nfor kayit in surum_gecmisi:\n    print(kayit)",
+      "textDiagram": "DİJİTAL DEPO VE SÜRÜM AKIŞI\n[v0.1 Taslak] --(Değişiklik Kaydı)--> [v0.2 Akış Şeması] --(Kayıt)--> [v0.3 Çalışan Kod]\n       ^                                                                     |\n       +--------------------- (Hata olursa eski sürüme dönüş) ---------------+"
     }
   ],
   "quickCheck": [
     {
-      "question": "Bir problemin çözümü için geliştirilen algoritma adımlarının sonsuz bir döngüye girmeden belirli bir adımda durması, algoritmanın hangi temel özelliğini ifade eder?",
+      "question": "Bir algoritma belirli bir koşul yanlış kurgulandığı için durmadan aynı adımı tekrarlamakta ve hiçbir sonuç üretmemektedir. Bu algoritma temel tasarım kriterlerinden hangisini ihlal etmektedir?",
       "options": [
         "Sonluluk",
         "Genellik",
-        "Gizlilik",
-        "Taşınabilirlik"
+        "Taşınabilirlik",
+        "Biçimsellik"
       ],
       "correctIndex": 0,
-      "explanation": "Sonluluk ilkesi, bir algoritmanın verilen geçerli girdiler için sonsuza kadar çalışmak yerine mutlaka sonlu sayıda adımda tamamlanıp bitmesi gerektiğini ifade eder."
+      "explanation": "Sonluluk kriteri, bir algoritmanın sınırlı sayıda adım gerçekleştirdikten sonra mutlaka sonlanmasını ve çıktı üretmesini zorunlu kılar."
     },
     {
-      "question": "Akış diyagramında kullanıcıdan bir sayı değerini almak (OKU) ve hesaplanan sonucu ekranda göstermek (YAZ) için hangi geometrik sembol kullanılır?",
+      "question": "Bir elektrik faturası hesaplama uygulamasında kullanıcının aylık tüketim miktarı (kWh) ve birim fiyat sisteme giriliyor, çarpım işlemi yapılıyor ve toplam tutar ekrana yazdırılıyor. IPO modeline göre 'toplam = tuketim * birim_fiyat' adımı hangi aşamada yer alır?",
       "options": [
+        "Girdi (Input)",
+        "Çıktı (Output)",
+        "İşlem (Process)",
+        "Depolama (Storage)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Girdiler üzerinde yapılan aritmetik hesaplamalar, karşılaştırmalar ve veri dönüştürmeleri IPO modelinin İşlem (Process) aşamasını oluşturur."
+    },
+    {
+      "question": "Akış şeması (flowchart) çizerken bir öğrencinin notunun 50'den büyük veya eşit olup olmadığını sınamak ve sonuca göre akışı iki ayrı kola ayırmak için hangi sembol kullanılmalıdır?",
+      "options": [
+        "Elips (Oval)",
         "Dikdörtgen",
-        "Eşkenar dörtgen (Baklava)",
         "Paralelkenar",
-        "Elips"
+        "Baklava (Eşkenar Dörtgen)"
       ],
-      "correctIndex": 2,
-      "explanation": "Akış diyagramlarında girdi ve çıktı işlemleri paralelkenar ile, hesaplama/atama işlemleri dikdörtgen ile, kararlar baklava ile, başla/bitir ise elips ile gösterilir."
+      "correctIndex": 3,
+      "explanation": "Akış şemalarında Evet/Hayır veya Doğru/Yanlış şeklinde dallanma oluşturan karar noktaları baklava (eşkenar dörtgen) sembolüyle gösterilir."
     },
     {
-      "question": "Aşağıdaki sözde kod çalıştırıldığında ve girdi olarak `a = 4`, `b = 7` verildiğinde ekrana hangi değer yazılır?\n1. BAŞLA\n2. OKU a, b\n3. a = a + b\n4. b = a - b\n5. a = a - b\n6. YAZ a, b\n7. BİTİR",
+      "question": "Aşağıdaki sözde kod için İzleme (Trace) Tablosu oluşturulduğunda 'sonuc' değişkeninin ekrana yazdırılan son değeri kaç olur?\n1. a = 4\n2. b = 3\n3. sonuc = a + b\n4. a = sonuc * 2\n5. sonuc = a - b\n6. YAZ sonuc",
       "options": [
-        "4, 7",
-        "11, 4",
-        "7, 4",
-        "7, 11"
-      ],
-      "correctIndex": 2,
-      "explanation": "İzleme tablosu yapalım: Başta a=4, b=7. Adım 3'te a=4+7=11. Adım 4'te b=11-7=4. Adım 5'te a=11-4=7. Sonuç olarak iki değişkenin değerleri yer değiştirir ve ekrana 7, 4 yazılır."
-    },
-    {
-      "question": "Bir bilişim öğrencisi okul kantini için sipariş tutarı hesaplayan bir program yazacaktır. İlk olarak yapması gereken en doğru adım hangisidir?",
-      "options": [
-        "Hemen Python editörünü açıp rastgele değişkenler oluşturmak",
-        "Problemi analiz ederek gerekli girdileri, hesaplama kurallarını ve beklenen çıktıyı belirlemek",
-        "Bilgisayarın RAM kapasitesini yükseltmek",
-        "Ekrana süslü başlık yazdıran print komutlarını yazmak"
+        "7",
+        "11",
+        "14",
+        "17"
       ],
       "correctIndex": 1,
-      "explanation": "Problem çözmenin ilk ve en önemli adımı problemi anlamak ve girdi-işlem-çıktı (IPO) analizini yaptıktan sonra algoritmayı kurmaktır."
+      "explanation": "3. adımda sonuc = 4 + 3 = 7 olur. 4. adımda a = 7 * 2 = 14 olarak güncellenir. 5. adımda sonuc = 14 - 3 = 11 hesaplanır."
     },
     {
-      "question": "Akış diyagramlarında karar verme (koşul sınama) sembolü olan eşkenar dörtgenle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "question": "Bir yazılım projesini yalnızca USB bellekte kopyalayarak saklamak yerine dijital depo (sürüm yönetimi) kullanmanın en belirgin avantajı aşağıdakilerden hangisidir?",
       "options": [
-        "İçerisine yalnızca 'BAŞLA' veya 'BİTİR' yazılır",
-        "Yalnızca tek bir giriş ve tek bir çıkış okuna sahip olmalıdır",
-        "İçerisinde sonucu Doğru/Yanlış (Evet/Hayır) olan bir karşılaştırma yer alır ve iki farklı çıkış oku bulunur",
-        "Değişken tanımlamak için kullanılır"
+        "Programın çalışma hızını otomatik olarak iki katına çıkarması",
+        "Akış şemalarını koda çevirmeyi tamamen gereksiz kılması",
+        "Yapılan değişikliklerin geçmişini kaydetmesi ve gerektiğinde eski çalışan sürüme güvenle dönülmesini sağlaması",
+        "Bilgisayarda internet bağlantısı olmadan bile başkalarının kodunu anlık çalıştırması"
       ],
       "correctIndex": 2,
-      "explanation": "Karar sembolü bir koşulu sınar ve koşulun sağlanıp sağlanmamasına göre akışı Evet (Doğru) veya Hayır (Yanlış) kollarından birine yönlendirir."
+      "explanation": "Dijital depolar proje dosyalarının her değişikliğini kayıt altına alır, sürümler arası farkları gösterir ve hata durumunda önceki sağlam sürüme geri dönmeye imkân tanır."
     }
   ]
 }

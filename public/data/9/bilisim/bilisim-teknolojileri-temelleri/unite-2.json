@@ -4,120 +4,156 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Bilişim Teknolojilerinin Temelleri",
   "unitNumber": 2,
-  "title": "Çevre Birimleri, Bağlantı Portları ve Kurulum",
-  "estimatedMinutes": 25,
+  "title": "Yapay Zekâ Teknolojileri",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Giriş, Çıkış ve Çift Yönlü Çevre Birimleri",
-      "coreIdea": "Bilgisayar kasası dışından bağlanarak kullanıcı ile sistem arasındaki etkileşimi sağlayan donanımlara çevre birimi (peripheral) denir. Klavye, fare, tarayıcı, barkod okuyucu ve mikrofon dış dünyadan bilgisayara veri aktardığı için giriş birimidir. Monitör, yazıcı, projeksiyon ve hoparlör işlenmiş sonucu dışarıya sunduğu için çıkış birimidir. Dokunmatik ekran, harici SSD/flash bellek ve ağ bağdaştırıcıları ise hem veri alıp hem veri gönderdiği için çift yönlü birimlerdir.",
-      "examTip": "Yazılı sınavlarda 'Aşağıdakilerden hangisi hem giriş hem çıkış birimidir?' sorusu klasik olarak sorulur. Dokunmatik ekran (hem görüntü verir hem dokunuş algılar) ve harici bellek örneklerini mutlaka hatırla.",
-      "textDiagram": "[ GİRİŞ BİRİMLERİ ]           [ ÇİFT YÖNLÜ ]           [ ÇIKIŞ BİRİMLERİ ]\n- Klavye                      - Dokunmatik Ekran       - Monitör\n- Fare / Grafik Tablet        - Harici Disk / USB      - Yazıcı / Çizici\n- Mikrofon / Web Kamera       - Modem / Ağ Kartı       - Hoparlör / Kulaklık\n- Tarayıcı / Barkod Okuyucu   - Çok İşlevli Yazıcı     - Projeksiyon",
-      "commonMistakes": [
-        "Tarayıcı (scanner) ile yazıcıyı (printer) karıştırmak: Tarayıcı kağıttan bilgisayara aktarır (giriş), yazıcı bilgisayardan kağıda aktarır (çıkış).",
-        "Dokunmatik ekranı sadece çıkış birimi saymak; dokunmatik panel aynı zamanda parmak koordinatını okuyan bir giriş yüzeyidir.",
-        "USB flash belleği bilgisayarın birincil belleği (RAM) ile karıştırmak; harici kalıcı depolama ve çift yönlü veri aktarım aygıtıdır."
-      ]
+      "heading": "Yapay Zekâ Çalışma Mantığı ve Öğrenme Türleri",
+      "coreIdea": "Yapay zekâ, bilgisayar sistemlerinin verilerden örüntü çıkararak öğrenme, tahmin yürütme, sınıflandırma ve problem çözme gibi insan zekâsına özgü görevleri yerine getirmesini sağlayan disiplindir. Bir yapay zekâ modeli tek seferde sihirli biçimde çalışmaz; önce ham veriler toplanıp temizlenir, ardından bu verilerle eğitim yapılarak istatistiksel bir model oluşturulur ve son aşamada yeni veriler üzerinde tahmin (çıkarım) üretilir. Makine öğrenmesi yapay zekânın alt dalı, çok katmanlı yapay sinir ağlarını kullanan derin öğrenme ise makine öğrenmesinin alt dalıdır.",
+      "bulletPoints": [
+        "Temel işlem hattı: Veri Toplama -> Veri Temizleme/Ön İşleme -> Model Eğitimi -> Test/Doğrulama -> Yeni Veride Tahmin (Çıkarım).",
+        "Denetimli öğrenmede veriler etiketlidir (ör. 'spam' veya 'normal' etiketli e-postalar); model etiketli örneklerden sınıflandırma veya sayısal tahmin öğrenir.",
+        "Denetimsiz öğrenmede etiket yoktur; algoritma benzer özellikleri taşıyan verileri kendi kendine kümelere ayırır (ör. müşteri segmentasyonu).",
+        "Pekiştirmeli öğrenmede ajan deneme-yanılma yoluyla ortamla etkileşir, doğru hamlelerde ödül, hatalı hamlelerde ceza alarak strateji geliştirir."
+      ],
+      "examTip": "Yazılılarda üç temel öğrenme türünü kısa örnekle ayırt et: Etiketli veri = Denetimli, etiketsiz kümeleme = Denetimsiz, ödül-ceza ile oyun/robot eğitimi = Pekiştirmeli öğrenme.",
+      "commonMistake": "Yapay zekâ, makine öğrenmesi ve derin öğrenme kavramlarını birbirinin tam eş anlamlısı olarak kullanmak; bunlar iç içe geçmiş kapsam katmanlarıdır.",
+      "textDiagram": "YAPAY ZEKÂ KAPSAM HİYERARŞİSİ VE İŞLEM HATTI\n\n  [ Yapay Zekâ (AI) ]\n     └── [ Makine Öğrenmesi (ML) ]\n            └── [ Derin Öğrenme (DL) ] -> [ Üretken YZ (GenAI) ]\n\n  [Ham Veri] --> [Temizleme] --> [Eğitim] --> [Test] --> [Tahmin / Çıkarım]"
     },
     {
-      "heading": "Görüntü ve Ses Bağlantı Portları",
-      "coreIdea": "Ekran kartından monitöre veya projeksiyona görüntü aktarırken farklı fiziksel ve elektriksel standartlar kullanılır. Eski VGA (D-Sub 15-pin) portu yalnızca analog görüntü taşır ve ses iletmez. HDMI ve DisplayPort ise tamamen dijitaldir; yüksek çözünürlüklü görüntünün yanında çok kanallı sesi de tek kablodan aktarır. Modern dizüstü ve monitörlerde USB-C portu da DisplayPort Alt Mode desteği sayesinde görüntü çıkışı verebilir.",
-      "examTip": "Sınavda VGA ile HDMI/DisplayPort farkı sıkça istenir: VGA'nın analog ve sadece görüntü taşıdığını, HDMI ve DisplayPort'un dijital + ses + yüksek çözünürlük desteklediğini karşılaştırmalı yaz.",
-      "textDiagram": "+--------------+-----------+------------+------------------------------------+\n| Port         | Sinyal    | Ses Aktar? | Notlar                             |\n+--------------+-----------+------------+------------------------------------+\n| VGA (Mavi)   | Analog    | Hayır      | 15 iğneli, eski projeksiyonlarda   |\n| DVI          | Dijital*  | Genelde Yok| *DVI-I analog da taşıyabilir       |\n| HDMI         | Dijital   | Evet       | TV, monitör ve projeksiyonda yaygın|\n| DisplayPort  | Dijital   | Evet       | Yüksek Hz ve kilitli uç yapısı     |\n| 3.5 mm Jak   | Analog    | Evet (Ses) | Yeşil: Çıkış, Pembe: Mikrofon      |\n+--------------+-----------+------------+------------------------------------+",
-      "commonMistakes": [
-        "Bilgisayar kasasında hem anakart hem harici ekran kartı portu varken monitör kablosunu yanlışlıkla anakart çıkışına takıp görüntü alamamak.",
-        "VGA kablosuyla projeksiyona bağlandıktan sonra sesin de projeksiyon hoparlöründen geleceğini beklemek.",
-        "DisplayPort kablolarını çıkarma mandalına basmadan sertçe çekerek port tırnaklarını kırmak."
-      ]
+      "heading": "Klasik Programlama ile Yapay Zekâ Arasındaki Fark",
+      "coreIdea": "Klasik (geleneksel) programlamada yazılımcı, problemin nasıl çözüleceğini tüm koşullarıyla (`if-else` kuralları) tek tek kodlar ve bilgisayar bu sabit kuralları girdilere uygulayarak sonucu üretir. Yapay zekâ ve makine öğrenmesi yaklaşımında ise sisteme her kuralı elle yazmak yerine çok sayıda örnek veri ve beklenen sonuçlar verilir; sistem bu örnekler arasındaki gizli ilişkileri keşfederek kendi kural modelini oluşturur. Bu nedenle kuralı kesin olan işlemlerde klasik programlama, kuralı elle yazılamayacak kadar karmaşık tanıma işlerinde yapay zekâ tercih edilir.",
+      "bulletPoints": [
+        "Klasik programlama formülü: Girdi (Veri) + Açık Kurallar (Kod) = Çıktı; aynı girdide her zaman kesin ve aynı sonuç döner.",
+        "Makine öğrenmesi formülü: Girdi (Veri) + Beklenen Çıktılar = Öğrenilmiş Model (Kurallar); model olasılık tabanlı karar verir.",
+        "KDV hesaplama veya öğrenci not ortalaması bulma gibi kuralları net görevler klasik programlamayla çok hızlı ve hatasız çözülür.",
+        "Bir fotoğrafta arızalı elektronik kartı tanıma, sesli komutu anlama veya dolandırıcılık tespiti gibi değişken görevlerde yapay zekâ üstündür."
+      ],
+      "examTip": "Sınavda en sık çıkan karşılaştırma sorusudur: Klasik programlamada 'kuralları insan yazar, bilgisayar çıktı üretir'; yapay zekâda 'veriyi ve örnekleri insan verir, kuralları (modeli) bilgisayar öğrenir'.",
+      "commonMistake": "Her basit hesaplama veya otomasyon işi için mutlaka yapay zekâ gerektiğini düşünmek; kuralı açıkça tanımlanabilen işlerde klasik yazılım hem daha ucuz hem de %100 tutarlıdır.",
+      "textDiagram": "KLASİK PROGRAMLAMA vs YAPAY ZEKÂ (ML)\n\n  [KLASİK PROGRAMLAMA]\n  Veri + Kurallar (İnsan yazar)  =====>  [ Bilgisayar ]  =====>  Kesin Çıktı\n\n  [YAPAY ZEKÂ / MAKİNE ÖĞRENMESİ]\n  Veri + Örnek Çıktılar          =====>  [ Bilgisayar ]  =====>  Öğrenilen Model\n  Yeni Veri + Öğrenilen Model    =====>  [ Bilgisayar ]  =====>  Olasılıksal Tahmin"
     },
     {
-      "heading": "Veri Aktarım Portları: USB Tipleri ve Protokol Farkı",
-      "coreIdea": "USB (Universal Serial Bus) standartlarında fiziksel soket şekli ile veri aktarım hızı iki ayrı kavramdır. Tip-A klasik dikdörtgen uçtur, Tip-B genellikle yazıcı ve tarayıcılarda görülür, Tip-C ise ters-düz takılabilen simetrik modern uçtur. Veri hızı tarafında ise USB 2.0 (480 Mbps), USB 3.2 Gen 1 (5 Gbps, genelde mavi dil) ve USB 3.2 Gen 2 (10 Gbps) ile 40 Gbps hızlara ulaşabilen Thunderbolt/USB4 standartları bulunur.",
-      "examTip": "Öğrencilerin en çok düştüğü tuzak 'Tip-C her zaman en hızlıdır' yanılgısıdır. Yazılıda fiziksel konektör (Tip-A/B/C) ile aktarım standardını (USB 2.0 / 3.2 / Thunderbolt) ayrı başlıklar olarak ifade et.",
-      "textDiagram": "FİZİKSEL UÇ (Şekil)           VERİ PROTOKOLÜ (Hız)\n--------------------          ------------------------------\n[ Tip-A ] (Dikdörtgen)   <--  USB 2.0 (480 Mbps) - Siyah/Beyaz\n[ Tip-B ] (Kare/Yazıcı)  <--  USB 3.2 Gen 1 (5 Gbps) - Mavi\n[ Tip-C ] (Simetrik)     <--  USB 3.2 Gen 2 (10 Gbps) / USB4 / Thunderbolt",
-      "commonMistakes": [
-        "Tip-C kablo görünce otomatik olarak yüksek hızlı veri veya 100W şarj desteklediğini sanmak; sadece USB 2.0 hızında çalışan Tip-C kablolar da vardır.",
-        "USB cihazı veri kopyalama devam ederken doğrudan çekip dosya sistemini bozmak (Güvenli Kaldır kullanılmalı).",
-        "USB kablosunu porta zorlayarak ters takmaya çalışıp iç plastik dili kırmak."
-      ]
+      "heading": "Günlük Hayatta Yapay Zekâ ve Tarihsel Gelişim",
+      "coreIdea": "Yapay zekâ günümüzde yalnızca araştırma laboratuvarlarında değil, akıllı telefonlardan navigasyon uygulamalarına, tıbbi görüntü analizinden tarım drone'larına kadar hayatın her alanındadır. Bu noktaya ulaşılması yaklaşık yetmiş yıllık bir birikimin sonucudur: 1950'lerde teorik temellerle başlayan alan, 1980'lerde uzman sistemlerle gelişmiş, 2010'larda büyük veri ve güçlü GPU'lar sayesinde derin öğrenmeyle sıçrama yapmış, Transformer mimarisiyle birlikte üretken yapay zekâ çağına girmiştir.",
+      "bulletPoints": [
+        "1950'de Alan Turing, bir makinenin insanla ayırt edilemeyecek biçimde iletişim kurup kuramayacağını ölçen Turing Testi fikrini ortaya attı.",
+        "1956'da düzenlenen Dartmouth Konferansı'nda 'Yapay Zekâ' (Artificial Intelligence) terimi ilk kez resmî olarak kullanıldı ve akademik alan doğdu.",
+        "1997'de Deep Blue satranç dünya şampiyonunu yendi; 2012 sonrası derin öğrenme görüntü ve ses tanımada çığır açtı; 2017'de Transformer mimarisi modern Büyük Dil Modellerinin (LLM) yolunu açtı.",
+        "Günlük örnekler: rota ve trafik tahmini, spam e-posta filtresi, kişiselleştirilmiş içerik önerileri, anlık dil çevirisi, tıbbi radyoloji desteği ve akıllı fabrika kalite kontrolü."
+      ],
+      "examTip": "Tarihsel kronoloji sorularında iki dönüm noktasını unutma: 1950 Alan Turing (Turing Testi) ve 1956 Dartmouth Konferansı (Yapay Zekâ kavramının resmî başlangıcı).",
+      "commonMistake": "Yapay zekânın yalnızca son birkaç yılda üretken sohbet araçlarıyla icat edildiğini sanmak; oysa alanın teorik ve bilimsel temelleri 1950'lere kadar uzanır.",
+      "textDiagram": "YAPAY ZEKÂ TARİHSEL MİHENK TAŞLARI\n\n  1950                1956               1980-1997           2012+               2017 - Günümüz\n  Alan Turing   --->  Dartmouth     ---> Uzman Sistemler --> Derin Öğrenme  ---> Transformer &\n  Turing Testi        Konferansı         & Deep Blue         & GPU/Büyük Veri    Üretken YZ (LLM)"
     },
     {
-      "heading": "Yazıcı Teknolojileri ve Kurulum Süreci",
-      "coreIdea": "Kullanım amacına göre farklı yazıcı teknolojileri seçilir. Mürekkep püskürtmeli yazıcılar renkli fotoğraf ve ev kullanımı için uygundur ancak kartuşları uzun süre kullanılmazsa kuruyabilir. Lazer yazıcılar toz toner, lazer ışığı ve ısıtıcı fırın (fuser) kullanarak hızlı ve düşük sayfa maliyetli baskı alır; ofis ve okullarda tercih edilir. Nokta vuruşlu yazıcılar çok nüshalı fatura/irsaliye basımında, termal yazıcılar ise ısıya duyarlı kağıtla fiş ve etiket basımında kullanılır.",
-      "examTip": "Okul yazılısında senaryo verilir: 'Fatura için 3 nüshalı karbon kağıda basım yapılacak' denirse Nokta Vuruşlu; 'Pos fişi veya kargo barkodu' denirse Termal; 'Hızlı siyah-beyaz sınıf notu' denirse Lazer yazıcıyı seç.",
-      "codeExample": "# Windows PowerShell ile kurulu yazıcıları listeleme ve takılan yazdırma kuyruğunu sıfırlama\nGet-Printer | Format-Table Name, DriverName, PortName, PrinterStatus\n\n# Yazdırma biriktiricisi (Print Spooler) donduğunda hizmeti yeniden başlatma\nRestart-Service -Name Spooler\nGet-PrintJob -PrinterName \"Atolye-Lazer\" | Remove-PrintJob",
-      "commonMistakes": [
-        "Lazer yazıcıların sıvı mürekkep kartuşu kullandığını yazmak; lazer yazıcılar kuru toner tozu ve ısıtıcı ünite kullanır.",
-        "Yazıcı kâğıt sıkıştırdığında kağıdı kâğıt çıkış yönünün tersine sertçe çekerek sensörlere zarar vermek.",
-        "Yazıcı USB veya ağ üzerinden bağlandığında uygun sürücü ve port eşleştirmesini yapmadan çıktı beklemek."
-      ]
+      "heading": "Üretken Yapay Zekâ ve Etkili Prompt Yazımı",
+      "coreIdea": "Üretken yapay zekâ (Generative AI), yalnızca mevcut veriyi sınıflandırmakla kalmayıp öğrendiği örüntülerden hareketle sıfırdan metin, görsel, ses, video veya yazılım kodu üretebilen modellerdir. Bu sistemlerden kaliteli ve amaca uygun yanıt almanın anahtarı, modele verilen komut yani 'prompt' (istem) kalitesidir. Belirsiz ve kısa bir komut genel geçer sonuç verirken; rol, bağlam, net görev, kısıtlar ve çıktı biçimini içeren yapılandırılmış bir prompt istenen sonucu çok daha doğru üretir.",
+      "bulletPoints": [
+        "İyi bir promptun 5 temel bileşeni: Rol (Kim gibi davranacak?), Bağlam (Hangi durum/hedef kitle?), Görev (Ne yapacak?), Kısıtlar (Uzunluk/dil/kurallar) ve Çıktı Biçimi (Tablo, madde, JSON vb.).",
+        "Zero-shot (sıfır örnekli) istemde doğrudan görev verilir; Few-shot (birkaç örnekli) istemde modele beklenen tarzı göstermek için 2–3 örnek eklenir.",
+        "Karmaşık sorularda 'adım adım açıklayarak çöz' yaklaşımı (düşünce zinciri) modelin mantık hatası yapma ihtimalini azaltır.",
+        "Üretken modeller bazen gerçekte olmayan kaynak, tarih veya teknik bilgi uydurabilir; bu olguya 'halüsinasyon' denir ve insan doğrulaması şarttır."
+      ],
+      "examTip": "Atölye ve yazılı sınavlarında zayıf bir prompt verilip iyileştirmen istenebilir: Mutlaka Rol + Hedef Kitle + Somut Görev + Format (ör. 5 maddelik tablo) unsurlarını ekleyerek yeniden yaz.",
+      "commonMistake": "Yapay zekâya tek kelimelik belirsiz komut verip ilk gelen cevabı kaynak kontrolü yapmadan doğrudan ödeve veya projeye kopyalamak.",
+      "codeExample": "# ZAYIF PROMPT ÖRNEĞİ:\n\"Donanım anlat.\"\n\n# GÜÇLÜ VE YAPILANDIRILMIŞ PROMPT ÖRNEĞİ:\nRol      : 9. sınıf Bilişim Teknolojileri atölye öğretmeni gibi davran.\nBağlam   : Bilgisayar kasasını ilk kez açacak MTAL öğrencilerine ders notu hazırlıyoruz.\nGörev    : RAM ve SSD arasındaki temel farkları 4 maddede karşılaştır.\nKısıtlar : Sade Türkçe kullan, toplamda 120 kelimeyi geçme, 1 günlük hayat benzetmesi ekle.\nBiçim    : İki sütunlu Markdown tablosu ve altında tek cümlelik özet ver."
     },
     {
-      "heading": "Aygıt Sürücüleri (Drivers) ve Tak-Çalıştır (Plug and Play)",
-      "coreIdea": "Aygıt sürücüsü, işletim sisteminin bir donanımla nasıl iletişim kuracağını anlatan tercüman yazılımdır. Tak-Çalıştır (Plug and Play - PnP) özelliği sayesinde modern işletim sistemleri yeni takılan USB fare veya klavyeyi otomatik tanır ve temel sürücüyü yükler. Ancak ekran kartı veya çok işlevli yazıcı gibi aygıtların tüm özelliklerini kullanmak için üreticinin imzalı (WHQL) güncel sürücüsünü kurmak gerekir. Aygıt Yöneticisi'nde sarı ünlem işareti sürücü eksikliği veya çakışma belirtisidir.",
-      "examTip": "Atölye uygulamasında yeni takılan bir donanım çalışmıyorsa izlenecek adımlar sorulur: Fiziksel kablo kontrolü -> Aygıt Yöneticisi durumu -> Sürücü güncelleme/yeniden yükleme -> Yeniden başlatma sırasını unutma.",
-      "codeExample": "# PowerShell ile sorunlu (hata durumu olan) Tak-Çalıştır aygıtlarını tespit etme\nGet-PnpDevice | Where-Object { $_.Status -ne \"OK\" } | Format-Table Status, Class, FriendlyName, InstanceId\n\n# Linux'ta bağlı USB ve PCI çevre birimlerini listeleme\nlsusb\nlspci | grep -i -E \"vga|audio|network\"",
-      "commonMistakes": [
-        "Güvenilir olmayan üçüncü parti 'sürücü bulucu' sitelerden virüslü veya uyumsuz sürücü indirmek.",
-        "Donanım çalışmıyor diye ilk adımda işletim sistemini yeniden kurmaya kalkışmak; önce kablo ve sürücü kontrol edilmelidir.",
-        "Yanlış bit mimarisine (örneğin 64-bit sisteme 32-bit sürücü) ait paket kurmaya çalışmak."
-      ]
+      "heading": "Üretken Yapay Zekâ ile Dijital İçerik Oluşturma",
+      "coreIdea": "Üretken yapay zekâ araçları metin özetleme ve sunum taslağı hazırlamadan görsel tasarım, seslendirme, video düzenleme ve kod hata ayıklamaya kadar çok çeşitli dijital içerik üretim süreçlerini hızlandırır. Çok modlu (multimodal) modeller aynı anda metin, görüntü ve ses girdilerini anlayıp çıktı üretebilir. Ancak bu araçlar bir 'taslak ve hızlandırma yardımcısı' olarak kullanılmalı; üretilen her içerik doğruluk, telif uyumu, güvenlik ve kişisel veri gizliliği açısından gözden geçirilmelidir.",
+      "bulletPoints": [
+        "Metin ve kod araçları; belge taslağı oluşturma, metin sadeleştirme, algoritma açıklama ve programlama hatalarını bulmada verimlilik sağlar.",
+        "Görsel üretim araçlarında konu, stil, ışıklandırma, kamera açısı ve en-boy oranı belirtildikçe tasarıma uygun sonuç elde edilir.",
+        "Ses ve video araçları altyazı üretimi, gürültü temizleme, eğitim anlatımı ve kısa animasyon taslaklarında zaman kazandırır.",
+        "İçerik üretirken kişisel bilgiler (T.C. kimlik, parola, özel kurum verisi) asla açık yapay zekâ sohbet pencerelerine girilmemelidir."
+      ],
+      "examTip": "Uygulama ve yazılılarda üretken araç kullanırken uyulacak 3 temel ilkeyi belirt: Kişisel/gizli veri paylaşmama, üretilen bilgiyi güvenilir kaynaktan doğrulama ve telif/etik kurallarına uyma.",
+      "commonMistake": "Üretken yapay zekâdan alınan kod veya metni hiç test etmeden, incelemeden ve anlamadan doğrudan projede kullanmak; gizli güvenlik açıkları veya yanlış bilgiler gözden kaçabilir.",
+      "textDiagram": "ÜRETKEN YAPAY ZEKÂ İÇERİK ÜRETİM ALANLARI\n\n                 [ ÜRETKEN YAPAY ZEKÂ ]\n       +-------------+-------------+-------------+\n       v             v             v             v\n    [Metin]      [Görsel]     [Ses / Video]    [Kod]\n  Özet, rapor,   Afiş, ikon,   Altyazı, dublaj, Taslak, hata\n  senaryo        konsept çizim kurgu desteği    ayıklama, test\n       \\_____________ _____________ _____________/\n                     v\n         [ İNSAN KONTROLÜ: Doğruluk + Telif + Gizlilik ]"
+    },
+    {
+      "heading": "Yapay Zekâ Destekli Otomasyon Sistemleri ve Platformları",
+      "coreIdea": "Otomasyon, tekrarlayan ve kurallı işlerin insan müdahalesini en aza indirerek yazılım veya makineler tarafından kendiliğinden yürütülmesidir. Geleneksel otomasyon yalnızca sabit 'eğer bu olursa şunu yap' adımlarını izlerken, yapay zekâ destekli otomasyon metin özetleme, duygu analizi veya belge sınıflandırma gibi esnek karar adımlarını da iş akışına ekler. Kodsuz (no-code) ve az kodlu (low-code) otomasyon platformları sayesinde blokları birbirine bağlayarak dakikalarda çalışan iş akışları kurulabilir.",
+      "bulletPoints": [
+        "Her otomasyon akışı üç temel aşamadan oluşur: Tetikleyici (Trigger — olayı başlatır), İşlem/Karar (Process — veriyi dönüştürür veya YZ ile analiz eder) ve Eylem (Action — sonucu uygular).",
+        "Örnek YZ otomasyonu: Okul iletişim formuna gelen mesaj tetikleyici olur -> YZ mesajın konusunu ve aciliyetini sınıflandırır -> İlgili birime özet bildirim gönderilir.",
+        "n8n, Make, Zapier ve Microsoft Power Automate gibi platformlar farklı uygulamaları sürükle-bırak mantığıyla birbirine bağlamayı kolaylaştırır.",
+        "Akıllı otomasyon tekrarlayan iş yükünü azaltır, insan hatasını düşürür ve 7/24 kesintisiz çalışma imkânı sunar; ancak kritik kararlarda insan onayı (human-in-the-loop) eklenmelidir."
+      ],
+      "examTip": "İş akışı (workflow) sorularında senaryoyu mutlaka 'Tetikleyici -> YZ İşlemi -> Eylem' üçlüsüne ayırarak göster; bu yapı tüm otomasyon platformlarında ortaktır.",
+      "commonMistake": "Otomasyon kurmak için her zaman sıfırdan binlerce satır programlama kodu yazmak gerektiğini sanmak; no-code/low-code platformlar görsel düğümlerle hızlı entegrasyon sağlar.",
+      "textDiagram": "YAPAY ZEKÂ DESTEKLİ OTOMASYON AKIŞI\n\n[TETİKLEYİCİ]          [FİLTRE / YZ ADIMI]            [EYLEM]\nYeni destek      --->  Yapay Zekâ: Konuyu bul    --->  Tabloya kaydet &\nformu geldi            & kısa özet çıkar               ilgili ekibe bildir\n(Trigger)              (AI Process)                    (Action)"
+    },
+    {
+      "heading": "Chatbot Sistemleri, API ve Veri Entegrasyonu",
+      "coreIdea": "Chatbotlar, kullanıcılarla metin veya ses üzerinden etkileşim kurarak soruları yanıtlayan ve temel işlemleri yürüten sohbet yazılımlarıdır. Eski nesil kural tabanlı botlar yalnızca önceden tanımlı menü ve anahtar kelimelere yanıt verirken, Doğal Dil İşleme (NLP) ve Büyük Dil Modelleri destekli modern chatbotlar kullanıcının niyetini (intent) anlayarak esnek cevaplar üretebilir. Chatbotların ve otomasyon akışlarının gerçek verilerle çalışabilmesi için ise farklı yazılımlar arasında köprü kuran API, Webhook ve JSON gibi veri entegrasyon mekanizmaları kullanılır.",
+      "bulletPoints": [
+        "Kural tabanlı chatbotlar sınırlı ve tahmin edilebilir akışlarda (ör. butonlu menü) kullanılır; YZ destekli chatbotlar serbest metinle gelen doğal soruları yorumlayabilir.",
+        "Doğal Dil İşleme (NLP) sürecinde bot önce kullanıcının niyetini (intent: 'kargo sorgula') ve metindeki kilit bilgileri (entity: 'takip no: 48291') ayıklar.",
+        "API (Uygulama Programlama Arayüzü), iki farklı yazılımın belirli kurallarla veri talep edip yanıt almasını sağlayan standart kapıdır.",
+        "Webhook, bir olay gerçekleştiği anda diğer sisteme otomatik bildirim (veri paketi) iten mekanizmadır; sistemler arası veri taşınmasında hafif ve okunabilir JSON formatı yaygındır."
+      ],
+      "examTip": "Veri entegrasyonu sorularında: 'İstek atıp veri isteme = API', 'Olay olunca otomatik haber verme = Webhook', 'Sistemler arası standart veri biçimi = JSON' tanımlarını netleştir.",
+      "commonMistake": "API'yi son kullanıcıların tıkladığı görsel ekran (arayüz) ile karıştırmak; API, insanların değil yazılımların birbirleriyle arka planda konuşmasını sağlayan bağlantı arayüzüdür.",
+      "codeExample": "{\n  \"tetikleyici\": \"yeni_mesaj\",\n  \"kullanici_sorusu\": \"Yarınki atölye dersi saat kaçta?\",\n  \"nlp_analizi\": {\n    \"niyet\": \"ders_programi_sorgula\",\n    \"varlik_gun\": \"yarin\",\n    \"varlik_ders\": \"atolye\"\n  },\n  \"api_durumu\": \"200 OK\"\n}"
     }
   ],
   "quickCheck": [
     {
-      "question": "Aşağıdaki çevre birimlerinden hangisi bilgisayarla olan veri akışı yönü bakımından hem giriş hem çıkış birimi olarak görev yapar?",
+      "question": "Bir yazılımcı, sisteme tek tek 'eğer piksel rengi şu ise kedi' gibi kurallar yazmak yerine, binlerce etiketli kedi ve köpek fotoğrafı vererek bilgisayarın kendi sınıflandırma kurallarını çıkarmasını sağlamaktadır. Bu yaklaşım hangisidir?",
       "options": [
-        "Barkod okuyucu",
-        "Dokunmatik ekran",
-        "Lazer yazıcı",
-        "Masaüstü mikrofon"
+        "Klasik kural tabanlı programlama",
+        "Denetimli makine öğrenmesi",
+        "Donanım sürücüsü kurulumu",
+        "Pekiştirmeli donanım testi"
       ],
       "correctIndex": 1,
-      "explanation": "Dokunmatik ekran bir yandan görüntüyü kullanıcıya yansıtır (çıkış), diğer yandan parmak dokunuşlarını koordinat olarak sisteme iletir (giriş)."
+      "explanation": "Etiketli örnek verilerden (kedi/köpek fotoğrafları) hareketle modelin kendi sınıflandırma kurallarını öğrenmesi denetimli makine öğrenmesi yaklaşımıdır."
     },
     {
-      "question": "Öğretmen dizüstü bilgisayarını sınıftaki eski bir projeksiyona yalnızca mavi renkli 15 pinli VGA kablosuyla bağlamıştır. Görüntü gelmesine rağmen projeksiyondan ses çıkmamasının temel nedeni nedir?",
+      "question": "Yapay zekâ kavramının ilk kez resmî olarak kullanıldığı ve alanın bağımsız bir bilim dalı olarak başlangıcı kabul edilen 1956 yılındaki etkinlik aşağıdakilerden hangisidir?",
       "options": [
-        "VGA portu yalnızca analog görüntü sinyali taşır, ses sinyali iletmez",
-        "VGA kablosu ters takılmıştır",
-        "Projeksiyonun yalnızca HDMI ile görüntü verebilmesi",
-        "Bilgisayarın RAM kapasitesinin yetersiz olması"
+        "Dartmouth Konferansı",
+        "Sanayi 2.0 Fuarı",
+        "USB Standartlar Zirvesi",
+        "Açık Kaynak Paket Kongresi"
       ],
       "correctIndex": 0,
-      "explanation": "VGA analog görüntü aktarım standardıdır ve ses kanalı içermez. Ses için ayrıca 3.5 mm ses kablosu bağlanmalı veya HDMI/DisplayPort kullanılmalıdır."
+      "explanation": "1956 yılında düzenlenen Dartmouth Konferansı, 'Yapay Zekâ' teriminin resmen kullanıldığı ve disiplinin doğuşu sayılan tarihî toplantıdır."
     },
     {
-      "question": "Bir bilişim atölyesinde üç nüshalı kendinden karbonlu fatura basmak için tercih edilmesi gereken en uygun yazıcı türü hangisidir?",
+      "question": "Bir öğrenci üretken yapay zekâ aracından 9. sınıf düzeyinde, 5 maddelik ve tablo biçiminde bir ders özeti almak istemektedir. En kaliteli sonucu alması için prompt yazarken aşağıdakilerden hangisini yapması en doğrudur?",
       "options": [
-        "Mürekkep püskürtmeli yazıcı",
-        "Nokta vuruşlu (Dot Matrix) yazıcı",
-        "Termal fiş yazıcı",
-        "Renkli lazer yazıcı"
+        "Yalnızca tek bir anahtar kelime yazıp göndermek",
+        "Rol, hedef kitle, görev, uzunluk kısıtı ve tablo formatını açıkça belirtmek",
+        "Aynı kelimeyi art arda on kez büyük harflerle yazmak",
+        "Üretilen metni hiç okumadan ve doğrulamadan teslim etmek"
       ],
       "correctIndex": 1,
-      "explanation": "Nokta vuruşlu yazıcılar yazıcı kafasındaki iğnelerle şeride ve kağıda mekanik darbe uyguladığı için çok nüshalı karbon kopyalı evrakları aynı anda basabilir."
+      "explanation": "Rol, bağlam, net görev, kısıtlar ve çıktı biçimini içeren yapılandırılmış promptlar üretken modellerin çok daha isabetli ve düzenli yanıt vermesini sağlar."
     },
     {
-      "question": "Aygıt Yöneticisi açıldığında yeni takılan bir ses kartının yanında sarı renkli ünlem işareti görülüyor ve aygıt çalışmıyorsa ilk olarak hangi işlem yapılmalıdır?",
+      "question": "Bir üretken yapay zekâ sohbet aracı, sorduğunuz tarihî bir olay hakkında gerçekte hiç yazılmamış bir kitap adı ve uydurma sayfa numarası vermiştir. Bu durum literatürde nasıl adlandırılır?",
       "options": [
-        "Anakart BIOS pilini çıkarıp sıfırlamak",
-        "Sabit diski tamamen biçimlendirmek",
-        "Donanım üreticisinin uygun ve güncel sürücüsünü yüklemek veya güncellemek",
-        "Kasa güç kaynağını daha yüksek watt değerli modelle değiştirmek"
+        "Otomasyon tetikleyicisi",
+        "Veri entegrasyonu",
+        "Halüsinasyon",
+        "Few-shot öğrenme"
       ],
       "correctIndex": 2,
-      "explanation": "Aygıt Yöneticisi'ndeki sarı ünlem işareti genellikle eksik, bozuk veya uyumsuz aygıt sürücüsünü gösterir; üreticinin doğru sürücüsü kurulmalıdır."
+      "explanation": "Üretken yapay zekâ modellerinin gerçekte var olmayan bilgi, kaynak veya olayları son derece kendinden emin biçimde uydurmasına halüsinasyon denir."
     },
     {
-      "question": "USB bağlantı standartlarıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "question": "Bir okulun web sitesindeki iletişim formu doldurulduğu anda, form verisinin otomasyon platformuna anlık olarak iletilmesini ve ardından yapay zekâ ile özetlenip ilgili öğretmene gönderilmesini sağlayan olay tabanlı bildirim mekanizması hangisidir?",
       "options": [
-        "USB Tip-C şekline sahip her kablo mutlaka 40 Gbps hızında veri aktarır",
-        "USB 2.0 fiziksel olarak Tip-A dışında hiçbir soket türünde üretilemez",
-        "Fiziksel soket tipi (Tip-A, Tip-C) ile veri aktarım hızı standardı (USB 2.0, USB 3.2) birbirinden farklı kavramlardır",
-        "USB aygıtları bilgisayar çalışırken hiçbir zaman algılanamaz, her seferinde yeniden başlatma gerekir"
+        "Statik elektrik",
+        "Turing Testi",
+        "BIOS açılış sırası",
+        "Webhook"
       ],
-      "correctIndex": 2,
-      "explanation": "Tip-A, Tip-B ve Tip-C konnektörün fiziksel şeklini belirtirken; USB 2.0 veya USB 3.2 veri protokolünü ve bant genişliğini tanımlar."
+      "correctIndex": 3,
+      "explanation": "Webhook, bir uygulamada belirli bir olay gerçekleştiği anda (ör. form gönderilmesi) diğer sisteme otomatik olarak veri paketi göndererek otomasyon akışını tetikler."
     }
   ]
 }

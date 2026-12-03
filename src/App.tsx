@@ -78,6 +78,11 @@ const PlaylistView = lazy(() =>
     default: m.PlaylistView,
   }))
 );
+const SoftwareGuideView = lazy(() =>
+  import("./components/SoftwareGuideView").then((m) => ({
+    default: m.SoftwareGuideView,
+  }))
+);
 const SettingsView = lazy(() =>
   import("./components/SettingsView").then((m) => ({
     default: m.SettingsView,
@@ -89,13 +94,21 @@ const CommandSearch = lazy(() =>
   }))
 );
 
+const GUEST_MODE_KEY = "bozkiredu-guest-mode";
+
 export function App() {
   const [index, setIndex] = useState<CurriculumIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [timerTitlePrefix, setTimerTitlePrefix] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
-  const [skippedOnboarding, setSkippedOnboarding] = useState(false);
+  const [skippedOnboarding, setSkippedOnboarding] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(GUEST_MODE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
 
   const { route, navigate } = useHashRouter();
   const { themePreset, resolvedTheme, setThemePreset, toggleTheme } = useTheme();
@@ -271,6 +284,13 @@ export function App() {
         importedPdfCount = await importPdfEntries(obj.pdfs);
       }
 
+      if (rawStore.profile?.firstName) {
+        try {
+          localStorage.removeItem(GUEST_MODE_KEY);
+        } catch {
+          // ignore
+        }
+      }
       setSkippedOnboarding(true);
       if (showLanding) {
         navigate({ kind: "home" });
@@ -285,20 +305,38 @@ export function App() {
     [importStoreObject, setThemePreset, showLanding, navigate, announce]
   );
 
+  const handleSaveProfile = useCallback(
+    (profile: Omit<UserProfile, "onboardedAt">, grade?: number) => {
+      saveProfile(profile, grade);
+      try {
+        localStorage.removeItem(GUEST_MODE_KEY);
+      } catch {
+        // ignore
+      }
+      setSkippedOnboarding(true);
+    },
+    [saveProfile]
+  );
+
   const handleCompleteOnboarding = useCallback(
     (profile: Omit<UserProfile, "onboardedAt">, grade: number) => {
-      saveProfile(profile, grade);
-      setSkippedOnboarding(true);
+      handleSaveProfile(profile, grade);
       navigate({ kind: "home" });
       announce(`Hoş geldin, ${profile.firstName}! Profilin bu cihaza kaydedildi.`);
     },
-    [saveProfile, navigate, announce]
+    [handleSaveProfile, navigate, announce]
   );
 
   const handleSkipOnboarding = useCallback(() => {
+    try {
+      localStorage.setItem(GUEST_MODE_KEY, "1");
+    } catch {
+      // ignore
+    }
     setSkippedOnboarding(true);
     navigate({ kind: "home" });
-  }, [navigate]);
+    announce("Konuk moduyla kampüse giriş yapıldı.");
+  }, [navigate, announce]);
 
   // Dynamic document.title per route + live Pomodoro prefix
   useEffect(() => {
@@ -331,6 +369,8 @@ export function App() {
       pageTitle = "60 Saniye Bilişim Sprinti — BozkırEdu";
     } else if (route.kind === "playlist") {
       pageTitle = "Çalışma Listelerim — BozkırEdu";
+    } else if (route.kind === "software") {
+      pageTitle = "Programlar ve Resmi İndirme Kılavuzu — BozkırEdu";
     } else if (route.kind === "settings") {
       pageTitle = "Hesap ve Ayarlar — BozkırEdu";
     }
@@ -640,12 +680,19 @@ export function App() {
               />
             )}
 
+            {!showLanding && route.kind === "software" && (
+              <SoftwareGuideView
+                selectedGrade={selectedGrade}
+                onNavigate={navigate}
+              />
+            )}
+
             {!showLanding && route.kind === "settings" && (
               <SettingsView
                 store={store}
                 themePreset={themePreset}
                 onSelectThemePreset={handleSelectThemePreset}
-                onSaveProfile={saveProfile}
+                onSaveProfile={handleSaveProfile}
                 onUpdateSettings={updateSettings}
                 onExportFullJson={handleExportFullJson}
                 onImportFullJsonFile={handleImportFullJsonFile}
@@ -729,6 +776,13 @@ export function App() {
                 className="underline-offset-4 hover:underline"
               >
                 PDF Kütüphanem
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate({ kind: "software" })}
+                className="underline-offset-4 hover:underline"
+              >
+                Programlar &amp; Kılavuz
               </button>
               <button
                 type="button"

@@ -4,118 +4,163 @@
   "field": "Bilişim Teknolojileri",
   "subject": "Nesne Tabanlı Programlama",
   "unitNumber": 1,
-  "title": "Sınıf, Nesne ve Yapıcı Metotlar",
-  "estimatedMinutes": 30,
+  "title": "Çalışma Ortamı ve Temel İşlemler",
+  "estimatedMinutes": 35,
   "summaryCards": [
     {
-      "heading": "Sınıf (Class) ve Nesne (Object) İlişkisi",
-      "coreIdea": "Nesne tabanlı programlamada sınıf, gerçek dünyadaki varlıkların ortak özelliklerini ve davranışlarını tanımlayan soyut bir şablondur; bellekte tek başına veri tutmaz. Nesne ise bu şablondan 'new' anahtar sözcüğü ile üretilen, bellekte kendi alanına sahip somut örnektir. Bir mimari proje kağıdını sınıfa, o projeye göre inşa edilen her bir binayı ise nesneye benzetebiliriz. Aynı sınıftan üretilen nesneler aynı yapıya sahip olsa da her birinin verileri birbirinden bağımsızdır.",
-      "examTip": "Yazılılarda sınıf ile nesne arasındaki farkı gerçek hayat örneğiyle açıklaman ve 'new' operatörünün bellekte ne yaptığını belirtmen istenir.",
-      "codeExample": "class Kitap\n{\n    public string Ad;\n    public string Yazar;\n    public int SayfaSayisi;\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Kitap k1 = new Kitap();\n        k1.Ad = \"Algoritma Sanatı\";\n        k1.Yazar = \"Deniz Kaya\";\n        k1.SayfaSayisi = 240;\n\n        Kitap k2 = new Kitap();\n        k2.Ad = \"C# Atölyesi\";\n        k2.SayfaSayisi = 180;\n    }\n}",
-      "textDiagram": "  [ Sınıf Şablonu: Kitap ]\n   - Ad (string)\n   - Yazar (string)\n   - SayfaSayisi (int)\n        |\n        +--- new Kitap() ---> Nesne k1 { Ad: \"Algoritma Sanatı\", Sayfa: 240 }\n        |\n        +--- new Kitap() ---> Nesne k2 { Ad: \"C# Atölyesi\", Sayfa: 180 }",
-      "commonMistakes": [
-        "Sınıfı tanımladıktan sonra 'new' ile nesne oluşturmadan doğrudan sınıf adı üzerinden alanlara değer atamaya çalışmak.",
-        "Aynı sınıftan üretilen iki farklı nesnenin aynı alan değerlerini paylaştığını sanmak."
-      ]
+      "heading": "NTP Çalışma Ortamı, C# Dili ve .NET Framework Mantığı",
+      "coreIdea": "Nesne tabanlı uygulamalar geliştirirken kod yazma, arayüz tasarlama ve hata ayıklama işlemlerini tek çatı altında toplayan tümleşik geliştirme ortamı (IDE) olarak Visual Studio kullanılır. Microsoft tarafından .NET platformu için geliştirilen C#; modern, tip güvenli ve tamamen nesne tabanlı bir programlama dilidir. C# ile yazdığımız kaynak kodlar doğrudan işlemcinin anlayacağı makine koduna çevrilmez; önce ortak bir ara dil olan IL (Intermediate Language / MSIL) koduna derlenir. Program çalıştırıldığında .NET Framework'ün yürütme motoru olan CLR (Common Language Runtime) devreye girer ve içindeki JIT (Just-In-Time) derleyicisi ara kodu o anki bilgisayarın işlemcisine uygun yerel makine koduna dönüştürür.",
+      "bulletPoints": [
+        "Visual Studio üzerinden Windows Forms App (.NET Framework) şablonu seçilerek masaüstü pencere projeleri başlatılır.",
+        "C# büyük/küçük harf duyarlıdır (case-sensitive); her komut satırı noktalı virgül (;) ile biter ve kod blokları süslü parantez ({ }) içinde yazılır.",
+        "CLR bellek yönetimini (Garbage Collection), tip güvenliğini ve çalışma zamanı hata denetimini otomatik olarak üstlenir.",
+        "FCL (Framework Class Library), dosya işlemlerinden form kontrollerine kadar binlerce hazır sınıfı geliştiricinin kullanımına sunar."
+      ],
+      "examTip": "Yazılı sınavlarda C# kodunun çalıştırılma sırası (C# Kaynak Kodu -> IL Ara Kod -> CLR / JIT Derleyici -> Makine Kodu) ve CLR ile JIT kavramlarının görevleri sıkça sorulur.",
+      "commonMistake": "C# derleyicisinin kodu ilk aşamada doğrudan makine diline (0 ve 1'lere) çevirdiğini sanıp ara dil (IL) ve JIT aşamalarını atlamak.",
+      "codeExample": "// Program.cs içinde Windows Forms uygulamasının başlangıç noktası\nusing System;\nusing System.Windows.Forms;\n\nnamespace IlkFormProjem\n{\n    internal static class Program\n    {\n        [STAThread]\n        static void Main()\n        {\n            Application.EnableVisualStyles();\n            Application.SetCompatibleTextRenderingDefault(false);\n            Application.Run(new Form1()); // Ana pencereyi başlatır\n        }\n    }\n}",
+      "textDiagram": ".NET Framework Derleme ve Çalışma Süreci:\n\n[ C# Kaynak Kodu (.cs) ]\n          |\n     (C# Derleyici)\n          v\n[ Ara Dil Kodu (IL / MSIL) + Metadata ]\n          |\n     (CLR -> JIT Derleyici)\n          v\n[ İşlemciye Özel Makine Kodu (0 ve 1) ] -> Çalışan Uygulama"
     },
     {
-      "heading": "Alanlar, Metotlar ve 'this' Anahtar Sözcüğü",
-      "coreIdea": "Bir sınıfın içinde nesnenin verilerini saklayan değişkenlere alan (field), nesnenin yapabileceği işlere ise metot (method) denir. Metotlar değer döndürmüyorsa 'void', bir sonuç üretiyorsa dönüş tipini (örneğin int veya string) alır ve 'return' ile sonucu geri verir. Metot parametresi ile sınıf alanının adı aynı olduğunda karmaşayı önlemek için o anki nesneyi işaret eden 'this' anahtar sözcüğü kullanılır.",
-      "examTip": "Uygulama sınavlarında parametre adı ile sınıf alanı aynı verilir; 'this.alan = alan' ayrımını yapmayan öğrenciler değer atama hatası alır.",
-      "codeExample": "class Dikdortgen\n{\n    private int en;\n    private int boy;\n\n    public void OlcuAyarla(int en, int boy)\n    {\n        this.en = en;   // this.en sınıf alanını gösterir\n        this.boy = boy;\n    }\n\n    public int AlanHesapla()\n    {\n        return this.en * this.boy;\n    }\n}",
-      "commonMistakes": [
-        "Parametre ile alan adı aynıyken 'this.' yazmayı unutup değişkeni kendi kendine atamak (en = en).",
-        "Değer döndürmesi gereken metotta 'void' yazıp 'return' kullanmaya çalışmak veya 'return' yazmayı unutmak."
-      ]
+      "heading": "Kod Editörü Arayüzü: Form, Toolbox, Properties ve Events",
+      "coreIdea": "Visual Studio'da görsel masaüstü uygulaması geliştirirken tasarım ekranının merkezinde kullanıcının etkileşime gireceği Form penceresi yer alır. Araç Kutusu (Toolbox) panelinden Button, Label, TextBox veya CheckBox gibi kontroller sürükle-bırak ya da çift tıklama yöntemiyle form üzerine eklenir. Seçili nesnenin adı (Name), ekranda görünen yazısı (Text), rengi, yazı tipi ve boyutu gibi tüm görsel ile yapısal ayarları Özellikler (Properties) penceresinden düzenlenir. Kullanıcının bir düğmeye tıklaması veya metin kutusuna karakter girmesi gibi eylemlere tepki vermek için ise şimşek simgesiyle gösterilen Olaylar (Events) sekmesinden ilgili olay metodu oluşturulur.",
+      "bulletPoints": [
+        "Name özelliği nesneye kod tarafında ulaşmak için kullanılan kimliktir (örneğin btnHesapla, txtAd); Text özelliği ise ekranda kullanıcıya görünen metindir.",
+        "Tasarım ekranında bir butona çift tıklandığında Visual Studio varsayılan olay olan Click metodunu otomatik oluşturur.",
+        "Bir kontrolün görünürlüğü Visible, kullanıcı etkileşimine açık olup olmaması ise Enabled özelliğiyle kontrol edilir.",
+        "Properties penceresindeki ayarlar arka planda Form1.Designer.cs dosyasına C# kodu olarak otomatik yazılır."
+      ],
+      "examTip": "Uygulama ve teori sınavlarında bir nesnenin Name özelliği ile Text özelliği arasındaki fark ve Events (şimşek) sekmesinin işlevi mutlaka yoklanır.",
+      "commonMistake": "Kod yazarken kontrolün Name özelliği yerine kullanıcıya görünen Text metnini yazmaya çalışmak ya da kod yazdıktan sonra nesnenin Name değerini değiştirip eski olay bağlantısını karıştırmak.",
+      "codeExample": "// btnSelamla düğmesinin Click olayı tetiklendiğinde çalışır\nprivate void btnSelamla_Click(object sender, EventArgs e)\n{\n    string kullaniciAdi = txtAd.Text;\n    lblMesaj.Text = \"Hoş geldin, \" + kullaniciAdi + \"!\";\n    lblMesaj.ForeColor = System.Drawing.Color.DarkBlue;\n}",
+      "textDiagram": "+----------------------------------------------------------+\n| Visual Studio Tasarım Ekranı                             |\n| +------------+  +---------------------+  +-------------+ |\n| | Toolbox    |  | Form1 [Design]      |  | Properties  | |\n| | - Button   |  |  +---------------+  |  | [A-Z] [⚡]  | |\n| | - Label    |  |  | txtAd         |  |  | Name: txtAd | |\n| | - TextBox  |  |  +---------------+  |  | Text:       | |\n| | - ListBox  |  |  [ btnSelamla ]     |  | Font: ...   | |\n| +------------+  +---------------------+  +-------------+ |\n+----------------------------------------------------------+"
     },
     {
-      "heading": "Yapıcı Metotlar (Constructors) ve Aşırı Yükleme",
-      "coreIdea": "Yapıcı metot, bir sınıftan 'new' ile nesne oluşturulduğu anda otomatik olarak çalışan özel metottur. Görevi, nesneye başlangıç değerlerini güvenli biçimde atamak ve nesneyi kullanıma hazır hale getirmektir. Adı sınıfın adıyla birebir aynı olmak zorundadır ve 'void' dahil hiçbir dönüş tipi almaz. Aynı sınıfta farklı parametre listelerine sahip birden fazla yapıcı metot yazmaya yapıcı metot aşırı yüklemesi (overloading) denir.",
-      "examTip": "Test ve yazılı sorularında yapıcı metodun dönüş tipinin olmadığı ve sınıf adıyla aynı yazıldığı kuralı çok sık yoklanır.",
-      "codeExample": "class Ogrenci\n{\n    public string Ad;\n    public int Numara;\n\n    // Parametresiz yapıcı metot\n    public Ogrenci()\n    {\n        Ad = \"Tanımsız\";\n        Numara = 0;\n    }\n\n    // Parametreli yapıcı metot (Overloading)\n    public Ogrenci(string ad, int numara)\n    {\n        this.Ad = ad;\n        this.Numara = numara;\n    }\n}",
-      "textDiagram": "new Ogrenci()              ---> Parametresiz yapıcı çalışır (Ad: Tanımsız)\nnew Ogrenci(\"Ece\", 1042)   ---> 2 parametreli yapıcı çalışır (Ad: Ece, No: 1042)",
-      "commonMistakes": [
-        "Yapıcı metodun başına yanlışlıkla 'void' eklemek; bu durumda metot sıradan bir metoda dönüşür ve otomatik çalışmaz.",
-        "Sınıfa parametreli bir yapıcı metot ekledikten sonra parametresiz 'new Sinif()' çağrısının derleyici tarafından artık otomatik üretilmediğini gözden kaçırmak."
-      ]
+      "heading": "Çözüm Penceresi (Solution Explorer) ve Hata Listesi (Error List)",
+      "coreIdea": "Büyük yazılım projeleri birden fazla form, sınıf dosyası, görsel kaynak ve referans kütüphanesinden oluşur; tüm bu yapıyı hiyerarşik olarak yöneten panel Çözüm Penceresi'dir (Solution Explorer). En üstte Solution (Çözüm) bulunur ve bir çözüm içinde birbiriyle ilişkili birden fazla Project (Proje) barındırılabilir. Kod yazarken veya projeyi derlerken (F5 / Ctrl+Shift+B) karşılaşılan yazım hataları, eksik noktalı virgüller ya da tanımlanmamış değişkenler ekranın altındaki Hata Listesi (Error List) penceresinde listelenir. Error List; çalışmayı engelleyen Hataları (Errors), olası riskleri bildiren Uyarıları (Warnings) ve iyileştirme önerisi sunan Mesajları (Messages) satır numarasıyla birlikte gösterir.",
+      "bulletPoints": [
+        "Solution Explorer'da bir form; kodların yazıldığı Form1.cs ve tasarım kodlarını tutan Form1.Designer.cs dosyalarından oluşur.",
+        "Projeye yeni form veya sınıf eklemek için Solution Explorer'da proje adına sağ tıklayıp Add (Ekle) menüsü kullanılır.",
+        "Error List'te kırmızı çarpı (Errors) varken proje derlenmez; ilgili hata satırına çift tıklayarak doğrudan hatalı kod satırına gidilebilir.",
+        "Sarı ünlem (Warnings) örneğin tanımlanıp hiç kullanılmayan bir değişkeni bildirir; programın çalışmasını durdurmaz ancak temiz kod için düzeltilmesi önerilir."
+      ],
+      "examTip": "Yazılılarda Solution ile Project ilişkisi ve Error List penceresindeki Error (Hata) ile Warning (Uyarı) arasındaki fark temel soru kalıplarındandır.",
+      "commonMistake": "Form1.Designer.cs dosyasındaki otomatik üretilen tasarım kodlarını elle silip tasarım ekranının açılmamasına yol açmak veya Error List'teki kırmızı hatayı okumadan projeyi tekrar tekrar çalıştırmayı denemek.",
+      "codeExample": "// Sık görülen derleme hatası (Error) ve uyarı (Warning) örneği\nprivate void btnKontrol_Click(object sender, EventArgs e)\n{\n    int kullanilmayanSayi = 10; // Warning (CS0219): Değişken atandı ama kullanılmadı\n    int sonuc = 25;             // Doğru tanım (sonunda ';' var)\n    lblSonuc.Text = sonuc.ToString();\n    // HATA ÖRNEĞİ: lblSonuc.Text = sonuc  -> Hem ';' eksik hem tür uyumsuz!\n}",
+      "textDiagram": "Solution Explorer Hiyerarşisi:          Error List Kategorileri:\n\nSolution 'OkulProjesi'                  [X] Errors   -> Derlemeyi durdurur\n  +-- Proje: OgrenciTakip (.csproj)     [!] Warnings -> Risk bildirir, çalışır\n        +-- References (System, ...)    [i] Messages -> Kod iyileştirme ipucu\n        +-- Form1.cs (Kod ekranı)\n        |     +-- Form1.Designer.cs\n        +-- Program.cs (Main metodu)"
     },
     {
-      "heading": "Bellek Yapısı: Stack, Heap ve Referans Ataması",
-      "coreIdea": "C# dilinde int, double, bool gibi değer tipleri doğrudan Stack bellekte değerleriyle birlikte tutulur. Sınıflardan üretilen nesneler ise referans tiplidir: nesnenin kendisi Heap bellekte saklanır, değişkenimiz ise Stack üzerinde sadece o nesnenin bellek adresini (referansını) tutar. Bu nedenle 'o2 = o1' yazıldığında yeni bir nesne kopyalanmaz; iki değişken de Heap üzerindeki aynı nesneyi göstermeye başlar.",
-      "examTip": "Kod çıktısı sorularında bir nesne diğerine '=' ile atandıktan sonra yapılan değişikliğin her iki değişkeni de etkileyip etkilemediği mutlaka sorulur.",
-      "codeExample": "Ogrenci o1 = new Ogrenci(\"Mert\", 101);\nOgrenci o2 = o1; // Kopya oluşmaz, aynı adresi paylaşırlar\no2.Ad = \"Kerem\";\n\nConsole.WriteLine(o1.Ad); // Çıktı: Kerem\n\nOgrenci o3 = null; // Henüz bir nesneyi göstermiyor\n// o3.Ad yazılırsa NullReferenceException hatası oluşur.",
-      "textDiagram": "  STACK                          HEAP\n+--------+                 +----------------------+\n| o1 (*) | --------------> | Ogrenci Nesnesi      |\n+--------+       /         | Ad: \"Kerem\"          |\n| o2 (*) | -----/          | Numara: 101          |\n+--------+                 +----------------------+",
-      "commonMistakes": [
-        "Bir nesneyi başka bir değişkene '=' ile atamanın bağımsız bir kopya oluşturduğunu düşünmek.",
-        "Değeri 'null' olan bir nesne referansının özelliğine veya metoduna erişerek NullReferenceException hatasına düşmek."
-      ]
+      "heading": "İsim Uzayları (Namespace) ve using Yönergesi",
+      "coreIdea": "İsim uzayı (namespace), ilişkili sınıfları, yapıları ve diğer kod öğelerini mantıksal klasörler gibi bir araya getiren kapsayıcı yapıdır. Büyük projelerde farklı kütüphaneler aynı isimde sınıflar (örneğin iki farklı Timer sınıfı) barındırabilir; namespace bu sınıfların adreslerini ayırarak isim çakışmalarını engeller. Bir isim uzayındaki sınıflara her seferinde uzun tam adını yazmadan erişebilmek için dosyanın en üstüne 'using' anahtar sözcüğü eklenir. Örneğin 'using System.Windows.Forms;' satırı sayesinde form kodlarında doğrudan MessageBox.Show() yazabiliriz; aksi halde System.Windows.Forms.MessageBox.Show() şeklinde tam yol belirtmek gerekir.",
+      "bulletPoints": [
+        "System isim uzayı int, string, Math ve Convert gibi C#'ın en temel yapılarını barındırır.",
+        "İç içe isim uzayları nokta (.) ile ayrılır; örneğin System.Drawing renk ve konum (Color, Point) sınıflarını içerir.",
+        "Kendi projemizde 'namespace ProjeAdi' bloğu içinde özel sınıflarımızı gruplayıp başka dosyalardan using ile çağırabiliriz.",
+        "Aynı ada sahip iki sınıf farklı isim uzaylarından geliyorsa başına isim uzayı yazılarak (ör. System.Windows.Forms.Timer) belirsizlik giderilir."
+      ],
+      "examTip": "Sınavlarda using yönergesinin ne işe yaradığı, namespace yapısının neden kullanıldığı ve System.Windows.Forms isim uzayının görev alanı sıkça sorulur.",
+      "commonMistake": "Yeni bir sınıf kütüphanesi veya ArrayList gibi bir yapı kullanırken gerekli using satırını (örneğin using System.Collections;) dosyanın başına eklemeyi unutup 'bulunamadı' hatası almak.",
+      "codeExample": "// using ile isim uzaylarını içeri aktarma ve özel namespace tanımlama\nusing System;\nusing System.Windows.Forms;\n\nnamespace BilisimAtolyesi.Hesaplama\n{\n    public class Yardimci\n    {\n        public static void BilgiVer()\n        {\n            // using System.Windows.Forms sayesinde kısa kullanım:\n            MessageBox.Show(\"Özel isim uzayından merhaba!\");\n        }\n    }\n}",
+      "textDiagram": "İsim Uzayı (Namespace) Klasör Mantığı:\n\nSystem\n  |-- Convert, Math, Console\n  |-- Windows\n  |     +-- Forms  ---> Form, Button, TextBox, MessageBox\n  |-- Drawing      ---> Color, Point, Size, Font\n  +-- Collections  ---> ArrayList, Queue, Stack"
     },
     {
-      "heading": "Static Üyeler ve Nesne Dizileri",
-      "coreIdea": "Sınıf içindeki normal (örnek) alanlar her nesne için ayrı ayrı oluşturulurken, 'static' olarak işaretlenen alan ve metotlar doğrudan sınıfın kendisine aittir ve tüm nesneler tarafından ortak paylaşılır. Örneğin toplam üretilen öğrenci sayısını saymak için static bir sayaç kullanılır. Ayrıca aynı sınıftan çok sayıda veriyi işlemek için 'Ogrenci[] liste = new Ogrenci[3]' şeklinde nesne dizileri oluşturulabilir; ancak dizinin her gözüne tek tek 'new' ile nesne atanmalıdır.",
-      "examTip": "Nesne dizisi oluştururken yalnızca diziyi 'new Ogrenci[5]' diye tanımlamanın yeterli olmadığını, her elemanı da 'new Ogrenci()' ile başlatmak gerektiğini unutma.",
-      "codeExample": "class Urun\n{\n    public static int ToplamUrunSayisi = 0;\n    public string Ad;\n\n    public Urun(string ad)\n    {\n        this.Ad = ad;\n        ToplamUrunSayisi++;\n    }\n}\n\n// Kullanım:\nUrun[] raf = new Urun[2];\nraf[0] = new Urun(\"Klavye\");\nraf[1] = new Urun(\"Fare\");\nConsole.WriteLine(Urun.ToplamUrunSayisi); // Çıktı: 2",
-      "commonMistakes": [
-        "Static bir üyeye nesne adı üzerinden (u1.ToplamUrunSayisi) erişmeye çalışmak; C# içinde sınıf adı (Urun.ToplamUrunSayisi) gerekir.",
-        "Nesne dizisi oluşturduktan sonra elemanları 'new' ile üretmeden doğrudan 'raf[0].Ad = ...' yazarak null hatası almak."
-      ]
+      "heading": "Değişkenler, Temel Veri Türleri ve İsimlendirme Kuralları",
+      "coreIdea": "Değişken, program çalışırken verileri geçici olarak bilgisayarın ana belleğinde (RAM) tutmak için ayrılan adlandırılmış bellek alanlarıdır. C# güçlü tipli bir dil olduğundan her değişkenin tanımlanırken hangi tür veri saklayacağı belirtilmelidir. Veri türleri bellekte tutulma biçimine göre Değer Tipleri (tam sayılar, ondalıklı sayılar, char, bool — verinin kendisini Stack'te tutar) ve Referans Tipleri (string, object, sınıflar — verinin Heap'teki bellek adresini tutar) olarak ikiye ayrılır. Doğru veri türünü seçmek hem bellek tasarrufu sağlar hem de hesaplama hatalarını önler; örneğin öğrenci yaşı için int veya byte yeterliyken, para hesaplarında hassasiyet için decimal tercih edilir.",
+      "bulletPoints": [
+        "Tam sayı türleri: byte (0..255), short, int (en yaygın, 32-bit), long; ondalıklı türler: float (sonunda f), double (varsayılan), decimal (sonunda m).",
+        "Tek karakter için char tek tırnakla ('A'), metinler için string çift tırnakla (\"Bilişim\"), mantıksal doğru/yanlış için bool (true/false) kullanılır.",
+        "İsimlendirme kuralları: Değişken adı rakamla başlayamaz, boşluk ve özel simge (_, alt çizgi hariç) içeremez, int veya class gibi C# anahtar kelimeleri olamaz.",
+        "Değişkenler tanımlanırken değer atanabilir (int not = 85;) ve aynı türdeki birden fazla değişken virgülle tek satırda bildirilebilir."
+      ],
+      "examTip": "Yazılılarda hangi değişken adının geçerli/geçersiz olduğu (örneğin '1sayi', 'ad soyad', 'class' geçersiz; '_toplam', 'ogrenciNo1' geçerli) ve float/decimal son ekleri (f ve m) çok sık sorulur.",
+      "commonMistake": "float veya decimal değişkenlere ondalıklı sayı atarken sonuna 'f' ya da 'm' harfi koymayı unutup derleyici hatası almak (örneğin float oran = 3.5; hatalıdır, 3.5f olmalıdır).",
+      "codeExample": "// Değer ve referans tipli değişken tanımlama ve değer atama\nbyte yas = 16;\nint ogrenciSayisi = 32;\ndouble ortalama = 84.75;\nfloat katsayi = 1.25f;       // float için 'f' zorunlu\ndecimal ucret = 249.90m;     // decimal için 'm' zorunlu\nchar sube = 'B';             // tek karakter: tek tırnak\nstring adSoyad = \"Ece Kaya\"; // metin: çift tırnak (referans tipi)\nbool gectiMi = true;\n\n// Aynı türde çoklu tanım\nint s1 = 10, s2 = 20, toplam;",
+      "textDiagram": "C# Temel Veri Türleri Özeti:\n+------------+---------------------+--------------------------+\n| Kategori   | Veri Türleri        | Örnek Değer              |\n+------------+---------------------+--------------------------+\n| Tam Sayı   | byte, short, int,   | 42, -15, 100000L         |\n|            | long                |                          |\n| Ondalıklı  | float, double,      | 3.14f, 98.6, 12.50m      |\n|            | decimal             |                          |\n| Karakter   | char / string       | 'K' / \"Programlama\"      |\n| Mantıksal  | bool                | true / false             |\n+------------+---------------------+--------------------------+"
+    },
+    {
+      "heading": "Veri Türü Dönüştürme (Convert ve Parse İşlemleri)",
+      "coreIdea": "Windows Forms uygulamalarında kullanıcıdan TextBox aracılığıyla alınan her veri, içine rakam yazılsa bile program tarafından metin (string) olarak okunur. Bu metinlerle toplama veya ortalama alma gibi matematiksel işlemler yapabilmek için önce sayısal veri türlerine dönüştürmek gerekir; sonucu tekrar Label veya TextBox'a yazarken de sayısal değeri string'e çevirmek şarttır. C#'ta küçük türden büyük türe (örneğin int'ten double'a) geçiş bilinçsiz (otomatik) gerçekleşirken, string'ten sayıya veya büyük türden küçük türe geçiş bilinçli (explicit) dönüşüm gerektirir. En sık kullanılan yöntemler Convert sınıfı metotları, türlerin kendi Parse()/TryParse() metotları ve tüm türlerde bulunan ToString() metodudur.",
+      "bulletPoints": [
+        "Convert.ToInt32(), Convert.ToDouble() ve Convert.ToBoolean() farklı türlerden hedef türe dönüşüm yapar; null değerde 0/false döndürür.",
+        "int.Parse(metin) ve double.Parse(metin) yalnızca string ifadeleri hedef sayısal türe çevirir; geçersiz metinde hata fırlatır.",
+        "Sayısal bir değişkeni Label.Text özelliğine atarken sonuc.ToString() veya Convert.ToString(sonuc) kullanılmalıdır.",
+        "Bilinçli tür dönüşümünde (cast) örneğin (int)3.9 ifadesi ondalık kısmı yuvarlamadan atar ve 3 değerini üretir."
+      ],
+      "examTip": "Sınavlarda iki TextBox'taki sayıyı dönüştürmeden '+' ile toplamanın sayıları toplamak yerine metinleri yan yana birleştireceği (\"10\" + \"20\" = \"1020\") tuzağı sıkça sorulur.",
+      "commonMistake": "txtSayi1.Text + txtSayi2.Text yazarak sayısal toplama yaptığını sanmak; oysa string + string işlemi metin birleştirme yapar.",
+      "codeExample": "// İki TextBox'tan alınan değerleri dönüştürüp toplama\nprivate void btnTopla_Click(object sender, EventArgs e)\n{\n    int sayi1 = Convert.ToInt32(txtSayi1.Text);\n    int sayi2 = int.Parse(txtSayi2.Text);\n    double ortalama = (sayi1 + sayi2) / 2.0;\n\n    lblToplam.Text = (sayi1 + sayi2).ToString();\n    lblOrtalama.Text = Convert.ToString(ortalama);\n}",
+      "textDiagram": "Windows Forms Veri Dönüşüm Akışı:\n\n[ txtSayi1.Text (string: \"15\") ]\n              |\n   Convert.ToInt32(...) / int.Parse(...)\n              v\n     [ sayi1 (int: 15) ]  ---> Matematiksel İşlem (15 + 25 = 40)\n              |\n         .ToString()\n              v\n[ lblSonuc.Text (string: \"40\") ]"
+    },
+    {
+      "heading": "Aritmetiksel Operatörler ve İşlem Önceliği",
+      "coreIdea": "C# dilinde matematiksel hesaplamalar yapmak için toplama (+), çıkarma (-), çarpma (*), bölme (/) ve mod alma (%) aritmetiksel operatörleri kullanılır. Mod alma operatörü (%) bir sayının başka bir sayıya bölümünden elde edilen kalanı verir ve bir sayının tek/çift olduğunu veya belirli bir sayıya tam bölünüp bölünmediğini kontrol etmede çok işe yarar. Bölme işleminde iki taraf da tam sayı (int) ise sonuç ondalık kısmı atılarak tam sayı çıkar; ondalıklı sonuç için sayılardan en az birinin double olması gerekir. Birden fazla operatörün bulunduğu ifadelerde C#, matematikteki işlem önceliği kurallarını uygular ve aynı önceliğe sahip işlemler soldan sağa doğru sırayla hesaplanır.",
+      "bulletPoints": [
+        "İşlem önceliği sırası: 1) Parantez içi (), 2) Çarpma (*), Bölme (/) ve Mod (%), 3) Toplama (+) ve Çıkarma (-), 4) Atama (=).",
+        "17 / 5 işlemi her iki sayı int olduğu için 3 sonucunu verir; 17.0 / 5 veya (double)17 / 5 ise 3.4 sonucunu üretir.",
+        "17 % 5 işlemi 17'nin 5'e bölümünden kalan olan 2 değerini döndürür; sayi % 2 == 0 koşulu sayının çift olduğunu gösterir.",
+        "Bileşik atama operatörleri kodu kısaltır: puan += 10 ifadesi puan = puan + 10 ile aynı anlamdadır (-=, *=, /=, %= benzer şekilde çalışır)."
+      ],
+      "examTip": "Yazılı sınavlarda 'int sonuc = 10 + 12 / 4 * 2 - 7 % 3;' gibi çok adımlı ifadelerin çıktısını adım adım hesaplama soruları neredeyse her sınavda yer alır.",
+      "commonMistake": "Üç sınav notunun ortalamasını alırken parantez kullanmadan 'n1 + n2 + n3 / 3' yazmak; bu durumda yalnızca n3 üçe bölünür ve ortalama yanlış çıkar.",
+      "codeExample": "// İşlem önceliği, tam sayı bölmesi ve mod alma örnekleri\nint a = 10, b = 4;\nint tamBolme = a / b;          // 2 (ondalık kısım atılır)\ndouble gercekBolme = a / 4.0;  // 2.5\nint kalan = a % b;             // 2 (10 = 4*2 + 2)\n\nint islem1 = 4 + 6 * 2;        // Önce çarpma: 4 + 12 = 16\nint islem2 = (4 + 6) * 2;      // Önce parantez: 10 * 2 = 20\n\nint skor = 50;\nskor += 15;                    // skor = 65",
+      "textDiagram": "İşlem Önceliği Basamakları (Yukarıdan Aşağıya):\n\n  [1] ( ... )        Parantez içi (en içten dışa)\n         |\n  [2] *   /   %      Çarpma, Bölme, Mod (Soldan sağa)\n         |\n  [3] +   -          Toplama, Çıkarma (Soldan sağa)\n         |\n  [4] =  +=  -= ...  Atama operatörleri (Sağdan sola)\n\nÖrnek: 20 - 12 / 3 * 2 + 5 % 2\n     = 20 - 4 * 2 + 1  = 20 - 8 + 1  = 13"
     }
   ],
   "quickCheck": [
     {
-      "question": "Bir sınıftan bellekte somut bir nesne üretmek için hangi anahtar sözcük kullanılır?",
+      "question": "C# ile yazılan bir .NET Framework uygulamasının çalışma sürecinde ara dil (IL) kodunu çalışacağı bilgisayarın işlemcisine uygun makine koduna dönüştüren bileşen aşağıdakilerden hangisidir?",
       "options": [
-        "class",
-        "new",
-        "this",
-        "static"
+        "Solution Explorer",
+        "JIT (Just-In-Time) Derleyici",
+        "Toolbox",
+        "Namespace"
       ],
       "correctIndex": 1,
-      "explanation": "Sınıf yalnızca soyut bir şablondur; bellekte (Heap alanında) somut bir nesne örneği oluşturmak için 'new' anahtar sözcüğü kullanılır."
+      "explanation": "C# kaynak kodu önce IL (ara dil) koduna derlenir; uygulama çalıştırıldığında CLR içindeki JIT derleyici bu ara kodu işlemcinin anlayacağı makine koduna çevirir."
     },
     {
-      "question": "C# dilinde yapıcı metotlar (constructors) hakkında aşağıdakilerden hangisi doğrudur?",
+      "question": "Visual Studio Windows Forms tasarımında bir kontrolün kod içerisinden çağrılmasını sağlayan kimlik özelliği ile ekranda kullanıcıya gösterilen yazı özelliği sırasıyla hangileridir?",
       "options": [
-        "Geri dönüş tipi mutlaka void olmalıdır.",
-        "Adı sınıfın adıyla aynı olmalı ve geri dönüş tipi yazılmamalıdır.",
-        "Bir sınıfta yalnızca bir tane yapıcı metot bulunabilir.",
-        "Nesne oluşturulduktan sonra programcı tarafından manuel çağrılmak zorundadır."
+        "Text ve Name",
+        "Visible ve Enabled",
+        "Name ve Text",
+        "Tag ve Caption"
       ],
-      "correctIndex": 1,
-      "explanation": "Yapıcı metotların adı sınıf adıyla birebir aynıdır, void dahil hiçbir dönüş tipi almazlar ve nesne 'new' ile üretildiğinde otomatik çalışırlar. Parametre listesi farklı olmak şartıyla birden fazla yazılabilirler."
+      "correctIndex": 2,
+      "explanation": "Name özelliği nesneye kod tarafında erişmek için kullanılan benzersiz ad, Text özelliği ise kullanıcının form üzerinde gördüğü metindir."
     },
     {
-      "question": "Aşağıdaki kod çalıştırıldığında ekranda hangi çıktı görülür?\n\nArac a1 = new Arac();\na1.Plaka = \"34ABC10\";\nArac a2 = a1;\na2.Plaka = \"06XYZ20\";\nConsole.WriteLine(a1.Plaka);",
+      "question": "C# değişken isimlendirme kurallarına göre aşağıdakilerden hangisi GEÇERLİ bir değişken adıdır?",
       "options": [
-        "34ABC10",
-        "06XYZ20",
-        "null",
+        "2_sinavNotu",
+        "ogrenci notu",
+        "double",
+        "_toplamPuan1"
+      ],
+      "correctIndex": 3,
+      "explanation": "Değişken adları rakamla başlayamaz, boşluk içeremez ve C# anahtar sözcüğü (double) olamaz; alt çizgi (_) ile başlayıp harf ve rakam içerebilir."
+    },
+    {
+      "question": "txtA.Text değerinde \"12\" ve txtB.Text değerinde \"8\" yazılıyken `lblSonuc.Text = txtA.Text + txtB.Text;` satırı çalıştırıldığında ekranda ne görünür?",
+      "options": [
+        "20",
+        "128",
+        "4",
         "Derleme hatası verir"
       ],
       "correctIndex": 1,
-      "explanation": "Sınıflar referans tiplidir. 'a2 = a1' ataması Heap üzerindeki aynı nesnenin adresini kopyalar. Bu yüzden a2 üzerinden yapılan değişiklik a1 için de geçerlidir ve ekrana 06XYZ20 yazar."
+      "explanation": "TextBox'ların Text özelliği string türündedir. Sayısal dönüşüm yapılmadan '+' operatörü kullanıldığında metinler yan yana birleştirilir ve \"128\" elde edilir."
     },
     {
-      "question": "Metot içindeki bir parametre adı ile sınıfın alan (field) adı birebir aynı olduğunda sınıf alanını belirtmek için ne kullanılır?",
+      "question": "`int sonuc = 18 - 10 / 2 * 3 + 9 % 4;` ifadesi çalıştırıldığında `sonuc` değişkeninin değeri kaç olur?",
       "options": [
-        "base",
-        "static",
-        "this",
-        "return"
+        "4",
+        "13",
+        "7",
+        "2"
       ],
-      "correctIndex": 2,
-      "explanation": "'this' anahtar sözcüğü üzerinde çalışılan mevcut nesne örneğini temsil eder; 'this.alanAdi' ifadesiyle sınıfın kendi alanı parametre değişkeninden ayırt edilir."
-    },
-    {
-      "question": "Bir sınıfta toplam üretilen nesne sayısını tüm nesneler arasında ortak tutmak için tanımlanan sayaç değişkeni nasıl işaretlenmelidir?",
-      "options": [
-        "void",
-        "static",
-        "null",
-        "new"
-      ],
-      "correctIndex": 1,
-      "explanation": "'static' olarak tanımlanan alanlar nesnelere değil doğrudan sınıfa aittir; bu sayede tüm sınıf adına bağlı tek bir ortak değer olarak korunur."
+      "correctIndex": 0,
+      "explanation": "Önce soldan sağa bölme, çarpma ve mod yapılır: 10 / 2 = 5, 5 * 3 = 15, 9 % 4 = 1. Ardından toplama ve çıkarma soldan sağa hesaplanır: 18 - 15 + 1 = 4."
     }
   ]
 }

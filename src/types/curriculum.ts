@@ -139,7 +139,12 @@ export type ThemePresetId =
   | "bw-dark"
   | "paper"
   | "midnight"
-  | "terminal";
+  | "terminal"
+  | "nordic"
+  | "forest"
+  | "latte"
+  | "slate"
+  | "amber";
 
 export interface UserProfile {
   firstName: string;

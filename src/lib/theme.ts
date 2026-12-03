@@ -53,6 +53,46 @@ export const THEME_PRESETS: ThemeMeta[] = [
     themeColor: "#070c09",
     swatches: ["#070c09", "#101a14", "#6ee7a8"],
   },
+  {
+    id: "nordic",
+    name: "Kuzey Mavisi",
+    description: "Arktik mavi-arduvaz zemin, buz mavisi vurgu ve net okuma",
+    mode: "dark",
+    themeColor: "#111821",
+    swatches: ["#111821", "#18222e", "#8ecae6"],
+  },
+  {
+    id: "forest",
+    name: "Çam Atölyesi",
+    description: "Derin çam yeşili zemin ve yumuşak adaçayı vurgulu sakin çalışma alanı",
+    mode: "dark",
+    themeColor: "#111a14",
+    swatches: ["#111a14", "#18241c", "#a8d5b0"],
+  },
+  {
+    id: "latte",
+    name: "Sütlü Kahve",
+    description: "Sıcak yulaf-latte yüzeyi ve koyu espresso mürekkebiyle rahat okuma",
+    mode: "light",
+    themeColor: "#f5eee6",
+    swatches: ["#f5eee6", "#ebe1d5", "#362519"],
+  },
+  {
+    id: "slate",
+    name: "Grafit Stüdyo",
+    description: "Soğuk teknik çizim kâğıdı ve koyu grafit-lacivert kontrastı",
+    mode: "light",
+    themeColor: "#f2f5f8",
+    swatches: ["#f2f5f8", "#e6ecf2", "#1c2b3c"],
+  },
+  {
+    id: "amber",
+    name: "Gece Kehribarı",
+    description: "Mavi ışığı azaltan koyu abanoz zemin ve sıcak kehribar vurgusu",
+    mode: "dark",
+    themeColor: "#14100c",
+    swatches: ["#14100c", "#1e1812", "#f0b865"],
+  },
 ];
 
 const PRESET_STORAGE_KEY = "bozkiredu-theme-preset";
