@@ -495,6 +495,7 @@ export function App() {
                 selectedGrade={selectedGrade}
                 progress={store}
                 profile={store.profile}
+                resolvedTheme={resolvedTheme}
                 animationsEnabled={animationsEnabled}
                 onNavigate={navigate}
               />
@@ -521,6 +522,7 @@ export function App() {
                 pastExams={(store.mockExams ?? []).filter(
                   (e) => e.subjectKey === activeSubject.key
                 )}
+                animationsEnabled={animationsEnabled}
                 onNavigate={navigate}
                 onRecordExam={recordMockExam}
               />
@@ -650,6 +652,7 @@ export function App() {
                 selectedGrade={selectedGrade}
                 bestScore={store.sprintBestScore ?? 0}
                 history={store.sprintHistory ?? []}
+                animationsEnabled={animationsEnabled}
                 onRecordSprint={recordSprintResult}
                 onNavigate={navigate}
               />
@@ -821,6 +824,8 @@ export function App() {
             <CommandSearch
               open={searchOpen}
               index={index}
+              resolvedTheme={resolvedTheme}
+              animationsEnabled={animationsEnabled}
               onClose={() => setSearchOpen(false)}
               onNavigate={navigate}
             />

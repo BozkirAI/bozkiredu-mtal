@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BorderBeam } from "border-beam";
 import { BookOpen, CornerDownLeft, FileText, Search, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { normalizeTurkish } from "../lib/data";
 import type { AppRoute } from "../lib/router";
+import type { ResolvedTheme } from "../lib/theme";
 import type { CurriculumIndex } from "../types/curriculum";
 
 interface CommandSearchProps {
   open: boolean;
   index: CurriculumIndex;
+  resolvedTheme: ResolvedTheme;
+  animationsEnabled: boolean;
   onClose: () => void;
   onNavigate: (route: AppRoute) => void;
 }
@@ -33,9 +37,12 @@ type SearchResultItem =
 export function CommandSearch({
   open,
   index,
+  resolvedTheme,
+  animationsEnabled,
   onClose,
   onNavigate,
 }: CommandSearchProps) {
+  const reduced = useReducedMotion();
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -150,49 +157,66 @@ export function CommandSearch({
           aria-label="Ders ve ünite arama"
         >
           <motion.div
-            className="w-full max-w-2xl overflow-hidden border-2"
+            className="panel-frame w-full max-w-2xl overflow-hidden"
             style={{
               backgroundColor: "var(--surface-page)",
               borderColor: "var(--border-strong)",
             }}
-            initial={{ opacity: 1, scale: 1 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 0.985, y: -6 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] },
+            }}
             exit={{
               opacity: 0,
               scale: 0.985,
-              transition: { duration: 0.15, ease: "easeOut" },
+              transition: { duration: 0.14, ease: "easeOut" },
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className="flex items-center gap-3 border-b px-4 py-3.5"
-              style={{ borderColor: "var(--border-hairline)" }}
+            <BorderBeam
+              size="line"
+              colorVariant="mono"
+              theme={resolvedTheme}
+              active={animationsEnabled && !reduced && query.trim().length > 0}
+              strength={0.85}
+              className="w-full"
             >
-              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <label htmlFor="bozkir-command-search" className="sr-only">
-                Ders ve ünite ara
-              </label>
-              <input
-                id="bozkir-command-search"
-                ref={inputRef}
-                type="search"
-                enterKeyHint="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="31 ders ve 184 ünite içinde ara (ör. SQL, Mesleki Gelişim, 10. sınıf, VLAN)…"
-                className="w-full bg-transparent text-base outline-none sm:text-sm"
-                style={{ color: "var(--ink-primary)" }}
-              />
-              <button
-                type="button"
-                onClick={onClose}
-                className="pressable flex h-7 w-7 items-center justify-center border"
-                style={{ borderColor: "var(--border-hairline)" }}
-                aria-label="Aramayı kapat"
+              <div
+                className="flex items-center gap-3 border-b px-4 py-3.5"
+                style={{
+                  borderColor: "var(--border-hairline)",
+                  backgroundColor: "var(--surface-page)",
+                }}
               >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
+                <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <label htmlFor="bozkir-command-search" className="sr-only">
+                  Ders ve ünite ara
+                </label>
+                <input
+                  id="bozkir-command-search"
+                  ref={inputRef}
+                  type="search"
+                  enterKeyHint="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={`${index.subjects.length} ders ve ${index.units.length} ünite içinde ara (ör. SQL, Mesleki Gelişim, 10. sınıf, VLAN)…`}
+                  className="w-full bg-transparent text-base outline-none sm:text-sm"
+                  style={{ color: "var(--ink-primary)" }}
+                />
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="pressable flex h-7 w-7 items-center justify-center rounded-md border"
+                  style={{ borderColor: "var(--border-hairline)" }}
+                  aria-label="Aramayı kapat"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </BorderBeam>
 
             <div className="thin-scroll overscroll-contain max-h-[55vh] overflow-y-auto p-2">
               {results.length === 0 ? (
@@ -215,7 +239,7 @@ export function CommandSearch({
                             onNavigate(item.route);
                             onClose();
                           }}
-                          className="pressable flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left"
+                          className="pressable flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left"
                           style={{
                             backgroundColor: selected
                               ? "var(--inv-bg)"
@@ -268,15 +292,29 @@ export function CommandSearch({
             </div>
 
             <div
-              className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2 text-xs"
+              className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 text-xs"
               style={{
                 borderColor: "var(--border-hairline)",
                 backgroundColor: "var(--surface-subtle)",
                 color: "var(--ink-muted)",
               }}
             >
-              <span>Ok tuşları ile gez, Enter ile aç, Esc ile kapat</span>
-              <span className="tabular-nums">{results.length} sonuç</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="kbd-cap">↑</kbd>
+                  <kbd className="kbd-cap">↓</kbd>
+                  <span>gez</span>
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="kbd-cap">↵</kbd>
+                  <span>aç</span>
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="kbd-cap">Esc</kbd>
+                  <span>kapat</span>
+                </span>
+              </div>
+              <span className="font-mono-code tabular-nums">{results.length} sonuç</span>
             </div>
           </motion.div>
         </motion.div>

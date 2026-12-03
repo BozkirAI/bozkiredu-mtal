@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { DistortionWave } from "distortion-waves";
 import {
   ArrowLeft,
   Check,
@@ -23,6 +24,7 @@ import { ProgressBar } from "./ProgressBar";
 interface MockExamViewProps {
   subject: FlatSubjectRef;
   pastExams: MockExamRecord[];
+  animationsEnabled?: boolean;
   onNavigate: (route: AppRoute) => void;
   onRecordExam: (record: Omit<MockExamRecord, "id" | "date">) => void;
 }
@@ -53,10 +55,12 @@ function formatTimer(seconds: number): string {
 export function MockExamView({
   subject,
   pastExams,
+  animationsEnabled = true,
   onNavigate,
   onRecordExam,
 }: MockExamViewProps) {
   const reduced = useReducedMotion();
+  const [resultRevealed, setResultRevealed] = useState(false);
   const [selectedUnits, setSelectedUnits] = useState<number[]>(() =>
     subject.units.map((u) => u.unitNumber)
   );
@@ -96,6 +100,7 @@ export function MockExamView({
       if (currentAnswers[idx] === q.correctIndex) correct += 1;
     });
     setPhase("result");
+    setResultRevealed(false);
     onRecordExam({
       subjectKey: subject.key,
       score: correct,
@@ -104,6 +109,16 @@ export function MockExamView({
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  // Trigger DistortionWave cleanly right after entering result phase
+  useEffect(() => {
+    if (phase !== "result") {
+      setResultRevealed(false);
+      return;
+    }
+    const id = window.requestAnimationFrame(() => setResultRevealed(true));
+    return () => window.cancelAnimationFrame(id);
+  }, [phase]);
 
   // Countdown timer when active
   useEffect(() => {
@@ -526,40 +541,71 @@ export function MockExamView({
           transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
           className="space-y-6"
         >
-          <div
-            className="border-2 p-7 text-center"
+          <DistortionWave
+            revealed={resultRevealed}
+            type="vertical"
+            palette="mono"
+            reducedMotion={animationsEnabled && !reduced ? "system" : "always"}
             style={{
-              borderColor: "var(--border-strong)",
-              backgroundColor: "var(--inv-bg)",
-              color: "var(--inv-ink)",
+              width: "100%",
+              borderRadius: 16,
+              overflow: "hidden",
+              boxShadow: "var(--shadow-elevated)",
             }}
-          >
-            <div className="text-xs font-semibold" style={{ color: "var(--inv-muted)" }}>
-              {subject.subjectName} — Yazılı Provası Sonucu
-            </div>
-            <div className="mt-2 text-5xl font-extrabold tabular-nums">
-              {resultStats.correct} / {resultStats.total}
-            </div>
-            <div className="mt-1 text-lg font-bold tabular-nums">
-              Notun: {resultStats.percent} / 100
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setPhase("setup")}
-                className="pressable inline-flex items-center gap-2 border px-5 py-2.5 text-sm font-bold"
+            revealedContent={
+              <div
+                className="rounded-2xl border p-7 text-center"
                 style={{
-                  borderColor: "var(--inv-ink)",
-                  backgroundColor: "var(--inv-ink)",
-                  color: "var(--inv-bg)",
+                  borderColor: "var(--border-strong)",
+                  backgroundColor: "var(--inv-bg)",
+                  color: "var(--inv-ink)",
                 }}
               >
-                <RotateCcw className="h-4 w-4" />
-                <span>Yeni prova hazırla</span>
-              </button>
+                <div
+                  className="text-xs font-medium"
+                  style={{ color: "var(--inv-muted)" }}
+                >
+                  {subject.subjectName} · Yazılı Provası Sonucu
+                </div>
+                <div className="mt-2 text-5xl font-bold tabular-nums">
+                  {resultStats.correct} / {resultStats.total}
+                </div>
+                <div className="mt-1 text-lg font-semibold tabular-nums">
+                  Notun: {resultStats.percent} / 100
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setPhase("setup")}
+                    className="pressable inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold"
+                    style={{
+                      borderColor: "var(--inv-ink)",
+                      backgroundColor: "var(--inv-ink)",
+                      color: "var(--inv-bg)",
+                    }}
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                    <span>Yeni prova hazırla</span>
+                  </button>
+                </div>
+              </div>
+            }
+          >
+            <div
+              className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl border p-7 text-center"
+              style={{
+                borderColor: "var(--border-hairline)",
+                backgroundColor: "var(--surface-page)",
+                color: "var(--ink-primary)",
+              }}
+            >
+              <ClipboardCheck className="h-7 w-7" aria-hidden="true" />
+              <div className="mt-2 text-sm font-semibold">
+                Sonuç hesaplanıyor
+              </div>
             </div>
-          </div>
+          </DistortionWave>
 
           <div className="space-y-3">
             <h2 className="text-sm font-bold">Cevap Anahtarı ve Açıklamalar</h2>

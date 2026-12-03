@@ -18,7 +18,7 @@ export function ProgressBar({
 
   return (
     <div
-      className={`w-full overflow-hidden ${hClass}`}
+      className={`w-full overflow-hidden rounded-full ${hClass}`}
       style={{
         backgroundColor: inverted
           ? "color-mix(in srgb, var(--inv-ink) 20%, transparent)"
@@ -34,7 +34,7 @@ export function ProgressBar({
       aria-label={label ?? `İlerleme yüzde ${clamped}`}
     >
       <motion.div
-        className="h-full w-full origin-left"
+        className="h-full w-full origin-left rounded-full"
         style={{
           backgroundColor: inverted ? "var(--inv-ink)" : "var(--ink-primary)",
         }}

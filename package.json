@@ -15,6 +15,8 @@
     "validate": "node scripts/validate-data.mjs"
   },
   "dependencies": {
+    "border-beam": "^1.4.1",
+    "distortion-waves": "^0.1.0",
     "gsap": "^3.15.1",
     "lucide-react": "^0.511.0",
     "motion": "^12.16.0",

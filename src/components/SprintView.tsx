@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { DistortionWave } from "distortion-waves";
 import {
   ArrowLeft,
   Check,
@@ -10,6 +11,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { generateTrueFalseItems } from "../lib/activities";
 import { loadUnitData } from "../lib/data";
 import type { AppRoute } from "../lib/router";
@@ -24,6 +26,7 @@ interface SprintViewProps {
   selectedGrade: number;
   bestScore: number;
   history: SprintRecord[];
+  animationsEnabled?: boolean;
   onRecordSprint: (record: Omit<SprintRecord, "id" | "date">) => void;
   onNavigate: (route: AppRoute) => void;
 }
@@ -59,9 +62,12 @@ export function SprintView({
   selectedGrade,
   bestScore,
   history,
+  animationsEnabled = true,
   onRecordSprint,
   onNavigate,
 }: SprintViewProps) {
+  const reduced = useReducedMotion();
+  const [doneRevealed, setDoneRevealed] = useState(false);
   const [gradeFilter, setGradeFilter] = useState<number | "ALL">(
     selectedGrade || 9
   );
@@ -77,6 +83,15 @@ export function SprintView({
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const [lastFeedback, setLastFeedback] = useState<"ok" | "bad" | null>(null);
+
+  useEffect(() => {
+    if (phase !== "done") {
+      setDoneRevealed(false);
+      return;
+    }
+    const id = window.requestAnimationFrame(() => setDoneRevealed(true));
+    return () => window.cancelAnimationFrame(id);
+  }, [phase]);
 
   const startSprint = async () => {
     setPhase("loading");
@@ -439,92 +454,121 @@ export function SprintView({
       )}
 
       {phase === "done" && (
-        <section
-          className="space-y-6 border-2 p-6 text-center sm:p-10"
+        <DistortionWave
+          revealed={doneRevealed}
+          type="center"
+          palette="mono"
+          reducedMotion={animationsEnabled && !reduced ? "system" : "always"}
           style={{
-            borderColor: "var(--border-strong)",
-            backgroundColor: "var(--surface-page)",
+            width: "100%",
+            borderRadius: 16,
+            overflow: "hidden",
+            boxShadow: "var(--shadow-elevated)",
           }}
+          revealedContent={
+            <section
+              className="space-y-6 rounded-2xl border p-6 text-center sm:p-10"
+              style={{
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--surface-page)",
+              }}
+            >
+              <Trophy className="mx-auto h-10 w-10" />
+              <div>
+                <div
+                  className="text-xs font-semibold"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  Süre doldu
+                </div>
+                <h1 className="mt-1 text-4xl font-bold tabular-nums">
+                  {score} Puan
+                </h1>
+                {score >= bestScore && score > 0 && (
+                  <p className="mt-1 text-xs font-semibold">
+                    Yeni kişisel rekor
+                  </p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 text-center">
+                <div
+                  className="rounded-xl border p-3"
+                  style={{
+                    borderColor: "var(--border-hairline)",
+                    backgroundColor: "var(--surface-subtle)",
+                  }}
+                >
+                  <div className="text-xl font-bold tabular-nums">
+                    {correct}/{answered}
+                  </div>
+                  <div className="text-xs" style={{ color: "var(--ink-muted)" }}>
+                    Doğru
+                  </div>
+                </div>
+                <div
+                  className="rounded-xl border p-3"
+                  style={{
+                    borderColor: "var(--border-hairline)",
+                    backgroundColor: "var(--surface-subtle)",
+                  }}
+                >
+                  <div className="text-xl font-bold tabular-nums">
+                    {bestStreak}
+                  </div>
+                  <div className="text-xs" style={{ color: "var(--ink-muted)" }}>
+                    En iyi seri
+                  </div>
+                </div>
+                <div
+                  className="rounded-xl border p-3"
+                  style={{
+                    borderColor: "var(--border-hairline)",
+                    backgroundColor: "var(--surface-subtle)",
+                  }}
+                >
+                  <div className="text-xl font-bold tabular-nums">
+                    {Math.max(bestScore, score)}
+                  </div>
+                  <div className="text-xs" style={{ color: "var(--ink-muted)" }}>
+                    Rekor
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={startSprint}
+                  className="pressable btn-ink inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  <span>Tekrar Yarış</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhase("ready")}
+                  className="pressable btn-subtle px-5 py-2.5 text-sm font-semibold"
+                >
+                  Sınıf Değiştir
+                </button>
+              </div>
+            </section>
+          }
         >
-          <Trophy className="mx-auto h-10 w-10" />
-          <div>
-            <div
-              className="text-xs font-bold uppercase tracking-wider"
-              style={{ color: "var(--ink-muted)" }}
-            >
-              Süre Doldu!
-            </div>
-            <h1 className="mt-1 text-4xl font-extrabold tabular-nums">
-              {score} Puan
-            </h1>
-            {score >= bestScore && score > 0 && (
-              <p className="mt-1 text-xs font-bold">Yeni kişisel rekor!</p>
-            )}
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div
-              className="border p-3"
-              style={{
-                borderColor: "var(--border-hairline)",
-                backgroundColor: "var(--surface-subtle)",
-              }}
-            >
-              <div className="text-xl font-extrabold tabular-nums">
-                {correct}/{answered}
-              </div>
-              <div className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                Doğru
-              </div>
-            </div>
-            <div
-              className="border p-3"
-              style={{
-                borderColor: "var(--border-hairline)",
-                backgroundColor: "var(--surface-subtle)",
-              }}
-            >
-              <div className="text-xl font-extrabold tabular-nums">
-                {bestStreak}
-              </div>
-              <div className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                En iyi seri
-              </div>
-            </div>
-            <div
-              className="border p-3"
-              style={{
-                borderColor: "var(--border-hairline)",
-                backgroundColor: "var(--surface-subtle)",
-              }}
-            >
-              <div className="text-xl font-extrabold tabular-nums">
-                {Math.max(bestScore, score)}
-              </div>
-              <div className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                Rekor
-              </div>
+          <div
+            className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border p-8 text-center"
+            style={{
+              borderColor: "var(--border-hairline)",
+              backgroundColor: "var(--surface-subtle)",
+            }}
+          >
+            <Zap className="h-8 w-8" aria-hidden="true" />
+            <div className="mt-2 text-sm font-semibold">
+              Sprint sonucu hazırlanıyor
             </div>
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={startSprint}
-              className="pressable btn-ink inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold"
-            >
-              <RotateCcw className="h-4 w-4" />
-              <span>Tekrar Yarış</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPhase("ready")}
-              className="pressable btn-subtle px-5 py-2.5 text-sm font-semibold"
-            >
-              Sınıf Değiştir
-            </button>
-          </div>
-        </section>
+        </DistortionWave>
       )}
     </main>
   );

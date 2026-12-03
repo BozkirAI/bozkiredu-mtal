@@ -20,6 +20,7 @@ import {
   Upload,
   UserRound,
 } from "lucide-react";
+import { BorderBeam } from "border-beam";
 import { motion, useReducedMotion } from "motion/react";
 import { toPublicUrl } from "../lib/data";
 import type { ResolvedTheme } from "../lib/theme";
@@ -142,6 +143,12 @@ export function LandingPage({
   };
 
   const totalQuestions = index.units.length * 5;
+  const fxActive = animationsEnabled && !reduced;
+  const previewTabs = [
+    { id: "ozet", label: "Konu Özeti" },
+    { id: "kart", label: "3D Bilgi Kartı" },
+    { id: "test", label: "Yazılı Sorusu" },
+  ] as const;
 
   return (
     <div ref={rootRef} className="w-full">
@@ -150,49 +157,36 @@ export function LandingPage({
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Brand statement + Ad Soyad onboarding */}
           <div className="space-y-6 lg:col-span-6">
-            <div data-hero-enter className="flex flex-wrap items-center gap-2">
+            <div data-hero-enter className="flex flex-wrap items-center gap-3">
               <img
                 src={logoSrc}
                 alt="BozkırEdu"
-                className="mr-1 h-7 w-auto select-none sm:h-8"
+                className="h-7 w-auto select-none sm:h-8"
               />
               <span
-                className="border px-2 py-0.5 text-[11px] font-bold"
-                style={{
-                  borderColor: "var(--border-strong)",
-                  backgroundColor: "var(--inv-bg)",
-                  color: "var(--inv-ink)",
-                }}
-              >
-                %100 Ücretsiz & Sınırsız
-              </span>
-              <span
-                className="border px-2 py-0.5 text-[11px] font-semibold"
+                className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium"
                 style={{
                   borderColor: "var(--border-hairline)",
+                  backgroundColor: "var(--surface-subtle)",
                   color: "var(--ink-secondary)",
                 }}
               >
-                Açık Kaynak
-              </span>
-              <span
-                className="border px-2 py-0.5 text-[11px] font-semibold"
-                style={{
-                  borderColor: "var(--border-hairline)",
-                  color: "var(--ink-secondary)",
-                }}
-              >
-                Öğrenciler için, öğrenciler tarafından
+                <span
+                  className="inline-block h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: "var(--border-strong)" }}
+                  aria-hidden="true"
+                />
+                Açık kaynak · %100 ücretsiz · 9–12. Sınıf MTAL
               </span>
             </div>
 
             <h1
               data-hero-enter
-              className="text-3xl leading-[1.12] tracking-tight sm:text-5xl"
+              className="text-3xl leading-[1.1] tracking-tight sm:text-5xl"
             >
               <span className="brand-light">Sınırsız, ücretsiz ve </span>
               <span className="brand-emphasis">açık kaynak</span>
-              <span className="brand-light"> MTAL kampüsü.</span>
+              <span className="brand-light"> MTAL kampüsü</span>
             </h1>
 
             <p
@@ -201,35 +195,37 @@ export function LandingPage({
               style={{ color: "var(--ink-secondary)" }}
             >
               Öğrenciler için, öğrenciler tarafından hazırlandı.{" "}
-              {index.subjects.length} ders, {index.units.length} ünite,{" "}
-              {totalQuestions} okul yazılı sorusu, 20’li bilgi kartları,
-              Doğru/Yanlış, Boşluk Doldurma ve A–Z sözlük — abonelik veya reklam
-              yok. <strong>Verin bilgisayarından asla ayrılmaz</strong>, her şey
-              tamamen senin kontrolünde.
+              <span className="tabular-nums">{index.subjects.length}</span> ders,{" "}
+              <span className="tabular-nums">{index.units.length}</span> ünite,{" "}
+              <span className="tabular-nums">{totalQuestions}</span> yazılı sorusu,
+              20’li bilgi kartları ve A–Z sözlük tek yerde; abonelik ve reklam yok.{" "}
+              <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                Verin cihazından asla ayrılmaz.
+              </strong>
             </p>
 
             {/* First-step Account / Onboarding Card (100% localStorage) */}
             <form
               data-hero-enter
               onSubmit={handleSubmit}
-              className="space-y-4 border-2 p-5 sm:p-6"
-              style={{
-                borderColor: "var(--border-strong)",
-                backgroundColor: "var(--surface-page)",
-              }}
+              className="panel-frame space-y-4 p-5 sm:p-6"
               noValidate
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-extrabold">
+                <h2 className="text-sm font-semibold tracking-tight">
                   {existingProfile
-                    ? `Profilin Hazır — ${existingProfile.firstName}`
-                    : "Ücretsiz Başla — Verin Cihazından Çıkmaz"}
+                    ? `Profilin hazır · ${existingProfile.firstName}`
+                    : "Hemen başla"}
                 </h2>
                 <span
-                  className="text-[11px] font-semibold"
-                  style={{ color: "var(--ink-muted)" }}
+                  className="font-mono-code rounded-md border px-2 py-0.5 text-[11px] font-medium"
+                  style={{
+                    borderColor: "var(--border-hairline)",
+                    backgroundColor: "var(--surface-subtle)",
+                    color: "var(--ink-muted)",
+                  }}
                 >
-                  Sunucusuz · %100 localStorage
+                  localStorage · sunucusuz
                 </span>
               </div>
 
@@ -237,7 +233,8 @@ export function LandingPage({
                 <div>
                   <label
                     htmlFor="onboard-first-name"
-                    className="mb-1 block text-xs font-bold"
+                    className="mb-1.5 block text-xs font-medium"
+                    style={{ color: "var(--ink-secondary)" }}
                   >
                     Adın *
                   </label>
@@ -252,7 +249,7 @@ export function LandingPage({
                       if (formError) setFormError(null);
                     }}
                     placeholder="Örn. Deniz"
-                    className="w-full border px-3 py-2 text-sm outline-none"
+                    className="w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors"
                     style={{
                       borderColor: formError
                         ? "var(--border-strong)"
@@ -267,7 +264,8 @@ export function LandingPage({
                 <div>
                   <label
                     htmlFor="onboard-last-name"
-                    className="mb-1 block text-xs font-bold"
+                    className="mb-1.5 block text-xs font-medium"
+                    style={{ color: "var(--ink-secondary)" }}
                   >
                     Soyadın
                   </label>
@@ -279,7 +277,7 @@ export function LandingPage({
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Örn. Yılmaz"
-                    className="w-full border px-3 py-2 text-sm outline-none"
+                    className="w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors"
                     style={{
                       borderColor: "var(--border-hairline)",
                       backgroundColor: "var(--surface-subtle)",
@@ -290,8 +288,11 @@ export function LandingPage({
               </div>
 
               <div>
-                <span className="mb-1.5 block text-xs font-bold">
-                  Sınıfını Seç
+                <span
+                  className="mb-1.5 block text-xs font-medium"
+                  style={{ color: "var(--ink-secondary)" }}
+                >
+                  Sınıfın
                 </span>
                 <div className="grid grid-cols-4 gap-2">
                   {[9, 10, 11, 12].map((g) => {
@@ -301,7 +302,7 @@ export function LandingPage({
                         key={g}
                         type="button"
                         onClick={() => setGrade(g)}
-                        className={`pressable py-2 text-xs font-bold sm:text-sm ${
+                        className={`pressable py-2 text-xs font-semibold tabular-nums sm:text-sm ${
                           active ? "btn-ink" : "btn-subtle"
                         }`}
                         aria-pressed={active}
@@ -316,17 +317,18 @@ export function LandingPage({
               <div>
                 <label
                   htmlFor="onboard-school"
-                  className="mb-1 block text-xs font-bold"
+                  className="mb-1.5 block text-xs font-medium"
+                  style={{ color: "var(--ink-secondary)" }}
                 >
-                  Okul / Dal (İsteğe bağlı)
+                  Okul veya dal (isteğe bağlı)
                 </label>
                 <input
                   id="onboard-school"
                   type="text"
                   value={school}
                   onChange={(e) => setSchool(e.target.value)}
-                  placeholder="Örn. Atatürk MTAL — Yazılım Geliştirme"
-                  className="w-full border px-3 py-2 text-sm outline-none"
+                  placeholder="Örn. Atatürk MTAL · Yazılım Geliştirme"
+                  className="w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors"
                   style={{
                     borderColor: "var(--border-hairline)",
                     backgroundColor: "var(--surface-subtle)",
@@ -338,7 +340,7 @@ export function LandingPage({
               {formError && (
                 <p
                   role="alert"
-                  className="border border-dashed px-3 py-2 text-xs font-semibold"
+                  className="rounded-lg border border-dashed px-3 py-2 text-xs font-medium"
                   style={{ borderColor: "var(--border-strong)" }}
                 >
                   {formError}
@@ -348,7 +350,7 @@ export function LandingPage({
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <button
                   type="submit"
-                  className="pressable btn-ink inline-flex flex-1 items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold"
+                  className="pressable btn-ink inline-flex flex-1 items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
                 >
                   <span>
                     {existingProfile ? "Kaydet ve Kampüse Gir" : "Kampüse Başla"}
@@ -359,7 +361,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={onSkipToCampus}
-                  className="pressable btn-outline inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-bold"
+                  className="pressable btn-outline inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold"
                 >
                   {!existingProfile && <UserRound className="h-4 w-4 shrink-0" />}
                   <span>
@@ -373,8 +375,8 @@ export function LandingPage({
                   className="text-[11px] leading-relaxed"
                   style={{ color: "var(--ink-muted)" }}
                 >
-                  Ad/soyad girmeden konuk olarak hemen başlayabilir, istersen
-                  profilini daha sonra Ayarlar’dan ekleyebilirsin.
+                  Ad girmeden konuk olarak hemen başlayabilir, istersen profilini
+                  sonradan Ayarlar bölümünden ekleyebilirsin.
                 </p>
               )}
 
@@ -385,15 +387,15 @@ export function LandingPage({
                   color: "var(--ink-muted)",
                 }}
               >
-                <span>Başka cihazda hesabın var mı?</span>
+                <span>Başka cihazda yedeğin var mı?</span>
                 <button
                   type="button"
                   onClick={() => importRef.current?.click()}
-                  className="pressable inline-flex items-center gap-1.5 font-bold underline underline-offset-2"
+                  className="pressable inline-flex items-center gap-1.5 font-semibold underline underline-offset-4"
                   style={{ color: "var(--ink-primary)" }}
                 >
                   <Upload className="h-3.5 w-3.5" />
-                  <span>JSON yedeğinden içeri aktar</span>
+                  <span>JSON yedeği aktar</span>
                 </button>
                 <input
                   ref={importRef}
@@ -412,301 +414,346 @@ export function LandingPage({
             </form>
           </div>
 
-          {/* Right: Real interactive BozkırEdu product preview frame */}
+          {/* Right: Real interactive BozkırEdu product preview app-frame with BorderBeam + Liquid tabs */}
           <div data-hero-enter className="lg:col-span-6">
-            <div
-              className="border-2"
+            <BorderBeam
+              size="md"
+              colorVariant="mono"
+              theme={resolvedTheme}
+              active={fxActive}
+              strength={0.75}
+              className="w-full"
               style={{
-                borderColor: "var(--border-strong)",
-                backgroundColor: "var(--surface-page)",
+                borderRadius: "var(--radius-panel)",
+                boxShadow: "var(--shadow-elevated)",
               }}
             >
-              {/* Frame chrome */}
               <div
-                className="flex items-center justify-between border-b px-4 py-3"
+                className="overflow-hidden border"
                 style={{
+                  borderRadius: "var(--radius-panel)",
                   borderColor: "var(--border-hairline)",
-                  backgroundColor: "var(--surface-subtle)",
+                  backgroundColor: "var(--surface-page)",
                 }}
               >
-                <div className="flex items-center gap-2 text-xs font-bold">
-                  <span
-                    className="inline-block h-2.5 w-2.5"
-                    style={{ backgroundColor: "var(--ink-primary)" }}
-                  />
-                  <span>Canlı Önizleme · 11. Sınıf Veri Tabanı · Ünite 4</span>
-                </div>
-                <span className="text-[11px] font-semibold" style={{ color: "var(--ink-muted)" }}>
-                  Tıkla & Dene
-                </span>
-              </div>
-
-              {/* Mini tabs */}
-              <div
-                className="grid grid-cols-3 border-b p-1"
-                style={{
-                  borderColor: "var(--border-hairline)",
-                  backgroundColor: "var(--surface-subtle)",
-                }}
-              >
-                {(
-                  [
-                    { id: "ozet", label: "Konu Özeti" },
-                    { id: "kart", label: "3D Bilgi Kartı" },
-                    { id: "test", label: "Yazılı Sorusu" },
-                  ] as const
-                ).map((t) => {
-                  const active = previewTab === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setPreviewTab(t.id)}
-                      className="pressable relative py-2 text-xs font-bold"
-                      style={{
-                        color: active
-                          ? "var(--inv-ink)"
-                          : "var(--ink-secondary)",
-                      }}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="landing-preview-pill"
-                          className="absolute inset-0 z-0"
-                          style={{ backgroundColor: "var(--inv-bg)" }}
-                          transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-                        />
-                      )}
-                      <span className="relative z-10">{t.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Interactive frame body */}
-              <div className="min-h-[340px] p-5 sm:p-6">
-                {previewTab === "ozet" && (
-                  <div className="space-y-4">
-                    <div>
+                {/* Window app-frame chrome */}
+                <div
+                  className="flex items-center justify-between gap-3 border-b px-4 py-3"
+                  style={{
+                    borderColor: "var(--border-hairline)",
+                    backgroundColor: "var(--surface-subtle)",
+                  }}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
                       <span
-                        className="text-[11px] font-bold"
-                        style={{ color: "var(--ink-muted)" }}
-                      >
-                        Konu 01 / 05
-                      </span>
-                      <h3 className="text-lg font-extrabold">
-                        INNER JOIN ile İki Tabloyu Birleştirme
-                      </h3>
+                        className="h-2.5 w-2.5 rounded-full border"
+                        style={{
+                          borderColor: "var(--border-hairline)",
+                          backgroundColor: "var(--surface-page)",
+                        }}
+                      />
+                      <span
+                        className="h-2.5 w-2.5 rounded-full border"
+                        style={{
+                          borderColor: "var(--border-hairline)",
+                          backgroundColor: "var(--surface-page)",
+                        }}
+                      />
+                      <span
+                        className="h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: "var(--ink-primary)" }}
+                      />
                     </div>
-                    <p
-                      className="text-sm leading-relaxed"
+                    <span
+                      className="font-mono-code truncate text-[11px] font-medium"
                       style={{ color: "var(--ink-secondary)" }}
                     >
-                      İlişkisel veri tabanlarında öğrenciler ve bölümler ayrı
-                      tablolarda tutulur. <strong>INNER JOIN</strong>, iki
-                      tabloda ortak anahtar sütunu eşleşen satırları tek sonuçta
-                      birleştirir.
-                    </p>
-                    <pre
-                      className="font-mono-code overflow-x-auto border p-3.5 text-xs leading-relaxed"
-                      style={{
-                        borderColor: "var(--border-hairline)",
-                        backgroundColor: "var(--surface-subtle)",
-                      }}
-                    >
-                      <code>
-                        <strong>SELECT</strong> o.ad, b.bolum_adi{"\n"}
-                        <strong>FROM</strong> ogrenciler o{"\n"}
-                        <strong>INNER JOIN</strong> bolumler b{" "}
-                        <strong>ON</strong> o.bolum_id = b.id;
-                      </code>
-                    </pre>
-                    <div
-                      className="border-l-4 p-3 text-xs"
-                      style={{
-                        borderColor: "var(--border-strong)",
-                        backgroundColor: "var(--surface-subtle)",
-                      }}
-                    >
-                      <strong>Sınavda Nasıl Çıkar?</strong> İki tablo verilip{" "}
-                      <code>ON</code> koşulu eksik bırakılır; eşleşmeyen
-                      kayıtları da görmek için <code>LEFT JOIN</code> farkı
-                      sorulur.
-                    </div>
+                      11. Sınıf / Veri Tabanı / Ünite 4
+                    </span>
                   </div>
-                )}
+                  <span
+                    className="shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-medium"
+                    style={{
+                      borderColor: "var(--border-hairline)",
+                      backgroundColor: "var(--surface-page)",
+                      color: "var(--ink-muted)",
+                    }}
+                  >
+                    Canlı Önizleme
+                  </span>
+                </div>
 
-                {previewTab === "kart" && (
-                  <div className="space-y-4">
-                    <div className="perspective-1200">
+                {/* Mini tabs */}
+                <div
+                  className="grid grid-cols-3 gap-1 border-b p-1.5"
+                  style={{
+                    borderColor: "var(--border-hairline)",
+                    backgroundColor: "var(--surface-subtle)",
+                  }}
+                >
+                  {previewTabs.map((t) => {
+                    const active = previewTab === t.id;
+                    return (
                       <button
+                        key={t.id}
                         type="button"
-                        onClick={() => setPreviewFlipped((v) => !v)}
-                        className="block w-full text-left"
+                        onClick={() => setPreviewTab(t.id)}
+                        className="pressable relative rounded-lg py-2 text-xs font-semibold transition-colors"
+                        style={{
+                          color: active
+                            ? "var(--inv-ink)"
+                            : "var(--ink-secondary)",
+                        }}
                       >
-                        <motion.div
-                          className="preserve-3d relative min-h-[250px] w-full"
-                          animate={{
-                            rotateY: previewFlipped ? 180 : 0,
-                          }}
-                          transition={{
-                            type: "spring",
-                            duration: 0.42,
-                            bounce: 0,
-                          }}
-                        >
-                          <div
-                            className="backface-hidden absolute inset-0 flex flex-col justify-between border-2 p-5"
-                            style={{
-                              borderColor: "var(--border-strong)",
-                              backgroundColor: "var(--surface-subtle)",
+                        {active && (
+                          <motion.span
+                            layoutId="landing-preview-pill"
+                            className="absolute inset-0 z-0 rounded-lg"
+                            style={{ backgroundColor: "var(--inv-bg)" }}
+                            transition={{
+                              type: "spring",
+                              duration: 0.3,
+                              bounce: 0,
                             }}
-                          >
-                            <span
-                              className="text-xs font-bold"
-                              style={{ color: "var(--ink-muted)" }}
-                            >
-                              Ön Yüz · Bilgi Kartı
-                            </span>
-                            <div className="text-center text-xl font-extrabold">
-                              INNER JOIN ile LEFT JOIN farkı nedir?
-                            </div>
-                            <span
-                              className="flex items-center justify-center gap-1.5 text-xs font-semibold"
-                              style={{ color: "var(--ink-muted)" }}
-                            >
-                              <RotateCw className="h-3.5 w-3.5" />
-                              Çevirmek için tıkla
-                            </span>
-                          </div>
-
-                          <div
-                            className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between border-2 p-5"
-                            style={{
-                              borderColor: "var(--border-strong)",
-                              backgroundColor: "var(--inv-bg)",
-                              color: "var(--inv-ink)",
-                            }}
-                          >
-                            <span
-                              className="text-xs font-bold"
-                              style={{ color: "var(--inv-muted)" }}
-                            >
-                              Arka Yüz · Cevap
-                            </span>
-                            <p className="text-sm leading-relaxed">
-                              <strong>INNER JOIN</strong> yalnızca her iki
-                              tabloda eşleşen satırları getirir.{" "}
-                              <strong>LEFT JOIN</strong> sol tablodaki tüm
-                              satırları korur; sağda eşleşme yoksa{" "}
-                              <code>NULL</code> yazar.
-                            </p>
-                            <span
-                              className="text-xs"
-                              style={{ color: "var(--inv-muted)" }}
-                            >
-                              Ön yüze dönmek için tıkla
-                            </span>
-                          </div>
-                        </motion.div>
+                          />
+                        )}
+                        <span className="relative z-10">{t.label}</span>
                       </button>
-                    </div>
-                  </div>
-                )}
+                    );
+                  })}
+                </div>
 
-                {previewTab === "test" && (
-                  <div className="space-y-3">
-                    <p className="text-sm font-bold leading-snug">
-                      SQL sorgusunda eşleşmeyen sol tablo kayıtlarını da{" "}
-                      <code>NULL</code> ile görmek için hangi birleştirme
-                      kullanılır?
-                    </p>
-                    <div className="space-y-2">
-                      {["INNER JOIN", "LEFT JOIN", "GROUP BY", "ORDER BY"].map(
-                        (opt, idx) => {
-                          const picked = previewAnswer === idx;
-                          const right = idx === 1;
-                          return (
-                            <button
-                              key={opt}
-                              type="button"
-                              onClick={() => setPreviewAnswer(idx)}
-                              className="pressable flex w-full items-center justify-between border px-3.5 py-2.5 text-left text-xs font-bold"
-                              style={{
-                                backgroundColor:
-                                  previewAnswer !== null && right
-                                    ? "var(--inv-bg)"
-                                    : "var(--surface-subtle)",
-                                color:
-                                  previewAnswer !== null && right
-                                    ? "var(--inv-ink)"
-                                    : "var(--ink-primary)",
-                                borderColor:
-                                  picked || (previewAnswer !== null && right)
-                                    ? "var(--border-strong)"
-                                    : "var(--border-hairline)",
-                                borderStyle:
-                                  picked && !right ? "dashed" : "solid",
-                              }}
-                            >
-                              <span>{opt}</span>
-                              {previewAnswer !== null && right && (
-                                <Check className="h-4 w-4" />
-                              )}
-                            </button>
-                          );
-                        }
-                      )}
-                    </div>
-                    {previewAnswer !== null && (
+                {/* Interactive frame body */}
+                <div className="min-h-[348px] p-5 sm:p-6">
+                  {previewTab === "ozet" && (
+                    <div className="space-y-4">
+                      <div>
+                        <span
+                          className="font-mono-code text-[11px] font-medium"
+                          style={{ color: "var(--ink-muted)" }}
+                        >
+                          Konu 01 / 05
+                        </span>
+                        <h3 className="mt-0.5 text-lg font-bold tracking-tight">
+                          INNER JOIN ile İki Tabloyu Birleştirme
+                        </h3>
+                      </div>
                       <p
-                        className="border-l-4 p-2.5 text-xs"
+                        className="text-sm leading-relaxed"
+                        style={{ color: "var(--ink-secondary)" }}
+                      >
+                        İlişkisel veri tabanlarında öğrenciler ve bölümler ayrı
+                        tablolarda tutulur.{" "}
+                        <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                          INNER JOIN
+                        </strong>
+                        , iki tabloda ortak anahtar sütunu eşleşen satırları tek
+                        sonuçta birleştirir.
+                      </p>
+                      <pre
+                        className="font-mono-code overflow-x-auto rounded-lg border p-3.5 text-xs leading-relaxed"
+                        style={{
+                          borderColor: "var(--border-hairline)",
+                          backgroundColor: "var(--surface-subtle)",
+                        }}
+                      >
+                        <code>
+                          <strong>SELECT</strong> o.ad, b.bolum_adi{"\n"}
+                          <strong>FROM</strong> ogrenciler o{"\n"}
+                          <strong>INNER JOIN</strong> bolumler b{" "}
+                          <strong>ON</strong> o.bolum_id = b.id;
+                        </code>
+                      </pre>
+                      <div
+                        className="rounded-lg border-l-4 p-3 text-xs leading-relaxed"
                         style={{
                           borderColor: "var(--border-strong)",
                           backgroundColor: "var(--surface-subtle)",
                         }}
                       >
-                        {previewAnswer === 1
-                          ? "Doğru! LEFT JOIN sol tablodaki tüm kayıtları korur."
-                          : "Doğru cevap LEFT JOIN: sol tablodaki eşleşmeyen satırlar NULL ile listelenir."}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
+                        <strong className="font-semibold">Sınavda nasıl çıkar?</strong>{" "}
+                        İki tablo verilip <code>ON</code> koşulu eksik bırakılır;
+                        eşleşmeyen kayıtları da görmek için <code>LEFT JOIN</code>{" "}
+                        farkı sorulur.
+                      </div>
+                    </div>
+                  )}
 
-              {/* Metric strip */}
-              <div
-                className="grid grid-cols-4 border-t text-center"
-                style={{
-                  borderColor: "var(--border-hairline)",
-                  backgroundColor: "var(--surface-subtle)",
-                }}
-              >
-                {[
-                  { n: "4", l: "Sınıf" },
-                  { n: String(index.subjects.length), l: "Ders" },
-                  { n: String(index.units.length), l: "Ünite" },
-                  { n: String(totalQuestions), l: "Soru" },
-                ].map((m) => (
-                  <div
-                    key={m.l}
-                    className="border-r py-3 last:border-r-0"
-                    style={{ borderColor: "var(--border-hairline)" }}
-                  >
-                    <div className="text-lg font-extrabold tabular-nums">
-                      {m.n}
+                  {previewTab === "kart" && (
+                    <div className="space-y-4">
+                      <div className="perspective-1200">
+                        <button
+                          type="button"
+                          onClick={() => setPreviewFlipped((v) => !v)}
+                          className="block w-full text-left"
+                        >
+                          <motion.div
+                            className="preserve-3d relative min-h-[260px] w-full"
+                            animate={{
+                              rotateY: previewFlipped ? 180 : 0,
+                            }}
+                            transition={{
+                              type: "spring",
+                              duration: 0.42,
+                              bounce: 0,
+                            }}
+                          >
+                            <div
+                              className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-xl border p-5"
+                              style={{
+                                borderColor: "var(--border-strong)",
+                                backgroundColor: "var(--surface-subtle)",
+                                boxShadow: "var(--shadow-card)",
+                              }}
+                            >
+                              <span
+                                className="font-mono-code text-xs font-medium"
+                                style={{ color: "var(--ink-muted)" }}
+                              >
+                                Ön Yüz · Bilgi Kartı
+                              </span>
+                              <div className="text-center text-xl font-bold tracking-tight">
+                                INNER JOIN ile LEFT JOIN farkı nedir?
+                              </div>
+                              <span
+                                className="flex items-center justify-center gap-1.5 text-xs font-medium"
+                                style={{ color: "var(--ink-muted)" }}
+                              >
+                                <RotateCw className="h-3.5 w-3.5" />
+                                Çevirmek için tıkla
+                              </span>
+                            </div>
+
+                            <div
+                              className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-xl border p-5"
+                              style={{
+                                borderColor: "var(--border-strong)",
+                                backgroundColor: "var(--inv-bg)",
+                                color: "var(--inv-ink)",
+                                boxShadow: "var(--shadow-card)",
+                              }}
+                            >
+                              <span
+                                className="font-mono-code text-xs font-medium"
+                                style={{ color: "var(--inv-muted)" }}
+                              >
+                                Arka Yüz · Cevap
+                              </span>
+                              <p className="text-sm leading-relaxed">
+                                <strong>INNER JOIN</strong> yalnızca her iki
+                                tabloda eşleşen satırları getirir.{" "}
+                                <strong>LEFT JOIN</strong> sol tablodaki tüm
+                                satırları korur; sağda eşleşme yoksa{" "}
+                                <code>NULL</code> yazar.
+                              </p>
+                              <span
+                                className="text-xs"
+                                style={{ color: "var(--inv-muted)" }}
+                              >
+                                Ön yüze dönmek için tıkla
+                              </span>
+                            </div>
+                          </motion.div>
+                        </button>
+                      </div>
                     </div>
+                  )}
+
+                  {previewTab === "test" && (
+                    <div className="space-y-3">
+                      <p className="text-sm font-semibold leading-snug">
+                        SQL sorgusunda eşleşmeyen sol tablo kayıtlarını da{" "}
+                        <code>NULL</code> ile görmek için hangi birleştirme
+                        kullanılır?
+                      </p>
+                      <div className="space-y-2">
+                        {["INNER JOIN", "LEFT JOIN", "GROUP BY", "ORDER BY"].map(
+                          (opt, idx) => {
+                            const picked = previewAnswer === idx;
+                            const right = idx === 1;
+                            return (
+                              <button
+                                key={opt}
+                                type="button"
+                                onClick={() => setPreviewAnswer(idx)}
+                                className="pressable flex w-full items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs font-semibold"
+                                style={{
+                                  backgroundColor:
+                                    previewAnswer !== null && right
+                                      ? "var(--inv-bg)"
+                                      : "var(--surface-subtle)",
+                                  color:
+                                    previewAnswer !== null && right
+                                      ? "var(--inv-ink)"
+                                      : "var(--ink-primary)",
+                                  borderColor:
+                                    picked || (previewAnswer !== null && right)
+                                      ? "var(--border-strong)"
+                                      : "var(--border-hairline)",
+                                  borderStyle:
+                                    picked && !right ? "dashed" : "solid",
+                                }}
+                              >
+                                <span className="font-mono-code">{opt}</span>
+                                {previewAnswer !== null && right && (
+                                  <Check className="h-4 w-4" />
+                                )}
+                              </button>
+                            );
+                          }
+                        )}
+                      </div>
+                      {previewAnswer !== null && (
+                        <p
+                          className="rounded-lg border-l-4 p-2.5 text-xs leading-relaxed"
+                          style={{
+                            borderColor: "var(--border-strong)",
+                            backgroundColor: "var(--surface-subtle)",
+                          }}
+                        >
+                          {previewAnswer === 1
+                            ? "Doğru. LEFT JOIN sol tablodaki tüm kayıtları korur."
+                            : "Doğru cevap LEFT JOIN: sol tablodaki eşleşmeyen satırlar NULL ile listelenir."}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Metric strip */}
+                <div
+                  className="grid grid-cols-4 border-t text-center"
+                  style={{
+                    borderColor: "var(--border-hairline)",
+                    backgroundColor: "var(--surface-subtle)",
+                  }}
+                >
+                  {[
+                    { n: "4", l: "Sınıf" },
+                    { n: String(index.subjects.length), l: "Ders" },
+                    { n: String(index.units.length), l: "Ünite" },
+                    { n: String(totalQuestions), l: "Soru" },
+                  ].map((m) => (
                     <div
-                      className="text-[11px]"
-                      style={{ color: "var(--ink-muted)" }}
+                      key={m.l}
+                      className="border-r py-3 last:border-r-0"
+                      style={{ borderColor: "var(--border-hairline)" }}
                     >
-                      {m.l}
+                      <div className="text-lg font-bold tabular-nums">
+                        {m.n}
+                      </div>
+                      <div
+                        className="text-[11px]"
+                        style={{ color: "var(--ink-muted)" }}
+                      >
+                        {m.l}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
+            </BorderBeam>
           </div>
         </div>
       </section>
@@ -760,7 +807,7 @@ export function LandingPage({
                 className="surface-card space-y-3 p-5"
               >
                 <span
-                  className="inline-flex h-10 w-10 items-center justify-center"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg"
                   style={{
                     backgroundColor: "var(--inv-bg)",
                     color: "var(--inv-ink)",
@@ -768,7 +815,7 @@ export function LandingPage({
                 >
                   <item.icon className="h-5 w-5" />
                 </span>
-                <h3 className="text-base font-extrabold">{item.title}</h3>
+                <h3 className="text-base font-semibold tracking-tight">{item.title}</h3>
                 <p
                   className="text-xs leading-relaxed sm:text-sm"
                   style={{ color: "var(--ink-secondary)" }}
@@ -821,7 +868,7 @@ export function LandingPage({
               {
                 icon: Shuffle,
                 title: "Kavram Eşleştirme & A–Z Sözlük",
-                desc: "Eşleştirme oyunu ve 31 dersin 1.300+ kavramından oluşan harf filtreli Bilişim Sözlüğü.",
+                desc: `Eşleştirme oyunu ve ${index.subjects.length} dersin 1.388 kavramından oluşan harf filtreli Bilişim Sözlüğü.`,
               },
               {
                 icon: ClipboardCheck,
@@ -842,22 +889,22 @@ export function LandingPage({
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span
-                      className="flex h-10 w-10 items-center justify-center border"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border"
                       style={{
-                        borderColor: "var(--border-strong)",
+                        borderColor: "var(--border-hairline)",
                         backgroundColor: "var(--surface-subtle)",
                       }}
                     >
                       <item.icon className="h-5 w-5" />
                     </span>
                     <span
-                      className="text-xs font-extrabold tabular-nums"
+                      className="font-mono-code text-xs font-semibold tabular-nums"
                       style={{ color: "var(--ink-muted)" }}
                     >
                       0{idx + 1}
                     </span>
                   </div>
-                  <h3 className="text-base font-extrabold">{item.title}</h3>
+                  <h3 className="text-base font-semibold tracking-tight">{item.title}</h3>
                   <p
                     className="text-xs leading-relaxed sm:text-sm"
                     style={{ color: "var(--ink-secondary)" }}
@@ -917,7 +964,7 @@ export function LandingPage({
                 className="surface-card space-y-3 p-5"
               >
                 <span
-                  className="inline-flex h-10 w-10 items-center justify-center"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg"
                   style={{
                     backgroundColor: "var(--inv-bg)",
                     color: "var(--inv-ink)",
@@ -925,7 +972,7 @@ export function LandingPage({
                 >
                   <feat.icon className="h-5 w-5" />
                 </span>
-                <h3 className="text-base font-extrabold">{feat.title}</h3>
+                <h3 className="text-base font-semibold tracking-tight">{feat.title}</h3>
                 <p
                   className="text-xs leading-relaxed sm:text-sm"
                   style={{ color: "var(--ink-secondary)" }}
@@ -938,19 +985,21 @@ export function LandingPage({
 
           <div
             data-scroll-reveal
-            className="mt-12 flex flex-col items-start justify-between gap-4 border-2 p-6 sm:flex-row sm:items-center sm:p-8"
+            className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border p-6 sm:flex-row sm:items-center sm:p-8"
             style={{
               borderColor: "var(--border-strong)",
               backgroundColor: "var(--inv-bg)",
               color: "var(--inv-ink)",
+              boxShadow: "var(--shadow-elevated)",
             }}
           >
             <div className="space-y-1">
-              <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">
-                Tamamen ücretsiz ve sınırsız. Hemen başla.
+              <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
+                Tamamen ücretsiz ve sınırsız, hemen başla
               </h3>
               <p className="text-xs sm:text-sm" style={{ color: "var(--inv-muted)" }}>
-                Adını ve sınıfını gir; hiçbir veri sunucuya gönderilmeden 184
+                Adını ve sınıfını gir; hiçbir veri sunucuya gönderilmeden{" "}
+                <span className="tabular-nums">{index.units.length}</span>{" "}
                 ünitenin ve A–Z sözlüğün tamamı anında açılsın.
               </p>
             </div>
@@ -967,7 +1016,7 @@ export function LandingPage({
                     }, 300);
                   }
                 }}
-                className="pressable inline-flex shrink-0 items-center gap-2 border px-5 py-2.5 text-sm font-bold"
+                className="pressable inline-flex shrink-0 items-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold"
                 style={{
                   borderColor: "var(--inv-ink)",
                   backgroundColor: "var(--inv-ink)",
@@ -982,7 +1031,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={onSkipToCampus}
-                  className="pressable inline-flex shrink-0 items-center gap-2 border px-4 py-2.5 text-sm font-bold"
+                  className="pressable inline-flex shrink-0 items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold"
                   style={{
                     borderColor: "var(--inv-ink)",
                     backgroundColor: "transparent",

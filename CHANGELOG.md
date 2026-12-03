@@ -1,0 +1,32 @@
+# Değişiklik Notları (Changelog)
+
+BozkırEdu projesindeki tüm önemli güncellemeler ve sürüm notları burada listelenir.
+
+## [1.1.0.1] - 2026-12-03
+
+### Arayüz ve Görsel Derinlik
+- Mimari köşe yarıçapı (`16px` ana çerçeve, `12px` kart, `8px` buton/girdi) ve tema uyumlu katman gölgeleri (`src/index.css`) eklendi; koyu temalarda yüzey basamakları ve üst kenar specular çizgisi ile derinlik ayrımı güçlendirildi.
+- `LandingPage` üzerindeki canlı önizleme penceresi uygulama çerçevesi görünümüne taşındı, `border-beam` ile ince kenar ışık vurgusu eklendi ve sabit istatistikler güncel müfredat sayılarıyla (`32` ders, `187` ünite, `935` soru) eşitlendi.
+- `CampusHome` üst bölümü 7+5 kolonlu asimetrik bento düzenine geçirildi; gerçek `dailyActivity` verisinden beslenen 28 günlük çalışma ritmi ısı haritası, günlük seri sayacı ve "Kaldığın yerden devam et" kartı eklendi.
+- Ders kartlarına monospace ders kodları (`09·BTT`, `10·NTP` vb.), sağ üst SVG dairesel ilerleme halkası ve alt ünite segment çubuğu eklendi.
+- `Ctrl+K` hızlı arama penceresine yazarken aktifleşen `BorderBeam` alt çizgisi ve tuş kapağı (`kbd`) ipuçları eklendi.
+- `MockExamView` (Yazılı Provası) ve `SprintView` (60 sn Sprint) sonuç ekranlarına `distortion-waves` geçiş efekti entegre edildi; Düşük RAM modu ve `prefers-reduced-motion` ayarlarına tam uyumlu fallback sağlandı.
+- `README.md` içine canlı uygulama demosunu gösteren GIF (`public/brand/bozkiredu-demo.gif`) eklendi.
+
+## [1.1.0] - 2026-12-03
+
+### Müfredat, Temalar ve Rehberler
+- Güncel MEB ders kitapları ve 2026 Maarif Modeli çerçeve müfredatı taranarak 10. sınıf **Açık Kaynak Ağ Uygulamaları** dersi (3 ünite) eklendi; 9. sınıf BTT, 9. sınıf Programlama Temelleri, 10. sınıf NTP ve 11. sınıf Mobil Uygulamalar kapsamındaki 16 ünite yenilendi. Toplam içerik **32 ders, 187 ünite, 935 soru ve 1.388 sözlük terimine** ulaştı.
+- Ayarlar ekranına WCAG 2.1 AA kontrastına uygun 5 yeni okuma teması eklendi: **Kuzey Mavisi**, **Çam Atölyesi**, **Sütlü Kahve**, **Grafit Stüdyo** ve **Gece Kehribarı** (toplam 10 tema).
+- **Programlar ve Resmi İndirme Kılavuzu** (`#/programlar`) sayfası eklendi: 5 kategoride 21 MTAL Bilişim aracı, resmi geliştirici indirme bağlantıları ve kurulum adımları.
+- Karşılama ekranına kalıcı **Konuk Olarak Devam Et** (`bozkiredu-guest-mode`) akışı eklendi.
+- Proje lisansı **Apache License, Version 2.0** olarak güncellendi ve `README.md` yenilendi.
+
+## [1.0.2.6.1] - 2026-12-02
+
+- `README.md`, `index.html`, `package.json` ve A4 çıktı altbilgilerine geliştirici (`Deniz Çınar Güven`) ve canlı demo (`bozkiredu-mtal.vercel.app`) bilgileri eklendi.
+
+## [1.0.2.5] - [1.0.2.6] - 2026-12-02
+
+- `README.md` rozet biçimlendirmesi ve görsel düzenlemeler yapıldı.
+- Güvenlik başlıkları, CSP / input sanitizasyonu ve hukuki bilgilendirme metinleri güçlendirildi.

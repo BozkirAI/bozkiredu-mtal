@@ -22,6 +22,10 @@
   <img src="https://img.shields.io/badge/Lisans-Apache_2.0-000000?style=flat-square" alt="Apache 2.0 Lisansı" />
 </p>
 
+<p align="center">
+  <img src="./public/brand/bozkiredu-demo.gif" alt="BozkırEdu canlı uygulama önizlemesi" width="840" />
+</p>
+
 > **Amaç:** Türkiye'deki Mesleki ve Teknik Anadolu Lisesi (MTAL) 9, 10, 11 ve 12. sınıf Bilişim Teknolojileri öğrencilerinin okul yazılılarına ve atölye uygulamalarına ücretsiz, reklamsız ve internetsiz hazırlanabilmesini sağlamak.
 
 BozkırEdu, Türkiye'deki Mesleki ve Teknik Anadolu Lisesi (MTAL) 9, 10, 11 ve 12. sınıf Bilişim Teknolojileri öğrencilerinin okul yazılılarına ve atölye uygulamalarına hazırlanması için **Deniz Çınar Güven** tarafından geliştirilen açık kaynaklı bir web uygulamasıdır. 9. sınıf ortak dersi Mesleki Gelişim Atölyesi de bu kapsama dahildir.
@@ -108,8 +112,8 @@ BozkırEdu, Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurumla ba
 
 Hata, düzeltme veya içerik bildirimi için [GitHub Issues](https://github.com/BozkirAI/bozkiredu-mtal/issues) sayfasını kullanabilirsin.
 
-## Katkı ve lisans
+## Katkı, sürüm notları ve lisans
 
-Yeni ünite özetleri, düzeltmeler ve öneriler için pull request açabilirsin. Değişiklik göndermeden önce `npm run validate` ve `npm run build` komutlarının hatasız geçtiğini kontrol etmen yeterli.
+Son güncellemelerin ayrıntılı listesi [CHANGELOG.md](./CHANGELOG.md) dosyasında tutulur. Yeni ünite özetleri, düzeltmeler ve öneriler için pull request açabilirsin. Değişiklik göndermeden önce `npm run validate` ve `npm run build` komutlarının hatasız geçtiğini kontrol etmen yeterli.
 
 Proje kaynak kodu [Apache License, Version 2.0](./LICENSE) (`Copyright 2026 Deniz Çınar Güven (BozkırAI/Bozkıredu)`) ile dağıtılır. `package.json` içindeki üçüncü parti kütüphaneler (örneğin GSAP) kendi lisanslarına tabidir.
