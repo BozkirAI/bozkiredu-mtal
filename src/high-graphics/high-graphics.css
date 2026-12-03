@@ -164,27 +164,6 @@
   );
 }
 
-/* Floating High Graphics Studio Dock */
-.hg-dock {
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right, 0px));
-  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
-  z-index: 45;
-}
-
-.hg-dock-inner {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.375rem;
-  border-radius: 14px;
-  border: 1px solid var(--border-hairline);
-  background-color: var(--hg-panel-bg);
-  backdrop-filter: blur(20px) saturate(120%);
-  -webkit-backdrop-filter: blur(20px) saturate(120%);
-  box-shadow: var(--hg-rim), var(--hg-shadow);
-}
-
 /* CodeLab editor & animated pipeline helpers */
 .hg-code-editor {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -218,8 +197,7 @@
 @media print {
   .hg-stage-canvas,
   .hg-scroll-bar,
-  .hg-spotlight-layer,
-  .hg-dock {
+  .hg-spotlight-layer {
     display: none !important;
   }
   :root[data-high-graphics] .panel-frame,
