@@ -154,10 +154,13 @@ export interface UserProfile {
   onboardedAt: number;
 }
 
+export type HighGraphicsMode = "off" | "hg-dark" | "hg-light";
+
 export interface AppSettings {
   animationsEnabled: boolean;
   visualEffectsEnabled: boolean;
   themePreset: ThemePresetId;
+  highGraphicsMode?: HighGraphicsMode;
 }
 
 export interface UnitProgress {

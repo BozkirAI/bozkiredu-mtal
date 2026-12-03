@@ -15,6 +15,7 @@ export type AppRoute =
   | { kind: "playlist" }
   | { kind: "library" }
   | { kind: "software" }
+  | { kind: "codelab" }
   | { kind: "settings" }
   | { kind: "review" }
   | { kind: "report" };
@@ -44,6 +45,7 @@ export function parseHash(hash: string): AppRoute {
   if (segments[0] === "tekrar") return { kind: "review" };
   if (segments[0] === "kutuphane") return { kind: "library" };
   if (segments[0] === "programlar") return { kind: "software" };
+  if (segments[0] === "kod-lab") return { kind: "codelab" };
   if (segments[0] === "ayarlar") return { kind: "settings" };
 
   if (segments[0] === "sinif" && segments.length >= 4) {
@@ -127,6 +129,8 @@ export function buildHash(route: AppRoute): string {
       return "#/kutuphane";
     case "software":
       return "#/programlar";
+    case "codelab":
+      return "#/kod-lab";
     case "settings":
       return "#/ayarlar";
     case "subject":

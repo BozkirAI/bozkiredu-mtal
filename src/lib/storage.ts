@@ -124,6 +124,11 @@ export function sanitizeStore(
           ? parsedSettings.visualEffectsEnabled
           : baseSettings.visualEffectsEnabled,
       themePreset: parsedSettings?.themePreset ?? baseSettings.themePreset,
+      highGraphicsMode:
+        parsedSettings?.highGraphicsMode === "hg-dark" ||
+        parsedSettings?.highGraphicsMode === "hg-light"
+          ? parsedSettings.highGraphicsMode
+          : "off",
     },
     units: safeUnits,
     customUnits: Array.isArray(parsed.customUnits) ? parsed.customUnits : [],
