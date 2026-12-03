@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Award,
   BookA,
@@ -75,6 +76,7 @@ export function TopBar({
   onTitlePrefixChange,
   onAnnounce,
 }: TopBarProps) {
+  const reduced = useReducedMotion();
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem(SIDEBAR_COLLAPSE_KEY) === "1";
@@ -533,18 +535,23 @@ export function TopBar({
   return (
     <>
       {/* DESKTOP COLLAPSIBLE LEFT SIDEBAR */}
-      <aside
+      <motion.aside
         aria-label="Kenar gezinme çubuğu"
-        className={`no-print sticky top-0 z-30 hidden h-dvh shrink-0 border-r transition-[width] duration-200 lg:flex lg:flex-col ${
-          collapsed ? "w-[76px]" : "w-60"
-        }`}
+        initial={false}
+        animate={{ width: collapsed ? 76 : 240 }}
+        transition={
+          reduced
+            ? { duration: 0 }
+            : { type: "spring", duration: 0.34, bounce: 0 }
+        }
+        className="no-print sticky top-0 z-30 hidden h-dvh shrink-0 overflow-hidden border-r lg:flex lg:flex-col"
         style={{
           borderColor: "var(--border-hairline)",
           backgroundColor: "var(--surface-page)",
         }}
       >
         {renderSidebarBody(collapsed)}
-      </aside>
+      </motion.aside>
 
       {/* MOBILE COMPACT TOP BAR */}
       <header
@@ -597,26 +604,56 @@ export function TopBar({
       </header>
 
       {/* MOBILE SLIDE-IN DRAWER */}
-      {mobileOpen && (
-        <div
-          className="no-print fixed inset-0 z-50 flex bg-black/50 lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        >
-          <aside
-            role="dialog"
-            aria-modal="true"
-            aria-label="Gezinme menüsü"
-            className="h-dvh w-72 max-w-[85vw] border-r"
-            style={{
-              borderColor: "var(--border-strong)",
-              backgroundColor: "var(--surface-page)",
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-drawer-backdrop"
+            className="no-print fixed inset-0 z-50 flex bg-black/50 backdrop-blur-[2px] lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: 1,
+              transition: { duration: reduced ? 0.1 : 0.22, ease: "easeOut" },
             }}
-            onClick={(e) => e.stopPropagation()}
+            exit={{
+              opacity: 0,
+              transition: { duration: reduced ? 0.1 : 0.16, ease: "easeOut" },
+            }}
+            onClick={() => setMobileOpen(false)}
           >
-            {renderSidebarBody(false)}
-          </aside>
-        </div>
-      )}
+            <motion.aside
+              key="mobile-drawer-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Gezinme menüsü"
+              className="overscroll-contain h-dvh w-72 max-w-[85vw] border-r shadow-2xl"
+              style={{
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--surface-page)",
+              }}
+              initial={reduced ? { opacity: 0 } : { x: "-100%" }}
+              animate={
+                reduced
+                  ? { opacity: 1, transition: { duration: 0.12 } }
+                  : {
+                      x: 0,
+                      transition: { type: "spring", duration: 0.36, bounce: 0 },
+                    }
+              }
+              exit={
+                reduced
+                  ? { opacity: 0, transition: { duration: 0.1 } }
+                  : {
+                      x: "-100%",
+                      transition: { duration: 0.2, ease: [0.32, 0.72, 0, 1] },
+                    }
+              }
+              onClick={(e) => e.stopPropagation()}
+            >
+              {renderSidebarBody(false)}
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
