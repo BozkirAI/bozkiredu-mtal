@@ -2,6 +2,14 @@
 
 BozkırEdu projesindeki tüm önemli güncellemeler ve sürüm notları burada listelenir.
 
+## [1.1.0.2] - 2026-12-03
+
+### Dokümantasyon, Güvenlik ve CI
+- GitHub Actions sürekli entegrasyon iş akışı (`.github/workflows/ci.yml`) eklendi (`npm ci`, `npm run validate`, `npm run build`).
+- Katkı rehberi ([CONTRIBUTING.md](./CONTRIBUTING.md)) ve güvenlik politikası ([SECURITY.md](./SECURITY.md)) dosyaları oluşturuldu.
+- Demo GIF'i `.github/assets/demo.gif` altına taşınarak üretim paketinin (`dist/`) gereksiz büyümesi önlendi; 4 temayı yan yana gösteren ekran görüntüleri (`Beyaz / Siyah`, `Bilişim Atölyesi`, `Kuzey Mavisi`, `Gece Kehribarı`) `.github/assets/` içine eklendi.
+- `README.md` güncellendi: canlı CI rozeti, tema vitrini tablosu, açılır (`<details>`) 9–12. sınıf müfredat tablosu, `baslat.bat` kullanım notu ve proje dokümantasyon bağlantıları eklendi.
+
 ## [1.1.0.1] - 2026-12-03
 
 ### Arayüz ve Görsel Derinlik

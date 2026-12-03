@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <img src="https://github.com/BozkirAI/bozkiredu-mtal/actions/workflows/ci.yml/badge.svg" alt="CI Doğrulama ve Derleme" />
   <img src="https://img.shields.io/badge/S%C4%B1n%C4%B1flar-9--12.%20S%C4%B1n%C4%B1f-000000?style=flat-square" alt="9-12. Sınıf" />
   <img src="https://img.shields.io/badge/Ders-32%20Ders-000000?style=flat-square" alt="32 Ders" />
   <img src="https://img.shields.io/badge/%C3%9Cnite-187%20%C3%9Cnite-000000?style=flat-square" alt="187 Ünite" />
@@ -23,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="./public/brand/bozkiredu-demo.gif" alt="BozkırEdu canlı uygulama önizlemesi" width="840" />
+  <img src="./.github/assets/demo.gif" alt="BozkırEdu canlı uygulama önizlemesi" width="840" />
 </p>
 
 > **Amaç:** Türkiye'deki Mesleki ve Teknik Anadolu Lisesi (MTAL) 9, 10, 11 ve 12. sınıf Bilişim Teknolojileri öğrencilerinin okul yazılılarına ve atölye uygulamalarına ücretsiz, reklamsız ve internetsiz hazırlanabilmesini sağlamak.
@@ -55,11 +56,32 @@ Uygulamayı profil oluşturarak ya da karşılama ekranındaki Konuk Olarak Deva
 - Okul bilgisayarları için animasyonları ve cam efektlerini kapatan düşük RAM modu vardır.
 - Service Worker (`public/sw.js`) ve `manifest.webmanifest` sayesinde uygulama ana ekrana eklenip internetsiz kullanılabilir.
 
+<details>
+<summary>9–12. Sınıf ders, ünite ve soru dağılımını görüntüle (32 ders · 187 ünite · 935 soru)</summary>
+
+| Sınıf | Ders Sayısı | Ünite Sayısı | Yazılı Sorusu | Öne Çıkan Dersler |
+| :--- | :---: | :---: | :---: | :--- |
+| **9. Sınıf** | 4 | 25 | 125 | Bilişim Teknolojilerinin Temelleri, Programlama Temelleri (Python), Bilgisayarlı Tasarım, Mesleki Gelişim Atölyesi |
+| **10. Sınıf** | 5 | 27 | 135 | Nesne Tabanlı Programlama (C#), Web Tabanlı Uygulama Geliştirme, Ağ Sistemleri, Robotik, Açık Kaynak Ağ Uygulamaları |
+| **11. Sınıf** | 7 | 48 | 240 | Veri Tabanı, Mobil Uygulamalar, Grafik ve Canlandırma, Yapay Zekâ ve Makine Öğrenmesi, Siber Güvenlik |
+| **12. Sınıf** | 16 | 87 | 435 | Web Programcılığı, Yazılım Projesi, Oyun Programlama, Mikrodenetleyici, Bulut Bilişim ve Sosyal Medya |
+| **Toplam** | **32** | **187** | **935** | — |
+
+</details>
+
+### Tema vitrini
+
+| Beyaz / Siyah | Bilişim Atölyesi | Kuzey Mavisi | Gece Kehribarı |
+| :---: | :---: | :---: | :---: |
+| ![Beyaz / Siyah](./.github/assets/theme-bw-light.png) | ![Bilişim Atölyesi](./.github/assets/theme-terminal.png) | ![Kuzey Mavisi](./.github/assets/theme-nordic.png) | ![Gece Kehribarı](./.github/assets/theme-amber.png) |
+
 ## Kullanılan teknolojiler
 
 React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4, Motion (`motion/react`), dinamik yüklenen GSAP (`ScrollTrigger`), Lucide ikonları ve tarayıcının yerleşik Web Audio, IndexedDB, localStorage ve Service Worker API'leri.
 
 ## Kurulum
+
+Windows üzerinde çalışıyorsan depo kökündeki [baslat.bat](./baslat.bat) dosyasına çift tıklayarak geliştirme sunucusunu doğrudan başlatabilirsin. Terminal üzerinden kurmak için:
 
 ```bash
 # Bağımlılıkları kur
@@ -88,6 +110,9 @@ node scripts/build-glossary.mjs
 ## Proje yapısı
 
 ```text
+├── .github/
+│   ├── assets/               # README demo GIF'i ve tema ekran görüntüleri
+│   └── workflows/ci.yml      # GitHub Actions doğrulama ve üretim derlemesi
 ├── public/
 │   ├── brand/                # BozkırEdu logoları ve favicon
 │   ├── data/                 # manifest.json + 9-12. sınıf 187 ünite JSON'u
@@ -101,7 +126,11 @@ node scripts/build-glossary.mjs
 │   ├── components/           # Kampüs, Atölye, Programlar Kılavuzu, Sözlük, Çalışma Listem, Pomodoro, Ayarlar
 │   ├── lib/                  # Veri/LRU önbellek, tema, yönlendirici, localStorage, IndexedDB, Web Audio, PWA
 │   └── types/                # TypeScript müfredat ve depolama tipleri
+├── baslat.bat                # Windows için tek tıkla başlatma betiği
+├── CHANGELOG.md              # Sürüm ve değişiklik notları
+├── CONTRIBUTING.md           # Katkı ve doğrulama kuralları
 ├── LICENSE                   # Apache License, Version 2.0
+├── SECURITY.md               # Güvenlik politikası ve bildirim süreci
 ├── vercel.json               # Güvenlik başlıkları ve PWA cache kuralları
 └── vite.config.ts            # Kod bölme yapılandırması
 ```
@@ -112,8 +141,8 @@ BozkırEdu, Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurumla ba
 
 Hata, düzeltme veya içerik bildirimi için [GitHub Issues](https://github.com/BozkirAI/bozkiredu-mtal/issues) sayfasını kullanabilirsin.
 
-## Katkı, sürüm notları ve lisans
+## Katkı, güvenlik ve lisans
 
-Son güncellemelerin ayrıntılı listesi [CHANGELOG.md](./CHANGELOG.md) dosyasında tutulur. Yeni ünite özetleri, düzeltmeler ve öneriler için pull request açabilirsin. Değişiklik göndermeden önce `npm run validate` ve `npm run build` komutlarının hatasız geçtiğini kontrol etmen yeterli.
+Katkı kuralları için [CONTRIBUTING.md](./CONTRIBUTING.md), güvenlik politikası için [SECURITY.md](./SECURITY.md) ve tüm sürüm notları için [CHANGELOG.md](./CHANGELOG.md) dosyalarına göz atabilirsin. Değişiklik göndermeden önce `npm run validate` ve `npm run build` komutlarının hatasız geçtiğini kontrol etmen yeterli.
 
 Proje kaynak kodu [Apache License, Version 2.0](./LICENSE) (`Copyright 2026 Deniz Çınar Güven (BozkırAI/Bozkıredu)`) ile dağıtılır. `package.json` içindeki üçüncü parti kütüphaneler (örneğin GSAP) kendi lisanslarına tabidir.

@@ -1,0 +1,31 @@
+name: CI (Doğrulama ve Derleme)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-build:
+    name: Veri Doğrulama & Üretim Derlemesi
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Müfredat ve hijyen doğrulaması
+        run: npm run validate
+
+      - name: TypeScript ve Vite üretim derlemesi
+        run: npm run build
