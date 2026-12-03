@@ -20,9 +20,10 @@ import {
   isUnitCompleted,
   useProgress,
 } from "./lib/storage";
-import { useTheme } from "./lib/theme";
+import { applyThemePreset, useTheme } from "./lib/theme";
 import type {
   CurriculumIndex,
+  HighGraphicsMode,
   PortableBackupBundle,
   ProgressStore,
   UserProfile,
@@ -91,6 +92,16 @@ const SettingsView = lazy(() =>
 const CommandSearch = lazy(() =>
   import("./components/CommandSearch").then((m) => ({
     default: m.CommandSearch,
+  }))
+);
+const HighGraphicsLayer = lazy(() =>
+  import("./high-graphics/HighGraphicsLayer").then((m) => ({
+    default: m.HighGraphicsLayer,
+  }))
+);
+const CodeLabView = lazy(() =>
+  import("./high-graphics/CodeLabView").then((m) => ({
+    default: m.CodeLabView,
   }))
 );
 
@@ -181,6 +192,48 @@ export function App() {
   const selectedGrade = store.selectedGrade ?? 9;
   const readingScale = store.readingScale ?? "md";
   const animationsEnabled = store.settings?.animationsEnabled ?? true;
+  const highGraphicsMode: HighGraphicsMode =
+    store.settings?.highGraphicsMode ?? "off";
+  const effectiveResolvedTheme =
+    highGraphicsMode === "hg-dark"
+      ? "dark"
+      : highGraphicsMode === "hg-light"
+        ? "light"
+        : resolvedTheme;
+
+  // Sync isolated High Graphics attribute strictly when enabled; clean restore when off
+  useEffect(() => {
+    const root = document.documentElement;
+    if (highGraphicsMode === "off") {
+      delete root.dataset.highGraphics;
+      applyThemePreset(themePreset, false);
+      return;
+    }
+    root.dataset.highGraphics = highGraphicsMode;
+    const mode = highGraphicsMode === "hg-dark" ? "dark" : "light";
+    root.dataset.theme = mode;
+    const schemeMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="color-scheme"]'
+    );
+    if (schemeMeta) schemeMeta.setAttribute("content", mode);
+    const themeColorMeta = document.getElementById(
+      "theme-color-override"
+    ) as HTMLMetaElement | null;
+    if (themeColorMeta) {
+      themeColorMeta.content = mode === "dark" ? "#050506" : "#f6f6f4";
+    }
+  }, [highGraphicsMode, themePreset]);
+
+  const handleToggleTheme = useCallback(() => {
+    if (highGraphicsMode !== "off") {
+      updateSettings({
+        highGraphicsMode:
+          highGraphicsMode === "hg-dark" ? "hg-light" : "hg-dark",
+      });
+      return;
+    }
+    toggleTheme();
+  }, [highGraphicsMode, updateSettings, toggleTheme]);
 
   const showLanding =
     route.kind === "landing" ||
@@ -225,6 +278,7 @@ export function App() {
             animationsEnabled: store.settings?.animationsEnabled ?? true,
             visualEffectsEnabled: store.settings?.visualEffectsEnabled ?? true,
             themePreset,
+            highGraphicsMode,
           },
         },
         pdfs: pdfs && pdfs.length > 0 ? pdfs : undefined,
@@ -244,7 +298,7 @@ export function App() {
           : "Tüm verilerin JSON yedeği indirildi."
       );
     },
-    [store, themePreset, announce]
+    [store, themePreset, highGraphicsMode, announce]
   );
 
   // Full portable JSON import (restores profile, settings, theme, progress, custom units, and PDFs)
@@ -371,6 +425,8 @@ export function App() {
       pageTitle = "Çalışma Listelerim — BozkırEdu";
     } else if (route.kind === "software") {
       pageTitle = "Programlar ve Resmi İndirme Kılavuzu — BozkırEdu";
+    } else if (route.kind === "codelab") {
+      pageTitle = "Kod & Cihaz Laboratuvarı — BozkırEdu";
     } else if (route.kind === "settings") {
       pageTitle = "Hesap ve Ayarlar — BozkırEdu";
     }
@@ -433,6 +489,27 @@ export function App() {
           : { duration: 0 }
       }
     >
+      {highGraphicsMode !== "off" && (
+        <Suspense fallback={null}>
+          <HighGraphicsLayer
+            mode={highGraphicsMode}
+            animationsEnabled={animationsEnabled}
+            isCodeLabActive={route.kind === "codelab"}
+            onSwitchMode={(next) => {
+              updateSettings({ highGraphicsMode: next });
+              announce(
+                next === "off"
+                  ? "Yüksek Grafik modu kapatıldı."
+                  : next === "hg-dark"
+                    ? "Yüksek Grafik Siyah / Beyaz teması etkin."
+                    : "Yüksek Grafik Beyaz / Siyah teması etkin."
+              );
+            }}
+            onNavigate={navigate}
+          />
+        </Suspense>
+      )}
+
       <div
         className={`app-shell flex min-h-dvh flex-col ${
           showLanding ? "" : "lg:flex-row"
@@ -452,7 +529,7 @@ export function App() {
           selectedGrade={selectedGrade}
           route={route}
           isLandingMode={showLanding}
-          resolvedTheme={resolvedTheme}
+          resolvedTheme={effectiveResolvedTheme}
           profile={store.profile}
           completedUnitsCount={completedUnitsCount}
           totalUnitsCount={index.units.length}
@@ -467,7 +544,7 @@ export function App() {
           onSelectGrade={setSelectedGrade}
           onNavigate={navigate}
           onOpenSearch={() => setSearchOpen(true)}
-          onToggleTheme={toggleTheme}
+          onToggleTheme={handleToggleTheme}
           onCompletePomodoro={recordPomodoroSession}
           onTitlePrefixChange={setTimerTitlePrefix}
           onAnnounce={announce}
@@ -479,7 +556,7 @@ export function App() {
             {showLanding && (
               <LandingPage
                 index={index}
-                resolvedTheme={resolvedTheme}
+                resolvedTheme={effectiveResolvedTheme}
                 animationsEnabled={animationsEnabled}
                 existingProfile={store.profile}
                 selectedGrade={selectedGrade}
@@ -495,7 +572,7 @@ export function App() {
                 selectedGrade={selectedGrade}
                 progress={store}
                 profile={store.profile}
-                resolvedTheme={resolvedTheme}
+                resolvedTheme={effectiveResolvedTheme}
                 animationsEnabled={animationsEnabled}
                 onNavigate={navigate}
               />
@@ -690,6 +767,18 @@ export function App() {
               />
             )}
 
+            {!showLanding && route.kind === "codelab" && (
+              <CodeLabView
+                highGraphicsMode={highGraphicsMode}
+                animationsEnabled={animationsEnabled}
+                onEnableHighGraphics={(next) => {
+                  updateSettings({ highGraphicsMode: next });
+                  announce("Yüksek Grafik modu etkinleştirildi.");
+                }}
+                onNavigate={navigate}
+              />
+            )}
+
             {!showLanding && route.kind === "settings" && (
               <SettingsView
                 store={store}
@@ -824,7 +913,7 @@ export function App() {
             <CommandSearch
               open={searchOpen}
               index={index}
-              resolvedTheme={resolvedTheme}
+              resolvedTheme={effectiveResolvedTheme}
               animationsEnabled={animationsEnabled}
               onClose={() => setSearchOpen(false)}
               onNavigate={navigate}

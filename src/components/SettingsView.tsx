@@ -69,6 +69,7 @@ export function SettingsView({
 
   const animationsEnabled = store.settings?.animationsEnabled ?? true;
   const visualEffectsEnabled = store.settings?.visualEffectsEnabled ?? true;
+  const highGraphicsMode = store.settings?.highGraphicsMode ?? "off";
 
   const notify = (msg: string) => {
     setStatusMsg(msg);
@@ -305,14 +306,17 @@ export function SettingsView({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {THEME_PRESETS.map((t) => {
-              const active = themePreset === t.id;
+              const active = highGraphicsMode === "off" && themePreset === t.id;
               return (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => {
                     onSelectThemePreset(t.id);
-                    onUpdateSettings({ themePreset: t.id });
+                    onUpdateSettings({
+                      themePreset: t.id,
+                      highGraphicsMode: "off",
+                    });
                     notify(`Tema "${t.name}" olarak değiştirildi.`);
                   }}
                   className="pressable flex flex-col justify-between p-4 text-left"
@@ -368,6 +372,141 @@ export function SettingsView({
                       style={{ color: "var(--ink-muted)" }}
                     >
                       {t.description}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 2b. High Graphics Mode (Isolated 3D + Monochrome Studio + Code Lab) */}
+        <section
+          className="border p-5 sm:p-6"
+          style={{
+            borderColor:
+              highGraphicsMode !== "off"
+                ? "var(--border-strong)"
+                : "var(--border-hairline)",
+            backgroundColor: "var(--surface-page)",
+          }}
+        >
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="flex items-center gap-2 text-base font-extrabold">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <span>Yüksek Grafik Modu</span>
+              </h2>
+              <p className="mt-1 text-xs" style={{ color: "var(--ink-muted)" }}>
+                Varsayılan sade temalara dokunmadan ayrı bir katman olarak çalışır.
+                Yalnızca buradan açtığında 3D mimari sahne, buzlu cam derinliği ve
+                Kod &amp; Cihaz Laboratuvarı yüklenir; kapalıyken sıfır kaynak tüketir.
+              </p>
+            </div>
+            {highGraphicsMode !== "off" && (
+              <button
+                type="button"
+                onClick={() => onNavigate({ kind: "codelab" })}
+                className="pressable btn-ink inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold"
+              >
+                <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Kod &amp; Cihaz Laboratuvarını Aç</span>
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {(
+              [
+                {
+                  id: "off",
+                  name: "Kapalı (Sade UI)",
+                  badge: "Varsayılan",
+                  swatches: ["#f5f5f5", "#dcdcdc", "#171717"],
+                  desc: "Mevcut 10 tema ve sade arayüz çalışır; 3D sahne ve yüksek grafik katmanı hiç yüklenmez.",
+                },
+                {
+                  id: "hg-dark",
+                  name: "Yüksek Grafik · Siyah / Beyaz",
+                  badge: "3D · Koyu",
+                  swatches: ["#050506", "#141418", "#ffffff"],
+                  desc: "Canlı Three.js 3D obsidyen sahne, buzlu cam kartlar, scroll çizgisi ve Kod & Cihaz Lab.",
+                },
+                {
+                  id: "hg-light",
+                  name: "Yüksek Grafik · Beyaz / Siyah",
+                  badge: "3D · Aydınlık",
+                  swatches: ["#f6f6f4", "#e4e4e0", "#09090b"],
+                  desc: "Porselen galeri 3D tel kafes sahne, optik derinlik ve Kod & Cihaz Lab.",
+                },
+              ] as const
+            ).map((opt) => {
+              const active = highGraphicsMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    onUpdateSettings({ highGraphicsMode: opt.id });
+                    notify(
+                      opt.id === "off"
+                        ? "Yüksek Grafik modu kapatıldı, sade arayüze dönüldü."
+                        : `${opt.name} etkinleştirildi.`
+                    );
+                  }}
+                  className="pressable flex flex-col justify-between p-4 text-left"
+                  style={{
+                    border: active
+                      ? "2px solid var(--border-strong)"
+                      : "1px solid var(--border-hairline)",
+                    backgroundColor: active
+                      ? "var(--surface-subtle)"
+                      : "var(--surface-page)",
+                  }}
+                  aria-pressed={active}
+                >
+                  <div className="mb-3 flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                      {opt.swatches.map((hex, i) => (
+                        <span
+                          key={i}
+                          className="inline-block h-5 w-5 border"
+                          style={{
+                            backgroundColor: hex,
+                            borderColor: "var(--border-hairline)",
+                          }}
+                        />
+                      ))}
+                    </div>
+                    {active ? (
+                      <span
+                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold"
+                        style={{
+                          backgroundColor: "var(--inv-bg)",
+                          color: "var(--inv-ink)",
+                        }}
+                      >
+                        <Check className="h-3 w-3" aria-hidden="true" /> Aktif
+                      </span>
+                    ) : (
+                      <span
+                        className="border px-1.5 py-0.5 text-[10px] font-semibold"
+                        style={{
+                          borderColor: "var(--border-hairline)",
+                          color: "var(--ink-muted)",
+                        }}
+                      >
+                        {opt.badge}
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold">{opt.name}</div>
+                    <p
+                      className="mt-0.5 text-xs leading-snug"
+                      style={{ color: "var(--ink-muted)" }}
+                    >
+                      {opt.desc}
                     </p>
                   </div>
                 </button>
