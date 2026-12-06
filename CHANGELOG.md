@@ -2,6 +2,13 @@
 
 BozkırEdu projesindeki tüm önemli güncellemeler ve sürüm notları burada listelenir.
 
+## [1.1.0.7] - 2026-12-06
+
+### Teknik SEO, Yapısal Veri ve Sosyal Paylaşım Kartları
+- `public/robots.txt` ve `public/sitemap.xml` eklendi (`https://bozkiredu-mtal.vercel.app/` kanonik dizin haritası).
+- `index.html` meta etiketleri yenilendi: `rel="canonical"`, `robots` yönergeleri, arama niyetine uygun `<title>` ve `<meta name="description">`, Open Graph (`og:*`) ve Twitter Card (`twitter:*`) etiketleri ile `public/brand/og-cover.png` sosyal önizleme görseli eklendi.
+- Google Zengin Sonuçlar için `WebApplication` ve `FAQPage` JSON-LD yapısal veri şemaları ile JS çalıştırmayan tarayıcılar/botlar için semantik `<noscript>` 9–12. sınıf MTAL müfredat özeti eklendi.
+
 ## [1.1.0.6] - 2026-12-06
 
 ### Tam Çevrimdışı Self-Hosted Fontlar
