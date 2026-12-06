@@ -2,6 +2,13 @@
 
 BozkırEdu projesindeki tüm önemli güncellemeler ve sürüm notları burada listelenir.
 
+## [1.1.0.6] - 2026-12-06
+
+### Tam Çevrimdışı Self-Hosted Fontlar
+- `index.html` içindeki harici Google Fonts CDN bağlantıları (`fonts.googleapis.com`, `fonts.gstatic.com`) tamamen kaldırıldı.
+- **Plus Jakarta Sans** (`@fontsource-variable/plus-jakarta-sans`, normal + italic) ve **JetBrains Mono** (`@fontsource-variable/jetbrains-mono`, normal + italic) değişken fontları proje paketine gömülerek (`dist/assets/*.woff2`) tamamen internetsiz ortamlarda ve MEB filtreli okul ağlarında harici istek atmadan çalışması sağlandı.
+- Service Worker önbellek sürümü (`bozkiredu-offline-v2`) güncellendi; yerel font dosyaları aynı kökenden (`self.location.origin`) sunulduğu için PWA çevrimdışı önbelleğine de otomatik dahil olur.
+
 ## [1.1.0.5] - 2026-12-03
 
 ### Yüksek Grafik Modu, Kod & Cihaz Laboratuvarı ve Yan Bar Animasyonları

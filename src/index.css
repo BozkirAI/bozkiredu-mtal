@@ -336,7 +336,7 @@
 }
 
 html {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background-color: var(--surface-page);
   color: var(--ink-primary);
   -webkit-font-smoothing: antialiased;
@@ -434,7 +434,7 @@ li {
 code,
 pre,
 .font-mono-code {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .brand-light {
@@ -572,7 +572,7 @@ pre,
   border-radius: var(--radius-chip);
   background-color: var(--surface-subtle);
   color: var(--ink-secondary);
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
