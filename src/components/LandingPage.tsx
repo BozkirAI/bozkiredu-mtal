@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Check,
   ClipboardCheck,
@@ -178,6 +179,20 @@ export function LandingPage({
                 />
                 Açık kaynak · %100 ücretsiz · 9–12. Sınıf MTAL
               </span>
+              <a
+                href="https://bozkiredu.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-opacity hover:opacity-80"
+                style={{
+                  borderColor: "var(--border-hairline)",
+                  backgroundColor: "var(--surface-page)",
+                  color: "var(--ink-secondary)",
+                }}
+              >
+                <span>bozkiredu.org tarafından geliştirildi</span>
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
             </div>
 
             <h1
@@ -1043,6 +1058,27 @@ export function LandingPage({
                 </button>
               )}
             </div>
+          </div>
+
+          <div
+            className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            <span>
+              Bu platform{" "}
+              <a
+                href="https://bozkiredu.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 font-semibold underline underline-offset-4 transition-opacity hover:opacity-80"
+                style={{ color: "var(--ink-primary)" }}
+              >
+                bozkiredu.org
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>{" "}
+              tarafından geliştirildi.
+            </span>
+            <span>Apache-2.0 · %100 Yerel &amp; Çevrimdışı</span>
           </div>
         </div>
       </section>
