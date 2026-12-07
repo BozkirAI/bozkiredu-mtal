@@ -738,7 +738,7 @@ export function MockExamView({
             </section>
 
             <footer className="print-avoid-break mt-6 border-t border-black pt-2 text-right text-[10px]">
-              Kaynak: bozkiredu-mtal.vercel.app | Hazırlayan: Deniz Çınar Güven - BozkırEdu/BozkırAI
+              Kaynak: mtal.bozkiredu.org | Hazırlayan: Deniz Çınar Güven - BozkırEdu/BozkırAI
             </footer>
           </div>,
           document.body

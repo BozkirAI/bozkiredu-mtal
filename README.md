@@ -9,7 +9,7 @@
 <h3 align="center">MTAL Bilişim Teknolojileri öğrencileri için ücretsiz ve açık kaynak çalışma kampüsü</h3>
 
 <p align="center">
-  <strong>Canlı Demo:</strong> <a href="https://bozkiredu-mtal.vercel.app">https://bozkiredu-mtal.vercel.app</a> ·
+  <strong>Canlı Demo:</strong> <a href="https://mtal.bozkiredu.org">https://mtal.bozkiredu.org</a> ·
   <strong>Geliştirici:</strong> Deniz Çınar Güven (BozkırAI/BozkırEdu)
 </p>
 
