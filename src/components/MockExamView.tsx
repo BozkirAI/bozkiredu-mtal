@@ -737,8 +737,13 @@ export function MockExamView({
               </div>
             </section>
 
-            <footer className="print-avoid-break mt-6 border-t border-black pt-2 text-right text-[10px]">
-              Kaynak: mtal.bozkiredu.org | Hazırlayan: Deniz Çınar Güven - BozkırEdu/BozkırAI
+            <footer className="print-avoid-break mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-black pt-2 text-[9px] leading-snug text-black">
+              <span>
+                BozkırEdu MTAL ile oluşturulmuş bağımsız çalışma kâğıdıdır; resmi MEB sınav belgesi değildir.
+              </span>
+              <span className="text-right">
+                Kaynak: mtal.bozkiredu.org | Hazırlayan: Deniz Çınar Güven - BozkırEdu/BozkırAI
+              </span>
             </footer>
           </div>,
           document.body

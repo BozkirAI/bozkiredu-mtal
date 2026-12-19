@@ -12,45 +12,11 @@
     <link rel="icon" type="image/png" href="./brand/favicon.png" />
     <link rel="apple-touch-icon" href="./brand/favicon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <script>
-      try {
-        var preset = localStorage.getItem("bozkiredu-theme-preset");
-        var legacy = localStorage.getItem("color-scheme");
-        var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var chosen = preset || (legacy === "dark" ? "bw-dark" : legacy === "light" ? "bw-light" : osDark ? "bw-dark" : "bw-light");
-        var darkPresets = { "bw-dark": "#000000", midnight: "#0b0f17", terminal: "#070c09", nordic: "#111821", forest: "#111a14", amber: "#14100c" };
-        var lightPresets = { "bw-light": "#ffffff", paper: "#f7f4ec", latte: "#f5eee6", slate: "#f2f5f8" };
-        var validPreset = darkPresets[chosen] || lightPresets[chosen] ? chosen : (osDark ? "bw-dark" : "bw-light");
-        var isDark = Boolean(darkPresets[validPreset]);
-        var mode = isDark ? "dark" : "light";
-        var tcColor = darkPresets[validPreset] || lightPresets[validPreset] || "#ffffff";
-        document.documentElement.dataset.theme = mode;
-        document.documentElement.dataset.preset = validPreset;
-        var meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) meta.setAttribute("content", mode);
-        var tc = document.createElement("meta");
-        tc.name = "theme-color";
-        tc.id = "theme-color-override";
-        tc.content = tcColor;
-        document.head.appendChild(tc);
-        var rawStore = localStorage.getItem("mtal-kampus-progress-v1");
-        if (rawStore) {
-          var parsed = JSON.parse(rawStore);
-          if (parsed && parsed.settings) {
-            if (parsed.settings.animationsEnabled === false) {
-              document.documentElement.dataset.animations = "off";
-            }
-            if (parsed.settings.visualEffectsEnabled === false) {
-              document.documentElement.dataset.effects = "off";
-            }
-          }
-        }
-      } catch (e) {}
-    </script>
-    <title>BozkırEdu — MTAL Bilişim Ders Özetleri ve Yazılı Hazırlık</title>
+    <script src="./theme-init.js"></script>
+    <title>BozkırEdu MTAL — Bilişim Ders Özetleri ve Yazılı Hazırlık</title>
     <meta
       name="description"
-      content="9–12. sınıf MTAL Bilişim Teknolojileri ve Mesleki Gelişim Atölyesi için ücretsiz, reklamsız ve çevrimdışı 32 ders, 187 ünite özeti, 935 soru ve A–Z sözlük."
+      content="9–12. sınıf MTAL Bilişim Teknolojileri ve Mesleki Gelişim Atölyesi için ücretsiz, reklamsız, Apache-2.0 lisanslı ve çevrimdışı 32 ders, 187 ünite özeti, 935 soru ve A–Z sözlük."
     />
     <meta
       name="keywords"
@@ -64,14 +30,14 @@
     <link rel="canonical" href="https://mtal.bozkiredu.org/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
-    <meta property="og:site_name" content="BozkırEdu" />
+    <meta property="og:site_name" content="BozkırEdu MTAL" />
     <meta
       property="og:title"
-      content="BozkırEdu — MTAL Bilişim Ders Özetleri ve Yazılı Hazırlık"
+      content="BozkırEdu MTAL — Bilişim Ders Özetleri ve Yazılı Hazırlık"
     />
     <meta
       property="og:description"
-      content="9–12. sınıf MTAL Bilişim Teknolojileri için ücretsiz, açık kaynaklı ve çevrimdışı 32 ders, 187 ünite özeti, bilgi kartları, 935 yazılı sorusu ve 1.388 terimlik sözlük."
+      content="9–12. sınıf MTAL Bilişim Teknolojileri için ücretsiz, reklamsız, Apache-2.0 lisanslı ve çevrimdışı 32 ders, 187 ünite özeti, bilgi kartları, 935 yazılı sorusu ve 1.388 terimlik sözlük."
     />
     <meta property="og:url" content="https://mtal.bozkiredu.org/" />
     <meta
@@ -85,11 +51,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="BozkırEdu — MTAL Bilişim Ders Özetleri ve Yazılı Hazırlık"
+      content="BozkırEdu MTAL — Bilişim Ders Özetleri ve Yazılı Hazırlık"
     />
     <meta
       name="twitter:description"
-      content="9–12. sınıf MTAL Bilişim Teknolojileri için ücretsiz, açık kaynaklı ve çevrimdışı 32 ders, 187 ünite özeti, 935 yazılı sorusu ve A–Z bilişim sözlüğü."
+      content="9–12. sınıf MTAL Bilişim Teknolojileri için ücretsiz, reklamsız, Apache-2.0 lisanslı ve çevrimdışı 32 ders, 187 ünite özeti, 935 yazılı sorusu ve A–Z bilişim sözlüğü."
     />
     <meta
       name="twitter:image"
@@ -101,10 +67,10 @@
         "@graph": [
           {
             "@type": "WebApplication",
-            "name": "BozkırEdu",
+            "name": "BozkırEdu MTAL",
             "alternateName": "BozkırEdu MTAL Bilişim Kampüsü",
             "url": "https://mtal.bozkiredu.org/",
-            "description": "Türkiye 9–12. sınıf Mesleki ve Teknik Anadolu Lisesi (MTAL) Bilişim Teknolojileri alanı ve Mesleki Gelişim Atölyesi için ücretsiz, açık kaynaklı, çevrimdışı çalışabilen ders özeti, bilgi kartı, eşleştirme ve yazılı hazırlık platformu.",
+            "description": "BozkırEdu MTAL tamamen ücretsiz, reklamsız ve Apache-2.0 lisanslı bağımsız bir çalışma uygulamasıdır; geliştirici stüdyo (bozkiredu.org) sürdürülebilirliğini kurumsal web yazılımı ve lokal AI projelerinden sağlar. T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurum ile bağlantılı değildir; 5580 sayılı Kanun kapsamında özel öğretim kurumu değildir. Telifli MEB ders kitaplarının kopyasını değil, MTAL Bilişim müfredat başlıklarıyla uyumlu özgün çalışma özetleri ve alıştırmalar sunar.",
             "inLanguage": "tr",
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
@@ -138,15 +104,15 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "BozkırEdu ücretli mi veya hesap gerektiriyor mu?",
+                "name": "BozkırEdu MTAL ücretli mi veya hesap gerektiriyor mu?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Hayır. BozkırEdu tamamen ücretsiz, reklamsız ve Apache-2.0 lisanslı açık kaynak bir projedir. Üyelik veya sunucu hesabı gerekmez; tüm ilerleme ve notlar yalnızca tarayıcında (localStorage / IndexedDB) saklanır."
+                  "text": "Hayır. BozkırEdu MTAL tamamen ücretsiz, reklamsız ve Apache-2.0 lisanslı bağımsız bir çalışma uygulamasıdır; geliştirici stüdyo (bozkiredu.org) sürdürülebilirliğini kurumsal web yazılımı ve lokal AI projelerinden sağlar. Üyelik veya sunucu hesabı gerekmez; veriler yalnızca cihazınızda (localStorage / IndexedDB) saklanır (0 KB dış veri çıkışı)."
                 }
               },
               {
                 "@type": "Question",
-                "name": "BozkırEdu hangi MTAL Bilişim derslerini kapsıyor?",
+                "name": "BozkırEdu MTAL hangi dersleri kapsıyor?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "9, 10, 11 ve 12. sınıf MTAL Bilişim Teknolojileri alanı ile 9. sınıf ortak Mesleki Gelişim Atölyesi dahil toplam 32 ders, 187 ünite, 935 yazılı sorusu ve 1.388 terimlik A–Z bilişim sözlüğünü kapsar."
@@ -154,7 +120,7 @@
               },
               {
                 "@type": "Question",
-                "name": "BozkırEdu internetsiz veya MEB okul ağında çalışır mı?",
+                "name": "BozkırEdu MTAL internetsiz veya MEB okul ağında çalışır mı?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Evet. Tüm ders verileri, sözlük ve fontlar uygulama paketine gömülüdür ve PWA Service Worker ile çevrimdışı önbelleklenir; harici CDN isteği atmadan internetsiz ortamda veya MEB filtreli ağlarda çalışır."
@@ -170,12 +136,13 @@
     <div id="root"></div>
     <noscript>
       <main style="max-width:720px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6">
-        <h1>BozkırEdu — MTAL Bilişim Teknolojileri Ders Özetleri ve Yazılı Hazırlık</h1>
+        <h1>BozkırEdu MTAL — Bilişim Teknolojileri Ders Özetleri ve Yazılı Hazırlık</h1>
         <p>
-          9–12. sınıf Mesleki ve Teknik Anadolu Lisesi (MTAL) Bilişim Teknolojileri alanı ve
-          Mesleki Gelişim Atölyesi için tamamen ücretsiz, reklamsız, açık kaynaklı ve çevrimdışı
-          çalışabilen çalışma platformu: 32 ders, 187 ünite özeti, bilgi kartları, eşleştirme
-          etkinlikleri, 935 yazılı sorusu ve 1.388 terimlik A–Z bilişim sözlüğü.
+          BozkırEdu MTAL tamamen ücretsiz, reklamsız ve Apache-2.0 lisanslı bağımsız bir
+          çalışma uygulamasıdır; geliştirici stüdyo (bozkiredu.org) sürdürülebilirliğini
+          kurumsal web yazılımı ve lokal AI projelerinden sağlar. 32 ders, 187 ünite özeti,
+          bilgi kartları, eşleştirme etkinlikleri, 935 yazılı sorusu ve 1.388 terimlik A–Z
+          bilişim sözlüğü sunar.
         </p>
         <h2>Kapsanan Sınıf ve Dersler</h2>
         <ul>
@@ -184,6 +151,13 @@
           <li>11. Sınıf: Mobil Uygulamalar, Grafik ve Canlandırma, Veri Tabanı, Ağ İşletmenliği ve Siber Güvenlik</li>
           <li>12. Sınıf: Web Programcılığı, Web Tabanlı İçerik Yönetimi, Yazılım Projesi, Sosyal Medya</li>
         </ul>
+        <p>
+          BozkırEdu MTAL, T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurum ile
+          bağlantılı değildir; 5580 sayılı Kanun kapsamında özel öğretim kurumu değildir.
+          Telifli MEB ders kitaplarının kopyasını değil, MTAL Bilişim müfredat başlıklarıyla
+          uyumlu özgün çalışma özetleri ve alıştırmalar sunar. Kod lisansı: Apache-2.0 · Veriler
+          yalnızca cihazınızda (localStorage / IndexedDB) saklanır (0 KB dış veri çıkışı).
+        </p>
         <p>Etkileşimli çalışma kampüsünü kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</p>
       </main>
     </noscript>

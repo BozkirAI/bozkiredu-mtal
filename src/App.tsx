@@ -897,7 +897,7 @@ export function App() {
             className="mx-auto mt-3 max-w-6xl px-4 text-[11px] sm:px-6"
             style={{ color: "var(--ink-muted)" }}
           >
-            BozkırEdu, MEB veya herhangi bir resmi kurumla bağlantılı değildir; öğrenciler tarafından hazırlanan bağımsız ve açık kaynaklı bir çalışmadır. Veriler yalnızca kendi tarayıcında saklanır.
+            BozkırEdu MTAL, T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurum ile bağlantılı değildir; 5580 sayılı Kanun kapsamında özel öğretim kurumu değildir. Telifli MEB ders kitaplarının kopyasını değil, MTAL Bilişim müfredat başlıklarıyla uyumlu özgün çalışma özetleri ve alıştırmalar sunar. Kod lisansı: Apache-2.0 · Veriler yalnızca cihazınızda (localStorage / IndexedDB) saklanır (0 KB dış veri çıkışı).
           </p>
           <p
             className="mx-auto mt-1.5 max-w-6xl px-4 text-[11px] sm:px-6"

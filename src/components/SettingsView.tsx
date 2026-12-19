@@ -5,6 +5,7 @@ import {
   Cpu,
   Download,
   HardDrive,
+  Info,
   Palette,
   RotateCcw,
   Sparkles,
@@ -742,6 +743,46 @@ export function SettingsView({
                 </div>
               </div>
             )}
+          </div>
+        </section>
+
+        {/* 5. About & Legal Disclaimer */}
+        <section
+          className="border p-5 sm:p-6"
+          style={{
+            borderColor: "var(--border-hairline)",
+            backgroundColor: "var(--surface-page)",
+          }}
+        >
+          <div className="space-y-2.5">
+            <h2 className="flex items-center gap-2 text-base font-extrabold">
+              <Info className="h-4 w-4" />
+              <span>Hakkında, Bağımsızlık ve Telif Şerhi</span>
+            </h2>
+            <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ink-secondary)" }}>
+              BozkırEdu MTAL tamamen ücretsiz, reklamsız ve Apache-2.0 lisanslı
+              bağımsız bir çalışma uygulamasıdır; geliştirici stüdyo (
+              <a
+                href="https://bozkiredu.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline underline-offset-4 hover:opacity-80"
+                style={{ color: "var(--ink-primary)" }}
+              >
+                bozkiredu.org
+              </a>
+              ) sürdürülebilirliğini kurumsal web yazılımı ve lokal AI
+              projelerinden sağlar.
+            </p>
+            <p className="text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+              BozkırEdu MTAL, T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir
+              resmi kurum ile bağlantılı değildir; 5580 sayılı Kanun kapsamında
+              özel öğretim kurumu değildir. Telifli MEB ders kitaplarının
+              kopyasını değil, MTAL Bilişim müfredat başlıklarıyla uyumlu özgün
+              çalışma özetleri ve alıştırmalar sunar. Kod lisansı: Apache-2.0 ·
+              Veriler yalnızca cihazınızda (localStorage / IndexedDB) saklanır
+              (0 KB dış veri çıkışı).
+            </p>
           </div>
         </section>
       </div>

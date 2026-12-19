@@ -788,8 +788,10 @@ export function LandingPage({
               className="text-sm sm:text-base"
               style={{ color: "var(--ink-secondary)" }}
             >
-              BozkırEdu ticari bir abonelik sitesi değil. Ücretsiz, reklamsız,
-              açık kaynaklı ve verine dokunmayan bağımsız bir çalışma alanı.
+              BozkırEdu MTAL tamamen ücretsiz, reklamsız ve Apache-2.0 lisanslı
+              bağımsız bir çalışma uygulamasıdır; geliştirici stüdyo
+              (bozkiredu.org) sürdürülebilirliğini kurumsal web yazılımı ve lokal
+              AI projelerinden sağlar.
             </p>
           </div>
 

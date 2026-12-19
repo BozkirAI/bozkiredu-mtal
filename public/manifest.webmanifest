@@ -1,7 +1,7 @@
 {
-  "name": "BozkırEdu — MTAL Bilişim Çalışma Kampüsü",
-  "short_name": "BozkırEdu",
-  "description": "9–12. sınıf MTAL Bilişim Teknolojileri için ücretsiz, açık kaynaklı ve çevrimdışı çalışabilen ders özeti, bilgi kartı ve yazılı hazırlık kampüsü.",
+  "name": "BozkırEdu MTAL — Bilişim Çalışma Kampüsü",
+  "short_name": "BozkırEdu MTAL",
+  "description": "9–12. sınıf MTAL Bilişim Teknolojileri için tamamen ücretsiz, reklamsız, Apache-2.0 lisanslı, bağımsız ve çevrimdışı çalışabilen ders özeti, bilgi kartı ve yazılı hazırlık uygulaması.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
